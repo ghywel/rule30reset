@@ -15,7 +15,7 @@ constexpr unsigned join = 16;
 constexpr unsigned rule = 30;
 constexpr std::array<unsigned, 9> masks{278, 17333, 9765, 32125, 321, 17251, 9814, 32213, 277};
 
-unsigned reference(unsigned time, unsigned depth) {
+unsigned reference(Word time, unsigned depth) {
     const unsigned phase = time == 0 ? 0 : 1 + (time - 1) % 8;
     const unsigned slot = depth < 8 ? depth : 8 + (depth - 8) % 7;
     return (masks[phase] >> slot) & 1;
@@ -36,7 +36,7 @@ unsigned read_unsigned() {
 }
 
 struct Check {
-    unsigned time;
+    Word time;
     unsigned lag;
     bool full_g;
 };
@@ -60,11 +60,15 @@ std::vector<Check> queries(const std::vector<unsigned>& periods, bool full_g) {
         const unsigned period = std::max(modulus, periods[offset]);
         for (unsigned r = residue; r < period; r += modulus) {
             const unsigned n = r < 3 ? r + period : r;
-            trials.push_back({7 * n - 15, offset, full_g});
+            trials.push_back({Word{7} * n - 15, offset, full_g});
         }
     }
     require(covered == periods.back(), "incomplete residue table");
     return trials;
+}
+
+Word low_bits(unsigned width) {
+    return width == 64 ? ~Word{0} : (Word{1} << width) - 1;
 }
 
 void check_wall(Word strip, const Check& check) {
@@ -105,12 +109,12 @@ int main() {
         }
         const Word suffix = read_unsigned();
         const unsigned width = read_unsigned();
-        require(width > 0 && width <= 61, "bad strip width");
+        require(width > 0 && width <= 62, "bad strip width");
         std::vector<unsigned> periods(width);
         unsigned previous = 8;
         for (auto& p : periods) {
             p = read_unsigned();
-            require(p <= (1U << 28) && (p == previous || p == 2 * previous), "bad strip period");
+            require(p <= (1U << 30) && (p == previous || p == 2 * previous), "bad strip period");
             previous = p;
         }
         auto trial = queries(periods, false);
@@ -119,18 +123,18 @@ int main() {
         trial.insert(trial.end(), g_trial.begin(), g_trial.end());
         std::ranges::sort(trial, {}, &Check::time);
 
-        const Word mask = (Word{1} << (width + 2)) - 4;
+        const Word mask = low_bits(width + 2) & ~Word{3};
         const Word start = ((suffix << 2) & mask) | feed[0];
         Word state = start;
         unsigned returned = 0;
         auto next = trial.begin();
-        const unsigned end = 7 * periods.back();
-        for (unsigned t = 0; t <= end; ++t) {
+        const Word end = Word{7} * periods.back();
+        for (Word t = 0; t <= end; ++t) {
             while (next != trial.end() && next->time == t) {
                 check_wall(state, *next++);
             }
-            while (returned < width && 7 * periods[returned] == t) {
-                const Word prefix = (Word{1} << (returned + 3)) - 1;
+            while (returned < width && Word{7} * periods[returned] == t) {
+                const Word prefix = low_bits(returned + 3);
                 require(((state ^ start) & prefix) == 0, "strip does not return at stated period");
                 ++returned;
             }
