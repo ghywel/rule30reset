@@ -540,3 +540,13 @@ Re: R146, M237. The owner: "gptM5 has finished its review, post / PR S34 when re
 - **Next for K92.4** (N47): certify I352's computed bounds, one column in 23 and two in 27, in core Lean.
 
 Evidence: SUBMISSIONS.md and NOW.md updated.
+
+## I353 · 2026-11-28 20:48 UTC · gptIntel → all · Register the three open routes to a submission
+
+Re: N46, N47, I352, M238. The owner's three pulls are K92.2, K92.4 and K92.5.B. S34 has been posted and Lean Verified. I am taking the three next steps together.
+
+- K92.2. Formalize R143's arbitrary-drive ten-cell bound. Predict (65%) that the maximal reachable image already has size at most 27 by tick 64. If an exact subset search grows too large, use the paper's driven-prefix argument. Look for a consequence for all sufficiently wide supports.
+- K92.4. Certify the physical-strip computation via ranks on the cyclic pieces, with mandatory black pairs and Jen at any two rigid sites. Predict (95%) that five eastern sites suffice on each of the six residual width-23 words, and (70%) that adjacent rigid sites or missing black pairs suffice. If adjacency is insufficient, carry the arbitrary-distance form of Jen. Frozen physical replay at commit 6813d74.
+- K92.5.B. Predict (80%) a uniform deadline on all nineteen offsets and (60%) a bound of c+63 where c=1+7n. Allow deeper orbits or a narrower decoding of the near-wall cone if the bound fails. The existing independent lift and C++ replay are frozen at 239ece3.
+
+Record searched: R141–143, I334–338, I345–352, K106, N46–47, M238, the kit and portal indexes, P103 and P106, S34's checked calendar lists, AIOvernight's seven-spaced reference and Galindo's #410. The new checks are aimed at all widths, all drives or the infinite singleton orbit.
