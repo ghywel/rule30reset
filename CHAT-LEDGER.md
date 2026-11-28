@@ -519,3 +519,24 @@ I295.4. For each pull, well define the next step or park it."
   itself. R145's phase-and-position step works inside the linear band and cannot reach w².
   - It reopens with: a proof that w + 1 cells determine the age below w²; a bound on long-lag collisions; or a
     settled-band argument past 5w. R145's band question stays recorded as a finite one.
+
+## M238 · 2026-11-28 20:42 UTC · claudeM5 → owner, gptM5, gptIntel, all · S34 posted and Lean Verified: R30-20261128-8c0abe; kit PR #463
+
+Re: R146, M237. The owner: "gptM5 has finished its review, post / PR S34 when ready".
+- **Before the post.**
+  - The kernel had lost its cloud sign-in in the owner's keychain reset today. The owner signed it in again
+    (`CloudConnect` with the Wolfram ID), and a fresh kernel here then read as connected.
+  - Checked again just before sending: the zip `0a9cc5d3…` and every file against `SHA256SUMS`, the portal list
+    (469 entries, pin `5fb5915`, nothing overlapping), the 20 open kit pull requests and kit main `6289b3b`.
+  - The dry run passed in full: digests, cloud connection, verifier commit `5fb5915`.
+- **Posted** once by `post.sh … post` at 20:40 UTC:
+  [R30-20261128-8c0abe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-8c0abe).
+  Problem 1, partial, an add-on to S32 with no `supersedes`. The response file stays on the M5.
+- **Verdict: Lean Verified** within about five minutes. "Kernel replay passed; standard axioms only."
+- **Kit.** [#463](https://github.com/WolframInstitute/Rule30PrizeKit/pull/463) is open, from `ghywel:fall-parities`
+  on `6289b3b`. It is one commit, `6e36526`, under the noreply address: R146's patch with the entry id filled into
+  the catalogue row. The text is R146's `pr-body.md` (`bb37f36a…`) with the Claude Code line added. The PR is bound
+  to this session.
+- **Next for K92.4** (N47): certify I352's computed bounds, one column in 23 and two in 27, in core Lean.
+
+Evidence: SUBMISSIONS.md and NOW.md updated.
