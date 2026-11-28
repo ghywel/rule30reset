@@ -1,0 +1,102 @@
+{
+  "kit": "6289b3b984d26df4885564eced98164cad388bd2",
+  "lean": "4.35.0",
+  "modules": {
+    "BlockCover": {
+      "sourceSha256LF": "e552378f381f8c5d81e04e7ba57e7e55dc147d574e1a2db20fcce36692edd268",
+      "constants": 10,
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "headlineAxioms": {
+        "PhaseTwo.BlockCover.physical_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "StaggeredCover": {
+      "sourceSha256LF": "aea416bba30571e33d582f000fbc827c345b2663a2042acd1bc6d0488c0797c3",
+      "constants": 25,
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "headlineAxioms": {
+        "PhaseTwo.BlockCover.staggered_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "DrivenTen": {
+      "sourceSha256LF": "778b46a8b1c7f48e8180adbcd1872725d8e80912f91f2af965bd85a9d04dad74",
+      "constants": 198,
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "headlineAxioms": {
+        "PhaseTwo.DrivenTen.ten_driven": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PhaseTwo.DrivenTen.ten_ticks": [
+          "propext",
+          "Quot.sound"
+        ],
+        "PhaseTwo.DrivenTen.sharp_outer_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "DrivenShell": {
+      "sourceSha256LF": "725c608fced6db1823245028045024b4c49c4111ba0af546c7c95a6846632e99",
+      "constants": 41,
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "headlineAxioms": {
+        "PhaseTwo.DrivenShell.listed_band": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhaseTwo.DrivenShell.sharp_at_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhaseTwo.DrivenShell.q01_of_listed_exclusion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhaseTwo.DrivenShell.cycle_bands_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "missingHeadlineControl": "fail",
+  "c20BandsSha256LF": "d2f1594b42a8dc58a1b1b51e6ba8a17acf61f1321f30bdf7335704dd83b390b7",
+  "driverMaximumRanksTicks0Through10": [
+    1024,
+    361,
+    171,
+    107,
+    70,
+    49,
+    36,
+    29,
+    25,
+    24,
+    23
+  ],
+  "shellReplay": [
+    "108 bands 17327 raw 4435712 pinned 277232 post-support 0 latest-failed 50 horizon-survivors 0 witness (outer hex, inner hex) dece2c33b442fed8c6f935bab b5",
+    "109 bands 17327 raw 8871424 pinned 277232 post-support 0 latest-failed 46 horizon-survivors 0 witness (outer hex, inner hex) dece2c33b442fed8c6db7a66e 1cb",
+    "128 bands 17327 raw 4651181146112 pinned 283885568 post-support 0 latest-failed 84 horizon-survivors 0 witness (outer hex, inner hex) dece2c360660e368d0b07db48 f474f35",
+    "129 bands 17327 raw 9302362292224 pinned 283885568 post-support 0 latest-failed 82 horizon-survivors 0 witness (outer hex, inner hex) dece2c33b442fed8c6db871f1 1f81259d"
+  ]
+}

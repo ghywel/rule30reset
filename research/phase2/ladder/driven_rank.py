@@ -1,4 +1,4 @@
-"""Exact largest image after each tick for a block with two free common drivers."""
+"""Largest image until all two-driver branches fit under a chosen threshold."""
 
 import argparse
 
@@ -24,16 +24,20 @@ def classify(width, threshold):
     size = 1 << width
     tables = maps(width)
     current = [frozenset(range(size))]
-    print("tick max_rank maximal_sets_above_threshold", flush=True)
+    print("tick maximum_rank maximal_sets_above_threshold", flush=True)
     tick = 0
     while current:
         print(tick, max(map(len, current)), len(current), flush=True)
         images = {frozenset(table[x] for x in source)
                   for table in tables for source in current}
         tick += 1
-        current = maximal(s for s in images if len(s) > threshold)
+        following = maximal(s for s in images if len(s) > threshold)
+        if set(following) == set(current):
+            print("fixed family above threshold at tick", tick, flush=True)
+            return
+        current = following
         if not current:
-            print(tick, max(map(len, images)), 0, flush=True)
+            print(tick, f"at most {threshold}", 0, flush=True)
 
 
 if __name__ == "__main__":
