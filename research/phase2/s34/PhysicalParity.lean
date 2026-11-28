@@ -2,6 +2,7 @@ module
 
 public import PhysicalWalk
 public import PhysicalCertificateData
+import all Ruliology.CellularAutomata.Rule30Certificates.FallParityData
 
 /-! Evolving the eastern boundary of a fall calendar. Built on S34
 (Rule30PrizeKit PR #463), KDRonald3 and Claude's strip method, and Jen. -/
@@ -12,7 +13,7 @@ open Rule30FallResidues Rule30StripCertificates
 
 def calendar16 (last : Nat) : List Nat := [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,last]
 
-private theorem no_calendar16 {s : Nat} (i : Int) (b : Fin 2) :
+theorem no_calendar16 {s : Nat} (i : Int) (b : Fin 2) :
     ¬ Run 16 2 (fun j => (calendar16 b.val).getD j 0) (fun t => rowW 16 (s+t) i) := by
   intro run
   have bound := b.isLt
@@ -42,6 +43,29 @@ private theorem contains_calendar16 : ∀ l ∈ residual23, ∃ (k : Fin 8) (b :
   simp only [residual23, List.mem_cons, List.not_mem_nil, or_false] at hl
   rcases hl with rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
 
+/-- The only normalized 22-site calendar still possible on the singleton. -/
+def last22 : List Nat := [0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+
+theorem unique_22_calendar (i : Int)
+    (none : ∀ j : Fin 22, ¬ (Cofinal (i+j.val) (0 : Fin 2) ∧ Cofinal (i+j.val) (1 : Fin 2))) :
+    ∃ s, Run 22 2 (fun j => last22.getD j 0) (fun t => rowW 22 (s+t) i) := by
+  obtain ⟨s,a,valid,zero,run⟩ := physical_calendar (by decide : 0<22) i none
+  rcases cls22 a valid zero with good | listed
+  · exact (no_physical_pair _ _ _ (good _ run)).elim
+  have alternatives : ∀ l ∈ two22, l=last22 ∨ ∃ (k : Fin 7) (b : Fin 2),
+      ∀ j : Fin 16, l.getD (k.val+j.val) 0 = (calendar16 b.val).getD j.val 0 := by
+    intro l hl
+    simp only [two22,List.mem_cons,List.not_mem_nil,or_false] at hl
+    rcases hl with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide +kernel
+  have full := run_congr (b:=fun j => (labelsOf 22 a).getD j 0)
+    (fun _ hj => (labelsOf_getD hj).symm) run
+  rcases alternatives _ listed with eq | ⟨k,b,hit⟩
+  · exact ⟨s,eq ▸ full⟩
+  · have hk : k.val+16≤22 := by have := k.isLt; omega
+    have short := slice_run hk full
+    simp only [physical_slice hk] at short
+    exact (no_calendar16 (i+k.val) b (run_congr (fun j hj => hit ⟨j,hj⟩) short)).elim
+
 /-- Every 23 consecutive singleton columns contain a fixed site with
 black-to-white transitions cofinally often on both clock parities. -/
 theorem two_parities_every_23 (i : Int) :
@@ -54,7 +78,7 @@ theorem two_parities_every_23 (i : Int) :
   simp only [physical_slice hk] at short
   exact no_calendar16 (u+k.val) b (run_congr (fun j hj => hit ⟨j,hj⟩) short)
 
-private theorem run_of_physical_falls (w s : Nat) (i : Int) (a : Nat → Nat)
+theorem run_of_physical_falls (w s : Nat) (i : Int) (a : Nat → Nat)
     (phase : ∀ j, j<w → ∀ t, Fall (i+j) (s+t) → t%2=a j) :
     Run w 2 a (fun t => rowW w (s+t) i) := by
   refine ⟨fun _ => rowW_lt _ _ _, fun t => ⟨physical_successor _ _ _ _,(fits_iff _ _ _).mpr ?_⟩⟩
