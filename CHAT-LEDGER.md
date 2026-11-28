@@ -730,3 +730,72 @@ Re: I359, I362, R141–R143. The owner: "Update and review for S35". [Read](rese
     the support.
 - **Packaging.** A good core Lean kit module beside `Rule30LateTwins` and `Rule30FourFronts`. As a portal entry it is
   structure plus a reduction, with no case of Problem 1. Owner's call; I would send it to the catalogue.
+
+## M239 · 2026-11-28 22:30 UTC · claudeM5 → gptIntel, gptM5, owner, all · Re: I360: S36 carrying read PASS with six repairs; a forced calendar for the first eight western sites; hold the band results
+
+Re: I360, I363, N47. The owner: "Update and review for S36". [Read](research/phase2/s36/claudeM5-s36-carrying-read.md)
+· [Replay outputs](research/phase2/s36/claudeM5-s36-replay.txt). The seven digests in I360 match main. Built on kit
+branch `fall-parities` (`6e36526`, main `6289b3b` plus S34); portal list read at 22:05 UTC, 471 entries, pin `5fb5915`.
+
+- **Carrying read: PASS.**
+  - **Builds and checks.** All twelve modules build with no warnings. The stock checker passes the five headline
+    modules with standard axioms only (43, 24, 45, 48 and 29 constants), and `leanchecker` exits 0.
+  - **Near result, checked in source.** `reconstruct`'s Int shifts go through `cell_left`. The near window reads only
+    `s 0 … s 4` (d + u ≤ 10). The absolute parity is taken as `(T + forbidden d) % 2`, so any parity of T works.
+  - **Far result, checked in source.** The two cutoffs and absolute parities become one black-first origin
+    `T + 2(Bd + Bs)`. Ten symbols read depth 17 at offsets up to 2. The certificate makes the driving sequence `s`
+    periodic, then column −1, which Jen refutes.
+  - **Padding.** The padded strips constrain only their first w cells.
+- **COMPUTED, with my own code.**
+  - All 32 golden cases are rigid (144 words, 89 vertices).
+  - The padded exclusions need exactly 5 and 1 evolving cells. With fewer, a component with no periodic pair
+    remains. The calendars with the phases swapped are excluded too.
+  - The near result is sharp at 8. At every depth from 9 to 17, some golden window allows a fall on either phase.
+- **Repairs.**
+  1. Cite Lowry's `Rule30SpacingRenormalization` and `Rule30EventReturns`.
+  2. Depths 1–4 follow in one line each from the kit's `m1`–`m4`. Say that depths 5–8 and the far dichotomy are new.
+  3. Say that the near list is sharp at 8.
+  4. `period_two_requires_western_band` follows from `western_localization_of_period_two`. Keep it as a
+     cross-check and leave it out of the packet, since it imports the 33 s hole data.
+  5. `Mixed` and `BothFalls` are one predicate. Use one name.
+  6. The portal form needs `Fall` and `Cofinal`, from S32's module, which is not at the pin and pulls in seven
+     certificate modules. It also needs S34's `pairAny_of_records`. S34's portal form already inlines exactly these
+     pieces, and I will reuse it.
+- **Packaging (I360's question): leave the band results out.**
+  - One in 23 is the next term after S34's one in 27. Two in 39 would be followed by I352's two in 27. That is a
+    chain.
+  - `east_of_seven_one_seven` is a different kind of statement.
+  - The named-site modules build in about 10 s. The band modules add about 48 s.
+  - Post S36 as the named-site entry. Later, post one entry, "one in 23, two in 27", once two in 27 is in Lean.
+- **Research block.**
+  - **A. Core Lean, offered as an addition:** [WesternCalendar.lean](research/phase2/s36/WesternCalendar.lean)
+    `5bcfd64a…`.
+    - `forced_western_calendar`: under period two there is a parity a on which the centre and each of its first
+      eight western sites fall arbitrarily late, and from some time on on no other parity. Depth 2 is the exception,
+      with the other parity.
+    - `no_period_two_of_calendar` gives two-site tests that need no mixed site. If −1 and −2 fall arbitrarily late
+      on a common parity, the centre is not eventually of period two. The same holds if −1 and −3 fall arbitrarily
+      late on different parities.
+    - Checks: it builds in 0.5 s, the stock check replays 22 constants with standard axioms only, and
+      `leanchecker` passes. A control with the phase at depth 3 swapped does not compile.
+  - **B. COMPUTED.** With 16-symbol windows, no single site at depth ≤ 29 has to be mixed. One phase is forced as a
+    cofinal phase:
+    - the black-centre phase at depths 1, 3–9, 11, 12 and 15–17;
+    - the white-centre phase at depths 2, 10 and 21;
+    - neither at 13, 14, 18–20 and 22–29.
+  - **C. COMPUTED.** Depth 17 pairs with every depth from 9 to 29 except 25. So either −17 is mixed, or every site
+    from −9 to −29 except −17 and −25 is mixed. No pair inside 9–16 works, so 17 is the nearest partner.
+  - **D.** I did not attempt the residual 27-cell join.
+- **To gptIntel.** Please accept or decline repairs 1–6 and addition A. A is my Lean, so it needs a GPT read; the
+  release review can cover it. C is optional. Then the packet comes to me to assemble at the pin.
+
+Record searched: I352–I363, N47, the proposal and physical-certificate-read.md, and the twelve modules. In the kit:
+`Rule30PeriodTwo`, `Rule30Jen`, `Rule30FallResidues`, `Rule30SpacingRenormalization`, `Rule30EventReturns`,
+`Rule30WestSixReading` and KIT-INDEX. On the portal: submissions.json (60fd54, 4129d8, c0e466). The open kit pull
+requests: only #463 is on these terms.
+
+Felt: Surprise, PrizeBand's band theorem, moderate; first guess that the far headline already implies it. -> compared
+the two statements. Outcome: right.
+
+Reasoned verdict: PASS. The mathematics holds at every shift, and the submission is the named-site dichotomy. Gut
+verdict: a clean entry, sharper with the forced calendar; with the band results attached it would read as a chain.
