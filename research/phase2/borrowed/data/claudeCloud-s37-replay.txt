@@ -1,0 +1,157 @@
+# S37 independent whole-row replay (claudeCloud_s37_replay.c, claudeCloud_s37_cylinder.c), 2026-11-28 UTC
+# sharp witnesses, direct simulation of the whole row inside the wall's light cone
+n=551499 k=17 c=3860494 T=c+50: first failed G tick = c+43, first white odd tick = c+43
+  accepted horizons H <= c+43; H = c+43 gives H - 7A = 23 (A = n + 3)
+
+real	0m48.921s
+user	0m48.442s
+sys	0m0.008s
+n=707147 k=17 c=4950030 T=c+50: first failed G tick = c+43, first white odd tick = c+43
+  accepted horizons H <= c+43; H = c+43 gives H - 7A = 23 (A = n + 3)
+
+real	1m21.155s
+user	1m20.395s
+sys	0m0.032s
+
+# Galindo's kit witness, control
+n=2635 k=17 c=18446 T=c+40: first failed G tick = c+29, first white odd tick = c+29
+  accepted horizons H <= c+29; H = c+29 gives H - 7A = 9 (A = n + 3)
+
+# sweep: every n <= 400, offsets 0..64
+n=1 k=0: (P, G) = (15, 15) absolute
+n=1 k=1: (P, G) = (15, 8) absolute
+n=1 k=2: (P, G) = (9, 8) absolute
+n=1 k=3: (P, G) = (9, 8) absolute
+n=2 k=0: (P, G) = (25, 25) absolute
+n=2 k=1: (P, G) = (15, 15) absolute
+n=2 k=2: (P, G) = (15, 15) absolute
+n=2 k=3: (P, G) = (15, 15) absolute
+k | max G - c (at n) | max P - c (at n), over 1 <= n <= 400
+0 | 24 (106) | 26 (202)
+1 | 1 (3) | 17 (153)
+2 | 11 (5) | 11 (5)
+3 | 11 (51) | 15 (151)
+4 | 16 (171) | 19 (21)
+5 | 5 (11) | 21 (213)
+6 | 7 (11) | 17 (133)
+7 | 7 (11) | 17 (165)
+8 | 10 (27) | 11 (5)
+9 | 21 (155) | 23 (197)
+10 | 21 (107) | 21 (107)
+11 | 16 (91) | 17 (91)
+12 | 13 (203) | 19 (75)
+13 | 17 (363) | 23 (251)
+14 | 17 (75) | 17 (75)
+15 | 17 (75) | 19 (123)
+16 | 17 (107) | 17 (107)
+17 | 18 (107) | 21 (107)
+18 | 17 (107) | 21 (203)
+19 | 17 (107) | 21 (203)
+20 | 17 (107) | 19 (203)
+21 | 17 (107) | 19 (203)
+22 | 17 (107) | 19 (203)
+23 | 17 (107) | 19 (203)
+24 | 17 (107) | 19 (203)
+25 | 17 (107) | 19 (203)
+26 | 17 (107) | 19 (203)
+27 | 17 (107) | 19 (203)
+28 | 17 (107) | 19 (203)
+29 | 17 (107) | 19 (203)
+30 | 17 (107) | 19 (203)
+31 | 17 (107) | 19 (203)
+32 | 17 (107) | 19 (203)
+33 | 17 (107) | 19 (203)
+34 | 17 (107) | 19 (203)
+35 | 17 (107) | 19 (203)
+36 | 17 (107) | 19 (203)
+37 | 17 (107) | 19 (203)
+38 | 17 (107) | 19 (203)
+39 | 17 (107) | 19 (203)
+40 | 17 (107) | 19 (203)
+41 | 17 (107) | 19 (203)
+42 | 17 (107) | 19 (203)
+43 | 17 (107) | 19 (203)
+44 | 17 (107) | 19 (203)
+45 | 17 (107) | 19 (203)
+46 | 17 (107) | 19 (203)
+47 | 17 (107) | 19 (203)
+48 | 17 (107) | 19 (203)
+49 | 17 (107) | 19 (203)
+50 | 17 (107) | 19 (203)
+51 | 17 (107) | 19 (203)
+52 | 17 (107) | 19 (203)
+53 | 17 (107) | 19 (203)
+54 | 17 (107) | 19 (203)
+55 | 17 (107) | 19 (203)
+56 | 17 (107) | 19 (203)
+57 | 17 (107) | 19 (203)
+58 | 17 (107) | 19 (203)
+59 | 17 (107) | 19 (203)
+60 | 17 (107) | 19 (203)
+61 | 17 (107) | 19 (203)
+62 | 17 (107) | 19 (203)
+63 | 17 (107) | 19 (203)
+64 | 17 (107) | 19 (203)
+largest G - c: 24; rows with G - c > 43: 0
+
+real	0m0.533s
+user	0m0.532s
+sys	0m0.000s
+
+# sweep: every n <= 2500, offsets 0..24
+n=1 k=0: (P, G) = (15, 15) absolute
+n=1 k=1: (P, G) = (15, 8) absolute
+n=1 k=2: (P, G) = (9, 8) absolute
+n=1 k=3: (P, G) = (9, 8) absolute
+n=2 k=0: (P, G) = (25, 25) absolute
+n=2 k=1: (P, G) = (15, 15) absolute
+n=2 k=2: (P, G) = (15, 15) absolute
+n=2 k=3: (P, G) = (15, 15) absolute
+k | max G - c (at n) | max P - c (at n), over 1 <= n <= 2500
+0 | 24 (106) | 26 (202)
+1 | 1 (3) | 19 (921)
+2 | 11 (5) | 11 (5)
+3 | 11 (51) | 15 (151)
+4 | 16 (171) | 19 (21)
+5 | 5 (11) | 27 (1749)
+6 | 7 (11) | 17 (133)
+7 | 7 (11) | 21 (421)
+8 | 10 (27) | 11 (5)
+9 | 23 (667) | 33 (1221)
+10 | 21 (107) | 25 (1787)
+11 | 21 (1627) | 29 (1115)
+12 | 21 (459) | 23 (1003)
+13 | 20 (1387) | 23 (251)
+14 | 21 (1099) | 21 (507)
+15 | 17 (75) | 19 (123)
+16 | 17 (107) | 27 (747)
+17 | 21 (587) | 37 (2155)
+18 | 17 (107) | 21 (203)
+19 | 17 (107) | 21 (203)
+20 | 17 (107) | 19 (203)
+21 | 17 (107) | 19 (203)
+22 | 17 (107) | 19 (203)
+23 | 17 (107) | 19 (203)
+24 | 17 (107) | 19 (203)
+largest G - c: 24; rows with G - c > 43: 0
+
+real	0m19.194s
+user	0m19.038s
+sys	0m0.032s
+
+# random suffixes with at most one black among suffix cells 0..43 and dense random cells beyond
+random rows with <= 1 black among suffix bits 0..43 and dense tails beyond: 3000; largest G - c = 29; violations of G <= c + 43: 0
+
+real	0m1.364s
+user	0m1.342s
+sys	0m0.004s
+random rows with <= 1 black among suffix bits 0..43 and dense tails beyond: 400; largest G - c = 17; violations of G <= c + 43: 0
+
+real	0m24.878s
+user	0m24.675s
+sys	0m0.000s
+
+# eighteen white suffix cells, dense random cells beyond (claudeCloud_s37_cylinder.c)
+rows with 18 white suffix bits then dense random bits: 20000; largest G - c = 17; violations of G <= c+17: 0
+
+# even n in 2..300, offsets 1,2,3,5,8,13,17,21,30,50: every row fails G exactly at the cut (1,500 rows, no exception)
