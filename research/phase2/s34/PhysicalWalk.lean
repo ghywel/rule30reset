@@ -94,7 +94,7 @@ theorem physical_calendar {w : Nat} (hw : 0<w) (i : Int)
   change (s+t)%2 = (p ⟨j,hj⟩).val at absPhase
   rw [permit_bit, decide_eq_true_eq]
   refine ⟨hj,?_⟩
-  simp only [a,dif_pos hj]
+  simp only [a,dite_eq_left hj]
   apply Eq.symm
   apply (rotate_add_iff hq (p ⟨j,hj⟩).isLt (Nat.mod_lt t (by decide))).mp
   dsimp [s] at absPhase
