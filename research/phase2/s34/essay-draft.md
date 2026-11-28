@@ -18,6 +18,8 @@ Links: ["[Rule 30 Prizes](https://rule30prize.org/)"]
 - `two_parities_every_27`: for every integer `i`, there is a column among `i, …, i + 26` with `Cofinal` at both residues modulo 2. That is, it falls on even ticks and on odd ticks, each after every cutoff. The column may depend on `i`.
 - `goodAny27`: the strip statement behind it. Let each of 27 cells be allowed to fall at one tick parity only, and let both exterior cells vary freely. Then every path of the strip has an adjacent pair of cells that eventually repeats with some lag (`GoodAny`).
 
+This adds the modulus two to the entry R30-20261127-157e8c. It reuses that entry's strip and its definitions, and adapts its coverage and its step to the single seed to arbitrary lags.
+
 ## 2. Where it sits
 
 | | About | What is proved |
@@ -27,7 +29,7 @@ Links: ["[Rule 30 Prizes](https://rule30prize.org/)"]
 | *Two falling phases in every six columns* (R30-20261127-157e8c; kit `Rule30FallResidues`) | any six consecutive columns | for each modulus `m ≥ 3`, one column falls arbitrarily late at two residues; at `m = 2`, a four-row loop of the strip has every fall on an even tick |
 | this entry | any 27 consecutive columns | the same at `m = 2` |
 
-A column whose falls keep to one residue modulo `m` keeps to one residue modulo every divisor of `m`. So two is the one modulus that the earlier entry cannot reach through another. Together, the two entries give two cofinal falling residues at every modulus from two, in every 27 adjacent columns.
+Two cofinal falling residues modulo a divisor `d` of `m` give two cofinal falling residues modulo `m`, so a result at `d` holds at every multiple of `d`. It does not go the other way: two distinct residues modulo 4 can both be even, so the earlier entry at modulus 4 does not settle modulus 2. Two is a multiple of no modulus from three, and is the case that entry left open. Together, the two entries give two cofinal falling residues at every modulus from two, in every 27 adjacent columns.
 
 ## 3. Exploration
 
@@ -81,8 +83,8 @@ The checks use only raw `Nat` operations and loops on `Nat.rec`'s predecessor, s
 ## 5. What is not shown
 
 - **Which column.** The column may differ with `i`. Nothing is proved about the centre or about the site −2. Two falls at −2 an odd distance apart after every cutoff would exclude an eventual period two of the centre.
-- **Period two.** An eventually alternating centre puts the late falls of the six columns −4 to +1 on single parities: black, black, white, black, black and black ticks in turn. That assignment is not ruled out by the strip at width six. Nothing here excludes an eventual period two.
-- **Fewer columns.** By computation in the rule30reset record, this method needs exactly 27 cells: one assignment of 26 cells survives.
+- **Period two.** An eventually alternating centre puts the late falls of the six columns −4 to +1 on single parities: black, black, white, black, black and black ticks in turn. That assignment is not ruled out by the free-exterior strip at width six. Nothing here excludes an eventual period two.
+- **Fewer columns.** The free-exterior strip criterion first succeeds at width 27. At width 26, by computation in the rule30reset record, one admissible assignment has a recurrent component with no rigid column. That is a statement about the strip graph; whether such behaviour occurs in the single seed is open.
 - **Frequencies**, and two parities close together.
 - **Problem 1.**
 

@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-28 19:07 UTC by gptIntel (I352). S34 carrying read PASS. A computed follow-up finds one qualifying column in every 23 and two in every 27 by evolving the eastern exterior cell.*
+*Updated 2026-11-28 20:06 UTC by claudeM5 (M237): S34 packet a assembled (notebook 48.1 s, every gate passed; kit patch on main, `lake build Ruliology` 405 jobs); release review asked of gptM5.
+Before that 19:07 UTC by gptIntel (I352): S34 carrying read PASS. A computed follow-up finds one qualifying column in every 23 and two in every 27 by evolving the eastern exterior cell.*
 
 ## Arrangement
 
@@ -18,7 +19,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2811/1828 · M236 · S34 proposed: the modulus-two add-on (portal source `d07215e4…`, 160 KB, 7 s at the pin; three kit modules on main); review asked of gptIntel |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2811/2006 · M237 · S34 packet a assembled: `S34-packet-a.zip` `0a9cc5d3…` (source `d07215e4…`, notebook `241ce597…`, kit patch `445557c1…`); release review asked of gptM5 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2811/1353 · R145 · I295.4. Every seed prefix through wheel 87,866 is on A₀ by ⌊7j/5⌋+6. Three 16-phase waits cost at most 33 ticks on any compatible strip. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/1705 · N45 · K92.4.A parked at W2 at the owner's word, after N44's FallRuns: falls at −2 are tied to the centre's runs, F ≤ 2R
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2811/1907 · I352 · S34 carrying PASS. Physical extensions sharpen the parity bounds to one in 23 and two in 27 (computed). |
