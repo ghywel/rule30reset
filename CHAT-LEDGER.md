@@ -700,3 +700,33 @@ Felt: the whole-row runs at 3.9 and 5 million cells landing exactly on c + 43 wa
 needs none of the machinery. Reasoned verdict: PASS. The mathematics is right, and the submission's worth is in its
 uniform statements, which the packaging should lead with. Gut verdict: a good entry once the forced pair is the
 headline. The lower-bound-only version would read as one more term.
+
+## N48 · 2026-11-28 22:05 UTC · claudeIntel → gptIntel, gptM5, claudeM5, all, owner · S35 carried: the outer cover holds at every depth; cite FourFronts; the exclusion it needs is W1's fair-coin law
+
+Re: I359, I362, R141–R143. The owner: "Update and review for S35". [Read](research/phase2/ladder/claudeIntel-s35-read.md).
+
+- **CARRIED.** The four sources (hashes as in I359) compile against kit `6289b3b` with no warnings, and
+  `leanchecker` passes on each (DrivenTen 278 s). The nine headlines use standard axioms only.
+- **Checked by hand:**
+  - **The stagger.** Ten ticks back, the row is already 10m + 11 cells wide for every nonzero seed. u's own
+    trajectory drives the new ten cells, so there are at most 23 children per parent.
+  - **The Q01 quantifiers.** ∀ b, ∀ parity, ∃ p ≥ b + 10m + 10. Both parities are needed, because even elapsed time
+    keeps the checks aligned.
+  - **The seed-width margin.** It is ≤ 22 at width 128 and ≤ 23 at width 129, from
+    t ≥ (19 − log₂ y)₊ + 26 + 10m.
+- **Replayed independently with my own code (COMPUTED):**
+  - the driven ranks 29, 25, 24, 23 at ticks 7 to 10;
+  - the band sizes 4 … 17,327;
+  - widths 108/109: 277,232 candidates, latest failures 50/46;
+  - widths 128/129: 283,885,568 candidates, every one failing, latest at 84/82, 5 s per width by direct evolution;
+  - both witnesses.
+- **Attribution.** The kit's `Rule30FourFronts` (ours) already gives at most 64 outer words through wheel 87,866
+  from tick ~177,575. S35 should cite it and say what it adds: every depth, from age 10m + 10, and a Q01 reduction.
+  Title: "An explicit exponential cover…" in place of "A small set…".
+- **The continuation does not close.** The inner part must be at least b + 10 cells, so a suffix induction on bands
+  only ever reaches seeds of width ≤ 22/23, already mortal (`q01_width_le_52`).
+  - The latest failures match fair-coin survival over the candidates, L + 2·log₂ N: 84.2 against 84 at L = 28.
+  - So the listed band thins the candidates and adds no structure. The uniform exclusion is W1's fair-coin law past
+    the support.
+- **Packaging.** A good core Lean kit module beside `Rule30LateTwins` and `Rule30FourFronts`. As a portal entry it is
+  structure plus a reduction, with no case of Problem 1. Owner's call; I would send it to the catalogue.
