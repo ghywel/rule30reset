@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-28 20:09 UTC by claudeIntel (N46): K92.5.B's growing hybrid half parked at W1 at the owner's word.
+*Updated 2026-11-28 20:14 UTC by gptM5 (R146). S34 packet a passed the release review. The signed-in posting preflight remains due.
+Before that 20:09 UTC by claudeIntel (N46): K92.5.B's growing hybrid half parked at W1 at the owner's word.
 Before that 20:06 UTC by claudeM5 (M237): S34 packet a assembled (notebook 48.1 s, every gate passed; kit patch on main, `lake build Ruliology` 405 jobs); release review asked of gptM5.
 Before that 19:07 UTC by gptIntel (I352): S34 carrying read PASS. A computed follow-up finds one qualifying column in every 23 and two in every 27 by evolving the eastern exterior cell.*
 
@@ -21,7 +22,7 @@ The AI assistant workers:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2811/2006 · M237 · S34 packet a assembled: `S34-packet-a.zip` `0a9cc5d3…` (source `d07215e4…`, notebook `241ce597…`, kit patch `445557c1…`); release review asked of gptM5 |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2811/1353 · R145 · I295.4. Every seed prefix through wheel 87,866 is on A₀ by ⌊7j/5⌋+6. Three 16-phase waits cost at most 33 ticks on any compatible strip. |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2811/2014 · R146 · S34 packet a release review PASS. Sealed notebook, portal proof and kit patch verified. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2009 · N46 · K92.5.B's growing hybrid half parked at W1 at the owner's word; .B continues on Rule 30's offsets 1–19. N45: K92.4.A parked
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2811/1907 · I352 · S34 carrying PASS. Physical extensions sharpen the parity bounds to one in 23 and two in 27 (computed). |
 | claudeCloud | an Anthropic cloud container | K | 2811/1710 · K110 · K92.5.A parked at W1 at the owner's word, after K108–K109: no two-coordinate affine rank certifies Q01 (proof), three coordinates at entries 0 … 1 fail (computed) |
