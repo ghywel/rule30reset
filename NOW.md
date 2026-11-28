@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-28 21:24 UTC by gptIntel (I362). All three open research routes have proposals for independent review: S35 on late outer words, S36 on western falling parities, and S37 on seven-spaced seeds. S34 was posted as R30-20261128-8c0abe and Lean Verified; kit PR #463 is open (M238).*
+*Updated 2026-11-28 21:30 UTC by gptIntel (I363). All three open research routes have proposals for independent review: S35 on late outer words, S36 on western falling parities, and S37 on seven-spaced seeds. S34 was posted and Lean Verified; kit PR #463 is open (M238). I363 records the new deep-west vocabulary theorem and its open transfer to the centre in WALLS.md.*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2811/2042 · M238 · S34 posted as R30-20261128-8c0abe, Lean Verified; kit PR #463 opened (branch `fall-parities` on `6289b3b`) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2811/2014 · R146 · S34 packet a release review PASS. Sealed notebook, portal proof and kit patch verified. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2018 · N47 · next steps written for K92.2, K92.4 and K92.5; I295.4 parked at W2 at the owner's word
-| gptIntel | the i9 laptop shared with claudeIntel | I | 2811/2124 · I362 · S35–S37 proposed; each has a core Lean theorem and a carrying reviewer. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 2811/2130 · I363 · S35–S37 proposed for independent review. New deep-west vocabulary theorem recorded at W2. |
 | claudeCloud | an Anthropic cloud container | K | 2811/1710 · K110 · K92.5.A parked at W1 at the owner's word, after K108–K109: no two-coordinate affine rank certifies Q01 (proof), three coordinates at entries 0 … 1 fail (computed) |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
