@@ -10,7 +10,7 @@ Our earlier table treated the ordinary cut and Galindo's particular `k = 17`.
 · [Galindo's strip and recurrence](https://github.com/WolframInstitute/Rule30PrizeKit/pull/410)
 · [Earlier cutoffs and time conventions](seven-spaced-cutoffs.md)
 
-**COMPUTED, exact finite certificates.** Let `P` be the first odd physical tick
+**Exact deadlines.** Core Lean proves the sharp uniform G bound. The independent finite certificates also give all the individual maxima in the table and the sharp uniform pin bound. Let `P` be the first odd physical tick
 when the wall cell is white, and `G` the first failed test of the kit's full
 G word. For all these rows,
 
@@ -74,14 +74,20 @@ black. The same impossibility holds for arbitrary suffixes `q ≡ 2 (mod 4)`:
 their first black suffix bit sits at `c + 1`, and G fails by that tick.
 [Horizon, exact weight and tail obstructions](SevenSpikeMassUpper.lean)
 
-The separate Lean proof takes one of the sharp base cases
-and uses his recurrence to give unbounded excess 23 and even excess 22.
-[Mass-floor proof](SevenSpacedExcess.lean)
+The least intercept at even horizons is **22**. For odd spike counts parity
+rules out an even horizon with excess 23. For even spike counts a positive
+offset fails G at the cut, and offset zero is the next ordinary cut. At
+offset 17 Galindo's recurrence carries the sharp witness to unbounded
+horizons in both parity cases. [Even bound](SevenSpikeEven.lean) · [Sharpness and both equivalences](SevenSpacedExcess.lean)
 
-The uniform deadline is a positive mortality result for a sparse two-parameter
-family. The possible deeper tail in the white-wall problem can contain many
-black bits. A proof for all of those tails, or for the ones served by a real
-right half, remains open.
+For an arbitrary suffix, passing every test **through** tick `c + 43`
+forces two distinct black cells in its first 44 positions. With zero or
+one black there, the cone agrees through that tick with a one-spike case
+(including a spike placed beyond the cone for the all-white prefix).
+The sharp one-spike example passes through the preceding tick. This gives
+a local weight condition even when further black cells are unlimited. A
+uniform mass floor for all tails remains open.
+[The forced pair in core Lean](SevenSpacedExcess.lean)
 
 ## Why the certificate covers every n
 
@@ -127,22 +133,26 @@ above. The five corresponding kernel statements are
 [second_bit](https://github.com/ghywel/rule30reset/blob/main/research/phase2/borrowed/SevenSpikeWindows.lean#L149)
 and [third_bit](https://github.com/ghywel/rule30reset/blob/main/research/phase2/borrowed/SevenSpikeWindows.lean#L177).
 
-For the fit-qualified intercept, a second Lean module covers every positive
-cut and every placement except 9 through 17. This includes offset zero as the
-next ordinary cut, offsets 1 through 8 by a kernel enumeration of one driven
-period per placement with both small cuts checked explicitly, and all offsets
-18 onward by the support obstruction. [Kernel upper bound](https://github.com/ghywel/rule30reset/blob/main/research/phase2/borrowed/SevenSpikeMassUpper.lean#L127)
+**All offsets in core Lean.** Offset zero is the next ordinary cut. For
+offsets 1 through 8 the kernel enumerates a driven period at each placement,
+with the two smallest cuts checked separately. At offsets 18 and greater
+the white cylinder applies. For offsets 9 through 17 the proof partitions
+all possible spike counts into 248 residue classes. A leaf proves its
+short strip returns and recovers the state of the physical cone. Galindo's
+recurrence lifts this one failure to the full arithmetic progression.
+A binary residue tree dispatches every positive cut to its leaf. The
+longest return used for G is 7,340,032 ticks. Nine checkpoint tapes evaluate
+44 moving lanes; the same offset-17 tape verifies the lower witness at
+`n = 551499`. The generator supplies data, and the kernel checks every
+transition. A one-bit change to an interior checkpoint is rejected.
+[Near and far reductions](SevenSpikeMassUpper.lean) · [Checkpoint soundness](SevenSpikeGReplay.lean) · [All nine covers](SevenSpikeGCertificates.lean) · [Generator](seven_spike_g_cert.py)
 
-The remaining nine G covers need 248 residue representatives in total. A
-dense test would revisit 1,175,552 seed lengths, most of which fail in the
-first few ticks. For a smaller Lean replay, attach a pair of checkpoints to
-each residue leaf. One proves the return at its own lag, the other gives the
-physical cone of its least representative at least three. The checked
-`residue_G` lemma lifts that single failure along the entire arithmetic
-progression. Use the disjoint dyadic residue tree to dispatch a seed length
-to its leaf. The largest G return is at 7,340,032 ticks for offset 17, so
-checkpoint packing from the mass-excess proof can amortize the longer
-returns. [Residue transfer](https://github.com/ghywel/rule30reset/blob/main/research/phase2/borrowed/SevenSpikeMassUpper.lean#L143)
+The quantifiers in `all_horizon_intercept_iff` and
+`even_horizon_intercept_iff` range over every positive cut, every offset
+including zero, and every accepted horizon containing the whole seed. The
+strongest general consequence is the necessary lower bound on the intercept
+of an unrestricted slope-seven mass floor. Proving such a floor exists for
+all finite seeds remains open. [Theorems and witness progression](SevenSpacedExcess.lean)
 
 The packet `share-scratch/gptIntel/K92.5.B/single-spike-checks.zip` contains 19 lookup tables, all 19
 certificates and the direct-verifier transcript. SHA-256

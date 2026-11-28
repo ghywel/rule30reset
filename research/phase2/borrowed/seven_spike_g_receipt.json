@@ -1,0 +1,105 @@
+{
+  "kit": "6289b3b984d26df4885564eced98164cad388bd2",
+  "lean": "4.35.0",
+  "modules": {
+    "SevenSpikeGReplay": {
+      "sourceSha256LF": "aa61816f276226781ac69d13f1412e3bb4b091e97e7c0904a99c4b02959c4666",
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "constants": 105,
+      "headlineAxioms": {
+        "SevenSpikeGReplay.leaf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpikeGReplay.atTime_sound": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SevenSpikeGCertificates": {
+      "sourceSha256LF": "de737d09644a1043460594c1dd88e26ff96e6ebaf94c2fbd0e96dfd5193360ad",
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "constants": 356,
+      "headlineAxioms": {
+        "SevenSpikeGCertificates.all_deadlines": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpikeGCertificates.all_offsets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpikeGCertificates.witness_join": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SevenSpacedExcess": {
+      "sourceSha256LF": "1d7e1b4a1ccd280cfb1a045ab311933a58e7341432a685db0794054d3041f867",
+      "stockChecker": "pass",
+      "leanchecker": "pass",
+      "constants": 35,
+      "headlineAxioms": {
+        "SevenSpacedCutoffs.all_horizon_intercept_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.even_horizon_intercept_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.sharp_first_G": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.arbitrarily_late_excess_23": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.arbitrarily_late_even_excess_22": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.necessary_slope_seven_intercept": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SevenSpacedCutoffs.two_black_bits_of_survival": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "refinedLeavesByOffset9Through17": [
+    23,
+    28,
+    24,
+    33,
+    24,
+    29,
+    23,
+    23,
+    41
+  ],
+  "checkpointSegments": 4096,
+  "maxStripReturnTick": 7340032,
+  "generatorReproducedSource": true,
+  "damagedCheckpoint": "offset 9, bit 3 of checkpoint 5: packedDrive segment equality rejected and dependent wall check rejected",
+  "missingHeadlineControl": "fail"
+}
