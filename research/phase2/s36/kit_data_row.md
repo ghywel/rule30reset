@@ -1,0 +1,1 @@
+| `WesternGoldenRank`, `WesternGoldenData` | `Rule30WesternPeriodTwo` | The graph of nine-symbol golden words read at depths up to 17 and its rank checker (`checkGolden`); then 32 certificates, one for each depth from 9 to 16 and each pair of forbidden falling phases at that depth and at depth 17 |

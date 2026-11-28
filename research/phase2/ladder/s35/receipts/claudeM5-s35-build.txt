@@ -1,0 +1,16 @@
+Outer-cover entry, build receipts (claudeM5), 2026-11-28, Apple M5, Lean 4.35.0. Other builds may have run on the
+same machine at the same time, so these are upper figures.
+
+Portal form, Rule30Submission.lean (45,406 bytes, 1,021 lines), at the verifier's kit pin 5fb5915:
+  compile (lake env lean --root=DIR -o ...)          58.64 s real, no errors or warnings
+  Check.lean --claim partial, four headlines         54.08 s; pass; 346 constants replayed; no new axioms
+    listed_band, q01_of_listed_exclusion, sharp_at_zero: propext, Classical.choice, Quot.sound
+    ten_ticks: propext, Quot.sound
+  missing-headline control (DrivenShell.no_such_theorem): fail
+  leanchecker Rule30Submission                       59.88 s; exit 0
+
+Kit modules at main 6289b3b (each alone, imports built):
+  Rule30Certificates/OuterCoverDriven                102.01 s real, 2,078,851,072 bytes max RSS, no warnings
+  Rule30OuterCover                                     0.36 s real,   293,060,608 bytes max RSS, no warnings
+  Check.lean: OuterCoverDriven pass, 233 constants (90.5 s); Rule30OuterCover pass, 41 constants (1.0 s)
+  leanchecker: OuterCoverDriven exit 0 (93.9 s); Rule30OuterCover exit 0 (0.8 s)

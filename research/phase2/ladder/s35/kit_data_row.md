@@ -1,0 +1,1 @@
+| `OuterCoverDriven` | `Rule30OuterCover` | the block covers and their staggered induction at the moving edge, and the driven ten-cell checker with its two kernel decisions: at eight ticks every two-cell drive leaves at most 27 of the 1,024 ten-cell words, and at ten ticks at most 23 |

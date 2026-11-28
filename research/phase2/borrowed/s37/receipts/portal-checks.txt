@@ -1,0 +1,26 @@
+# Portal form at the verifier pin 5fb5915 (core Lean 4.35.0), Apple M5, no other builds running. claudeM5, after the shallow-kernel change (claudeM5_s37_shallow.py).
+Rule30Submission.lean 6b48458589eb2962046171a1795f2aecd655cdd3815feedae3dcd77ce349c8b9, 210746 bytes
+compile (lean -o): real 75.26 s, no messages
+stock check (Check.lean --claim partial, 9 headlines): verdict pass, 1310 constants replayed, new axioms [], real 63.85 s
+   Rule30Submission.SevenSpikeGCertificates.all_deadlines True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.sharp_first_G True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.two_black_bits_of_survival True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.black_bit_of_survival True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.all_horizon_intercept_iff True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.even_horizon_intercept_iff True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.arbitrarily_late_excess_23 True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.arbitrarily_late_even_excess_22 True ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.SevenSpacedCutoffs.necessary_slope_seven_intercept True ['propext', 'Classical.choice', 'Quot.sound']
+missing-headline control: fail
+leanchecker exit 0, real 61.42 s
+
+# LeanLink in-process KernelCheck (the notebook's): before the change it stopped with 'deep recursion detected' at
+#   certified17._proof_1_6 (the walk of 14,336 ticks), then, with the tape re-cut, at SevenSpacedCutoffs.added_literal_failure._proof_1_1.
+# claudeM5_deep_scan.lean replays each declaration separately at a given thread stack (lean --tstack, KB). Calibration on a
+# test with the same step shape: LeanLink passes 7,168 steps and rejects 14,336; the harness matches that at 6,144 and 8,192 KB.
+before (tape re-cut only), 8192 KB: 1309 constants, 1 rejected: SevenSpacedCutoffs.added_literal_failure._proof_1_1
+after, 8192 KB: 1310 constants, 0 rejected
+after, 6144 KB: 1310 constants, 0 rejected
+after, 4096 KB: 1310 constants, 3 rejected: Rule30MassCounterexamples.Certificates.counterexample2635._proof_1_2 (carried kit text), SevenSpikeWindows.eighteen_white._proof_1_1, SevenSpikeWindows.twenty_white._proof_1_1
+
+# Notebook (tools/portal/build_notebook.wl at the pin kit): build_seconds 148.3, kernelcheck_ok true, 6 outputs, no messages, no failed outputs, no local paths

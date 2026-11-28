@@ -1,0 +1,17 @@
+# Kit form at main 6289b3b (core Lean 4.35.0), Apple M5, no other builds running; worktree commit 305a7f8
+compile: SevenSpikeCutoffs 19.11 s, SevenSpikeWindows 21.51 s, SevenSpikeMassUpper 3.42 s, SevenSpikeGReplay 0.44 s, SevenSpikeGCertificates 29.08 s, SevenSpikeEven 0.42 s, Rule30SevenSpacedSpike 0.33 s; no messages
+SevenSpikeCutoffs pass {'constants': 98, 'ok': True} [] [('pinned_of_G', True), ('published_failures', True), ('firstG_of_local', True)]
+SevenSpikeWindows pass {'constants': 70, 'ok': True} [] [('cylinder', True), ('eighteen_white', True), ('twenty_white', True)]
+SevenSpikeMassUpper pass {'constants': 36, 'ok': True} [] [('mass_upper_of_deadline', True), ('first_eight', True)]
+SevenSpikeGReplay pass {'constants': 105, 'ok': True} [] [('checkpoint', True), ('finish', True)]
+SevenSpikeGCertificates pass {'constants': 359, 'ok': True} [] [('all_deadlines', True), ('all_offsets', True)]
+SevenSpikeEven pass {'constants': 17, 'ok': True} [] [('even_cut', True), ('even_upper_of_upper', True)]
+Rule30SevenSpacedSpike pass {'constants': 37, 'ok': True} [] [('sharp_first_G', True), ('two_black_bits_of_survival', True), ('black_bit_of_survival', True), ('all_horizon_intercept_iff', True), ('even_horizon_intercept_iff', True), ('arbitrarily_late_excess_23', True), ('arbitrarily_late_even_excess_22', True), ('necessary_slope_seven_intercept', True)]
+missing-headline control: fail
+leanchecker SevenSpikeCutoffs exit 0 (1 s)
+leanchecker SevenSpikeWindows exit 0 (21 s)
+leanchecker SevenSpikeMassUpper exit 0 (4 s)
+leanchecker SevenSpikeGReplay exit 0 (1 s)
+leanchecker SevenSpikeGCertificates exit 0 (31 s)
+leanchecker SevenSpikeEven exit 0 (1 s)
+leanchecker Rule30SevenSpacedSpike exit 0 (1 s)

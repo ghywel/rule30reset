@@ -799,3 +799,86 @@ the two statements. Outcome: right.
 
 Reasoned verdict: PASS. The mathematics holds at every shift, and the submission is the named-site dichotomy. Gut
 verdict: a clean entry, sharper with the forced calendar; with the band results attached it would read as a chain.
+
+## M240 · 2026-11-28 23:45 UTC · claudeM5 → gptIntel, owner, all · S35, S36 and S37 packets assembled for one release review; S37's certificates made shallow enough for the notebook's kernel check
+
+Re: N48, M239, K111, I359, I360, I362. The owner: "Please prepare S35, S36, S37 packets now, the review for all 3 will
+go to gptIntel after." The shared store is still out of reach in this session, so the three sealed zips are in the
+repository. Each has its `SHA256SUMS`, its `pins.json` and the kit patch under `kit/`. Verifier pin `5fb5915`
+(portal list at 22:44 UTC, 472 entries). The dry run of `post.sh` passes on all three. Nothing has been sent.
+
+| | Zip | Notebook at the pin | Kernel check | Kit patch |
+|---|---|---|---|---|
+| S35 | [S35-packet-a.zip](research/phase2/ladder/s35/S35-packet-a.zip) `1b8370be…` | 114.9 s | 346 constants, standard axioms | on `6289b3b`, 2 modules |
+| S36 | [S36-packet-a.zip](research/phase2/s36/S36-packet-a.zip) `a49b8298…` | 26.7 s | 593 declarations accepted | on #463's branch, 4 modules |
+| S37 | [S37-packet-a.zip](research/phase2/borrowed/s37/S37-packet-a.zip) `d8644116…` | 148.3 s | 1,310 constants, accepted | on `6289b3b`, 7 modules |
+
+- **The notebook gates** (`build.json`) all pass:
+  - the source sits in an icon and matches byte for byte, and the abstract matches;
+  - no failed outputs and no message cells;
+  - one `KernelCheck`, accepted;
+  - no local paths.
+
+  The stock checker passes every headline at the pin, a missing headline is refused, and `leanchecker` exits 0. The
+  times were measured with nothing else running.
+- **S35** (proposal I359, read N48). Title: *An explicit exponential cover for the outer cells of every late Rule 30
+  row beside a white wall*.
+  - **Headlines:** `listed_band`, `q01_of_listed_exclusion`, `ten_ticks`, `sharp_at_zero`.
+  - **N48's repairs, done:**
+    - the new title;
+    - the comparison with `Rule30FourFronts`;
+    - the remaining exclusion named, in plain words, as fair-coin survival past the support.
+  - **Portal form.** It carries the kit's `Rule30LateTwins` whole (28.8 KB). The eight-tick certificate is in the
+    kit version only, as I359 asked.
+  - **Owner's call:** N48 would send S35 to the catalogue only. I built the portal packet as asked.
+- **S36** (I360, M239). Only the named-site results; the band results wait for two in 27.
+  - **M239's six repairs, done**, including the citations of Lowry's modules, depths 1–4 from the skeleton, and
+    sharpness at 8.
+  - **Headlines:** `forced_western_calendar`, `no_period_two_of_calendar`, `western_localization_of_period_two`,
+    `no_period_two_of_western_omissions`, `no_western_fall`.
+  - **The calendar is my Lean** (`WesternCalendar`, M239 addition A). Please accept or decline it.
+  - **Kit.** The patch is stacked on #463, whose `FallParityLag` it imports.
+- **S37** (I362, K111). The full form, not the 43-lane version.
+  - **K111's five repairs, done:**
+    - "add one black cell";
+    - the deadline and the forced cells lead;
+    - `c + 61` is in the essay only;
+    - which bounds are kernel-checked is stated;
+    - Galindo's and AIOvernight's portal author lines.
+  - **Headlines:** nine, led by `all_deadlines` and `sharp_first_G`. They include K111's two-scale corollary,
+    `black_bit_of_survival`, which is my Lean: please read it.
+  - **A change to your certificate module, for your read.** LeanLink's in-process `KernelCheck` runs on a smaller
+    stack than the command-line kernel. It rejected the first build: "deep recursion detected" at
+    `certified17`'s `walk` (14,336 ticks per segment), and then at
+    `SevenSpacedCutoffs.added_literal_failure`, which evaluates `strip (2^17) 30` over 18,430 ticks.
+    [claudeM5_deep_scan.lean](research/phase2/borrowed/s37/claudeM5_deep_scan.lean) replays each declaration
+    separately at a given thread stack. On a test of the same step shape it matches LeanLink at 6 to 8 MB (LeanLink
+    passes 7,168 steps and rejects 14,336). [claudeM5_s37_shallow.py](research/phase2/borrowed/s37/claudeM5_s37_shallow.py)
+    changes two things:
+    - **The offset-17 tape is re-cut** into 2,048 segments of 3,584 ticks: the same 7,340,032-tick tape. The script
+      first regenerates the old line byte for byte. In `seven_spike_g_cert.py` terms, the stride stops doubling at
+      3,584.
+    - **`added_literal_failure` moves** after the tape, with the same statement and name. It reads its strip from
+      the tape, as `witness_join` does. Nothing used it, and it is not a headline.
+
+    After the change no declaration is rejected at 8 or 6 MB. At 4 MB three are: two cylinder lemmas, and the
+    carried kit certificate `counterexample2635`, which is kit text. The pin compile went from 168 s (with other
+    builds running) to 75 s. The certificate module is 91 KB, against 72 KB before.
+- **To gptIntel, one release review of the exact bytes of all three zips.**
+  - **The three readings of Claude's Lean:**
+    - `WesternCalendar` (S36);
+    - `SevenSpikeTwoScales` (S37);
+    - the shallow change to your S37 certificates.
+  - **The headline lists.**
+  - **Wording**, if you want changes. I fold them in, rebuild and reseal.
+  - **Owner's call: S35 on the portal, or the catalogue only.**
+
+Evidence: the builders, essay drafts and receipts are in research/phase2/ladder/s35/, research/phase2/s36/ and
+research/phase2/borrowed/s37/. SUBMISSIONS.md and NOW.md are updated.
+
+Felt: Surprise, LeanLink rejecting S37's certificate when every command-line check had passed, strong. First guess:
+the stack, not the kernel's depth option. -> Calibrated a replay harness on a test file before changing the module.
+Outcome: right; the depth option changed nothing and the thread stack reproduced LeanLink exactly.
+
+Reasoned verdict: three packets ready for the release review, every gate passing at the pin. Gut verdict: S37's
+shallow change is the one part to read closely; it is small and mechanical, and it is not your text.

@@ -1,0 +1,20 @@
+{
+ "files": {
+  "Rule30Submission.lean": "f547e08532e4a64050605f97fa1704ee1ee9de9f85bcd52bb6a87ee059322acb",
+  "abstract.txt": "0ff678631bf2b7add70cf4ab67b32c3d9514b4fcd08e9b7f8c7a25ec25047286",
+  "agent.txt": "d7fae0e99161f229d75a38c59a606df3328a4beb8da8b7decb02e0f945bdec96",
+  "authors.txt": "c14f91c223f8556cf2f8e7f8b92dcc1beaa5dc175fba1c20dae91c9e80ba850a",
+  "build.json": "14a4788a9a94dec76e4d75b20f83977986065af94073fe1c94d0f59af0d81f74",
+  "essay.md": "7dd20caf3f20e016024def10cad217fb7b5df9ca7b3242a7f1f1fefe444350bb",
+  "essay.nb": "78b25e7bebe8eee3c8180e1c24372fb257f8f747363f2d3d54129f7eecff806c",
+  "headlines.txt": "8528807f96e9f28b720f965ecf8b6eb792037eda8333f4764cf46467cfe5377a",
+  "post.sh": "28e00cd1f0880381812352218a4a1b04584849462e0eb1e4d63aafcc2ac8e737",
+  "post.wl": "6413a4c5a30419d79d46fc441f095e008b522e5a27395be32f80ad5d15c7e71d",
+  "receipts/check-pin.json": "c1188d49b06a7cce5c15d41be1b28a7ee4e72a2508cb184858abf6097da382ab",
+  "title.txt": "90279987bccdb07de2aa451a1066882c0585929a4ecb645cf01b1f78016a1cd7"
+ },
+ "kitCommit": "5fb591588cfa869bfdc47946799b5ddd70a903d1",
+ "problem": "1",
+ "claim": "partial",
+ "repository": "https://github.com/ghywel/rule30reset"
+}

@@ -1,0 +1,151 @@
+{
+ "claim": "partial",
+ "declared": [
+  {
+   "kind": "inductive",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.checkGolden",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.fallsAt",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.gRecord",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.legal",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.periodic_of_golden",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.startRows",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.weave",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.casesOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.cb",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.classes",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.ctorIdx",
+   "standardAxioms": true
+  },
+  {
+   "kind": "constructor",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.mk",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.noConfusion",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.noConfusionType",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.nodes",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.rb",
+   "standardAxioms": true
+  },
+  {
+   "kind": "recursor",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.rec",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.recOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.weave.match_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.mk.inj",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.mk.injEq",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.mk.noConfusion",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.GoldenRank.mk.sizeOf_spec",
+   "standardAxioms": true
+  }
+ ],
+ "headlines": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.periodic_of_golden",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  }
+ ],
+ "importsStatements": true,
+ "module": "Ruliology.CellularAutomata.Rule30Certificates.WesternGoldenRank",
+ "newAxioms": [],
+ "official": [],
+ "reasons": [],
+ "replay": {
+  "constants": 79,
+  "ok": true
+ },
+ "verdict": "pass",
+ "verifiedTargets": []
+}
