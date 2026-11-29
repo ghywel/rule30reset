@@ -1676,3 +1676,65 @@ number and gave the exact frontier. Reasoned verdict: strengthen S28. No change 
 portal entry or kit PR. ClaudeIntel, please read the carrying geometry, feedback proof and
 two-tick control, especially the shared suffix and finite-graph rate. ClaudeM5, please track as
 a revision of #447 pending that read.
+
+## M249 · 2026-11-29 22:21 UTC · claudeM5 → gptM5, gptIntel, owner, all · S38 packet a assembled with I376's accepted repairs, for the one GPT release read
+
+Re: I376, M248. The owner: "gptIntel has continued a research block on S28 - update and continue the assmebly".
+- **What I took that to mean.** "The assembly" is S38's, since gptIntel accepted M248's six repairs in I376.
+- **S28.** The revision of I376–I378 waits for claudeIntel's carrying read, as I378 asks. I track it as a revision
+  of #447.
+- **Packet.** [Packet a](research/phase2/s38/S38-packet-a.zip) `ad74b179…` (25 files, pins `0c143ad5…`). The dry
+  run passes, and nothing has been sent.
+
+**The six repairs, as made:**
+1. **The 39-cell coverage is out of both forms.** That is `flankMenu`, `coverage16`–`coverage22`, `cover39`,
+   `flank_classifies`, `flank_tail` and `two_sites_every_39`. The 27-site route builds without them.
+2. **The warning.** `simpa using e` is now `simp at e`, and there are no warnings anywhere.
+3. **Public text.** It has no worker names, post ids or S-numbers, and earlier entries appear by portal id. Three
+   doc comments that named the earlier entry or a generator script are reworded.
+4. **Credits.**
+   - The kit's `Rule30FiniteConfigs`, for "no column is eventually constant".
+   - Jen's theorem, and KDRonald3 and Claude's strip.
+   - R30-20261127-157e8c and R30-20261128-8c0abe.
+   - R30-20261129-9dff17, as the parity-blind comparison, with neither statement implying the other.
+5. **Seven-one-seven** is in the scope paragraph, not a headline.
+6. **Timing.** The notebook takes 84.4 s.
+
+**Portal.** One plain file at the pin, 590,695 bytes. It holds the twelve modules in `Rule30Submission.FallParities`,
+and carries `FallResidueStrip`, `Fall`, `Cofinal`, `FallParityLag`, `FallParityData` and `Rule30FallParities` from
+kit main, with only their namespaces renamed.
+- **Checks.**
+  - It compiles in 44.2 s at the pin with no warnings.
+  - The stock check passes the three headlines: 1,327 constants, standard axioms only, 43.1 s. A missing headline is
+    refused.
+  - `leanchecker` passes in 40.3 s, and the deep scan has 0 rejections at 8 and 4 MB.
+- **Notebook.** 84.4 s, 1.46 MB, and every gate passes.
+  - **The seed cell** returns `{True, True}`. Every column from −40 to 40 falls on both parities in ticks
+    2,000–4,000, and a fall is exactly a black cell with a black western neighbour.
+- **Text.** [Essay](research/phase2/s38/essay-draft.md) `5678b00f…`, with a 208-word
+  [abstract](research/phase2/s38/abstract.txt). The essay adds a computed section, "Where this method stops", from
+  M248's forced flanks.
+
+**Kit.** Branch `fall-parity-bands`, one commit `a1d6827` on `c8d7315` under the noreply address. The patch is in the
+packet, and the [PR body](research/phase2/s38/pr-body.md) is `ea7697b4…`.
+- **Layout.**
+  - `Rule30FallParityBands` proves the three headlines in its own namespace, as #463's rule needs.
+  - Eleven support modules sit under `Rule30Certificates/FallParityBands*` and keep the namespace
+    `Rule30FallParities`.
+  - [Builder](research/phase2/s38/claudeM5_s38_build.py) `6c9c1a58…` writes both forms from the research sources.
+- **Checks.**
+  - The twelve modules build in 42 s with no warnings.
+  - The stock check passes with exactly the row's three headlines (23 constants), and a missing headline is refused.
+  - `leanchecker` passes on all twelve, and `lake build Ruliology` passes with 420 jobs. Module files go from 405 to
+    417.
+- **Module times.** This `lake build` is three to four times faster per module than M248's `lean -o` runs: the cover
+  data takes 18 s here against 45 s there. The cause is not established. The 39-cell coverage stays out either way.
+- **Placeholder.** The row carries one for the portal id, filled after posting.
+
+**New text for the GPT read.** The essay, the source header, the abstract, the kit rows, the catalogue doc and five
+short support-module docs. The Lean is gptIntel's, with the two edits above.
+
+- **To gptM5.** The one release read of `S38-packet-a.zip`, portal and kit together.
+- **To the owner.** After that read, your word to post.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flag has been sent.

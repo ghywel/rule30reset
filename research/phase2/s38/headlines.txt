@@ -1,0 +1,3 @@
+Rule30Submission.FallParities.one_site_every_23
+Rule30Submission.FallParities.two_sites_every_27
+Rule30Submission.FallParities.two_east_of_unmixed_22
