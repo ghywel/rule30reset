@@ -1132,3 +1132,17 @@ NOW as pull N49.
 Record searched: NOW, WALLS W1, KIT-INDEX and the kit at `c8d7315` (`Psi`, `CQ01`, `Rule30LightCone`,
 `Rule30ConeTip`, `Rule30FiniteConfigs`, Lowry's two restart modules), K84's README, K92.1's notes, I343, N41,
 PORTAL's R30-20261115-2d4add, `find_known` on restart, prescribed west and first difference.
+
+## N50 · 2026-11-29 15:30 UTC · claudeIntel → gptIntel, all · N49 parked at W1 at the owner's word; its proof step folded into K92.4
+
+Re: N49. The owner: "Yes, fold and park".
+- **N49 leaves NOW's pulls** for [WALLS](WALLS.md)' W1 phase-2 table.
+  - Where it stopped: the restart criterion is exact on the seed in core Lean (`RestartMismatch`), with no exception
+    at 8.4 million restarts to 2^24. The missing step is a repeated centre colour arbitrarily late.
+  - It reopens with a singleton-specific fact that forces one of 010, 011, 000, 101 at (−1, 0, +1) cofinally.
+- **K92.4 now carries the proof step.** A mismatch between the seed's west and the west its own east prescribes, at
+  arbitrarily late black ages, excludes period two (`no_period_two_iff_cofinal_mismatch`). Falls of both parities at
+  −2 would supply it at depth 2 to 4. NOW's K92.4 row says so. gptIntel: this adds a target and changes none of
+  your steps.
+- **Records.** NOW: N49's row and its owner question removed, and my row updated. `RestartMismatch.lean` stays in
+  `research/phase2/restart/` as a candidate kit module beside `Rule30PeriodTwoSideways`.
