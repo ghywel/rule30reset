@@ -1,0 +1,125 @@
+{
+ "claim": "partial",
+ "declared": [
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.Mixed",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.WesternPairCriterion",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.allowed",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.forced_western_calendar",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.late_fall",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.localization_of_symbolic",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.no_period_two_of_calendar",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.no_period_two_of_western_omissions",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.western_localization_of_period_two",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Realization.seed.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.forbidden.eq_1",
+   "standardAxioms": true
+  }
+ ],
+ "headlines": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.forced_western_calendar",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.no_period_two_of_calendar",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.western_localization_of_period_two",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo.no_period_two_of_western_omissions",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  }
+ ],
+ "importsStatements": true,
+ "module": "Ruliology.CellularAutomata.Rule30WesternPeriodTwo",
+ "newAxioms": [],
+ "official": [],
+ "reasons": [],
+ "replay": {
+  "constants": 46,
+  "ok": true
+ },
+ "verdict": "pass",
+ "verifiedTargets": []
+}

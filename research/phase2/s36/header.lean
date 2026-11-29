@@ -25,5 +25,5 @@ centre are both eventually periodic, which Jen's theorem forbids.
 The kit's revision at the verifier lacks three kit modules the proof uses. They are carried in
 `Rule30Submission.KitFallResidues` (`Rule30Certificates.FallResidueStrip` whole, and the definitions `Fall` and
 `Cofinal` of `Rule30FallResidues`) and `Rule30Submission.FallParities` (`Rule30Certificates.FallParityLag` whole,
-from the kit pull request of the entry R30-20261128-8c0abe).
+in the kit's main from `4f8e137`).
 -/

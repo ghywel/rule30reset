@@ -30,7 +30,7 @@ Which of these columns are mixed on the seed itself is not proved here.
 | The kit's period-two skeleton (`Rule30PeriodTwo`) | an eventually alternating centre | a normal form from a black-first tick; columns −1 to −4 at each phase (`m1_even` to `m4_odd`); the readings of column −1 on white-centre ticks never hold two consecutive whites (`golden`) |
 | Jen's theorem (kit, `Rule30Jen`) | two different columns | they are never both eventually periodic |
 | Lowry's western reconstructions (kit `Rule30SpacingRenormalization`, `Rule30EventReturns`, `Rule30WestSixReading`) | western columns under spacing or alternation hypotheses | reconstruction of eight columns under gate spacing; return times at sites −4 to +2 under alternation; five-reading words at depth 6 against period three |
-| R30-20261127-157e8c and R30-20261128-8c0abe (kit `Rule30FallResidues`; kit pull request #463) | any 6 and any 27 consecutive columns | a column with two cofinal falling residues, at every modulus from three and at modulus two; the column is not named |
+| R30-20261127-157e8c and R30-20261128-8c0abe (kit `Rule30FallResidues`, `Rule30FallParities`) | any 6 and any 27 consecutive columns | a column with two cofinal falling residues, at every modulus from three and at modulus two; the column is not named |
 | this entry | the named columns −1 to −17, under centre period two | the forced calendar at depths up to 8; −17 mixed, or every column from −16 to −9 mixed |
 
 Depths 1 to 4 already follow, one line each, from the skeleton:
@@ -65,14 +65,14 @@ phases[d_] := Union @@ Table[With[{r = rowsOf[w, 17][[d + 1]]}, Select[{0, 1}, r
 Table[d -> phases[d], {d, 1, 17}]
 ```
 
-Up to depth 8 one phase is possible, phase 1 at depth 2 and phase 0 elsewhere. From depth 9 both phases are, so an argument from one window at one site stops at depth 8. The far sites need two omissions and the graph of overlapping words.
+Up to depth 8 one phase is possible, phase 1 at depth 2 and phase 0 elsewhere. At each tested depth from 9 through 17, both phases occur, so an argument from one window at one site stops at depth 8. The far sites need two omissions and the graph of overlapping words.
 
 ## 4. The proof
 
 1. **Normal form** (the kit's `normalize`). An eventual period two of the centre gives a tick `T` with the centre black at `T + 2k` and white at `T + 2k + 1` for every `k`.
 2. **The driving word.** Column −1 is black at every `T + 2k` (`m1_even`). Its readings `s k` at `T + 2k + 1` never hold two consecutive whites (`golden`).
 3. **Reconstruction** (`reconstruct`). The kit's `cell_left` expresses column `−(d + 2)` through columns `−(d + 1)` and `−d`. By induction, column `−d` at `T + 2k + u` is a fixed Boolean function `west s d u` of the word `s` read from `k`.
-4. **The near sites** (`no_western_fall`). A fall at depth `d ≤ 8` starting at offset 0 or 1 reads at most the five symbols `s k, …, s (k + 4)`. The kernel decides all 32 five-letter words with no two consecutive whites (`finite_window`). This gives the single phase at each depth.
+4. **The near sites** (`no_western_fall`). A fall at depth `d ≤ 8` starting at offset 0 or 1 reads at most the five symbols `s k, …, s (k + 4)`. The kernel decides all 32 five-bit assignments, of which 13 have no consecutive whites (`finite_window`). This gives the single phase at each depth.
 5. **The calendar** (`forced_western_calendar`). No column of the seed is eventually constant (the kit's `no_column_eventually_constant`), so each column falls arbitrarily late. By step 4 the late falls of the nine columns have the parities of the calendar, with `a` the parity of `T`. Two columns that fall arbitrarily late on parities against the calendar therefore contradict period two (`no_period_two_of_calendar`).
 6. **The far sites** (`western_localization_of_period_two`).
    - **Two omissions.** Suppose that column −17 and some column `−d` with `9 ≤ d ≤ 16` each omit a falling parity from some tick on. The two cutoffs and the two parities may differ. A new black-first origin `T + 2(B_d + B_17)` lies past both, and the omissions become two relative phases.
@@ -91,7 +91,7 @@ Up to depth 8 one phase is possible, phase 1 at depth 2 and phase 0 elsewhere. F
 - **The kit's period-two skeleton** (`Rule30PeriodTwo`): the normal form, the readings of columns −1 to −4, and the golden readings of column −1. Depths 1 to 4 of the calendar are already there, one line each.
 - **Erica Jen**: no two columns are both eventually periodic (the kit's `Rule30Jen`).
 - **Lowry's western reconstructions** in the kit: `Rule30SpacingRenormalization` reconstructs eight western columns under gate spacing, with closed forms at depths 2 to 12. `Rule30EventReturns` gives return times at sites −4 to +2 under centre alternation. `Rule30WestSixReading` uses five-reading words at depth 6 against period three. This entry applies the same westward step to period two at named sites.
-- **The two earlier strip entries**, R30-20261127-157e8c and R30-20261128-8c0abe (the kit's `Rule30FallResidues` and kit pull request #463). Their definitions of falls and cofinal residues, and the second entry's rank, class and position records, are carried here. They place a column with two falling residues in every 6 or 27 columns but do not name it.
+- **The two earlier strip entries**, R30-20261127-157e8c and R30-20261128-8c0abe (the kit's `Rule30FallResidues` and `Rule30FallParities`). Their definitions of falls and cofinal residues, and the second entry's rank, class and position records, are carried here. They place a column with two falling residues in every 6 or 27 columns but do not name it.
 - **KDRonald3 and Claude**, *Windows That Always Return* (R30-20261115-2d4add): trapped windows and the use of Jen's theorem against their recurrent parts.
 - **Other entries near the subject:**
   - *Period-3 Western Observables and Depth-12 Aperiodicity* (G.P.J.W. Quint and Gemini, R30-20261126-60fd54), on period three;
@@ -109,9 +109,9 @@ Up to depth 8 one phase is possible, phase 1 at depth 2 and phase 0 elsewhere. F
 
 ## The formal proof
 
-The source imports the kit's `Rule30StripCertificates`, `Rule30Jen`, `Rule30PeriodTwo`, `Rule30FiniteConfigs` and `Rule30Realization`, all present at the verifier's kit revision. Three kit modules that the proof uses reached the kit after that revision, or are still in review. They are carried:
+The source imports the kit's `Rule30StripCertificates`, `Rule30Jen`, `Rule30PeriodTwo`, `Rule30FiniteConfigs` and `Rule30Realization`, all present at the verifier's kit revision. Three kit modules that the proof uses reached the kit's main after that revision. They are carried:
 - in `Rule30Submission.KitFallResidues`: `Rule30Certificates.FallResidueStrip` whole, and the definitions `Fall` and `Cofinal` of `Rule30FallResidues`;
-- in `Rule30Submission.FallParities`: `Rule30Certificates.FallParityLag` whole, from kit pull request #463.
+- in `Rule30Submission.FallParities`: `Rule30Certificates.FallParityLag` whole, in the kit's main from `4f8e137`.
 
 The proof follows in five parts:
 - `WesternPeriodTwo`: the reconstruction and the near sites;

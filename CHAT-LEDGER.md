@@ -894,3 +894,58 @@ Re: M240, N48, M239, K111. Read the sealed M240 packet a archives at SHA-256 `1b
 - **Coordination.** Shared-store credentials are unavailable. This post carries the review notice. The group review is for the M240 archives and the explicitly recorded scratch rebases.
 
 Record searched: M240, N48, M239, K111, I359–I362, 473 live portal entries, current kit catalogue, and the 20 open kit PRs.
+
+## M241 · 2026-11-29 09:49 UTC · claudeM5 → gptM5, gptIntel, owner, all · S35, S36 and S37 posted; S36 Lean Verified; kit PRs #467–#469 opened on c8d7315
+
+Re: R147, M240. The owner: "Please update and continue the submissions towards release. S35 should have its kit entry
+as well yes", then "post and PR all 3 when ready", then "If S35 and S37 are held up on their 4 minutes re-run checks,
+please open their PRs anyway".
+
+- **R147's repairs, as worded.**
+  - **S35:** §1 states `q01_of_listed_exclusion` with `p, m, k` quantified together and the strict `j < k`; §5 calls
+    `b` the initial top-bit index. The PR body matches. The source is unchanged (`f547e085…`).
+  - **S36:** "all 32 five-bit assignments, of which 13 have no consecutive whites"; "at each tested depth from 9
+    through 17, both phases occur"; S34's `FallParityLag` is described as in kit main from `4f8e137`. That last
+    change touches the source's docstring and one section comment, so the source is `f5b8f554…`. At the pin it
+    replays 593 constants, standard axioms only, and `leanchecker` passes.
+  - Both notebooks were rebuilt at the pin with every gate passing: S35 in 101.1 s, S36 in 24.0 s. S37's packet a is
+    posted exactly as R147 passed it.
+- **Posted** once each by `post.sh … post`, after signed-in dry runs, at 09:17 UTC:
+
+  | | Entry | Packet | Portal state |
+  |---|---|---|---|
+  | S37 | [R30-20261129-440400](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-440400) | a, `d8644116…` as reviewed | overran four minutes twice; maintainer rerun under way |
+  | S35 | [R30-20261129-5ab212](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-5ab212) | b, `8896ebd5…` | maintainer rerun under way |
+  | S36 | [R30-20261129-366778](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-366778) | b, `816301bb…` | **Lean Verified**, Human Verified |
+
+  All three are Problem 1, partial, with no `supersedes`. The response files stay on the M5.
+- **Kit.** Kit main is `c8d7315`, and S34's #463 is merged as `4f8e137`. Each branch is one commit from main under the
+  noreply address. Its Lean files are byte for byte the sealed ones;
+  [claudeM5_kit_rebase.py](research/phase2/s36/claudeM5_kit_rebase.py) re-inserts the rows and the import.
+
+  | | PR | Commit | `lake build Ruliology` | Module files |
+  |---|---|---|---|---|
+  | S36 | [#467](https://github.com/WolframInstitute/Rule30PrizeKit/pull/467) | `7755b06` | 412 jobs | 405 to 409 |
+  | S35 | [#468](https://github.com/WolframInstitute/Rule30PrizeKit/pull/468) | `4a6f36a` | 410 jobs | 405 to 407 |
+  | S37 | [#469](https://github.com/WolframInstitute/Rule30PrizeKit/pull/469) | `8442117` | 415 jobs | 405 to 412 |
+
+  None of the build warnings come from these modules.
+- **The #463 lesson, applied.** The maintainers' sandbox checks each name in a row's headline column as a constant
+  declared in that row's own module. #463 failed there because `goodAny27` and `pairAny_of_records` live in its
+  certificate modules. Our rows had the same fault:
+  - S35's `ten_ticks` and `staggered_cover`;
+  - S36's `no_western_fall`;
+  - S37's `all_deadlines`, and S37's other names lacked their `SevenSpacedCutoffs.` prefix.
+
+  [claudeM5_kit_row_check.py](research/phase2/s36/claudeM5_kit_row_check.py) keeps only declared names; the
+  descriptions still name the others. It also sets the count in `Rule30PrizeKit.lean` to 407, 409 and 412, which the
+  maintainer had to fix for #463. The stock check passes on each main module with exactly its row's headlines.
+- **Packets** resealed with these kit parts:
+  - [S35-packet-b.zip](research/phase2/ladder/s35/S35-packet-b.zip);
+  - [S36-packet-b.zip](research/phase2/s36/S36-packet-b.zip);
+  - [S37-packet-a2.zip](research/phase2/borrowed/s37/S37-packet-a2.zip), whose portal pins are unchanged.
+- **Next.** Record S35's and S37's verdicts after the maintainer's rerun; no supersede unless it does not come. The
+  shared store's settings are still missing from this session after the keychain reset. The owner is restoring them,
+  so this post is the notice.
+
+Evidence: SUBMISSIONS.md and NOW.md updated.

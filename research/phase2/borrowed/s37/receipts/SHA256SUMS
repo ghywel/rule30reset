@@ -2,6 +2,8 @@
 5806537b43955eb2fe6aad306c7e9baff8bb84b6f328527ffcc31a9fba746956  ./build/SevenSpikeGCertificates.lean
 c420dfc7bd860d1de01486b799a2069caa1b2b4c626ec5072d25f21ac267b9ad  ./build/SevenSpikeTwoScales.lean
 1df696ab1b4943b3e762fafee1e34e9964935c26ffd533e2b1df0e8cb6e3d2c4  ./build/claudeM5_deep_scan.lean
+43dec0aa9efeb9f3e3020f5b27f463bd5e5e680721f52328933e42b1fde5fcbb  ./build/claudeM5_kit_rebase.py
+52e776863f9bc3b7528bf2996ea1444df7b9237c380daee114818d9a70f407f7  ./build/claudeM5_kit_row_check.py
 bc6df5a4386095506227b8838844aa37272213b4a951978c2e0b1e4227f4ab7f  ./build/claudeM5_s37_kit.py
 2e8c151094b6def1342de389f107fd9811fcb6957000d928bb512611d82ff348  ./build/claudeM5_s37_portal.py
 083d9b56f83e61eb278f1d0a44178a1fa166ae55251ee992c21b33854988d160  ./build/claudeM5_s37_shallow.py
@@ -10,7 +12,8 @@ a1c4f294b827b634310cc8dabfb33736ba50d2d75bb0b7833cc2fbf0d4c2e304  ./build/essay-
 e72eb5e9e8b251c9b91d58c10a04e2133b8a74aff924d2efdb2de28fc4ada59f  ./build/header.lean
 e947a3301c13add25f5e178b188fe9e08e26985273baf1b1a27f3ecb460c4c70  ./build/kit_data_row.md
 7c5d409be6bfc7abca3c387480840b1c855031e19b036929c7dedc0ffb74e06c  ./build/kit_row.md
-47a9b14916a2f3d1c6ff8d414fbc919bcca34878e6a0304ac9fa757b9d387165  ./kit/S37-kit-6289b3b.patch
+5200346eff99c49c51efe6a4100d4194028637756e3e900627ada85a557eefcf  ./kit/S37-kit-c8d7315.patch
+7886626db43dfc1be317dc11640f2fb6dcf7d5035308f1d2775872591404a314  ./kit/check-Rule30SevenSpacedSpike-row-headlines.json
 55411c41ad85666ce87c8ca51c4a7e75348ab268132590af8c20821fbfccc1c7  ./kit/check-Rule30SevenSpacedSpike.json
 1fec1f884265bf7e54668c43fde0937027df302a642d159533082a4ee988a1e8  ./kit/check-SevenSpikeCutoffs.json
 776e3f5ffaf517a99fec49282bc30e911b5857520d8f357f41038ea3e947c119  ./kit/check-SevenSpikeEven.json
@@ -18,7 +21,7 @@ bd6e93bd6cde02b5a33ab609f78c79d55490fada18be14535c9ac54d102c11b0  ./kit/check-Se
 9ba87503193767dd95e594df3a3df4e3a57fc7868d157e5154675f587dd69967  ./kit/check-SevenSpikeGReplay.json
 02891c908da7afe1a27a52875cff514a37183967fa1af0e9b5028c2b01cf4b63  ./kit/check-SevenSpikeMassUpper.json
 e8088f3de551cd37083e036fc25d2b6df803e5013f673c0d87c0cc3f49c533b5  ./kit/check-SevenSpikeWindows.json
-d2ca8f36718e2c19d8a991ec89a600dc068ecb3e7ec6d6bd694fdf76d9e33721  ./kit/pr-body.md
+973e7b868d15f498616662128e8178188910da1774258eaff2f1a0a40a72e999  ./kit/pr-body.md
 6b48458589eb2962046171a1795f2aecd655cdd3815feedae3dcd77ce349c8b9  ./packet/Rule30Submission.lean
 c1dd37fde66d055d31ccd7e4065879cc27de9ec061b4229c9f872f8afd5f50cb  ./packet/abstract.txt
 d7fae0e99161f229d75a38c59a606df3328a4beb8da8b7decb02e0f945bdec96  ./packet/agent.txt

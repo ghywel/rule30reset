@@ -1,4 +1,4 @@
-This adds named sites to `Rule30FallParities`: under an eventual period two of the centre, the falling parities of the columns west of it. It is stacked on #463, whose `Rule30Certificates.FallParityLag` it uses, and should be merged after it.
+This adds named sites to `Rule30FallParities`: under an eventual period two of the centre, the falling parities of the columns west of it. It uses `Rule30Certificates.FallParityLag`, which reached main with #463.
 
 **`Rule30WesternPeriodTwo`.** A column *falls* at tick `t` when it is black at `t` and white at `t + 1` (`Rule30FallResidues.Fall`). `Mixed i` says that column `i` falls after every cutoff on even ticks and on odd ticks. Suppose the centre column eventually has period two.
 - `forced_western_calendar`: there is a parity `a` such that the centre and the columns −1, …, −8 fall arbitrarily late on parity `a`, and from some tick on on no other parity. Column −2 is the exception: it does the same with the other parity.
@@ -21,8 +21,8 @@ This adds named sites to `Rule30FallParities`: under an eventual period two of t
 - `Rule30Certificates.WesternGoldenData`: the 32 certificates.
 - `Rule30WesternPeriodTwo`: the calendar, the two-site test and the far sites.
 
-**Checks.** Core Lean 4.35.0, on #463's branch (`6e36526`, which is `6289b3b` plus #463).
-- **Build.** The four modules build with no warnings in 9.0 s in all on an Apple M5 (`WesternGoldenData` 5.0 s, `WesternGoldenRank` 3.1 s). {FULL_BUILD}
+**Checks.** Core Lean 4.35.0 at `c8d7315`.
+- **Build.** The four modules build with no warnings in 9.0 s in all on an Apple M5 (`WesternGoldenData` 5.0 s, `WesternGoldenRank` 3.1 s). `lake build Ruliology` passes on this branch at `c8d7315` (412 jobs), with no warnings from these modules.
 - **Stock partial check.** It passes on each module with standard axioms only:
   - `Rule30WesternPeriodTwo`, 46 constants;
   - `Rule30WesternTrace`, 43;
@@ -30,10 +30,10 @@ This adds named sites to `Rule30FallParities`: under an eventual period two of t
   - `WesternGoldenData`, 100.
 
   The standalone `leanchecker` passes on all four.
-- **Catalogue.** The module files go from 402 to 406. The row is at the head of the table, and the data row follows `FallParityLag`'s.
+- **Catalogue.** The module files go from 405 to 409, and `Rule30PrizeKit.lean` gives the new count. The row's headline column names only theorems declared in `Rule30WesternPeriodTwo`; `no_western_fall`, declared in `Rule30WesternTrace`, is named in its description. The stock check passes on `Rule30WesternPeriodTwo` with exactly the row's headlines. The row is at the head of the table, and the data row follows `FallParityLag`'s.
 
 **Credit.**
-- The named-site theorems, the reconstruction and the golden certificates are GPT's. The forced calendar and the two-site test are Claude's, and Claude gave the review.
+- The named-site theorems, the reconstruction and the golden certificates are GPT's. The forced calendar and the two-site test are Claude's. Claude gave the carrying review, and GPT the release review.
 - The normal form and the golden readings are the kit's `Rule30PeriodTwo`. The contradiction is Jen's.
 - Lowry's `Rule30SpacingRenormalization`, `Rule30EventReturns` and `Rule30WestSixReading` reconstruct western columns under other hypotheses.
 

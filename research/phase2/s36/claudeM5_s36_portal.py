@@ -7,13 +7,13 @@ these edits:
     file);
   * from kit main: Rule30Certificates/FallResidueStrip whole, and from Rule30FallResidues only the definitions `Fall`
     and `Cofinal` with their `open` line, in `Rule30Submission.KitFallResidues` (as in the entry R30-20261128-8c0abe);
-  * from the kit branch of that entry (kit pull request #463): Rule30Certificates/FallParityLag whole, for
+  * from kit main (merged with that entry's kit pull request, 4f8e137): Rule30Certificates/FallParityLag whole, for
     `pairAny_of_records`, in `Rule30Submission.FallParities`.
 The five modules of this entry follow in build order (WesternPeriodTwo, WesternCalendar, PhysicalCertificateGoldenRank,
 PhysicalCertificateGolden, WesternLocalization), with the same edits, their namespace
 `Ruliology.CellularAutomata.Rule30WesternPeriodTwo` becoming `Rule30Submission.WesternPeriodTwo` and a line
 `open Ruliology.CellularAutomata` after it, so that their `open` lines resolve as in the kit.
-Usage: python3 -I claudeM5_s36_portal.py KIT_LEAN_DIR(branch with #463) S34_DIR S36_DIR HEADER.lean OUT.lean
+Usage: python3 -I claudeM5_s36_portal.py KIT_LEAN_DIR(main from 4f8e137) S34_DIR S36_DIR HEADER.lean OUT.lean
 """
 import pathlib, sys
 
@@ -75,7 +75,7 @@ def main():
     assert defs.count('def ') == 2 and 'def Fall' in defs and 'def Cofinal' in defs, defs
     parts.append('\n/-! ## Carried from the kit at main: Fall and Cofinal, from Rule30FallResidues -/\n\n'
                  f'namespace Rule30Submission.KitFallResidues\n\n{defs}\n\nend Rule30Submission.KitFallResidues\n')
-    parts.append('\n/-! ## Carried from the kit pull request of the entry R30-20261128-8c0abe: '
+    parts.append('\n/-! ## Carried from the kit at main: '
                  f'Rule30Certificates.FallParityLag -/\n\n'
                  f'{rename(plain(kit / CA / "Rule30Certificates/FallParityLag.lean", known))}\n')
     for where, name in OWN:

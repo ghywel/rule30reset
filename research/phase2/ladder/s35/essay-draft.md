@@ -17,7 +17,7 @@ The kit's zero-boundary left half (`Rule30ZeroBoundary.IntegerForm`) reads a fin
 **The theorems**, in `Rule30Submission.DrivenShell` and `Rule30Submission.DrivenTen`:
 - `listed_band`: for every `m`, the explicit list `bands extensions m` has at most `23^m` words, and for every nonzero `y` and every age `t ≥ 10m + 10`, `leading (10m) (iter F t y)` is one of them. The list depends neither on the row nor on its age.
 - `ten_ticks`: let the two exterior cells of ten adjacent cells be chosen afresh at every tick, the same for every start. Then ten ticks map the 1,024 words of ten cells to at most 23 words. `sharp_at_zero`: with the all-white exterior, exactly 23.
-- `q01_of_listed_exclusion`: suppose that for every `b` and each parity `r` there are `p ≥ b + 10m + 10` with `p ≡ r (mod 2)`, and a `k`, such that every row with top bit `p` whose outer `10m` cells are listed reaches an even value under `G` within `k` steps. Then `Q01` holds. Only listed rows need to fail.
+- `q01_of_listed_exclusion`: for every initial top-bit index `b` and parity `r`, suppose there are `p, m, k` with `p ≥ b + 10m + 10` and `p ≡ r (mod 2)`. Require that every row with top-bit index `p` and a listed outer `10m`-cell word is even after some `j < k` applications of `G`. Then `Q01` holds. Only listed rows need to fail.
 
 ## 2. Where it sits
 
@@ -63,7 +63,7 @@ By computation in the record, the sizes continue 542, 1,411, 3,684, 8,033 and 17
 
 ## 5. What is not shown
 
-- **`Q01`, and with it any case of Problem 1.** The hypothesis of `q01_of_listed_exclusion` is not proved. It must hold for every seed width `b`, while the band covers at most the outer `p − b − 10` cells. So the part below the band has at least `b + 10` cells, and it grows with the seed.
+- **`Q01`, and with it any case of Problem 1.** The hypothesis of `q01_of_listed_exclusion` is not proved. It must hold for every initial top-bit index `b` (a seed of width `b + 1`), while the band covers at most the outer `p − b − 10` cells. So the part below the band has at least `b + 10` cells, and it grows with the seed.
 - **The computed exclusions are finite.** By computation in the record, at widths 128 and 129 with 28 and 29 free inner cells, every one of the 283,885,568 listed candidates that pass their early checks has a white even check. The latest is at tick 84 and tick 82 respectively. Two programs agree on this, and the extreme witnesses replay directly. They reach every width-128 descendant of a seed of width at most 22, and every width-129 descendant of a seed of width at most 23. Such seeds are already settled by `q01_width_le_52`.
 - **The remaining exclusion looks like a survival law past the support.** With `N` candidates and `L` free inner cells, the latest failure in those computations sits where independent fair coins past tick `L` would put it, near `L + 2 log₂ N`: 84.2 against 84 at width 128. The listed band thins the candidates and adds no other structure that we can see. Proving that every listed row fails, at unbounded widths of both parities, would be a statement that rows die like fair coins once past their support. That is open.
 - **A small cover.** The list is exponential in `m`, with base about 1.368 per cell, and on the range of `Rule30FourFronts` it is far from optimal.

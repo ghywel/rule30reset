@@ -1,8 +1,8 @@
 {
 	"built":true,
-	"build_seconds":1.149e2,
-	"notebook_sha256":"78b25e7bebe8eee3c8180e1c24372fb257f8f747363f2d3d54129f7eecff806c",
-	"notebook_bytes":199109,
+	"build_seconds":1.0110000000000001e2,
+	"notebook_sha256":"057715d92b1710ca04482aade15bb1fa1da37cb25e52fc692afef4f37a8084f7",
+	"notebook_bytes":199394,
 	"iconized":true,
 	"source_sha256":"f547e08532e4a64050605f97fa1704ee1ee9de9f85bcd52bb6a87ee059322acb",
 	"embedded_source_sha256":[

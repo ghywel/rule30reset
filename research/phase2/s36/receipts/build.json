@@ -1,12 +1,12 @@
 {
 	"built":true,
-	"build_seconds":2.6700000000000003e1,
-	"notebook_sha256":"3fefe0df7fb03c83123fd9897aaa84eafb83faadc3bde4c94cd48250aa8c761f",
-	"notebook_bytes":433139,
+	"build_seconds":2.4e1,
+	"notebook_sha256":"36a13fa985dd62bbd3ea6f2ca23275a3f2911c6f870511ad53a48d50c7ce500c",
+	"notebook_bytes":433431,
 	"iconized":true,
-	"source_sha256":"41c9242316334dabd75a44f67614668856b5e5f773c1a05f4a3072becd76fdff",
+	"source_sha256":"f5b8f5540d4a40c509a05bbbb73b918d8fca102f3db30f3ce0df0b833f571ca2",
 	"embedded_source_sha256":[
-		"41c9242316334dabd75a44f67614668856b5e5f773c1a05f4a3072becd76fdff"
+		"f5b8f5540d4a40c509a05bbbb73b918d8fca102f3db30f3ce0df0b833f571ca2"
 	],
 	"embedded_source_matches":true,
 	"abstract_matches":true,

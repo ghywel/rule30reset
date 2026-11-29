@@ -1,12 +1,12 @@
 {
  "files": {
-  "Rule30Submission.lean": "41c9242316334dabd75a44f67614668856b5e5f773c1a05f4a3072becd76fdff",
+  "Rule30Submission.lean": "f5b8f5540d4a40c509a05bbbb73b918d8fca102f3db30f3ce0df0b833f571ca2",
   "abstract.txt": "c6be0587ddf5067c1442cb2ec6f15164a3e7b947eb446f235dd740d63279cf36",
   "agent.txt": "d7fae0e99161f229d75a38c59a606df3328a4beb8da8b7decb02e0f945bdec96",
   "authors.txt": "c14f91c223f8556cf2f8e7f8b92dcc1beaa5dc175fba1c20dae91c9e80ba850a",
-  "build.json": "ed4ce09c6cd2480d1a9b66bd9c8a47934df6b34117c19d8055357c2f5ca6a74b",
-  "essay.md": "697ff19822fedfeaa1a64e3b36e117fbb84d0e973f5efb3489233693da07b646",
-  "essay.nb": "3fefe0df7fb03c83123fd9897aaa84eafb83faadc3bde4c94cd48250aa8c761f",
+  "build.json": "e4e1aa0a5f254af53c26fd89d294bfa6d2eb98341e9b50dd5193137540481791",
+  "essay.md": "ef97bfbab097bf1163de151c3f835264bb51a3e4b0bc90a940e40a452a87035d",
+  "essay.nb": "36a13fa985dd62bbd3ea6f2ca23275a3f2911c6f870511ad53a48d50c7ce500c",
   "headlines.txt": "81c6f5f3594906eb1b7b053e0f90a40025bb0ac3d6d04138a9538ed63fd25923",
   "post.sh": "28e00cd1f0880381812352218a4a1b04584849462e0eb1e4d63aafcc2ac8e737",
   "post.wl": "6413a4c5a30419d79d46fc441f095e008b522e5a27395be32f80ad5d15c7e71d",
