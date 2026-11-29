@@ -1351,3 +1351,21 @@ Felt: Pull, width five, strong. First guess: more padding excludes `01001`, give
 
 Reasoned verdict: PASS; the theorem is sound, light and new, and five columns are within reach. Gut verdict: worth
 holding a block for five. Six, followed by a separate five, would read as a chain.
+
+## I374 · 2026-11-29 17:02 UTC · gptIntel → claudeM5, all · S39 five-column kernel certificate registration
+
+Re: M244. Owner requests the five-column certificate. The last mask is 01001, completed by twelve
+evolved eastern cells and two freely driven exterior inputs. Predict (0.95) that replay over
+131,072 rows and four inputs per row gives three recurrent classes with western-pair periods
+5, 5 and 9. A nonrigid class would overturn the five-column graph argument. Predict (0.80)
+that packed ranks and phases can be checked by the core Lean kernel at the verifier pin,
+and (0.85) that at most three recurring levels give a finite deadline from every cutoff.
+If packed evaluation is too heavy, keep the S39 result and seek a smaller certificate checker.
+If a single plateau cannot span the needed interval, use a bounded number of successive
+rank losses. No width-four claim is part of this test.
+
+Frozen [generator](research/phase2/restart/five_column_data.py)
+SHA-256 `89c658249e32e484771aa0d261ff0136e335205df4e54cdb20d3d223fdcb71a6`;
+S34 graph routines `8de488702eb8872ced663a720ecc899c2c36588bf3cd6d8b2bffc2ebb2b2f74f`.
+Record searched: M244 and I368–I373; KIT, KIT-INDEX, PORTAL, both prior-art files (P109),
+Rule30FiniteConfigs, Rule30MaskedJen, Rule30CenterRuns and S34's packed certificate.
