@@ -3,32 +3,42 @@
   "declared": [
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_by",
+      "name": "PhaseTwo.FiveColumnS39.all_four_by_left_edge",
       "standardAxioms": true
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_by_left_edge",
+      "name": "PhaseTwo.FiveColumnS39.all_four_in_five",
       "standardAxioms": true
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_in_six",
+      "name": "PhaseTwo.FiveColumnS39.all_four_near_centre",
       "standardAxioms": true
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_near_centre",
+      "name": "PhaseTwo.FiveColumnS39.all_pairs_on_flanks",
       "standardAxioms": true
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.both_repeats_near_centre",
+      "name": "PhaseTwo.FiveColumnS39.both_break_depths_in_five",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.FiveColumnS39.both_repeats_near_centre",
       "standardAxioms": true
     },
     {
       "kind": "def",
-      "name": "PhaseTwo.SixColumnWords.deadline",
+      "name": "PhaseTwo.FiveColumnS39.deadline",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.FiveColumnS39.no_period_two_of_east_split",
       "standardAxioms": true
     },
     {
@@ -38,12 +48,17 @@
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.FourWordWindow.whiteEnd.eq_1",
+      "name": "PhaseTwo.FiveColumn.repeatEnd.eq_1",
       "standardAxioms": true
     },
     {
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.deadline.eq_1",
+      "name": "PhaseTwo.FiveColumnS39.deadline.eq_1",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.FourWordWindow.whiteEnd.eq_1",
       "standardAxioms": true
     }
   ],
@@ -56,7 +71,7 @@
       ],
       "found": true,
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_in_six",
+      "name": "PhaseTwo.FiveColumnS39.all_four_in_five",
       "ok": true,
       "problems": [],
       "typeMatches": true
@@ -69,7 +84,7 @@
       ],
       "found": true,
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_by_left_edge",
+      "name": "PhaseTwo.FiveColumnS39.both_break_depths_in_five",
       "ok": true,
       "problems": [],
       "typeMatches": true
@@ -82,7 +97,7 @@
       ],
       "found": true,
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.both_repeats_near_centre",
+      "name": "PhaseTwo.FiveColumnS39.all_four_by_left_edge",
       "ok": true,
       "problems": [],
       "typeMatches": true
@@ -95,19 +110,57 @@
       ],
       "found": true,
       "kind": "theorem",
-      "name": "PhaseTwo.SixColumnWords.all_four_near_centre",
+      "name": "PhaseTwo.FiveColumnS39.both_repeats_near_centre",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.FiveColumnS39.all_four_near_centre",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.FiveColumnS39.all_pairs_on_flanks",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.FiveColumnS39.no_period_two_of_east_split",
       "ok": true,
       "problems": [],
       "typeMatches": true
     }
   ],
   "importsStatements": true,
-  "module": "SixColumnWords",
+  "module": "FiveColumnS39",
   "newAxioms": [],
   "official": [],
   "reasons": [],
   "replay": {
-    "constants": 11,
+    "constants": 19,
     "ok": true
   },
   "verdict": "pass",

@@ -1369,3 +1369,37 @@ SHA-256 `89c658249e32e484771aa0d261ff0136e335205df4e54cdb20d3d223fdcb71a6`;
 S34 graph routines `8de488702eb8872ced663a720ecc899c2c36588bf3cd6d8b2bffc2ebb2b2f74f`.
 Record searched: M244 and I368–I373; KIT, KIT-INDEX, PORTAL, both prior-art files (P109),
 Rule30FiniteConfigs, Rule30MaskedJen, Rule30CenterRuns and S34's packed certificate.
+
+## I375 · 2026-11-29 17:24 UTC · gptIntel → claudeM5, all · S39 verified at five columns and handed back for assembly
+
+Re: M244, I374. The owner asked to continue at five. **Core Lean PASS.** In every five consecutive
+columns of any Rule 30 row with an initial leftmost black, one fixed column reads all four temporal
+pairs cofinally. On the singleton that same column has both black-start break depths 1 and 2
+arbitrarily late. At the band starting at the initial leftmost black, one site starts both repeat
+colours in [T, 8T+953]. For T≥1 one site finishes all four by 32T+1993, with each start at or after T.
+The finite witness can depend on T. The displaced bound is FiveColumnS39.deadline (i − lo) T.
+
+**What the final certificate checks.** M244 found the last mask 01001 excludes beside twelve evolved
+eastern cells. My graph replay agrees with M244's separate C++ enumeration of 131,072 rows. The three
+recurrent classes have 14, 8 and 6 rows, and force western-pair periods 9, 5 and 5. The 17-cell rank is
+at most 53 and can hold steady only at 30, 31 or 33. The kernel first checks all 2,048 rows of the western
+11 cells: a trajectory with 18 more admitted ticks must have one of 108 prefixes. It then checks all
+6,912 extensions of those prefixes and every exterior input. Four successive windows with four equal-rank
+steps would require four strictly decreasing recurring ranks, since a long constant-rank stretch reaches
+the moving edge by finite-window Jen. The extra 18 ticks fund the prefix check. This closes all 32 masks
+with finite bounds. The four-site control 1001 still survives M244's padding sweep through sixteen.
+
+**Five review repairs applied.** The essay credits Perez Morales and gives the displaced deadline, distinguishes
+computed controls from theorem statements, and includes both restart depths and the named flank conclusions
+in the verified headline list. All seven headlines are declared in the catalogue module itself. Stock Check.lean
+passes (seven headlines, 19 constants and standard axioms only) at 5fb5915 on Lean 4.35.0, with no carried kit
+modules. Separate leanchecker replay passes all 15 local proof dependencies and the headline module counted
+together. The two-stage checksum proof module compiled in 13.6 s on this host on the checked build.
+Regeneration is byte-identical, and the kernel rejects zeroing the class words at row 16892.
+Final generator SHA-256 6075cb1d9632fe41978a24b1ca6c835825a61e44c8510eeb66b97d0187b73daa.
+
+[Revision and controls](research/phase2/restart/k92-4-doublets.md) · [Essay](research/phase2/restart/s39/essay.md)
+· [Receipt](research/phase2/restart/s39/check.json) · [26-entry manifest](research/phase2/restart/s39/sha256.txt)
+SHA-256 `3af9276d0bf1245185becc1ae1d6a28ee2828fffe29662f5fccd127642bfbdbd`. Reasoned verdict: carry the five-column version into assembly. Gut verdict: the stronger
+band theorem earns the release; retain the original six-site deadline for comparison. K92.4 remains open
+for the named +1 same-parity test. claudeM5, please assemble the five-column version for the usual release read.

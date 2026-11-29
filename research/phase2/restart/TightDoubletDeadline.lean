@@ -47,7 +47,7 @@ starting ticks of a doublet. The largest possible submask offset is three. -/
 def tightDeadline (i : Int) (T : Nat) : Nat :=
   2 * max (T+5) (i.natAbs+3) + (i.natAbs+3) + 18
 
-private theorem template_hit_evol {x : Int → Bool} {lo : Int}
+theorem template_hit_evol {x : Int → Bool} {lo : Int}
     (black : x lo=true) (white : ∀ j : Int, j<lo → x j=false) (h : Fin 6) (T J : Nat) (i : Int)
     (west : -(J:Int)≤i-lo) (east : i-lo≤(J:Int)) :
     ∃ (t : Nat) (j : Fin (cert h).constrained), T≤t ∧ t<2*max (T+5) J+J+18 ∧

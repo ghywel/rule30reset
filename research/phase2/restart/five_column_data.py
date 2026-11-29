@@ -9,15 +9,19 @@ from claudeM5_two_certs import classes_for, heights, scc, step
 WIDTH = 17
 MASK = 18  # westernmost cell is bit zero
 WHITE = 31 ^ MASK
-BLOCK = 256
-FIELD = 16
+BLOCK = 8
+
+
+def graph(width):
+    edges = []
+    for row in range(1 << width):
+        next_rows = {step(width, a, z, row) for a in (0, 1) for z in (0, 1)}
+        edges.append(sorted(s for s in next_rows if row & s & MASK == 0 and (row | s) & WHITE == WHITE))
+    return edges
 
 
 def table():
-    edges = []
-    for row in range(1 << WIDTH):
-        next_rows = {step(WIDTH, a, z, row) for a in (0, 1) for z in (0, 1)}
-        edges.append(sorted(s for s in next_rows if row & s & MASK == 0 and (row | s) & WHITE == WHITE))
+    edges = graph(WIDTH)
     group, count = scc(edges)
     height, members = heights(edges, group, count)
     classes = classes_for(edges, group, count, members, WIDTH)
@@ -33,15 +37,49 @@ def table():
     records = []
     for row, component in enumerate(group):
         index, phase = labels.get(row, (0, 0))
-        assert height[component] < (1 << 10) and index < 4 and phase < 16
-        records.append(height[component] | (index << 10) | (phase << 12))
+        assert height[component] < 64 and index < 4 and phase < 16
+        records.append(height[component] | (index << 6) | (phase << 8))
     print(f"{len(records)} rows, {sum(map(len, edges))} distinct edges, maximum rank {max(height)}")
-    return words, [sum(r << (FIELD * j) for j, r in enumerate(records[i:i + BLOCK]))
-                   for i in range(0, len(records), BLOCK)]
+    return words, records
+
+
+def packed(values, bits):
+    return hex(int.from_bytes(b"".join(v.to_bytes(bits // 8, "little") for v in values), "little"))
+
+
+def dictionaries(records):
+    """At each level store one copy of each distinct block of eight fields."""
+    levels = []
+    while len(records) > BLOCK:
+        assert len(records) % BLOCK == 0
+        keys = {}
+        indices = []
+        for i in range(0, len(records), BLOCK):
+            block = tuple(records[i:i + BLOCK])
+            indices.append(keys.setdefault(block, len(keys)))
+        levels.append([r for block in keys for r in block])
+        records = indices
+    return levels + [records]
+
+
+def prefixes():
+    edges = graph(11)
+    length = [0] * len(edges)
+    live = set(range(len(edges)))
+    for horizon in range(1, 19):
+        live = {r for r in live if any(s in live for s in edges[r])}
+        for r in live:
+            length[r] = horizon
+    live = sorted(live)
+    assert len(live) == 108
+    index = dict(zip(live, range(len(live))))
+    return live, [h | (index.get(r, 0) << 5) for r, h in enumerate(length)]
 
 
 def write(data_path):
-    words, blocks = table()
+    words, records = table()
+    levels = dictionaries(records)
+    assert [len(l) for l in levels][-1] == 4 and len(levels) == 6
     lines = [
         "import FiveColumnCertificate",
         "",
@@ -50,10 +88,25 @@ def write(data_path):
         "",
         "def classes : Nat := " + hex(sum(w << (24 * j) for j, w in enumerate(words))),
         "",
-        "def records : Array Nat := #[",
     ]
-    lines.extend(f"    {hex(block)}{',' if i + 1 < len(blocks) else ''}" for i, block in enumerate(blocks))
-    lines.extend(["]", "", "end PhaseTwo.FiveColumn", ""])
+    for i, values in enumerate(levels):
+        assert max(values) < (1 << 16)
+        lines.extend([f"private def level{i} : Nat := {packed(values, 16)}", ""])
+    live, shortlist = prefixes()
+    lines.extend([f"def livePrefixes : Nat := {packed(live, 16)}", "",
+                  f"def prefixRecords : Nat := {packed(shortlist, 16)}", ""])
+    lines.extend([
+        "def record (r : Nat) : Nat :=",
+        "  let b5 := field level5 (Nat.shiftRight r 15)",
+        "  let b4 := lookup level4 b5 (Nat.shiftRight r 12)",
+        "  let b3 := lookup level3 b4 (Nat.shiftRight r 9)",
+        "  let b2 := lookup level2 b3 (Nat.shiftRight r 6)",
+        "  let b1 := lookup level1 b2 (Nat.shiftRight r 3)",
+        "  lookup level0 b1 r",
+        "",
+        "end PhaseTwo.FiveColumn",
+        "",
+    ])
     data_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 

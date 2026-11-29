@@ -13,12 +13,12 @@ theorem table_bounds : ∀ h : Fin 6,
     3≤(cert h).constrained ∧ (cert h).pairs.length≤5 ∧
     ∀ r : Fin (2^(cert h).width), (cert h).height r.val≤5 := by decide +kernel
 
-private theorem mask_for (f : Fin 6 → Bool) :
-    ∃ mask : Fin 64, ∀ j : Fin 6, mask.val.testBit j.val = f j := by
-  let bits (i : Int) := if h : i.toNat<6 then f ⟨i.toNat,h⟩ else false
-  refine ⟨row bits 6 0 0,fun j => ?_⟩
-  have small : (j.val : Int)<6 := by have := j.isLt; omega
-  simpa [bits,evol,j.isLt,small] using row_bit bits 6 0 0 j.val j.isLt
+theorem mask_for {w : Nat} (f : Fin w → Bool) :
+    ∃ mask : Fin (2^w), ∀ j : Fin w, mask.val.testBit j.val = f j := by
+  let bits (i : Int) := if h : i.toNat<w then f ⟨i.toNat,h⟩ else false
+  refine ⟨row bits w 0 0,fun j => ?_⟩
+  have small : (j.val : Int)<w := by have := j.isLt; omega
+  simpa [bits,evol,j.isLt,small] using row_bit bits w 0 0 j.val j.isLt
 
 /-- A shared deadline for every mask on six sites. The maximum possible offset
 of its constrained subword is three. -/

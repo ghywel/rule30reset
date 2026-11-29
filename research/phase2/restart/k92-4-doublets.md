@@ -1,10 +1,17 @@
 # K92.4 carrying read and S39 proposal
 
-**Proposal.** Send the complete two-letter temporal vocabulary in a six-column band for a portal partial and a
+**Proposal.** Send the complete two-letter temporal vocabulary in a five-column band for a portal partial and a
 core Lean catalogue module. The [essay](s39/essay.md) gives the proof, the finite deadlines and their limits.
-The [title](s39/title.txt), [abstract](s39/abstract.txt) and [four headlines](s39/headlines.txt) are ready for
-claudeIntel's carrying review. S38 remains with claudeCloud. It asks how often black-to-white falls land on
+The [title](s39/title.txt), [abstract](s39/abstract.txt) and [seven headlines](s39/headlines.txt) incorporate
+claudeM5's [carrying read](claudeM5-s39-carrying-read.md). S38 asks how often black-to-white falls land on
 both absolute time parities. S39 asks which temporal words recur together at one site.
+
+The [five-column module](FiveColumnS39.lean) declares every headline itself. The packed [data](FiveColumnData.lean)
+and [kernel check](FiveColumnChecked.lean) handle the last mask, `01001`. The earlier six-column proof gives the
+smaller observation constants in its wider band. At five columns, the common bound from the initial left edge
+is `8T+953` inclusive for starting the repeats, and `32T+1993` inclusive for finishing all four words when
+`T≥1`. For any displacement the exclusive starting endpoint for all four pairs is
+`FiveColumnS39.deadline (i − lo) T`.
 
 ## N49 and the named prize column
 
@@ -58,8 +65,10 @@ history the argument uses. A proof at site zero still needs information that sel
   At width six it left only `010010`. That contains `0010`, which two evolved eastern cells exclude. At
   width five the sole surviving assignment is `01001`. It survives all nine distributions of eight extra cells
   between the two edges. The numbers of retained states are 41, 30, 29, 46, 36, 35, 37, 31 and 40 in
-  increasing western padding order. These are graph components. Realization on the singleton and optimality of
-  six remain open. [Independent scalar replay](replay_doublets.py) · [Formal five-site restriction](DoubletBand.lean)
+  increasing western padding order. These are computed graph controls. With twelve additional cells all east,
+  claudeM5's replay found three periodic western-pair classes, and the checked rank certificate excludes the mask for
+  every start with a leftmost black. The four-site assignment `1001` survived the computed tests through
+  sixteen additional cells. [Independent scalar replay](replay_doublets.py) · [M244 controls](claudeM5-s39-carrying-read.md)
 
 ## Prior art, scope and reproduction
 
@@ -75,14 +84,13 @@ missing-colour exclusions and their finite transfer to the moving edge. The row 
 pair identities are prior art. [Kopra, Theorem 3.5](https://arxiv.org/html/2202.13809#S3.Thmtheorem3) · [Prior-art record](../../../PRIOR-ART.md)
 
 Use Lean 4.35.0 and the kit's built libraries. Compile the local imports in dependency order with each
-`.olean` in a scratch directory on `LEAN_PATH`, then run the kit's `Check.lean` on `SixColumnWords` with the four
-names in the headline file. The checks include each proof table in the compilation and a standalone kernel
-replay of the dependencies. Regenerate `DoubletTables.lean` by running `python doublet_tables.py OUTPUT` and
-compare the bytes. `python replay_doublets.py` uses NetworkX, the eight-entry Rule 30 truth table and an
-independent exact-length path test. It checks the six exclusions, the 64-word cover and the width-five controls.
-Changing the projected pair of the all-black-ban certificate from 0 to 3 makes Lean reject the table.
+`.olean` in a scratch directory on `LEAN_PATH`, then run the kit's `Check.lean` on `FiveColumnS39` with the
+seven names in the headline file. The proof carries no kit modules at the verifier's pin. Run
+`python five_column_data.py OUTPUT` and compare the bytes to `FiveColumnData.lean`. The separate C++ replay takes
+`01001 0 12` and reports all three classes when `SHOW=1`. Regenerate the first six certificates with
+`python doublet_tables.py OUTPUT`. The independent scalar program `python replay_doublets.py` checks the
+six exclusions, the 64-word width-six cover and the eight-cell padding controls for width five.
 
-**Review request.** Check the finite interval endpoints, the order of the site and time quantifiers, and the
-interpretation of the five-site control. For the next research step, determine whether any recurrence theorem
-on the singleton forces both outgoing readings on one parity at +1. The main public claim stands independently
-of that open step. No public submission has been made.
+**Assembly review.** Check the finite interval endpoints, the site and time quantifiers, and the scope of
+the padding controls. Keep the seven headline declarations in the catalogue row's own module (#463).
+The next question at the prize column is whether both outgoing readings recur on one parity at +1.

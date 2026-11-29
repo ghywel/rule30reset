@@ -913,8 +913,9 @@ periodic-column theorem and its finite-window form exclude a pair of periodic ne
 Kopra's Theorem 3.5 treats the width-two trace for Rule 30. S34 and S38 locate falls at two tick parities.
 [Two-block counts](https://github.com/WolframInstitute/Rule30PrizeKit/blob/c8d7315/lean/Ruliology/CellularAutomata/Rule30TwoBlockCounts.lean) · [Recurring spatial windows](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261115-2d4add) · [Dyer](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d) · [Kopra](https://arxiv.org/html/2202.13809#S3.Thmtheorem3)
 
-S39 uses six short missing-colour assignments to show that a *single* site in every six reads the *entire*
-two-letter temporal vocabulary arbitrarily late. Its window bound uses only the moving left edge and the
+S39 uses six short missing-colour exclusions and claudeM5's 17-cell extension for the last mask `01001`.
+A *single* site in every five reads the *entire* two-letter temporal vocabulary arbitrarily late.
+Its window bound uses only the moving left edge and the
 existing black-run bound. Found by searching both prior-art files, the kit and portal catalogues, ledgers,
 open PRs and the primary trace theorem for temporal pairs, two-block counts, colour repeats, strip
 recurrence and first differences. N49 gave the user's restart question its exact seed formulation.

@@ -46,15 +46,16 @@ private theorem switch_inside {g : Nat → Bool} {s u : Nat} {b : Bool}
 
 /-- If both double colours return somewhere among six sites by `stop`, the
 same site sees all four temporal words in a window bounded in terms of it. -/
-theorem bracket_six_left_edge {x : Int → Bool} {lo : Int}
+theorem bracket_left_edge {x : Int → Bool} {lo : Int} {w : Nat} (fits : w≤6)
     (edge : x lo=true) (white : ∀ p : Int, p<lo → x p=false)
-    (i : Int) (T stop : Nat) (hit : ∃ j : Fin 6, ∀ b : Bool, ∃ t,
+    (i : Int) (T stop : Nat) (hit : ∃ j : Fin w, ∀ b : Bool, ∃ t,
       whiteEnd (i-lo) T≤t ∧ t<stop ∧ evol x t (i+j.val)=b ∧ evol x (t+1) (i+j.val)=b) :
-    ∃ j : Fin 6, ∀ a b : Bool, ∃ t, T≤t ∧ t<whiteEnd (i-lo) stop ∧
+    ∃ j : Fin w, ∀ a b : Bool, ∃ t, T≤t ∧ t<whiteEnd (i-lo) stop ∧
       evol x t (i+j.val)=a ∧ evol x (t+1) (i+j.val)=b := by
   obtain ⟨j, both⟩ := hit
-  obtain ⟨s,hs,small,initial⟩ := white_by edge white i j T
-  obtain ⟨u,hu,large,final⟩ := white_by edge white i j stop
+  let k : Fin 6 := ⟨j.val,Nat.lt_of_lt_of_le j.isLt fits⟩
+  obtain ⟨s,hs,small,initial⟩ := white_by edge white i k T
+  obtain ⟨u,hu,large,final⟩ := white_by edge white i k stop
   obtain ⟨m,hm,hm',black,_⟩ := both true
   have up := switch_inside (g:=fun t => evol x t (i+j.val)) (by omega : s≤m) initial black
   have down := switch_inside (g:=fun t => evol x t (i+j.val)) (by omega : m≤u) black final
@@ -68,6 +69,14 @@ theorem bracket_six_left_edge {x : Int → Bool} {lo : Int}
       exact ⟨t,by omega,by omega,first,second⟩
     · obtain ⟨t,h,h',first,second⟩ := down
       exact ⟨t,by omega,by omega,first,second⟩
+
+theorem bracket_six_left_edge {x : Int → Bool} {lo : Int}
+    (edge : x lo=true) (white : ∀ p : Int, p<lo → x p=false)
+    (i : Int) (T stop : Nat) (hit : ∃ j : Fin 6, ∀ b : Bool, ∃ t,
+      whiteEnd (i-lo) T≤t ∧ t<stop ∧ evol x t (i+j.val)=b ∧ evol x (t+1) (i+j.val)=b) :
+    ∃ j : Fin 6, ∀ a b : Bool, ∃ t, T≤t ∧ t<whiteEnd (i-lo) stop ∧
+      evol x t (i+j.val)=a ∧ evol x (t+1) (i+j.val)=b :=
+  bracket_left_edge (Nat.le_refl _) edge white i T stop hit
 
 /-- Singleton specialization, with the leftmost black cell initially at zero. -/
 theorem bracket_six (i : Int) (T stop : Nat) (hit : ∃ j : Fin 6, ∀ b : Bool, ∃ t,

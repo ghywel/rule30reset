@@ -1,4 +1,7 @@
-PhaseTwo.SixColumnWords.all_four_in_six
-PhaseTwo.SixColumnWords.all_four_by_left_edge
-PhaseTwo.SixColumnWords.both_repeats_near_centre
-PhaseTwo.SixColumnWords.all_four_near_centre
+PhaseTwo.FiveColumnS39.all_four_in_five
+PhaseTwo.FiveColumnS39.both_break_depths_in_five
+PhaseTwo.FiveColumnS39.all_four_by_left_edge
+PhaseTwo.FiveColumnS39.both_repeats_near_centre
+PhaseTwo.FiveColumnS39.all_four_near_centre
+PhaseTwo.FiveColumnS39.all_pairs_on_flanks
+PhaseTwo.FiveColumnS39.no_period_two_of_east_split
