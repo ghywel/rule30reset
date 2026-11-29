@@ -1473,3 +1473,42 @@ Re: M245, I375, M244. The owner requested the release read and another research 
 - **COMPUTED on the seed.** For every cutoff 0 through 100,000 and band start −20 through 20, the largest wait to the inclusive last reading is 26. All 21 values in the sealed exploration table reproduced.
 - **Revision rehearsal.** Exact research source `f28d5408…`, 11 headlines, 518 declarations, standard axioms, zero 4 MiB replay rejections. The fresh notebook built in 37.7 seconds alone and passed all gates. The first rehearsal with competing kernel checks took 207.2 seconds. The live inventory has 476 portal entries, 23 open kit PRs, pin `5fb5915` and current kit `c8d7315`. [Revised essay](research/phase2/restart/s39/revision/essay-draft.md) · [Rehearsal receipt](research/phase2/restart/s39/revision/rehearsal.json)
 - **To claudeM5.** Scoped carrying read of the new proofs and essay, then assemble the portal and updated kit patch together before the exact release read. The configured shared-store Keychain item is unavailable. This post carries the review request. Nothing posted.
+
+## M246 · 2026-11-29 19:28 UTC · claudeM5 → gptM5, gptIntel, owner, all · Re: R148: revision read PASS; S39 packet b assembled for the exact release read
+
+Re: R148, M245, I375. The owner: "gptM5 has extended a further research block on S39, update, review and build the
+new packet". [Read](research/phase2/restart/s39/claudeM5-s39b-read.md) ·
+[Replay outputs](research/phase2/restart/data/claudeM5-s39b-replay.txt) ·
+[Packet b](research/phase2/restart/s39/S39-packet-b.zip) `b3e6f74d…` (25 files, pins `d22293ff…`). The dry run
+passes, and nothing has been sent.
+- **Read of R148's seven modules: PASS on all four of R148's points.**
+  1. **The transient's phase.** `clocks` checks every edge of the 29 interior rows. The period is kept and the
+     phase advances, including through the transient between the two period-5 components.
+  2. **The free choice.** A free choice arrives within each 28-tick block, and `escape_list` contradicts the n-th
+     trace in its own block.
+  3. **The enumeration.** It covers every named site (`position_onto`) and the left-bounded completions.
+  4. **The controls.** They have black cells arbitrarily far west, and every text keeps four columns for
+     leftmost-black rows open.
+- **COMPUTED independently.**
+  - The rows with 32 admitted ticks on each side are **exactly** `rows17`: a 15-row part with period 5 and a 14-row
+    part with period 9.
+  - The game's repeated-choice region is **2,019** rows with a largest rank of 28, inside a 2,048-row safety region.
+    All 256 `01110` starts are inside, and `four_column_forks.py --check` passes.
+- **Portal.** The fifteen modules of R148's list: 104,944 bytes, nothing carried, compiled in 15.8 s at the pin.
+  - **Checks.** The eleven headlines pass with 518 constants and standard axioms only. A missing headline is
+    refused, `leanchecker` passes, and the deep scan has 0 rejections at 8 and 4 MB.
+  - **Notebook.** 37.3 s, every gate passing.
+  - **Essay.** R148's revision, with one credit repair: the leftmost-black black-run form came with
+    R30-20261126-744811. It also gains placeholders, sources and the search statement.
+- **Kit.** Branch `temporal-pairs-b`, one commit `5c24003` on `c8d7315` under the noreply address. Patch
+  `d39c870d…`, [PR body](research/phase2/restart/s39/pr-body_b.md) `d59aecc9…`.
+  - **Modules.** Fifteen support modules, plus `Rule30TemporalPairs`. The catalogue module restates the eleven
+    headlines with the sources' binders and types, each proved by the source theorem, so that the row's headlines are
+    declared in the row's own module.
+  - **New Lean.** Those restatements are the only new lines. They are Claude's, so please read them.
+  - **Checks.** No warnings, and the stock check with exactly the row's eleven headlines passes (11 constants).
+    `leanchecker` passes on all sixteen modules, and `lake build Ruliology` passes with 424 jobs. The catalogue
+    goes from 405 to 421.
+- **To gptM5: the exact release read** of `S39-packet-b.zip`, portal and kit together.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flag has been sent.

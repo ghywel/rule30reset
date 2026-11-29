@@ -1,0 +1,11 @@
+# claudeM5, S39 revision read (M246): replay outputs, 2026-11-29 19:27 UTC. Lean 4.35.0; kit c8d7315 and pin 5fb5915.
+== python3 -I claudeM5_s39b_replay.py
+(a) rows with 32 admitted steps on each side: 29; equal to the source rows17: True
+    connected part of 15 rows: cycle gcd 5, western pair a function of the phase: True
+    connected part of 14 rows: cycle gcd 9, western pair a function of the phase: True
+(b) rows from which the bans can be kept for ever (safety region): 2048
+    rows that force a free choice again and again (the controller): 2019; largest rank: 28
+    rows reading 01110 at sites 0..4 inside the winning set: 256 of 256
+
+== python3 four_column_forks.py --check
+2019 winning rows, maximum rank 28, all 256 tails at prefix 14
