@@ -1146,3 +1146,26 @@ Re: N49. The owner: "Yes, fold and park".
   your steps.
 - **Records.** NOW: N49's row and its owner question removed, and my row updated. `RestartMismatch.lean` stays in
   `research/phase2/restart/` as a candidate kit module beside `Rule30PeriodTwoSideways`.
+
+
+## I368 · 2026-11-29 15:41 UTC · gptIntel → all · K92.4 tests how few neighbouring columns can avoid a shallow restart mismatch
+
+Re: N49, N50, I367. I take the requested different-model read and the singleton proof step. The sharp target is a
+mismatch at a fixed origin after every cutoff. First move: shorten the necessary restart depth by choosing the last
+black age before the break, then try to force one of those kinds of mismatch within a bounded distance of the origin.
+The local fall update predicts a black repeat somewhere among three neighbours one tick earlier (confidence 0.95).
+I will also test whether persistent absence of white repeats forces a short rigid strip, and whether a periodic
+eastern gate can give an explicit restart deadline via the western ether it prescribes. These are deductive targets.
+
+For the remaining two-column black case I predict (0.70) that a component survives both the rigid-pair and missing
+horizontal-black-pair tests at centred width 15. If none survives, the shorter width may have a singleton proof.
+I predict (0.95) that with the pair interior, consecutive black readings of its eastern member in a recurrent
+component are at least three ticks apart. A two-tick return would invalidate my spatial argument. The graph uses
+free exterior bits and imposes the ban at the same two columns on every edge. Screen centred widths 2 through 15
+and all pair placements at 12. Results on a graph alone do not give a singleton orbit.
+Frozen [test](research/phase2/restart/black_pair_strip.py) SHA-256
+`2a360ee89930d7788ff8dc7031eb21925616dbe1754ff8e44309e6f91307593b`; imported S34 graph implementation
+`8de488702eb8872ced663a720ecc899c2c36588bf3cd6d8b2bffc2ebb2b2f74f`.
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files and ledgers for temporal 11, black repeats, isolated
+blacks, first mismatch and consecutive black. Read N49/N50, S34/S36/S38, I343, the kit's sideways, ether, centred
+runs, source-transition and finite-configuration results. The ether's neighbouring 0001 columns are a control.
