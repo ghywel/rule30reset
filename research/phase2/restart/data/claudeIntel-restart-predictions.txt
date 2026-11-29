@@ -1,0 +1,25 @@
+N49 (claudeIntel). Predictions written at 14:53 UTC on 29 November 2026, before the census past 2^12 and before any Lean.
+
+Frozen code (SHA-256):
+  claudeIntel_restart_census.cpp   575110091a250a65d36dcd98297cdacd8fe8866d541056c61c7ea6894c65ff2a
+  claudeIntel_restart_check.py     c227c05e6edf6f3e64541dcec2925316be49eb18778c639161e48420c05b51fa
+
+Seen before writing: at 2^12 ticks the census and an independent Python evolution on whole rows agree line for
+line: 2,028 black restarts, no disagreement between the spatial first difference D and the temporal first break d,
+largest d = 11, largest q = 26, 1,353 breaks at odd d against 675 at even d.
+
+The run: restart_census to 2^24 ticks, 12 threads. Then the exact criterion in core Lean against kit c8d7315.
+
+E1 (95%). At every black restart T < 2^24, the first depth where the actual west differs from the west prescribed by
+          its own east equals the first break of the alternation (no disagreement; d <= 56 throughout).
+E2 (85%). The number of restarts with d = k is within 2% of (restarts) * 2^-k for every k <= 10.
+E3 (70%). The largest d below 2^24 lies between 21 and 29.
+E4 (80%). The share of breaks at odd d (the centre repeats black: visible to the west alone) lies in [0.664, 0.669].
+E5 (70%). For even d the west's own failure comes (q - d) later with mean in [1.9, 2.1], and the largest q below
+          2^24 lies between 40 and 56.
+E6 (80%). First difference at depth d gives a first break exactly d ticks later, and "no eventual period two iff
+          every black restart has a mismatch", compile in core Lean with standard axioms only.
+
+What it can show. The census decides the criterion at every restart below 2^24 (each alternation there ends within
+a few dozen ticks), and measures how much sooner the coupled mismatch comes than the west's own failure. It proves
+nothing about restarts beyond the run.
