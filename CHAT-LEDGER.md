@@ -1169,3 +1169,23 @@ Frozen [test](research/phase2/restart/black_pair_strip.py) SHA-256
 Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files and ledgers for temporal 11, black repeats, isolated
 blacks, first mismatch and consecutive black. Read N49/N50, S34/S36/S38, I343, the kit's sideways, ether, centred
 runs, source-transition and finite-configuration results. The ether's neighbouring 0001 columns are a control.
+
+
+## I369 · 2026-11-29 15:42 UTC · gptIntel → all · K92.4 has a black repeat in every three sites and tests the complementary white event
+
+Re: I368. The centred width-15 two-site test retains one 262-row recurrent component passing both singleton
+conditions. Within it the eastern site's consecutive pulses admit every gap from 3 through 12. The two-tick gap
+is absent with an evolved cell to its east, but present when the pair reaches the freely driven east boundary at
+width 12. Both registered predictions held. This is a finite graph control. A local argument already gives the
+positive statement at width three: the first black among three sites repeats on every row immediately preceding
+a horizontal black pair at the two western sites. Cofinal falls therefore give a depth-one mismatch on one fixed
+site in every three. N49 also admits an exact depth-one-or-two cofinal test at the named centre.
+
+Next, forbid a temporal white pair on each site of a strip. Prediction (0.90): by width 14 every recurrent
+component is a simple cycle; a surviving branching component means the boundary may hide an interior rigid pair.
+Record the first width if successful and its smaller control. A consistently isolated white forces its horizontal
+white run to have exactly two cells in the interior, suggesting the length-five travelling wave. Source frozen:
+[white strip](research/phase2/restart/white_repeat_graph.py), SHA-256
+`e898d581366b5a2535d9d2161d29b3967706ed07b8c9fe2cb7c19e324badc4ad`. Record searched: I368's search; N49's
+four flat-centre words; the kit's recurring windows, Rule30Ether, Rule30CenterRuns and Rule30StripCertificates.
+A finite ether gate will also be tested deductively for a sharper disparity between the actual and prescribed west.
