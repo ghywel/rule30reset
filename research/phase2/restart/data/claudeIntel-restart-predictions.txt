@@ -23,3 +23,10 @@ E6 (80%). First difference at depth d gives a first break exactly d ticks later,
 What it can show. The census decides the criterion at every restart below 2^24 (each alternation there ends within
 a few dozen ticks), and measures how much sooner the coupled mismatch comes than the west's own failure. It proves
 nothing about restarts beyond the run.
+
+Added at 15:02 UTC, before the decoupled run past 2^12 (the main census was still running and unread):
+  claudeIntel_restart_decoupled.cpp   c9475299123e4c32c446ea2093766e365bac278e83cbbb6a85e4402929cae09e
+Seen: at 2^12 its coupled lines equal the census's, and 2,010 decoupled pairs give first differences 1:1014 2:502
+3:245 4:119 5:63 6:38 7:17 8:9 9:2 10:1.
+E7 (75%). To 2^24, the decoupled pairs' first-difference counts are within 2% of the true pairs' counts of d at every
+          depth k <= 10: near the centre the east's prescription is as independent of its own west as of another's.
