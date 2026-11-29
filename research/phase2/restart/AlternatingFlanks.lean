@@ -91,4 +91,29 @@ theorem all_pairs_on_flanks {T : Nat} (clock : Clock T) :
     | false => exact ⟨t,ht,w,w'⟩
     | true => exact ⟨t+2,by omega,b1,b2⟩
 
+/-- At a black eastern neighbour the next eastern bit reads the complement
+of the current centre. This permits a test that observes site +1 alone. -/
+theorem east_black_reads_centre {t : Nat} (on : cell t 1=true) :
+    cell (t+1) 1 = !cell t 0 := by
+  rw [step' t 1 0 1 2 rfl rfl rfl,on]
+  cases cell t 0 <;> rfl
+
+/-- If 10 and 11 both start arbitrarily late at +1 on the SAME absolute
+parity, the two readings force opposite centre colours on that parity. -/
+theorem no_period_two_of_east_split (p : Fin 2)
+    (split : ∀ b : Bool, ∀ B, ∃ t, B≤t ∧ t%2=p.val ∧ cell t 1=true ∧ cell (t+1) 1=b) :
+    ¬∃ T, ∀ t, T≤t → cell (t+2) 0=cell t 0 := by
+  rintro ⟨T,per⟩
+  obtain ⟨s,hs,ps,onS,afterS⟩ := split false T
+  obtain ⟨u,hu,pu,onU,afterU⟩ := split true s
+  have same (k : Nat) : cell (s+2*k) 0=cell s 0 := by
+    induction k with
+    | zero => rfl
+    | succ k ih => rw [show s+2*(k+1)=s+2*k+2 by omega,per _ (by omega),ih]
+  have cu : cell u 0=cell s 0 := by
+    simpa only [show s+2*((u-s)/2)=u by omega] using same ((u-s)/2)
+  rw [east_black_reads_centre onS] at afterS
+  rw [east_black_reads_centre onU,cu,afterS] at afterU
+  contradiction
+
 end PhaseTwo.AlternatingFlanks

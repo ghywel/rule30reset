@@ -197,6 +197,11 @@ with two cofinal falling residues. Every dyadic shell from age 8 also has falls 
 outside a single phase, even for an eventually nonperiodic trace made of nondecreasing triples.
 [Every-modulus proof](research/phase2/falling-phases/every-modulus.md)
 
+For every start with a leftmost black, a fixed column in every six reads all four temporal doublets arbitrarily
+late. On singleton sites 0 through 5, from any age $T$ one column starts both repeats by $2T+30$.
+If the prize column alternates, −3, −2 and +1 already have all four. At +1, cofinal `10` and `11` on one
+common starting parity would break that clock. This named-site step remains open. [S39 and N49 read](research/phase2/restart/k92-4-doublets.md)
+
 **Why it resists.** No invariant measure belongs to the seed; mixing and genericity speak of almost every point and
 of no particular one. Both edges are known exactly (left diagonal j has period 2ʲ, right diagonal j about 2^(j/2)),
 and the centre at tick t is t cells from each. Whatever is true of every row is too weak, because other rows have

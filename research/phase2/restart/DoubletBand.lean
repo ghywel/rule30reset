@@ -47,6 +47,28 @@ theorem only_five_mask {x : Int → Bool} {lo : Int} (black : x lo=true)
   obtain ⟨k,h,cov⟩ := covers_five ⟨m,hm⟩ ne
   exact (cert h).excludes (checked h) black white (i+k.val) T (avoids_subword cov no)
 
+/-- If the exceptional five-site assignment ever holds forever, each of its
+sites repeats the opposite colour cofinally. In particular none alternates. -/
+theorem opposite_repeats_in_five {x : Int → Bool} {lo : Int} (black : x lo=true)
+    (white : ∀ j : Int, j<lo → x j=false) (i : Int) {T : Nat}
+    (tail : AvoidsMask (evol x) 5 i 18 T) (k : Fin 5) :
+    CofinalPair (evol x) (i+k.val) (!(18 : Nat).testBit k.val) (!(18 : Nat).testBit k.val) := by
+  let changed := fun j : Fin 5 => 18 ^^^ (2^j.val : Nat)
+  have table : ∀ a : Fin 5, changed a < 32 ∧ changed a ≠ 18 ∧ ∀ b : Fin 5,
+      (changed a).testBit b.val = (if b=a then !(18 : Nat).testBit b.val else (18 : Nat).testBit b.val) := by
+    decide +kernel
+  intro B
+  apply Classical.byContradiction
+  intro missing
+  apply (table k).2.1
+  apply only_five_mask black white i (table k).1 (T:=T+B)
+  intro j t ht
+  rw [(table k).2.2 j]
+  by_cases eq : j=k
+  · subst j; simp only [ite_true]
+    exact fun pair => missing ⟨t,by omega,pair⟩
+  · simpa [eq] using tail j t (by omega)
+
 /-- The same fixed singleton column has black-first restarts breaking at
 depth one (11) and at depth two (100), each after every cutoff. -/
 theorem both_break_depths_in_six (i : Int) : ∃ j : Fin 6,

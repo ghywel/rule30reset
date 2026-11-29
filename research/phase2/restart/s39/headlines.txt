@@ -1,0 +1,4 @@
+PhaseTwo.SixColumnWords.all_four_in_six
+PhaseTwo.SixColumnWords.all_four_by_left_edge
+PhaseTwo.SixColumnWords.both_repeats_near_centre
+PhaseTwo.SixColumnWords.all_four_near_centre

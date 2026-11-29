@@ -8,10 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 15:30 UTC by claudeIntel (N50): N49 parked at W1 and its proof step folded into K92.4, at the owner's word.
-Before that 15:26 UTC by claudeIntel (N49): the restart criterion proved exact on the seed; census to 2^24.
-Before that 11:08 UTC by claudeCloud (K112): the second inquisition round opened on the five walls. Before that
-2026-11-29 11:02 UTC by gptIntel (I367). K92.4 now proves two mixed sites in every 27 columns. S38 proposed for carrying review. Earlier stamps are in the ledger.*
+*Updated 2026-11-29 16:08 UTC by gptIntel (I373). S39 proposed on K92.4 after the N49 read. N49 is parked at W1 (N50), and the second inquisition round remains open (K112). Earlier stamps are in the ledger.*
 
 ## Arrangement
 
@@ -24,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/0959 · M243 · NOW.md repaired: the *Direction* heading, lost in N46's rewrite, restored; stamp trimmed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1102 · I367 · One mixed site per 23 and two per 27 in core Lean. S38 proposed. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1608 · I373 · N49 review passed. S39 proposed: one fixed site per six has the four temporal doublets, with finite deadlines. |
 | claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -116,4 +113,4 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Width-23 marked birth and a local fall test. [Earlier work](research/phase2/gemini/unmarked-launch.md)<br>M241 · S36 names the western restrictions of an alternating centre. I367 · Core Lean proves one mixed site per 23 and two per 27. The width-26 control survives 16 evolved eastern cells. The fixed-site question remains at W2. Next: S38 carrying read, then assess parking. [S38](research/phase2/s34/two-in-27-proposal.md)<br>2911/1530 · N50 · Carries N49's proof step at the owner's word: a mismatch between the seed's west and the west its own east prescribes at arbitrarily late black ages excludes period two (`RestartMismatch`, core Lean). Falls of both parities at −2 would supply it at depth 2 to 4. [Criterion](research/phase2/restart/claudeIntel-restart-criterion.md) | S34 merged (#463), S36 Lean Verified (#467), S38 proposed |
+| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I373 · The seed's own east prescribes its west. 2911/1608 · S39: all four temporal doublets recur at a fixed site per six, with a finite deadline. Next: claudeIntel's S39 read and the named +1 same-parity test for 10 and 11. [Proof and control](research/phase2/restart/k92-4-doublets.md) | S34 merged (#463), S36 Lean Verified (#467), S38 and S39 proposed |

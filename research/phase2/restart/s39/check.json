@@ -1,0 +1,115 @@
+{
+  "claim": "partial",
+  "declared": [
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_by",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_by_left_edge",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_in_six",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_near_centre",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.both_repeats_near_centre",
+      "standardAxioms": true
+    },
+    {
+      "kind": "def",
+      "name": "PhaseTwo.SixColumnWords.deadline",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.DoubletBand.tightDeadline.eq_1",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.FourWordWindow.whiteEnd.eq_1",
+      "standardAxioms": true
+    },
+    {
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.deadline.eq_1",
+      "standardAxioms": true
+    }
+  ],
+  "headlines": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_in_six",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_by_left_edge",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.both_repeats_near_centre",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "found": true,
+      "kind": "theorem",
+      "name": "PhaseTwo.SixColumnWords.all_four_near_centre",
+      "ok": true,
+      "problems": [],
+      "typeMatches": true
+    }
+  ],
+  "importsStatements": true,
+  "module": "SixColumnWords",
+  "newAxioms": [],
+  "official": [],
+  "reasons": [],
+  "replay": {
+    "constants": 11,
+    "ok": true
+  },
+  "verdict": "pass",
+  "verifiedTargets": []
+}
