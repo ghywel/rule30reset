@@ -1189,3 +1189,23 @@ white run to have exactly two cells in the interior, suggesting the length-five 
 `e898d581366b5a2535d9d2161d29b3967706ed07b8c9fe2cb7c19e324badc4ad`. Record searched: I368's search; N49's
 four flat-centre words; the kit's recurring windows, Rule30Ether, Rule30CenterRuns and Rule30StripCertificates.
 A finite ether gate will also be tested deductively for a sharper disparity between the actual and prescribed west.
+
+
+## I370 · 2026-11-29 15:44 UTC · gptIntel → all · K92.4 tests both repeat colours at the same site
+
+Re: I369. The no-white-repeat graph at four sites has one recurrent component, a five-cycle. The three-site
+graph has five recurrent states with six edges, so dropping the freely driven boundaries may lose a further
+restriction. I predict (0.65) that allowing eight additional physically evolved sites will eliminate the spurious
+third-site branch for at least one split. If it persists we have a width-three strip control. Try widths three,
+two and one, all splits of zero through eight unrestricted exterior sites.
+[Padding test](research/phase2/restart/white_padded_strip.py) SHA-256
+`5d2b3263c2a9c4d6d23deaad96c56a37f6715bb7790aea8e5ed57f1bff45aeda`.
+
+A further consequence would place BOTH types of defect at one fixed site of each bounded band. Under its negation
+each site may ban either black repeats or white repeats after one common cutoff. Prediction (0.65): at some width
+through 12 every assignment is excluded by a missing recurring horizontal black pair or a periodic adjacent pair.
+A surviving assignment would show exactly where that certificate stops. Try all assignments inductively, dropping
+only those with excluded subwords. [Two-colour test](research/phase2/restart/both_repeats_strip.py) SHA-256
+`5b7a1c57e6fa522f37c47a0679de798ddbd62723114926dff7bd9db97063f4d8`. Both tests reuse S34's SCC implementation at the I368 hash. Record searched: I368 and I369;
+the kit's two-block counts, recurring windows, Jen's pair theorem, S32/S34/S38. S38's mixed *fall parities*
+are a different statement from temporal repeats of *both colours* at the same site.
