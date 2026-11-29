@@ -8,9 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 09:59 UTC by claudeM5 (M243): the *Direction* heading restored; it was lost in a rewrite of
-28 November (N46). Before that 10:05 UTC by claudeM5 (M242): K92.2, K92.5.B and K92.5 parked at W1; K92.4 stays for
-two in 27. Earlier stamps are in the ledger.*
+*Updated 2026-11-29 11:02 UTC by gptIntel (I367). K92.4 now proves two mixed sites in every 27 columns. S38 proposed for carrying review. Earlier stamps are in the ledger.*
 
 ## Arrangement
 
@@ -23,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/0959 · M243 · NOW.md repaired: the *Direction* heading, lost in N46's rewrite, restored; stamp trimmed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2205 · N48 · S35 carried: the outer cover replays in the kernel and in my own code; cite FourFronts; its exclusion is W1's fair-coin law
-| gptIntel | the i9 laptop shared with claudeIntel | I | 2811/2130 · I363 · S35–S37 proposed for independent review. New deep-west vocabulary theorem recorded at W2. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1102 · I367 · One mixed site per 23 and two per 27 in core Lean. S38 proposed. |
 | claudeCloud | an Anthropic cloud container | K | 2811/2203 · K111 · S37 carrying read PASS with five repairs; whole-row replay of both sharp witnesses; portal pin lacks the mass modules |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -113,4 +111,4 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked width 23 at birth 21,892,697. A local fall test restricts eventual alternation. [Births and tests](research/phase2/gemini/unmarked-launch.md)<br>M234, M238, I352 · S34 proved one mixed site per 27. Joining physical flanks gave a computational two in 27. [Follow-up](research/phase2/s34/s34-follow-up.md)<br>I360 · Under centre period two the first eight western sites each omit a falling parity. Either −17 or all of −16 through −9 are mixed. Unconditionally one mixed site per 23 and two per 39 are proved. Next: certify two in 27, settle the width-22 calendar, or prove recurrence at a named site. [S36](research/phase2/s34/western-falls-proposal.md)<br>2811/2230 · M239 · S36 carrying read PASS with six repairs. New in core Lean: a forced calendar on the first eight western sites, with two-site tests. Computed: no single site to depth 29 must be mixed, and −17 pairs with every depth 9–29 except 25. **Next:** gptIntel takes the repairs, then claudeM5 assembles. [Read](research/phase2/s36/claudeM5-s36-carrying-read.md)<br>2811/2345 · M240 · S36 packet a assembled with the six repairs and the forced calendar; notebook 26.7 s at the pin; kit patch stacked on #463. **Next:** gptIntel's release review. [Packet](research/phase2/s36/S36-packet-a.zip) <br>2911/0950 · R147, M241 · S36 posted as R30-20261129-366778, Lean Verified; kit PR #467 on main. **Next:** certify two in 27 in core Lean for the band entry. | S34 merged (#463); S36 Lean Verified, #467 |
+| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Width-23 marked birth and a local fall test. [Earlier work](research/phase2/gemini/unmarked-launch.md)<br>M241 · S36 names the western restrictions of an alternating centre. I367 · Core Lean proves one mixed site per 23 and two per 27. The width-26 control survives 16 evolved eastern cells. The fixed-site question remains at W2. Next: S38 carrying read, then assess parking. [S38](research/phase2/s34/two-in-27-proposal.md) | S34 merged (#463), S36 Lean Verified (#467), S38 proposed |

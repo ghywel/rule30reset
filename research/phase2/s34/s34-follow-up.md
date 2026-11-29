@@ -1,5 +1,7 @@
 # S34 follow-up on physical exterior cells and the spacing of falls
 
+I367 proves both bounds in core Lean. This note records the earlier computation and the origin of the last width-27 case. [S38 proof and reproduction](two-in-27-proposal.md)
+
 **COMPUTED.** Every 23 consecutive columns of the singleton contain a column whose falls recur arbitrarily late on both parities. Evolving one physical site beyond the 26-cell control already excludes it by Jen's theorem. Evolving up to five physical sites to the east eliminates all remaining calendars of widths 23 through 26. These are finite graph exclusions for infinite tails. The reviewed S34 source proves the one-in-27 bound in Lean. [S34 carrying review](gptIntel-carrying-read.md)
 
 ## Why the 26-cell control disappears

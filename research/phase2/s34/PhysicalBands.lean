@@ -21,7 +21,7 @@ private theorem spin_get (p : Fin 2) {l : List Nat} {j : Nat} (hj : j<l.length) 
     (spinWord p l).getD j 0 = if l.getD j 0 = 2 then 2 else (l.getD j 0+p.val)%2 := by
   simp [spinWord,spinNat,List.getD_eq_getElem?_getD,List.getElem?_map,List.getElem?_eq_getElem hj]
 
-private theorem append_tail {i : Int} {l r : List Nat} (hl : Tail i l)
+theorem append_tail {i : Int} {l r : List Nat} (hl : Tail i l)
     (hr : Tail (i+l.length) r) : Tail i (l++r) := by
   obtain ⟨A,ha⟩ := hl
   obtain ⟨B,hb⟩ := hr
@@ -33,7 +33,7 @@ private theorem append_tail {i : Int} {l r : List Nat} (hl : Tail i l)
     have part := hb (j-l.length) (by omega) t (by omega) (e ▸ hit)
     simpa only [List.getD_eq_getElem?_getD,List.getElem?_append_right (by omega : l.length≤j)] using part
 
-private theorem tail_part {l w : List Nat} {k : Nat} {i : Int} (h : Tail i l)
+theorem tail_part {l w : List Nat} {k : Nat} {i : Int} (h : Tail i l)
     (bound : k+w.length≤l.length) (same : ∀ j, j<w.length → l.getD (k+j) 0=w.getD j 0) :
     Tail (i+k) w := by
   obtain ⟨T,ht⟩ := h
@@ -42,7 +42,7 @@ private theorem tail_part {l w : List Nat} {k : Nat} {i : Int} (h : Tail i l)
   apply ht _ (by omega) _ late
   simpa [Int.add_assoc] using hit
 
-private theorem avoid_cover (w : List Nat) (hw : w∈coverWords) (p : Fin 2) (i : Int) :
+theorem avoid_cover (w : List Nat) (hw : w∈coverWords) (p : Fin 2) (i : Int) :
     ¬ Tail i (spinWord p w) := by
   rintro ⟨T,ht⟩
   let s := 2*T+p.val
@@ -95,11 +95,12 @@ private theorem flank_classifies (w : Nat) (lo : 16≤w) (hi : w≤22) : Classif
   rcases widths with rfl|rfl|rfl|rfl|rfl|rfl|rfl
   all_goals first | exact cls16 | exact cls17 | exact cls18 | exact cls19 | exact cls20 | exact cls21 | exact cls22
 
-theorem flank_tail {w : Nat} (lo : 16≤w) (hi : w≤22) (i : Int)
+theorem tail_of_classifies {w : Nat} {menu : List (List Nat)} (pos : 0<w)
+    (classes : ClassifiesAny w 2 menu) (i : Int)
     (none : ∀ j : Fin w, ¬ BothFalls (i+j.val)) :
-    ∃ l ∈ flankMenu w, ∃ p : Fin 2, l.length=w ∧ Tail i (spinWord p l) := by
-  obtain ⟨s,a,valid,zero,run⟩ := physical_calendar (by omega : 0<w) i none
-  rcases flank_classifies w lo hi a valid zero with good | listed
+    ∃ l ∈ menu, ∃ p : Fin 2, l.length=w ∧ Tail i (spinWord p l) := by
+  obtain ⟨s,a,valid,zero,run⟩ := physical_calendar pos i none
+  rcases classes a valid zero with good | listed
   · exact (no_physical_pair _ _ _ (good _ run)).elim
   let p : Fin 2 := ⟨s%2,by omega⟩
   refine ⟨_,listed,p,by simp [labelsOf],s,?_⟩
@@ -118,6 +119,11 @@ theorem flank_tail {w : Nat} (lo : 16≤w) (hi : w≤22) (i : Int)
   change (if a j=2 then 2 else (a j+s%2)%2)=t%2
   simp only [ite_eq_right (by omega : a j≠2)]
   omega
+
+theorem flank_tail {w : Nat} (lo : 16≤w) (hi : w≤22) (i : Int)
+    (none : ∀ j : Fin w, ¬ BothFalls (i+j.val)) :
+    ∃ l ∈ flankMenu w, ∃ p : Fin 2, l.length=w ∧ Tail i (spinWord p l) :=
+  tail_of_classifies (by omega) (flank_classifies w lo hi) i none
 
 /-- Two distinct columns with falls cofinal on both parities in every 39. -/
 theorem two_sites_every_39 (i : Int) : ∃ a b : Fin 39,
