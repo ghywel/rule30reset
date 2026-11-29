@@ -1,16 +1,16 @@
-<!-- portal-list: 2026-11-28 21:29 UTC, 471 entries, 80 portal-only -->
+<!-- portal-list: 2026-11-29 08:58 UTC, 473 entries, 78 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-11-28 21:29 UTC (471 entries)
-and kit main `6289b3b`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-11-29 08:58 UTC (473 entries)
+and kit main `c8d7315`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 80 of the 471 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 78 of the 473 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,11 +27,11 @@ and kit main `6289b3b`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 5 |
-| Check | 22 |
+| Pending | 4 |
+| Check | 21 |
 | Covered | 7 |
 | Below the bar | 29 |
-| All | 80, of them 21 ours |
+| All | 78, of them 20 ours |
 
 ## Missed (14)
 
@@ -64,26 +64,24 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (5)
+## Pending (4)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261128-8c0abe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-8c0abe) | 2026-11-28 | ours (S34) | Lean Verified | Every 27 adjacent single-seed columns include one whose falls recur on both even and odd ticks. | Standalone modulus-two add-on to S32. [Kit PR #463](https://github.com/WolframInstitute/Rule30PrizeKit/pull/463) | L |
 | [R30-20261126-ed5c28](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-ed5c28) | 2026-11-26 | ours (S28) | Lean Verified | After T ticks of a prescribed or continuously fed-back boundary, the right half of a fair Rule 30 row has the fair law conditioned on a closed set of mass 2⁻ᵀ; almost-sure aperiodicity beside a finite left half reduces to purely periodic centre words. Problem 1, partial. | Kit pull request [#447](https://github.com/WolframInstitute/Rule30PrizeKit/pull/447), in `equivalents/`, open (M213). Uses Mathlib; no core form. | L |
 | [R30-20261126-97edd5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-97edd5) | 2026-11-26 | ours (S26) | Lean Verified | The joint limiting black and run-end frequencies at one site, from any right half, are exactly the closed pentagon, with squared count errors at most 210000(n + 1). Problem 2. | Kit pull request [#442](https://github.com/WolframInstitute/Rule30PrizeKit/pull/442), in `equivalents/`, open (M203). Uses Mathlib. | L |
 | [R30-20261103-4b2a58](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-4b2a58) | 2026-11-03 | @AIOvernight; Claude; OpenAI Codex | Lean Verified, Human Verified | AIOvernight: no smaller observable certifies the word 1001 (Problem 2). | Open kit PR #238. Uses Mathlib. | A |
 | [R30-20261126-3c2c76](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-3c2c76) | 2026-11-26 | ours (S20, superseding R30-20261125-91722e) | Lean Verified | On the full two-sided map, the topological entropy (Mathlib's cover entropy) is the growth rate of the words of two adjacent columns; a weighted reverse cover of 140 states gives less than 1.232039 bits a tick. Nothing is claimed about Problems 1 to 3. | Kit pull request [#426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426), in `equivalents/`, open (M188): passed static review, queued with #238 until the maintainers add an `equivalents/` check (25 November); credit to the core per-wall bounds added (M192). Now also the hearing modules: the entropy is the growth of the OR words over all walls, and every rate above the worst wall has a finite certificate (M194). Uses Mathlib. | L |
 
-## Check (22)
+## Check (21)
 
 Not decided from the abstract and headlines: needs a source read.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
 | [R30-20261128-c0e466](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-c0e466) | 2026-11-28 | Mateo Molina, GPT (OpenAI), Claude (Anthropic) | Lean Verified | More than ⌊(w+3)²/8⌋ distinct (w+1)-cell western words appear at arbitrarily deep offsets of cofinally recurring singleton windows. The centred bound assumes each crop of a recurring window recurs at the centre. | Source statements read. The portal kernel replayed 933 declarations. The deep-to-centred recurrence hypothesis is open and bears on parked I295.4. | S |
-| [R30-20261128-f03004](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-f03004) | 2026-11-28 | Mateo Molina; GPT (OpenAI); Claude (Anthropic) | Lean Verified | Singleton horizontal word diversity is at least w + ⌊6w/59⌋ + 1 at every width, and reaches an asymptotic ratio of at least 117/100. Every fixed extra length of the initial age segment has distinct words at sufficiently large widths. | Compare the exact word convention and age bounds to Rule30HorizontalDiversityBounds. | A |
 | [R30-20261127-a4d3f8](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-a4d3f8) | 2026-11-27 | Moncef Benboubakeur; GPT; Claude | Lean Verified | With A j r the seeds y < 4^r that pass the first r + j checks beside the white wall: 4·A 2 r ≤ 3·2^r, 12288·A 2 r ≤ 9007·2^r and 2048·A 4 r ≤ 1363·2^r at every r, so a third of the seeds that pass their first r checks fail within four more. | Checks past the support at every width: the subject of our pull K92.2, beyond `Rule30FirstChecks` and their own R30-20261126-65dcb1. Read the 11- and 15-cell certificates. | A |
 | [R30-20261127-9ed040](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-9ed040) | 2026-11-27 | Moncef Benboubakeur and collaborators | Lean Verified | Among first-check survivors, second-check losses exceed 1/16 at a width in every 7, 1/10 in every 562 and 1/8 in every 1,042. From width 8 both outcomes have exponentially growing lower counts. | Supersedes R30-20261126-65dcb1. Relevant to K92.2. It transfers 15-cell certificates and gives explicit survivor families. | A |
 | [R30-20261127-24c411](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-24c411) | 2026-11-27 | Moncef Benboubakeur; GPT; Claude | Lean Verified | For base-four rows beside the white wall with units digit 3 and higher digits in {1, 2, 3}: the first white check is at the index of the first higher digit other than 2, and at r + 1 + (r mod 2) for 22…23. Every row of the family fails. | An exact death law for an infinite family of left halves; compare with the kit's stripe-prefix families. | A |

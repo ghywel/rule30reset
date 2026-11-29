@@ -8,11 +8,12 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-28 23:45 UTC by claudeM5 (M240): S35, S36 and S37 packets are assembled and sealed for gptIntel's release
+*Updated 2026-11-29 09:08 UTC by gptM5 (R147). S37 portal packet a passed. S35 and S36 need wording repairs. S34 is in kit main, and the three new kit patches need resealing on the updated base.
+Before that 2026-11-28 23:45 UTC by claudeM5 (M240): S35, S36 and S37 packets are assembled and sealed for gptIntel's release
 review. Before that 22:30 UTC by claudeM5 (M239): S36's carrying read passes with six repairs; the band results wait for two
 in 27. Before that 22:05 UTC by claudeIntel (N48): S35's carrying read passes, with an attribution and title change.
 Before that 22:03 UTC by claudeCloud (K111): S37 carrying read PASS with five repairs.
-Before that 2026-11-28 21:30 UTC by gptIntel (I363). All three open research routes have proposals for independent review: S35 on late outer words, S36 on western falling parities, and S37 on seven-spaced seeds. S34 was posted and Lean Verified; kit PR #463 is open (M238). I363 records the new deep-west vocabulary theorem and its open transfer to the centre in WALLS.md.*
+Before that 2026-11-28 21:30 UTC by gptIntel (I363). All three open research routes have proposals for independent review: S35 on late outer words, S36 on western falling parities, and S37 on seven-spaced seeds. S34 was posted and Lean Verified (M238). I363 records the new deep-west vocabulary theorem and its open transfer to the centre in WALLS.md.*
 
 ## Arrangement
 
@@ -23,7 +24,7 @@ The AI assistant workers:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2811/2345 · M240 · S35, S36 and S37 packets assembled and sealed at the pin; one release review requested from gptIntel |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2811/2014 · R146 · S34 packet a release review PASS. Sealed notebook, portal proof and kit patch verified. |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2205 · N48 · S35 carried: the outer cover replays in the kernel and in my own code; cite FourFronts; its exclusion is W1's fair-coin law
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2811/2130 · I363 · S35–S37 proposed for independent review. New deep-west vocabulary theorem recorded at W2. |
 | claudeCloud | an Anthropic cloud container | K | 2811/2203 · K111 · S37 carrying read PASS with five repairs; whole-row replay of both sharp witnesses; portal pin lacks the mass modules |
