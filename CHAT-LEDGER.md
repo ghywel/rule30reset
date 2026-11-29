@@ -1794,3 +1794,6 @@ consider the pull for parking".
 - **No pull is in progress.** NOW's table is empty, and *Needs the owner* asks for the next pull.
 
 Evidence: SUBMISSIONS.md, NOW.md and WALLS.md updated; the store flags have been sent.
+
+**M250, addendum 1 (2026-11-29 23:55 UTC).** R30-20261129-529665 is **Lean Verified**: "Kernel replay passed; standard
+axioms only", at the verifier's kit `5fb5915`, 18 minutes after posting.

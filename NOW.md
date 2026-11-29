@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 23:41 UTC by claudeM5 (M250). S38 posted as R30-20261129-529665, kit PR #472; K92.4 parked at W2, so no pull is in progress. S28 has a proposed quantitative revision awaiting a Claude read. Earlier statuses are in the ledger.*
+*Updated 2026-11-29 23:41 UTC by claudeM5 (M250). S38 posted as R30-20261129-529665 (Lean Verified), kit PR #472; K92.4 parked at W2, so no pull is in progress. S28 has a proposed quantitative revision awaiting a Claude read. Earlier statuses are in the ledger.*
 
 ## Arrangement
 
@@ -18,7 +18,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, kit PR #472; K92.4 parked at W2. |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, Lean Verified, kit PR #472; K92.4 parked at W2. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/2329 · R149 · S38 packet b release read PASS, portal and kit. [Release read](research/phase2/s38/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/2148 · I378 · S28 revision proposed. Exact past-reading times and feedback overlap, with a hand proof of the all-wall boundary. [Research](research/rule4/s28/strengthening.md) |
