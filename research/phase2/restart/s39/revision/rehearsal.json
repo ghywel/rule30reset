@@ -1,0 +1,33 @@
+{
+  "kind": "R148 research rehearsal",
+  "kitMain": "c8d7315957ec96a071e047e0a793c3cdb93acd54",
+  "portalPin": "5fb591588cfa869bfdc47946799b5ddd70a903d1",
+  "build": {
+    "built": true,
+    "build_seconds": 37.7,
+    "notebook_sha256": "c31ba5d15dba053fe6bdfd4d4ef520c6a1f7db4010b52a623f0b57a2adcc07d8",
+    "notebook_bytes": 329311,
+    "iconized": true,
+    "source_sha256": "f28d5408190dab38220c4934efb894ba82a93eb01c7afe33908596ed65d0c3ee",
+    "embedded_source_sha256": [
+      "f28d5408190dab38220c4934efb894ba82a93eb01c7afe33908596ed65d0c3ee"
+    ],
+    "embedded_source_matches": true,
+    "abstract_matches": true,
+    "output_cells": 6,
+    "message_cells": 0,
+    "failed_outputs": 0,
+    "kernelcheck_ok": true,
+    "local_paths": 0,
+    "leanlink_version": "1.2.2"
+  },
+  "stockVerdict": "pass",
+  "headlineCount": 11,
+  "kernelReplay": {
+    "constants": 518,
+    "ok": true
+  },
+  "newAxioms": [],
+  "stack4MiBRejected": 0,
+  "standaloneLeanchecker": "pass"
+}

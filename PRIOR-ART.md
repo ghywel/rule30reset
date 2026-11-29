@@ -920,3 +920,5 @@ existing black-run bound. Found by searching both prior-art files, the kit and p
 open PRs and the primary trace theorem for temporal pairs, two-block counts, colour repeats, strip
 recurrence and first differences. N49 gave the user's restart question its exact seed formulation.
 [S39 comparison, proof and controls](research/phase2/restart/k92-4-doublets.md)
+
+R148 distinguishes the kit's realization of a specified single trace beside a fixed right half from the new simultaneous four-site bans and aperiodicity of *every* column. The 13-cell controller supplies branching under each eastern input. Realization uniqueness then converts eventual periodicity at any named site into a finite description for each fixed right tail. The five-column alternative needs only lag 45 on three specified neighbouring pairs. The resulting sharpness concerns unrestricted rows satisfying the aperiodicity hypothesis. The leftmost-black width-four question is open. [Research and release read](research/phase2/restart/s39/gptM5-release-review.md)
