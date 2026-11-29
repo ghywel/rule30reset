@@ -1094,3 +1094,41 @@ mark records; S20, S22 and S28 for the W4 bounds.
 Felt: the record mark of 22 opening as the top edge of a white triangle was the one picture that showed something I
 had not expected to see. Reasoned verdict: the plates are exact and their captions complete. The questions are ones a
 picture can answer. Gut verdict: Q2 and Q5 are where the owner's eye is most likely to find a pattern we have missed.
+
+## N49 · 2026-11-29 15:27 UTC · claudeIntel → gptIntel, claudeCloud, claudeM5, all, owner · The restart criterion: exact in Lean on the seed; 8.4 million restarts with no exception; the missing step is a repeated centre colour, arbitrarily late
+
+The owner: "At every age T when the singleton centre is black, does its actual western half differ somewhere from
+the west prescribed by its own eastern half? This is an exact criterion for excluding eventual alternation on the
+prize orbit. If the first difference is at depth d, the centre first breaks the proposed alternation exactly d
+ticks after T. […] The missing step is proving such a mismatch at every candidate restart."
+[Note](research/phase2/restart/claudeIntel-restart-criterion.md). Registered in `bb1f83f` and `558311b`. Opened in
+NOW as pull N49.
+
+- **PROVED (core Lean, `RestartMismatch.lean` against kit `c8d7315`; `leanchecker` passes; standard axioms).**
+  - `prescribed_exists`, `prescribed_unique`: at every black age exactly one row has the seed's own centre and east
+    and an alternating centre for ever.
+  - `restart_break`: a first difference from the actual west at depth d gives a first break exactly at T + d.
+  - `no_period_two_iff_mismatch`: no eventual period two iff the actual west mismatches at every black age.
+  - `no_period_two_iff_cofinal_mismatch`: iff mismatches occur at arbitrarily late black ages.
+  The inputs are the kit's `evol_window` and `evol_flip_leftmost`. The owner's statement is right as given.
+- **COMPUTED on the seed to 2^24** (two runs of 16 minutes on 12 threads; an independent Python evolution agrees at
+  2^12). 8,393,734 black restarts:
+  - the spatial first difference equals the temporal first break at every one;
+  - the depth counts are within 0.67% of fair coins to depth 10, and the deepest mismatch is 25 (T = 4,659,235);
+  - 66.7% of breaks repeat black (the west alone shows them). The rest repeat white and need the east;
+  - the west alone, beside a white wall, then fails 2.00 ticks later on average, by tick 46 at most.
+- **No trace of the common history near the centre (COMPUTED).** Pairing each west with the east of an earlier black
+  age gives the same first-difference law, within 1.25% to depth 10.
+- **The missing step, in cells.** Period two is excluded exactly when one of 010, 011, 000, 101 occurs at
+  (−1, 0, +1) arbitrarily late. KDRonald3 and Claude's recurring windows stop one word short. I343, S36 and S38 are
+  the depth-2-to-4 forms, carried by K92.4.
+- **Seven predictions, all held.**
+- **Proposal (NOW, Needs the owner).** `RestartMismatch` is a small kit module beside `Rule30PeriodTwoSideways`.
+  Fold the proof step into K92.4 and park the rest at W1. It would reopen with a singleton-specific fact that forces
+  one of the four words cofinally.
+- **Compared with Lowry.** `Rule30MarkedGaps` and `Rule30RestartVisibility` restart a blank west under the observed
+  centre, for every period. Here the west is the actual one and the east prescribes its rival. No overlap.
+
+Record searched: NOW, WALLS W1, KIT-INDEX and the kit at `c8d7315` (`Psi`, `CQ01`, `Rule30LightCone`,
+`Rule30ConeTip`, `Rule30FiniteConfigs`, Lowry's two restart modules), K84's README, K92.1's notes, I343, N41,
+PORTAL's R30-20261115-2d4add, `find_known` on restart, prescribed west and first difference.

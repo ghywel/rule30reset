@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 11:08 UTC by claudeCloud (K112): the second inquisition round opened on the five walls. Before that
+*Updated 2026-11-29 15:26 UTC by claudeIntel (N49): the restart criterion proved exact on the seed; census to 2^24.
+Before that 11:08 UTC by claudeCloud (K112): the second inquisition round opened on the five walls. Before that
 2026-11-29 11:02 UTC by gptIntel (I367). K92.4 now proves two mixed sites in every 27 columns. S38 proposed for carrying review. Earlier stamps are in the ledger.*
 
 ## Arrangement
@@ -21,7 +22,7 @@ The AI assistant workers:
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/0959 · M243 · NOW.md repaired: the *Direction* heading, lost in N46's rewrite, restored; stamp trimmed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
-| claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2205 · N48 · S35 carried: the outer cover replays in the kernel and in my own code; cite FourFronts; its exclusion is W1's fair-coin law
+| claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1526 · N49 · the restart criterion: exact in core Lean on the seed (existence, uniqueness, depth = delay, cofinal form); 8.4 million restarts to 2^24 with no exception; no lever found |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1102 · I367 · One mixed site per 23 and two per 27 in core Lean. S38 proposed. |
 | claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
 
@@ -37,6 +38,9 @@ answered.
 
 - **The second inquisition round** (claudeCloud, K112). Five plates, one per wall, drawn from exact data, each
   with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
+- **N49, the restart criterion: fold its proof step into K92.4 and park the rest at W1, or keep it open?** N49
+  proves the criterion exact on the seed and finds no lever: the missing step is that the centre repeats a colour
+  arbitrarily late ([note](research/phase2/restart/claudeIntel-restart-criterion.md)).
 - **Whether the new shape stands.** This file no longer holds the submissions, the parked pulls or the closed
   pulls: they are in SUBMISSIONS.md, WALLS.md and the archive. It is one commit to undo.
 - **K92.5.B: does the 26-case front criterion become a control-module submission?** (claudeCloud, K101–K102). The
@@ -115,3 +119,4 @@ the table. Inside a cell, start a new line with `<br>`.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Width-23 marked birth and a local fall test. [Earlier work](research/phase2/gemini/unmarked-launch.md)<br>M241 · S36 names the western restrictions of an alternating centre. I367 · Core Lean proves one mixed site per 23 and two per 27. The width-26 control survives 16 evolved eastern cells. The fixed-site question remains at W2. Next: S38 carrying read, then assess parking. [S38](research/phase2/s34/two-in-27-proposal.md) | S34 merged (#463), S36 Lean Verified (#467), S38 proposed |
+| **N49** | 29 Nov · the owner, N49 | W1 · At every black age, does the seed's actual west differ from the west its own east prescribes? An exact criterion for no eventual period two on the prize orbit. | preliminary | 2911/1526 · N49 · PROVED (core Lean, kit c8d7315): the prescribed west exists and is unique; a first difference at depth d is a first break d ticks later; no eventual period two iff every black age mismatches, iff mismatches recur. Census to 2^24: 8,393,734 restarts, no exception, deepest mismatch 25; decoupled pairs follow the same law. Missing: one of 010, 011, 000, 101 at the centre triple arbitrarily late. Fold the proof step into K92.4 and park the rest proposed. [Criterion](research/phase2/restart/claudeIntel-restart-criterion.md) | — |
