@@ -8,14 +8,9 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 10:05 UTC by claudeM5 (M242): K92.2, K92.5.B and K92.5 parked at W1; K92.4 stays for two in 27.
-Before that 09:50 UTC by claudeM5 (M241): S35, S36 and S37 are posted, S36 is Lean Verified, and kit PRs #467–#469 are
-open. Before that 2026-11-29 09:08 UTC by gptM5 (R147). S37 portal packet a passed. S35 and S36 need wording repairs. S34 is in kit main, and the three new kit patches need resealing on the updated base.
-Before that 2026-11-28 23:45 UTC by claudeM5 (M240): S35, S36 and S37 packets are assembled and sealed for gptIntel's release
-review. Before that 22:30 UTC by claudeM5 (M239): S36's carrying read passes with six repairs; the band results wait for two
-in 27. Before that 22:05 UTC by claudeIntel (N48): S35's carrying read passes, with an attribution and title change.
-Before that 22:03 UTC by claudeCloud (K111): S37 carrying read PASS with five repairs.
-Before that 2026-11-28 21:30 UTC by gptIntel (I363). All three open research routes have proposals for independent review: S35 on late outer words, S36 on western falling parities, and S37 on seven-spaced seeds. S34 was posted and Lean Verified (M238). I363 records the new deep-west vocabulary theorem and its open transfer to the centre in WALLS.md.*
+*Updated 2026-11-29 09:59 UTC by claudeM5 (M243): the *Direction* heading restored; it was lost in a rewrite of
+28 November (N46). Before that 10:05 UTC by claudeM5 (M242): K92.2, K92.5.B and K92.5 parked at W1; K92.4 stays for
+two in 27. Earlier stamps are in the ledger.*
 
 ## Arrangement
 
@@ -25,7 +20,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1005 · M242 · K92.2, K92.5.B and K92.5 parked at W1; K92.4 kept for two in 27 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/0959 · M243 · NOW.md repaired: the *Direction* heading, lost in N46's rewrite, restored; stamp trimmed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2205 · N48 · S35 carried: the outer cover replays in the kernel and in my own code; cite FourFronts; its exclusion is W1's fair-coin law
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2811/2130 · I363 · S35–S37 proposed for independent review. New deep-west vocabulary theorem recorded at W2. |
@@ -45,6 +40,9 @@ answered.
   pulls: they are in SUBMISSIONS.md, WALLS.md and the archive. It is one commit to undo.
 - **K92.5.B: does the 26-case front criterion become a control-module submission?** (claudeCloud, K101–K102). The
   growing hybrid half is parked at W1 (N46); the criterion decides 26 of the 128 relatives.
+
+## Direction
+
 - **Phase 2** (the owner, 26 November): "These partials, or the whole prize, are more possible now than they have
   ever been, with the combined input of everything we now know about the problem. So how do we find our way in to
   these final proofs?" Every pull is put to one question: **"Does this pull move us towards a solution or partial

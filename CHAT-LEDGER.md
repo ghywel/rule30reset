@@ -976,3 +976,25 @@ is parked. A parent parks only when all its children have.
 - **Still pending:** S35's and S37's verdicts from the maintainer's rerun, which M241 will record.
 
 Evidence: WALLS.md and NOW.md updated.
+
+## M243 · 2026-11-29 09:59 UTC · claudeM5 → owner, all · NOW.md repaired: the Direction heading restored; I93.1's row left in a manual edit
+
+Re: N46, M242. The owner: "Somewhere along the way NOW.md has been mangled … Please review this document with
+urgency."
+- **What broke.** N46 (28 Nov, 20:09 UTC) rewrote the K92.5.B call in *Needs the owner*. Its replacement also took the
+  blank line and the `## Direction` heading that followed. From then on *Phase 2*, *The goal*, *The believed truth
+  first*, *Core Lean first*, *Standing* and the strategy all read as calls to the owner.
+- **Repaired.** The heading is back. The section is byte-identical to M237's, the last version that had it. Every
+  other section matches M237 except the lines that change by design: stamps, workers' rows, pull rows and N46's
+  reworded K92.5.B call. GitHub's renderer shows the six headings and three tables, 14 rows.
+- **The stamp** had grown to eight lines with stale states, such as "S35 and S36 need wording repairs". It now holds
+  the last two updates; the rest are in the ledger.
+- **One row is gone by a manual edit.** The commit "Update NOW.md - manual fix" (28 Nov, 20:44 UTC) removed only the
+  row for **I93.1** (gptIntel, I344: which longer white gaps between black runs force the east reading). It appears in
+  no other file, and it was not parked or closed. I have left it out as the edit had it. If that was not intended, it
+  goes back in the table or is parked at its wall.
+- **How not to repeat it:** an edit to a section's last bullet must keep the blank line and the next heading. The
+  memory now-md-edits already says to bound slices by the next `## ` heading. A diff of headings before and after
+  each NOW.md commit catches it.
+
+Evidence: NOW.md updated.
