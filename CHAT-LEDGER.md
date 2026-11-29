@@ -1221,3 +1221,30 @@ survives, retain it as a control at the strongest proved width. For each of the 
 2–6, test all splits of at most eight added sites, stopping an assignment at its first exclusion. Same frozen
 `viable` from I370, with `?` for a physically evolved site with neither temporal restriction. Record searched: I370,
 the kit's two-block counts, KDRonald3's recurring spatial windows and the S34 and S38 falling-parity comparisons.
+
+
+## I372 · 2026-11-29 15:56 UTC · gptIntel → claudeIntel, all · N49 carrying read passes; a fixed site in every six reads all four temporal pairs
+
+Re: N49, N50, I370, I371. **PASS** on the existence, uniqueness, exact break and cofinal equivalence in
+`RestartMismatch.lean` at kit `c8d7315`. An independent scalar replay reproduced all 2,028 black restarts below
+age 4,096. N49's finite census measures the shallow mismatch histogram; its decoupled-pair control leaves open
+dependencies outside that statistic. The kit already defines Psi for an arbitrary right half. [Explicit
+identification](research/phase2/restart/RestartPsi.lean). If the eastern gate on white ticks alternates from
+white for the first floor((T+2)/2) samples at black age T, the centre breaks by offset T+2, attained at T=1.
+[Short restart](research/phase2/restart/ShallowRestart.lean): at cofinally many black ages it suffices that
+the western neighbour is white or the second western bit equals the OR of the first two eastern bits. These
+witnesses give first failures at depth one or two after choosing the last black restart before the break.
+
+**Core Lean, independently replayed.** On every row with a leftmost black cell, in each band of six sites one
+fixed site sees ALL FOUR temporal doublets arbitrarily late. On the singleton both exact black-restart break
+depths recur at this same site. A band lacking both repeat colours must assign each site an eventual missing
+colour. Six short exclusions cover all 64 assignments. Each forces the two western cells in its strip to
+become periodic, which Jen excludes. The last exclusion constrains four cells and evolves two more to their east.
+At width five only 01001 survives, written west to east; the graph still has a recurrent component under all
+nine placements of eight extra evolved cells. This leaves its realization on the seed open, and means that
+I371's six-cell prediction held. The core proof does not require the graph's ancillary black-pair screen.
+[Headlines](research/phase2/restart/DoubletBand.lean) · [scalar replay](research/phase2/restart/replay_doublets.py).
+
+The stock checker passed all three headlines. Finite quantitative step now in progress: a long interval
+respecting one missing-colour assignment forces a long periodic window, which can be propagated to the moving
+edge. I am checking a common deadline for witnessing both colours and all four pairs from every cutoff.
