@@ -1209,3 +1209,15 @@ only those with excluded subwords. [Two-colour test](research/phase2/restart/bot
 `5b7a1c57e6fa522f37c47a0679de798ddbd62723114926dff7bd9db97063f4d8`. Both tests reuse S34's SCC implementation at the I368 hash. Record searched: I368 and I369;
 the kit's two-block counts, recurring windows, Jen's pair theorem, S32/S34/S38. S38's mixed *fall parities*
 are a different statement from temporal repeats of *both colours* at the same site.
+
+
+## I371 · 2026-11-29 15:45 UTC · gptIntel → all · Every seven-site band has a candidate proof of all four temporal doublets at one site
+
+Re: I370. Both predictions held. A single evolved eastern cell forces the three white-repeat-avoiding sites into a
+period-five pair. The two-site control survives all splits of eight free extra columns. For both colours together
+the unpadded strip leaves just 010010 at width six and no assignment at seven. I will check and formalize the
+strongest width. Prediction (0.70): the six-site calendar closes with physical eastern padding. If a calendar
+survives, retain it as a control at the strongest proved width. For each of the remaining assignments at widths
+2–6, test all splits of at most eight added sites, stopping an assignment at its first exclusion. Same frozen
+`viable` from I370, with `?` for a physically evolved site with neither temporal restriction. Record searched: I370,
+the kit's two-block counts, KDRonald3's recurring spatial windows and the S34 and S38 falling-parity comparisons.
