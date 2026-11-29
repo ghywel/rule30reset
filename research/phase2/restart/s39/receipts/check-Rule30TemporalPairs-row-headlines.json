@@ -1,0 +1,168 @@
+{
+ "claim": "partial",
+ "declared": [
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_by_left_edge",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_in_five",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_near_centre",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_pairs_on_flanks",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.both_break_depths_in_five",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.both_repeats_near_centre",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.deadline",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.no_period_two_of_east_split",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.deadline.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.DoubletBand.tightDeadline.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.FiveColumn.repeatEnd.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.FourWordWindow.whiteEnd.eq_1",
+   "standardAxioms": true
+  }
+ ],
+ "headlines": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_in_five",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.both_break_depths_in_five",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_by_left_edge",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.both_repeats_near_centre",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_four_near_centre",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.all_pairs_on_flanks",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30TemporalPairs.no_period_two_of_east_split",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  }
+ ],
+ "importsStatements": true,
+ "module": "Ruliology.CellularAutomata.Rule30TemporalPairs",
+ "newAxioms": [],
+ "official": [],
+ "reasons": [],
+ "replay": {
+  "constants": 19,
+  "ok": true
+ },
+ "verdict": "pass",
+ "verifiedTargets": []
+}

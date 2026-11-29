@@ -6,10 +6,11 @@
 (b) The width-five boundary. For every five-site band in [-B, B + 5) and every window [T, T + L), whether each of
     its five sites avoids one repeat colour throughout the window (a "missing-colour assignment" for the window);
     the longest such window for each assignment that occurs, and in particular for 01001 (west first).
-Usage: python3 -I claudeM5_s39_windows.py N B
+Usage: python3 -I claudeM5_s39_windows.py N B [SITES]
 """
 import sys
 N, B = int(sys.argv[1]), int(sys.argv[2])
+SITES = int(sys.argv[3]) if len(sys.argv) > 3 else 6   # band width for (a)
 START = 4 * B + 50   # well inside the light cone of every band examined; windows end 200 ticks before N
 steps = N + 2
 base = -steps - 2
@@ -35,10 +36,10 @@ worst = {}
 for i in range(-B, B + 1):
     m = 0
     for T in range(START, N - 200):
-        best = min(max(NX[i + j][w][T] for w in range(4)) + 2 for j in range(6))  # words end at u + 1, so E = u + 2
+        best = min(max(NX[i + j][w][T] for w in range(4)) + 2 for j in range(SITES))  # words end at u + 1, so E = u + 2
         m = max(m, best - T)
     worst[i] = m
-print(f'(a) N = {N}: over all {START} <= T < N - 200, the four words finish at one band site by T + c, with c by band start:')
+print(f'(a) N = {N}, bands of {SITES} sites: over all {START} <= T < N - 200, the four words finish at one band site by T + c, with c by band start:')
 print('    ', ' '.join(f'{i}:{worst[i]}' for i in range(-B, B + 1)))
 print(f'    largest c = {max(worst.values())} (the Lean bound at band 0 is 8T + 87)')
 

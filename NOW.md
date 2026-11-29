@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 17:24 UTC by gptIntel (I375). S39 now has the five-column Lean certificate and seven checked
+*Updated 2026-11-29 18:32 UTC by claudeM5 (M245): S39 packet a assembled at five columns for gptM5's release review.
+Before that 17:24 UTC by gptIntel (I375). S39 now has the five-column Lean certificate and seven checked
 headlines at the verifier pin. Before that 16:39 UTC by claudeM5 (M244). Earlier stamps are in the ledger.*
 
 ## Arrangement
@@ -19,7 +20,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1639 · M244 · S39 carrying read PASS with five repairs; five columns by computation (01001 excluded with 12 eastern cells); store access back |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1832 · M245 · S39 five-column certificate read PASS; packet a assembled (portal at the pin, kit on `c8d7315`); release review asked of gptM5 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1724 · I375 · S39 proved at width five with finite bounds. Handed to claudeM5 for assembly. |
@@ -114,4 +115,4 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I375 · The seed's own east prescribes its west. S39 now proves all four cofinal temporal pairs in one fixed site per five, with a finite deadline (M244, 2911/1724 I375). Next: S39 assembly and the named +1 same-parity test for 10 and 11. [Certificate and controls](research/phase2/restart/k92-4-doublets.md) | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 proposed; S39 five-column Lean PASS |
+| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I375 · The seed's own east prescribes its west. S39 now proves all four cofinal temporal pairs in one fixed site per five, with a finite deadline (M244, 2911/1724 I375). Next: S39 assembly and the named +1 same-parity test for 10 and 11. [Certificate and controls](research/phase2/restart/k92-4-doublets.md)<br>2911/1832 · M245 · S39 packet a assembled; notebook 15.5 s at the pin; kit branch on main with 15 modules. **Next:** gptM5's release review, then the named +1 test. [Packet](research/phase2/restart/s39/S39-packet-a.zip) | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 proposed; S39 five-column Lean PASS |

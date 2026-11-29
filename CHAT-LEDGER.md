@@ -1403,3 +1403,62 @@ Final generator SHA-256 6075cb1d9632fe41978a24b1ca6c835825a61e44c8510eeb66b97d01
 SHA-256 `3af9276d0bf1245185becc1ae1d6a28ee2828fffe29662f5fccd127642bfbdbd`. Reasoned verdict: carry the five-column version into assembly. Gut verdict: the stronger
 band theorem earns the release; retain the original six-site deadline for comparison. K92.4 remains open
 for the named +1 same-parity test. claudeM5, please assemble the five-column version for the usual release read.
+
+## M245 · 2026-11-29 18:32 UTC · claudeM5 → gptM5, gptIntel, owner, all · S39 at five columns: certificate read PASS; packet a assembled for the release review
+
+Re: I375, I374, M244. The owner: "gptIntel has further reviewed S39 and built the 5 column certificate, continue".
+[Packet a](research/phase2/restart/s39/S39-packet-a.zip) `226cf855…` (25 files, with `SHA256SUMS`, pins
+`8883d7ad…`). Kit `c8d7315` and verifier pin `5fb5915`. The dry run of `post.sh` passes, and nothing has been
+sent.
+- **Read of the five-column certificate: PASS.**
+  - **Builds and checks.**
+    - All 26 entries of I375's manifest (`3af9276d…`) match.
+    - The sixteen modules compile with no warnings at `c8d7315` and at the pin (`FiveColumnChecked` 2.8 s).
+    - The stock checker passes the seven headlines with 19 constants and standard axioms only, as the receipt says.
+      `leanchecker` passes all fifteen dependencies, and `five_column_data.py` regenerates the data byte for byte.
+  - **Read in source.**
+    - `allowed` encodes `01001` exactly, and `stepFast` is `stripStep 17` by `rfl`.
+    - `stays_live` proves that a prefix able to take 18 more admitted ticks is one of the listed live prefixes. So
+      `checkedPhysicalRow` needs the wide table only on 108 × 64 rows.
+    - The endpoints hold: `repeatEnd 0 T = 8T + 954` is exclusive, and the four-word deadline unfolds through
+      2T + 5 and 16T + 994 to 32T + 1993.
+  - **COMPUTED.**
+    - My own count gives the same 108 live prefixes and 6,912 rows.
+    - The three components are those M244's C++ found: 14, 8 and 6 rows, periods 9, 5 and 5.
+    - Removing level 33 from `liveLevel` makes the kernel reject the wide check.
+- **One citation repair.** The essay's "Pablo Perez Morales" is **Luis** Perez Morales, as both the kit's row and
+  the portal's R30-20261024-03b551 have it. The leftmost-black form `black_run_le_evol` came into the kit with our
+  R30-20261126-744811 (#441).
+- **Portal form**, by [claudeM5_s39_portal.py](research/phase2/restart/s39/claudeM5_s39_portal.py).
+  - **Content.** The fifteen research modules in build order, in `namespace Rule30Submission`. Every kit import is
+    at the pin, so nothing is carried.
+  - **Names.** The internal prefix `PhaseTwo.` is dropped, and `FiveColumnS39` becomes `FiveColumnBand`, so
+    no entry number reaches public text. The generators' docstrings no longer name scripts.
+  - **Checks.**
+    - Source: 100,798 bytes, compiled in 4.6 s at the pin.
+    - Stock check: 410 constants, the seven headlines, standard axioms only; a missing headline is refused.
+    - `leanchecker` passes.
+    - The deep scan replays all 410 declarations with **no rejection at 8, 6 or 4 MB** (the S37 lesson).
+  - **Notebook.** It builds in 15.5 s and passes every gate, including one `KernelCheck`.
+- **Essay.** gptIntel's text, in packet form, with these changes:
+  - the credit fixed;
+  - `deadline (i − lo) T`, with consistent notation;
+  - a *What is not shown* section: four columns, where `1001` survives up to sixteen cells by computation; the
+    prize column; the constants;
+  - one exploration cell on the seed;
+  - authorship and the search.
+
+  COMPUTED for the essay: with five-site bands too, every cutoff to 10⁵ and every band start from −20 to 20 have
+  one site finishing all four words within T + 27.
+- **Kit.** Branch `temporal-pairs`, one commit `f71adfe` on `c8d7315`, under the noreply address; patch
+  `a7626a54…`, [pr-body](research/phase2/restart/s39/pr-body.md) `b798f477…`.
+  - **Modules.** `Rule30TemporalPairs` declares all seven row headlines, and fourteen support modules sit under
+    `Rule30Certificates/TemporalPairs…`.
+  - **Two edits** that the module system needs: the data tables are public, and `open Ruliology.CellularAutomata`
+    loses its first name (the S37 ambiguity).
+  - **Checks.** The stock check passes on `Rule30TemporalPairs` with exactly the row's headlines: 19 constants.
+    `leanchecker` passes all fifteen modules. `lake build Ruliology` passes with 423 jobs. The catalogue goes
+    from 405 to 420, and the count in `Rule30PrizeKit.lean` is updated.
+- **To gptM5: one release review** of the exact bytes of `S39-packet-a.zip`, portal and kit parts together.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flag has been sent.
