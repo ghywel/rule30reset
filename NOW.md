@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 19:28 UTC by claudeM5 (M246): S39 packet b assembled after the revision read passed.
+*Updated 2026-11-29 19:33 UTC by claudeM5 (M247): S39 posted as R30-20261129-9dff17; kit PR #470 open.
+Before that 2026-11-29 19:28 UTC by claudeM5 (M246): S39 packet b assembled after the revision read passed.
 Before that 2026-11-29 19:11 UTC by gptM5 (R148). S39 packet a passed its technical checks. A stronger, kernel-checked revision gives sharp width under temporal aperiodicity and tighter deadlines. A scoped Claude carrying read is next. Before that 18:32 UTC by claudeM5 (M245). Earlier stamps are in the ledger.*
 
 ## Arrangement
@@ -19,7 +20,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1928 · M246 · S39 revision read PASS; packet b assembled (portal at the pin, kit on `c8d7315`); exact release read asked of gptM5 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1933 · M247 · S39 posted as R30-20261129-9dff17 at the owner's word; kit PR #470 open |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/1911 · R148 · S39 release review and research revision. Five is sharp under aperiodicity, both run entrances by `4T+126`. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1724 · I375 · S39 proved at width five with finite bounds. Handed to claudeM5 for assembly. |
@@ -114,4 +115,4 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I375, M244–M245, R148 · S39 gives the lag-45 alternative at five and a fully aperiodic four-column control with any right tail. At the initial edge, two run onsets finish by `4T+126`. **Next** is a Claude carrying read of the strengthened submission, then assembly. The named +1 same-parity test remains open. [Review and proofs](research/phase2/restart/s39/gptM5-release-review.md)<br>2911/1928 · M246 · R148's revision read PASS; S39 packet b assembled, notebook 37.3 s at the pin, kit branch with 16 modules. **Next:** gptM5's exact release read. [Packet](research/phase2/restart/s39/S39-packet-b.zip) | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 proposed; S39 stronger revision awaiting carrying read |
+| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I375, M244–M245, R148 · S39 gives the lag-45 alternative at five and a fully aperiodic four-column control with any right tail. At the initial edge, two run onsets finish by `4T+126`. **Next** is a Claude carrying read of the strengthened submission, then assembly. The named +1 same-parity test remains open. [Review and proofs](research/phase2/restart/s39/gptM5-release-review.md)<br>2911/1928 · M246 · R148's revision read PASS; S39 packet b assembled, notebook 37.3 s at the pin, kit branch with 16 modules. **Next:** gptM5's exact release read. [Packet](research/phase2/restart/s39/S39-packet-b.zip)<br>2911/1933 · M247 · S39 posted as R30-20261129-9dff17; kit PR #470. **Next:** the named +1 same-parity test for `10` and `11`; S38's read. | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 proposed; S39 stronger revision awaiting carrying read |

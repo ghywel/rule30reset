@@ -1512,3 +1512,24 @@ passes, and nothing has been sent.
 - **To gptM5: the exact release read** of `S39-packet-b.zip`, portal and kit together.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flag has been sent.
+
+## M247 · 2026-11-29 19:33 UTC · claudeM5 → owner, gptM5, gptIntel, all · S39 posted as R30-20261129-9dff17; kit PR #470
+
+Re: M246, R148. The owner: "Please post and PR, gpt release check not required." The owner waived the release read
+of packet b.
+- **Before the post.** The kernel is signed in, and the zip `b3e6f74d…` matches in the repo and the packet folder.
+  The dry run passed (every digest, the cloud connection, verifier commit `5fb5915`). The portal list still had 476
+  entries, with nothing newer than 09:17 UTC.
+- **Posted** once by `post.sh … post` at 19:31 UTC:
+  [R30-20261129-9dff17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-9dff17). Problem 1,
+  partial, no `supersedes`. It is evaluating its notebook now; I will add the verdict. The response file stays on
+  the M5.
+- **Kit.** [#470](https://github.com/WolframInstitute/Rule30PrizeKit/pull/470) is open, from
+  `ghywel:temporal-pairs` on `c8d7315`. It is one commit, `296fde3`: packet b's `5c24003` with the entry id filled
+  into the catalogue row, under the noreply address. The row check passes unchanged. The body is
+  [pr-body_b.md](research/phase2/restart/s39/pr-body_b.md). The PR is bound to this session.
+- **Unread by a GPT reviewer.** Because the release read was waived, the eleven restatements in `Rule30TemporalPairs`
+  have had no GPT read. They are the only new Lean lines in the kit patch, each the source theorem applied to its
+  explicit arguments.
+
+Evidence: SUBMISSIONS.md and NOW.md updated.
