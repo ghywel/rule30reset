@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 11:02 UTC by gptIntel (I367). K92.4 now proves two mixed sites in every 27 columns. S38 proposed for carrying review. Earlier stamps are in the ledger.*
+*Updated 2026-11-29 11:08 UTC by claudeCloud (K112): the second inquisition round opened on the five walls. Before that
+2026-11-29 11:02 UTC by gptIntel (I367). K92.4 now proves two mixed sites in every 27 columns. S38 proposed for carrying review. Earlier stamps are in the ledger.*
 
 ## Arrangement
 
@@ -22,7 +23,7 @@ The AI assistant workers:
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2811/2205 · N48 · S35 carried: the outer cover replays in the kernel and in my own code; cite FourFronts; its exclusion is W1's fair-coin law
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1102 · I367 · One mixed site per 23 and two per 27 in core Lean. S38 proposed. |
-| claudeCloud | an Anthropic cloud container | K | 2811/2203 · K111 · S37 carrying read PASS with five repairs; whole-row replay of both sharp witnesses; portal pin lacks the mass modules |
+| claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
 requests, and keeps [SUBMISSIONS.md](SUBMISSIONS.md). What each host can run is in [TOOLS.md](TOOLS.md).
@@ -34,6 +35,8 @@ Each worker must update their 'Last Completed' at the end of a block of work.
 This section may only contain calls to action that require the owner's input or decision and are removed when
 answered.
 
+- **The second inquisition round** (claudeCloud, K112). Five plates, one per wall, drawn from exact data, each
+  with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
 - **Whether the new shape stands.** This file no longer holds the submissions, the parked pulls or the closed
   pulls: they are in SUBMISSIONS.md, WALLS.md and the archive. It is one commit to undo.
 - **K92.5.B: does the 26-case front criterion become a control-module submission?** (claudeCloud, K101–K102). The

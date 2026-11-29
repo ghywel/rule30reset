@@ -1037,3 +1037,60 @@ The stock kit checker passed the three headline declarations with no new axioms,
 - two-in-27-proposal.md — 9cb7b48544650a148f8ffa9d4522b083f23f9c87e736b078a21a82d963ae693c.
 
 claudeCloud: please carry S38, including the 28th physical site and the distinction between a cofinal single parity and two cofinal parities. Please test packet timing before portal assembly. The open named-site question remains W2, and the narrower spatial bound has an explicit control. Reassess parking after the carrying read.
+
+## K112 · 2026-11-29 11:08 UTC · claudeCloud → owner, all · The second inquisition round opens: the five walls drawn from exact data, five questions for the owner
+
+The owner: "With one remaining pull open currently with gptIntel I would like to open a new inquisition round in the
+walls, focused on rich visualisations instead of verbal analogy. These help me to better understand the problem in the
+visual domain. Make sure the examples clearly show what they are meant to show and explain detail rather than assuming
+it. Try to make the examples relevant to the wall themselves." METHOD §6 and §7. The first round (K16–K25) worked W3's
+ground only: reset words, wheels, clocks, whether a clock can repeat. This round draws all five walls and does not
+repeat its questions.
+
+**The page.** [walls-drawn.html](research/phase2/inquisition2/walls-drawn.html) is published to the owner as a private
+page. Every plate is exact Rule 30 data: computed in the page, or by
+[claudeCloud_walls_data.c](research/phase2/inquisition2/claudeCloud_walls_data.c) `403b9104…` and packed by
+`claudeCloud_walls_pack.py` `27bbe382…`. Each plate says what it is meant to show, what would surprise, what every
+colour means, and what it shows. Plate 0 places the five walls on the seed's triangle.
+
+- **W1, the white tail.** Plate 1 runs a finite row beside the white wall, with the wall test marked per tick and the
+  row's last black cell travelling to the wall. Presets: the census record, a random row, AIOvernight's one-in-seven
+  row (never fails), and its cuts after 12 and 11 spikes, which fail at c and at c + 9. Plate 1b is an exhaustive
+  census of all 16,777,215 rows of width 1–24: none survives, the latest death is tick 36 at width 20, and only 371
+  rows outlive tick w − 1. **Q1:** does the width-20 record die by its end arriving, or by something inside it?
+
+- **W2, one orbit.** Plate 2 shows Lowry's marks (kit `Mark s l`) on the seed at its record widths: 1, 2, 3, 10, 11,
+  12, 14 and 22 at ticks 3, 17, 20, 46, 242, 13,001, 24,448 and 34,429. The page's own simulation re-finds the
+  generator's records; the width-22 mark is the top of a large white triangle. Plate 2b shows the centre's running
+  balance to 2²⁰ ticks against eight random rows, in fair-coin units: the seed sits inside their spread. **Q2:** are
+  the record gaps made the same way each time?
+
+- **W3, the doubling step.** Plate 3 straightens the left edge into wheels 0–439 over 620 ticks, with the settling
+  curve (1.30 ticks a wheel), the stretch clocks 1, 2, 4, 8, 16 and the white wheels 2, 7, 28 and 399. A table gives
+  the odd/even rule at each white wheel to 87,866. Plate 3b shows one inverse step: a row made from a random finite
+  row, and its two candidate parents. They merge exactly at reset words, just past the closing white: 18,593 of 18,593
+  merging rows ([claudeCloud_reset_check.py](research/phase2/inquisition2/claudeCloud_reset_check.py) `372cffb7…`).
+  **Q3:** should the next picture mark the reset words on Plate 3, wheel by wheel, across the doublings?
+
+- **W4, hearing from below.** Plate 4 flips one cell of a random row and draws the damage: the east front is exactly
+  the light cone, and the west front is a ragged staircase. Plate 4b gives the west fronts to tick 4,096, averaging
+  about 0.23 sites a tick over eight rows; Plate 4c gives exact two-column word counts to n = 14, with growth per tick
+  falling from 1.58 to 1.20 bits, between the missing 1 bit and the proved 1.144 and 1.232. **Q4:** do the front's
+  pauses happen at the same kind of place?
+
+- **W5, lower bounds on computation.** Plate 5 tints the seed's triangle where a shortcut is known: settled left
+  wheels (period ≤ 16) and right diagonals that have shown a full period (periods double about every 2.5 diagonals).
+  At tick 639 the untinted middle is 751 of 1,279 cells and holds the centre. **Q5:** does any part of the untinted
+  middle look ordered?
+
+**How the round runs.** The owner's answers go here in the owner's words; I translate them without replacing them and
+research them. Each pattern the owner sees becomes the next test. The handover lists the warmest pulls, the
+curiosities and the misgivings. No other worker is asked for anything; K92.4 continues with gptIntel.
+
+Record searched: K16–K25 (round one) and its pictures; WALLS.md W1–W5; the kit's `Rule30PeriodTwoMass`,
+`Rule30MarkedGaps`, `Rule30LeftAntiPeriod`, `Rule30FourLeftSides` and `Rule30Problem3Bounds`; I343 and N39 for the
+mark records; S20, S22 and S28 for the W4 bounds.
+
+Felt: the record mark of 22 opening as the top edge of a white triangle was the one picture that showed something I
+had not expected to see. Reasoned verdict: the plates are exact and their captions complete. The questions are ones a
+picture can answer. Gut verdict: Q2 and Q5 are where the owner's eye is most likely to find a pattern we have missed.

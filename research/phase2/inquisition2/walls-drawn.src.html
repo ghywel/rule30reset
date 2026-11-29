@@ -1,0 +1,506 @@
+<title>The Walls, Drawn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical atlas for one reader who wants to see the problem, not hear it
+   IDEA a book of plates: each wall is one exact drawing of Rule 30 cells with a full caption
+   PICTURE the single-seed triangle with the five walls marked where they live; then one working plate per wall
+   COLOUR white plates with black cells; concrete planes; blue = known structure, orange = failure or damage,
+          aqua = repeating right edge, safety yellow = the prize column only
+   TYPE Hanken Grotesk throughout, weights for hierarchy
+   LAYOUT title and map plate across the top; each wall a band: plate left, reading notes right; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141413);--ink:light-dark(#141414,#ecebe7);--muted:light-dark(#55544f,#b8b7af);--plane:light-dark(#efeeea,#1d1d1b);--rule:light-dark(#d8d8d4,#3a3a36);--blue:light-dark(#2a78d6,#3987e5);--orange:light-dark(#eb6834,#d95926);--aqua:light-dark(#178f64,#199e70);--yellow:#ffe600}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band.alt{background:var(--plane)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.015em;font-weight:600;margin:0 0 6px}
+h3{font-size:18px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+.missing{font-size:18px;font-weight:500;max-width:70ch;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plate{position:relative;background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.plate canvas{display:block}
+.plate svg.over{position:absolute;inset:0;pointer-events:none}
+.cap{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:none}
+.cap b{color:var(--ink);font-weight:600}
+.key{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;border:1px solid #8a8984;margin-right:4px;border-radius:2px}
+.notes{display:grid;gap:4px}
+.note h3{margin-top:0}
+.show{border-top:1px solid var(--rule);padding-top:12px;margin-top:8px}
+.q{background:color-mix(in oklab,var(--yellow) 22%,var(--bg));border:1px solid color-mix(in oklab,var(--yellow) 60%,var(--rule));border-radius:6px;padding:12px 14px;margin-top:14px}
+.q b{display:block;margin-bottom:4px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+button{font:inherit;font-size:14.5px;padding:9px 13px;min-height:40px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.readout{font-variant-numeric:tabular-nums;font-size:15px;margin:8px 0 0;color:var(--ink)}
+.readout span{display:inline-block;white-space:nowrap;margin-right:14px}
+.readout .desc{display:block;white-space:normal;margin:0 0 4px}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig .lab{fill:var(--ink)}
+.alt .fig text{stroke:var(--plane)}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.35;padding:7px 9px;border-radius:5px;max-width:280px;opacity:0;transition:opacity .08s}
+.rule30{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:520px;margin:6px 0 10px}
+.rule30 div{display:grid;justify-items:center;gap:3px;font-size:12.5px;color:var(--muted)}
+.tri{display:grid;grid-template-columns:repeat(3,13px);gap:1px}
+.c{width:13px;height:13px;border:1px solid #8a8984;background:#fff}
+.c.b{background:#151515}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14.5px}
+th,td{padding:5px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,3vw,34px);margin-top:26px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 28px;margin-top:10px}
+.terms p{margin:0;font-size:15px}
+.navw{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px}
+a{color:var(--blue)}
+.small{font-size:14px;color:var(--muted)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 6px}.lede,.missing{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="band">
+ <div class="wrap">
+  <h1>The walls, drawn</h1>
+  <p class="lede">A second inquisition round. Five missing statements stop the three Rule 30 prize problems. Each is drawn below from exact data, with what the drawing is meant to show, what every colour means, what it does show, and a question for you.</p>
+  <div class="plate" id="map"><canvas></canvas><svg class="over"></svg></div>
+  <p class="cap"><b>Plate 0. The single seed, ticks 0 to 259.</b> One black cell at the top; each row below is the next tick. Black squares are black cells. <span class="key" style="background:#ffe600"></span><b>Yellow</b>: the centre column, the cells straight below the seed, which the prize asks about (a white centre cell is drawn yellow, a black one black). <span class="key" style="background:#cfe0f5"></span><b>Blue tint</b>: the left edge where every diagonal has already become periodic (W3, W5). <span class="key" style="background:#cfeee2"></span><b>Aqua tint</b>: right-edge diagonals that have completed one full period by that tick (W5). The labels place each wall where it lives; click one to go to it.</p>
+  <div class="navw"><a href="#w1">W1 The white tail</a><a href="#w2">W2 One orbit</a><a href="#w3">W3 The doubling step</a><a href="#w4">W4 Hearing from below</a><a href="#w5">W5 Lower bounds on computation</a></div>
+ </div>
+</div>
+
+<div class="band alt" id="read">
+ <div class="wrap">
+  <h2>How to read every plate</h2>
+  <p class="missing">A cell's colour at the next tick depends on itself and its two neighbours. Rule 30 is these eight cases:</p>
+  <div class="rule30" id="rule"></div>
+  <p>In one line: new cell = left neighbour XOR (cell OR right neighbour). XOR means "exactly one of the two". So the left neighbour always gets through: changing it always changes the result. The right neighbour gets through only when the cell itself is white, because OR ignores the right neighbour when the cell is black. That one-sidedness is behind W1, W3 and W4.</p>
+  <div class="terms">
+   <p><b>Tick</b>: one step of time, one row of a plate. Time runs down.</p>
+   <p><b>Site, column</b>: a position x along the row; x = 0 is under the seed, negative is left. A column is one site followed through time.</p>
+   <p><b>Centre column</b>: site 0 at every tick. Problem 1: it never becomes periodic. Problem 2: black and white each take half the ticks in the long run. Problem 3: no method computes its n-th cell with much less than n steps of work.</p>
+   <p><b>Seed</b>: the starting row, here one black cell. Every prize problem is about this single starting row, one orbit, not about rows in general.</p>
+  </div>
+ </div>
+</div>
+
+<div class="band" id="w1">
+ <div class="wrap">
+  <h2>W1 · The white tail</h2>
+  <p class="missing">Missing: a proof that every finite row beside a white wall eventually fails the wall test. It would settle Problem 1 for period two, and every period by the same reduction.</p>
+  <div class="grid">
+   <div>
+    <div class="plate" id="w1plate"><canvas></canvas><svg class="over"></svg></div>
+    <div class="controls" id="w1ctl"></div>
+    <div class="readout" id="w1read"></div>
+    <p class="cap"><b>Plate 1. A finite row run beside the white wall.</b> Across: depth, the distance from the wall; depth 1 is the cell touching the wall, deeper cells to the left. Down: ticks from 0. The hatched column on the right is the <b>wall</b>, a cell that is white at every tick. Black squares are black cells. The strip right of the wall is the <b>wall test</b>, one mark per tick for the depth-1 cell: <span class="key" style="background:#1baf7a"></span>aqua, passed; <span class="key" style="background:#eb6834"></span>orange, the first failure. Ticks after the failure are dimmed. <span style="color:#2a78d6;font-weight:600">Blue dashed line</span>: the row's last black cell, travelling one cell a tick towards the wall. Above it the wall cannot yet tell where the row ends.</p>
+   </div>
+   <div class="notes">
+    <div class="note">
+     <h3>The setting, in detail</h3>
+     <p>The kit proves a reduction (<code>Rule30PeriodTwoMass</code>, after AIOvernight). Suppose the centre column were eventually black, white, black, white, and so on. Then the cells to the left of the centre, read at a late tick, form a <b>finite row</b> Y. If Y is run beside a wall that is always white, its depth-1 cell would pass this test at every tick:</p>
+     <p>at tick 0 it is <b>white</b>; at every odd tick it is <b>black</b>; and it is never white at two even ticks in a row.</p>
+     <p>So it is enough to show that every finite row fails the test sooner or later. That statement is called <b>Q01</b>, and it is believed true. Each row in this plate runs beside the wall exactly as the kit's integer map F does.</p>
+    </div>
+    <div class="show">
+     <h3>Meant to show, and what would surprise</h3>
+     <p>Meant to show how a row dies: the test passes while the wall reads cells that could belong to any row, then fails soon after the row's end reaches the wall. A finite row that kept passing would surprise; none has been seen.</p>
+     <h3>What it shows</h3>
+     <p id="w1shows">Every finite preset fails. The long-lived ones fail only after the wall has felt their last black cell. The one-in-seven row passes at every tick shown because it never ends: it has a black cell every seven sites for ever (AIOvernight's eternal reference). Cut it after 12 spikes and it fails at tick 85, the very tick its first missing spike would have reached the wall. Cut after 11, it lasts 9 ticks past the cut. S37 proved that one added black cell anywhere past such a cut buys at most 43 ticks, and buying that many takes over half a million spikes. Infinite rows can survive, so any proof must use the fact that the row ends, and the white cells beyond that end.</p>
+    </div>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>Every row up to width 24, and when it dies</h3>
+    <div class="plate" id="w1heat"><canvas></canvas></div>
+    <p class="cap"><b>Plate 1b. Exhaustive census, 16,777,215 rows.</b> Each row of the grid is one width w: all 2<sup>w−1</sup> rows whose deepest black cell is at depth w. Across: the tick of the first failure. Shade: the share of that width's rows dying at that tick, darker for more, on a square-root scale so single rows still show. <span class="key" style="background:#eb6834"></span>Orange: the latest death at that width. <span style="color:#2a78d6;font-weight:600">Blue line</span>: tick w − 1, when the wall first feels the deepest cell. Hover for counts.</p>
+   </div>
+   <div>
+    <h3>What the census says</h3>
+    <p id="w1census"></p>
+    <p>Left of the blue line, a row dies before the wall has felt its end. The wall test there behaves like fair coins, and the kit proves exact counts for it (<code>first_check_count</code>). Right of the line are the rows that outlive their own support, the cells they started with. Only their own white tail can kill them, and that is the part with no proof.</p>
+    <div class="q"><b>Q1</b>The latest deaths (orange) do not grow smoothly. Width 20 lasts to tick 36, longer than widths 21 to 24. In Plate 1, watch the width-20 record die. Does its death look like the end of the row arriving, or like something happening deep inside the row? A row that survives longest may have a recognisable shape.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band alt" id="w2">
+ <div class="wrap">
+  <h2>W2 · One orbit</h2>
+  <p class="missing">Missing: a way to carry what almost every starting row does to the one row the prize names, the single seed. Problem 2 needs this whole. Problem 1 needs it through its weakest sufficient conditions, such as Lowry's marks.</p>
+  <div class="grid">
+   <div>
+    <div class="plate" id="w2plate"><canvas></canvas><svg class="over"></svg></div>
+    <div class="controls" id="w2ctl"></div>
+    <div class="readout" id="w2read">Computing the seed to tick 36,000…</div>
+    <p class="cap"><b>Plate 2. Next to the centre of the single seed.</b> Across: sites −46 to +12. Down: a window of ticks around one mark. <span class="key" style="background:#ffe600"></span>Yellow column: the centre, site 0 (a white centre cell is yellow). A <b>mark</b> of width l at tick s is a white gap of exactly l cells just left of the centre, sites −l to −1, outlined <span style="color:#eb6834;font-weight:600">orange</span>, with a black cell beyond it at −l−1 (orange ring) and a black centre l ticks later (orange ring on the yellow column). The bracket on the right spans those l ticks.</p>
+   </div>
+   <div class="notes">
+    <div class="note">
+     <h3>Why marks matter</h3>
+     <p>Lowry's theorem in the kit (<code>problem1_of_marks</code>): if marks of every width occur, the centre column is not eventually periodic. That is Problem 1. A mark is defined exactly as drawn: <code>Mark s l</code> in <code>Rule30MarkedGaps</code>.</p>
+     <p>The buttons jump to the record marks, the first time each new largest width appears. Those ticks were found by the generator to 2<sup>20</sup> ticks, and this page re-finds each one in its own simulation.</p>
+    </div>
+    <div class="show">
+     <h3>Meant to show, and what would surprise</h3>
+     <p>Meant to show what a mark looks like on the real seed, and how slowly records arrive: width 22 first appears at tick 34,429. Records arriving on a regular schedule would surprise: a pattern in where they fall is exactly the kind of law W2 lacks.</p>
+     <h3>What it shows</h3>
+     <p id="w2shows"></p>
+    </div>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>The seed's centre against eight random rows</h3>
+    <div class="fig" id="w2chart"></div>
+    <p class="cap"><b>Plate 2b. Running balance of the centre column, ticks 16 to 1,048,576.</b> Across: the number of ticks n, on a logarithmic scale. Up: how far the share of black cells is from one half, in units of a fair coin's spread, (share − ½)·2√n. A fair coin stays inside the shaded band about 95% of the time. <span style="color:var(--blue);font-weight:600">Blue</span>: the single seed. Grey: eight rows of random cells, each run on its own centre. Exact counts; hover for values.</p>
+   </div>
+   <div>
+    <h3>What the chart says</h3>
+    <p id="w2chartsays"></p>
+    <p>This is W2 in one picture. Statistically, the seed is indistinguishable from a random row. Theorems about almost every row cover the grey lines, but they say nothing about the blue one: other rows have periodic centres. The row ...0101... is fixed by Rule 30, so its centre never changes. And no amount of computed data proves a limit: a longer transient is always possible.</p>
+    <div class="q"><b>Q2</b>Plate 2 shows the seed near the centre at its record marks. Looking at the cells around each gap before it opens, do the record gaps look like they are made the same way each time? For example, is the black cell at −l−1 always the end of a black run, or does the gap follow a particular diagonal? A visible common cause would be a candidate law for where records fall.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band" id="w3">
+ <div class="wrap">
+  <h2>W3 · The doubling step</h2>
+  <p class="missing">Missing: a statement at one clock that implies itself at the doubled clock. That would give Hughes's inverse ticks for every number of ticks, the "every-k" chain S2, S4, S5, S6, S23 and S29.</p>
+  <div class="grid">
+   <div>
+    <div class="plate" id="w3plate"><canvas></canvas><svg class="over"></svg></div>
+    <p class="cap"><b>Plate 3. The seed's left edge, straightened.</b> Across: <b>wheel</b> j, the cell j places in from the left edge: wheel 0 is the edge itself, cell (t, −t). Each wheel runs along a diagonal of Plate 0, here turned into a column, wheels 0 to 439. Down: ticks 0 to 619. Black squares are black cells. <span style="color:#2a78d6;font-weight:600">Blue curve</span>: the tick from which each wheel repeats for ever, its settling. <b>Top band</b>: each wheel's own period once settled, in shades from 1 (lightest) to 16 (darkest), labelled with the clock of each stretch between white wheels. A wheel can repeat faster than its stretch's clock, which shows as a lighter sliver. Blue labels mark the <b>white wheels</b> 2, 7, 28 and 399, which are white at every tick once settled. The white triangle at the upper right lies outside the pattern: wheel j is first reached at tick j/2. Hover any wheel for its numbers.</p>
+   </div>
+   <div class="notes">
+    <div class="note">
+     <h3>Clocks, in detail</h3>
+     <p>Every wheel of the left edge repeats with a period that is a power of two: its <b>clock</b>. Clocks only change at a white wheel. There the clock doubles exactly when the wheel just before it is black an odd number of times per period (Rowland; kit <code>Rule30LeftAntiPeriod</code>); otherwise it stays.</p>
+     <div class="scroll"><table id="w3table"><thead><tr><th>White wheel</th><th>Clock before</th><th>Wheel before: black ticks</th><th>Clock after</th></tr></thead><tbody></tbody></table></div>
+     <p class="small">Rows to 399 are computed on this page. 53,207 and 58,286 (clock stays 16) and 87,866 (doubles to 32) are from K25 and the kit's <code>Rule30FourLeftSides</code>.</p>
+    </div>
+    <div class="show">
+     <h3>Meant to show, and what would surprise</h3>
+     <p>Meant to show that the left edge is fully regular and dyadic, and that the regularity sets in later the deeper the wheel. Settling takes about 1.3 ticks per wheel. A wheel that never settled would surprise; the kit proves none exists.</p>
+     <h3>What it shows</h3>
+     <p id="w3shows"></p>
+    </div>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>Going back one tick: two candidate parents</h3>
+    <div class="plate" id="w3inv"><canvas></canvas><svg class="over"></svg></div>
+    <div class="controls" id="w3ctl"></div>
+    <p class="cap"><b>Plate 3b. A row beside the wall, and the two rows that could have produced it one tick earlier.</b> The row is made by running the rule one tick on a random finite row, so one candidate is its true parent. Across: depth from the wall, 1 to 36, the wall on the right. Top line: the row. The next two lines are its <b>candidate parents</b>. Each is computed outward from the wall: one assumes the parent's depth-1 cell was white, the other black. Every later cell is then forced. <span class="key" style="background:#f6c7b2"></span>Orange tint: depths where the two candidates differ. <span style="color:#2a78d6;font-weight:600">Blue bracket</span>: the first <b>reset word</b> in the row: a white cell, then a run of 1, 4, 7, … black cells (one more than a multiple of three), then a white cell. Cells past the row's end are drawn so the candidates' tails can be seen.</p>
+   </div>
+   <div>
+    <h3>Why this is the wall</h3>
+    <p id="w3invsays"></p>
+    <p>A candidate whose tail turns black stays black for ever, because past the row's end each new cell is the OR of the two before it. So that candidate is not a finite row. Hughes's statement for k ticks needs every candidate k ticks back to be a genuine finite row, with its edge exactly k cells inside. That holds when the two candidates merge before the edge at each step. They merge exactly at reset words: 18,593 of 18,593 random rows with a reset word merged just past its closing white cell, and no row without one merged. So reset words must keep turning up at every depth and every clock. The missing statement is that they do, across each doubling of the clock.</p>
+    <div class="q"><b>Q3</b>Plate 3 shows the clock band doubling at white wheels and the blue settling curve rising at about 1.3 ticks a wheel. If a doubled stretch of wheels ever ran out of reset words, it would show here as a stretch of wheels with no 1-, 4- or 7-long black runs between white cells. Should the next picture be the reset words marked on Plate 3, wheel by wheel, so the gaps between them can be seen as the clock doubles?</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band alt" id="w4">
+ <div class="wrap">
+  <h2>W4 · Hearing from below</h2>
+  <p class="missing">Missing: a proof that the right side's influence keeps reaching westward. For instance, that a change on the right moves left at some positive speed, or that two neighbouring columns carry strictly more than one bit per tick. No prize problem rests on it directly, but it decides whether classes we exclude elsewhere are empty.</p>
+  <div class="grid">
+   <div>
+    <div class="plate" id="w4plate"><canvas></canvas><svg class="over"></svg></div>
+    <div class="controls" id="w4ctl"></div>
+    <div class="readout" id="w4read"></div>
+    <p class="cap"><b>Plate 4. One cell flipped, and where the difference goes.</b> A random row of 521 cells is run for 260 ticks twice: once as drawn, and once with the cell at site 0 flipped at tick 0. Across: sites −260 to +260. Down: ticks. Grey squares: black cells of the first run. <span class="key" style="background:#eb6834"></span>Orange: cells that differ between the two runs, the <b>damage</b>. <span style="color:#2a78d6;font-weight:600">Blue line</span>: the leftmost damaged cell at each tick, the <b>west front</b>. The right edge of the damage is always exactly one cell per tick.</p>
+   </div>
+   <div class="notes">
+    <div class="note">
+     <h3>Why the two sides differ</h3>
+     <p>From the rule: a change in the left neighbour always changes the cell, so damage runs right at full speed, one site per tick, every tick. A change in the right neighbour gets through only when the cell itself is white. So the west front advances only through white cells, irregularly.</p>
+    </div>
+    <div class="show">
+     <h3>Meant to show, and what would surprise</h3>
+     <p>Meant to show the asymmetry, and that the west front, though slow, never stops in any example. A west front that stalled for good would surprise; it would mean the right side can go unheard.</p>
+     <h3>What it shows</h3>
+     <p id="w4shows"></p>
+    </div>
+   </div>
+  </div>
+  <div class="two">
+   <div>
+    <h3>West fronts to tick 4,096</h3>
+    <div class="fig" id="w4fronts"></div>
+    <p class="cap"><b>Plate 4b.</b> Across: ticks 0 to 4,096. Up: the site of the leftmost damaged cell, negative being west. Grey: eight random rows of 8,195 cells, each with site 0 flipped. <span style="color:var(--blue);font-weight:600">Blue dashed</span>: the average slope. The east front is exactly +t in every run and is not drawn.</p>
+   </div>
+   <div>
+    <h3>Two columns, counted exactly</h3>
+    <div class="fig" id="w4words" style="height:250px"></div>
+    <p class="cap"><b>Plate 4c.</b> Count every pair of columns (sites 0 and 1, ticks 0 to n−1) produced by any starting row. That is all 4<sup>n</sup> starting rows of the 2n cells that can reach them. Up: the growth per tick, log₂ of the count at n over the count at n−1, in bits. <span style="color:var(--blue);font-weight:600">Blue</span>: exact, n = 2 to 14. The lines mark 1 bit, the missing lower bound, and 1.144 and 1.232 bits, the proved upper bounds (1.232 in Lean, S20).</p>
+    <div class="q"><b>Q4</b>In Plate 4 the west front moves in bursts, with long pauses where it waits at a black cell. Do the pauses look like they happen at the same kind of place each time? For example, does the front stall against a black diagonal stripe of the background? A recognisable stall pattern would be the thing to prove cannot last for ever.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band" id="w5">
+ <div class="wrap">
+  <h2>W5 · Lower bounds on computation</h2>
+  <p class="missing">Missing: a lower bound on the work needed to compute the centre cell at tick n of the single seed. That is Problem 3, and Problem 3 would also give Problem 1.</p>
+  <div class="plate" id="w5plate"><canvas></canvas><svg class="over"></svg></div>
+  <p class="cap"><b>Plate 5. Where a shortcut is known, ticks 0 to 639.</b> The seed as in Plate 0, larger. <span class="key" style="background:#cfe0f5"></span><b>Blue tint</b>: cells on a left wheel that has already settled. Each such cell can be looked up from a pattern of at most 16 cells instead of computed. <span class="key" style="background:#cfeee2"></span><b>Aqua tint</b>: cells on a right diagonal that has already shown one full period. A right diagonal repeats from tick 0, but its period roughly doubles every 2.5 diagonals. Untinted: no known shortcut. <span class="key" style="background:#ffe600"></span>Yellow: the centre column. Hover a cell for its wheel or diagonal.</p>
+  <div class="two">
+   <div>
+    <h3>The question, in detail</h3>
+    <p>Running the rule fills the whole triangle: about n² cells to reach tick n. Problem 3 asks for a proof that nothing much faster is possible, about n steps or fewer. The kit proves only small cases: every machine needs at least k + 1 steps infinitely often, for each k up to 13 (<code>Rule30Problem3Bounds</code>). The known shortcuts all come from the two edges, and this plate shows how far they reach.</p>
+    <h3>Meant to show, and what would surprise</h3>
+    <p>Meant to show that the shortcuts stop well short of the centre at every tick, and that the gap grows. A known structure reaching the centre column would surprise. So would a third structure appearing in the untinted middle.</p>
+   </div>
+   <div>
+    <h3>What it shows</h3>
+    <p id="w5shows"></p>
+    <div class="q"><b>Q5</b>The untinted middle widens in proportion to the tick. In Plate 5, does any part of the untinted middle look more ordered to your eye than the rest, such as stripes, triangles of one size, or a direction? Any such order would be a third structure, and the first thing that could reach the centre.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band alt">
+ <div class="wrap">
+  <h2>How this round runs</h2>
+  <p>Answer any question in your own words, in chat, or ask about anything a plate shows. Your answers go into the ledger as you wrote them, and I translate them without replacing them, as the first round did (K16 to K25). Each pattern you see becomes the next test. The round ends with a handover: the warmest pulls with their first tests, the curiosities, and the misgivings.</p>
+  <p class="small">Exact data: <code>claudeCloud_walls_data.c</code> (census, centre statistics, marks, word counts, fronts and edge settling) packed by <code>claudeCloud_walls_pack.py</code>. Plates 0, 1, 2, 3, 3b, 4 and 5 are computed live in this page by the same rule. Everything is in <code>research/phase2/inquisition2/</code> of the project repository.</p>
+ </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+/*DATA*/
+{
+const PL={bg:'#ffffff',ink:'#151515',blue:'#2a78d6',orange:'#eb6834',aqua:'#1baf7a',yellow:'#ffe600',grey:'#c4c3bd'};
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('en-GB');
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+function ctx2d(cv,w,h){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.imageSmoothingEnabled=false;return c}
+function hex(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+/* draws a cols x rows grid of colours (fn returns [r,g,b]) scaled into the canvas */
+function grid(cv,cols,rows,cs,fn){const off=document.createElement('canvas');off.width=cols;off.height=rows;const o=off.getContext('2d'),im=o.createImageData(cols,rows);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const c=fn(x,y),k=4*(y*cols+x);im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}o.putImageData(im,0,0);const c=ctx2d(cv,Math.round(cols*cs),Math.round(rows*cs));c.drawImage(off,0,0,cols*cs,rows*cs);return c}
+const C={w:hex('#ffffff'),k:hex('#151515'),bw:hex('#cfe0f5'),bk:hex('#1d4f8f'),aw:hex('#cfeee2'),ak:hex('#0f6b4a'),yw:hex('#ffe600'),g:hex('#c4c3bd'),o:hex('#eb6834'),dim:hex('#f1f0ec'),dimk:hex('#9b9a95')};
+function seed(T){const W=2*T+1,R=[];let r=new Uint8Array(W);r[T]=1;R.push(r);for(let t=1;t<T;t++){const n=new Uint8Array(W);for(let x=1;x<W-1;x++)n[x]=r[x-1]^(r[x]|r[x+1]);R.push(n);r=n}return R}
+const D=DATA, LP=D.w5.lper, LS=D.w5.lset, RP=D.w5.rper;
+function leftSettled(t,x){const j=x+t;return j>=0&&j<LS.length&&t>=LS[j]&&LP[j]>0}
+function rightRepeat(t,x){const j=t-x;return j>=0&&j<RP.length&&t>=RP[j]}
+function svgEl(svg,w,h,inner){svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',w);svg.setAttribute('height',h);svg.innerHTML=inner}
+const lab=(x,y,s,col,anchor='start',w=600)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="13.5" font-weight="${w}" fill="${col}" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${s}</text>`;
+function safe(f){try{f()}catch(e){console.error(e)}}
+const ros=[];function onResize(el,f){let last=0;const ro=new ResizeObserver(()=>{const w=el.clientWidth;if(w&&Math.abs(w-last)>2){last=w;safe(f)}});ro.observe(el);ros.push(ro)}
+
+/* ---------- the rule ---------- */
+safe(()=>{const cases=[[1,1,1],[1,1,0],[1,0,1],[1,0,0],[0,1,1],[0,1,0],[0,0,1],[0,0,0]];$('#rule').innerHTML=cases.map(([l,c,r])=>{const n=l^(c|r);return`<div><div class="tri">${[l,c,r].map(v=>`<span class="c${v?' b':''}"></span>`).join('')}</div><div class="tri"><span></span><span class="c${n?' b':''}"></span><span></span></div>${l}${c}${r}→${n}</div>`}).join('')});
+
+/* ---------- Plate 0: the map ---------- */
+const S260=seed(260);
+function drawMap(){const el=$('#map'),T=260,W=2*T+1,cs=el.clientWidth/W,cv=el.querySelector('canvas');
+ grid(cv,W,T,cs,(x,t)=>{const v=S260[t][x],X=x-T;if(X===0)return v?C.k:C.yw;if(Math.abs(X)>t)return C.w;if(leftSettled(t,X))return v?C.bk:C.bw;if(rightRepeat(t,X))return v?C.ak:C.aw;return v?C.k:C.w});
+ const w=W*cs,h=T*cs,px=X=>(X+T+.5)*cs,py=t=>(t+.5)*cs,s=el.querySelector('svg');
+ const tl=150,tw=225,tm=245;
+ const nar=el.clientWidth<560,L=(long,short)=>nar?short:long;
+ const a=(href,x,y,txt,anchor)=>`<a href="${href}" style="pointer-events:all">${lab(x,y,txt,'#151515',anchor)}</a>`;
+ svgEl(s,w,h,
+  `<line x1="${px(-60)}" y1="${py(tl)}" x2="${px(-1)}" y2="${py(tl)}" stroke="#eb6834" stroke-width="3"/>`+a('#w1',px(-60),py(tl)-8,L('W1 cells left of the centre','W1'),'start')+
+  `<line x1="${px(0)}" y1="${py(30)}" x2="${px(0)+28}" y2="${py(30)}" stroke="#151515" stroke-width="1"/>`+a('#w2',px(0)+32,py(30)+4,L('W2 the centre column','W2'),'start')+
+  a('#w3',px(-T*.92),py(T*.62),L('W3 the left edge, periodic','W3'),'start')+
+  `<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#151515"/></marker></defs><path d="M${px(200)} ${py(tw)} L${px(40)} ${py(tw)}" stroke="#151515" stroke-width="1.5" marker-end="url(#ar)"/>`+a('#w4',px(200),py(tw)-8,L('W4 what the right sends west','W4'),'end')+
+  `<line x1="${px(-Math.round(tm*.23))}" y1="${py(tm)}" x2="${px(tm-14)}" y2="${py(tm)}" stroke="#2a78d6" stroke-width="3"/>`+a('#w5',px(-Math.round(tm*.23)),py(tm)-8,L('W5 no known shortcut across this band','W5'),'start'));}
+onResize($('#map'),drawMap);
+
+/* ---------- Plate 1: the white wall ---------- */
+function wallRun(bits,T){const M=bits.length+T+4;let y=new Uint8Array(M);bits.forEach((b,i)=>y[i]=b);const rows=[],tr=[];for(let t=0;t<T;t++){rows.push(y);tr.push(y[0]);const n=new Uint8Array(M);for(let i=0;i<M-1;i++)n[i]=y[i+1]^(y[i]|(i?y[i-1]:0));y=n}
+ let death=-1;for(let t=0;t<T;t++){const ok=t===0?!tr[0]:(t&1)?tr[t]:(tr[t-2]||tr[t]);if(!ok){death=t;break}}return{rows,tr,death}}
+function bitsOf(n){const b=[];while(n){b.push(n&1);n=Math.floor(n/2)}return b}
+function sevenRef(n,extra){const L=1+7*n+(extra==null?0:extra+1),b=new Array(L).fill(0);b[2]=1;b[4]=1;for(let i=0;i<n;i++)b[1+7*i]=1;if(extra!=null)b[1+7*n+extra]=1;return b}
+let rnd=12345;function rand(){rnd=(rnd*16807)%2147483647;return rnd/2147483647}
+function randomRow(w){const b=[];for(let i=0;i<w-1;i++)b.push(rand()<.5?1:0);b.push(1);return b}
+const w20=D.w1[19];
+const presets=[
+ {k:'rec',label:'Longest-lived, width 20',make:()=>bitsOf(w20.row),T:44,Dv:46,text:`the longest-lived of all ${fmt(w20.n)} rows of width 20`},
+ {k:'rnd',label:'Random, width 16',make:()=>randomRow(16),T:30,Dv:34,text:'a random row of width 16'},
+ {k:'eter',label:'One-in-seven, never ends',make:()=>sevenRef(40),T:150,Dv:120,eternal:true,text:'AIOvernight\'s one-in-seven row: black at depths 3 and 5 and at every seventh site from depth 2, for ever (drawn with 40 spikes, far more than the wall reads in 150 ticks)'},
+ {k:'cut',label:'Cut after 12 spikes',make:()=>sevenRef(12),T:100,Dv:96,text:'the same row cut after 12 spikes: its first missing spike would be at depth 86'},
+ {k:'c11',label:'Cut after 11 spikes',make:()=>sevenRef(11),T:100,Dv:90,text:'the same row cut after 11 spikes: its first missing spike would be at depth 79'}];
+let w1cur=presets[0];
+function drawW1(){const el=$('#w1plate'),p=w1cur,bits=p.bits||(p.bits=p.make()),r=wallRun(bits,p.T),Dv=p.Dv,cols=Dv+3;
+ const cs=Math.max(2.5,Math.min(Math.floor(el.clientWidth/cols*10)/10,560/p.T)),cv=el.querySelector('canvas');
+ let wdeep=0;bits.forEach((b,i)=>{if(b)wdeep=i+1});
+ grid(cv,cols,p.T,cs,(x,t)=>{const dead=r.death>=0&&t>r.death;if(x===Dv)return(t+x)%2?hex('#d6d5d0'):C.w; if(x===Dv+1)return C.w; if(x===Dv+2){if(r.death>=0&&t===r.death)return C.o;if(r.death<0||t<r.death)return hex('#1baf7a');return C.dim}
+  const depth=Dv-x,v=r.rows[t][depth-1];if(dead)return v?C.dimk:C.dim;return v?C.k:C.w});
+ const s=el.querySelector('svg'),w=cols*cs,h=p.T*cs;let ov='';
+ if(!p.eternal&&wdeep>0){const x0=(Dv-wdeep+.5)*cs,y0=.5*cs,x1=(Dv-1+.5)*cs,y1=(wdeep-1+.5)*cs;ov+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${Math.min(y1,h)}" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4"/>`}
+ if(r.death>=0)ov+=lab(Math.max(4,(Dv-28)*cs),(r.death+.5)*cs+5,`first failure, tick ${r.death}`,'#c4501f','start');
+ svgEl(s,w,h,ov);
+ const A=bits.reduce((a,b)=>a+b,0);
+ $('#w1read').innerHTML=`<div class="desc">Row: ${p.text}.</div><span>Width ${p.eternal?'unbounded':wdeep}</span><span>Black cells A = ${p.eternal?'∞':A}</span><span>${r.death>=0?`First failure: tick ${r.death}`:`No failure in ${p.T} ticks`}</span>${!p.eternal&&r.death>=0?`<span>${r.death-(wdeep-1)>=0?`${r.death-(wdeep-1)} ticks after the end was felt`:'died before its end was felt'}</span>`:''}`}
+safe(()=>{$('#w1ctl').innerHTML=presets.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${p.label}</button>`).join('')+'<button id="w1again">Another random row</button>';
+ $('#w1ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='w1again'){w1cur=presets[1];presets[1].bits=null}else{w1cur=presets[+b.dataset.i];}
+  $('#w1ctl').querySelectorAll('button[data-i]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==presets.indexOf(w1cur)));safe(drawW1)});
+ onResize($('#w1plate'),drawW1);});
+
+/* census heatmap */
+function drawHeat(){const el=$('#w1heat'),cv=el.querySelector('canvas'),rows=D.w1,maxT=40,W=el.clientWidth,ml=46,mb=34,mt=8,cw=(W-ml-10)/(maxT+1),rh=12,H=mt+rows.length*rh+mb,c=ctx2d(cv,W,H);
+ const cs=getComputedStyle(document.documentElement),ink=cs.color||'#151515';
+ c.fillStyle='#fff';c.fillRect(0,0,W,H);
+ rows.forEach((r,i)=>{const y=mt+i*rh;r.h.forEach((n,t)=>{if(!n||t>maxT)return;const s=Math.sqrt(n/r.n),cc=[255-s*(255-29),255-s*(255-79),255-s*(255-143)].map(Math.round);c.fillStyle=`rgb(${cc})`;c.fillRect(ml+t*cw,y,Math.max(1,cw-1),rh-1)});
+  c.fillStyle='#eb6834';c.beginPath();c.arc(ml+(r.late+.5)*cw,y+rh/2-.5,3.2,0,7);c.fill()});
+ c.strokeStyle='#2a78d6';c.lineWidth=1.6;c.beginPath();rows.forEach((r,i)=>{const x=ml+(r.w-1+.5)*cw,y=mt+i*rh+rh/2;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke();
+ c.fillStyle='#55544f';c.font='13px "Hanken Grotesk",system-ui,sans-serif';c.textAlign='right';
+ rows.forEach((r,i)=>{if(r.w%4===0||r.w===1)c.fillText(r.w,ml-8,mt+i*rh+rh-2)});c.textAlign='center';
+ for(let t=0;t<=maxT;t+=W<520?10:5)c.fillText(t,ml+(t+.5)*cw,H-mb+16);c.fillText('tick of first failure',ml+(maxT/2)*cw,H-4);
+ c.save();c.translate(12,mt+rows.length*rh/2);c.rotate(-Math.PI/2);c.fillText('width',0,0);c.restore();
+ cv.onmousemove=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,i=Math.floor((y-mt)/rh),t=Math.floor((x-ml)/cw);if(i<0||i>=rows.length||t<0||t>maxT){hideTip();return}const r=rows[i],n=r.h[t]||0;showTip(e,`Width ${r.w}: ${fmt(n)} of ${fmt(r.n)} rows first fail at tick ${t}.<br>Latest at this width: tick ${r.late}.`)};cv.onmouseleave=hideTip;
+ const tot=rows.reduce((a,r)=>a+r.n,0),after=rows.reduce((a,r)=>a+r.after,0),best=rows.reduce((a,r)=>r.late>a.late?r:a);
+ $('#w1census').innerHTML=`All ${fmt(tot)} rows of width 1 to 24 fail the wall test; none survives. The longest-lived is at width ${best.w}, failing at tick ${best.late}. Only ${fmt(after)} rows, about ${(100*after/tot).toPrecision(2)}%, live past tick w − 1, when the wall first feels their deepest cell. Most rows die early: half of each width have a black depth-1 cell and fail at tick 0. The kit proves the same for every width up to 52 (<code>q01_width_le_52</code>), where the latest death is tick 96.`}
+onResize($('#w1heat'),drawHeat);
+
+/* ---------- Plate 2: near the centre ---------- */
+let NEAR=null;const NL=48,NR=16,NT=36000;
+function nearCentre(T){const N=2*T+3,NW=(N>>5)+3,OFF=T+1;let A=new Uint32Array(NW),B=new Uint32Array(NW);A[OFF>>5]|=1<<(OFF&31);const K=NL+NR,out=new Uint8Array(T*K);
+ for(let t=0;t<T;t++){for(let k=0;k<K;k++){const b=OFF-NL+k;out[t*K+k]=(A[b>>5]>>>(b&31))&1}
+  const reach=Math.min(t+2,T-t+NL+2);let lo=((OFF-reach)>>5)-1,hi=((OFF+reach)>>5)+1;if(lo<1)lo=1;if(hi>NW-2)hi=NW-2;
+  for(let j=lo;j<=hi;j++){const a=A[j],l=(a<<1)|(A[j-1]>>>31),r=(a>>>1)|(A[j+1]<<31);B[j]=l^(a|r)}const s=A;A=B;B=s}return out}
+const cell=(t,x)=>NEAR[t*(NL+NR)+(x+NL)];
+function findMarks(){const rec=[];let best=0;for(let s=0;s+NL<NT;s++){let l=0;while(l<NL-1&&!cell(s,-1-l))l++;if(l>=NL-1)continue;if(l>best&&s+l<NT&&cell(s+l,0)){best=l;rec.push([s,l])}}return rec}
+let w2mark=null,w2marks=[];
+function drawW2(){const el=$('#w2plate');if(!NEAR){return}const[s,l]=w2mark,x0=-46,x1=12,cols=x1-x0+1,t0=Math.max(0,s-14),t1=Math.min(NT-1,s+l+14),rows=t1-t0+1;
+ const cs=Math.max(3,Math.min(el.clientWidth/cols,520/rows)),cv=el.querySelector('canvas');
+ grid(cv,cols,rows,cs,(x,y)=>{const X=x0+x,t=t0+y,v=cell(t,X);if(X===0)return v?C.k:C.yw;return v?C.k:C.w});
+ const px=X=>(X-x0)*cs,py=t=>(t-t0)*cs,ov=[`<rect x="${px(-l)}" y="${py(s)}" width="${l*cs}" height="${cs}" fill="none" stroke="#eb6834" stroke-width="2.5"/>`,
+  `<circle cx="${px(-l-1)+cs/2}" cy="${py(s)+cs/2}" r="${cs*.85}" fill="none" stroke="#eb6834" stroke-width="2.5"/>`,
+  `<circle cx="${px(0)+cs/2}" cy="${py(s+l)+cs/2}" r="${cs*.85}" fill="none" stroke="#eb6834" stroke-width="2.5"/>`,
+  `<path d="M${px(1)+cs*1.2} ${py(s)+cs/2} h6 V${py(s+l)+cs/2} h-6" fill="none" stroke="#151515" stroke-width="1.5"/>`,
+  lab(px(1)+cs*1.2+10,(py(s)+py(s+l))/2+cs/2+5,`${l} ticks`,'#151515','start'),
+  lab(px(-l),py(s)-6,`gap of ${l} at tick ${fmt(s)}`,'#c4501f','start')].join('');
+ svgEl(el.querySelector('svg'),cols*cs,rows*cs,ov);
+ $('#w2read').innerHTML=`<span>Mark of width ${l} at tick ${fmt(s)}</span><span>centre black at tick ${fmt(s+l)}</span><span>ticks ${fmt(t0)}–${fmt(t1)} shown</span>`}
+function initW2(){NEAR=nearCentre(NT);w2marks=findMarks();const gen=D.w2.marks.filter(m=>m[0]<NT-NL),agree=gen.length===w2marks.length&&gen.every((m,i)=>m[0]===w2marks[i][0]&&m[1]===w2marks[i][1]);
+ const pick=w2marks.filter(m=>m[1]>=3);w2mark=pick[pick.length-1];
+ $('#w2ctl').innerHTML=pick.map(m=>`<button data-s="${m[0]}" data-l="${m[1]}" aria-pressed="${m===w2mark}">width ${m[1]} · tick ${fmt(m[0])}</button>`).join('');
+ $('#w2ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;w2mark=[+b.dataset.s,+b.dataset.l];$('#w2ctl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));safe(drawW2)};
+ $('#w2shows').innerHTML=`Record marks of width ${w2marks.map(m=>m[1]).join(', ')} first appear at ticks ${w2marks.map(m=>fmt(m[0])).join(', ')}. ${agree?'The page\'s own simulation finds exactly the records the generator found.':'Warning: the page and the generator disagree on the records.'} The widths jump irregularly, 3 to 10, then 14 to 22, with long waits between. The generator finds no wider mark by tick ${fmt(D.w2.T)}, and K92.4's scout found none wider than 22 by tick 4,194,304. N39 found width 23 at tick 21,892,697. Marks of every width are needed, so the records must keep coming, and no law says when.`;
+ onResize($('#w2plate'),drawW2);}
+setTimeout(()=>safe(initW2),60);
+
+/* centre balance chart */
+function drawW2chart(){const el=$('#w2chart'),W=el.clientWidth,H=el.clientHeight,m={l:44,r:14,t:12,b:36},cp=D.w2.cp,lx=n=>m.l+(Math.log(n)-Math.log(cp[0]))/(Math.log(cp[cp.length-1])-Math.log(cp[0]))*(W-m.l-m.r),zy=z=>m.t+(1-(z+4)/8)*(H-m.t-m.b);
+ const z=fr=>fr.map((f,i)=>(f-.5)*2*Math.sqrt(cp[i])),line=(zs,col,wd)=>`<path d="${zs.map((v,i)=>(i?'L':'M')+lx(cp[i]).toFixed(1)+' '+zy(Math.max(-4,Math.min(4,v))).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="${wd}"/>`;
+ const rz=D.w2.rand.map(z),sz=z(D.w2.seed);let g=`<rect x="${m.l}" y="${zy(1.96)}" width="${W-m.l-m.r}" height="${zy(-1.96)-zy(1.96)}" fill="var(--rule)" opacity=".45"/>`;
+ [-4,-2,0,2,4].forEach(v=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${zy(v)}" y2="${zy(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${zy(v)+4}" text-anchor="end">${v}</text>`);
+ [16,256,4096,65536,1048576].forEach(n=>g+=`<text x="${lx(n)}" y="${H-m.b+18}" text-anchor="middle">${n>=1e6?'2²⁰':fmt(n)}</text>`);
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">ticks n</text>`;
+ g+=rz.map(r=>line(r,'var(--muted)',1)).join('')+line(sz,'var(--blue)',2.4);
+ g+=`<text class="lab" x="${W-m.r}" y="${zy(sz[sz.length-1])-8}" text-anchor="end" style="fill:var(--blue)">seed</text><line id="w2x" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" opacity="0"/>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;const svg=el.querySelector('svg');
+ svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),x=e.clientX-b.left;let i=0,best=1e9;cp.forEach((n,k)=>{const d=Math.abs(lx(n)-x);if(d<best){best=d;i=k}});const ln=svg.querySelector('#w2x');ln.setAttribute('x1',lx(cp[i]));ln.setAttribute('x2',lx(cp[i]));ln.setAttribute('opacity',.4);showTip(e,`n = ${fmt(cp[i])} ticks<br>seed: black share ${D.w2.seed[i].toFixed(5)}, balance ${sz[i].toFixed(2)}<br>random rows: ${rz.map(r=>r[i].toFixed(1)).join(', ')}`)};
+ svg.onmouseleave=()=>{hideTip();svg.querySelector('#w2x').setAttribute('opacity',0)};
+ const out=sz.filter(v=>Math.abs(v)>1.96).length,outR=rz.map(r=>r.filter(v=>Math.abs(v)>1.96).length/r.length);
+ $('#w2chartsays').innerHTML=`After ${fmt(D.w2.T)} ticks the seed's share of black is ${D.w2.seed[D.w2.seed.length-1].toFixed(5)}. Its balance lies outside the band at ${(100*out/sz.length).toFixed(0)}% of the checkpoints; the random rows at ${outR.map(v=>(100*v).toFixed(0)+'%').join(', ')}. The checkpoints follow one another, so these shares are not independent. The seed sits inside the spread of the random rows.`}
+onResize($('#w2chart'),drawW2chart);
+
+/* ---------- Plate 3: wheels ---------- */
+const JW=440,TW=620;let WH=null;
+function wheels(){const d=[];for(let j=0;j<JW;j++)d.push(new Uint8Array(TW));d[0][0]=1;for(let t=1;t<TW;t++)for(let j=0;j<JW;j++){const a=j>=2?d[j-2][t-1]:0,b=j>=1?d[j-1][t-1]:0;d[j][t]=a^(b|d[j][t-1])}return d}
+function drawW3(){WH=WH||wheels();const el=$('#w3plate'),band=22,cs=el.clientWidth/JW,rows=TW,cv=el.querySelector('canvas');const shade=p=>{const k=Math.log2(p)/4;const c=Math.round(235-k*170);return[c,c,c]};
+ const cvs=grid(cv,JW,rows+Math.ceil(band/cs),cs,(j,y)=>{const bandRows=Math.ceil(band/cs);if(y<bandRows){return LP[j]?shade(LP[j]):C.w}const t=y-bandRows;return WH[j][t]?C.k:C.w});
+ const by=Math.ceil(band/cs)*cs,s=el.querySelector('svg'),w=JW*cs,h=by+rows*cs;
+ let ov=`<path d="${Array.from({length:JW},(_,j)=>(j?'L':'M')+((j+.5)*cs).toFixed(1)+' '+(by+Math.min(rows,LS[j])*cs).toFixed(1)).join('')}" fill="none" stroke="#2a78d6" stroke-width="2"/>`;
+ [2,7,28,399].forEach(j=>{const x=(j+.5)*cs;ov+=`<line x1="${x}" x2="${x}" y1="${by}" y2="${by+40}" stroke="#2a78d6" stroke-width="1.5"/>`});
+ ov+=lab(7.5*cs+4,by+54,'white wheels 2 and 7','#1d5fae','start')+lab(28.5*cs+4,by+74,'28','#1d5fae','start')+lab(399.5*cs-4,by+54,'399','#1d5fae','end');
+ const ww=[2,7,28,399,JW];for(let k=0;k<ww.length-1;k++){const a=ww[k]+1,b=ww[k+1];let p=0;for(let j=a;j<b;j++)p=Math.max(p,LP[j]);if((b-a)*cs>20)ov+=`<text x="${((a+b)/2)*cs}" y="${by-7}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${p>=8?'#fff':'#151515'}">clock ${p}</text>`}
+ svgEl(s,w,h,ov);
+ cv.onmousemove=e=>{const b=cv.getBoundingClientRect(),j=Math.floor((e.clientX-b.left)/cs),t=Math.floor((e.clientY-b.top-by)/cs);if(j<0||j>=JW){hideTip();return}const p=LP[j];let blk=0;for(let k=LS[j];k<LS[j]+p;k++)blk+=WH[j][Math.min(TW-1,k)];showTip(e,`Wheel ${j}: clock ${p}, repeats from tick ${LS[j]}${p===1?(blk?' (black for ever)':' (white for ever: a white wheel)'):`, black ${blk} of every ${p} ticks`}${t>=0&&t<TW?`<br>tick ${t}: ${WH[j][t]?'black':'white'}`:''}`)};cv.onmouseleave=hideTip;
+ const tb=$('#w3table tbody');const rowsT=[2,7,28,399].map(j=>{const p=LP[j-1];let blk=0;for(let k=LS[j-1];k<LS[j-1]+p;k++)blk+=WH[j-1][k];return[j,p,`${blk} of ${p}${blk%2?' (odd)':' (even)'}`,LP[j+1]]});
+ tb.innerHTML=rowsT.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+`<tr><td>53,207</td><td>16</td><td>6 of 16 (even)</td><td>16</td></tr><tr><td>58,286</td><td>16</td><td>10 of 16 (even)</td><td>16</td></tr><tr><td>87,866</td><td>16</td><td>5 of 16 (odd)</td><td>32</td></tr>`;
+ const sl=LS[1200]/1200;$('#w3shows').textContent=`Vertical stripes are wheels that have settled; noise above the blue curve is a wheel still settling. The clock band reads 1, 2, 4, 8, 16, doubling at the white wheels 2, 7, 28 and 399, each time after an odd count of black ticks. Wheel 1,200 settles at tick ${LS[1200]}, ${sl.toFixed(2)} ticks per wheel. Every clock along this edge is known out to wheel 87,866. What is not known is a statement that survives each doubling.`}
+onResize($('#w3plate'),drawW3);
+
+/* inverse step */
+function parents(z,L){return[0,1].map(y0=>{const y=[y0];for(let i=0;i<L;i++)y.push((z[i]||0)^(y[i]|(i?y[i-1]:0)));return y})}
+function firstReset(z){const b=[0].concat(z,[0]);for(let i=0;i<b.length;i++){if(b[i])continue;let j=i+1,r=0;while(j<b.length&&b[j]){r++;j++}if(r>0&&r%3===1&&j<b.length&&!b[j])return[i-1,j-1];}return null}
+let invRow=null,invTrue=null,invMode='with';
+function newInv(){for(let tries=0;tries<4000;tries++){const y=[];for(let i=0;i<21;i++)y.push(rand()<.5?1:0);y.push(1);const z=[];for(let i=0;i<=y.length;i++)z.push((y[i+1]||0)^((y[i]||0)|(i?y[i-1]:0)));const f=firstReset(z);if(invMode==='with'?f&&f[1]>=3&&f[1]<z.length-3:!f){invRow=z;invTrue=y;return}}}
+function drawInv(){if(!invRow)newInv();const el=$('#w3inv'),z=invRow,L=36,P=parents(z,L),cols=L+2,cs=Math.min(22,el.clientWidth/cols),gap=10,cv=el.querySelector('canvas'),rowsY=[0,1,2].map(i=>28+i*(cs+32)),H=rowsY[2]+cs+30;
+ const c=ctx2d(cv,cols*cs,H);c.fillStyle='#fff';c.fillRect(0,0,cols*cs,H);
+ const X=d=>(L-d)*cs;
+ const draw=(arr,y,isZ)=>{for(let d=1;d<=L;d++){const v=arr[d-1]||0,diff=!isZ&&P[0][d-1]!==P[1][d-1];c.fillStyle=v?(diff?'#a4421b':'#151515'):(diff?'#f6c7b2':'#fff');c.fillRect(X(d)+1,y,cs-2,cs-2);c.strokeStyle=d>z.length?'#b8b7b1':'#8a8984';c.strokeRect(X(d)+1.5,y+.5,cs-3,cs-3)}
+  c.fillStyle='#d6d5d0';c.fillRect(L*cs+2,y,cs-2,cs-2)};
+ draw(z,rowsY[0],true);draw(P[0],rowsY[1]);draw(P[1],rowsY[2]);
+ const s=el.querySelector('svg');let ov=lab(L*cs+cs-2,rowsY[0]-2,'wall','#55544f','end',500);
+ ov+=lab(2,rowsY[0]+cs+17,'the row','#151515','start')+lab(2,rowsY[1]+cs+17,'parent if its depth-1 cell was white','#151515','start')+lab(2,rowsY[2]+cs+17,'parent if it was black','#151515','start');
+ ov+=`<line x1="${X(z.length)}" x2="${X(z.length)}" y1="4" y2="${rowsY[2]+cs}" stroke="#151515" stroke-dasharray="3 3"/>`;
+ const f=firstReset(z);let merge=null;for(let d=2;d<=L;d++)if(P[0][d-1]===P[1][d-1]&&P[0][d-2]===P[1][d-2]){merge=d-1;break}
+ if(f){const a=f[0]+1,b=f[1]+1;ov+=`<path d="M${X(b)+2} ${rowsY[0]-4} v-5 H${X(Math.max(a,1))+cs-2} v5" fill="none" stroke="#2a78d6" stroke-width="2"/>`+lab((X(b)+X(Math.max(a,1))+cs)/2,rowsY[0]-12,'reset word','#1d5fae','middle')}
+ if(merge){ov+=`<line x1="${X(merge)+cs}" x2="${X(merge)+cs}" y1="${rowsY[1]-4}" y2="${rowsY[2]+cs+2}" stroke="#2a78d6" stroke-width="2"/>`}
+ svgEl(s,cols*cs,H,ov);
+ const fin=P.map(p=>!(p[L-1]||p[L-2]));const check=P.every(p=>{for(let i=0;i<z.length+4;i++){const n=(p[i+1]||0)^((p[i]||0)|(i?p[i-1]:0));if(n!==(z[i]||0))return false}return true});
+ const same=P.map(p=>invTrue.every((v,k)=>p[k]===v)&&p.slice(invTrue.length).every(v=>!v)),tw=k=>k?'black':'white';
+ $('#w3invsays').innerHTML=(f&&merge?`This row was made by the rule from a random finite row one tick earlier. Its first reset word closes at depth ${f[1]+1}. From depth ${merge} outward the two candidates agree, cell for cell. ${fin[0]&&fin[1]?'Both tails are white, so both candidates are genuine finite rows, with the same edge.':'One tail does not end white within the cells drawn.'}`:`This row was made by the rule from a random finite row one tick earlier, and it has no reset word. The two candidates never agree. The candidate with a ${tw(same[0]?0:1)} depth-1 cell is the true parent and ends white. The other's tail turns black and stays black: it is not a finite row.`)+` Running the rule forward on each candidate gives back the row: ${check?'checked':'CHECK FAILED'}.`}
+safe(()=>{$('#w3ctl').innerHTML='<button id="invw" aria-pressed="true">A row with a reset word</button><button id="invn" aria-pressed="false">A row without one</button><button id="inva">Another row</button>';
+ $('#w3ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='invw')invMode='with';if(b.id==='invn')invMode='without';$('#invw').setAttribute('aria-pressed',invMode==='with');$('#invn').setAttribute('aria-pressed',invMode==='without');newInv();safe(drawInv)};
+ onResize($('#w3inv'),drawInv)});
+
+/* ---------- Plate 4: damage ---------- */
+const TD=260;let dmg=null;
+function newDamage(){const W=4*TD+1,O=2*TD;let a=new Uint8Array(W);for(let i=0;i<W;i++)a[i]=rand()<.5?1:0;let b=a.slice();b[O]^=1;const A=[],B=[];for(let t=0;t<TD;t++){A.push(a.slice(O-TD,O+TD+1));B.push(b.slice(O-TD,O+TD+1));const na=new Uint8Array(W),nb=new Uint8Array(W);for(let x=1;x<W-1;x++){na[x]=a[x-1]^(a[x]|a[x+1]);nb[x]=b[x-1]^(b[x]|b[x+1])}a=na;b=nb}dmg={A,B}}
+function drawW4(){if(!dmg)newDamage();const el=$('#w4plate'),W=2*TD+1,cs=el.clientWidth/W,cv=el.querySelector('canvas');
+ const front=[];for(let t=0;t<TD;t++){let L=null;for(let x=0;x<W;x++)if(dmg.A[t][x]!==dmg.B[t][x]){L=x-TD;break}front.push(L)}
+ grid(cv,W,TD,cs,(x,t)=>{const d=dmg.A[t][x]!==dmg.B[t][x];if(d)return C.o;return dmg.A[t][x]?C.g:C.w});
+ const s=el.querySelector('svg');svgEl(s,W*cs,TD*cs,`<path d="${front.map((L,t)=>(t?'L':'M')+((L+TD+.5)*cs).toFixed(1)+' '+((t+.5)*cs).toFixed(1)).join('')}" fill="none" stroke="#2a78d6" stroke-width="2"/>`);
+ let stall=0,run=0;for(let t=1;t<TD;t++){if(front[t]===front[t-1]||front[t]>front[t-1]){run++;stall=Math.max(stall,run)}else run=0}
+ const end=front[TD-1];$('#w4read').innerHTML=`<span>West front at tick ${TD-1}: site ${end}</span><span>${(-end/(TD-1)).toFixed(3)} sites a tick</span><span>longest pause: ${stall} ticks</span>`;
+ $('#w4shows').textContent=`The orange cone leans hard to the east: its right edge is the light cone, its left edge a ragged staircase. Over the eight long runs in Plate 4b the west front averages ${(-D.w4.fronts.reduce((a,f)=>a+f[f.length-1][1],0)/D.w4.fronts.length/D.w4.TF).toFixed(3)} sites a tick, with every run between ${(-Math.max(...D.w4.fronts.map(f=>f[f.length-1][1]))/D.w4.TF).toFixed(3)} and ${(-Math.min(...D.w4.fronts.map(f=>f[f.length-1][1]))/D.w4.TF).toFixed(3)}. Nothing proves this speed is positive: a background could, in principle, hold the front still for ever. Plate 4c shows the same wall as counting. Two columns carry clearly more than one bit a tick at every n computed, falling from 1.58 towards about 1.2, but only the upper bounds are proved.`}
+safe(()=>{$('#w4ctl').innerHTML='<button id="w4new">Another random row</button>';$('#w4new').onclick=()=>{dmg=null;safe(drawW4)};onResize($('#w4plate'),drawW4)});
+function drawFronts(){const el=$('#w4fronts'),W=el.clientWidth,H=el.clientHeight,m={l:52,r:16,t:12,b:36},F=D.w4.fronts,TF=D.w4.TF,mn=Math.min(...F.map(f=>Math.min(...f.map(p=>p[1])))),x=t=>m.l+t/TF*(W-m.l-m.r),y=v=>m.t+(v/mn)*(H-m.t-m.b);
+ let g='';[0,-300,-600,-900].forEach(v=>{if(v>=mn)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+ [0,1024,2048,3072,4096].forEach(t=>g+=`<text x="${x(t)}" y="${H-m.b+18}" text-anchor="middle">${fmt(t)}</text>`);g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">ticks</text>`;
+ g+=F.map(f=>`<path d="${f.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--muted)" stroke-width="1"/>`).join('');
+ const sl=F.reduce((a,f)=>a+f[f.length-1][1],0)/F.length/TF;g+=`<line x1="${x(0)}" y1="${y(0)}" x2="${x(TF)}" y2="${y(sl*TF)}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/><text class="lab" x="${x(TF*.52)}" y="${y(sl*TF*.52)+20}" style="fill:var(--blue)">average ${sl.toFixed(3)} sites a tick</text>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`}
+onResize($('#w4fronts'),drawFronts);
+function drawWords(){const el=$('#w4words'),W=el.clientWidth,H=el.clientHeight,m={l:44,r:120,t:12,b:36},wd=D.w4.words,inc=wd.slice(1).map((p,i)=>[p[0],Math.log2(p[1]/wd[i][1])]),x=n=>m.l+(n-2)/12*(W-m.l-m.r),y=v=>m.t+(1.65-v)/(1.65-.9)*(H-m.t-m.b);
+ let g='';[1,1.2,1.4,1.6].forEach(v=>g+=`<text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`);
+ [[1,'1 bit: the missing lower bound','var(--orange)'],[1.143992,'1.144 proved upper','var(--muted)'],[1.232039,'1.232 Lean, S20','var(--muted)']].forEach(([v,t,c])=>g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-dasharray="${v===1?'0':'4 3'}" stroke-width="${v===1?1.6:1}"/><text x="${W-m.r+6}" y="${y(v)+4}" style="fill:${c}">${t.replace(/: .*/,'')}</text>`);
+ [2,4,6,8,10,12,14].forEach(n=>g+=`<text x="${x(n)}" y="${H-m.b+18}" text-anchor="middle">${n}</text>`);g+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">n, ticks</text>`;
+ g+=`<path d="${inc.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--blue)" stroke-width="2.2"/>`+inc.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"><title>n = ${p[0]}: ${fmt(wd[p[0]-1][1])} words, ${p[1].toFixed(3)} bits</title></circle>`).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;const svg=el.querySelector('svg');svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),n=Math.round(2+(e.clientX-b.left-m.l)/(W-m.l-m.r)*12);const p=inc.find(q=>q[0]===n);if(!p){hideTip();return}showTip(e,`n = ${n}: ${fmt(wd[n-1][1])} two-column words (2ⁿ = ${fmt(2**n)}, 4ⁿ = ${fmt(4**n)})<br>growth ${p[1].toFixed(3)} bits a tick`)};svg.onmouseleave=hideTip}
+onResize($('#w4words'),drawWords);
+
+/* ---------- Plate 5: shortcuts ---------- */
+const T5=640;let S5=null;
+function drawW5(){S5=S5||seed(T5);const el=$('#w5plate'),W=2*T5+1,cs=el.clientWidth/W,cv=el.querySelector('canvas');
+ grid(cv,W,T5,cs,(x,t)=>{const X=x-T5,v=S5[t][x];if(X===0)return v?C.k:C.yw;if(Math.abs(X)>t)return C.w;if(leftSettled(t,X))return v?C.bk:C.bw;if(rightRepeat(t,X))return v?C.ak:C.aw;return v?C.k:C.w});
+ const t=T5-1;let xl=-t;while(xl<0&&leftSettled(t,xl))xl++;let xr=t;while(xr>0&&rightRepeat(t,xr))xr--;
+ const px=X=>(X+T5+.5)*cs,py=t=>(t+.5)*cs,s=el.querySelector('svg');
+ svgEl(s,W*cs,T5*cs,`<line x1="${px(xl)}" x2="${px(xr)}" y1="${py(t)-10}" y2="${py(t)-10}" stroke="#151515" stroke-width="1.5"/><line x1="${px(xl)}" x2="${px(xl)}" y1="${py(t)-16}" y2="${py(t)-4}" stroke="#151515"/><line x1="${px(xr)}" x2="${px(xr)}" y1="${py(t)-16}" y2="${py(t)-4}" stroke="#151515"/>`+lab((px(xl)+px(xr))/2,py(t)-18,`no known shortcut: ${xr-xl+1} cells at tick ${t}`,'#151515','middle'));
+ cv.onmousemove=e=>{const b=cv.getBoundingClientRect(),X=Math.floor((e.clientX-b.left)/cs)-T5,tt=Math.floor((e.clientY-b.top)/cs);if(tt<0||tt>=T5||Math.abs(X)>tt){hideTip();return}const j=X+tt,k=tt-X;showTip(e,`tick ${tt}, site ${X}<br>${X===0?'the centre column<br>':''}${leftSettled(tt,X)?`left wheel ${j}: clock ${LP[j]}, repeating since tick ${LS[j]}`:rightRepeat(tt,X)?`right diagonal ${k}: period ${RP[k]}, already seen in full`:`left wheel ${j}${j<LS.length?` settles at tick ${LS[j]}`:''}; right diagonal ${k}${k<RP.length?`, period ${fmt(RP[k])}`:', period over 4,096'}: no shortcut yet`}`)};cv.onmouseleave=hideTip;
+ $('#w5shows').innerHTML=`At tick ${t} the left shortcut reaches site ${xl-1}, about ${(-(xl-1)/t).toFixed(2)}·t from the centre, and recedes at that rate. The right one covers only the outermost ${t-xr} diagonals. Their periods are ${RP.slice(0,12).join(', ')}, …, ${fmt(RP[30])} at diagonal 30, so each new diagonal costs about twice the table. The untinted middle is ${xr-xl+1} of the ${2*t+1} cells, about ${((xr-xl+1)/(2*t+1)*100).toFixed(0)}%, and holds the centre at every tick drawn. A fast method would need structure there, and none is known.`}
+onResize($('#w5plate'),drawW5);
+}
+</script>
