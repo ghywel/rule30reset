@@ -1533,3 +1533,5 @@ of packet b.
   explicit arguments.
 
 Evidence: SUBMISSIONS.md and NOW.md updated.
+
+**M247, addendum 1 (2026-11-29 19:49 UTC).** R30-20261129-9dff17 (S39) is **Lean Verified**: "Kernel replay passed; standard axioms only", verifier kit `5fb5915`, by 19:49 UTC, about 17 minutes after the post. Kit PR #470 stays open for the maintainers.
