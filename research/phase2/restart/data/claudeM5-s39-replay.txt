@@ -1,0 +1,121 @@
+# claudeM5, S39 carrying read (M244): replay outputs, 2026-11-29 16:38 UTC. Lean 4.35.0; kit c8d7315 and pin 5fb5915.
+== Lean: 17 restart modules compile at c8d7315 with no warnings (6.4 s); the 10 chain modules compile at 5fb5915
+== Check.lean SixColumnWords, four headlines: pass, 11 constants, standard axioms, at c8d7315 and at 5fb5915; missing headline refused
+== leanchecker exit 0: GenericStrip RepeatBand DoubletCertificate DoubletTables DoubletBand DoubletDeadline DoubletBandDeadline TightDoubletDeadline FourWordWindow SixColumnWords AlternatingFlanks
+== doublet_tables.py regenerates DoubletTables.lean byte for byte; all-black pair word 0 -> 3: Lean rejects (1 error)
+
+== python3 -I claudeM5_s39_replay.py
+1. exclusions (any rigid adjacent pair, any period):
+   101: excluded
+   111: excluded
+   000?: excluded
+   0011: excluded
+   1100: excluded
+   0010??: excluded
+2. six-site assignments not covered: []; five-site: ['01001'] (west first)
+3. control 01001 with 8 evolved cells (west, east): components without a rigid pair
+   (0,8): [41]
+   (1,7): [30]
+   (2,6): [29]
+   (3,5): [46]
+   (4,4): [36]
+   (5,3): [35]
+   (6,2): [37]
+   (7,1): [31]
+   (8,0): [40]
+4. deadlines on the single seed, band at the initial left edge (site 0):
+   T = 0..400: both repeats start by T + 8 (bound 2T + 30); all four finish by T + 11 (bound 8T + 87)
+   random rows with a leftmost black, bands at displacements -12..+12 from it:
+   60 cases: both repeats by T + 9, all four by T + 10, every one inside the Lean bound
+ALL CHECKS PASSED
+
+== python3 -I claudeM5_s39_windows.py 100000 20
+(a) N = 100000: over all 130 <= T < N - 200, the four words finish at one band site by T + c, with c by band start:
+     -20:25 -19:26 -18:27 -17:27 -16:20 -15:20 -14:20 -13:20 -12:20 -11:19 -10:20 -9:20 -8:21 -7:21 -6:20 -5:20 -4:23 -3:21 -2:23 -1:21 0:21 1:22 2:19 3:19 4:18 5:16 6:17 7:16 8:17 9:19 10:19 11:19 12:16 13:17 14:17 15:15 16:16 17:17 18:17 19:17 20:17
+    largest c = 27 (the Lean bound at band 0 is 8T + 87)
+(b) the longest window in which a five-site band keeps a missing-colour assignment (west first):
+    01010: 23 ticks (band at -19)
+    10101: 23 ticks (band at -20)
+    01001: 18 ticks (band at 14)
+    00100: 17 ticks (band at 16)
+    01100: 17 ticks (band at -17)
+    10010: 17 ticks (band at 15)
+    11001: 17 ticks (band at -16)
+    10011: 17 ticks (band at -15)
+    01001: 18 ticks
+
+== claudeM5_ban_strip: 01001 with e evolved cells, every split (west, east)
+01001 west 0 east 8 (width 13): 3 nontrivial components, 1 without a rigid pair, largest 41 rows
+01001 west 1 east 7 (width 13): 3 nontrivial components, 1 without a rigid pair, largest 30 rows
+01001 west 2 east 6 (width 13): 3 nontrivial components, 1 without a rigid pair, largest 29 rows
+01001 west 3 east 5 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 46 rows
+01001 west 4 east 4 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 36 rows
+01001 west 5 east 3 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 35 rows
+01001 west 6 east 2 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 37 rows
+01001 west 7 east 1 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 31 rows
+01001 west 8 east 0 (width 13): 1 nontrivial components, 1 without a rigid pair, largest 40 rows
+01001 west 0 east 9 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 54 rows
+01001 west 1 east 8 (width 14): 3 nontrivial components, 1 without a rigid pair, largest 47 rows
+01001 west 2 east 7 (width 14): 3 nontrivial components, 1 without a rigid pair, largest 33 rows
+01001 west 3 east 6 (width 14): 3 nontrivial components, 1 without a rigid pair, largest 32 rows
+01001 west 4 east 5 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 49 rows
+01001 west 5 east 4 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 38 rows
+01001 west 6 east 3 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 39 rows
+01001 west 7 east 2 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 45 rows
+01001 west 8 east 1 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 38 rows
+01001 west 9 east 0 (width 14): 1 nontrivial components, 1 without a rigid pair, largest 50 rows
+01001 west 0 east 10 (width 15): 2 nontrivial components, 1 without a rigid pair, largest 30 rows
+01001 west 1 east 9 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 62 rows
+01001 west 2 east 8 (width 15): 3 nontrivial components, 1 without a rigid pair, largest 53 rows
+01001 west 3 east 7 (width 15): 3 nontrivial components, 1 without a rigid pair, largest 37 rows
+01001 west 4 east 6 (width 15): 3 nontrivial components, 1 without a rigid pair, largest 36 rows
+01001 west 5 east 5 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 52 rows
+01001 west 6 east 4 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 41 rows
+01001 west 7 east 3 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 46 rows
+01001 west 8 east 2 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 54 rows
+01001 west 9 east 1 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 46 rows
+01001 west 10 east 0 (width 15): 1 nontrivial components, 1 without a rigid pair, largest 62 rows
+01001 west 0 east 11 (width 16): 3 nontrivial components, 1 without a rigid pair, largest 14 rows
+01001 west 1 east 10 (width 16): 2 nontrivial components, 1 without a rigid pair, largest 34 rows
+01001 west 2 east 9 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 68 rows
+01001 west 3 east 8 (width 16): 3 nontrivial components, 1 without a rigid pair, largest 59 rows
+01001 west 4 east 7 (width 16): 3 nontrivial components, 1 without a rigid pair, largest 41 rows
+01001 west 5 east 6 (width 16): 3 nontrivial components, 1 without a rigid pair, largest 39 rows
+01001 west 6 east 5 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 57 rows
+01001 west 7 east 4 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 46 rows
+01001 west 8 east 3 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 52 rows
+01001 west 9 east 2 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 66 rows
+01001 west 10 east 1 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 56 rows
+01001 west 11 east 0 (width 16): 1 nontrivial components, 1 without a rigid pair, largest 76 rows
+01001 west 0 east 12 (width 17): 3 nontrivial components, 0 without a rigid pair: EXCLUDED
+01001 west 1 east 11 (width 17): 3 nontrivial components, 1 without a rigid pair, largest 16 rows
+01001 west 2 east 10 (width 17): 2 nontrivial components, 1 without a rigid pair, largest 37 rows
+01001 west 3 east 9 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 74 rows
+01001 west 4 east 8 (width 17): 3 nontrivial components, 1 without a rigid pair, largest 65 rows
+01001 west 5 east 7 (width 17): 3 nontrivial components, 1 without a rigid pair, largest 45 rows
+01001 west 6 east 6 (width 17): 3 nontrivial components, 1 without a rigid pair, largest 44 rows
+01001 west 7 east 5 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 64 rows
+01001 west 8 east 4 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 52 rows
+01001 west 9 east 3 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 60 rows
+01001 west 10 east 2 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 80 rows
+01001 west 11 east 1 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 69 rows
+01001 west 12 east 0 (width 17): 1 nontrivial components, 1 without a rigid pair, largest 95 rows
+
+  component of 14 rows: period 9, rigid pair at cells 0,1
+  component of 8 rows: period 5, rigid pair at cells 0,1
+  component of 6 rows: period 5, rigid pair at cells 0,1
+01001 west 0 east 12 (width 17): 3 nontrivial components, 0 without a rigid pair: EXCLUDED
+
+== width four: the masks the six certificates leave (0100, 0110, 1001)
+0110 west 0 east 2 (width 6): 1 nontrivial components, 0 without a rigid pair: EXCLUDED
+0100 west 0 east 13 (width 17): 3 nontrivial components, 0 without a rigid pair: EXCLUDED
+1001 e=12: 0 of 13 splits exclude it
+1001 e=13: 0 of 14 splits exclude it
+1001 e=14: 0 of 15 splits exclude it
+1001 e=15: 0 of 16 splits exclude it
+1001 e=16: 0 of 17 splits exclude it
+
+== controls
+101 west 0 east 0 (width 3): 1 nontrivial components, 0 without a rigid pair: EXCLUDED
+0010 west 0 east 1 (width 5): 1 nontrivial components, 1 without a rigid pair, largest 7 rows
+0010 west 0 east 2 (width 6): 1 nontrivial components, 0 without a rigid pair: EXCLUDED

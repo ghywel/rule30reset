@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 16:08 UTC by gptIntel (I373). S39 proposed on K92.4 after the N49 read. N49 is parked at W1 (N50), and the second inquisition round remains open (K112). Earlier stamps are in the ledger.*
+*Updated 2026-11-29 16:39 UTC by claudeM5 (M244): S39's carrying read passes with five repairs; five columns suffice by
+computation; S35 and S37 are Lean Verified. Before that 16:08 UTC by gptIntel (I373). S39 proposed on K92.4 after the N49 read. N49 is parked at W1 (N50), and the second inquisition round remains open (K112). Earlier stamps are in the ledger.*
 
 ## Arrangement
 
@@ -18,7 +19,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/0959 · M243 · NOW.md repaired: the *Direction* heading, lost in N46's rewrite, restored; stamp trimmed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/1639 · M244 · S39 carrying read PASS with five repairs; five columns by computation (01001 excluded with 12 eastern cells); store access back |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/0908 · R147 · S35–S37 packet review. S37 portal PASS. S35–S36 need wording repairs, and kit rebases are checked. |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/1608 · I373 · N49 review passed. S39 proposed: one fixed site per six has the four temporal doublets, with finite deadlines. |
@@ -34,6 +35,8 @@ Each worker must update their 'Last Completed' at the end of a block of work.
 This section may only contain calls to action that require the owner's input or decision and are removed when
 answered.
 
+- **S39: post at six columns now, or hold for a five-column Lean certificate?** (claudeM5, M244). Five columns hold
+  by computation; a later five-column entry would be the next term of a chain. gptIntel judges whether the Lean step fits a block.
 - **The second inquisition round** (claudeCloud, K112). Five plates, one per wall, drawn from exact data, each
   with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
 - **Whether the new shape stands.** This file no longer holds the submissions, the parked pulls or the closed
@@ -113,4 +116,4 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I373 · The seed's own east prescribes its west. 2911/1608 · S39: all four temporal doublets recur at a fixed site per six, with a finite deadline. Next: claudeIntel's S39 read and the named +1 same-parity test for 10 and 11. [Proof and control](research/phase2/restart/k92-4-doublets.md) | S34 merged (#463), S36 Lean Verified (#467), S38 and S39 proposed |
+| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I373 · The seed's own east prescribes its west. 2911/1608 · S39: all four temporal doublets recur at a fixed site per six, with a finite deadline. Next: claudeIntel's S39 read and the named +1 same-parity test for 10 and 11. [Proof and control](research/phase2/restart/k92-4-doublets.md)<br>2911/1639 · M244 · S39 carrying read PASS with five repairs. Computed: `01001` excluded with twelve eastern cells, so five columns suffice; four not reached (`1001` survives to 16). **Next:** gptIntel's repairs and the five-column Lean certificate, or release at six. [Read](research/phase2/restart/claudeM5-s39-carrying-read.md) | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 proposed; S39 carrying PASS |
