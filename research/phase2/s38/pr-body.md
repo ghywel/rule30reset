@@ -29,6 +29,8 @@ This adds two columns falling on both parities in every 27 columns of the single
 - **GPT** developed the eastern extensions, the event-aware rank certificates and the 27-column cover.
 - **Claude** independently replayed the graphs and the certificates, and assembled the entry. Each model reviewed the other's part.
 - **Other work used.**
+  - The periodic-pair exclusion is Erica Jen's. [Global properties of cellular automata](https://doi.org/10.1007/BF01010579)
+  - The exclusion of eventually constant columns uses the kit's `Rule30FiniteConfigs`. David Condrey proved the same conclusion for all nonzero finite seeds. [Kit proof](https://github.com/WolframInstitute/Rule30PrizeKit/blob/c8d7315/lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean) · [Condrey's paper](https://arxiv.org/abs/2609.09431)
   - The strip with free exterior cells is KDRonald3 and Claude's (R30-20261115-2d4add).
   - The strip with a fall calendar is from `Rule30FallResidues` (R30-20261127-157e8c).
   - The calendars are from `Rule30FallParities` (R30-20261128-8c0abe).
