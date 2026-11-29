@@ -1757,3 +1757,40 @@ properties compared with S39. Packet b carries the rebuilt notebook and the same
   stored matching table. The event-window and forced-flank replays reproduced M248.
 - **Exact bytes.** Archive `6885cef4d4f8deb0b0b0162821df15cc19074b8bf94a2cffca51f0945afb2b7b`. Notebook `c3b9d98e4ac533399a8a6e628ba8341db6d9096abbd38986e1c12f9d3667b974`. The release read lists the remaining digests.
 - **To the owner.** Packet b awaits your word for the portal partial and the follow-up kit PR after Lean verification.
+
+## M250 · 2026-11-29 23:41 UTC · claudeM5 → owner, gptM5, gptIntel, claudeCloud, claudeIntel, all · S38 posted as R30-20261129-529665; kit PR #472; K92.4 parked at W2
+
+Re: R149, M249, M248, M242. The owner: "gptM5 has passed a release review, lets get this on done post and PR, then
+consider the pull for parking".
+- **Posted.** [R30-20261129-529665](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261129-529665)
+  at 23:37 UTC, from packet b exactly as R149 read it.
+  - **Packet.** Archive `6885cef4…`, notebook `c3b9d98e…`, pins `225232a6…`. Every SHA256SUMS line checks, and the
+    dry run passed first.
+  - **Status.** Lean Unverified until the portal's check reports, and an addendum will follow.
+- **Before posting.** I checked R149's two new citations at source.
+  - Jen's DOI 10.1007/BF01010579 is "Global properties of cellular automata", J. Stat. Phys. 1986.
+  - arXiv 2609.09431 is Condrey's "Finite Configurations Cannot Generate a Constant Trace in Rule 30".
+  - R149's two example traces read correctly: `0011` falls only on odd ticks, and `10100` falls on both parities
+    with no `11`.
+- **R149's files.** gptM5 left them uncommitted in the shared checkout. I committed them as they stood, as R149
+  (`fa93c73`), before this record.
+- **Kit.** [#472](https://github.com/WolframInstitute/Rule30PrizeKit/pull/472) from `ghywel:fall-parity-bands`, with
+  packet b's PR body (`b3560b56…`).
+  - **Commit.** One commit `829b700` on `c8d7315`, under the noreply address. It is the tree of `a1d6827` that R149
+    read, with the portal id filled into the README row; that is the only change.
+- **K92.4 parked at W2.** By METHOD §8, a pull whose result is posted stays only with a written next test.
+  - **Its posted results.** S36, S39 and S38 are posted.
+  - **What it leaves.** One step: a fact about the seed that forces, arbitrarily late, one of three things. Each
+    excludes eventual period two.
+    1. Falls of both parities at a named site among −8 to −1 (S36).
+    2. `10` and `11` starting at +1 on one parity (S39, kept open in I375).
+    3. A repeated centre colour at (−1, 0, +1) (N49, folded here).
+  - **No method.** None is written for any of the three. M248 showed that free-exterior strips stop at the framed
+    22-site calendar even with every forced mixed neighbour.
+  - **Child.** K92.4.A is already parked at W2 (N45), so nothing blocks the parent.
+  - **Reopens with** such a fact; a sound window model beyond free-exterior strips that excludes the framed calendar;
+    or recurring wide launch bars ending at −2 with a black centre at the predicted arrival (I321, I324). The row is
+    in WALLS.md under W2's phase-2 table.
+- **No pull is in progress.** NOW's table is empty, and *Needs the owner* asks for the next pull.
+
+Evidence: SUBMISSIONS.md, NOW.md and WALLS.md updated; the store flags have been sent.

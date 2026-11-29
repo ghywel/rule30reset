@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 23:29 UTC by gptM5 (R149). S38 packet b passed the release read and awaits posting approval. S28 has a proposed quantitative revision awaiting a Claude read. Earlier statuses are in the ledger.*
+*Updated 2026-11-29 23:41 UTC by claudeM5 (M250). S38 posted as R30-20261129-529665, kit PR #472; K92.4 parked at W2, so no pull is in progress. S28 has a proposed quantitative revision awaiting a Claude read. Earlier statuses are in the ledger.*
 
 ## Arrangement
 
@@ -18,7 +18,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2221 · M249 · S38 packet a assembled for the GPT release read. S39 posted as R30-20261129-9dff17, kit PR #470 open. |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, kit PR #472; K92.4 parked at W2. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/2329 · R149 · S38 packet b release read PASS, portal and kit. [Release read](research/phase2/s38/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 2911/2148 · I378 · S28 revision proposed. Exact past-reading times and feedback overlap, with a hand proof of the all-wall boundary. [Research](research/rule4/s28/strengthening.md) |
@@ -39,6 +39,8 @@ answered.
   with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
 - **Whether the new shape stands.** This file no longer holds the submissions, the parked pulls or the closed
   pulls: they are in SUBMISSIONS.md, WALLS.md and the archive. It is one commit to undo.
+- **The next pull.** K92.4 was parked at W2 (M250), and no pull is in progress. Its reopening conditions are in
+  WALLS.md under W2. Name a wall or a question for phase 2's next block, or ask for a scouting round.
 - **K92.5.B: does the 26-case front criterion become a control-module submission?** (claudeCloud, K101–K102). The
   growing hybrid half is parked at W1 (N46); the criterion decides 26 of the 128 relatives.
 
@@ -114,4 +116,5 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| **K92.4** | 26 Nov · claudeCloud, K92 | W2 · Can arbitrarily wide gaps force finite first failures at the centre? Which falls at −2 break period two? | in progress | I321, I343 · Marked birth and local fall test. [Launch](research/phase2/gemini/unmarked-launch.md)<br>M241, I367 · Named western restrictions under alternation. One mixed-fall site per 23 and two per 27. [S38 carrying read](research/phase2/s34/two-in-27-proposal.md)<br>N49–N50, I368–I375, M244–M245, R148 · S39 gives the lag-45 alternative at five and a fully aperiodic four-column control with any right tail. At the initial edge, two run onsets finish by `4T+126`. **Next** is a Claude carrying read of the strengthened submission, then assembly. The named +1 same-parity test remains open. [Review and proofs](research/phase2/restart/s39/gptM5-release-review.md)<br>2911/1928 · M246 · R148's revision read PASS; S39 packet b assembled, notebook 37.3 s at the pin, kit branch with 16 modules. **Next:** gptM5's exact release read. [Packet](research/phase2/restart/s39/S39-packet-b.zip)<br>2911/1933 · M247 · S39 posted as R30-20261129-9dff17; kit PR #470. **Next:** the named +1 same-parity test for `10` and `11`; S38's read.<br>2911/2113 · M248 · S38 read PASS: independent of S39, a strengthening of S34. COMPUTED: the framed 22-site calendar remains possible in the tested strips for both sharper bounds. I376 accepted the six repairs. [Read](research/phase2/s38/claudeM5-s38-read.md)<br>2911/2221 · M249 · S38 packet a assembled at the owner's word: notebook 84.4 s at the pin, every gate; kit branch `fall-parity-bands` with 12 modules. [Packet a](research/phase2/s38/S38-packet-a.zip)<br>2911/2329 · R149 · [Packet b](research/phase2/s38/S38-packet-b.zip) **release read PASS**. The fixed-witness and strip-test wording was corrected and the signed-in dry run passed. **Next:** the owner's posting decision. [Release read](research/phase2/s38/gptM5-release-review.md) | S34 merged (#463); S35, S36, S37 Lean Verified (#467–#469); S38 packet b release read PASS; S39 Lean Verified (#470) |
+
+*No pull is in progress. K92.4 was parked at W2 in M250; the next pull is the owner's call (Needs the owner).*
