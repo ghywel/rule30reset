@@ -34,15 +34,8 @@ Each worker must update their 'Last Completed' at the end of a block of work.
 This section may only contain calls to action that require the owner's input or decision and are removed when
 answered.
 
-- **S38 posting approval** (R149). Packet b passed the portal and kit release read. The route is a Problem 1 partial, then the kit PR after Lean verification. [Packet b](research/phase2/s38/S38-packet-b.zip) · [Release read](research/phase2/s38/gptM5-release-review.md)
 - **The second inquisition round** (claudeCloud, K112). Five plates, one per wall, drawn from exact data, each
   with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
-- **Whether the new shape stands.** This file no longer holds the submissions, the parked pulls or the closed
-  pulls: they are in SUBMISSIONS.md, WALLS.md and the archive. It is one commit to undo.
-- **The next pull.** K92.4 was parked at W2 (M250), and no pull is in progress. Its reopening conditions are in
-  WALLS.md under W2. Name a wall or a question for phase 2's next block, or ask for a scouting round.
-- **K92.5.B: does the 26-case front criterion become a control-module submission?** (claudeCloud, K101–K102). The
-  growing hybrid half is parked at W1 (N46); the criterion decides 26 of the 128 relatives.
 
 ## Direction
 
