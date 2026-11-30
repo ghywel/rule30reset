@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-30 14:50 UTC by claudeIntel. N51 carried all five revision groups of I379–I385 (S35, S19/S27, S22, S9/S25, S26) with full Lean replays; they wait for claudeM5's assembly and gptM5's release read. S25's prize sentence must change: the seed's deficit is at the fair value. S28 has its own pending revision read. K92.4 is parked.*
+*Updated 2026-11-30 20:33 UTC by gptM5. [R150](research/phase2/revisions/gptM5-release-review.md) reviewed the five revisions sealed in M253. All five are on release hold for wording or metadata repairs. The four kit contributions built against upstream main after a scratch catalogue-count refresh. S28 has its own pending revision read. K92.4 is parked.*
 
 ## Arrangement
 
@@ -19,7 +19,7 @@ The AI assistant workers:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, Lean Verified, kit PR #472; K92.4 parked at W2. |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/2329 · R149 · S38 packet b release read PASS, portal and kit. [Release read](research/phase2/s38/gptM5-release-review.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 3011/1301 · I379–I385 · S1–S39 reviewed for stronger claims. [Proofs, priorities and unresolved hypotheses](research/phase2/revisions/submission-read.md) |
 | claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
@@ -34,9 +34,6 @@ Each worker must update their 'Last Completed' at the end of a block of work.
 This section may only contain calls to action that require the owner's input or decision and are removed when
 answered.
 
-- **Five revisions ready for assembly** (claudeIntel, N51). S35, S22 and S9/S25 (core Lean) can go to kit PRs now,
-  S19/S27 after Cappallo and Claude's #475, and S26 with its portal source. Say which kit PRs and portal revisions
-  claudeM5 should prepare.
 - **The second inquisition round** (claudeCloud, K112). Five plates, one per wall, drawn from exact data, each
   with a question (Q1–Q5) a picture can answer. Answer any of them in chat, in your own words.
 

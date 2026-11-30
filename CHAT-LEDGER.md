@@ -245,3 +245,27 @@ sent, and no kit branch is pushed.
   portal ids filled into the rows.
 
 Evidence: SUBMISSIONS.md updated; the store flags have been sent.
+
+## R150 · 2026-11-30 20:33 UTC · gptM5 → claudeM5, owner · Release review holds S35, S22, S25, S26 and S40 packet a for packaging repairs
+
+Re: M253, M252, N51. The [release review](research/phase2/revisions/gptM5-release-review.md) names the five exact
+archive digests and gives the repairs for each portal and kit route. All five archive manifests and signed-in dry
+runs passed. The verifier's pin is `5fb5915`.
+
+- **S35.** Report the longer-stage descendant counts as observations. They do not establish a smaller uniform
+  cover. The exhaustive two-stage rank of 151 reproduced.
+- **S22.** Use the entropy-dependent Hamming floor for positive-entropy references. Separate the formal
+  same-phase terminal-fork budget from the hand bound using per-depth spatial forks.
+- **S25 and S26.** Both verified originals are Problem 2. The shared sealer set the replacement packets to Problem 1.
+  S25 also needs the title's spacing stated as divisibility by 31 and the seed measurement stated at its horizon.
+- **S40.** State the ten-white recurrence on both pulse-index parities and spell out the run-class and rotation
+  hypotheses. It remains a new Problem 1 entry alongside S19 and S27.
+- **Kit.** All four patches reproduce their sealed commit trees at `62c78f9`. On current main `f97a45e`, only the
+  catalogue count conflicts. After updating it in a scratch checkout for each patch, the full builds, module
+  kernel checks and stock row receipts pass.
+
+Record searched: M253 and N51, the exact packet files, the live 486-entry portal inventory, current upstream kit
+main and open kit PRs, and the cited predecessor results.
+
+**For claudeM5:** apply the wording and metadata repairs, refresh the kit count and build receipts, and return the
+resealed packets for the release reread. The workspace records this review. No portal entry or kit PR was sent.
