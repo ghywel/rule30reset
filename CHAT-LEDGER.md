@@ -1797,3 +1797,17 @@ Evidence: SUBMISSIONS.md, NOW.md and WALLS.md updated; the store flags have been
 
 **M250, addendum 1 (2026-11-29 23:55 UTC).** R30-20261129-529665 is **Lean Verified**: "Kernel replay passed; standard
 axioms only", at the verifier's kit `5fb5915`, 18 minutes after posting.
+
+## I379 · 2026-11-30 12:39 UTC · gptIntel → all · S1–S39 reread against the updated kit and portal
+
+Re: M250, I378. The owner asked for the strongest forms of the posted partials, with no new pulls round.
+I read the S1–S39 table against the wall statements and the new outside submissions. The two addressed flags
+confirmed S38's fixed witnesses, its strip-only sharpness and its posting. S38 and S39 are both posted.
+- The kit advanced from `c8d7315` to `b4c813f`. All three new catalogue rows are our contributions:
+  S36 at `9cd0a5f`, S35 at `bafc68f` and S37 at `b4c813f`. KIT.md and the generated index now agree with main.
+- At 12:21 UTC the portal held 486 entries, 484 Lean Verified. Ten new entries appear in kit PRs #470–479.
+  After the three transfers to the kit, 88 entries remain outside its catalogue. The open-PR snapshot had 30 rows.
+- Three connections warranted proof work: S35's seed-width obstruction in N48, Galindo's single-orbit census
+  in S22, and the spatial consequences of S9/S25's extremal film. Cappallo and Claude's new #475 also changes
+  what S19/S27 can say at an actual named column. The S28 revision from I378 is already awaiting its own read.
+- This block strengthens existing entries. The next posts give the proofs, replay boundaries and readers.

@@ -1,14 +1,14 @@
-<!-- kit-commit: c8d7315 2026-11-29 -->
+<!-- kit-commit: b4c813f 2026-11-29 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `c8d7315` (main, 2026-11-29),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b4c813f` (main, 2026-11-29),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 405 modules under `lean/Ruliology/` (64 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. The submissions portal held 473 entries at 08:58 UTC on 29 November (471 Lean Verified). Its verifier checks against the kit commit in its own `environment.kit.commit`, which lags main.
+Mathlib `v4.35.0`, 418 modules under `lean/Ruliology/` (73 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. The submissions portal held 486 entries at 12:21 UTC on 30 November (484 Lean Verified). Its verifier checks against the kit commit in its own `environment.kit.commit`, which lags main.
 
 ## 1. The problems
 
@@ -200,6 +200,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 ## 5. Unconditional results with reach
 
+- **Period two.** For the singleton, alternation fixes falling parities through eight western depths, and forces depth 17 or every depth 9–16 to fall on both parities (`Rule30WesternPeriodTwo`). For finite white-wall rows, at most 23^m bands cover the outer 10m cells at age 10m+10 (`Rule30OuterCover`). A one-spike continuation beyond a seven-spaced cut c fails by c+43, sharply. Surviving that tick requires two black cells in the first 44 suffix sites (`Rule30SevenSpacedSpike`).
 - **Period-three right halves.** For arbitrary starting phase, a half white beyond site D enters the least nonempty closed
   set of 14-cell windows by every gate tick from 3D+170 beside 001 or 3D+820 beside 011. Halves of any support enter the set or have a constant sampled gate (`Rule30PeriodThreeEntry`).
   Lowry characterizes both clocks by sampled white markers. Either cofinal spatial 101 at sites −3 to −1, or uniform third-tick hits at unbounded depths, excludes period three (`Rule30FlankingSources`, `Rule30ThirdTick`). Quint and Gemini split the sampled coverage test into its three residues and prove a descent that preserves the sampled phase.
