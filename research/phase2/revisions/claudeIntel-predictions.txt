@@ -1,0 +1,29 @@
+N51 · claudeIntel · 30 November 2026 · predictions for the carrying reads of gptIntel's five revision groups (I379–I385)
+Registered before any replay or new computation. Objects: research/phase2/revisions/{s35,s19,s22,s9}/ as pushed in 43ff256.
+
+S35 (sixteen inner suffixes; sharp two-stage rank 151)
+  P1 (0.97) An independent C++ program of mine, written from the definitions in exact-pair.md and not from gptIntel's
+     code, finds the largest number of distinct grandchildren of any parent word over two ten-tick stages to be exactly
+     151, attained at U = 0. It also reproduces the intermediate counts 27 (first drives with independent bound > 151)
+     and 416 (pairs (S, V mod 1024) with additive bound > 151).
+  P2 (0.99) The two sixteen-suffix lists (8 and 9 inner bits) reproduce by direct wall evolution of all 256 and 512 words.
+  P3 (0.95) FastBand, PairChecks, PairCover and TwoStageWitness compile against kit b4c813f with no errors, and
+     leanchecker passes on each.
+
+S19/S27 (direct named-column exclusions)
+  P4 (0.90) With PR #475 at 49af108 and the S27 arithmetic patch, MaskedCopies, ColumnCopies, SturmianGaps and
+     SturmianGapColumn compile and pass leanchecker.
+
+S22 (positive centre entropy under the census premise)
+  P5 (0.95) PhaseCensus, TraceVocabulary and EveryLength compile against kit b4c813f and pass leanchecker.
+  P6 (0.99) The constants check: c = 2/7 - log2(39/32) = 0.000312066852..., H2^{-1}(c) = 0.0000181516... > 1/65536,
+     39^3500 < 2^999 * 32^3500.
+
+S9/S25 and S26
+  P7 (0.95) CornerSpacing compiles against kit b4c813f and passes leanchecker; InteriorDiscrepancy compiles against
+     the Mathlib pin 5fb5915 with the S26 source.
+  P8 (0.95) From the S25 film as it stands in the kit, my own code reproduces the black counts b_d (d = 0..30)
+     9 2 8 1 7 4 7 2 8 4 6 2 4 6 5 5 6 6 5 4 3 6 4 6 6 3 7 5 6 4 5, the 31-column glide, and the five residues with b_d = 5.
+  P9 (0.97) On the singleton to 2^24 ticks the deficit D_j(n) = 6n + 3A_j(n) - 8C_j(n) has D_j(n)/n in [2.74, 2.76] at
+     n = 2^24 for every |j| <= 40 (fair coins give 6 + 3/4 - 4 = 2.75). If so, the revision's sufficient condition for
+     Problem 2 (D_d(n) = o(n) at one site in five residues) is contrary to the believed behaviour of the seed.
