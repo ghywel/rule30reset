@@ -18,7 +18,7 @@ The kit's zero-boundary left half reads a finite row beside a white wall as a na
 
 **The theorems.**
 - `Rule30FastBand.q01_iff_sixteen`. Fix in advance any number of ten-tick stages for each `q`. Then `Q01` holds if and only if the following holds for each width parity `r`. At arbitrarily large `q` there is a finite time `K` such that every row made of a listed outer band and one of sixteen fixed suffixes reaches an even value under `G` within `K` steps. The sixteen suffixes have 8 + r bits (`sixteen`). They are the same for every seed.
-- `q01_iff_coherent`. The same equivalence holds with at most 32 complete rows per listed band, each determined together with its suffix eight ticks earlier (`thirty_two`).
+- `q01_iff_coherent`. The same equivalence holds with at most 32 complete rows per listed parent band, each determined together with its suffix eight ticks before the check (`thirty_two`).
 - `fullRows_hit` is the cover behind both: every nonzero descendant of the right age and width has its outer cells in the schedule's list.
 - `suffix_reach`. The inner bits of a band cannot in general be updated from the same bits of its parent. Changing a single parent bit six places further in, or ten, changes the output bit, even with identical added cells.
 - `Rule30OuterCover.PairRevision.paired_cover_of_size`. If no parent has more than `R` distinct grandchildren over two ten-tick stages, then at age `10m + 10` the outermost `10m` cells take at most `R^⌊m/2⌋ · 23^(m mod 2)` values.
@@ -55,7 +55,7 @@ A hypothetical immortal seed has an even-time descendant in the right list once 
 
 ## 3. Pairing the ten-tick stages
 
-One ten-tick stage can lose 23 choices out of 1,024, and the bound 23 is sharp. The product 529 for two stages still overcounts. A child already fixes the first part of its own next drive, and grandchildren from different children can coincide.
+One ten-tick stage leaves at most 23 of the 1,024 ten-cell words, and the bound 23 is sharp. The product 529 for two stages still overcounts. A child already fixes the first part of its own next drive, and grandchildren from different children can coincide.
 
 - **Lean proves the bridge.** `paired_cover_of_size` turns any bound `R` on distinct grandchildren into the paired cover, and `zero_parent_exact` gives the all-white parent's exact 151.
 - **The universal bound is computed.** That no parent of any band has more than 151 distinct grandchildren is a finite exhaustive computation over all `4^10` first drives, outside Lean. Three independent programs agree on it.
@@ -63,7 +63,7 @@ One ten-tick stage can lose 23 choices out of 1,024, and the bound 23 is sharp. 
   - Grouping identical grandchildren gives exactly 151. That needed 27 first-image sets, 416 compatible prefixes and 425,984 completions.
   - A third program, written separately in C++, reproduced 151 and the intermediate counts.
 - **The resulting cover.** At age `10m + 10` the outer `10m` cells take at most `151^⌊m/2⌋ · 23^(m mod 2)` values, so at most `√151 ≈ 12.29` per ten cells instead of 23.
-- **This is not near sharp for the cover.** Over more stages the all-white parent has 23, 151, 601, 1,782, 5,207 and 15,747 descendants, about three times more per stage from the fourth, and sampled parents had fewer.
+- **Observations beyond two stages.** Over more stages the all-white parent has 23, 151, 601, 1,782, 5,207 and 15,747 descendants, about three times more per stage from the fourth, and sampled parents had fewer. These counts suggest that `√151` per ten cells is not the true rate. They do not bound every parent at any longer stage, so no smaller uniform cover is proved.
 
 ## 4. What is not shown
 

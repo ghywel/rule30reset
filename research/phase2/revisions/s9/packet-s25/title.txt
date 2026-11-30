@@ -1,1 +1,1 @@
-Two bonds at the upper corner of Rule 30's density pentagon must be 31 apart, and a bounded deficit fixes the whole left half to one 155-column film
+Bonds approaching the upper corner of Rule 30's density pentagon together must be spaced by a multiple of 31, and a bounded deficit fixes the whole left half to one 155-column film

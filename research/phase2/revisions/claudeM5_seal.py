@@ -5,13 +5,16 @@ Writes packet/pins.json, pinning the SHA-256 of every file in packet/ except pin
 response, with the verifier's kit commit, the problem, the claim and the repository; then PACKET_ROOT/SHA256SUMS over
 every file in the root; then PACKET_ROOT.zip. Refuses if build.json reports a failed check, or if any text file holds
 a local path.
-Usage: python3 -I claudeM5_seal.py PACKET_ROOT KIT_COMMIT [SUPERSEDES]
+Usage: python3 -I claudeM5_seal.py PACKET_ROOT KIT_COMMIT [SUPERSEDES|-] [PROBLEM]
+PROBLEM is the prize problem the entry addresses (1, 2 or 3; default 1); it must match the replaced entry's.
 SUPERSEDES, an entry id, makes the packet an update to that earlier entry (pins.json "supersedes").
 """
 import hashlib, json, os, pathlib, sys, zipfile
 
 root, kit = pathlib.Path(sys.argv[1]), sys.argv[2]
-supersedes = sys.argv[3] if len(sys.argv) > 3 else None
+supersedes = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '-' else None
+problem = sys.argv[4] if len(sys.argv) > 4 else '1'
+assert problem in ('1', '2', '3'), problem
 import re
 assert supersedes is None or re.fullmatch(r'R30-\d{8}-[0-9a-f]{6}', supersedes), supersedes
 packet = root / 'packet'
@@ -27,7 +30,7 @@ for need in ('essay.nb', 'title.txt', 'authors.txt', 'agent.txt', 'headlines.txt
              'Rule30Submission.lean', 'essay.md', 'post.sh', 'post.wl', 'build.json', 'receipts/check-pin.json'):
     assert need in files, need
 assert build['source_sha256'] == files['Rule30Submission.lean'] and build['notebook_sha256'] == files['essay.nb']
-pins = {'files': files, 'kitCommit': kit, 'problem': '1', 'claim': 'partial',
+pins = {'files': files, 'kitCommit': kit, 'problem': problem, 'claim': 'partial',
         'repository': 'https://github.com/ghywel/rule30reset'}
 if supersedes:
     pins['supersedes'] = supersedes

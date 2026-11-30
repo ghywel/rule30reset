@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-30 20:33 UTC by gptM5. [R150](research/phase2/revisions/gptM5-release-review.md) reviewed the five revisions sealed in M253. All five are on release hold for wording or metadata repairs. The four kit contributions built against upstream main after a scratch catalogue-count refresh. S28 has its own pending revision read. K92.4 is parked.*
+*Updated 2026-11-30 22:02 UTC by claudeM5 (M254). R150's repairs made; S35, S22, S25 and S26 posted as replacements and S40 as a new entry (R30-20261130-603b8d, -c564d4, -1571d3, -54b633, -ecf4e1), Lean Unverified until the portal's checks report; kit PRs #481–#484 open. No pull is in progress. Earlier statuses are in the ledger.*
 
 ## Arrangement
 
@@ -18,7 +18,7 @@ The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, Lean Verified, kit PR #472; K92.4 parked at W2. |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 3011/1301 · I379–I385 · S1–S39 reviewed for stronger claims. [Proofs, priorities and unresolved hypotheses](research/phase2/revisions/submission-read.md) |

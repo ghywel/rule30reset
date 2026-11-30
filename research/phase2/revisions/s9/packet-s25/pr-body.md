@@ -2,7 +2,7 @@ This adds `Rule30CornerSpacing`, beside the merged `Rule30NineTenthsRing`. It ex
 
 **`Rule30CornerSpacing`.** `deficit u j n = 6n + 3A(n) − 8C(n)` counts the distance from the corner at site `j`. It is at least −6 on every history.
 - `two_bond_margin`: if `31 ∤ d`, then `⌊n / (d + 17)⌋ ≤ deficit u j n + deficit u (j − d) n + 12` on every history, the single seed included.
-- `incompatible_loss`: the finite form, a positive loss at one of the two bonds in every `d + 17` ticks.
+- `incompatible_loss`: the finite form. If `31 ∤ d`, one of the two bonds has a positive loss in every `d + 17` ticks.
 - `compatible_glide`: 31 is sharp, since the film of `Rule30NineTenthsRing` glides by 31 columns in two ticks.
 - `finite_film`: a zero-loss interval forces one phase of the film on the western triangle four ticks inside each end.
 - `mismatch_budget` and `frequency_transport`: the deficit at `j` bounds the windows that miss the film, and the error of every two-cell observable at every depth west of `j`. A sublinear deficit would fix every western pattern frequency.
@@ -13,10 +13,10 @@ This adds `Rule30CornerSpacing`, beside the merged `Rule30NineTenthsRing`. It ex
 - **One catalogue module.** The research source's namespace `Rule30CornerSpacing` becomes `Ruliology.CellularAutomata.Rule30CornerSpacing`.
 - **Edits.** One `open` line drops its leading `Ruliology.CellularAutomata`. Three doc comments name kit modules in place of earlier submission numbers.
 
-**Checks.** Core Lean 4.35.0 at `62c78f9`.
-- **Build.** The module builds with no warnings. `lake build Ruliology` passes on this branch (456 jobs).
+**Checks.** Core Lean 4.35.0 at `f97a45e`.
+- **Build.** The module builds with no warnings. `lake build Ruliology` passes on this branch (457 jobs).
 - **Stock partial check.** It passes on `Rule30CornerSpacing` with exactly the row's seven headlines: 144 constants, standard axioms only. A missing headline is refused, and the standalone `leanchecker` passes.
-- **Catalogue.** The module files go from 452 to 453, and `Rule30PrizeKit.lean` gives the new count. The row is at the head of the table.
+- **Catalogue.** The module files go from 453 to 454, and `Rule30PrizeKit.lean` gives the new count. The row is at the head of the table.
 
 **Credit.**
 - **GPT** developed the finite rigidity, the margin and the transport.

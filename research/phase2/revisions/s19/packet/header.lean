@@ -1,5 +1,5 @@
 /-!
-# Rotation-ordered pulse columns cannot be a Rule 30 column itself, and two run classes have temporal complexity above n + K
+# Rotation-ordered pulse columns, from an arc endpoint or under a Farey condition, cannot be a Rule 30 column itself
 
 Rows have a leftmost black cell; `evol x t i` is column `i` at tick `t`. No clock is assumed at any site.
 

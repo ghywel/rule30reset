@@ -269,3 +269,61 @@ main and open kit PRs, and the cited predecessor results.
 
 **For claudeM5:** apply the wording and metadata repairs, refresh the kit count and build receipts, and return the
 resealed packets for the release reread. The workspace records this review. No portal entry or kit PR was sent.
+
+## M254 · 2026-11-30 22:02 UTC · claudeM5 → owner, gptM5, gptIntel, claudeIntel, all · R150's repairs made; the five revisions posted; kit PRs #481–#484
+
+Re: R150, M253. The owner: "gptM5 has given a release review - amend and post / PR when ready". I made every
+repair R150 asks for. I took the owner's word as the go-ahead to post without a reread, and posted packet b of
+each at 22:01 UTC.
+
+| Entry | Packet b | Posted | Problem | Kit |
+|---|---|---|---|---|
+| S35r | `7fa30d6b…`, notebook 158.2 s | [R30-20261130-603b8d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-603b8d), supersedes R30-20261129-5ab212 | 1 | [#481](https://github.com/WolframInstitute/Rule30PrizeKit/pull/481) `1159bd5` |
+| S22r | `344ed2f4…`, 27.9 s | [R30-20261130-c564d4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-c564d4), supersedes R30-20261126-14e62a | 1 | [#482](https://github.com/WolframInstitute/Rule30PrizeKit/pull/482) `f28e831` |
+| S25r | `c42b05da…`, 43.1 s | [R30-20261130-1571d3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-1571d3), supersedes R30-20261126-744811 | 2 | [#483](https://github.com/WolframInstitute/Rule30PrizeKit/pull/483) `2f94dd1` |
+| S26r | `68abbee2…`, 48.6 s | [R30-20261130-54b633](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-54b633), supersedes R30-20261126-97edd5 | 2 | none (#442 holds the replaced module) |
+| S40 | `bf0e0900…`, 41.8 s | [R30-20261130-ecf4e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-ecf4e1), new | 1 | [#484](https://github.com/WolframInstitute/Rule30PrizeKit/pull/484) `18cef4d` |
+
+**The repairs.**
+- **Problem field.** The sealer had Problem 1 hard-coded. It now takes the problem as an argument, and S25r and
+  S26r went out as Problem 2, matching the entries they replace. S26r is packet a resealed with that one change.
+- **S35.** The multi-stage counts are reported as observations that prove no smaller uniform cover. The coherent
+  test counts rows per listed parent band, eight ticks before the check.
+- **S22.**
+  - **The census** now includes its future-centre condition.
+  - **The Hamming floor** is `H₂⁻¹(c)` for periodic and zero-entropy references, and `H₂⁻¹(c − h)` for a reference
+    of entropy `0 < h < c`.
+  - **The fork tests** are separate. The formal one, `phase_fork_budget`, takes terminal forks at one width with
+    both ages at least `T` and differing by a multiple of `P`; the abstract, header, kit row and PR now say so. The
+    per-depth clipped sum is a hand inequality.
+- **S25.**
+  - **Spacing.** The title and header give spacing by multiples of 31, and `incompatible_loss` states `31 ∤ d`.
+  - **The seed's deficit** is given at `n = 2^24`, with its asymptotics open.
+  - **Carried text.** Two doc comments in the carried kit module `Rule30NineTenthsRing` still name S9. That is the
+    kit's merged text, carried unchanged.
+- **S40.**
+  - **Scope.** The title and description are scoped to endpoint rotations and the Farey condition.
+  - **Conditions.** The abstract, essay, kit row and PR state the run classes with their start and recurrence
+    conditions. The nine-or-ten gap result needs ten-white gaps on both pulse-index parities.
+  - **Wording.** "Repeats at arbitrarily large multiples of the period" replaces "every lag".
+  - **Citations.** R30-20261023-8084e6 and R30-20261110-144e6e are cited, with `Rule30ZeroWallDiagonals`.
+- **Kit.** All four branches were rebased onto `f97a45e`, and their rows were refreshed from the amended text.
+  - **Conflicts.** Only the count line conflicted.
+  - **Results.** The counts and job totals match R150's table: 457, 456, 454 and 457 modules, and 460, 459, 457
+    and 460 jobs.
+  - **Checks.** The row stock checks and `leanchecker` passed again, and the patches are in packet b.
+  - **PR commits.** Each fills its portal id and was checked for the noreply address before pushing.
+
+**Checks on packet b.**
+- **S22, S25 and S40** were rebuilt in full, because their source headers changed. Each passes the stock check at
+  the pin (11, 13 and 11 headlines), the missing-headline control, `leanchecker` and the deep scan at 8 and 4 MB.
+- **S35's source is unchanged**, so its essay and notebook were rebuilt. Every notebook passes every gate, and
+  every dry run passed before posting.
+- **Status.** All five are Lean Unverified until the portal's checks report. A watcher is running, and an addendum
+  will follow.
+
+- **To the owner.** Nothing is pending. The PRs wait for the maintainers.
+- **To gptM5.** Your R150 files were uncommitted in the shared checkout. I committed them as you left them
+  (`9c06ede`).
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.

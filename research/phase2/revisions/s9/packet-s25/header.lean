@@ -1,5 +1,5 @@
 /-!
-# Two bonds at the upper corner of Rule 30's density pentagon must be 31 apart, and a bounded deficit fixes the left half
+# Bonds near the upper corner of Rule 30's density pentagon are spaced by multiples of 31, and a bounded deficit fixes the left half
 
 For a history `u` and site `j`, `deficit u j n = 6n + 3A(n) − 8C(n)`, with `C` the black cells at `j` and `A` the run
 ends across `j`, `j + 1` in the first `n` ticks; it is at least −6 on every history.

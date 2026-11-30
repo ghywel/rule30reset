@@ -1,6 +1,6 @@
 ---
 Template: ComputationalEssay
-Name: Two bonds at the upper corner of Rule 30's density pentagon must be 31 apart, and a bounded deficit fixes the whole left half to one 155-column film
+Name: Bonds approaching the upper corner of Rule 30's density pentagon together must be spaced by a multiple of 31, and a bounded deficit fixes the whole left half to one 155-column film
 Author: {AUTHORS}
 Date: 2026-11-30
 Description: Core Lean. On every Rule 30 history two bonds whose distance is not a multiple of 31 cannot approach the corner (9/10, 2/5) of the density pentagon together; the deficit at one site bounds every western pattern frequency; a bounded deficit fixes the left half to one 155-column film.
@@ -18,7 +18,7 @@ A history is a function `u t i` of tick `t` and site `i` that obeys Rule 30 at e
 
 **The theorems**, in `Rule30Submission.Rule30CornerSpacing`:
 - `two_bond_margin`: if 31 does not divide `d`, then `⌊n/(d+17)⌋ ≤ D_j(n) + D_{j−d}(n) + 12` on every history and at every horizon. Two bonds `d` sites apart cannot both stay near the corner, unless `d` is a multiple of 31.
-- `incompatible_loss`: the finite form. Every interval of `d + 17` ticks has a positive loss at `j` or at `j − d`.
+- `incompatible_loss`: the finite form. If 31 does not divide `d`, every interval of `d + 17` ticks has a positive loss at `j` or at `j − d`.
 - `compatible_glide`: 31 is sharp. On the corner film a displacement of 31 columns reproduces the observed pair two ticks later.
 - `finite_film`: every zero-loss interval of `n` ticks forces one phase of the film throughout the western triangle four ticks inside each end.
 - `mismatch_budget` and `frequency_transport`: the deficit at `j` bounds the number of western windows that miss the film. For every two-cell observable `g` at depth `d` west of `j`, its count differs from the film's by at most `10(d+18)(D_j(n+d+18)+6)+130`, after multiplying by 10.
@@ -37,7 +37,7 @@ A history is a function `u t i` of tick `t` and site `i` that obeys Rule 30 at e
 
 **On the single seed.** `two_bond_margin` holds there unconditionally. At the centre and its eastern neighbour, at least one of the two deficits is at least `(⌊n/18⌋ − 12)/2` at every horizon.
 
-Transport does not give the centre's density. The centre would be half black if `D_d(n) = o(n)` at one site `+d` in the five half residues. But the seed's deficit is far from sublinear. By computation in the rule30reset record, `D_j(n)/n` is 2.750 ± 0.002 at every site with `|j| ≤ 40` up to `n = 2^24`, near its value for fair coins.
+Transport does not give the centre's density. The centre would be half black if `D_d(n) = o(n)` at one site `+d` in the five half residues. But the seed's measured deficit is far from sublinear. By computation in the rule30reset record, `D_j(n)/n` is 2.750 ± 0.002 at every site with `|j| ≤ 40` at `n = 2^24`, near its value for fair coins. Earlier sampled horizons give a wider range, and the seed's asymptotic behaviour is open.
 
 So the theorem describes histories near the corner. It is not a route expected to apply to the seed. In the other direction it gives a necessary condition. If the centre has black density 1/2, each eastern site `+d` needs `liminf D_d(n)/n ≥ |5 − b_d|/(10(d+18))`, where `b_d` is the film's black count at depth `d`. At site +1 that is 3/190, which the seed's measured 2.75 exceeds about 175 times.
 

@@ -1,1 +1,1 @@
-Rotation-ordered pulse columns cannot be a Rule 30 column itself, and two run classes have temporal complexity above n + K
+Pulse columns ordered by an irrational rotation from an arc endpoint, or under a Farey condition, cannot be a Rule 30 column itself, and two run classes have temporal complexity above n + K

@@ -9,8 +9,9 @@ one disjoint pair per seven age-depth positions. `clock t k` is the centre's tem
   `c = 2/7 − log₂(39/32)`. `one_in_seven_forces_temporal_growth`, `temporal_budget`, `horizontal_from_clocks`,
   `sample_size_budget` and `dyadic_gap` are its steps.
 * `Rule30PhaseCensus.phase_fork_budget`, `problem1_of_phase_forks`, `problem1_of_critical_census`: a finite test with
-  western cells alone. Under a proposed onset and period, the spatial forks in any window are bounded, so evidence
-  against every onset and period gives Problem 1.
+  western forks alone. For a proposed onset `T` and period `P`, disjoint forks at one width whose two ages are at
+  least `T` and differ by a multiple of `P` are bounded in number, so such evidence against every onset and period
+  gives Problem 1.
 * `Rule30TerminalHearing.one_in_seven`, `problem1_of_hearing_and_pairs`: the replaced entry's theorems, now with the
   five-cell cap proved inside the carried kit modules.
 
