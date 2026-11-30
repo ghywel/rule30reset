@@ -1,0 +1,7 @@
+{"files": [["PairChecks.lean", "Rule30Certificates.OuterCoverPairChecks"],
+           ["PairCover.lean", "Rule30Certificates.OuterCoverPairs"],
+           ["TwoStageWitness.lean", "Rule30Certificates.OuterCoverTwoStage"],
+           ["FastBand.lean", "Rule30FastBand"]],
+ "catalogue": "Rule30FastBand",
+ "catalogue_imports": ["Rule30Certificates.OuterCoverPairs", "Rule30Certificates.OuterCoverTwoStage"],
+ "edits": {"PairChecks.lean": [["`PairCover.lean` checks", "`Rule30Certificates.OuterCoverPairs` checks"]]}}

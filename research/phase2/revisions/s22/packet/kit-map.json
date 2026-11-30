@@ -1,0 +1,4 @@
+{"files": [["PhaseCensus.lean", "Rule30Certificates.PhaseCensusForks"],
+           ["TraceVocabulary.lean", "Rule30Certificates.PhaseCensusVocabulary"],
+           ["EveryLength.lean", "Rule30PhaseCensus"]],
+ "catalogue": "Rule30PhaseCensus"}

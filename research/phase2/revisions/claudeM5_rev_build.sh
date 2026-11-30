@@ -8,7 +8,7 @@ export PATH=$HOME/.elan/bin:$PATH
 WORK=$1; TEXT=$2; PK=$3; shift 3
 R=$(cd "$(dirname "$0")/../../.." && pwd); T=${RULE30TOOLS:?set RULE30TOOLS to the folder holding kit-main, kit-5fb5915 and s39}; REV=$R/research/phase2/revisions
 mkdir -p $WORK/portal $PK/packet/receipts $PK/kit $PK/build
-python3 -I $REV/claudeM5_portal_assemble.py $T/kit-main/lean $T/kit-5fb5915/lean $TEXT/header.lean $WORK/portal/Rule30Submission.lean "$@"
+KEEP_KIT_NAMESPACES=${KEEP_KIT_NAMESPACES:-0} python3 -I $REV/claudeM5_portal_assemble.py $T/kit-main/lean $T/kit-5fb5915/lean $TEXT/header.lean $WORK/portal/Rule30Submission.lean "$@"
 cp $TEXT/headlines.txt $WORK/portal/headlines.txt
 s=$(date +%s); (cd $T/kit-5fb5915 && lake env bash -c "cd $WORK/portal && lean -o Rule30Submission.olean Rule30Submission.lean" </dev/null > $WORK/portal/compile.out 2>&1); echo "compile at the pin: $(( $(date +%s)-s )) s, warnings $(grep -c warning $WORK/portal/compile.out || true)"
 $REV/claudeM5_pin_checks.sh $WORK/portal $T/kit-5fb5915 $R/research/phase2/borrowed/s37/claudeM5_deep_scan.lean

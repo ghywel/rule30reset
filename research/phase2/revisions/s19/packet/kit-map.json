@@ -1,0 +1,78 @@
+{
+ "files": [
+  [
+   "MaskedCopies.lean",
+   "Rule30Certificates.DirectColumnCopies"
+  ],
+  [
+   "ColumnCopies.lean",
+   "Rule30DirectColumn"
+  ],
+  [
+   "SturmianGaps.lean",
+   "Rule30Certificates.SturmianGapsColour"
+  ],
+  [
+   "SturmianGapColumn.lean",
+   "Rule30SturmianGaps"
+  ]
+ ],
+ "edits": {
+  "MaskedCopies.lean": [
+   [
+    "namespace Rule30DirectColumn\n",
+    "namespace Ruliology.CellularAutomata.Rule30DirectColumn\n"
+   ],
+   [
+    "end Rule30DirectColumn",
+    "end Ruliology.CellularAutomata.Rule30DirectColumn"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Realization Rule30RotationBlocks",
+    "open Rule30Realization Rule30RotationBlocks"
+   ]
+  ],
+  "ColumnCopies.lean": [
+   [
+    "namespace Rule30DirectColumn\n",
+    "namespace Ruliology.CellularAutomata.Rule30DirectColumn\n"
+   ],
+   [
+    "end Rule30DirectColumn",
+    "end Ruliology.CellularAutomata.Rule30DirectColumn"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Realization Rule30RotationBlocks Rule30RotationFreePhase",
+    "open Rule30Realization Rule30RotationBlocks Rule30RotationFreePhase"
+   ]
+  ],
+  "SturmianGaps.lean": [
+   [
+    "namespace Rule30SturmianGaps\n",
+    "namespace Ruliology.CellularAutomata.Rule30SturmianGaps\n"
+   ],
+   [
+    "end Rule30SturmianGaps",
+    "end Ruliology.CellularAutomata.Rule30SturmianGaps"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Realization Rule30RequiredGapLogic",
+    "open Rule30Realization Rule30RequiredGapLogic"
+   ]
+  ],
+  "SturmianGapColumn.lean": [
+   [
+    "namespace Rule30SturmianGaps\n",
+    "namespace Ruliology.CellularAutomata.Rule30SturmianGaps\n"
+   ],
+   [
+    "end Rule30SturmianGaps",
+    "end Ruliology.CellularAutomata.Rule30SturmianGaps"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Realization Rule30RequiredGapLogic",
+    "open Rule30Realization Rule30RequiredGapLogic"
+   ]
+  ]
+ }
+}

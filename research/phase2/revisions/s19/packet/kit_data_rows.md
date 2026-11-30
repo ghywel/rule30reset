@@ -1,0 +1,2 @@
+| `DirectColumnCopies` | `Rule30DirectColumn` | The masked observation of a column and its eastern neighbour while white, the copy property at fixed additive deficit and its windows, the endpoint rotation codes' copies, and the complexity bound from bounded lag |
+| `SturmianGapsColour` | `Rule30SturmianGaps` | The six-state path of the nine-or-ten gap words, its eventual colour, and the settling of the eastern cell on the second white |

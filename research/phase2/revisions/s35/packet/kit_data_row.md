@@ -1,0 +1,1 @@
+| `OuterCoverPairChecks`, `OuterCoverPairs`, `OuterCoverTwoStage` | `Rule30FastBand` | The packed tables and the two Boolean checks for two successive ten-tick extensions, the paired cover from any bound on distinct grandchildren, and an explicit duplicate-free list of the all-white parent's 151 grandchildren with the matching lower bound |

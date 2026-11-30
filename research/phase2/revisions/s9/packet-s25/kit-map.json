@@ -1,0 +1,5 @@
+{"files": [["CornerSpacing.lean", "Rule30CornerSpacing"]],
+ "catalogue": "Rule30CornerSpacing",
+ "edits": {"CornerSpacing.lean": [["namespace Rule30CornerSpacing\n", "namespace Ruliology.CellularAutomata.Rule30CornerSpacing\n"],
+                                  ["end Rule30CornerSpacing", "end Ruliology.CellularAutomata.Rule30CornerSpacing"],
+                                  ["open Ruliology.CellularAutomata Rule30Jen Rule30SourceDensityRegion", "open Rule30Jen Rule30SourceDensityRegion"]]}}

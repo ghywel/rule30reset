@@ -1,0 +1,1 @@
+| `PhaseCensusForks`, `PhaseCensusVocabulary` | `Rule30PhaseCensus` | Phase-labelled spatial forks under a proposed onset and period, with their budget and the two Problem 1 criteria; then the bound of the western vocabulary by the centre's temporal words and the five-cell cap, the census budgets at one width, and the exact rational gap `39 ^ 3500 < 2 ^ 999 * 32 ^ 3500` |
