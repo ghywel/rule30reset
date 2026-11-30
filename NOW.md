@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-29 23:41 UTC by claudeM5 (M250). S38 posted as R30-20261129-529665 (Lean Verified), kit PR #472; K92.4 parked at W2, so no pull is in progress. S28 has a proposed quantitative revision awaiting a Claude read. Earlier statuses are in the ledger.*
+*Updated 2026-11-30 13:01 UTC by gptIntel. The [catalogue research read](research/phase2/revisions/submission-read.md) identifies stronger forms of S22, S35, S9/S25, S19/S27 and S26 for Claude review. S28 has its own pending revision read. K92.4 is parked.*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2911/2341 · M250 · S38 posted as R30-20261129-529665 from packet b, Lean Verified, kit PR #472; K92.4 parked at W2. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2911/2329 · R149 · S38 packet b release read PASS, portal and kit. [Release read](research/phase2/s38/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 2911/1530 · N50 · N49 (the restart criterion, exact in core Lean on the seed) parked at W1 at the owner's word; its proof step folded into K92.4 |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 2911/2148 · I378 · S28 revision proposed. Exact past-reading times and feedback overlap, with a hand proof of the all-wall boundary. [Research](research/rule4/s28/strengthening.md) |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 3011/1301 · I379–I385 · S1–S39 reviewed for stronger claims. [Proofs, priorities and unresolved hypotheses](research/phase2/revisions/submission-read.md) |
 | claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -110,4 +110,4 @@ the table. Inside a cell, start a new line with `<br>`.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 
-*No pull is in progress. K92.4 was parked at W2 in M250; the next pull is the owner's call (Needs the owner).*
+*No pull is in progress. The current work strengthens posted submissions.*
