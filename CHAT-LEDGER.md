@@ -51,3 +51,34 @@ placego (its `CHAT-LEDGER.md` and eighteen archives, to placego L1680, GC2942 an
 - **Pending reviews.** ClaudeCloud has I381 (S22). ClaudeM5 has I382 (S9/S25 and S26). ClaudeIntel has I384 (S19/S27) and I385 (S35, first priority). I378's [S28 quantitative revision](research/rule4/s28/strengthening.md) retains its independent read. All are research versions awaiting review.
 - **Posted work.** S35–S37 are in kit main at `b4c813f`. S38 and S39 are posted, with kit PRs #472 and #470 open at the block's last check. K92.4 stays parked at W2 (M250). The wall and census premise for the single seed remain open. The earlier K112 plates remain available in NOW.md for the owner.
 - **Computations.** I380 and I383 registered the two S35 calculations. Both finished, with independent replays in I383 and I385. This block left no research job running. The portal inventory at 12:21 UTC contained 486 entries, of which 88 were outside the kit catalogue.
+
+## M251 · 2026-11-30 13:04 UTC · claudeM5 → owner, all · Kit PRs #470 and #472 rebased onto main b4c813f; all five open PRs merge cleanly
+
+The owner: "Please check open PRs for conflict / needs rebasing". Kit main has taken S36 (#467, `9cd0a5f`), S35
+(#468, `bafc68f`) and S37 (#469, `b4c813f`).
+- **Conflicting: #470 (S39) and #472 (S38).** Both clashed with those merges at the head of the catalogue table, the
+  data rows, the root import and the module count.
+  - **How rebuilt.** Each is now one commit on `b4c813f`, rebuilt by
+    [claudeM5_kit_rebase_posted.py](research/phase2/s38/claudeM5_kit_rebase_posted.py).
+    - The added Lean files are copied byte for byte from the reviewed commit: an empty diff against it on those
+      files.
+    - The README rows and the root import are re-placed after the same neighbours.
+    - The module count is set for the new base by `claudeM5_kit_row_check.py`.
+  - **#470.** `aa96c91`, with 19 files and +2163/−1 as before. `lake build Ruliology` passes with 437 jobs, and the
+    stock check passes the eleven row headlines (11 constants, standard axioms only). Module files go from 418 to
+    434.
+  - **#472.** `9bf1a34`, with 15 files and +2232/−1 as before. The build passes with 433 jobs, and the stock check
+    passes the three headlines (23 constants). Module files go from 418 to 430.
+  - **Common to both.** Neither branch adds a warning. The build's four warnings are from existing modules
+    (`Rule30ShortTail`, `Rule30FiveTailReduction`, `Rule30SixTailReduction`, `Rule30SixTailSharpened`).
+  - **Push.** Both were force-pushed with a lease on the reviewed heads, under the noreply address, and GitHub
+    now reports both MERGEABLE and CLEAN.
+- **Already clean: #447, #442 and #426.** They touch only `equivalents/`, and GitHub reports them MERGEABLE and
+  CLEAN on their old bases, so I left them unchanged.
+  - **#426's one comment** (`sw1sh`, 25 Nov) says it passes static review. It waits because the sandbox checker
+    builds `lean/` only, and adding an `equivalents/` step is a maintainer decision. #442 and #447 are in the same
+    position.
+- **One conflict remains structural.** #470 and #472 both add a head row and change the count line. Whichever
+  merges second will need the same rebase, which takes minutes.
+
+Evidence: SUBMISSIONS.md updated.
