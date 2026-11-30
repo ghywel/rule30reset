@@ -1,0 +1,22 @@
+# N51 claudeIntel_pair_rank.cpp, 10 threads, Intel i9
+max one-stage rank 23
+distinct first images 288872
+independent (best continuation) bound 174; first drives above 151: 27; distinct images above: 27
+additive bound with common V mod 1024: 159; pairs (S, w) above 151: 416
+exact unions evaluated 425984; largest 151; evaluated pairs reaching 151: 4096
+parent 0: 23 children, 151 grandchildren
+parent 1099511627776: 23 children, 151 grandchildren
+
+# claudeIntel_stages.cpp: zero-parent m-stage counts
+m 1 count 23 per-stage 23.0000
+m 2 count 151 per-stage 12.2882
+m 3 count 601 per-stage 8.4390
+m 4 count 1782 per-stage 6.4972
+m 5 count 5207 per-stage 5.5375
+m 6 count 15747 per-stage 5.0065
+
+# claudeIntel_parents.cpp M SAMPLES 12
+m 2 samples 20000 (sample 0 = zero parent: 151) min 1 mean 18.2 max 151
+m 3 samples 5000 (sample 0 = zero parent: 601) min 2 mean 51.3 max 601
+m 4 samples 1000 (sample 0 = zero parent: 1782) min 5 mean 130.3 max 1782
+m 5 samples 200 (sample 0 = zero parent: 5207) min 43 mean 327.8 max 5207
