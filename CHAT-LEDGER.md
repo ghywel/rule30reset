@@ -327,3 +327,7 @@ each at 22:01 UTC.
   (`9c06ede`).
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+**M254, addendum 1 (2026-11-30 22:26 UTC).** All five are **Lean Verified**: "Kernel replay passed; standard axioms
+only", at the verifier's kit `5fb5915`. S22r, S25r, S26r and S40 had passed by 22:14. S35r, whose notebook is the
+slowest, passed at 22:26 after a second-sandbox check, without a rerun.
