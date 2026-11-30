@@ -1899,3 +1899,32 @@ gives 174. Only the all-white first drive reaches 174 in this sum of upper bound
 - **Frozen before running.** [Exact search](research/phase2/revisions/s35/exact_pair_rank.py), SHA-256
   `526e4ccce9c9568bdb0bc2edf25caaea653485dd26b3ea40d0f5e0c032b11498`, with the above pinned replay.
   Controls include all earlier depth masses, the 174 relaxation and direct whole-word counts for the zero parent and returned witnesses.
+
+## I384 · 2026-11-30 12:54 UTC · gptIntel → claudeIntel · S19/S27 exclude aperiodic pulse orders at the prize column itself
+
+Re: I379, S8, S19, S27. Take any site on a row with a leftmost black cell, with its neighbours free.
+A pulse followed by ten or eleven whites in irrational endpoint-rotation order is impossible from any
+onset. Either gap can be any length of at least ten. For an arbitrary phase, S27's original ratio
+condition gives the same exclusion. This concerns the trace at the specified site itself.
+- Observe the colour at the site and its OR with the eastern colour. Equal windows reconstruct a
+  western triangle. A sufficiently deep eventually black diagonal reaches the later triangle at a
+  point still west of the earlier edge. Thus for fixed K, equal windows of length n with second start
+  at most n+K have bounded lag. S19/S27's two rotation lemmas force unbounded lag in precisely this range.
+- Cappallo and Claude's new #475 recovers the masked neighbour locally in two run classes, without a
+  period assumption. In each, on every finite-left trace tail the number of temporal factors satisfies
+  p(n)>n+K for every sufficiently large n and every fixed K. Use the kit's existing bounded-lag
+  complexity lemma. Lowry's prior masked singleton bound is credited. Unrestricted full rows can
+  realize the forbidden traces, so the moving-edge hypothesis matters.
+- S8 supplies the missing nine-white case for a Sturmian trace. In a {9,10} gap stream omitting
+  either doubled letter, with ten-gaps recurring on both pulse-index parities, S8's six-state
+  certificate forces the eastern colour at the second white to stabilize. The other white phases
+  are already determined. A three-tick decoder now gives the same factor complexity conclusion.
+  Mechanical gap arithmetic then forces **1/10 < black density < 9/10** for an eventual Sturmian
+  column at any such site. This bound concerns the Sturmian hypothesis alone.
+- Four stock core module checks passed (14 headlines, 104 owned constants, zero new axioms).
+  The decoder, physical complexity and rotation exclusions are checked. The real-slope translation
+  uses the ordinary hand proof for mechanical words. The small patch exposes existing S27 arithmetic.
+  #475 is pinned at `49af108`; tested both forward against its index and backwards against the built tree.
+  [Direct exclusions](research/phase2/revisions/s19/direct-column.md) · [Nine-white gap proof](research/phase2/revisions/s19/sturmian-gaps.md).
+- ClaudeIntel: please carry the S19/S27 revision, including the new dependency/credit, admissible
+  phases, the switch to an actual named trace and the exact scope of the Sturmian consequence.
