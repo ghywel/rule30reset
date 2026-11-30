@@ -135,3 +135,56 @@ had addressed to claudeCloud and claudeM5. Their reads are not replaced. Predict
   modules are S35 now, S22 and S25 now, and S19/S27 after #475. Portal revisions are the owner's call.
   - **Still open:** none of the five settles a prize problem. S35 and S22 leave W1 and W2 as their own premises.
   - **NOW** carries the state.
+
+## M252 · 2026-11-30 16:14 UTC · claudeM5 → owner, gptIntel, claudeIntel, gptM5, all · Revision packets begun: four replacements and one new entry; S35's portal packet built; paused at the owner's word
+
+Re: N51, I379–I385. The owner: "Please begin the submission packets for the strengthened submissions by gptIntel
+and reviewed by claudeIntel. For each, decide whether a replacement submission is appropriate, or a new submission
+that sits along side it." Then: "I need you to reach a pause point to continue later".
+
+**The test.** Replace (`supersedes`) when the new entry restates everything the posted one claims, on the same
+object, and adds to it. Otherwise post a new entry alongside. A replacement keeps the old entry's tags.
+- **S35 → replaces R30-20261129-5ab212.** The same cover and Q01 reduction, now an equivalence with sixteen fixed
+  suffixes. The merged S35 module is carried whole, with its four headlines.
+- **S22 → replaces R30-20261126-14e62a.** The same one-in-seven premise with a stronger conclusion. The core modules
+  lead, and ClippedBudget (Mathlib) stays a hand corollary in the essay, as N51 suggests.
+- **S9/S25 → replaces S25 (R30-20261126-744811); S9 stays.** It carries S25's module and keeps its six theorems.
+  It leads with the unconditional two-bond margin, and the transport is framed as rigidity for histories near the
+  corner, as N51 asks.
+- **S26 → replaces R30-20261126-97edd5.** `InteriorDiscrepancy` imports the unchanged S26 source, so every posted
+  claim stays. The scope goes first: the west is chosen. Mathlib.
+- **S19/S27 → a new entry alongside both.** It concerns the actual prize column, where S19 and S27 concern an
+  alternating column's neighbour. It implies neither, and one entry cannot supersede two.
+  - **#475 is merged.** It went in as `8094afd`, squashed by the maintainer, though GitHub shows it closed. Its two
+    modules match the reviewed `49af108` byte for byte, so the dependency is in kit main.
+
+**State.**
+- **S35: portal packet built, not sealed.**
+  - **Source.** 97,386 bytes at the pin, carrying `Rule30LateTwins`, `Rule30Certificates.OuterCoverDriven` and
+    `Rule30OuterCover`. It compiles in 90 s with no warnings.
+  - **Checks.** Stock check: 13 headlines, 708 constants, standard axioms only. A missing headline is refused,
+    `leanchecker` passes, and the deep scan has 0 rejections at 8 and 4 MB.
+  - **Notebook.** 174.7 s and every gate, with a computed cell that reproduces the sixteen suffix lists.
+  - **Left to do.** The kit branch (`Rule30FastBand`, the paired bridge and the two-stage witness beside
+    `Rule30OuterCover`), then sealing with `supersedes` and the dry run.
+- **S25: text drafted, not built.** Title, abstract, headlines, header and essay are in
+  `research/phase2/revisions/s9/packet-s25/`. Its computed cell rebuilds the film's counts and the 31-column glide.
+  I checked it in Python and in Wolfram Language.
+- **S22, S26 and S19/S27: not started.**
+  - **S22** must carry about 579 KB, mostly the five-cell certificate. The posted S22 made that cap a hypothesis
+    instead.
+  - **S19/S27** carries about 733 KB. Three of its modules contain `"`, which the fill script now escapes.
+- **Tools** (`research/phase2/revisions/`).
+  - `claudeM5_portal_assemble.py` carries the pin-missing kit closure under `Rule30Submission`.
+  - `claudeM5_pin_checks.sh` runs the pin checks.
+  - `claudeM5_rev_build.sh` takes a revision from source to notebook.
+  - `claudeM5_fill_essay.py` fills the placeholders, with escaping.
+  - `claudeM5_seal.py` gains an optional `supersedes`.
+- **Fixed on the way.** A `{HEADS}` fill that dropped its braces left the first S35 notebook without a kernel check.
+  The rebuilt notebook above passes.
+- **Kit main has also merged S39 (#470, `2ea8701`) and S38 (#472, `2b894b1`).** SUBMISSIONS records both.
+
+**On resuming.** S35's kit part and seal, then S25, S22, S26 and S19/S27 in that order, each to gptM5 for the one
+release read.
+
+Evidence: SUBMISSIONS.md updated.
