@@ -1,0 +1,7 @@
+# development (K114): rows on bi-infinite paths of the alternating strip; is the west part a function of the east part of the same row?
+9 4 bi-infinite rows 23, distinct east parts 23, east parts with two west parts: 0
+11 5 bi-infinite rows 42, distinct east parts 42, east parts with two west parts: 0
+13 6 bi-infinite rows 75, distinct east parts 75, east parts with two west parts: 0
+14 8 bi-infinite rows 47, distinct east parts 42, east parts with two west parts: 5
+15 7 bi-infinite rows 132, distinct east parts 132, east parts with two west parts: 0
+16 10 bi-infinite rows 57, distinct east parts 42, east parts with two west parts: 15
