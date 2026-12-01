@@ -1,0 +1,15 @@
+K113, claudeCloud: two-sided free-exterior strips beside an alternating centre, Jen and masked-Jen readings.
+Registered 2026-12-01 16:44 UTC, before any run of the word 01.
+Frozen code: claudeCloud_alt_strip.c, SHA-256 4ae82c69c9b35a9fe8da049fdc6e70728c15482b5f5fbfa5446978cd8f8e6e76
+Development, reported as such: only the census controls below were run.
+  Centre at the west end reproduces claudeM5's east strip (M233 census) shifted by one column:
+  00000011 certified at W=7 not 6; 01111111 at W=6 not 5; 00000001 at W=13.
+Frozen runs: alt_strip 01 W A for every W = 3..22 and every A = 0..W-1.
+
+Predictions
+  B1 0.85  No (W, A) with W <= 22 certifies the word 01: each leaves an unpinned recurrent component.
+  B2 0.95  Control. No recurrent row of any strip with 3 <= A <= W-3 holds a 000 base with midpoint -2, -1 or 0.
+  B3 0.95  Control (follows from the seven-site certificate). For W >= 7, 3 <= A <= W-4, every unpinned component
+           holds a base with midpoint +1 or +2.
+  B4 exploratory  Which of +1, +2 and which centre colour carry those bases; growth of the largest unpinned component.
+If B1 fails, the certifying (W, A) is replayed by a second implementation before anything is claimed.
