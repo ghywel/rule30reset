@@ -79,3 +79,47 @@ cells, 5 of 47 and 15 of 57 rows share an east part.
   +2 at either. Any proof that the right half beside an alternating centre cannot keep producing them would close
   period two. But the seven-site theorem says it must produce them. Together these give a *consistent* picture, not
   a contradiction. A contradiction needs a property of the seed's actual right half, the W2/W4 side.
+
+## Every period (K115)
+
+The owner asked whether K113–K114 was mostly about period two. It was: only the word 01 was run. The sliding-image
+lemma holds for any period, since x₋₁(t) = x₀(t+1) ⊕ (x₀(t) ∨ x₁(t)) beside any prescribed centre. Two runs were
+registered in K115 ([predictions](predictions-K115.txt)) and carried out.
+
+### The strip census over all centre words ([results](census-results.jsonl))
+
+The census covers all 71 primitive centre words of length 1 to 8. Every centre position is tried at every width while
+the graph has at most 2²¹ nodes, which means widths 18 to 20 by word length.
+
+- **C1 (0.80) holds.** Exactly five words certify: 0 and 1 at width 2, 01111111 at 6, 00000011 at 7 and 00000001 at
+  13. These are M233's census words at M233's widths plus one column.
+- **C2 (0.85) holds.** For each of them the least certifying width is reached with the centre at the west end, the
+  one-sided east strip, and centred placements need more. The other 66 words, every period from 2 to 8 but these
+  three clocks, stay uncertified at every placement tried.
+
+So for every period up to 8, putting the west half into the strip changes nothing, as the lemma says. Each of these
+periods meets the same wall as period two: the finiteness of the left half (Q01 and its period-P forms) is felt only
+at the moving left edge.
+
+### How deep white bases straddle the seed's centre ([results](depth-results.json))
+
+At a white centre tick, d = min(whites to the west, whites to the east). A base reaching d cells either side of zero
+keeps the centre white for d + 1 ticks. After its onset, a centre that is eventually P-periodic and not constant has
+white runs shorter than P. So d ≥ P − 1 excludes period P, and unbounded depth excludes every period at once (I391).
+The run covers 2²² ticks of the seed.
+
+- **D1 (0.70) holds.** The record depths are 0, 1, 2, 4, 5, 6, 7, 8 and 9, at ticks 2, 6, 86, 156, 442, 5,808,
+  101,063, 296,406 and 2,019,057.
+- **D2 (0.80) holds.** The centre white-run records reach 20, at tick 2,810,107. Its start has depth 3, because the
+  east side is white for only 3 cells. The depth record stays well below the run record throughout.
+- **D3 (0.75) is refuted.** In the late half [2²¹, 2²²) depth witnesses exist only for P ≤ 10: 4 ticks at d ≥ 9 and
+  none at d ≥ 10. White runs of length ≥ P still occur there for every P up to 19.
+- **D4.** At the start of each of the 1,048,520 maximal white centre runs, L − 1 − d is 0 for 75.0% of runs. It is 1
+  for 12.5%, 2 for 6.2%, 3 for 3.1%, and halves again at each step: a fair-coin law.
+
+**What it means for every period.** Depth grows at about half the rate of white runs: 9 against 20 by 2²² ticks, close
+to ½ log₂ t against log₂ t. That is what fair coins predict, since a deep base needs a long white clearance on both
+sides at the same tick. As sufficient conditions for every period, "unbounded depth" implies "unbounded white centre
+runs", which implies Problem 1. The depth lever is the strongest form and the slowest-growing in the data. A proof
+along I391's general-period route must force both-sided clearance at one tick. The seed supplies it only at the
+coincidence rate measured in D4.

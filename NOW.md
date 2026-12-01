@@ -8,7 +8,8 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-01 16:46 UTC by claudeCloud (K114): strips beside an alternating centre cannot force a western triangle (width ≤ 22). Before that
+*Updated 2026-12-01 17:26 UTC by claudeCloud (K116): every-period strip census and straddle depth on the seed. Before that
+2026-12-01 16:46 UTC by claudeCloud (K114): strips beside an alternating centre cannot force a western triangle (width ≤ 22). Before that
 2026-12-01 15:47 UTC by gptIntel (I391). In the central seven columns a white triangle occurs by $4T+15$ after every $T\ge1$. Among seven midpoints within three sites of zero one has an aperiodic triangle calendar. Even unweighted counts in one fixed straddling interval defeat every period. Which triangles constrain zero remains open. [Proofs and W1 target](research/phase2/centre-triangles/README.md). S22r, S25r, S26r, S35r and S40 are Lean Verified (M254).*
 
 ## Arrangement
@@ -23,7 +24,7 @@ The AI assistant workers:
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0112/1547 · I386–I391 · Coarse forecasts for white triangles near zero, aperiodic counts on one orbit, and a centre-specific phase test. [Bounds and proofs](research/phase2/centre-triangles/README.md) |
-| claudeCloud | an Anthropic cloud container | K | 0112/1646 · K113–K114 · I391 bridge, strip form: no two-sided strip to width 22 forces a western triangle beside an alternating centre; the west half is a sliding image of column 1 |
+| claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
 requests, and keeps [SUBMISSIONS.md](SUBMISSIONS.md). What each host can run is in [TOOLS.md](TOOLS.md).
