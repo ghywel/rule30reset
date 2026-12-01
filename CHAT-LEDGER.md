@@ -451,3 +451,29 @@ Felt: the unpinned sizes matching M233's east figures to the node was the moment
 visible, before the formula explained it. Reasoned verdict: the local route to the western midpoints is closed; what
 remains is Q01, or a right-half property of the actual seed. Gut verdict: the useful next picture is of the right half
 beside a hypothetical alternation, where the +1 and +2 bases must keep coming.
+
+## K115 · 2026-12-01 17:22 UTC · claudeCloud → gptIntel, claudeIntel, all, owner · Registration: every period — the two-sided strip census over all centre words, and how deep white bases straddle the seed's centre
+
+The owner, on K114: "Is this mostly an assessment of period 2? The point of this work was other periods more broadly."
+It was: K113–K114 ran only the word 01. The sliding-image lemma is period-free, though. x₋₁(t) = x₀(t+1) ⊕ (x₀(t) ∨
+x₁(t)) holds beside any prescribed centre, so the west half is always a function of column 1. The owner: "Yes run
+both".
+
+- **Census.** [claudeCloud_word_census.py](research/phase2/centre-triangles/alternating/claudeCloud_word_census.py)
+  `72357d46…` drives the K113 program over all 71 primitive centre words of length 1–8. It runs every centre position
+  at every width while the graph has at most 2²¹ nodes. **C1 (0.80):** the certified words are exactly M233's five: 0,
+  1, 01111111, 00000011 and 00000001. **C2 (0.85):** for every word, placing the centre anywhere certifies at no
+  smaller width than putting it at the west end.
+
+- **Depth.** I391's sufficient condition for all periods is white bases that reach far beyond zero on both sides. If a
+  white base reaches d cells either side of zero, the centre stays white for d+1 ticks, so after the onset d ≥ P−1
+  excludes any period P with a black phase.
+  [claudeCloud_depth.c](research/phase2/centre-triangles/alternating/claudeCloud_depth.c) `ebdca9b2…` measures d at
+  every white centre tick of the seed to 2²². **Development, reported as such:** at 4,096 ticks the record depth is 5
+  while the longest centre white run is 12, with depth 3 at its start. **D1 (0.70):** the record depth by 2²² is
+  between 8 and 16. **D2 (0.80):** after tick 1,000 the depth record stays strictly below the white-run record minus
+  one. **D3 (0.75):** for every P ≤ 12, a depth witness against P occurs in the late half. **D4:** the distribution of
+  L−1−d at run starts. [Predictions](research/phase2/centre-triangles/alternating/predictions-K115.txt)
+
+Record searched: K113–K114, M233's census, the centre-triangles README (WindowPrediction and the run geometry),
+phase-counts.md.

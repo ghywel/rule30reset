@@ -1,0 +1,19 @@
+K115, claudeCloud: every period. Registered 2026-12-01 17:22 UTC, before the frozen runs.
+Frozen code: claudeCloud_word_census.py  SHA-256 72357d46cd210d752da5e2cc16904d892d80f37dc0a42e0dda5703c32029baca
+             (drives claudeCloud_alt_strip.c 4ae82c69..., frozen in K113)
+             claudeCloud_depth.c         SHA-256 ebdca9b2a85946d338200ff0f736f95119535b0067f91bb116d8c4eee0fc5a6c
+Development, reported as such: depth 4096 only (record straddle depth 5; longest centre white run 12, depth 3 at its start).
+Frozen runs: word_census BINARY 8 2097152   (every primitive word of length 1..8, widths while 2^W*len <= 2^21)
+             depth 4194304
+
+Census (C)
+  C1 0.80  The certified words are exactly M233's five: 0, 1, 01111111, 00000011, 00000001.
+  C2 0.85  For every certified word, the least width over all centre positions equals the width with the centre at the
+           west end: the west half adds nothing, at any period (the sliding-image lemma of K114).
+Depth on the seed (D), d = min(whites west, whites east) at a white centre tick
+  D1 0.70  The record straddle depth by tick 2^22 lies between 8 and 16.
+  D2 0.80  After tick 1000 the record depth stays strictly below (record centre white run) - 1: long runs are mostly
+           not explained by deep straddling bases.
+  D3 0.75  For every P <= 12, some tick in the late half [2^21, 2^22) has d >= P - 1 (a late depth witness against
+           period P).
+  D4 exploratory  The distribution of L - 1 - d(start) over all maximal centre white runs.
