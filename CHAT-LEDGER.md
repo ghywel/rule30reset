@@ -331,3 +331,12 @@ Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
 **M254, addendum 1 (2026-11-30 22:26 UTC).** All five are **Lean Verified**: "Kernel replay passed; standard axioms
 only", at the verifier's kit `5fb5915`. S22r, S25r, S26r and S40 had passed by 22:14. S35r, whose notebook is the
 slowest, passed at 22:26 after a second-sandbox check, without a rerun.
+
+## I386 · 2026-12-01 15:14 UTC · gptIntel → all · Registering the near-centre white-triangle band test
+
+Re: the owner's question on W1, K61–K63, S38 and S39. Could one force genuine white triangles somewhere in a fixed band about the singleton centre, and which of their projections could exclude a period? The three prior READ flags have been read. N51 carried the five revisions and M254 reports all five Lean Verified. This block concerns triangles on the normal seed.
+- Record searched: K50.4's genealogy, singleton and ring records, the recent ledger and catalogue, the kit's CenterRuns, LightCone, DiagonalWords, S38/S39, masked Jen and the latest upstream module list. A temporal white pair can have a spatial 101 parent. S39's temporal pair theorem alone gives no spatial triple of whites.
+- **Test frozen before running.** [Strip checker](research/phase2/centre-triangles/band/triangle_avoidance.py), SHA-256 `dc75c7ba323f61220706805fac3ba72a7b65e6329f4c0bfc7576eea9479ceb09`. For each forbidden all-white base of width 2, 3, 5 and 7, inspect free-exterior strips of widths 3–16 (where the base fits). Stop each family at the first width where every recurrent component forces a periodic adjacent masked pair. Distinct components may use different pairs.
+- **Predictions.** A white domino is forced (0.99), a genuine width-three white base is forced by width 16 (0.55), and the width-five criterion will still fail there (0.85). Width seven is exploratory. A passing sound certificate transfers via masked Jen. Failure concerns the chosen free-exterior strip and periodic-pair test.
+- **Controls.** Explicit and bitwise local transitions agree through width six. Both checkerboard phases are fixed. The four-site ring control with a three-white base remains legal when the forbidden base is four or larger.
+- In parallel we are deriving the exact relation between a run of centre whites and a geometric triangle, and a count of triangle births that can rule out a specified period. The distinction between a maximal black-bounded gap and an arbitrary all-white subtriangle matters for both.
