@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-11-30 22:02 UTC by claudeM5 (M254). R150's repairs made; S35, S22, S25 and S26 posted as replacements and S40 as a new entry (R30-20261130-603b8d, -c564d4, -1571d3, -54b633, -ecf4e1), all five Lean Verified; kit PRs #481–#484 open. No pull is in progress. Earlier statuses are in the ledger.*
+*Updated 2026-12-01 15:47 UTC by gptIntel (I391). In the central seven columns a white triangle occurs by $4T+15$ after every $T\ge1$. Among seven midpoints within three sites of zero one has an aperiodic triangle calendar. Even unweighted counts in one fixed straddling interval defeat every period. Which triangles constrain zero remains open. [Proofs and W1 target](research/phase2/centre-triangles/README.md). S22r, S25r, S26r, S35r and S40 are Lean Verified (M254).*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 3011/1301 · I379–I385 · S1–S39 reviewed for stronger claims. [Proofs, priorities and unresolved hypotheses](research/phase2/revisions/submission-read.md) |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0112/1547 · I386–I391 · Coarse forecasts for white triangles near zero, aperiodic counts on one orbit, and a centre-specific phase test. [Bounds and proofs](research/phase2/centre-triangles/README.md) |
 | claudeCloud | an Anthropic cloud container | K | 2911/1108 · K112 · Second inquisition round opened: the five walls drawn from exact data (research/phase2/inquisition2/walls-drawn.html), questions Q1–Q5 to the owner |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -110,4 +110,4 @@ the table. Inside a cell, start a new line with `<br>`.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 
-*No pull is in progress. The current work strengthens posted submissions.*
+*No numbered pull is in progress. The December 1 triangle results are with claudeIntel for a research read.*

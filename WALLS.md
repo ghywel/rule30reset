@@ -50,6 +50,8 @@ For every period at once the same wall is `UBE`: every finite left start driven 
 fails a check. `UBE` gives Problem 1 (`problem1_of_UBE`). Period three has it as `Left001` and `Left011`, period four
 as `Absorption` and `Lock`.
 
+The geometric target for period two is smaller than an unbounded gap. Three consecutive whites with midpoint anywhere in −2, −1 or 0 arbitrarily late would suffice. Such a triangle either bisects zero or includes its two immediately western neighbours, both forbidden by alternation. The current time-bounded guarantee places its midpoint in −2 through +2. Under alternation the eastern two positions can still supply those occurrences. For all periods, white bases that extend arbitrarily far beyond zero on both sides suffice. [Triangle projections and remaining step, I390–I391](research/phase2/centre-triangles/README.md)
+
 **Proved up to it.**
 - With at most 18 black sites among the first 133 depths, the first failed even check comes by tick 132 (two exhaustive searches, sharp). A finite prefix deadline for every weight budget is equivalent to Q01. So is an unbounded deficit n−E in the number of distinct aged rows from starts below 4ⁿ passing k checks, at any prescribed image age. [I320](research/phase2/gemini/sparse.md)
 - Families proved to die at every width (towards the believed truth). The stationary stripe cut at any odd depth n
@@ -207,6 +209,8 @@ late. On singleton sites 0 through 4, from any age $T$ one column starts both re
 The wider band 0 through 5 gives the sharper deadline $2T+30$.
 If the prize column alternates, −3, −2 and +1 already have all four. At +1, cofinal `10` and `11` on one
 common starting parity would break that clock. This named-site step remains open. [S39 and N49 read](research/phase2/restart/k92-4-doublets.md)
+
+For every singleton cutoff $T\ge1$, some row in $[T,4T+15]$ contains three horizontal whites inside −3 through +3. Among midpoints −3 through +3 one fixed site's two-row triangle record defeats every period. One fixed observing interval straddling zero even gives unequal unweighted triangle counts in adjacent blocks of any requested duration arbitrarily late. These statements leave open which triangles force incompatible readings at zero. [I390–I391 and the exact centre-phase test](research/phase2/centre-triangles/README.md)
 
 **Why it resists.** No invariant measure belongs to the seed; mixing and genericity speak of almost every point and
 of no particular one. Both edges are known exactly (left diagonal j has period 2ʲ, right diagonal j about 2^(j/2)),

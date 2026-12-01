@@ -1,5 +1,5 @@
 """Full two-history replay using literal neighbourhoods and NetworkX (I389)."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import gcd
 
 import networkx as nx
@@ -60,6 +60,13 @@ def replay(width):
         print(f"size={size} period={period} equal={equal} first_periodic={fixed[:1]} "
               f"functional={functional}")
     assert all(equal or fixed or functional for _,_,equal,fixed,functional in records)
+    if width == 9:
+        # These are the precise western-bond facts used in the finite deadline.
+        periodic_west = Counter(period for _,period,_,fixed,_ in records if (0,0) in fixed)
+        remaining = [(size, equal) for size,_,equal,fixed,_ in records if (0,0) not in fixed]
+        assert len(graph) == 78000 and len(records) == 16
+        assert periodic_west == {1: 2, 2: 3, 5: 8, 10: 2}
+        assert len(remaining) == 1 and remaining[0][0] == 992 and 0 in remaining[0][1]
 
 
 if __name__ == "__main__":
