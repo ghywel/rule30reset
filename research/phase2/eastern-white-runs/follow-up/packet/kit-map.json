@@ -1,0 +1,160 @@
+{
+ "files": [
+  [
+   "../PeriodBudget.lean",
+   "Rule30Certificates.PeriodBudget"
+  ],
+  [
+   "../CyclicClusters.lean",
+   "Rule30Certificates.CyclicClusters"
+  ],
+  [
+   "../BlackDates.lean",
+   "Rule30BlackPhasePeriods"
+  ],
+  [
+   "../SurplusDeficit.lean",
+   "Rule30Certificates.SurplusDeficit"
+  ],
+  [
+   "../OddDeficit.lean",
+   "Rule30Certificates.OddDeficit"
+  ],
+  [
+   "../EvenDeficit.lean",
+   "Rule30Certificates.EvenDeficit"
+  ],
+  [
+   "../AllDeficits.lean",
+   "Rule30EasternDeficits"
+  ]
+ ],
+ "edits": {
+  "../PeriodBudget.lean": [
+   [
+    "namespace PeriodBudget\n",
+    "namespace Ruliology.CellularAutomata.Rule30Certificates.PeriodBudget\n"
+   ],
+   [
+    "end PeriodBudget",
+    "end Ruliology.CellularAutomata.Rule30Certificates.PeriodBudget"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Jen Rule30Prize Rule30CenterRuns\n",
+    "open Rule30Jen Rule30Prize Rule30CenterRuns\n"
+   ]
+  ],
+  "../CyclicClusters.lean": [
+   [
+    "namespace CyclicClusters\n",
+    "namespace Ruliology.CellularAutomata.Rule30Certificates.CyclicClusters\n"
+   ],
+   [
+    "end CyclicClusters",
+    "end Ruliology.CellularAutomata.Rule30Certificates.CyclicClusters"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Prize Rule30ArbitraryWhitePadding PeriodBudget",
+    "open Rule30Prize Rule30ArbitraryWhitePadding PeriodBudget"
+   ]
+  ],
+  "../BlackDates.lean": [
+   [
+    "namespace BlackDates\n",
+    "namespace Ruliology.CellularAutomata.Rule30BlackPhasePeriods\n"
+   ],
+   [
+    "end BlackDates",
+    "end Ruliology.CellularAutomata.Rule30BlackPhasePeriods"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Prize Rule30Jen\n",
+    "open Rule30Prize Rule30Jen Rule30Certificates\n"
+   ],
+   [
+    "private def date (a p : Nat)",
+    "def date (a p : Nat)"
+   ],
+   [
+    "private theorem periodic_at",
+    "theorem periodic_at"
+   ],
+   [
+    "private theorem offset_of_black",
+    "theorem offset_of_black"
+   ]
+  ],
+  "../SurplusDeficit.lean": [
+   [
+    "namespace SurplusDeficit\n",
+    "namespace Ruliology.CellularAutomata.Rule30Certificates.SurplusDeficit\n"
+   ],
+   [
+    "end SurplusDeficit",
+    "end Ruliology.CellularAutomata.Rule30Certificates.SurplusDeficit"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Prize Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors",
+    "open Rule30Prize Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors"
+   ],
+   [
+    "BlackDates.period_bound_of_count",
+    "Rule30BlackPhasePeriods.period_bound_of_count"
+   ],
+   [
+    "BlackDates.period_bound_of_increment",
+    "Rule30BlackPhasePeriods.period_bound_of_increment"
+   ]
+  ],
+  "../OddDeficit.lean": [
+   [
+    "namespace OddDeficit\n",
+    "namespace Ruliology.CellularAutomata.Rule30Certificates.OddDeficit\n"
+   ],
+   [
+    "end OddDeficit",
+    "end Ruliology.CellularAutomata.Rule30Certificates.OddDeficit"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Prize Rule30Jen Rule30CenterRuns\n",
+    "open Rule30Prize Rule30Jen Rule30CenterRuns\n"
+   ],
+   [
+    "BlackDates.count_positive",
+    "Rule30BlackPhasePeriods.count_positive"
+   ],
+   [
+    "BlackDates.mem_offsets",
+    "Rule30BlackPhasePeriods.mem_offsets"
+   ]
+  ],
+  "../EvenDeficit.lean": [
+   [
+    "namespace EvenDeficit\n",
+    "namespace Ruliology.CellularAutomata.Rule30Certificates.EvenDeficit\n"
+   ],
+   [
+    "end EvenDeficit",
+    "end Ruliology.CellularAutomata.Rule30Certificates.EvenDeficit"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30Jen Rule30Prize Rule30CenterRuns Rule30RunReadoutFactors",
+    "open Rule30Jen Rule30Prize Rule30CenterRuns Rule30RunReadoutFactors"
+   ]
+  ],
+  "../AllDeficits.lean": [
+   [
+    "namespace AllDeficits\n",
+    "namespace Ruliology.CellularAutomata.Rule30EasternDeficits\n"
+   ],
+   [
+    "end AllDeficits",
+    "end Ruliology.CellularAutomata.Rule30EasternDeficits"
+   ],
+   [
+    "open Ruliology.CellularAutomata Rule30ArbitraryWhitePadding PeriodBudget",
+    "open Rule30ArbitraryWhitePadding Rule30Certificates Rule30Certificates.PeriodBudget"
+   ]
+  ]
+ }
+}

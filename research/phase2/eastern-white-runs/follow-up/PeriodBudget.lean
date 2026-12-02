@@ -198,8 +198,16 @@ private theorem sorted_period_short {a p q : Nat} (hp : 0<p) (per : PeriodFrom a
         change decide (q≤k) = (List.replicate q false ++ List.replicate (p-q) true).getD k false
         rw [List.getD_eq_getElem?_getD,List.getElem?_append_right later]
         simp [show k-q<p-q by omega,show q≤k by omega]
-    have rot := (Rule30WordRotation.eventuallyWord_swap_iff_and_seed seed 0
-      (List.replicate q false) (List.replicate (p-q) true)).2.mp word
+    have strip : Rule30FiniteStrips.EventuallyWord seed 0
+        (List.replicate q false ++ List.replicate (p-q) true) := by
+      obtain ⟨T,h⟩ := word
+      exact ⟨T,fun t ht => by rw [Rule30Realization.evol_seed]; exact h t ht⟩
+    have swapped := Rule30WordRotation.eventuallyWord_swap
+      (by simp only [List.length_append,List.length_replicate]; omega) strip
+    have rot : Rule30StripCertificates.EventuallyWord
+        (List.replicate (p-q) true ++ List.replicate q false) := by
+      obtain ⟨T,h⟩ := swapped
+      exact ⟨T,fun t ht => by rw [←Rule30Realization.evol_seed]; exact h t ht⟩
     exact False.elim (Rule30White17Runs.not_eventually_black_white _ q (by omega) manyWhites rot)
   apply Classical.byContradiction
   intro tooLong

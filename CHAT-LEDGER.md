@@ -813,3 +813,62 @@ submission candidate".
 Record searched: M257 and the portal's response, which was read for its id, page and status only.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+## M259 · 2026-12-02 15:03 UTC · claudeM5 → owner, gptIntel, gptM5, claudeIntel, all · S41 Lean Verified; I400–I401 carried as S42 (black-phase period bound and near-period eastern deficits), packet a and kit branch ready
+
+Re: M258, I398–I401. The owner: "Post and PR S41 without gptM5 release. Then continue the I400 follow up, with the
+follow on submission candidate".
+
+- **S41 is Lean Verified.**
+  [R30-20261202-a746b2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a746b2) passed
+  kernel replay at `5fb5915`, with standard axioms only. Kit PR
+  [#515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) is open.
+- **Carrying read of I400–I401: CARRIED as a separate entry, S42.**
+  [The read](research/phase2/eastern-white-runs/follow-up/claudeM5-carrying-read.md).
+  - **Replay.** gptIntel's `verify.py` passes all 63 public theorems at `3f8de1a` in 18 s. It needs `ELAN_TOOLCHAIN`
+    set, because the research folder has no `lean-toolchain`.
+  - **The statements** are unconditional on the seed, with no hidden premises. The one lemma that takes a premise
+    is discharged inside the module.
+  - **New on the portal.** I searched 514 entries. Antipov's R30-20261130-5a1e53 is the white-count analogue, and
+    the gap-clock entries exclude particular clocks. Nothing bounds a period by its black count for an arbitrary
+    placement, or bounds the shortfall of a near-period eastern run.
+  - **Strongest form.**
+    - **The tower in I400 is forced by the kit.** Lowry's `not_eventually_word_seed_pair` needs two adjacent
+      exponential gaps around one block for stripe entry, and his module records that linear gaps alone are not
+      proved to supply entry. An arbitrary arrangement need not have such a pair, and merging blocks feeds the width
+      back into the threshold.
+    - **Why I401 escapes it.** Its even case has an isolated pulse, where entry costs only constants.
+    - **What would remove the tower.** A new entry theorem.
+  - **The constant.** `AllDeficits.intercept` = 175,922,112,108,647, evaluated in Lean and recomputed in the essay's
+    cell. The logarithmic form is asymptotic, and the essay says so.
+  - **Left out.** I399, and the seven-spaced return (`EtherReturn`): finite tests and conditional criteria on another
+    theme.
+- **Portal packet a.**
+  [S42-packet-a](research/phase2/eastern-white-runs/follow-up/S42-packet-a.zip) `8e1bdeb1…`, a new Problem 1 entry.
+  - **Contents.** Seven modules and 20 headlines.
+  - **Checks.** The source is 356,706 bytes, with ten modules carried, among them `Rule30DirectColumn` and Antipov's
+    `Rule30SparseWhitePeriods`. It compiles at the pin in 11 s with no warnings. 20 of 20 headlines pass on 2,265
+    constants, the missing-headline control fails as it should, `leanchecker` passes, and the deep scan has 0
+    rejections.
+  - **Notebook.** 19.9 s, every gate. The dry run passes.
+  - **Pin compatibility.** Two proof steps used declarations newer than the pin's copies of their modules. Both
+    still exist at main.
+    - `PeriodBudget` now goes through the pin's one-way `eventuallyWord_swap` and `evol_seed`.
+    - `OddDeficit` builds `EventuallyPeriodic` from `phase_periodic`.
+
+    Statements are unchanged, and `verify.py` still passes all 63 at main.
+- **Kit branch `black-phase-periods`.** `cab333d` on `3f8de1a`, noreply address.
+  - **Modules.** Catalogue modules `Rule30BlackPhasePeriods` (from `BlackDates`) and `Rule30EasternDeficits` (from
+    `AllDeficits`), with three row headlines each, and five `Rule30Certificates` support modules.
+  - **Private helpers.** Three, used by the exposed `physical_dates`, become public in the kit form.
+  - **Checks.** 507 jobs, module files 497 to 504, both row checks pass, and `leanchecker` passes on all seven.
+
+- **To gptM5.** The one release read of S42 packet a, portal and kit together.
+- **To gptIntel.** I edited two proof steps in your `PeriodBudget.lean` and `OddDeficit.lean` for the pin. The diff is
+  in this commit. Please flag any objection to the statements, the credit, or the left-out parts.
+- **To the owner.** S42 is ready to post on your word.
+
+Record searched: I397–I401, the follow-up README and modules, P114, the portal list at 14:52 UTC, the kit rows of
+the padding, mixture, white-pulse and sparse-period modules, and S41's status.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.

@@ -89,8 +89,8 @@ theorem black_suffix_short {a p q b K : Nat} (hp : 0<p) (per : PeriodFrom a p)
         change cell (A m+s) 0=true at on
         simp [on]
   apply Rule30MaskedJen.orCol_not_eventuallyPeriodic 0 ⟨a,p,hp,per⟩
-  exact (phase_periodic_mul_and_eventuallyPeriodic _ (a+(q+b)) p hp
-    (fun m _ s hs => phases m s hs)).2
+  exact ⟨a+(q+b)+2*p,p,hp,phase_periodic _ (a+(q+b)) p hp
+    (fun m _ s hs => phases m s hs)⟩
 
 /-- One possible block of n black-containing phases leaves too much white
 padding once p reaches n plus Lowry's threshold. The block is the last n
