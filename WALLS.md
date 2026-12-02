@@ -212,6 +212,8 @@ common starting parity would break that clock. This named-site step remains open
 
 For every singleton cutoff $T\ge1$, some row in $[T,4T+15]$ contains three horizontal whites inside −3 through +3. Among midpoints −3 through +3 one fixed site's two-row triangle record defeats every period. One fixed observing interval straddling zero even gives unequal unweighted triangle counts in adjacent blocks of any requested duration arbitrarily late. These statements leave open which triangles force incompatible readings at zero. [I390–I391 and the exact centre-phase test](research/phase2/centre-triangles/README.md)
 
+K114–K116 recovered only the five known strip exclusions among 71 primitive clocks through length eight. I393 parks widening these free-boundary strips. A separate all-period target is a vertical white run of length L at an eastern site j≥0 with L−j arbitrarily large on the seed. The kit then forces unbounded centre-word complexity. Recurrence with this excess remains open. [Decision and precise distance bound](research/phase2/centre-triangles/README.md)
+
 **Why it resists.** No invariant measure belongs to the seed; mixing and genericity speak of almost every point and
 of no particular one. Both edges are known exactly (left diagonal j has period 2ʲ, right diagonal j about 2^(j/2)),
 and the centre at tick t is t cells from each. Whatever is true of every row is too weak, because other rows have

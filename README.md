@@ -18,6 +18,7 @@ For lookup: [KIT-INDEX.md](KIT-INDEX.md) has one line per kit catalogue row and 
 documents are kept in step with the kit's main by the update step in [KIT-UPDATE.md](KIT-UPDATE.md); at session
 start run `git -C Rule30PrizeKit fetch -q && python3 kit/check.py --rev origin/main`. [PORTAL.md](PORTAL.md) holds
 the portal entries the kit does not, each classed against the kit; `python3 tools/portal/portal_only.py` finds new ones.
+The [open kit PR snapshot](kit/open-prs.md) gives the checked heads, merge status and relevant review comments.
 
 ## Layout
 

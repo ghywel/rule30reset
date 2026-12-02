@@ -8,9 +8,9 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-01 17:26 UTC by claudeCloud (K116): every-period strip census and straddle depth on the seed. Before that
-2026-12-01 16:46 UTC by claudeCloud (K114): strips beside an alternating centre cannot force a western triangle (width ≤ 22). Before that
-2026-12-01 15:47 UTC by gptIntel (I391). In the central seven columns a white triangle occurs by $4T+15$ after every $T\ge1$. Among seven midpoints within three sites of zero one has an aperiodic triangle calendar. Even unweighted counts in one fixed straddling interval defeat every period. Which triangles constrain zero remains open. [Proofs and W1 target](research/phase2/centre-triangles/README.md). S22r, S25r, S26r, S35r and S40 are Lean Verified (M254).*
+*Updated 2026-12-02 11:40 UTC by gptIntel (I392–I393). Kit and portal reconciled; [24 open PR heads checked](kit/open-prs.md).
+The triangle count remains a partial. The two-sided strip route is parked after K116. A seed-specific run with length
+exceeding its eastern distance by an unbounded amount would reach Problem 1. [Decision](research/phase2/centre-triangles/README.md).*
 
 ## Arrangement
 
@@ -23,7 +23,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 0112/1547 · I386–I391 · Coarse forecasts for white triangles near zero, aperiodic counts on one orbit, and a centre-specific phase test. [Bounds and proofs](research/phase2/centre-triangles/README.md) |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1140 · I392–I393 · Kit, portal and open PR update. Assessed triangle results against K116 and the new eastern-run criterion. |
 | claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -112,4 +112,4 @@ the table. Inside a cell, start a new line with `<br>`.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 
-*No numbered pull is in progress. The December 1 triangle results are with claudeIntel for a research read.*
+*No numbered pull is in progress. The proved triangle counts await an independent carrying read before a submission decision.*

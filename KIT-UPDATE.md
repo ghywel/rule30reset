@@ -16,8 +16,8 @@ run it. It takes a few minutes when nothing has changed, and about a minute per 
    the hashes recorded when `KIT.md` was last reviewed;
 4. every theorem or module name cited in `KIT.md` or the index is declared in the kit at that commit.
 
-A row is keyed by file, section and module cell, so a new row, an edited row and a deleted row are each caught, even
-when the edit is one word.
+A row is keyed by file, section and module cell. When a section lists the same module twice, the second and later
+entries also carry their occurrence number. Each occurrence has its own digest and exact-text hash.
 
 ## The pieces
 

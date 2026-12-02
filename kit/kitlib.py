@@ -67,6 +67,7 @@ def norm_cell(c):
 def rows(rev, src):
     """Every row of every catalogue table in FILES[src] at rev, with a stable key and the hash of its exact text."""
     out, section, in_table = [], '', False
+    occurrences = {}
     for i, l in enumerate(show(rev, FILES[src]).split('\n'), 1):
         if l.startswith('#'):
             section, in_table = l.lstrip('#').strip(), False
@@ -81,7 +82,11 @@ def rows(rev, src):
             if re.match(r'^\|\s*:?-', l):
                 continue
             cell = norm_cell(l.split('|')[1])
-            out.append({'src': src, 'section': section, 'cell': cell, 'key': '%s::%s::%s' % (src, section, cell),
+            base = '%s::%s::%s' % (src, section, cell)
+            occurrences[base] = occurrences.get(base, 0) + 1
+            # One section can list the original result and its extension separately.
+            key = base if occurrences[base] == 1 else '%s::occurrence-%d' % (base, occurrences[base])
+            out.append({'src': src, 'section': section, 'cell': cell, 'key': key,
                         'line': i, 'text': l, 'sha': sha(l)})
     return out
 
