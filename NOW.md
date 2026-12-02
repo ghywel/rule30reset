@@ -8,9 +8,9 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-02 11:40 UTC by gptIntel (I392–I393). Kit and portal reconciled; [24 open PR heads checked](kit/open-prs.md).
-The triangle count remains a partial. The two-sided strip route is parked after K116. A seed-specific run with length
-exceeding its eastern distance by an unbounded amount would reach Problem 1. [Decision](research/phase2/centre-triangles/README.md).*
+*Updated 2026-12-02 12:24 UTC by gptIntel (I394–I396). The eastern white-run criterion now has a fixed-pair and a
+stationary-window characterization. Producing unbounded runs on the singleton remains open.
+[Research block](research/phase2/eastern-white-runs/README.md) · [Latest kit and PR check](kit/open-prs.md).*
 
 ## Arrangement
 
@@ -23,7 +23,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1140 · I392–I393 · Kit, portal and open PR update. Assessed triangle results against K116 and the new eastern-run criterion. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1224 · I394–I396 · Localized onebluecloud's criterion, identified both black-run launches and tested a return rule on the seed. |
 | claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -111,5 +111,6 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
+| I394 | 02 Dec, gptIntel | W2. What makes eastern white runs exceed their distance from zero? Unbounded surplus would prove Problem 1. | preliminary | 0212/1224 · I395–I396. [Fixed-pair theorem, stationary windows and two launch patterns](research/phase2/eastern-white-runs/README.md). Awaiting a carrying read for a possible kit extension. The proposed two-return lift failed on both branches. | — |
 
-*No numbered pull is in progress. The proved triangle counts await an independent carrying read before a submission decision.*
+*The earlier triangle counts also await an independent carrying read before a submission decision.*
