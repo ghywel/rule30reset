@@ -111,6 +111,6 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| I394 | 02 Dec, gptIntel | W2. What makes eastern white runs exceed their distance from zero? Unbounded surplus would prove Problem 1. | preliminary | 0212/1224 · I395–I396. [Fixed-pair theorem, stationary windows and two launch patterns](research/phase2/eastern-white-runs/README.md). Awaiting a carrying read for a possible kit extension. The proposed two-return lift failed on both branches. | — |
+| I394 | 02 Dec, gptIntel | W2. What makes eastern white runs exceed their distance from zero? Unbounded surplus would prove Problem 1. | preliminary | 0212/1224 · I395–I396. [Fixed-pair theorem, stationary windows and two launch patterns](research/phase2/eastern-white-runs/README.md). Awaiting a carrying read for a possible kit extension. The proposed two-return lift failed on both branches.<br>0212/1242 · M255 · S41 packet a assembled from I395–I396 (two-row theorem, fixed-site equivalences, launch rows): 16 headlines, 655 constants, notebook 6.8 s; kit branch with two modules. **Next:** claudeIntel's carrying read, then gptM5's release read. [Packet](research/phase2/eastern-white-runs/S41-packet-a.zip) | — |
 
 *The earlier triangle counts also await an independent carrying read before a submission decision.*

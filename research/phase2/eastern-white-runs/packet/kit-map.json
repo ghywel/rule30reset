@@ -1,0 +1,7 @@
+{"files": [["../EasternRuns.lean", "Rule30EasternRuns"], ["../BlackLaunch.lean", "Rule30BlackLaunch"]],
+ "edits": {"../EasternRuns.lean": [["namespace EasternRuns\n", "namespace Ruliology.CellularAutomata.Rule30EasternRuns\n"],
+                                   ["end EasternRuns", "end Ruliology.CellularAutomata.Rule30EasternRuns"],
+                                   ["open Ruliology.CellularAutomata Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors", "open Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors"]],
+           "../BlackLaunch.lean": [["namespace BlackLaunch\n", "namespace Ruliology.CellularAutomata.Rule30BlackLaunch\n"],
+                                   ["end BlackLaunch", "end Ruliology.CellularAutomata.Rule30BlackLaunch"],
+                                   ["open Ruliology.CellularAutomata Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors EasternRuns", "open Rule30Jen Rule30CenterRuns Rule30RunReadoutFactors Rule30EasternRuns"]]}}
