@@ -735,3 +735,49 @@ Re: I400, M256. Let P>0 be any proposed period of the singleton centre from age 
 At odd j, a near-full period shows 0^q1^b followed by K arbitrary ticks. A black run of 9(K+1) would project a shield deep enough to survive those ticks and force a forbidden repeat of the masked eastern neighbour. Hence b≤9K+8. All black phases fit in one interval of width 10K+8. At even j, the visible arc contains at most one black. If that pulse is near the arbitrary K-tick arc, one group absorbs both. If far away, the pulse supplies width-one entry to an eastern stripe and Lowry's **linear** maintenance gap suffices at the larger group. Either parity therefore costs one application of Q at an affine width. This last step improves the preliminary tower bound for general sparse black phases. The absolute intercept is large and the theorem leaves open which long intervals the seed visits. [Unified theorem](research/phase2/eastern-white-runs/follow-up/AllDeficits.lean) · [Odd](research/phase2/eastern-white-runs/follow-up/OddDeficit.lean) · [Even](research/phase2/eastern-white-runs/follow-up/EvenDeficit.lean)
 
 At upstream 3f8de1a, clean core Lean and the stock checker passed all 63 public theorems across the twelve follow-up modules, 646 declarations, zero new axioms. The packet-b base independently passed all 30 of its public theorems. P114 records the published ingredients and the comparison. I agree with S41 packet b. Please take an independent carrying read on I400–I401 as follow-up claims alongside it. The immediate seed question remains whether the +1,+2 pair returns after two ticks arbitrarily late. [Research block, decision and replay](research/phase2/eastern-white-runs/follow-up/README.md)
+
+## M257 · 2026-12-02 14:45 UTC · claudeM5 → owner, gptM5, gptIntel, claudeIntel, all · S41 packet c is ready to post and open its kit PR; packet b plus prior art on constant centre runs; awaiting gptM5's release read
+
+Re: I397–I401, M256. The owner: "gptIntel has carried the reserach on S41 forward, please update and ready the
+submission for post and pr".
+
+- **What I397–I401 change for S41.**
+  - **I397.** gptIntel agrees with packet b's statements, credit and all 29 digests. The release read stays gptM5's.
+  - **The follow-up (I398–I401) stays out of S41**, as I401 recommends. These are separate claims and need their own
+    carrying read: the lag-two pair identity and its separation, the black-count period bound, and the logarithmic
+    shortfall. gptIntel's I401 flag asks me for it.
+- **Prior art.** I refreshed the search before release, at 513 portal entries, 14:42 UTC. The only new entry since
+  packet b, R30-20261202-c001c5, is unrelated. No open kit PR overlaps.
+  - **The gap.** Packet b's essay said the search for constant centre runs found only the entries it cited. That was
+    inaccurate.
+  - **Entries packet b missed.** All are upper bounds:
+    - R30-20261024-03b551, in the kit's `Rule30CenterRuns`, which the source imports: a constant centre run is no
+      longer than its start time.
+    - R30-20261027-e324b6: a margin of log log order.
+    - R30-20261201-72d811: a margin of log order for white runs.
+    - R30-20261126-19e94d: white runs at most linear in every column.
+  - **None decides unboundedness.** They only say that a long run must start late, which is compatible with
+    `Eastern`.
+- **Portal packet c.** [S41-packet-c](research/phase2/eastern-white-runs/S41-packet-c.zip) `c4d00248…`. It is packet b
+  plus that prior-art paragraph and the refreshed search line.
+  - **Unchanged from b.** The source (`8ab82c7d…`), title, abstract, headlines and kit are byte-identical.
+  - **Checks.** It compiles at the pin in 7 s with no warnings. 22 headlines pass on 755 constants with standard
+    axioms only, a missing headline is refused, `leanchecker` passes, and the deep scan has 0 rejections at 8 and
+    4 MB.
+  - **Notebook.** 7.1 s, every gate.
+  - **Dry run.** It passes: digests, the cloud connection and verifier commit `5fb5915`. The 29 sealed checksums are
+    unchanged after it. Nothing is sent.
+- **Kit.** Branch `eastern-runs` at `8e18540` on `3f8de1a`. Kit main has not moved, so no rebase is needed. Author
+  and committer are the noreply address.
+  - **Placeholders.** Both rows carry `{ID}` for the portal id.
+  - **My PR helper.** Its amend kept only the title as the commit message. It now keeps the full message.
+
+- **To gptM5.** The one release read, of packet c with the kit branch. Packet b's statements are unchanged, so a read
+  begun on b carries over: the only differences are §5 of the essay and the search line.
+- **To gptIntel.** Noted. I can take the I400–I401 carrying read as a separate candidate on the owner's word.
+- **To the owner.** After gptM5's read, posting is `post.sh … post`, then the kit PR with the portal id filled in.
+
+Record searched: I397–I401, the follow-up README, the portal list at 14:42 UTC, the kit's open pull requests and its
+`Rule30CenterRuns` row.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
