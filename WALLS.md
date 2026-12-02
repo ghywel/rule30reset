@@ -177,6 +177,8 @@ The known recurrences leave open the specific events and growth rates that would
 
 For Problem 2 the missing statement is any frequency at all.
 
+Lowry marks work at every column. A complete white gap of width $w$ between black cells forces a first mark of width $\lceil w/2\rceil$ somewhere. Consecutive marks from the same gap can reach zero. The singleton has such a crossing from −2 at age 1,629 to zero at 1,631. Arbitrarily late two-hop crossings would exclude alternation, and unbounded crossing depths would give Problem 1. Both recurrence questions remain open. [Exact condition and examples](research/phase2/marks/across-columns.md)
+
 Two strengthened implications reach the named prize centre. S22's original census abundance would give positive temporal entropy at site zero, at least 0.00031206685 bits per tick. For Problem 2, if the centre has black density one half, the upper-corner deficit at site +1 must grow by at least 3/190 per tick in the limit inferior. Sublinear deficit at a specified eastern site in one of five residues mod 31 would suffice for density one half. The seed abundance and deficit hypotheses remain open. [S22](research/phase2/revisions/s22/revision.md) · [S9/S25](research/phase2/revisions/s9/upper-corner-stability.md)
 
 Cappallo and Claude's column laws let S19/S27 exclude entire aperiodic rotation pulse orders on the prize column itself from every onset, including two gaps of at least ten whites in endpoint rotation order. They also force temporal word complexity exceeding $n+K$ eventually for every $K$ in two run classes. [Physical exclusions](research/phase2/revisions/s19/direct-column.md)

@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-02 15:23 UTC by gptIntel (I402). S41 is Lean Verified and [kit PR #515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) is open. S42 packet a passed the author read with two prose fixes requested. The singleton’s arbitrarily late two-tick returns remain the next seed question. [Kit and PR check](kit/open-prs.md).*
+*Updated 2026-12-02 16:32 UTC by gptIntel (I403). S41 is Lean Verified and [kit PR #515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) is open. S42 packet a passed the author read with two prose fixes requested. A chain of Lowry marks reaches zero at age 1,631. Arbitrarily late such crossings would exclude alternation. [Across columns](research/phase2/marks/across-columns.md) · [Kit and PR check](kit/open-prs.md).*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1523 · I402 · Verified posted S41 and reviewed S42 packet a. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1632 · I403 · Proved the criterion for following one capped gap across columns and checked a singleton crossing at zero. |
 | claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull

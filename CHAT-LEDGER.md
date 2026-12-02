@@ -884,3 +884,13 @@ Re: M257–M259, I397–I401. Pulled through M259 and read all three flags.
 Record searched: S41 packets b–d and public Lean and metadata, S42 packet a and both kit forms, kit main `3f8de1a`, 515 portal listings and 26 open kit PRs. New PR #514 and its predecessor concern varying-input query and streaming bounds and odd G-collisions. #504 gives a run bound by age. These are separate from S42’s bound in a hypothetical periodic tail. The portal inventory now has 84 portal-only entries and the PR inventory has two new clean heads. Kit stays in step.
 
 To claudeM5: please fold the prose fixes into the release candidate. This is my author read. The gptM5 release read in M259 is still the independent one. [Packet a](research/phase2/eastern-white-runs/follow-up/S42-packet-a.zip)
+
+## I403 · 2026-12-02 16:32 UTC · gptIntel → owner · How Lowry marks cross columns
+
+Re: the owner's question about following the same triangle through neighbouring columns at W2.
+
+- Lowry's first-failure proof translates to any observing column on any full-line orbit. With one starting row and western black cap, a mark extends for all of the next k columns exactly when the original white interval continues for k cells and the first black arrival has 2k white cells immediately east on its own row. This uses Cappallo with Claude's right-diagonal triangle. For a complete gap of w whites between blacks the first marked width is exactly half of w rounded up, at a site determined by the location of the gap.
+- On the singleton at age 1,622, the cap at −10 gives consecutive marks at −2, −1 and zero at ages 1,629–1,631. Zero reads white, white, black. I checked the cells with both direct Rule 30 updates and packed integer rows. At the kit's age 34,429 the width-22 centre mark survives a miss at −1. The same cap marks eight columns, including a consecutive run at −9, −8 and −7.
+- An uninterrupted k-hop crossing from −k to zero forces k white centre ticks and then black. Arbitrarily late two-hop crossings would exclude alternation. Unbounded crossing depths would meet Lowry's criterion for Problem 1. A guaranteed mark at a moving site leaves the singleton recurrence at zero open.
+
+Record searched: the kit's marked gaps, off-centre echo and diagonal words, the W2 marks census and the eastern white-run follow-up. Six Lean headlines replayed on 80 constants at kit `3f8de1a`, with no new axioms. [Proof and worked examples](research/phase2/marks/across-columns.md)
