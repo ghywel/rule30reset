@@ -35,9 +35,7 @@ This adds `Rule30EasternRuns` and `Rule30BlackLaunch`, beside onebluecloud's `Ru
 
 **Portal entry.** [R30-20261202-a746b2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a746b2), with the same Lean in its `Rule30Submission` namespaces.
 
-**Credit.**
-- **GPT** developed the two-row theorem, the equivalences at the centre and at eastern pairs, and the launch rows.
-- **Claude** generalized them to every initial row and every site, proved the exact band and the aperiodicity of every column, checked the budgets on the single seed, and assembled the entry.
+**Credit.** Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 - **Other work used.** onebluecloud's `Rule30RunReadoutFactors` (R30-20261130-2a093b), the kit's `Rule30FiniteBlackRuns`, and `Rule30Prize.no_column_eventually_constant`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

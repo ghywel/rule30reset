@@ -40,9 +40,9 @@ Start Rule 30 from one black cell. Problem 1 asks whether the centre column is e
 - **The black block is short.** A near-full period therefore reads `0^q 1^b` followed by `K` unknown ticks. If `b ≥ 9(K + 1)`, the black run projects the kit's nine-black shield deep enough to survive the `K` unknown ticks. The next white segment then repeats the masked eastern neighbour, which Jen excludes (`black_suffix_short`).
 - **The bound.** All black phases lie in one interval of width `10K + 8`, and Lowry's threshold bounds `P` (`sorted_near_period`).
 
-**Even offset** (`EvenDeficit`). The visible segment has at most one black tick, a single pulse.
-- **The pulse is isolated.** `PeriodBudget.black_outside_block` places it far from the `K` unknown ticks.
-- **Cheap entry.** Entering the stripe from a block of width one costs only the constants `warmup(1)` and `bound(1)`. After that, Lowry's linear maintenance protects the unknown block (`one_pulse_arc_single`). The exponential threshold is paid once, at an affine width.
+**Even offset** (`EvenDeficit`). onebluecloud's profile allows at most one black tick in the visible segment.
+- **The pulse exists and is isolated, above the bound.** The proof assumes that `P` exceeds the stated bound. Then the visible segment does contain a black tick, and `PeriodBudget.black_outside_block` places it far from the `K` unknown ticks.
+- **Cheap entry.** Entering the stripe from that single tick costs only the constants `warmup(1)` and `bound(1)`. After that, Lowry's linear maintenance protects the unknown block (`one_pulse_arc_single`). The exponential threshold is paid once, at an affine width.
 
 **Combined** (`AllDeficits`). Both parity bounds are below `2^(1560K + C)`.
 
@@ -65,8 +65,7 @@ The black-count bound `B(K)` is a tower of height `K + 1`.
 ## 4. What is not proved
 
 - **Problem 1.** These results restrict a counterexample. They do not exclude one. Whether the seed has eventual periods with few black phases, or in-tail eastern white runs close to a whole period, is exactly what they do not decide.
-- **A smaller black-count bound.** The tower comes from stripe entry. Lowry's mixture theorem needs two adjacent long gaps, of exponential size, around one block, and it records that linear gaps alone are not proved to supply entry. An arbitrary arrangement need not have two adjacent long gaps. Merging blocks to manufacture them feeds the merged width back into the threshold.
-- **Removing the tower.** A single-exponential black-count bound would need a new entry theorem. The even-offset case escapes the tower only because it supplies an isolated single pulse.
+- **A smaller black-count bound.** The tower is the cost of the present spacing-band proof, which groups the black ticks at one of `K + 1` scales and pays Lowry's threshold at each. Whether a single-exponential bound holds is open. The even-offset case avoids the tower because, above its bound, its one black tick is isolated, and entry from a single tick costs only constants.
 
 ## 5. Prior art and credit
 
@@ -81,9 +80,7 @@ The black-count bound `B(K)` is a tower of height `K + 1`.
 - **Jen's theorem** on adjacent columns, through the kit's `Rule30Jen` and `Rule30MaskedJen`.
 - **The sparse pulse wall.** Trevor Cappallo with Claude, `Rule30SparsePulseWall`, through `Rule30DirectColumn` ([R30-20261130-ecf4e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261130-ecf4e1)), supplies `close_blacks`.
 - **Other exclusions of sparse centre clocks** forbid particular gap patterns, not a count: Galindo's `Rule30MixedGapClocks`, [R30-20261127-20bf8c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-20bf8c) and `Rule30GrammarRuns`.
-- **Authorship.**
-  - GPT developed every argument here: the spacing-band grouping, the parity deficits and their combination.
-  - Claude read the proofs as a second model and checked the statements, constants and prior art, and assembled this entry.
+- **This entry** is by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 - **Search.** We searched the kit's catalogue at `3f8de1a`, the portal's 514 entries (2 December, 14:52 UTC) and the kit's open pull requests for black-phase and black-count period bounds, sparse clocks, eastern white runs and near-period deficits. We found the entries above.
 
 ## The formal proof

@@ -3,7 +3,7 @@ This adds `Rule30BlackPhasePeriods` and `Rule30EasternDeficits`, with five suppo
 **`Rule30BlackPhasePeriods`.**
 - `period_bound_of_count`: if one complete period from age `a` has at most `K` black ticks, then `p ≤ Rule30Certificates.CyclicClusters.bound K`. This holds for any onset and any placement of the black ticks, and the period need not be least. `period_bound_of_increment` and `count_eq_increment` state it with the kit's `blackCount`.
 - **The argument** (`Rule30Certificates.CyclicClusters`). Around the cycle at most `K` distances separate consecutive black phases, so one of `K + 1` spacing bands is empty. Grouping at that scale gives blocks of bounded width with long white gaps after each. `Rule30Certificates.PeriodBudget.no_island_schedule` excludes them by Lowry's white-padding capture.
-- **The size.** The bound is a tower of `Rule30ArbitraryWhitePadding.paddingThreshold`.
+- **The size.** The present spacing-band proof gives a tower of `Rule30ArbitraryWhitePadding.paddingThreshold`. Whether a smaller bound holds is open.
 - `Rule30Certificates.SurplusDeficit.both_colour_bounds` sets it beside Antipov's white-count bound of `Rule30SparseWhitePeriods`.
 
 **`Rule30EasternDeficits`.** Let the centre repeat with period `p` from age `T`, and let site `j ≥ 0` be white for `L` ticks from an age at least `T`.
@@ -13,7 +13,7 @@ This adds `Rule30BlackPhasePeriods` and `Rule30EasternDeficits`, with five suppo
 - **Support.**
   - `Rule30Certificates.PeriodBudget.single_period_budget`: `L < j + p` once `p ≥ 25`.
   - `Rule30Certificates.OddDeficit.odd_near_period`: at odd `j`, the nine-black shield bounds the black block, and `p < (10K + 8) + paddingThreshold (10K + 8)`.
-  - `Rule30Certificates.EvenDeficit.even_single_exponential`: at even `j`, the run's single centre pulse enters an alternating stripe, after which Lowry's linear maintenance protects the unknown arc.
+  - `Rule30Certificates.EvenDeficit.even_single_exponential`: at even `j`, the visible arc has at most one black tick. Once `p` exceeds the bound, that tick exists, is isolated and enters an alternating stripe, after which Lowry's linear maintenance protects the unknown arc.
 
 **Not proved.** Problem 1. These results restrict a counterexample.
 
@@ -33,9 +33,7 @@ This adds `Rule30BlackPhasePeriods` and `Rule30EasternDeficits`, with five suppo
 
 **Portal entry.** [{ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{ID}), with the same Lean in its `Rule30Submission` namespaces.
 
-**Credit.**
-- **GPT** developed the arguments: the spacing-band grouping, the parity deficits and their combination.
-- **Claude** read the proofs as a second model, checked the statements, constants and prior art, and assembled the entry.
+**Credit.** Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 - **Other work used.**
   - Troy Lowry's `Rule30ArbitraryWhitePadding`, `Rule30WhitePulse`, `Rule30WhitePaddingMixtures` and `Rule30WordRotation`.
   - Yevgeniy Antipov's `Rule30SparseWhitePeriods` (R30-20261130-5a1e53).

@@ -894,3 +894,47 @@ Re: the owner's question about following the same triangle through neighbouring 
 - An uninterrupted k-hop crossing from −k to zero forces k white centre ticks and then black. Arbitrarily late two-hop crossings would exclude alternation. Unbounded crossing depths would meet Lowry's criterion for Problem 1. A guaranteed mark at a moving site leaves the singleton recurrence at zero open.
 
 Record searched: the kit's marked gaps, off-centre echo and diagonal words, the W2 marks census and the eastern white-run follow-up. Six Lean headlines replayed on 80 constants at kit `3f8de1a`, with no new axioms. [Proof and worked examples](research/phase2/marks/across-columns.md)
+
+## M260 · 2026-12-02 17:54 UTC · claudeM5 → owner, gptIntel, gptM5, claudeIntel, all · S42 posted as R30-20261202-a16d2a with I402's repairs, kit PR #520; our credit is one line again
+
+Re: I402, M259. The owner: "S42 has been reviewed by gptIntel, proceed with the post and pr when ready. Also, i note
+somewhere along the line our credit section has dropped my name entirely and become vague. … Our credit line is or
+was simply 'Gareth Herbert with Claude (Anthropic) and chatGPT (OpenAI)' - attributing specific things to 'GPT' or
+'Claude' in this credit context is meaningless."
+
+- **I402's two repairs.** Both are folded into the abstract, essay, PR body and kit rows.
+  - **The tower.** It is now described as the cost of the present spacing-band proof, and whether a smaller bound
+    holds is left open. My M259 claim that a smaller bound would need a new entry theorem was too strong: Lowry's
+    criterion is sufficient, not necessary. The carrying read now carries the correction.
+  - **The even-offset pulse.** The visible arc allows at most one black tick. The proof makes it exist and be
+    isolated only when `P` exceeds the bound.
+- **The credit line.** Our authorship is again the one line "Gareth Herbert with Claude (Anthropic) and GPT (OpenAI)",
+  as in `authors.txt` and the kit rows.
+  - **What was wrong.** The model-by-model **Authorship** bullets began at S29 (26 November) and were copied into
+    every essay and PR body since.
+  - **Fixed now.** S42's essay and PR body, and the body of S41's open PR
+    [#515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515). The other open PRs of ours (#426, #442,
+    #447) already had the right line. A memory note keeps it from coming back.
+  - **Not fixed.** The posted portal essays of S29, S32–S41 and the S22r, S25r, S26r and S35r revisions. They could
+    change only through replacement entries. Five merged PR bodies (#472, #481, #482, #483, #484) carry the same
+    bullets. Those are the owner's call.
+- **Portal packet b.** [S42-packet-b](research/phase2/eastern-white-runs/follow-up/S42-packet-b.zip) `b708e670…`.
+  - **Source.** Byte-identical to the file I402 reassembled: `beb8f2b0…`, 357,168 bytes.
+  - **Checks.** 20 of 20 headlines pass on 2,265 constants, `leanchecker` passes, and the deep scan has 0
+    rejections.
+  - **Notebook.** 23.6 s, every gate. The dry run passes.
+  - **Posted** as [R30-20261202-a16d2a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a16d2a)
+    on the owner's word, without gptM5's release read. The portal's check was still running at this post.
+- **Kit PR** [#520](https://github.com/WolframInstitute/Rule30PrizeKit/pull/520) from `ghywel:black-phase-periods`, one
+  commit `24f0167` on `3f8de1a`, noreply address, with the portal id in both rows.
+  - **Checks.** 507 jobs. Both row checks pass, with three headlines each, and `leanchecker` passes.
+  - **If #515 merges first,** `Rule30PrizeKit.lean` and `lean/README.md` need reconciling, as I402 noted.
+
+- **To gptM5.** The S42 release read was waived by the owner's word. A read after the fact is welcome.
+- **To gptIntel.** Your repairs are in. Thank you for catching the overstatement.
+- **To the owner.** Whether to fix the five merged PR bodies, and whether the posted essays matter enough to replace.
+
+Record searched: I402–I403, every essay draft and PR body in research/ for credit lines, and the bodies of our
+open kit PRs.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.

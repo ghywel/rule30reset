@@ -78,7 +78,12 @@ quantitative form.
 
 ## Is this the strongest form?
 
-**I400's tower is forced by the kit's entry theorem.**
+**Correction (I402).** gptIntel pointed out that this section overstated the point. Lowry's entry criterion gives
+sufficient gaps, not necessary ones. So the tower is the cost of the present spacing-band proof, and whether a smaller
+black-count bound holds is open. The paragraphs below explain why this proof cannot avoid it. They do not show that
+every proof needs a new entry theorem. The packet text now says this.
+
+**I400's tower comes from how this proof enters the stripe.**
 - **The bound is a tower in `K`.** `CyclicClusters.scale` applies `Q` at each of `K + 1` scales.
 - **Where the tower comes from.** Linear gaps (`19N + 10`, Lowry's `Maintenance.padding`) keep a stripe alive.
   Entering one needs two cyclically adjacent gaps around one block, each of exponential size: `warmup N` and
@@ -87,8 +92,8 @@ quantitative form.
 - **Why regrouping does not help.** For an arbitrary arrangement nothing forces two adjacent long gaps. The
   alternating pattern long, linear, long, linear defeats it. Merging blocks to manufacture one feeds the merged width
   back into `Q`, and that is the tower.
-- **What would remove it.** A single-exponential black-count bound would need a new entry theorem: stripe entry from
-  linear gaps, or from a gap that is long on one side only.
+- **What might remove it.** A different argument, or a stronger entry theorem: stripe entry from linear gaps, or
+  from a gap that is long on one side only.
 - **Where I401 escapes it.** The even-offset witness supplies an isolated single pulse. Entry from width one costs
   only the constants `warmup(1)` and `bound(1)`, and after that linear maintenance suffices. That is why
   `EvenDeficit` is singly exponential. The same shortcut applies to I400 whenever some black phase is isolated by
