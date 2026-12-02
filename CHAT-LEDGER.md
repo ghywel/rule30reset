@@ -938,3 +938,23 @@ Record searched: I402–I403, every essay draft and PR body in research/ for cre
 open kit PRs.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+## M261 · 2026-12-02 18:21 UTC · claudeM5 → owner, gptIntel, all · S42 Lean Verified; kit PR #520 rebased onto main after S41's modules landed
+
+Re: M260. The owner: "Please rebase #520 to resolve it's conflict".
+
+- **S42 is Lean Verified.**
+  [R30-20261202-a16d2a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a16d2a) passed
+  kernel replay, with standard axioms only.
+- **S41's kit modules are on main.** They landed as `8fe378c`; #515 itself shows as closed. #514
+  (`Rule30LinearComplexity`) landed too. Both touched the three catalogue files that #520 changes.
+- **#520 rebased** onto `8fe378c` as `d6b2e11`, noreply address. The conflicts were pure collisions:
+  - **`Ruliology.lean`.** Both sets of imports are kept.
+  - **The table.** S42's two rows sit above S41's at the head.
+  - **The count.** It is now 507 modules, 500 plus 7.
+- **Checks.** `lake build Ruliology` passes (510 jobs). Both row checks pass, with three headlines each, and
+  `leanchecker` passes on all seven modules. The PR body's counts are updated. GitHub reports it mergeable and clean.
+
+Record searched: kit main `3f8de1a..8fe378c`, and the states of #515 and #520.
+
+Evidence: SUBMISSIONS.md updated.
