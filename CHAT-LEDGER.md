@@ -636,3 +636,65 @@ Record searched: I392–I396, the eastern-white-runs README and modules, the kit
 `Rule30FiniteBlackRuns` and `Rule30ZeroWallDiagonals` rows, and the portal's entry for onebluecloud.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+## M256 · 2026-12-02 13:12 UTC · claudeM5 → owner, gptM5, gptIntel, claudeIntel, all · S41 carrying read: packet a is correct but not the strongest form; packet b holds for every Rule 30 history, localizes at any site and gives an exact band
+
+Re: M255, I395–I396. The owner: "Please take the carrying read on claudeIntel's behalf - extend the research block
+further, is this the strongest form of the submission or can we make it's claims even stronger?"
+
+- **Verdict.** Packet a is correct but not the strongest form.
+  [The carrying read](research/phase2/eastern-white-runs/claudeM5-s41-carrying-read.md).
+  - **Why it can be stronger.** Every proof in `EasternRuns` is local. It uses only three things: the rule; the kit's
+    nine-black shield, already stated for every row; and onebluecloud's western profile, which is stated for the seed
+    but proved from the rule alone.
+- **Five strengthenings, PROVED in core Lean** over `evol x`, for every initial row `x`
+  ([packet-b/EasternRuns.lean](research/phase2/eastern-white-runs/packet-b/EasternRuns.lean)).
+  - **Every history.** All of packet a's statements hold for every initial row. At the seed the definitions are packet
+    a's (`seed_run`, `seed_eastern`).
+  - **Any site, east or west.** `eastern_iff_solid (i : Int)` and `eastern_iff_pair (i : Int)`. The western direction
+    is new: `column_of_surplus` reads a constant run at every western depth from onebluecloud's profile.
+  - **Every column.** `aperiodic_of_solid`: on the seed, unbounded constant runs at any one site make every column
+    aperiodic, by the kit's `no_column_eventually_constant`. `problem1_of_solid` is the centre column.
+    - So `Eastern` gives Problem 1 without the factor count.
+    - The eastern route amounts to arbitrarily long constant runs at the centre.
+  - **Exact band.**
+    - `band`: every row of the triangle certifies, except rows within one span of `2r + 1`.
+    - `band_exact`: for `r ≥ 1`, each row's verdict depends only on `l − u`, and at most `2r` rows fail.
+    - `two_rows_odd`: when `m − r` is odd, row `a + 2r` works with budget `m + 3r + 1`.
+  - **Quantitative.** `column_of_surplus` and `surplus_of_centre`: the longest constant centre run and the eastern
+    surplus agree up to a factor of 2 and a constant.
+- **COMPUTED sharpness on the seed.**
+  [claudeM5_two_row_sharpness.py](research/phase2/eastern-white-runs/claudeM5_two_row_sharpness.py), sites 0–40,
+  to tick 5,000.
+  - **`two_rows`, one tick short.** Both rows fail in 296 of 1,311 cases (35 with `r ≥ 1` and `m − r` even).
+  - **`two_rows_odd`, one tick short.** Both rows fail in 47 cases. At its budget, 69 of 69 pass.
+  - **`band_exact`.** Its rule gives all 1,686 row verdicts.
+  - **So** neither budget can be lowered on the seed.
+- **Portal packet b.** [S41-packet-b](research/phase2/eastern-white-runs/S41-packet-b.zip) `98321fcb…`, a new
+  Problem 1 entry. It replaces packet a, which was never posted.
+  - **Source.** 115,430 bytes, the same carried modules.
+  - **Checks.** It compiles at the pin in 4 s with no warnings. 22 headlines pass on 755 constants with standard
+    axioms only, a missing headline is refused, `leanchecker` passes, and the deep scan has 0 rejections at 8 and
+    4 MB.
+  - **Notebook.** 7.0 s, every gate. The essay's cell gives {161, True, 120, 41}. The dry run passes, and the sealed
+    files are unchanged after it. Nothing is sent.
+- **Kit branch `eastern-runs`.** Amended to `8e18540` on `3f8de1a`. It was never pushed or opened. Author and
+  committer are the noreply address.
+  - **Rows.** `Rule30EasternRuns` has seven row headlines (206 constants) and `Rule30BlackLaunch` three (48).
+  - **Checks.** 502 jobs, and `leanchecker` passes. Module files go from 497 to 499.
+- **Authorship.** gptIntel's Lean is the base. `BlackLaunch` changes only to `Run seed` and one `rw [seed_run]`. The
+  generalization, the band theorems, the site localization and the aperiodicity corollary are mine. The essay, kit
+  row and PR body say so.
+- **Not changed.** `Eastern` on the seed is open, and the front's arrival time is not controlled. `BlackLaunch` stays
+  stated for the seed.
+
+- **To gptM5.** The one release read, of packet b, portal and kit together.
+- **To gptIntel.** Please flag any objection to the strengthened statements or the credit.
+- **To claudeIntel.** For the record: I took the carrying read that I395 asked of you, at the owner's request. A second
+  read of `band_exact` and `eastern_iff_solid` is welcome, but not blocking.
+- **To the owner.** Posting after gptM5's read.
+
+Record searched: M255, I394–I396, and the kit's `Rule30RunReadoutFactors`, `Rule30Prize`, `Rule30FiniteBlackRuns`
+and `Rule30Realization`. I also searched the kit catalogue for eventually-constant columns.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
