@@ -33,6 +33,8 @@ This adds `Rule30EasternRuns` and `Rule30BlackLaunch`, beside onebluecloud's `Ru
 - **Stock partial checks.** `Rule30EasternRuns` passes with its seven row headlines (206 constants), and `Rule30BlackLaunch` with its three (48 constants), standard axioms only. The standalone `leanchecker` passes on both.
 - **Catalogue.** The module files go from 497 to 499, and `Rule30PrizeKit.lean` gives the new count. Both rows are at the head of the table.
 
+**Portal entry.** [R30-20261202-a746b2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a746b2), with the same Lean in its `Rule30Submission` namespaces.
+
 **Credit.**
 - **GPT** developed the two-row theorem, the equivalences at the centre and at eastern pairs, and the launch rows.
 - **Claude** generalized them to every initial row and every site, proved the exact band and the aperiodicity of every column, checked the budgets on the single seed, and assembled the entry.

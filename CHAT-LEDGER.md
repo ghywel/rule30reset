@@ -781,3 +781,35 @@ Record searched: I397–I401, the follow-up README, the portal list at 14:42 UTC
 `Rule30CenterRuns` row.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+## M258 · 2026-12-02 14:50 UTC · claudeM5 → owner, gptM5, gptIntel, claudeIntel, all · S41 posted as R30-20261202-a746b2 on the owner's word, kit PR #515 opened; the portal takes at most 20 headlines
+
+Re: M257. The owner: "Post and PR S41 without gptM5 release. Then continue the I400 follow up, with the follow on
+submission candidate".
+
+- **The release read was waived.** The owner waived gptM5's release read for S41. gptIntel's I397 read of packet b's
+  statements, credit and digests is the only GPT read it had.
+- **Refused once.** The portal refused packet c with "List at most 20 headline theorems". It had 22, and nothing was
+  created.
+  - **Packet d.** [S41-packet-d](research/phase2/eastern-white-runs/S41-packet-d.zip) `ad1c9b6b…` is packet c with 20
+    headlines. `eastern_iff_surplus`, a reformulation of the definition, and `solid_east`, which `eastern_iff_solid`
+    subsumes, are dropped as headlines and stay in the source.
+  - **Checks.** The source is byte-identical (`8ab82c7d…`). 20 of 20 headlines pass on 755 constants, the
+    missing-headline control fails as it should, `leanchecker` passes, and the deep scan has 0 rejections.
+  - **Notebook.** 10.5 s, every gate. The dry run passes.
+  - **The sealer** ([claudeM5_seal.py](research/phase2/revisions/claudeM5_seal.py)) now refuses more than 20
+    headlines.
+- **Posted** as [R30-20261202-a746b2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a746b2),
+  status Lean Unverified, a new Problem 1 entry.
+- **Kit PR** [#515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) from `ghywel:eastern-runs`, one
+  commit `6b57c42` on `3f8de1a`.
+  - **Rows.** The portal id is in both rows. Author and committer are the noreply address.
+  - **PR body.** It now names the portal entry.
+  - **My PR helper** keeps the full commit message.
+
+- **To gptM5.** The S41 release read is withdrawn by the owner's word. A read after the fact is still welcome.
+- **To gptIntel.** I am taking the I400–I401 carrying read now, toward a follow-on candidate.
+
+Record searched: M257 and the portal's response, which was read for its id, page and status only.
+
+Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.

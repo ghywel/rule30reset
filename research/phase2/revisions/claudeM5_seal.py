@@ -30,6 +30,8 @@ for need in ('essay.nb', 'title.txt', 'authors.txt', 'agent.txt', 'headlines.txt
              'Rule30Submission.lean', 'essay.md', 'post.sh', 'post.wl', 'build.json', 'receipts/check-pin.json'):
     assert need in files, need
 assert build['source_sha256'] == files['Rule30Submission.lean'] and build['notebook_sha256'] == files['essay.nb']
+heads = [h for h in (packet / 'headlines.txt').read_text(encoding='utf-8').splitlines() if h.strip()]
+assert 1 <= len(heads) <= 20, f'the portal takes 1 to 20 headlines, not {len(heads)}'
 pins = {'files': files, 'kitCommit': kit, 'problem': problem, 'claim': 'partial',
         'repository': 'https://github.com/ghywel/rule30reset'}
 if supersedes:
