@@ -91,6 +91,7 @@ The geometric target for period two is smaller than an unbounded gap. Three cons
     sample at every support, so the records grow by about 130 samples per site by counting.
     [Partial locks](research/phase2/deadline/claudeIntel-partial-locks.md)
 - Families that die or lock: the stripe prefixes, the locks of gates 2, 5 and 2,5, the ether families.
+- On the single seed (K118, COMPUTED): at every onset to 4,194,004 the seed's own west half, run beside an alternating centre, fails its two checks within 28 ticks. Its lifetime has the exact fair law of random rows (1/4, 1/4, 3/16, 1/8, …) within one standard error at each value; that comparison was made after the run. [The gate](research/phase2/wall4-front/gate/README.md)
 
 The two Benboubakeur entries on post-support survival have now had [source reads](research/phase2/ladder/sources.md). For the other portal results see the read depths in [PORTAL.md](PORTAL.md).
 
@@ -300,16 +301,18 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 **In plain words.** New cells arrive from the right through the rule's OR, which lets a cell through only beside a
 white one. Everything asked from above is proved: the entropy is the growth of two-column words and is below 1.143992
 bits a tick (1.232039 in Lean, S20); one wall hears at most K(39/32)ⁿ words (S22); a T-tick past has mass exactly
-2⁻ᵀ (S28); fifteen turns of the wheel are refused (N19). Positive typical westward speed and exponential extra growth in the fixed two-column language remain open. A named finite flip is heard arbitrarily late at every site (I406).
+2⁻ᵀ (S28); fifteen turns of the wheel are refused (N19). Positive typical westward speed and exponential extra growth in the fixed two-column language remain open. A named finite flip is heard arbitrarily late at every site (I406). On the seed every single eastern flip from +3 to +48 reaches the centre and then changes it on half of all ticks; the flips at +1 and +2 are erased at the right edge (K118, COMPUTED to 2¹⁶ ticks; +2 by a short induction).
 
 **The missing statement.** Rule 30's entropy is strictly above one bit: the words on two neighbouring columns
 outnumber 2ⁿ exponentially. Related open questions concern positive typical westward speed, every order of the blocks X and Y (M181), and a right half that reads 3555 for ever (K81).
 
 **Bearing on the prize.** For the flip taking {0,1} to {−1,0,1}, every site behind the moving right edge records exactly when the singleton changes colour there. Problem 1 is equivalent to aperiodicity of this damage at zero. Arbitrarily late agreement there rules out alternation. The same finite pair reproduces S41’s unbounded-run criterion as unbounded stretches of agreement. [I406](research/phase2/wall4-front/README.md)
 
+The gate at the centre has two owners (K118). After a rise only the west can break alternation; after a fall site −2 must equal NOR(+1, +2), across a black centre. On the seed to 2²² ticks, 62.6% of alternation stretches are ended by the west's own failure of the G test (W1) and 37.4% by the east's bit: a missed kick 000 or an unwanted kick 101. The two bits at a fall are independent to 10⁻⁶ bits. [The gate, eastern flips and Mahler scope](research/phase2/wall4-front/gate/README.md)
+
 A genuine leftmost-difference clock realizes every word of one- and two-tick first passages on specially chosen common western inputs. A checkerboard flip instead escapes to the east. A moving clock on selected backgrounds leaves the fixed-site entropy and fair-west speed questions open. [I407](research/phase2/wall4-front/frontier/README.md)
 
-For the named prize flip, Problem 1 is equivalent to unbounded minimum common rational denominator in a real and 2-adic reading of its damage. For programmable fronts, a positive Z-number has a separate equivalent formulation with both an ordinary integer and a real half-interval restriction. [Fixed seed](research/phase2/wall4-front/mahler/fixed-seed-height.md) · [Classical Mahler question](research/phase2/wall4-front/mahler/bridge.md)
+For the named prize flip, Problem 1 is equivalent to unbounded minimum common rational denominator in a real and 2-adic reading of its damage. The criterion holds for every binary word and every odd base, and its finite exclusions are a subset of a direct lag comparison's (K118). For programmable fronts, a positive Z-number has a separate equivalent formulation with both an ordinary integer and a real half-interval restriction. [Fixed seed](research/phase2/wall4-front/mahler/fixed-seed-height.md) · [Classical Mahler question](research/phase2/wall4-front/mahler/bridge.md)
 
 **Why it resists.** A lower bound needs many right halves whose gates are known for ever. Short-memory pair languages
 have zero entropy (I234); a cylinder cannot return to itself (I239, S28); the patterns periodic in space and time
