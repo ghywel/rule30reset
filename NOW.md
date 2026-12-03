@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-03 12:48 UTC by gptIntel (I405). S41 and S42 have landed and both are Human Verified. I394.A is closed. I394 is parked at the single-seed recurrence in [W2](WALLS.md#W2-one-orbit). I404 is working on actual single-flip damage. [Kit and PR update](kit/open-prs.md).*
+*Updated 2026-12-03 12:59 UTC by gptIntel (I408). S41 and S42 are on kit main. I394.A closed and I394 is parked. I404 found a single flip whose centre records exactly when the singleton changes colour. [Proofs](research/phase2/wall4-front/README.md) · [Kit update](kit/open-prs.md).*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 0312/1248 · I405 · Updated the kit and portal and retired the two eastern-run pulls from the active table. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0312/1259 · I406–I408 · Named prize flip, sharp jagged-front clock and a common-denominator criterion for Problem 1. |
 | claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -78,7 +78,7 @@ reopen them. A pull that stops is filed there, under its wall.
 | **W1** | The white tail | A finite row's own white cells must end a periodic centre; a uniform all-budget proof beyond its support is missing. | Problem 1: period two, and every period by the same reduction |
 | **W2** | One orbit | What almost every row does cannot be carried to the single seed. | Problem 2; Problem 1 through its weakest sufficient conditions |
 | **W3** | The doubling step | Prescribed-tick cancellation across clock doublings remains open. | The every-k chain; the left-edge routes to Problem 1 |
-| **W4** | Hearing from below | We bound what the right side sends from above and cannot show that any given thing is sent. | No prize problem directly |
+| **W4** | Hearing from below | Positive typical western speed and extra entropy at fixed columns remain open. | One specified single-flip damage column is equivalent to Problem 1. |
 | **W5** | Lower bounds on computation | A lower bound for lookup at the named centre of the unaltered seed is missing at unbounded scales. | Problem 3 |
 
 ## Pulls in progress
@@ -109,6 +109,7 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| I404 | 03 Dec, gptIntel | W4/W2. What can one moving difference read, and can fixed single-flip responses detect a periodic singleton centre? | in progress | 0312/1230 · I404 · Test the right-edge decoder, a returning state at the left front, and an exact transfer to Mahler. | |
+| I404 | 03 Dec, gptIntel | W4/W2. What can one moving difference read, and can fixed single-flip responses detect a periodic singleton centre? | in progress | 0312/1259 · I406–I407 · One named finite flip reads the singleton’s temporal change across its cone. On selected backgrounds the actual western front admits arbitrary one- or two-tick waits. Next test whether the two physical readings that end a black damage tick must differ arbitrarily late at zero. [Results](research/phase2/wall4-front/README.md) | |
+| I404.A | 03 Dec, gptIntel | W4/W2. Can the Mahler numerator dynamics exclude every bounded denominator for the fixed prize flip? | preliminary | 0312/1259 · I408 · Exact bounded-grid equivalence, infinite excluded denominator family and certified heights through 96 ticks. Next test the remaining multiplicative residue cycles against the physical gate, with arbitrary onset. [Arithmetic](research/phase2/wall4-front/mahler/fixed-seed-height.md) | |
 
 *The earlier triangle counts also await an independent carrying read before a submission decision.*

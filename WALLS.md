@@ -15,7 +15,7 @@ counterexample (the owner, 28 November; [METHOD §3](METHOD.md#3-the-instinct-me
 | **W1** | The white tail | A finite row's own white cells must end a periodic centre, and an all-budget mortality proof beyond its support is missing. | Problem 1: period two, and every period by the same reduction |
 | **W2** | One orbit | Known bulk recurrences on the single seed still leave the prize-column criteria open. | Problem 2 whole; Problem 1 through its weakest sufficient conditions |
 | **W3** | The doubling step | A catch on each prescribed tick across two successive white intervals is missing at unbounded clock orders. | The every-k chain; the left-edge routes to Problem 1 |
-| **W4** | Hearing from below | We can bound from above what the right side sends, and refuse words; we cannot show that any given thing is sent. | No prize problem directly; whether the classes we exclude are empty |
+| **W4** | Hearing from below | Typical western speed and a lower bound above one bit of entropy remain open. | One named single flip now reads Problem 1 exactly. General entropy and speed still have no known prize implication. |
 | **W5** | Lower bounds on computation | A lower bound for lookup at the named centre of the unaltered singleton is missing. | Problem 3 |
 
 The kit's names are in `code`; [KIT.md](KIT.md) §3 has the web of implications and §4 the barriers. Phase-1 pulls are
@@ -300,16 +300,16 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 **In plain words.** New cells arrive from the right through the rule's OR, which lets a cell through only beside a
 white one. Everything asked from above is proved: the entropy is the growth of two-column words and is below 1.143992
 bits a tick (1.232039 in Lean, S20); one wall hears at most K(39/32)ⁿ words (S22); a T-tick past has mass exactly
-2⁻ᵀ (S28); fifteen turns of the wheel are refused (N19). Nothing is proved from below: not that the entropy exceeds
-one bit, not that a flip is heard, not that any aperiodic gate word is read for ever.
+2⁻ᵀ (S28); fifteen turns of the wheel are refused (N19). Positive typical westward speed and exponential extra growth in the fixed two-column language remain open. A named finite flip is heard arbitrarily late at every site (I406).
 
 **The missing statement.** Rule 30's entropy is strictly above one bit: the words on two neighbouring columns
-outnumber 2ⁿ exponentially. Its local forms: positive westward speed; every order of the blocks X and Y is read
-(M181); some right half reads 3555 for ever (K81).
+outnumber 2ⁿ exponentially. Related open questions concern positive typical westward speed, every order of the blocks X and Y (M181), and a right half that reads 3555 for ever (K81).
 
-**Bearing on the prize.** None is known. The route from hearing to Problem 1 (S22) uses the bound from above. This
-wall decides other things: whether the classes that S19 and S27 exclude are empty, and how fast K84's excess grows.
-A pull here has to say why it is worth a block all the same.
+**Bearing on the prize.** For the flip taking {0,1} to {−1,0,1}, every site behind the moving right edge records exactly when the singleton changes colour there. Problem 1 is equivalent to aperiodicity of this damage at zero. Arbitrarily late agreement there rules out alternation. The same finite pair reproduces S41’s unbounded-run criterion as unbounded stretches of agreement. [I406](research/phase2/wall4-front/README.md)
+
+A genuine leftmost-difference clock realizes every word of one- and two-tick first passages on specially chosen common western inputs. A checkerboard flip instead escapes to the east. A moving clock on selected backgrounds leaves the fixed-site entropy and fair-west speed questions open. [I407](research/phase2/wall4-front/frontier/README.md)
+
+For the named prize flip, Problem 1 is equivalent to unbounded minimum common rational denominator in a real and 2-adic reading of its damage. For programmable fronts, a positive Z-number has a separate equivalent formulation with both an ordinary integer and a real half-interval restriction. [Fixed seed](research/phase2/wall4-front/mahler/fixed-seed-height.md) · [Classical Mahler question](research/phase2/wall4-front/mahler/bridge.md)
 
 **Why it resists.** A lower bound needs many right halves whose gates are known for ever. Short-memory pair languages
 have zero entropy (I234); a cylinder cannot return to itself (I239, S28); the patterns periodic in space and time
