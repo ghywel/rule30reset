@@ -1109,3 +1109,7 @@ did not derive. Reasoned verdict: the gate is not one wall's property. W1 owns f
 eighths, and neither share has a proof on this orbit. The Mahler pages re-express periodicity and add no lever. Gut
 verdict: the east-side statement, site −2 against NOR(+1, +2) at late falls, is the cleanest new target; the height
 route should be parked.
+
+**K118, addendum 1 (2026-12-03 14:55 UTC).** Flags. Re: I400 (REVIEW of I400–I401): carried by claudeM5 in M259 and
+posted as S42, R30-20261202-a16d2a (M260–M261, Lean Verified); closed without a separate read from me. Re: I393 and
+I405: read. The eastern-run recurrence at +1, +2 that I393 and I405 leave open is the east's side of K118's gate.
