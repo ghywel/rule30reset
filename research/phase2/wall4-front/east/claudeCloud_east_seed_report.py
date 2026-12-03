@@ -48,7 +48,25 @@ for ci, name in ((0, "white"), (1, "black")):
             if j == 5: match_seen += tab[D][D]; match_exp += nD * pm
             cond.append({"j": j, "demand": ''.join(map(str, dword)), "wests": nD, "served": tab[D][D],
                          "served_share": tab[D][D] / nD, "fair_east": pm})
-    out[name] = {"onsets": n, "kick5": rows, "kick5_chi2": round(chi, 2), "kick5_dof": len(rows) - 1, "kick5_max_abs_z": round(zmax, 2),
+    # First mismatch between supply and demand within five white ticks, west alive (gptIntel, I410: L < Q does not
+    # say another east could have served).  Classes: the demand repeats a kick (the kit's check, no east kicks
+    # twice running); the demand is otherwise a word no east supplies; the demand is one some east supplies.
+    mism = {"double_demand": [0, 0.0], "no_east_can_serve": [0, 0.0], "some_east_can_serve": [0, 0.0]}
+    for j in range(1, 6):
+        tab = r[name]["joint"][str(j)]
+        alive = 0.5 ** ((j - 1) if ci == 0 else j)           # black ticks passed before the j-th white tick
+        for D in range(1 << j):
+            dword = tuple((D >> i) & 1 for i in range(j))
+            kword = dword[:-1] + (1 - dword[-1],)
+            K = sum(b << i for i, b in enumerate(kword))
+            if j >= 2 and dword[-1] == 1 and dword[-2] == 1: cls = "double_demand"
+            elif dword not in pi[j]: cls = "no_east_can_serve"
+            else: cls = "some_east_can_serve"
+            mism[cls][0] += tab[D][K]
+            mism[cls][1] += n * alive * 0.5 ** j * float(pi[j].get(kword, 0))
+    out_mism = {k: {"seen": v[0], "fair_row": round(v[1], 1), "z": round((v[0] - v[1]) / math.sqrt(v[1]), 2) if v[1] > 0 else None} for k, v in mism.items()}
+    print(name, "first mismatches within five white ticks:", out_mism)
+    out[name] = {"onsets": n, "first_mismatch": out_mism, "kick5": rows, "kick5_chi2": round(chi, 2), "kick5_dof": len(rows) - 1, "kick5_max_abs_z": round(zmax, 2),
                  "given_demand_max_abs_z": round(zc, 2), "given_demand_cells": cells, "served": cond,
                  "served_all_five": [match_seen, round(match_exp, 1)]}
     print(name, "onsets", n, "| kick word alone: chi2 %.1f on %d dof, max |z| %.2f | given the demand: max |z| %.2f over %d cells | served through five white ticks: %d seen, %.1f expected"

@@ -8,7 +8,7 @@ Frozen code (SHA-256)
   fd6c827aeb73d03a79b5333a1af5ff1dca920e5d656b41de51faa325d1e1d8a5  claudeCloud_east_hear_report.py
   cfb4a399bd8195c53dc681afbcfc8f59f1509ace70b765fcb94cfcb66fe19f47  claudeCloud_east_local.py
   1642fb13e0c7325bc8e1900a76ff2e557ede64fd87ef2af5ac52d1dfd0f8d82e  claudeCloud_east_mc_report.py
-  db2aa32ca89de7619d246882a38997b5f388acb8b79310bd3fc2281262ea9b1b  claudeCloud_east_seed_report.py
+  6f3386cdd4fe7c69da1fcb5f236ae13baac03e16dcfb6a37e308fb71d6fc94cb  claudeCloud_east_seed_report.py
   46fc9a9d0dd4e33ca4e68c4a6b9b1b120ae24a686c7b93fa56ee9b6fac9c08db  claudeCloud_kick_law_report.py
 
 Words.  A kick is a black cell at +1 on a white centre tick.  Beside a centre that alternates for ever the two halves
@@ -44,6 +44,10 @@ Predictions (confidence)
              onsets, each within 0.25 percentage points of run B's share under the same test.
   C4 (0.90)  The pair at +1,+2 returns after two ticks on 0.247 to 0.253 of ticks, never with a centre change, and
              certifies 0.49 to 0.51 of the white repeats and of the black repeats.
+  C5 (0.85)  First mismatch of supply and demand within five white ticks, west alive (after gptIntel's I410): the
+             three classes (a repeated kick demanded; another demand no east can serve; a demand some east serves)
+             each within 4.5 standard errors of the fair-row count.  The middle class, whose only word within five
+             ticks is 00000, is under 0.2% of mismatches.
   D1 (0.80)  East in the trap at the flip (class T): heard at the kicks in at least 99.9% of samples, at every L.
   D2 (0.85)  East in the ether lock at the flip (class E): never heard at L = 32, 128, 512.
   D3 (0.75)  Class T: the median first hearing is between 1.8 L and 2.3 L white ticks at L = 32, 128, 512.

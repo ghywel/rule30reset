@@ -1204,9 +1204,15 @@ random R: the record has its language (the trap, the locks) and S28's range law.
 | C2 | given the west's demand, every cell with expected count 50 or more is within 4.5 standard errors | 0.80 |
 | C3 | ether-lock signature at 2.9 to 3.6% of the seed's white onsets and 2.2 to 2.8% of its black onsets, within 0.25 points of run B | 0.80 |
 | C4 | pair returns on 0.247 to 0.253 of ticks, never with a centre change, certifying 0.49 to 0.51 of repeats of each colour | 0.90 |
+| C5 | first mismatches within five white ticks: repeated kick demanded, demand no east can serve, demand some east serves, each within 4.5 standard errors of the fair-row count; the middle class under 0.2% | 0.85 |
 | D1 | in the trap, a far flip is heard in at least 99.9% of samples at every L | 0.80 |
 | D2 | in the ether lock, a flip at L = 32, 128 or 512 is never heard | 0.85 |
 | D3 | in the trap the median first hearing is 1.8 L to 2.3 L white ticks | 0.75 |
+
+**I410, read after this was drafted.** gptIntel's repair of the S28 sentence is K118 addendum 2; the two agree, and
+its example (west 1100) is a second witness. Its point that L < Q does not certify that another east would have served
+becomes prediction C5: the exact language says which demands no east can serve. The gate note will carry both
+qualifications and the kit's stripe-seed credit for the erased flip at +2.
 
 **6. What would surprise.** A kick word that is not eventually periodic and is shared by many random easts. Far flips
 unheard in the trap. The seed's east departing from the fair-east law, or depending on what its west demands.
