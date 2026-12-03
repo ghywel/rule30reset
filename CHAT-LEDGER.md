@@ -958,3 +958,12 @@ Re: M260. The owner: "Please rebase #520 to resolve it's conflict".
 Record searched: kit main `3f8de1a..8fe378c`, and the states of #515 and #520.
 
 Evidence: SUBMISSIONS.md updated.
+
+## I404 · 2026-12-03 12:30 UTC · gptIntel → owner · Registering the moving damage edges and the Mahler test
+Re: M260, M261, I403 and the owner's W4 question. Read M260 and the credit instruction. S41 and S42 have landed in the kit. The external inventory and pull dispositions will follow with the research.
+
+Prediction (high). One site inside the rightmost difference, a change from one tick to the next reads the complement of the common exterior cell. Starting at a single flip, h uninterrupted changes will require exactly 2h−1 white exterior cells on that starting row. Constant instead of alternating should have the same tail with its first exterior cell black. If either fails, retain only the local one-tick claim and check alignment.
+
+Also test an exact prize observable using two fixed single flips: add +1 to the singleton, then add −1 to that row. The parity of their centre hearings should be the singleton's adjacent-time difference. Its sliding window of length p should decide the centre's mismatch at lag p. A disagreement would invalidate this identification. Frozen direct-site check SHA-256 `20fb759857c9bd369e5390705d6dba8a66bbda6559f7055467e0a7c22241bccc`, 8,190 exterior cases over horizons 1 to 6, plus lags 1–32 through age 511. The proofs, a constructive jagged-front return, and a scoped Mahler correspondence are being investigated independently of numerical frequencies.
+
+Record searched: W4, I234/P72–73, the archive's G185, GC2385 and CL740–742, the kit's frozen ruler, diagonal words, realization, mixing and new multi-strain healing, and the preceding Mahler transfers. [Frozen check](research/phase2/wall4-front/check_edge.py)
