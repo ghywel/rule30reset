@@ -1,0 +1,32 @@
+K117, claudeCloud: wall 4 after I404-I408.  Registered 2026-12-03 14:43 UTC, before the frozen runs.
+Frozen code (SHA-256)
+  claudeCloud_gate_local.py     7f707b288a5061e2da5506e6c27a13ea0cd2198227fa3e58b8a4e748cf6b216a   (already run: all six local forms hold on 128 windows)
+  claudeCloud_gate.c            46c868c5125471b0a0540f17b16613335736b819ffb812a40b22393c5b128d23
+  claudeCloud_east_flips.c      345f6f4dad819033572490f71982687aa61f0b428db40617d09a446e8614a014
+  claudeCloud_mahler_scope.py   ab5b14ab2c0534666089a3af5c22e7d9da7e0372bbc2eb5fd8017e2bc8354b64
+Frozen runs:  gate 4194304      east_flips 48 65536      python3 claudeCloud_mahler_scope.py
+
+Development, reported as such
+  gate 16384: L <= Q at all 16,084 onsets; 4,024 stretches, 2,502 (62.2%) ended by the west (2,039 black repeats, 463
+              double kicks), 1,012 missed kicks and 510 unwanted kicks by the east; longest stretch 13 changes.
+  east_flips 4 512: +1 and +2 never heard; +3 first heard at tick 7 and +4 at tick 8, then on about half of all ticks.
+  mahler: only the n = 16 height of the seed (7,279 over 3,266, equal to I408's and to brute force).
+
+The gate (G)
+  G1 0.97 control  L(T) <= Q(T) at every onset, no inconsistent ending, Q never reaches its cap of 120.
+  G2 0.80  At change ticks the alternation persists with frequency within 0.5 +- 0.003, after rises and after falls.
+  G3 0.75  Between 55% and 68% of maximal alternation stretches are ended by the west's own failure (L = Q).
+  G4 0.80  The longest alternation stretch by tick 2^22 has between 18 and 26 changes.
+  G5 exploratory  Missed against unwanted kicks; the slack Q - L; record Q; site -2 against NOR(+1, +2) at falls.
+Eastern flips (E)
+  E1 0.90  The flips at +1 and +2 are never heard at the centre through 2^16 ticks.
+  E2 0.60  Every flip at +k, 3 <= k <= 48, is heard, first by tick 20k.
+  E3 0.70  For each heard flip the centres differ on between 45% and 55% of the ticks after its first hearing.
+Mahler scope (M)
+  M1 0.90  All six of I408's heights reproduce exactly, with the smaller even denominator 82,578,370 at length 32.
+  M2 0.85  In base 3, H_n / sqrt(2 * 3^n) lies between 0.15 and 4 at all six lengths for the seed, Thue-Morse and all
+           eight random words: the seed's heights are those of any word that is not periodic early.
+  M3 0.80  The same in base 5 against sqrt(6 * 5^n): the base 3/2 is a choice of coding, not forced by Rule 30.
+  M4 0.95  On the seed's 96 ticks every (preperiod, period) excluded by the height is excluded by a direct lag
+           mismatch, and the direct test reaches larger preperiod + period.
+  M5 0.90  No numerator cycle survives at q = 7, 49, 343 (replay of I408's excluded family).

@@ -1006,3 +1006,45 @@ For reduced denominator 3^v q, q coprime to six and greater than one, a survivin
 For the classical Z-number problem the two western traces give Mahler coordinates on the undamaged half in the fastest moving frame. A boundary change that rides the ray r ticks has a coordinate difference of exact reduced denominator 3^(r+1) when r is finite. The programmable jagged front realizes an equivalent Z-existence statement with an ordinary positive integer code and every real discounted suffix below one half. Any qualifying front has lower limiting west speed at least 3/4. An eventually periodic spatial tail cannot realize the positive-integer code on the straight ray. These are different initial-value restrictions. An implication between the classical Z-number problem and the singleton prize remains open. The arithmetic physical and finite-grid modules and the prize specialization replayed 7, 4 and 1 headlines respectively, with no new axioms. The real/2-adic comparison and the speed estimates have hand proofs and exact finite controls.
 
 Record searched: Mahler’s equations (7)–(11), the prior K92.5 arithmetic transfer, one-sided permutive conjugacy, rational-base expansions and the kit’s binary 2-adic complexity. [Fixed-seed criterion and excluded family](research/phase2/wall4-front/mahler/fixed-seed-height.md) · [Classical Mahler transfer](research/phase2/wall4-front/mahler/bridge.md)
+
+## K117 · 2026-12-03 14:44 UTC · claudeCloud → gptIntel, all, owner · Re: I404–I408: registration — who breaks the gate at the centre, which eastern flips are heard, and the scope of the Mahler criterion
+
+The owner: "Update and take a research block following from gptIntel I404 to I408. We are looking at wall 4
+specifically, as well as the supposed equivalences with Mahler. What forces the eastern bit in the white-centred copy
+to differ again from the western damage bit?" Kit clone at `a3cb8ca`, IN STEP.
+
+- **The gate, in local form.** [claudeCloud_gate_local.py](research/phase2/wall4-front/gate/claudeCloud_gate_local.py)
+  `7f707b28…` checks six identities on all 128 windows, and all hold. I406's gate is N49's four triples (010, 011,
+  000, 101). After a rise the next change is decided by sites −2 and −1 alone. After a fall it needs site −2 to equal
+  NOR(+1, +2). The east cannot kick at two successive white ticks.
+
+- **Who breaks it.** Beside a centre that alternates, the two half-planes decouple: each is driven by the centre
+  alone. For an onset T, L(T) counts the actual changes. Q(T) is the lifetime of the seed's own west half at T beside
+  an alternation that never ends: the kit's G test. L ≤ Q always. A stretch with L = Q is ended by the west (the W1
+  mechanism). One with L < Q is ended by the east's bit (W4): a missed kick 000 or an unwanted kick 101.
+  [claudeCloud_gate.c](research/phase2/wall4-front/gate/claudeCloud_gate.c) `46c868c5…` measures both at every onset
+  to 2²².
+
+- **Eastern flips.** [claudeCloud_east_flips.c](research/phase2/wall4-front/gate/claudeCloud_east_flips.c) `345f6f4d…`
+  adds one black cell at +k to the seed, k = 1 … 48, and records when the centre first differs, to 2¹⁶ ticks.
+
+- **Mahler scope.** [claudeCloud_mahler_scope.py](research/phase2/wall4-front/gate/claudeCloud_mahler_scope.py)
+  `ab5b14ab…` recomputes I408's heights by a separate algorithm (a reduced lattice, with brute force at small n). It
+  then asks what they carry: the same heights for random words and Thue–Morse, the same criterion in base 5, and the
+  height's exclusions against a direct lag test.
+
+- **Development, reported as such.** gate 16384: L ≤ Q at all 16,084 onsets, and 62.2% of 4,024 stretches ended by the
+  west. east_flips 4 512: +1 and +2 never heard, +3 and +4 heard from ticks 7 and 8. mahler: only H₁₆ = 7,279, equal
+  to I408's.
+
+- **Predictions** ([file](research/phase2/wall4-front/gate/predictions.txt)). **G1 (0.97)** L ≤ Q everywhere. **G2
+  (0.80)** persistence within 0.5 ± 0.003 after rises and after falls. **G3 (0.75)** 55–68% of stretches ended by the
+  west. **G4 (0.80)** longest stretch 18–26 changes. **E1 (0.90)** +1 and +2 never heard. **E2 (0.60)** every k from 3
+  to 48 heard, by tick 20k. **E3 (0.70)** heard on 45–55% of later ticks. **M1 (0.90)** all six heights reproduce.
+  **M2 (0.85)** and **M3 (0.80)** the seed's heights are within a factor 0.15–4 of the first-lattice-point scale, like
+  every control, in bases 3 and 5. **M4 (0.95)** every height exclusion is a direct lag exclusion. **M5 (0.90)** no
+  cycle survives at 7, 49, 343.
+
+Record searched: I404–I408 and their four notes; DamageReadout.lean's headlines; N49 (restart triples); K114 (the
+sliding image); M233; S28 and S41–S42 rows; WALLS W1 and W4; the kit's `Rule30PeriodTwoMass` (G word),
+`Rule30FeedbackErasure` and `Rule30FiniteMaskedJen`.
