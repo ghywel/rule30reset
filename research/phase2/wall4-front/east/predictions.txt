@@ -1,0 +1,57 @@
+claudeCloud, ledger K119: registered before any full-size run.  3 December 2026.
+
+Frozen code (SHA-256)
+  0838b38a551d07b8b140207663cc26b6da33bd24957683361cd284eb00937a6f  claudeCloud_east_hear.c
+  de0405706066e1408de1afbcf29cded9811296f3eb42d82942b8d5f0e8d4290e  claudeCloud_east_mc.c
+  8f0233e42508f889599ca15818de7a395fef43c31a6536040c774645dd732881  claudeCloud_east_seed.c
+  6e964b60b32edac72aed7cdf64b37116e73d6f9205243d68ec3d3228331bd183  claudeCloud_kick_law.c
+  fd6c827aeb73d03a79b5333a1af5ff1dca920e5d656b41de51faa325d1e1d8a5  claudeCloud_east_hear_report.py
+  cfb4a399bd8195c53dc681afbcfc8f59f1509ace70b765fcb94cfcb66fe19f47  claudeCloud_east_local.py
+  1642fb13e0c7325bc8e1900a76ff2e557ede64fd87ef2af5ac52d1dfd0f8d82e  claudeCloud_east_mc_report.py
+  db2aa32ca89de7619d246882a38997b5f388acb8b79310bd3fc2281262ea9b1b  claudeCloud_east_seed_report.py
+  46fc9a9d0dd4e33ca4e68c4a6b9b1b120ae24a686c7b93fa56ee9b6fac9c08db  claudeCloud_kick_law_report.py
+
+Words.  A kick is a black cell at +1 on a white centre tick.  Beside a centre that alternates for ever the two halves
+decouple: the east supplies kicks, the west demands them.  White ticks are counted from the first white tick of the run.
+A gap is the number of white ticks from one kick to the next.
+
+Runs
+  A  kick_law 17 0 and kick_law 17 1: every east window of 34 cells, white onset and black onset (exact).
+  B  east_mc 3000 0 2026120301 and east_mc 3000 1 2026120302: 200,000 fair random easts each, 3,000 white ticks.
+  C  east_seed 4194304: the single seed, every onset from tick 512.
+  D  east_hear 1000 (6L+600) L 2026120303 0 20000 for L = 8, 32, 128, 512: one far cell flipped after 1,000 white ticks.
+
+Predictions (confidence)
+  A1 (0.90)  Between 400 and 800 kick words of 17 white ticks occur at each onset.  None contains 11 or 00000.
+  A2 (0.80)  The commonest 17-tick word has probability between 0.03 and 0.06 at each onset.  From a white onset it is
+             the seven-lock's rhythm 10001010000101000.
+  A3 (0.80)  The 17-tick kick word carries between 7.4 and 8.4 bits at each onset.
+  B1 (0.85)  Tail of period two (the ether lock, a kick every second white tick): 3.1 to 3.6% of white-onset easts,
+             2.2 to 2.7% of black-onset easts.
+  B2 (0.80)  Tail 0000101 (the seven-lock): 0.55 to 0.95% at each onset.  Tail 00001: under 0.1%.  No other periodic
+             tail of period up to 64 in more than 0.01% of samples.
+  B3 (0.85)  In the rest, the last gap other than 3 or 5 ends before white tick 1,300 in 99.9% of samples.
+  B4 (0.80)  Among those 3- and 5-gaps, the share of 3-gaps is within 0.002 of 1/6 at each onset.  Two 3-gaps are never
+             fewer than four gaps apart: 33, 353 and 3553 do not occur.
+  B5 (0.80)  The entropy added by the 24th gap of a block is between 0.34 and 0.37 bits.  (0.95: above 0.25.)
+  B6 (0.85)  No two samples with a non-periodic tail have the same kick word.  From white tick 1,000 on, the longest
+             stretch two of them share is under 800 white ticks.
+  C1 (0.85)  On the seed, every 5-tick kick word is within 4 standard errors of the fair-east law at each onset colour.
+             (0.97: no word outside the fair-east language occurs.)
+  C2 (0.80)  Given what the west demands, the supply still follows that law: every cell with expected count 50 or more
+             is within 4.5 standard errors.
+  C3 (0.80)  Period two on white ticks 60 to 149: 2.9 to 3.6% of the seed's white onsets and 2.2 to 2.8% of its black
+             onsets, each within 0.25 percentage points of run B's share under the same test.
+  C4 (0.90)  The pair at +1,+2 returns after two ticks on 0.247 to 0.253 of ticks, never with a centre change, and
+             certifies 0.49 to 0.51 of the white repeats and of the black repeats.
+  D1 (0.80)  East in the trap at the flip (class T): heard at the kicks in at least 99.9% of samples, at every L.
+  D2 (0.85)  East in the ether lock at the flip (class E): never heard at L = 32, 128, 512.
+  D3 (0.75)  Class T: the median first hearing is between 1.8 L and 2.3 L white ticks at L = 32, 128, 512.
+
+What would surprise
+  A kick word that is not eventually periodic and is shared by many random easts (an atom outside the locks).
+  Far flips that are not heard in the trap.  The seed's east departing from the fair-east law, or depending on the west.
+
+Development, before freezing (small sizes, not evidence)
+  Exact law to 12 white ticks.  16,000 random easts to 2,000 or 3,000 white ticks.  Hearing: 7,339 flips in the trap
+  (L = 4 to 512) all heard; none of 160 in the ether lock from L = 32 on.  The seed to 20,000 ticks.

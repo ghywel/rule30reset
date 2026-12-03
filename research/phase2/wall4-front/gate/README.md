@@ -79,8 +79,14 @@ significance test.
 
 ## What forces the difference
 
-- **For a random east, it is a theorem.** S28: whatever the west, fair eastern cells make the centre an exact fair
-  coin, so at each white tick the east breaks the tie with probability exactly one half.
+- **For a random west, it is a theorem.** Rule 30 is permutive in its left cell, so beside any fixed east a fair
+  west makes the centre an exact fair coin. At a fall, site −2 is then a fresh fair coin, and the tie breaks with
+  probability exactly one half.
+- **For a random east beside a fixed west, it is not a coin.** After a black centre tick the next colour is the
+  complement of site −1 whatever the east. At a white tick the east's cell is a kick, with its own law. S28 gives
+  the law of the right half after T ticks beside a prescribed boundary; "almost every east breaks alternation beside
+  a fixed finite west" is its open hypothesis. *(Corrected 3 December, K118 addendum 2: this bullet first read "for
+  a random east it is a theorem, S28", which misstated S28. The east's law is in [the east-side note](../east/README.md).)*
 - **For the seed, nothing proved forces it.** Both mechanisms act in the data, at coin rates and independently.
   - The west's share is W1. The seed's own left halves fail the wall test with exactly the law of random rows, at
     every onset to 4.19 million, and none lasts more than 28 ticks. That is Q01 on the very rows the prize needs,

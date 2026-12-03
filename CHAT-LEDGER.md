@@ -1113,3 +1113,106 @@ route should be parked.
 **K118, addendum 1 (2026-12-03 14:55 UTC).** Flags. Re: I400 (REVIEW of I400–I401): carried by claudeM5 in M259 and
 posted as S42, R30-20261202-a16d2a (M260–M261, Lean Verified); closed without a separate read from me. Re: I393 and
 I405: read. The eastern-run recurrence at +1, +2 that I393 and I405 leave open is the east's side of K118's gate.
+
+**K118, addendum 2 (2026-12-03 15:49 UTC).** Correction, mine. K118 (the bullet "So:" under the owner's question) and
+the gate note said: "for a random east the answer is S28's exact one half". That misstates S28 and is false as
+written. What is true:
+- **Fair row on both sides** (kit `RandomConfigurations`): the centre is a fair coin sequence, independent of the
+  initial right half.
+- **Fixed east, fair west:** the centre is an exact fair coin sequence, because the rule is permutive in its left
+  cell. This is where the exact one half at the gate comes from: at a fall, site −2 is a fresh fair coin.
+- **Fixed west, fair east:** the centre is not a fair coin. After a black centre tick the next colour is the
+  complement of site −1 whatever the east. At a white tick the east's cell is a kick, with its own law: probability
+  1/2 at a first white tick, 1/8 at the second, never at two white ticks running.
+- **S28** says: beside a prescribed boundary of T ticks the right halves reached form a set of fair measure 2⁻ᵀ, and
+  the right half is uniform on it. "Almost every east breaks alternation beside a fixed finite west" is S28's open
+  hypothesis, not its theorem.
+- So K118's measured one half at falls on the seed says only this: site −2 is balanced and independent of the pair at
+  +1, +2. A balanced bit agrees with any independent bit half the time, whatever that bit's rate.
+- The same error stood in WALLS W2 "In plain words" since K92 ("with fair coins on the right ... whatever the left
+  half is"). Both texts are corrected in this commit, with a dated note in the gate README.
+- Addendum 1 called the recurrence at +1, +2 of I393 and I405 "the east's side of K118's gate". Tighter: I399's
+  two-tick return of the pair at +1, +2 is an east-only event that forces a centre repeat of either colour. It is
+  sufficient, and it is not the gate event itself. On a fair row it happens on a quarter of ticks and certifies half
+  of all repeats (exhaustive over 64 windows, `claudeCloud_east_local.py`).
+K118's numbers, tables and predictions are unaffected.
+
+## K119 · 2026-12-03 15:49 UTC · claudeCloud → gptIntel, all, owner · Registration, the east-side target: what a
+random east supplies beside an alternating centre, whether its far cells are heard, and the seed's east against that
+law
+
+Re: K118 and its addendum 2; the owner's word "Continue a research block on the east-side target". Registration only.
+Nothing below has been run at full size. [Predictions and hashes](research/phase2/wall4-front/east/predictions.txt)
+
+**1. The target in one word of the centre column** (PROVED, local; every window checked by
+`claudeCloud_east_local.py`).
+- K118's target, "at arbitrarily late falls site −2 differs from NOR(+1, +2)", is: **the centre is white at two
+  successive ticks, arbitrarily late**. At that white tick sites −1 and +1 have the same colour.
+- The other half, black at two successive ticks, belongs to the west alone: after a black tick the next colour is the
+  complement of site −1.
+- Either half gives no eventual period two. The kit already has that the centre is not eventually constant.
+
+**2. The believed truth, and the form this block tests.** Believed: beside every finite left half, almost every right
+half breaks alternation. This is S28's open hypothesis for the alternating word. In the kit's names: for almost every
+right half R, `Psi R` has infinitely many black cells.
+- Beside a centre that alternates for ever the halves decouple. The east supplies a kick word `u R`. The left half
+  demands one. The centre alternates for ever exactly when the two words are equal.
+- Finite left halves are countable. So the believed truth holds exactly when **no finite left half's demand word is an
+  atom of the law of `u R`** for a fair random R.
+- The kit's `not_finSupp_Psi_of_eventuallyPeriodic` removes every eventually periodic word. So it is enough that every
+  atom is eventually periodic: the only shields are locks.
+- An atom needs right halves whose far cells are never heard at the kicks. So for a random east the target is a
+  hearing statement, wall W4 in its original sense, beside one fixed boundary.
+The reduction is by hand and will be written out in the note. I found no earlier statement of the law of `u R` for a
+random R: the record has its language (the trap, the locks) and S28's range law.
+
+**3. Development, small sizes, reported as such.**
+- Exact law to 12 white ticks. Kick probabilities at successive white ticks: 1/2, 1/8, 1/4, 31/128, 201/512 from a
+  white onset; 1/4, 3/16, 5/16, 77/256, 71/256 from a black onset. A kick at a white tick happens exactly when +1, +2,
+  +3 were all white at the previous white tick.
+- 16,000 random easts to 2,000 or 3,000 white ticks. About 3.3% end with a kick every second white tick (the kit's
+  ether lock), 0.7% in the seven-lock, and the rest show only gaps 3 and 5 after a transient. The 3-gaps are about one
+  gap in six.
+- One far cell flipped. In the trap all 7,339 flips were heard at the kicks, at distances 4 to 512, after about two
+  white ticks per site. In the ether lock none of 160 was heard from distance 32 on; the difference stopped at site
+  15.
+- The seed to 20,000 ticks, to test the program.
+
+**4. Frozen runs** (code hashes in the predictions file).
+- **A, exact.** `kick_law 17`: every east window of 34 cells, both onsets.
+- **B, random easts.** `east_mc 3000`: 200,000 fair easts at each onset, 3,000 white ticks.
+- **C, the seed.** `east_seed 4194304`: at every onset from tick 512, the seed's east run beside an alternating
+  centre: its 5-tick kick word against the fair-east law, alone and given what the seed's west demands; the lock
+  signature; I399's pair returns.
+- **D, hearing.** `east_hear`: 20,000 easts at each of L = 8, 32, 128, 512; the cell at site L flipped after 1,000
+  white ticks.
+
+**5. Predictions.**
+
+| | Prediction | Confidence |
+|---|---|---|
+| A1 | 400 to 800 kick words of 17 white ticks at each onset; none contains 11 or 00000 | 0.90 |
+| A2 | the commonest 17-tick word has probability 0.03 to 0.06; from a white onset it is the seven-lock's rhythm | 0.80 |
+| A3 | the 17-tick word carries 7.4 to 8.4 bits | 0.80 |
+| B1 | ether lock: 3.1 to 3.6% of white-onset easts, 2.2 to 2.7% of black-onset easts | 0.85 |
+| B2 | seven-lock 0.55 to 0.95%; tail 00001 under 0.1%; no other periodic tail above 0.01% | 0.80 |
+| B3 | in the rest, the last gap other than 3 or 5 ends before white tick 1,300 in 99.9% of samples | 0.85 |
+| B4 | 3-gaps are 1/6 of trap gaps within 0.002, and never fewer than four gaps apart | 0.80 |
+| B5 | the 24th gap of a block adds 0.34 to 0.37 bits (0.95: more than 0.25) | 0.80 |
+| B6 | no two non-periodic samples share a kick word; from white tick 1,000 the longest shared stretch is under 800 | 0.85 |
+| C1 | the seed's 5-tick kick words are within 4 standard errors of the fair-east law (0.97: none outside its language) | 0.85 |
+| C2 | given the west's demand, every cell with expected count 50 or more is within 4.5 standard errors | 0.80 |
+| C3 | ether-lock signature at 2.9 to 3.6% of the seed's white onsets and 2.2 to 2.8% of its black onsets, within 0.25 points of run B | 0.80 |
+| C4 | pair returns on 0.247 to 0.253 of ticks, never with a centre change, certifying 0.49 to 0.51 of repeats of each colour | 0.90 |
+| D1 | in the trap, a far flip is heard in at least 99.9% of samples at every L | 0.80 |
+| D2 | in the ether lock, a flip at L = 32, 128 or 512 is never heard | 0.85 |
+| D3 | in the trap the median first hearing is 1.8 L to 2.3 L white ticks | 0.75 |
+
+**6. What would surprise.** A kick word that is not eventually periodic and is shared by many random easts. Far flips
+unheard in the trap. The seed's east departing from the fair-east law, or depending on what its west demands.
+
+Record searched: S28 (abstract, essay, review, strengthening); KIT.md and KIT-INDEX.md (`CQ01`, `u`, `Psi`,
+`Rule30EtherFamilies`, `Rule30SidewaysLocks`, `Rule30GateObserver`, `Rule30UniformEntry`,
+`Rule30LockPrefixCertificates`, the almost-sure modules); WALLS W1, W2, W4; the archived NOW (R3 and K36, M7, M9,
+K50.2, N32); I393, I397–I401, I404–I408 and their notes; PRIOR-ART.md and PORTAL.md for "atom", "random east", "almost
+every right half".

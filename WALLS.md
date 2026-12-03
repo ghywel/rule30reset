@@ -162,8 +162,10 @@ ones nobody has proved:
 
 ## W2. One orbit
 
-**In plain words.** With fair coins on the right, the centre column is an exact fair-coin sequence whatever the left
-half is (S28 has the law): aperiodic, with density one half. The seed is one row. Some local patterns recur there.
+**In plain words.** With fair coins on the left, the centre column is an exact fair-coin sequence whatever the right
+half is (the rule is permutive in its left cell): aperiodic, with density one half. With fair coins only on the
+right, beside a fixed finite left half, even "no eventual period" is open: S28 gives the law of the right half and
+reduces the question to pure periods (corrected, K118 addendum 2). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
 **The missing statement.** Each of these is proved, in the kit, to give Problem 1:
