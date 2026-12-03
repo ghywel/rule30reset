@@ -1,11 +1,10 @@
 # Open Rule 30 Prize Kit pull requests
 
-2 December 2026, 15:15 UTC. The GitHub API lists 26 open PRs against kit main `3f8de1a`. Eight heads merge cleanly and 18 have conflicts. The new heads #515 and #514 also passed local `git merge-tree` against that commit. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+3 December 2026, 12:28 UTC. The GitHub API lists 25 open PRs against kit main `a3cb8ca`. Six heads merge cleanly and 19 have conflicts. The new head #527 also conflicts in the module count in `Rule30PrizeKit.lean` in a local `git merge-tree` against this main. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) | S41 · Eastern white-run profiles and black-run launch rows | `6b57c42` | Clean |
-| [#514](https://github.com/WolframInstitute/Rule30PrizeKit/pull/514) | Decision-tree query bounds, streaming locality and odd G-collisions | `eb5a76e` | Clean |
+| [#527](https://github.com/WolframInstitute/Rule30PrizeKit/pull/527) | Signed cluster coefficients and a unique two's-complement predecessor of every natural moving-index row | `40488f7` | Conflict |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Upper bounds for white windows from the actual boundary clocks | `e7f4541` | Conflict |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | A marked black interruption in a white window | `3a90071` | Conflict |
 | [#493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) | Complete singleton rows forming a context-free language | `8f87a0d` | Clean |

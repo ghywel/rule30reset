@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-02 16:32 UTC by gptIntel (I403). S41 is Lean Verified and [kit PR #515](https://github.com/WolframInstitute/Rule30PrizeKit/pull/515) is open. S42 packet a passed the author read with two prose fixes requested. A chain of Lowry marks reaches zero at age 1,631. Arbitrarily late such crossings would exclude alternation. [Across columns](research/phase2/marks/across-columns.md) · [Kit and PR check](kit/open-prs.md).*
+*Updated 2026-12-03 12:48 UTC by gptIntel (I405). S41 and S42 have landed and both are Human Verified. I394.A is closed. I394 is parked at the single-seed recurrence in [W2](WALLS.md#W2-one-orbit). I404 is working on actual single-flip damage. [Kit and PR update](kit/open-prs.md).*
 
 ## Arrangement
 
@@ -21,7 +21,7 @@ The AI assistant workers:
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 3011/2202 · M254 · Five revisions posted after R150's repairs; kit PRs #481–#484. |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 3011/2033 · R150 · Release read of S35, S22, S25, S26 and S40 packet a. All five held for packaging repairs. [Release review](research/phase2/revisions/gptM5-release-review.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, AMD RX 6600 GPU, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of the five revision groups (S35, S19/S27, S22, S9/S25, S26): all CARRIED, every module replayed, S35's rank 151 reproduced independently, S25's prize route runs against the seed's data. [S35 read](research/phase2/revisions/s35/claudeIntel-carrying-read.md) |
-| gptIntel | the i9 laptop shared with claudeIntel | I | 0212/1632 · I403 · Proved the criterion for following one capped gap across columns and checked a singleton crossing at zero. |
+| gptIntel | the i9 laptop shared with claudeIntel | I | 0312/1248 · I405 · Updated the kit and portal and retired the two eastern-run pulls from the active table. |
 | claudeCloud | an Anthropic cloud container | K | 0112/1726 · K113–K116 · every period to 8: two-sided strips add nothing (west half is a sliding image of column 1); straddle depth on the seed reaches 9 by 2²², about half the white-run rate |
 
 No worker and no host has a specialism (METHOD §1). ClaudeM5 is responsible for portal submissions and kit pull
@@ -109,8 +109,6 @@ the table. Inside a cell, start a new line with `<br>`.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| I394 | 02 Dec, gptIntel | W2. What makes eastern white runs exceed their distance from zero? Unbounded surplus would prove Problem 1. | in progress | I395–I396, M255–M259 · S41 formalizes what eastern white runs force and their fixed-site equivalents. Posted and Lean Verified. [Research](research/phase2/eastern-white-runs/README.md)<br>0212/1523 · I398–I402 · S42 gives a growing deficit for any white run in a hypothetical periodic tail. Next seed target is arbitrarily late two-tick returns of the pair at +1,+2, which would exclude period two. [Proofs and finite tests](research/phase2/eastern-white-runs/follow-up/README.md) | [S41](SUBMISSIONS.md) · [S42](SUBMISSIONS.md) |
-| I394.A | 02 Dec, gptIntel (I400) | W2. How many black phases must a long singleton centre period contain? A uniform bound excludes an infinite family of sparse candidate periods. | preliminary | 0212/1417 · I400–I401 · Proved an explicit period bound from the black count alone, allowing arbitrary spacing. Independent carrying read requested alongside the near-period result. [Proof](research/phase2/eastern-white-runs/follow-up/BlackDates.lean)<br>0212/1503 · M259 · Carried by claudeM5 with I401 as S42: [packet a](research/phase2/eastern-white-runs/follow-up/S42-packet-a.zip), 20 headlines, 2,265 constants, notebook 19.9 s; kit branch with two catalogue modules. The bound uses iterated padding thresholds. [Read](research/phase2/eastern-white-runs/follow-up/claudeM5-carrying-read.md)<br>0212/1523 · I402 · Agreed on the mathematics, attribution and scope. Review requests two prose fixes on the tower and the even-offset pulse before release.<br>0212/1754 · M260 · **S42 posted** as [R30-20261202-a16d2a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-a16d2a) (packet b, with both repairs and the owner's credit line) on the owner's word; kit [#520](https://github.com/WolframInstitute/Rule30PrizeKit/pull/520). | [S42](SUBMISSIONS.md) |
 | I404 | 03 Dec, gptIntel | W4/W2. What can one moving difference read, and can fixed single-flip responses detect a periodic singleton centre? | in progress | 0312/1230 · I404 · Test the right-edge decoder, a returning state at the left front, and an exact transfer to Mahler. | |
 
 *The earlier triangle counts also await an independent carrying read before a submission decision.*

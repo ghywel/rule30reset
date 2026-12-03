@@ -1,14 +1,14 @@
-<!-- kit-commit: 3f8de1a 2026-12-02 -->
+<!-- kit-commit: a3cb8ca 2026-12-03 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `3f8de1a` (main, 2026-12-02),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a3cb8ca` (main, 2026-12-03),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 497 modules under `lean/Ruliology/` (106 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:26 UTC on 2 December the portal held 512 entries (510 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 525 modules under `lean/Ruliology/` (112 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:25 UTC on 3 December the portal held 524 entries (522 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -74,8 +74,9 @@ graph TD
   UBE --> P1["Problem 1"]
   RICH["Left richness: under every T and P some width 2n shows more than T + P·2^(n+1) different left words"] --> P1
   CENSUS["Disjoint terminal pairs at mean density ≥ 1/7 at unbounded widths"] --> ENT["Positive centre-word entropy"] --> P1
+  EIGHT["Disjoint terminal pairs at mean density ≥ 1/8 at unbounded widths"] --> P1
   SIX["Mortality in the sixteen-suffix band test at arbitrarily large widths of both parities"] <--> Q01
-  EAST["Eastern white runs whose length minus their distance from zero is unbounded"] --> P1
+  EAST["Unbounded eastern white-run surplus ⇔ unbounded constant runs at any fixed site"] --> P1
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
@@ -134,8 +135,7 @@ and no odd eventual period. The finite left half is necessary (`Rule30EtherWallW
 (`Rule30MarkedGaps`); matches of every length by centre-driven restarts (`Rule30RestartVisibility`); horizontal words of width w beyond A(39/32)^w
 for every A (`Rule30HorizontalDiversityBounds`), which follows from mean disjoint-pair density at least 1/7
 at unbounded terminal widths (`Rule30TerminalHearing`). This last hypothesis forces exponential centre-word growth at every length
-(`Rule30PhaseCensus`). A separate sufficient condition allows an eastern site j to vary. White runs of lengths L with L−j unbounded
-would give at least n+1 length-n centre words for every n (`Rule30RunReadoutFactors`). Occurrence on the seed is open.
+(`Rule30PhaseCensus`). A seven-cell channel with eight lookahead bits gives a 24(63/53)^w cap and makes density 1/8 sufficient for Problem 1 (`Rule30SevenCellChannel`). Unbounded eastern white-run surplus L−j is equivalent to unbounded constant runs at any fixed site. On the singleton it would make every column aperiodic (`Rule30EasternRuns`). Occurrence on the seed is open.
 The `Rule30FastBand` equivalence tests Q01 on candidate bands with sixteen inner suffixes at arbitrarily large widths of each parity.
 
 **Inverse ticks at the wall** (`Rule30EveryKStatement`, `Rule30EveryKCascade`, `Rule30EveryKInverse`). CAP ⇒ for
@@ -172,6 +172,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 ## 4. Barriers: what cannot work
 
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
+- **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
 
 - **Structure alone is not enough.** Rules 90, 150 and 210 satisfy every structural fact the arguments use, yet their
   centre columns are eventually constant (`Rule30Realization`). Rules 90 and 150 beside a wall have exact, sharp Q01
@@ -207,7 +208,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
-  A singleton centre period with just three white phases has length at most 97 (`Rule30SparseWhitePeriods`).
+  A singleton centre period with just three white phases has length at most 97 (`Rule30SparseWhitePeriods`). Any period is bounded solely by its black-phase count, at arbitrary spacing (`Rule30BlackPhasePeriods`). An eastern white run of length L at site j in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
 - **Nonperiodic run classes.** Eastern readings at white ticks obey explicit laws for isolated pulses with ≥10 whites,
   long-black runs, and several mixed classes (`Rule30SparsePulseWall`, `Rule30WhiteEighteenWall`, `Rule30StripeWall`).
   Endpoint rotation orders of ≥10-white pulse gaps are excluded at every finite-left site. Aperiodic orders are covered too
@@ -240,6 +241,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   cyclically, and exactly ten of the 512 three-gap words from 9 to 16 force every driven right half into
   AIOvernight's set G (`Rule30RequiredGapFactor`, `Rule30ThreeGapCapture`); long black runs
   (`Rule30BlackRuns`, `Rule30ParametricStripCertificates`); 30 certified words (`Rule30StripCertificateTable`).
+  A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
   In every column of every configuration with a leftmost black cell, his windows and sharp two-run cutoffs, chosen at
@@ -285,9 +287,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   their old-clock translates suffice within six, stopping at the next permanently white wheel (`Rule30ClockPhasePairs`).
 - **Right diagonals.** Diagonal j has period 2^B(j) with B(j) = j/2 + O(log* j) (`Rule30RecordCharge`,
   `Rule30RightPeriods`).
-- **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`);
-  the j-th black centre time is at most 20·(8/5)^j − 20, so the first N cells hold about log_(8/5)(N/20) black ones or
-  more (`Rule30BlackTimeGrowth`).
+- **Damage on a checkerboard.** A checkerboard left half through site −1 forces sites below 2⌊t/9⌋ to agree with the same checkerboard at age t, for every right half (`Rule30MultiStrainHealing`). A rightmost checkerboard defect advances exactly one site per tick (`Rule30CheckerboardDynamics`).
+- **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`). The first N singleton centre ticks contain at least j+1 of each colour when N≥5 and 20·8^j≤5^j(N+19) (`Rule30WhiteCountGrowth`).
 - **Counts at one site.** With C the black ticks at a site and A those with a white right neighbour, a bound
   αC + βA ≤ γn + K holds on every interval of every history exactly when it holds without K at five periodic corners,
   (C/n, A/n) = (0,0), (1/3,0), (3/4,1/4), (9/10,2/5), (1,1) (`Rule30DensityPolygon`). From any right half, one history
@@ -302,7 +303,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   aperiodic (`Rule30SourceArrivals`). If a column is eventually black exactly on odd ticks and the initial row has a
   leftmost black cell at or to its left, its even-time right neighbour excludes every phase of the golden half-circle
   word (`Rule30GoldenHalfCircle.no_eventual_golden_neighbour`).
-- **Algebra.** The centre after t ≥ 2 steps has degree exactly 2t − 1 over GF(2) (`equivalents/AlgebraicDegree`).
+- **Algebra.** On varying initial rows the centre after t ≥ 2 steps has degree exactly 2t − 1 over GF(2), and an adaptive decision tree requires at least 2t queries in the worst case (`Rule30AlgebraicDegree`).
 
 In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the value of the cell two places left two ticks later. This gives exact spatial counts for the temporal triples 110 and 111.
 
@@ -313,6 +314,7 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   falls cofinally at each of two distinct residues modulo m. A four-row strip loop shows why checking lag two alone fails for modulus two (`Rule30FallResidues`). With any lag allowed, every 27 consecutive singleton columns
   contain two with falls arbitrarily late on both parities, and every 23 contain one (`Rule30FallParityBands`).
   For any leftmost-black start one site in every five reads every temporal doublet cofinally (`Rule30TemporalPairs`).
+  Among any four adjacent horizontal 11 bond streams on the singleton, one is aperiodic. Each records the falls of its right endpoint (`Rule30FourBondAperiodicity`).
 - **Horizontal vocabulary.** In the singleton, the words on sites 0 through −w satisfy H(w) ≥ w + ⌊6w/59⌋ + 1 at
   every width. Proportional width bands give limsup H(w)/w ≥ 117/100, and every fixed extension of the initial age
   segment is pairwise distinct for sufficiently large widths (`Rule30HorizontalVocabulary`).
