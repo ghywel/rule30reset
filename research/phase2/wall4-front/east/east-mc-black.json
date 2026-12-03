@@ -1,0 +1,290 @@
+{
+ "S": 3000,
+ "samples": 200000,
+ "signature_60_150": {
+  "period2": 5087,
+  "period5": 1635,
+  "period7": 11169,
+  "period18": 13658,
+  "none": 168451
+ },
+ "fates": {
+  "not periodic": 193561,
+  "period 2": 5099,
+  "period 7": 1331,
+  "period 5": 9
+ },
+ "tail_words": {
+  "01": 5099,
+  "0000101": 1331,
+  "00001": 9
+ },
+ "periodic_from": {
+  "01": {
+   "median": 3,
+   "max": 84,
+   "n": 5099
+  },
+  "0000101": {
+   "median": 1,
+   "max": 168,
+   "n": 1331
+  },
+  "00001": {
+   "median": 0,
+   "max": 4,
+   "n": 9
+  }
+ },
+ "not_periodic": {
+  "n": 193561,
+  "last_gap_not_3_or_5_ends_by": {
+   "0.5": 5,
+   "0.9": 46,
+   "0.99": 454,
+   "0.999": 894,
+   "1.0": 2077
+  },
+  "still_outside_trap_at_end": 0,
+  "gaps_in_trap": {
+   "3": 18621485,
+   "5": 93001699
+  },
+  "trap_gaps": 111623184
+ },
+ "blocks": [
+  {
+   "k": 1,
+   "words": 2,
+   "H": 0.65039,
+   "increment": 0.65039,
+   "top": "5",
+   "top_share": 0.8331754718625478,
+   "min_entropy_per_gap": 0.26331
+  },
+  {
+   "k": 2,
+   "words": 4,
+   "H": 1.25288,
+   "increment": 0.60249,
+   "top": "55",
+   "top_share": 0.6664539913232947,
+   "min_entropy_per_gap": 0.29271
+  },
+  {
+   "k": 3,
+   "words": 8,
+   "H": 1.80712,
+   "increment": 0.55424,
+   "top": "555",
+   "top_share": 0.5018870588928256,
+   "min_entropy_per_gap": 0.33152
+  },
+  {
+   "k": 4,
+   "words": 16,
+   "H": 2.28141,
+   "increment": 0.47429,
+   "top": "5555",
+   "top_share": 0.3373553338824744,
+   "min_entropy_per_gap": 0.39191
+  },
+  {
+   "k": 5,
+   "words": 28,
+   "H": 2.68938,
+   "increment": 0.40796,
+   "top": "55555",
+   "top_share": 0.2745577720454521,
+   "min_entropy_per_gap": 0.37296
+  },
+  {
+   "k": 6,
+   "words": 42,
+   "H": 3.08776,
+   "increment": 0.39839,
+   "top": "555555",
+   "top_share": 0.21455359165142798,
+   "min_entropy_per_gap": 0.3701
+  },
+  {
+   "k": 7,
+   "words": 59,
+   "H": 3.48253,
+   "increment": 0.39477,
+   "top": "5555555",
+   "top_share": 0.17327216178897217,
+   "min_entropy_per_gap": 0.36127
+  },
+  {
+   "k": 8,
+   "words": 82,
+   "H": 3.87025,
+   "increment": 0.38772,
+   "top": "55555555",
+   "top_share": 0.13371849162356853,
+   "min_entropy_per_gap": 0.36284
+  },
+  {
+   "k": 9,
+   "words": 117,
+   "H": 4.25724,
+   "increment": 0.38699,
+   "top": "555555555",
+   "top_share": 0.10287305267688407,
+   "min_entropy_per_gap": 0.36456
+  },
+  {
+   "k": 10,
+   "words": 160,
+   "H": 4.63802,
+   "increment": 0.38077,
+   "top": "5553555355",
+   "top_share": 0.09840817534329255,
+   "min_entropy_per_gap": 0.33451
+  },
+  {
+   "k": 11,
+   "words": 220,
+   "H": 5.01704,
+   "increment": 0.37902,
+   "top": "55535553555",
+   "top_share": 0.09839380712349423,
+   "min_entropy_per_gap": 0.30412
+  },
+  {
+   "k": 12,
+   "words": 301,
+   "H": 5.39512,
+   "increment": 0.37809,
+   "top": "555355535553",
+   "top_share": 0.057736691046294926,
+   "min_entropy_per_gap": 0.34286
+  },
+  {
+   "k": 13,
+   "words": 415,
+   "H": 5.77222,
+   "increment": 0.37709,
+   "top": "5553555355535",
+   "top_share": 0.057729404449306396,
+   "min_entropy_per_gap": 0.3165
+  },
+  {
+   "k": 14,
+   "words": 563,
+   "H": 6.14819,
+   "increment": 0.37597,
+   "top": "55535553555355",
+   "top_share": 0.05643650867111592,
+   "min_entropy_per_gap": 0.29623
+  },
+  {
+   "k": 15,
+   "words": 757,
+   "H": 6.52297,
+   "increment": 0.37478,
+   "top": "555355535553555",
+   "top_share": 0.05642855654124247,
+   "min_entropy_per_gap": 0.2765
+  },
+  {
+   "k": 16,
+   "words": 1012,
+   "H": 6.89324,
+   "increment": 0.37028,
+   "top": "3555355535553555",
+   "top_share": 0.03305387817739017,
+   "min_entropy_per_gap": 0.30744
+  },
+  {
+   "k": 17,
+   "words": 1359,
+   "H": 7.26268,
+   "increment": 0.36944,
+   "top": "53555355535553555",
+   "top_share": 0.03304646007718246,
+   "min_entropy_per_gap": 0.28937
+  },
+  {
+   "k": 18,
+   "words": 1808,
+   "H": 7.63074,
+   "increment": 0.36806,
+   "top": "555355535553555355",
+   "top_share": 0.03232775250105354,
+   "min_entropy_per_gap": 0.27506
+  },
+  {
+   "k": 19,
+   "words": 2393,
+   "H": 7.99798,
+   "increment": 0.36723,
+   "top": "5553555355535553555",
+   "top_share": 0.03232278105254191,
+   "min_entropy_per_gap": 0.26059
+  },
+  {
+   "k": 20,
+   "words": 3145,
+   "H": 8.36412,
+   "increment": 0.36614,
+   "top": "35553555355535553555",
+   "top_share": 0.01883254539731962,
+   "min_entropy_per_gap": 0.28653
+  },
+  {
+   "k": 21,
+   "words": 4135,
+   "H": 8.72971,
+   "increment": 0.36559,
+   "top": "535553555355535553555",
+   "top_share": 0.018828501353348882,
+   "min_entropy_per_gap": 0.2729
+  },
+  {
+   "k": 22,
+   "words": 5426,
+   "H": 9.09441,
+   "increment": 0.36469,
+   "top": "5553555355535553555355",
+   "top_share": 0.018442612986732426,
+   "min_entropy_per_gap": 0.26186
+  },
+  {
+   "k": 23,
+   "words": 7125,
+   "H": 9.45856,
+   "increment": 0.36416,
+   "top": "55535553555355535553555",
+   "top_share": 0.018439667614841736,
+   "min_entropy_per_gap": 0.25048
+  },
+  {
+   "k": 24,
+   "words": 9308,
+   "H": 9.82204,
+   "increment": 0.36347,
+   "top": "355535553555355535553555",
+   "top_share": 0.01082350597264952,
+   "min_entropy_per_gap": 0.27207
+  }
+ ],
+ "shared": {
+  "longest_shared_prefix_white_ticks": [
+   1404,
+   1419,
+   1428,
+   1502,
+   1514
+  ],
+  "identical_pairs": 0,
+  "longest_shared_from_tick_1000": [
+   514,
+   536,
+   537,
+   572,
+   699
+  ]
+ }
+}

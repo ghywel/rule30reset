@@ -1,0 +1,785 @@
+[
+ {
+  "onset": "white",
+  "M": 17,
+  "by_length": [
+   {
+    "m": 1,
+    "words": 2,
+    "entropy_bits": 1.0,
+    "top_word": "0",
+    "top_prob": "1/2",
+    "top_prob_float": 0.5,
+    "kick_prob": "1/2",
+    "kick_prob_float": 0.5,
+    "cond_kick_min": [
+     "1/2",
+     ""
+    ],
+    "cond_kick_max": [
+     "1/2",
+     ""
+    ],
+    "forced_histories": 0,
+    "histories": 1
+   },
+   {
+    "m": 2,
+    "words": 3,
+    "entropy_bits": 1.405639,
+    "top_word": "10",
+    "top_prob": "1/2",
+    "top_prob_float": 0.5,
+    "kick_prob": "1/8",
+    "kick_prob_float": 0.125,
+    "cond_kick_min": [
+     "1/4",
+     "0"
+    ],
+    "cond_kick_max": [
+     "1/4",
+     "0"
+    ],
+    "forced_histories": 0,
+    "histories": 1
+   },
+   {
+    "m": 3,
+    "words": 5,
+    "entropy_bits": 2.121196,
+    "top_word": "100",
+    "top_prob": "13/32",
+    "top_prob_float": 0.40625,
+    "kick_prob": "1/4",
+    "kick_prob_float": 0.25,
+    "cond_kick_min": [
+     "3/16",
+     "10"
+    ],
+    "cond_kick_max": [
+     "5/12",
+     "00"
+    ],
+    "forced_histories": 0,
+    "histories": 2
+   },
+   {
+    "m": 4,
+    "words": 8,
+    "entropy_bits": 2.740352,
+    "top_word": "1000",
+    "top_prob": "5/16",
+    "top_prob_float": 0.3125,
+    "kick_prob": "31/128",
+    "kick_prob_float": 0.2421875,
+    "cond_kick_min": [
+     "3/16",
+     "010"
+    ],
+    "cond_kick_max": [
+     "4/7",
+     "000"
+    ],
+    "forced_histories": 0,
+    "histories": 3
+   },
+   {
+    "m": 5,
+    "words": 12,
+    "entropy_bits": 3.281039,
+    "top_word": "10001",
+    "top_prob": "7/32",
+    "top_prob_float": 0.21875,
+    "kick_prob": "201/512",
+    "kick_prob_float": 0.392578125,
+    "cond_kick_min": [
+     "13/80",
+     "0010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "0000"
+    ],
+    "forced_histories": 1,
+    "histories": 5
+   },
+   {
+    "m": 6,
+    "words": 17,
+    "entropy_bits": 3.678459,
+    "top_word": "100010",
+    "top_prob": "7/32",
+    "top_prob_float": 0.21875,
+    "kick_prob": "493/2048",
+    "kick_prob_float": 0.24072265625,
+    "cond_kick_min": [
+     "0",
+     "10100"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10000"
+    ],
+    "forced_histories": 2,
+    "histories": 7
+   },
+   {
+    "m": 7,
+    "words": 25,
+    "entropy_bits": 4.30196,
+    "top_word": "1000100",
+    "top_prob": "1059/8192",
+    "top_prob_float": 0.1292724609375,
+    "kick_prob": "593/2048",
+    "kick_prob_float": 0.28955078125,
+    "cond_kick_min": [
+     "0",
+     "010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "010000"
+    ],
+    "forced_histories": 3,
+    "histories": 11
+   },
+   {
+    "m": 8,
+    "words": 36,
+    "entropy_bits": 4.756708,
+    "top_word": "10001000",
+    "top_prob": "217/2048",
+    "top_prob_float": 0.10595703125,
+    "kick_prob": "9565/32768",
+    "kick_prob_float": 0.291900634765625,
+    "cond_kick_min": [
+     "0",
+     "0010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010000"
+    ],
+    "forced_histories": 5,
+    "histories": 16
+   },
+   {
+    "m": 9,
+    "words": 50,
+    "entropy_bits": 5.174038,
+    "top_word": "001000010",
+    "top_prob": "5/64",
+    "top_prob_float": 0.078125,
+    "kick_prob": "8381/32768",
+    "kick_prob_float": 0.255767822265625,
+    "cond_kick_min": [
+     "0",
+     "00010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10010000"
+    ],
+    "forced_histories": 9,
+    "histories": 23
+   },
+   {
+    "m": 10,
+    "words": 68,
+    "entropy_bits": 5.540812,
+    "top_word": "1000101000",
+    "top_prob": "311/4096",
+    "top_prob_float": 0.075927734375,
+    "kick_prob": "154577/524288",
+    "kick_prob_float": 0.2948322296142578,
+    "cond_kick_min": [
+     "0",
+     "000010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "101010000"
+    ],
+    "forced_histories": 15,
+    "histories": 33
+   },
+   {
+    "m": 11,
+    "words": 91,
+    "entropy_bits": 5.921441,
+    "top_word": "10001010000",
+    "top_prob": "517/8192",
+    "top_prob_float": 0.0631103515625,
+    "kick_prob": "138191/524288",
+    "kick_prob_float": 0.2635784149169922,
+    "cond_kick_min": [
+     "0",
+     "0001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010101000"
+    ],
+    "forced_histories": 21,
+    "histories": 44
+   },
+   {
+    "m": 12,
+    "words": 119,
+    "entropy_bits": 6.252812,
+    "top_word": "100010100001",
+    "top_prob": "517/8192",
+    "top_prob_float": 0.0631103515625,
+    "kick_prob": "2400725/8388608",
+    "kick_prob_float": 0.2861887216567993,
+    "cond_kick_min": [
+     "0",
+     "00001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10100010000"
+    ],
+    "forced_histories": 33,
+    "histories": 61
+   },
+   {
+    "m": 13,
+    "words": 156,
+    "entropy_bits": 6.551346,
+    "top_word": "1000101000010",
+    "top_prob": "517/8192",
+    "top_prob_float": 0.0631103515625,
+    "kick_prob": "9263799/33554432",
+    "kick_prob_float": 0.27608272433280945,
+    "cond_kick_min": [
+     "0",
+     "000010010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "101010101000"
+    ],
+    "forced_histories": 43,
+    "histories": 80
+   },
+   {
+    "m": 14,
+    "words": 199,
+    "entropy_bits": 6.849562,
+    "top_word": "00100001000010",
+    "top_prob": "23495/524288",
+    "top_prob_float": 0.04481315612792969,
+    "kick_prob": "38320207/134217728",
+    "kick_prob_float": 0.28550779074430466,
+    "cond_kick_min": [
+     "0",
+     "0000100001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010100010000"
+    ],
+    "forced_histories": 63,
+    "histories": 106
+   },
+   {
+    "m": 15,
+    "words": 251,
+    "entropy_bits": 7.099657,
+    "top_word": "001000010000100",
+    "top_prob": "21459/524288",
+    "top_prob_float": 0.04092979431152344,
+    "kick_prob": "9631361/33554432",
+    "kick_prob_float": 0.2870369255542755,
+    "cond_kick_min": [
+     "0",
+     "00001000010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10101010101000"
+    ],
+    "forced_histories": 85,
+    "histories": 137
+   },
+   {
+    "m": 16,
+    "words": 316,
+    "entropy_bits": 7.350207,
+    "top_word": "0010000100001000",
+    "top_prob": "37373/1048576",
+    "top_prob_float": 0.03564167022705078,
+    "kick_prob": "1033053/4194304",
+    "kick_prob_float": 0.24629902839660645,
+    "cond_kick_min": [
+     "0",
+     "000010001000010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "101010100010000"
+    ],
+    "forced_histories": 108,
+    "histories": 173
+   },
+   {
+    "m": 17,
+    "words": 393,
+    "entropy_bits": 7.571969,
+    "top_word": "00100001000010000",
+    "top_prob": "37373/1048576",
+    "top_prob_float": 0.03564167022705078,
+    "kick_prob": "7946439/33554432",
+    "kick_prob_float": 0.23682233691215515,
+    "cond_kick_min": [
+     "0",
+     "0000100001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010101010101000"
+    ],
+    "forced_histories": 141,
+    "histories": 218
+   }
+  ],
+  "factor_language_size": [
+   2,
+   3,
+   5,
+   8,
+   12,
+   17,
+   25,
+   36,
+   50,
+   68,
+   91,
+   119,
+   156,
+   199,
+   251,
+   316,
+   393
+  ],
+  "minimal_forbidden_factors": [
+   "11",
+   "00000",
+   "101001",
+   "0100101",
+   "010010001",
+   "0101000101",
+   "0101010000",
+   "01010001001",
+   "10010001001",
+   "010010000101",
+   "010100010001",
+   "100100010000",
+   "0001000010001",
+   "1001000010001",
+   "00100010000101",
+   "01000010001001",
+   "10101000010000",
+   "001000100001001",
+   "010000100010000",
+   "0101000010000101",
+   "1000100001010001",
+   "00100010001010100"
+  ]
+ },
+ {
+  "onset": "black",
+  "M": 17,
+  "by_length": [
+   {
+    "m": 1,
+    "words": 2,
+    "entropy_bits": 0.811278,
+    "top_word": "0",
+    "top_prob": "3/4",
+    "top_prob_float": 0.75,
+    "kick_prob": "1/4",
+    "kick_prob_float": 0.25,
+    "cond_kick_min": [
+     "1/4",
+     ""
+    ],
+    "cond_kick_max": [
+     "1/4",
+     ""
+    ],
+    "forced_histories": 0,
+    "histories": 1
+   },
+   {
+    "m": 2,
+    "words": 3,
+    "entropy_bits": 1.419737,
+    "top_word": "00",
+    "top_prob": "9/16",
+    "top_prob_float": 0.5625,
+    "kick_prob": "3/16",
+    "kick_prob_float": 0.1875,
+    "cond_kick_min": [
+     "1/4",
+     "0"
+    ],
+    "cond_kick_max": [
+     "1/4",
+     "0"
+    ],
+    "forced_histories": 0,
+    "histories": 1
+   },
+   {
+    "m": 3,
+    "words": 5,
+    "entropy_bits": 2.155037,
+    "top_word": "000",
+    "top_prob": "19/64",
+    "top_prob_float": 0.296875,
+    "kick_prob": "5/16",
+    "kick_prob_float": 0.3125,
+    "cond_kick_min": [
+     "3/16",
+     "10"
+    ],
+    "cond_kick_max": [
+     "17/36",
+     "00"
+    ],
+    "forced_histories": 0,
+    "histories": 2
+   },
+   {
+    "m": 4,
+    "words": 8,
+    "entropy_bits": 2.762696,
+    "top_word": "0010",
+    "top_prob": "17/64",
+    "top_prob_float": 0.265625,
+    "kick_prob": "77/256",
+    "kick_prob_float": 0.30078125,
+    "cond_kick_min": [
+     "3/16",
+     "010"
+    ],
+    "cond_kick_max": [
+     "12/19",
+     "000"
+    ],
+    "forced_histories": 0,
+    "histories": 3
+   },
+   {
+    "m": 5,
+    "words": 12,
+    "entropy_bits": 3.210444,
+    "top_word": "00100",
+    "top_prob": "55/256",
+    "top_prob_float": 0.21484375,
+    "kick_prob": "71/256",
+    "kick_prob_float": 0.27734375,
+    "cond_kick_min": [
+     "7/39",
+     "0100"
+    ],
+    "cond_kick_max": [
+     "1",
+     "0000"
+    ],
+    "forced_histories": 1,
+    "histories": 5
+   },
+   {
+    "m": 6,
+    "words": 17,
+    "entropy_bits": 3.761441,
+    "top_word": "001000",
+    "top_prob": "165/1024",
+    "top_prob_float": 0.1611328125,
+    "kick_prob": "131/512",
+    "kick_prob_float": 0.255859375,
+    "cond_kick_min": [
+     "0",
+     "10100"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10000"
+    ],
+    "forced_histories": 2,
+    "histories": 7
+   },
+   {
+    "m": 7,
+    "words": 25,
+    "entropy_bits": 4.31516,
+    "top_word": "0010000",
+    "top_prob": "121/1024",
+    "top_prob_float": 0.1181640625,
+    "kick_prob": "4725/16384",
+    "kick_prob_float": 0.28839111328125,
+    "cond_kick_min": [
+     "0",
+     "010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "010000"
+    ],
+    "forced_histories": 3,
+    "histories": 11
+   },
+   {
+    "m": 8,
+    "words": 36,
+    "entropy_bits": 4.721083,
+    "top_word": "00100001",
+    "top_prob": "121/1024",
+    "top_prob_float": 0.1181640625,
+    "kick_prob": "19399/65536",
+    "kick_prob_float": 0.2960052490234375,
+    "cond_kick_min": [
+     "0",
+     "0010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010000"
+    ],
+    "forced_histories": 5,
+    "histories": 16
+   },
+   {
+    "m": 9,
+    "words": 49,
+    "entropy_bits": 5.099391,
+    "top_word": "001000010",
+    "top_prob": "121/1024",
+    "top_prob_float": 0.1181640625,
+    "kick_prob": "1059/4096",
+    "kick_prob_float": 0.258544921875,
+    "cond_kick_min": [
+     "0",
+     "00010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10101000"
+    ],
+    "forced_histories": 10,
+    "histories": 23
+   },
+   {
+    "m": 10,
+    "words": 65,
+    "entropy_bits": 5.489341,
+    "top_word": "0010000100",
+    "top_prob": "1643/16384",
+    "top_prob_float": 0.10028076171875,
+    "kick_prob": "36317/131072",
+    "kick_prob_float": 0.27707672119140625,
+    "cond_kick_min": [
+     "0",
+     "000010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "100101000"
+    ],
+    "forced_histories": 16,
+    "histories": 32
+   },
+   {
+    "m": 11,
+    "words": 88,
+    "entropy_bits": 5.846005,
+    "top_word": "00100001000",
+    "top_prob": "19387/262144",
+    "top_prob_float": 0.07395553588867188,
+    "kick_prob": "17529/65536",
+    "kick_prob_float": 0.2674713134765625,
+    "cond_kick_min": [
+     "0",
+     "0001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010101000"
+    ],
+    "forced_histories": 20,
+    "histories": 43
+   },
+   {
+    "m": 12,
+    "words": 115,
+    "entropy_bits": 6.162251,
+    "top_word": "001000010000",
+    "top_prob": "18747/262144",
+    "top_prob_float": 0.07151412963867188,
+    "kick_prob": "1122017/4194304",
+    "kick_prob_float": 0.26750969886779785,
+    "cond_kick_min": [
+     "0",
+     "00001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10100010000"
+    ],
+    "forced_histories": 32,
+    "histories": 59
+   },
+   {
+    "m": 13,
+    "words": 148,
+    "entropy_bits": 6.449695,
+    "top_word": "0010000100001",
+    "top_prob": "18747/262144",
+    "top_prob_float": 0.07151412963867188,
+    "kick_prob": "2458381/8388608",
+    "kick_prob_float": 0.29306185245513916,
+    "cond_kick_min": [
+     "0",
+     "000010010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "101010101000"
+    ],
+    "forced_histories": 44,
+    "histories": 77
+   },
+   {
+    "m": 14,
+    "words": 188,
+    "entropy_bits": 6.717144,
+    "top_word": "00100001000010",
+    "top_prob": "18747/262144",
+    "top_prob_float": 0.07151412963867188,
+    "kick_prob": "18916547/67108864",
+    "kick_prob_float": 0.2818785160779953,
+    "cond_kick_min": [
+     "0",
+     "0000100001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010100010000"
+    ],
+    "forced_histories": 62,
+    "histories": 102
+   },
+   {
+    "m": 15,
+    "words": 237,
+    "entropy_bits": 6.94894,
+    "top_word": "001000010000100",
+    "top_prob": "4335/65536",
+    "top_prob_float": 0.0661468505859375,
+    "kick_prob": "16908567/67108864",
+    "kick_prob_float": 0.2519572824239731,
+    "cond_kick_min": [
+     "0",
+     "00001000010010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "10101010101000"
+    ],
+    "forced_histories": 80,
+    "histories": 129
+   },
+   {
+    "m": 16,
+    "words": 296,
+    "entropy_bits": 7.198008,
+    "top_word": "0010000100001000",
+    "top_prob": "122011/2097152",
+    "top_prob_float": 0.058179378509521484,
+    "kick_prob": "15839255/67108864",
+    "kick_prob_float": 0.23602329194545746,
+    "cond_kick_min": [
+     "0",
+     "000010001000010"
+    ],
+    "cond_kick_max": [
+     "1",
+     "101010100010000"
+    ],
+    "forced_histories": 104,
+    "histories": 163
+   },
+   {
+    "m": 17,
+    "words": 365,
+    "entropy_bits": 7.419337,
+    "top_word": "00100001000010000",
+    "top_prob": "122011/2097152",
+    "top_prob_float": 0.058179378509521484,
+    "kick_prob": "67770839/268435456",
+    "kick_prob_float": 0.2524660490453243,
+    "cond_kick_min": [
+     "0",
+     "0000100001001000"
+    ],
+    "cond_kick_max": [
+     "1",
+     "1010101010101000"
+    ],
+    "forced_histories": 136,
+    "histories": 205
+   }
+  ],
+  "factor_language_size": [
+   2,
+   3,
+   5,
+   8,
+   12,
+   17,
+   25,
+   36,
+   49,
+   65,
+   88,
+   115,
+   148,
+   188,
+   237,
+   296,
+   365
+  ],
+  "minimal_forbidden_factors": [
+   "11",
+   "00000",
+   "101001",
+   "0100101",
+   "010010001",
+   "101010000",
+   "0101000101",
+   "1001010000",
+   "1010001001",
+   "10010001001",
+   "010010000101",
+   "010100010001",
+   "100100010000",
+   "0001000010001",
+   "1000010001001",
+   "1001000010001",
+   "00100010000101",
+   "10000100010000",
+   "001000100001001",
+   "101000101010100",
+   "0101000010000101",
+   "1000100001010001",
+   "00100010001010100",
+   "10000101000010001",
+   "10001000100010101",
+   "10100010001010100",
+   "10100010101010100"
+  ]
+ }
+]

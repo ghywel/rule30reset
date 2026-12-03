@@ -1,0 +1,166 @@
+[
+ {
+  "L": 8,
+  "class": "E",
+  "samples": 607,
+  "heard": 415,
+  "share": 0.6836902800658978,
+  "first_heard_median": 11,
+  "first_heard_90": 28,
+  "first_heard_99": 32,
+  "first_heard_max": 40,
+  "unheard_least_site": {
+   "7": 192
+  }
+ },
+ {
+  "L": 8,
+  "class": "O",
+  "samples": 205,
+  "heard": 205,
+  "share": 1.0,
+  "first_heard_median": 8,
+  "first_heard_90": 12,
+  "first_heard_99": 35,
+  "first_heard_max": 59,
+  "unheard_least_site": {}
+ },
+ {
+  "L": 8,
+  "class": "T",
+  "samples": 19188,
+  "heard": 19188,
+  "share": 1.0,
+  "first_heard_median": 13,
+  "first_heard_90": 31,
+  "first_heard_99": 70,
+  "first_heard_max": 178,
+  "unheard_least_site": {}
+ },
+ {
+  "L": 32,
+  "class": "E",
+  "samples": 607,
+  "heard": 0,
+  "share": 0.0,
+  "first_heard_median": null,
+  "first_heard_90": null,
+  "first_heard_99": null,
+  "first_heard_max": null,
+  "unheard_least_site": {
+   "15": 596,
+   "22": 10,
+   "29": 1
+  }
+ },
+ {
+  "L": 32,
+  "class": "O",
+  "samples": 205,
+  "heard": 47,
+  "share": 0.22926829268292684,
+  "first_heard_median": 65,
+  "first_heard_90": 126,
+  "first_heard_99": 490,
+  "first_heard_max": 490,
+  "unheard_least_site": {
+   "26": 158
+  }
+ },
+ {
+  "L": 32,
+  "class": "T",
+  "samples": 19188,
+  "heard": 19188,
+  "share": 1.0,
+  "first_heard_median": 63,
+  "first_heard_90": 103,
+  "first_heard_99": 152,
+  "first_heard_max": 263,
+  "unheard_least_site": {}
+ },
+ {
+  "L": 128,
+  "class": "E",
+  "samples": 607,
+  "heard": 0,
+  "share": 0.0,
+  "first_heard_median": null,
+  "first_heard_90": null,
+  "first_heard_99": null,
+  "first_heard_max": null,
+  "unheard_least_site": {
+   "15": 596,
+   "22": 10,
+   "29": 1
+  }
+ },
+ {
+  "L": 128,
+  "class": "O",
+  "samples": 205,
+  "heard": 47,
+  "share": 0.22926829268292684,
+  "first_heard_median": 265,
+  "first_heard_90": 343,
+  "first_heard_99": 419,
+  "first_heard_max": 419,
+  "unheard_least_site": {
+   "26": 158
+  }
+ },
+ {
+  "L": 128,
+  "class": "T",
+  "samples": 19188,
+  "heard": 19188,
+  "share": 1.0,
+  "first_heard_median": 261,
+  "first_heard_90": 328,
+  "first_heard_99": 398,
+  "first_heard_max": 524,
+  "unheard_least_site": {}
+ },
+ {
+  "L": 512,
+  "class": "E",
+  "samples": 607,
+  "heard": 0,
+  "share": 0.0,
+  "first_heard_median": null,
+  "first_heard_90": null,
+  "first_heard_99": null,
+  "first_heard_max": null,
+  "unheard_least_site": {
+   "15": 596,
+   "22": 10,
+   "29": 1
+  }
+ },
+ {
+  "L": 512,
+  "class": "O",
+  "samples": 205,
+  "heard": 47,
+  "share": 0.22926829268292684,
+  "first_heard_median": 1066,
+  "first_heard_90": 1153,
+  "first_heard_99": 1261,
+  "first_heard_max": 1261,
+  "unheard_least_site": {
+   "26": 158
+  }
+ },
+ {
+  "L": 512,
+  "class": "T",
+  "samples": 19188,
+  "heard": 19188,
+  "share": 1.0,
+  "first_heard_median": 1051,
+  "first_heard_90": 1175,
+  "first_heard_99": 1293,
+  "first_heard_max": 1451,
+  "unheard_least_site": {}
+ }
+]

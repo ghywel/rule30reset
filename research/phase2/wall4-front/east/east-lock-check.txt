@@ -1,0 +1,9 @@
+easts 60000 L 32 {'trap': 57744, 'ether': 1670, 'other': 131, 'seven': 455}
+ether heard 0 least site reached {15: 1637, 22: 33}
+other heard 131 least site reached {1: 131}
+seven heard 29 least site reached {1: 29, 10: 1, 26: 425}
+class ether, flip heard 0, unflipped run stays periodic True: 1670
+class other, flip heard 1, unflipped run stays periodic False: 131
+class seven, flip heard 0, unflipped run stays periodic True: 426
+class seven, flip heard 1, unflipped run stays periodic False: 28
+class seven, flip heard 1, unflipped run stays periodic True: 1

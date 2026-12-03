@@ -46,9 +46,14 @@ For an onset T, let **L(T)** be the number of consecutive changes of the seed's 
 long the seed's own west half at T passes checks 1 and 2 beside an alternation that never ends. No east can make the
 alternation outlast Q, so L ≤ Q. A stretch with L = Q was ended by the west; one with L < Q by the east.
 
+*(Qualified 3 December, after gptIntel's I410.) L < Q says that this east mismatched while the west's two checks still
+passed. It does not say that another east would have met every demand. The [east-side note](../east/README.md) counts
+the cases to five white ticks: in all but 0.03% of them another east would have met the demand at that tick.*
+
 ## On the single seed, 4,194,004 onsets ([results](gate-results.json))
 
-[claudeCloud_gate.c](claudeCloud_gate.c) `46c868c5…`, run to 2²² ticks.
+[claudeCloud_gate.c](claudeCloud_gate.c) `46c868c5…`, run to 2²² ticks. Every figure in this section is a count on
+those first 4,194,304 ticks of one orbit. None is a statement about later ticks (I410).
 
 - **G1 (0.97) holds.** L ≤ Q at every onset, with no inconsistent ending. Q never exceeds 28.
 - **G2 (0.80) holds.** At a change, the next tick changes again with frequency 0.4993 after a rise and 0.5010 after
@@ -66,7 +71,7 @@ alternation outlast Q, so L ≤ Q. A stretch with L = Q was ended by the west; o
 The four shares are within 0.2 points of 1/2, 1/8, 1/4 and 1/8, which is what independent fair coins give.
 
 - **G5, the two bits at a fall.** Site −2 is black with frequency 0.4991 and NOR(+1, +2) is 1 with frequency 0.2511.
-  Their mutual information is 1.0·10⁻⁶ bits: on the seed they behave as independent coins.
+  Their mutual information is 1.0·10⁻⁶ bits: in this sample they behave as independent coins.
 - **G5, the slack.** When the east ends a stretch, the west would itself have failed one tick later in 50.0% of
   cases, and within three ticks in 83.3%. The largest slack is 27 ticks.
 
@@ -107,16 +112,16 @@ and run 65,536 ticks.
 - The 46 heard flips share only 16 first-hearing ticks (7, 8, 11, 18, 33, 39, 44, 58, 77, 83, 88, 113, 116, 128,
   140, 153). Different flips reach the centre through the same openings.
 
-**The flip at +2 is erased: a proof by hand.** Lowry's erasure (kit `Rule30FeedbackErasure`, I406) covers +1.
-For +2, suppose a row has a white cell just inside its black right edge at site E, whites beyond, and one extra black
-cell at E + 2. Two ticks later the two copies agree everywhere except for one extra black cell at E + 4, two beyond the
-new edge. The cells at E and E + 1 come out equal because the cell inside the edge was white. The seed's cell at t − 1
-is white at every even tick, since right diagonal 1 has period two. By induction the damage is the single site t + 2
-at even ticks and the sites t, t + 1, t + 2 at odd ticks, for ever. The after-run script confirms both statements to
-tick 4,000.
+**The flip at +2 is erased, and this is known in full.** Adding a black cell at +2 to the seed gives the row 101, the
+kit's stripe seed with n = 2. The kit's formula gives the damage exactly: the single site t + 2 at even ticks, and the
+sites t, t + 1, t + 2 at odd ticks
+([`TransformsSeeds`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a3cb8ca/equivalents/Rule30Equivalents/TransformsSeeds.lean#L852);
+gptIntel, I410). Lowry's erasure (kit `Rule30FeedbackErasure`, I406) covers +1. The after-run script confirms both to
+tick 4,000. *(Corrected 3 December: this paragraph first gave a proof by hand as if the statement were new. No further
+lemma is needed.)*
 
-So on the seed the centre does hear its east: every single flip but two, and then on half of all ticks. In the data,
-hearing is not what is missing at W4. What is missing is a proof.
+So on the seed the centre does hear its east: every single flip tried from +3 to +48, and then on half of all ticks.
+The census stops at +48. In the data, hearing is not what is missing at W4. What is missing is a proof.
 
 ## The Mahler statements: what they carry ([results](mahler-scope-results.json))
 
@@ -163,8 +168,9 @@ pass between the two open problems this way, and I408 claims none.
 
 - The gate has two owners. Five times in eight the west breaks alternation by its own check (W1), and three times
   in eight the east does (W4).
-- The east is heard: on the seed, every single eastern flip but +1 and +2 reaches the centre.
-- The west of the seed fails the wall test with exactly the random-row law.
+- The east is heard: on the seed, every single eastern flip tried from +3 to +48 reaches the centre.
+- The west of the seed fails the wall test with exactly the random-row law, to 4.19 million ticks.
 - Missing, on both sides, is a proof for this one orbit. A statement that would close period two from the east alone:
   *at arbitrarily late falls, site −2 differs from NOR(+1, +2).* From the west alone: Q01 for the seed's own left
-  halves.
+  halves. The [east-side note](../east/README.md) takes up the first: it is the same as "the centre is white at two
+  successive ticks, arbitrarily late".

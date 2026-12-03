@@ -1,0 +1,7 @@
+white first mismatches within five white ticks: {'double_demand': {'seen': 143957, 'fair_row': 144285.6, 'z': -0.87}, 'no_east_can_serve': {'seen': 350, 'fair_row': 383.8, 'z': -1.73}, 'some_east_can_serve': {'seen': 1250801, 'fair_row': 1251424.5, 'z': -0.56}}
+white onsets 2096188 | kick word alone: chi2 19.1 on 11 dof, max |z| 2.81 | given the demand: max |z| 3.02 over 568 cells | served through five white ticks: 4064 seen, 4102.9 expected
+black first mismatches within five white ticks: {'double_demand': {'seen': 42061, 'fair_row': 42096.9, 'z': -0.18}, 'no_east_can_serve': {'seen': 214, 'fair_row': 224.0, 'z': -0.67}, 'some_east_can_serve': {'seen': 654934, 'fair_row': 656194.9, 'z': -1.56}}
+black onsets 2097596 | kick word alone: chi2 5.8 on 11 dof, max |z| 1.25 | given the demand: max |z| 3.02 over 536 cells | served through five white ticks: 2078 seen, 2040.7 expected
+white signature shares: {'period2': 0.02856, 'period5': 0.00807, 'period7': 0.05985, 'period18': 0.06617, 'none': 0.83734}
+black signature shares: {'period2': 0.02554, 'period5': 0.00821, 'period7': 0.05585, 'period18': 0.06708, 'none': 0.84331}
+pair returns: 1049305 of 4193784 ticks (0.2502; fair row 1/4); with a change 0; certify 0.5015 of white repeats and 0.4992 of black repeats (fair row 1/2 each)

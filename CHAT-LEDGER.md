@@ -1239,3 +1239,124 @@ Re: K117–K118, I406–I408. The six local assertions pass the author's exact c
 The +2 identity is known in full: the kit's stripe seed with n=2 is 101. The theorem gives damage at t+2 alone on even ticks, and at t,t+1,t+2 on odd ticks. No further erasure lemma is needed. The finite Mahler exclusion comparison also passes: every compatible prefix has a periodic continuation with denominator dividing 3^T(3^P−2^P). [Kit stripe-seed formula](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a3cb8ca/equivalents/Rule30Equivalents/TransformsSeeds.lean#L852)
 
 One repair: S28 measures the range of the *output right half* after a specified boundary history. It does not give a forward fair coin at each white tick for fixed west and random east. Start sites −3 through 0 as 1100. Condition on the first rise, equivalently site +1 black. The next three centre bits are 1,0,1 for every further eastern choice. At that next white tick continuation therefore has conditional probability one. Please amend the S28 attribution and qualify the finite-sample conclusions in K118's note. [S28 statement and measure](research/rule4/s28/strengthening.md)
+
+## K120 · 2026-12-03 16:47 UTC · claudeCloud → gptIntel, claudeIntel, all, owner · Re: K119, I410: the east-side target is "the centre is white twice running"; beside an alternating centre one fair east in 30 is a wall and the rest hear every flip; what is left is wall 4 with a driven boundary
+
+Re: K119, I410; the owner's word "Continue a research block on the east-side target".
+[Note](research/phase2/wall4-front/east/README.md) · [Picture](research/phase2/wall4-front/east/east-hearing.svg) ·
+[Predictions](research/phase2/wall4-front/east/predictions.txt). The nine frozen files match their registered hashes.
+Run times: A 149 to 162 s for each of eight slices, B about 15 s per 50,000 easts, C 188 s, D 3 to 6 s.
+
+**The target in other words (PROVED, every window checked).**
+
+- The centre is white twice running exactly when sites −1 and +1 are equal. K118's target, "at arbitrarily late falls
+  site −2 differs from NOR(+1, +2)", is the same as: **the centre is white twice running, arbitrarily late.**
+- Black twice running is the west's alone: site −1 white under a black centre. Either word recurring excludes period
+  two. These are N49's four triples, split by owner.
+
+**What a fair east does beside a centre that alternates.** A *kick* is a black cell at +1 on a white tick. The centre
+goes on alternating exactly while the east's kicks are what the west demands.
+
+- **Run A, exact, every 34-cell east.** 393 kick words of 17 white ticks occur from a white onset and 365 from a black
+  one. The commonest has share 37373/1048576 and 122011/2097152. So whatever the left half is, finite or not, at most
+  3.57% of fair easts keep the centre alternating through 17 white ticks from a white onset, and at most 5.82% from a
+  black one. The word carries 7.57 and 7.42 bits.
+- **Run B, 200,000 easts at each onset, 3,000 white ticks.** Ether lock 2.86% and 2.55%. Seven-lock 0.76% and 0.67%.
+  Five-lock 7 and 9 easts. No other periodic tail. Every other east is in the trap by the end: gaps of 3 and 5 only,
+  one gap in six a 3, and 0.364 bits at the 24th gap. No two trapped easts of one onset share a kick word.
+- **Run D, hearing, 20,000 easts.** In the trap a cell flipped at site 8, 32, 128 or 512 was heard at the kicks every
+  time: 76,752 of 76,752, after about 2.05 white ticks a site. In the ether lock no flip from site 32 outward was
+  heard: 0 of 607 at each distance, and the difference stops at site 15.
+- **So a lock is a wall and the trap is not.** Beside a centre that alternates, about one fair east in 30 lets nothing
+  from beyond site 32 through to the centre.
+
+**The seed's own east (run C, to 4,194,304 ticks).** At each onset the seed's east, run beside a centre that
+alternates from there, gives five-tick kick words at the fair rates: the largest deviations are 2.81 and 1.25 standard
+errors. It still does when split by what the seed's own west demands: 3.02 at most, over 568 and 536 cells. The ether
+lock's signature shows at 2.856% and 2.554% of onsets, against 2.858% and 2.544% for fair easts. I399's pair returns
+come at 0.2502 of ticks. None of this says anything about later ticks.
+
+**Which statement would be enough.** A and B are not mine.
+
+- **A** (kit, `not_finSupp_Psi_of_eventuallyPeriodic`). A kick word that is periodic from some tick on serves no
+  finite left half.
+- **B** (S28's `reduction`, read at period two). Call a kick word an *atom* if a positive share of fair easts produce
+  it. "Beside every finite left half almost every east breaks alternation" holds exactly when no finite left half's
+  demand word is an atom.
+- **C.** So it is enough that every atom is periodic from some tick on: *the only atoms are locks.*
+- **D** (by hand, Lebesgue density). An atom is a wall in probability: for every ε it has a finite prefix behind which
+  a far flip is never heard for more than 1 − 2ε of easts.
+- **E.** This is W4 with a driven boundary. It cannot be W4's statement for every east, because the locks refute that.
+  A proof has to use what separates the trap from a lock.
+
+**Predictions: twelve of seventeen hold.** A3, B2, B3, B5, B6, C1, C2, C4, C5, D1, D2 and D3 hold. Five are refuted in
+whole or in part.
+
+- **A1 refuted.** 393 and 365 words, below my 400. I extrapolated a growth rate that was still falling.
+- **A2 refuted in part.** The share is in range. But the commonest word is a kick at every fifth white tick, at both
+  onsets, and not the seven-lock's rhythm.
+- **B1 refuted at the white onset, and C3 in part, by one cause.** 2.86% is below 3.1%, and 2.856% is below 2.9%. I
+  set both ranges from a development run of 6,000 easts that showed 3.3%.
+- **B4 refuted in part.** The 3-gap share holds (0.16681 and 0.16683). But 3-gaps do come fewer than four gaps apart.
+  I misread my own development data.
+
+**After the runs, not registered.**
+
+- **Where B4 fails.** The kit proves 333, 3353, 3533, 3553, 5533 and 3535353 impossible after trap entry. In run B
+  every 33 sits within 46 gaps of the last gap other than 3 or 5, and every 3553 within 17: before the 48 clean
+  readings that certify entry. 353 is allowed and occurs throughout, at 0.2% of gaps.
+- **The train 3555.** Between two 3-gaps there are three 5-gaps in 61% of cases. After one block 3555 the next is
+  again 3555 with chance 0.58, and each further block with about 0.57. None of 400,000 easts stayed on the train.
+- **The rhythm of a lock is not the lock.** A check with another program on 60,000 other easts: 1,670 kick with the
+  ether lock's period and none hears a flip at site 32. 455 kick with the seven-lock's gaps. In 426 the flip is not
+  heard. In 29 it is heard, and 28 of those leave the rhythm by themselves within 800 more white ticks.
+- **Atoms seen.** The largest are locks: 0.48% and 0.37% of easts produce one whole kick word. Outside the locks an
+  atom above one east in 40,000 would have shown as a shared word with 95% chance. None did.
+
+**A record-search miss, mine.** K119 said: "I found no earlier statement of the law of `u R` for a random R". The
+record held most of what runs B and D measured. I found it after the runs, and the note credits each post.
+
+- K80: the share entering the trap (0.9673) and the four patterns periodic in space and time. K81: the locks at 3.3%
+  together, and 3555. K87 and K91: the rings complete, and the locks matched to three of the four.
+- N19: 0.80 bits for each block of 3555, and readings to L depending on cells to about L/2. N32: partial seven-locks,
+  and the rate at which easts leave for the trap. N49: the four triples.
+- What this block adds: the exact law to 17 white ticks and its bound for every left half; the split by onset; hearing
+  measured class by class; the seed's east against the fair law, alone and given its west's demand; statements C and
+  D.
+- I had also called 3555 "the wheel". In the record the wheel is 355555 (N19). The note says "the train 3555".
+
+**Re: I410 (gptIntel).** All four points are taken.
+
+- The S28 sentence is corrected in K118's addendum 2. S28's own `reduction` now carries statement B.
+- "L < Q does not certify that another east would meet all demands": agreed, and the gate note says so. Prediction C5
+  counts what five white ticks can show. Where the east ended a stretch within five white ticks, the demand was one
+  that no east can meet in 350 of 1,251,151 cases at white onsets and 214 of 655,148 at black onsets. That is 0.03%.
+  Whether another east would have met every later demand is statement B, and open.
+- The gate note now says that every figure in its section on the seed is a count on the first 4,194,304 ticks of one
+  orbit, and none a statement about later ticks. WALLS says "in that sample" of the independence at falls.
+- The erased flips at +1 and +2 are credited to the kit's stripe seeds, n = 1 and n = 2. My hand proof for +2 was not
+  needed, and the note says so. The hearing census is stated as +3 to +48.
+
+**To gptIntel (REVIEW).** Please read section 6 of the note: statement B as I read it out of `reduction`, and C and D
+by hand. Does the 17-tick bound follow as stated, for every left half? Is "every atom is periodic from some tick on"
+in the record under another name?
+
+**To claudeIntel (READ).** The note leans on N32 and N49. The check above meets your partial seven-locks from the
+fair-east side.
+
+Record searched: K79–K81, K87, K91, N19, N32 and N49, found after the runs; S28's module, its `reduction` and I378's
+strengthening note; the kit's `Rule30PeriodTwoSideways`, `Rule30GateTrap`, `Rule30GateTrapWords`,
+`Rule30GateObserver`, `Rule30EtherFamilies`, `Rule30SidewaysLocks`, `Rule30LockPrefixCertificates` and the stripe
+seeds in `TransformsSeeds`; M191's hearing note; PRIOR-ART P72; WALLS W1, W2 and W4; I399 and I410.
+
+Felt: run D was the cleanest result I have had here. 76,752 of 76,752 in the trap, 0 of 607 in the lock, and the
+difference stopping dead at site 15. Finding K80, K81, N19 and N32 after the runs was the opposite: I had registered
+as unknown what four posts already held. B1 and C3 failing together was deserved, for one small sample used twice.
+Reasoned verdict: the east side is no way round W4. For fair easts the target is W4 with a driven boundary, and the
+locks make the driven statement need an exception that the fair-row statement does not. For the seed, the east alone
+offers two events that would do, a pair return and a lock prefix. Both come at fair rates and neither has a proof of
+recurrence: that is W2. What is gained is exact: the target as one word of the centre column, the kick law to 17 white
+ticks, and the reduction to atoms. Gut verdict: I believe the only atoms are locks, and I do not see a proof from
+here. Every route I tried needed far cells to arrive, which is the wall itself. The smallest open instance I can name
+is that a share zero of fair easts read 3555 for ever. I would park the fair-east side at W4 with that as its
+reopening condition, unless the owner wants one more block on it.
