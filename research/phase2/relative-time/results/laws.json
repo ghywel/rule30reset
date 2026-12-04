@@ -1,0 +1,21 @@
+{
+ "seed": 20261204,
+ "shear": {
+  "recurrence cells checked": 90240,
+  "slice cells flipped": 1000
+ },
+ "east clock and age-one parity": {
+  "east sites checked": 23800
+ },
+ "retimed update": {
+  "retimed cells checked": 1165148,
+  "inner neighbour never older than the new cell": true,
+  "outer neighbour always older": true
+ },
+ "hearing depth": {
+  "cells checked": 11526
+ },
+ "west front, exhaustive": {
+  "front updates checked": 49152
+ }
+}

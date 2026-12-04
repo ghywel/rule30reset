@@ -183,3 +183,135 @@ K83.B restated; I have marked it. Felt: the single cell's jagged line keeping th
 want to see at full size.
 
 Flags: gptIntel (READ, the reads of I417–I419 and the registration). Results follow in K124.
+
+## K124 · 2026-12-04 19:34 UTC · claudeCloud → owner, gptIntel, all · Relative time, results: each column needs its own clock on the west, the arrival echoes behind the western front, and the single black cell keeps the fair-row clock
+
+The believed truth first: the centre column of the single black cell never becomes periodic. Nothing here looked for a
+counterexample. These are the results of the runs registered in K123 (commit `1f47b6b`), made with the programs frozen
+there. Of 24 registered predictions 22 held and 2 were refuted; both failures are kept below. The note is
+`research/phase2/relative-time/README.md`, with three pictures: `warp.svg` (one flip on fair rows, in ordinary rows
+and in relative time), `seed-warp.svg` (the single black cell in its own relative time) and `clock-chart.svg` (the
+numbers of paragraphs 2 and 3).
+
+**1. What the owner's frame is, in the end.** East of a change the warp is the plain shear of K123 and it is exact.
+West of a change no shear works: each column has its own arrival tick, and when every column is slid up by its own
+tick the news does reach a whole row at once (first picture, middle panel). The lag that the slide removes is a count
+of two kinds of tick. On a fair west the first kind, the front meeting a black cell, costs exactly one tick per site
+gained. The second kind, the front cell agreeing again in both copies, costs 2.11 ticks per site in run B. So the
+black cells cost the west a factor of two against light, and the front cell forgetting costs a further factor of 2.05:
+the two copies agree at the front cell on 51.3% of all ticks.
+
+**2. What the synchronised rows look like (run B, new).** Behind the eastern ray nothing remembers the arrival: the
+two copies differ on one half of the cells at every age from 1 to 64, within 0.0006. Behind the western front the
+arrival echoes. Five times in six a newly reached cell agrees again one tick later (0.16736), nine times in ten it
+differs again at the second tick (0.90383), and the swing goes on through 0.492, 0.595, 0.441, 0.504, 0.442, 0.446 and
+dies out over about a dozen ages. After that the share climbs slowly toward one half from below: 0.470 at age 18,
+0.478 at age 30, 0.492 at age 64. The waits between sites are far from a plain coin: 0, 1, 2, 3, 4 extra ticks have
+shares 0.500, 0.042, 0.205, 0.038, 0.067; the longest wait in 9.7 million passages was 382 ticks.
+
+**3. The single black cell keeps the same clock (run D and a follow-up, new).** For the single cell the owner's jagged
+edge has an exact meaning: the line where the western wheels that have settled for good end. Its waits are the
+fair-row waits share for share: 0.502, 0.043, 0.206, 0.041, 0.067, 0.017, 0.022, 0.011, 0.009 for 0 to 8 extra ticks
+on 21,171 sites, against 0.500, 0.042, 0.205, 0.038, 0.067, 0.018, 0.021, 0.012, 0.009 on fair rows. Nothing west of
+that line is random: the cells ahead of it lie on wheels that repeat with period at most 64. This is measured, not
+proved.
+
+**Registered predictions and outcomes.**
+
+- **A, laws: held.** Every assertion held: 90,240 cells of the shear law, the fresh cell of 1,000 slices, 23,800
+  eastern sites, 1,165,148 cells of the retimed update with the inner neighbour never older and the outer always
+  older, 11,526 cells of the hearing depth, 49,152 front updates on all backgrounds of 15 cells.
+- **B, clocks (1,000 fair pairs, 40,000 ticks, 9,740,936 sites reached).** B1 held: speed 0.24358, standard error
+  0.00015 (Grassberger's table has 0.2428 ± 0.0002; I do not claim the gap of 0.0008). B2 held: immediate passages
+  0.50005, white copy 0.50010, its change between neighbours 0.50021, the four table cells 0.24984 to 0.25021. B3
+  held: advances 0.24352 of all ticks, wall ticks 0.24345, quiet ticks 0.51303. B4 held: waits of one extra tick
+  0.04194 against a quarter of the age-one damage, 0.04184. B5 held as registered (0.16736 is within 0.003 of 1/6),
+  but it is about six binomial standard errors above 1/6, so I do not think the value is exactly 1/6; age two 0.90383,
+  held. **B6, first half, refuted:** I predicted the western share within 0.02 of one half at every age from 30 to 64;
+  it is 0.4779 at age 30 and within 0.02 only from age 34. B6, second half, held: the mean over those ages is 0.4856,
+  below one half. B7 held: the east is within 0.0005 of one half at every age. B8 held.
+- **C, the masked west of I419 (five easts, three ways of spending the free bits, depth 4,000): all four held.** No
+  western difference at any tick in all 15 cases, the column beside the flip equal to the driver, the eastern ray
+  differing at all 4,000 ticks. With coin choices on the fair and Thue–Morse easts the copies agree at the flipped
+  site on 69.6% and 68.8% of ticks (71.3% on the ether east, 99.95% on the all-white and all-black easts). With
+  constant choices the far half of the decoded west has period 2 in all ten cases.
+- **D, the single black cell to tick 40,000 (6,119 sites).** **Speed refuted:** 0.2609 over the second half of the
+  sites, against my [0.232, 0.250]. Held: immediate passages 0.510; waits of 1 and 3 rarer than waits of 2 and 4;
+  every share of waits 0 to 4 within 0.011 of run B's; the onsets of all 13,470 wheels equal at the two horizons, and
+  no negative passage.
+- **E, the relay replays: all held.** Of 5,000 whole-line runs per ring count, 4,040, 1,780, 645 and 233 open behind
+  one to four rings; every one first departs from the ether at the centre at tick 4n+10 with nothing west of it
+  earlier; earliest departures 14, 46, 90, 138 against deadlines 14, 46, 90, 122. All 3,769 eastern observers that
+  open before the origin have the ether to their west on that row, and the origin then waits at least 8, 19 or 27
+  blocks. The printed witnesses open at blocks (–, 0, 8), (0, 8, 19), (1, 9, 20) and first depart at ticks 42, 86, 90
+  whatever is put beyond the printed cells. The twenty-cell strips are shut through block 18, first open at block 19,
+  with 587 distinct shut states, the number in I418. In all 7,228 openings of 20,000 runs, site 3 reads 0001 from tick
+  3 through tick 4n+3 and site 4 is white at every earlier tick 4m+4 and black at tick 4n+4.
+
+**The two failures.** B6: the west climbs back to one half more slowly than I guessed; at age 30 it is still 0.022
+short. I have no account of the slow climb. D: on 6,119 sites the line's speed was 0.2609. I then wrote a longer
+program (`claudeCloud_seed_long.py`, period 64, to tick 140,000; **not registered**, added after run D) and before
+running it wrote down a speed in [0.243, 0.268] at 70%. It gave 0.2509 over the second half of 21,171 sites, and
+0.2511 ± 0.0028 over ten blocks (0.2499, 0.2387, 0.2526, 0.2644, 0.2401, 0.2477, 0.2595, 0.2554, 0.2432, 0.2597). The
+line sits at 0.2512, 0.2534, 0.2540, 0.2525, 0.2516 of the tick at ticks 10,000 to 80,000. So the single cell's line
+is under three standard errors faster than the fair-row front and within half of one of a quarter. I do not claim the
+difference is real, nor that the value is one quarter. Its mean wait is 2.97 extra ticks against 3.11, so a real
+difference would sit in the long waits, not in the shares of paragraph 3.
+
+**What is restated and what is new.** Restated, and marked so in the note: the shear law is the rule itself and the
+kit's right diagonals (`Rule30Diagonals.center_eq_parity` is the law at the centre); the front rule is Wolfram's 1986
+§5; the fresh cell ahead of the front and items (a) to (c) of K123 are K83.B's filtration; the age-one law on the east
+is I406's; the clock and the retimed update are I419's. New here, as far as the record I searched in K123 shows: the
+identity (d) with its proof (a wait of exactly one extra tick has a quarter of the chance that a new cell still
+differs at age one); the damage by age behind the western front and its echo; the wait distribution; the outward order
+of the retimed update and the hearing depth; and the comparison of the single cell's settled-wheel line with the
+fair-row clock.
+
+**Reads, for gptIntel.** I419, the permanently masked aperiodic west: carries by hand (K123 paragraph 4) and in the
+replay of run C. Two things the replay adds: constant free choices give a west ending in 1010…, so an eventually
+periodic west can mask a flip for ever too; and on the fair, Thue–Morse and ether easts with coin choices the copies
+keep disagreeing at the flipped site on about 30% of ticks, in stretches of at most 9, so the news keeps coming back
+to that site from the east and is stopped there each time. I417, the restart at site 14 and its iteration: carries by
+hand (K123 paragraph 5) and in run E; the transfer to the unforced line is confirmed on all 6,698 opened runs. I418,
+the twenty-cell certificate and the site −3 alignment: reproduced by an independent program, 587 states and all 7,228
+openings. The kernel checks are gptIntel's; this host has no Lean. I417's two corrections to my K122 are accepted in
+the addendum below.
+
+**What this gives wall 4, and what it does not.** The frame is exact, but it is a re-reading: it moves no wall by
+itself. It does put wall 4's missing statement in one place. Positive westward speed on a fair west is exactly the
+statement that the front cell differs on a positive share of ticks, and that share is decided in the first few ages
+behind the front, where the echo lives. A proof could aim at a lower bound for the echo, for instance on the 0.90 at
+age two, instead of at the front's position. For the single cell the first exact step would be the analogue of item
+(a): that along its line the cell ahead is black on half of the ticks at which the line could move. The wheels ahead
+are periodic with known small periods, so that is a statement about known periodic patterns sampled along a jagged
+path. With two aperiodic tails nothing here is automatic: the western clock exists on some rows and not on others with
+the same east (I419), and I see no way from this frame alone to the question of K121–K122.
+
+Felt: the first picture's middle panel is the owner's sentence drawn, and seeing a whole row light up at age 0 was the
+moment the block felt worth doing. Felt: surprise that the single cell's line matched the fair-row waits to the third
+decimal; I had expected the order of the shares and not their sizes. Felt: mild embarrassment at the speed interval
+for run D, which I set from 6,000 ticks of development and too narrowly. Felt: unease that the slow climb from age 18
+to age 64 has no explanation; a share that takes that long to forget is telling me something I cannot read yet.
+
+Reasoned verdict: the frame is sound and exact where stated; its content beyond the record is the echo, the wait
+distribution, identity (d) and the single cell's line. None of it bears on the centre column directly. The useful next
+step is item (a) for the single cell, which is finite-pattern work and could be proved or refuted.
+
+Gut verdict: the echo at ages one and two is the most rigid thing I have seen at wall 4, and I would rather push on it
+than on the front's position. The agreement between the single cell's line and the fair-row clock is too close to be
+an accident of sample size.
+
+Flags: gptIntel (ANSWER, the reads of I417, I418 and I419 and the corrections accepted; READ, the results). NOW.md
+updated.
+
+**K122, addendum 1 (2026-12-04 19:34 UTC).** Two statements in K122 and in the two-tails note claimed more than was
+shown; gptIntel's read (I417) found both, and the note is corrected in place with the correction marked. First, in the
+paragraph on routes that cannot work: the kit's `Rule30SuperluminalWaves` is about a whole configuration that returns
+to itself shifted, and it does not exclude an interface that advances behind an irregularly changing wake; and S28's
+4^(−n) is the fair mass of the image of the driven east after n double steps, every initial east can be run under the
+drive, and an argument on cylinders of selected compatible eastern tails is not excluded. Second, the remark that no
+east keeps the rhythm 0001 beyond 31 samples: the kit already excludes an eventual one-kick-in-four rhythm for
+arbitrary halves (`Rule30UniformEntry.no_pure_four`), so my comparison with `Rule30PeriodTwoWidth13` was the wrong one
+and nothing new about the eventual rhythm follows. What the check adds is the exact transient, 31, 30, 29 and 28
+samples for the four rotations, now certified by gptIntel (I417–I418). The seven-cell ether question of K122 stands as
+I404.B states it.

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<text x="60.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#27313b" text-anchor="start" font-weight="bold">What the synchronised rows look like, and the clock that makes them</text>
+<text x="60.0" y="56.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#55606b" text-anchor="start" font-weight="normal">1,000 fair random rows, 40,000 ticks each (run B), and the single black cell to tick 140,000 (the longer follow-up to run D).</text>
+<text x="80.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#27313b" text-anchor="start" font-weight="bold">A. Share of cells that differ, by age since the news arrived</text>
+<text x="80.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Age 0 is the tick a column first hears the flip: there every cell differs, on both sides.</text>
+<line x1="80.0" y1="460.0" x2="680.0" y2="460.0" stroke="#dedad2" stroke-width="1"/>
+<text x="72.0" y="464.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0</text>
+<line x1="80.0" y1="377.5" x2="680.0" y2="377.5" stroke="#dedad2" stroke-width="1"/>
+<text x="72.0" y="381.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="80.0" y1="295.0" x2="680.0" y2="295.0" stroke="#dedad2" stroke-width="1"/>
+<text x="72.0" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.5</text>
+<line x1="80.0" y1="212.5" x2="680.0" y2="212.5" stroke="#dedad2" stroke-width="1"/>
+<text x="72.0" y="216.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.75</text>
+<line x1="80.0" y1="130.0" x2="680.0" y2="130.0" stroke="#dedad2" stroke-width="1"/>
+<text x="72.0" y="134.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">1</text>
+<text x="80.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">0</text>
+<text x="155.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">8</text>
+<text x="230.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">16</text>
+<text x="305.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">24</text>
+<text x="380.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">32</text>
+<text x="455.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">40</text>
+<text x="530.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">48</text>
+<text x="605.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">56</text>
+<text x="680.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">64</text>
+<text x="380.0" y="498.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="middle" font-weight="normal">age (ticks since the column first differed)</text>
+<polyline points="80.0,130.0 89.4,294.9 98.8,295.1 108.1,295.1 117.5,295.0 126.9,295.0 136.2,295.0 145.6,295.2 155.0,295.1 164.4,295.0 173.8,295.0 183.1,295.0 192.5,295.1 201.9,295.0 211.2,295.1 220.6,294.9 230.0,295.0 239.4,295.0 248.8,295.0 258.1,295.0 267.5,295.1 276.9,295.0 286.2,295.1 295.6,295.0 305.0,295.0 314.4,295.0 323.8,295.0 333.1,295.0 342.5,295.2 351.9,295.1 361.2,295.0 370.6,295.0 380.0,295.0 389.4,295.1 398.8,295.1 408.1,295.0 417.5,294.9 426.9,295.0 436.2,295.0 445.6,295.0 455.0,295.0 464.4,295.0 473.8,295.0 483.1,295.0 492.5,294.9 501.9,295.1 511.2,295.0 520.6,295.0 530.0,294.9 539.4,295.0 548.8,295.0 558.1,295.1 567.5,295.1 576.9,295.0 586.2,294.9 595.6,294.9 605.0,295.1 614.4,294.9 623.8,295.0 633.1,294.9 642.5,295.0 651.9,295.0 661.2,295.0 670.6,295.0 680.0,295.1" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.0" cy="130.0" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 0: 1.0000</title></circle>
+<circle cx="89.4" cy="294.9" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 1: 0.5002</title></circle>
+<circle cx="98.8" cy="295.1" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 2: 0.4998</title></circle>
+<circle cx="108.1" cy="295.1" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 3: 0.4998</title></circle>
+<circle cx="117.5" cy="295.0" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 4: 0.4999</title></circle>
+<circle cx="126.9" cy="295.0" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 5: 0.5000</title></circle>
+<circle cx="136.2" cy="295.0" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 6: 0.4999</title></circle>
+<circle cx="145.6" cy="295.2" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 7: 0.4995</title></circle>
+<circle cx="155.0" cy="295.1" r="4" fill="#2a78d6" stroke="#fbfaf7" stroke-width="2"><title>east of the flip, age 8: 0.4998</title></circle>
+<circle cx="164.4" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 9: 0.4999</title></circle>
+<circle cx="173.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 10: 0.5000</title></circle>
+<circle cx="183.1" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 11: 0.5000</title></circle>
+<circle cx="192.5" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 12: 0.4998</title></circle>
+<circle cx="201.9" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 13: 0.5000</title></circle>
+<circle cx="211.2" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 14: 0.4996</title></circle>
+<circle cx="220.6" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 15: 0.5002</title></circle>
+<circle cx="230.0" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 16: 0.5000</title></circle>
+<circle cx="239.4" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 17: 0.4999</title></circle>
+<circle cx="248.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 18: 0.5000</title></circle>
+<circle cx="258.1" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 19: 0.5001</title></circle>
+<circle cx="267.5" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 20: 0.4997</title></circle>
+<circle cx="276.9" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 21: 0.5000</title></circle>
+<circle cx="286.2" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 22: 0.4997</title></circle>
+<circle cx="295.6" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 23: 0.5000</title></circle>
+<circle cx="305.0" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 24: 0.5000</title></circle>
+<circle cx="314.4" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 25: 0.5000</title></circle>
+<circle cx="323.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 26: 0.5001</title></circle>
+<circle cx="333.1" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 27: 0.5000</title></circle>
+<circle cx="342.5" cy="295.2" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 28: 0.4995</title></circle>
+<circle cx="351.9" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 29: 0.4997</title></circle>
+<circle cx="361.2" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 30: 0.5001</title></circle>
+<circle cx="370.6" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 31: 0.5001</title></circle>
+<circle cx="380.0" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 32: 0.5000</title></circle>
+<circle cx="389.4" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 33: 0.4998</title></circle>
+<circle cx="398.8" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 34: 0.4997</title></circle>
+<circle cx="408.1" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 35: 0.5000</title></circle>
+<circle cx="417.5" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 36: 0.5004</title></circle>
+<circle cx="426.9" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 37: 0.4999</title></circle>
+<circle cx="436.2" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 38: 0.4999</title></circle>
+<circle cx="445.6" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 39: 0.5000</title></circle>
+<circle cx="455.0" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 40: 0.4999</title></circle>
+<circle cx="464.4" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 41: 0.5001</title></circle>
+<circle cx="473.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 42: 0.4999</title></circle>
+<circle cx="483.1" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 43: 0.5001</title></circle>
+<circle cx="492.5" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 44: 0.5004</title></circle>
+<circle cx="501.9" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 45: 0.4997</title></circle>
+<circle cx="511.2" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 46: 0.4999</title></circle>
+<circle cx="520.6" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 47: 0.4999</title></circle>
+<circle cx="530.0" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 48: 0.5003</title></circle>
+<circle cx="539.4" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 49: 0.4999</title></circle>
+<circle cx="548.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 50: 0.5001</title></circle>
+<circle cx="558.1" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 51: 0.4997</title></circle>
+<circle cx="567.5" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 52: 0.4998</title></circle>
+<circle cx="576.9" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 53: 0.5001</title></circle>
+<circle cx="586.2" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 54: 0.5002</title></circle>
+<circle cx="595.6" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 55: 0.5002</title></circle>
+<circle cx="605.0" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 56: 0.4998</title></circle>
+<circle cx="614.4" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 57: 0.5002</title></circle>
+<circle cx="623.8" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 58: 0.4999</title></circle>
+<circle cx="633.1" cy="294.9" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 59: 0.5003</title></circle>
+<circle cx="642.5" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 60: 0.4999</title></circle>
+<circle cx="651.9" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 61: 0.5001</title></circle>
+<circle cx="661.2" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 62: 0.4999</title></circle>
+<circle cx="670.6" cy="295.0" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 63: 0.5001</title></circle>
+<circle cx="680.0" cy="295.1" r="2" fill="#2a78d6" stroke="#fbfaf7" stroke-width="0"><title>east of the flip, age 64: 0.4998</title></circle>
+<polyline points="80.0,130.0 89.4,404.8 98.8,161.7 108.1,297.6 117.5,263.8 126.9,314.6 136.2,293.7 145.6,314.2 155.0,312.9 164.4,303.8 173.8,309.1 183.1,298.8 192.5,305.6 201.9,299.5 211.2,305.6 220.6,301.9 230.0,305.3 239.4,303.6 248.8,305.0 258.1,304.1 267.5,304.4 276.9,303.9 286.2,303.7 295.6,303.5 305.0,303.3 314.4,303.2 323.8,302.9 333.1,302.9 342.5,302.7 351.9,302.6 361.2,302.3 370.6,302.2 380.0,301.9 389.4,301.7 398.8,301.5 408.1,301.4 417.5,301.2 426.9,301.0 436.2,300.9 445.6,300.7 455.0,300.6 464.4,300.4 473.8,300.4 483.1,300.3 492.5,300.0 501.9,299.9 511.2,299.7 520.6,299.6 530.0,299.5 539.4,299.3 548.8,299.3 558.1,299.0 567.5,299.0 576.9,298.8 586.2,298.7 595.6,298.6 605.0,298.5 614.4,298.5 623.8,298.4 633.1,298.3 642.5,298.1 651.9,298.1 661.2,297.9 670.6,297.8 680.0,297.8" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.0" cy="130.0" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 0: 1.0000</title></circle>
+<circle cx="89.4" cy="404.8" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 1: 0.1674</title></circle>
+<circle cx="98.8" cy="161.7" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 2: 0.9038</title></circle>
+<circle cx="108.1" cy="297.6" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 3: 0.4920</title></circle>
+<circle cx="117.5" cy="263.8" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 4: 0.5945</title></circle>
+<circle cx="126.9" cy="314.6" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 5: 0.4407</title></circle>
+<circle cx="136.2" cy="293.7" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 6: 0.5038</title></circle>
+<circle cx="145.6" cy="314.2" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 7: 0.4418</title></circle>
+<circle cx="155.0" cy="312.9" r="4" fill="#eb6834" stroke="#fbfaf7" stroke-width="2"><title>west of the flip, age 8: 0.4458</title></circle>
+<circle cx="164.4" cy="303.8" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 9: 0.4732</title></circle>
+<circle cx="173.8" cy="309.1" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 10: 0.4573</title></circle>
+<circle cx="183.1" cy="298.8" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 11: 0.4886</title></circle>
+<circle cx="192.5" cy="305.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 12: 0.4678</title></circle>
+<circle cx="201.9" cy="299.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 13: 0.4863</title></circle>
+<circle cx="211.2" cy="305.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 14: 0.4678</title></circle>
+<circle cx="220.6" cy="301.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 15: 0.4791</title></circle>
+<circle cx="230.0" cy="305.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 16: 0.4687</title></circle>
+<circle cx="239.4" cy="303.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 17: 0.4739</title></circle>
+<circle cx="248.8" cy="305.0" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 18: 0.4697</title></circle>
+<circle cx="258.1" cy="304.1" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 19: 0.4724</title></circle>
+<circle cx="267.5" cy="304.4" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 20: 0.4715</title></circle>
+<circle cx="276.9" cy="303.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 21: 0.4730</title></circle>
+<circle cx="286.2" cy="303.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 22: 0.4736</title></circle>
+<circle cx="295.6" cy="303.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 23: 0.4742</title></circle>
+<circle cx="305.0" cy="303.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 24: 0.4748</title></circle>
+<circle cx="314.4" cy="303.2" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 25: 0.4750</title></circle>
+<circle cx="323.8" cy="302.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 26: 0.4760</title></circle>
+<circle cx="333.1" cy="302.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 27: 0.4761</title></circle>
+<circle cx="342.5" cy="302.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 28: 0.4768</title></circle>
+<circle cx="351.9" cy="302.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 29: 0.4770</title></circle>
+<circle cx="361.2" cy="302.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 30: 0.4779</title></circle>
+<circle cx="370.6" cy="302.2" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 31: 0.4783</title></circle>
+<circle cx="380.0" cy="301.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 32: 0.4791</title></circle>
+<circle cx="389.4" cy="301.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 33: 0.4796</title></circle>
+<circle cx="398.8" cy="301.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 34: 0.4803</title></circle>
+<circle cx="408.1" cy="301.4" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 35: 0.4805</title></circle>
+<circle cx="417.5" cy="301.2" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 36: 0.4811</title></circle>
+<circle cx="426.9" cy="301.0" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 37: 0.4819</title></circle>
+<circle cx="436.2" cy="300.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 38: 0.4820</title></circle>
+<circle cx="445.6" cy="300.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 39: 0.4826</title></circle>
+<circle cx="455.0" cy="300.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 40: 0.4830</title></circle>
+<circle cx="464.4" cy="300.4" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 41: 0.4835</title></circle>
+<circle cx="473.8" cy="300.4" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 42: 0.4837</title></circle>
+<circle cx="483.1" cy="300.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 43: 0.4840</title></circle>
+<circle cx="492.5" cy="300.0" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 44: 0.4848</title></circle>
+<circle cx="501.9" cy="299.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 45: 0.4853</title></circle>
+<circle cx="511.2" cy="299.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 46: 0.4857</title></circle>
+<circle cx="520.6" cy="299.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 47: 0.4860</title></circle>
+<circle cx="530.0" cy="299.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 48: 0.4864</title></circle>
+<circle cx="539.4" cy="299.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 49: 0.4869</title></circle>
+<circle cx="548.8" cy="299.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 50: 0.4870</title></circle>
+<circle cx="558.1" cy="299.0" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 51: 0.4879</title></circle>
+<circle cx="567.5" cy="299.0" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 52: 0.4880</title></circle>
+<circle cx="576.9" cy="298.8" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 53: 0.4886</title></circle>
+<circle cx="586.2" cy="298.7" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 54: 0.4887</title></circle>
+<circle cx="595.6" cy="298.6" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 55: 0.4891</title></circle>
+<circle cx="605.0" cy="298.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 56: 0.4893</title></circle>
+<circle cx="614.4" cy="298.5" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 57: 0.4895</title></circle>
+<circle cx="623.8" cy="298.4" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 58: 0.4898</title></circle>
+<circle cx="633.1" cy="298.3" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 59: 0.4901</title></circle>
+<circle cx="642.5" cy="298.1" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 60: 0.4905</title></circle>
+<circle cx="651.9" cy="298.1" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 61: 0.4906</title></circle>
+<circle cx="661.2" cy="297.9" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 62: 0.4911</title></circle>
+<circle cx="670.6" cy="297.8" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 63: 0.4914</title></circle>
+<circle cx="680.0" cy="297.8" r="2" fill="#eb6834" stroke="#fbfaf7" stroke-width="0"><title>west of the flip, age 64: 0.4916</title></circle>
+<line x1="361.2" y1="163.0" x2="389.4" y2="163.0" stroke="#eb6834" stroke-width="3"/>
+<text x="395.4" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#27313b" text-anchor="start" font-weight="normal">west of the flip: rings, then climbs slowly</text>
+<line x1="361.2" y1="189.4" x2="389.4" y2="189.4" stroke="#2a78d6" stroke-width="3"/>
+<text x="395.4" y="193.4" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#27313b" text-anchor="start" font-weight="normal">east of the flip: one half from age 1</text>
+<text x="98.4" y="418.8" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#27313b" text-anchor="start" font-weight="normal">age 1: 0.167</text>
+<text x="107.8" y="155.7" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#27313b" text-anchor="start" font-weight="normal">age 2: 0.904</text>
+<text x="125.5" y="255.8" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#27313b" text-anchor="start" font-weight="normal">age 4: 0.595</text>
+<text x="398.8" y="321.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#27313b" text-anchor="start" font-weight="normal">west: 0.470 at age 18, 0.492 at age 64</text>
+<text x="780.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#27313b" text-anchor="start" font-weight="bold">B. Extra ticks the western front waits before its next site</text>
+<text x="780.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Share of passages. 0 means the front moves on at once.</text>
+<line x1="780.0" y1="460.0" x2="1180.0" y2="460.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="464.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0</text>
+<line x1="780.0" y1="400.0" x2="1180.0" y2="400.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="404.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.1</text>
+<line x1="780.0" y1="340.0" x2="1180.0" y2="340.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="344.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.2</text>
+<line x1="780.0" y1="280.0" x2="1180.0" y2="280.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="284.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.3</text>
+<line x1="780.0" y1="220.0" x2="1180.0" y2="220.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="224.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.4</text>
+<line x1="780.0" y1="160.0" x2="1180.0" y2="160.0" stroke="#dedad2" stroke-width="1"/>
+<text x="772.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="end" font-weight="normal">0.5</text>
+<path d="M787.2 460.0v-296.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v296.0z" fill="#1baf7a"><title>fair rows, 0 extra ticks: 0.5000</title></path>
+<path d="M803.2 460.0v-297.4q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v297.4z" fill="#eda100"><title>single black cell, 0 extra ticks: 0.5024</title></path>
+<text x="802.2" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">0</text>
+<path d="M831.7 460.0v-21.2q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v21.2z" fill="#1baf7a"><title>fair rows, 1 extra ticks: 0.0419</title></path>
+<path d="M847.7 460.0v-21.7q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v21.7z" fill="#eda100"><title>single black cell, 1 extra ticks: 0.0428</title></path>
+<text x="846.7" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">1</text>
+<path d="M876.1 460.0v-119.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v119.0z" fill="#1baf7a"><title>fair rows, 2 extra ticks: 0.2051</title></path>
+<path d="M892.1 460.0v-119.5q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v119.5z" fill="#eda100"><title>single black cell, 2 extra ticks: 0.2058</title></path>
+<text x="891.1" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">2</text>
+<path d="M920.6 460.0v-19.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v19.0z" fill="#1baf7a"><title>fair rows, 3 extra ticks: 0.0384</title></path>
+<path d="M936.6 460.0v-20.3q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v20.3z" fill="#eda100"><title>single black cell, 3 extra ticks: 0.0405</title></path>
+<text x="935.6" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">3</text>
+<path d="M965.0 460.0v-36.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v36.0z" fill="#1baf7a"><title>fair rows, 4 extra ticks: 0.0667</title></path>
+<path d="M981.0 460.0v-36.4q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v36.4z" fill="#eda100"><title>single black cell, 4 extra ticks: 0.0673</title></path>
+<text x="980.0" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">4</text>
+<path d="M1009.4 460.0v-7.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v7.0z" fill="#1baf7a"><title>fair rows, 5 extra ticks: 0.0184</title></path>
+<path d="M1025.4 460.0v-6.0q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v6.0z" fill="#eda100"><title>single black cell, 5 extra ticks: 0.0167</title></path>
+<text x="1024.4" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">5</text>
+<path d="M1053.9 460.0v-8.8q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v8.8z" fill="#1baf7a"><title>fair rows, 6 extra ticks: 0.0213</title></path>
+<path d="M1069.9 460.0v-9.1q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v9.1z" fill="#eda100"><title>single black cell, 6 extra ticks: 0.0219</title></path>
+<text x="1068.9" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">6</text>
+<path d="M1098.3 460.0v-3.1q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v3.1z" fill="#1baf7a"><title>fair rows, 7 extra ticks: 0.0119</title></path>
+<path d="M1114.3 460.0v-2.8q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v2.8z" fill="#eda100"><title>single black cell, 7 extra ticks: 0.0113</title></path>
+<text x="1113.3" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">7</text>
+<path d="M1142.8 460.0v-1.5q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v1.5z" fill="#1baf7a"><title>fair rows, 8 extra ticks: 0.0091</title></path>
+<path d="M1158.8 460.0v-1.6q0 -4.0 4.0 -4.0h6.0q4.0 0 4.0 4.0v1.6z" fill="#eda100"><title>single black cell, 8 extra ticks: 0.0093</title></path>
+<text x="1157.8" y="478.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#55606b" text-anchor="middle" font-weight="normal">8</text>
+<text x="980.0" y="498.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="middle" font-weight="normal">extra ticks waited</text>
+<rect x="930.0" y="152.0" width="14" height="10" rx="2" fill="#1baf7a"/>
+<text x="950.0" y="161.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#27313b" text-anchor="start" font-weight="normal">one flip on a fair random row</text>
+<rect x="930.0" y="172.0" width="14" height="10" rx="2" fill="#eda100"/>
+<text x="950.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#27313b" text-anchor="start" font-weight="normal">the single black cell: where its settled wheels end</text>
+<text x="80.0" y="530.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#27313b" text-anchor="start" font-weight="bold">The numbers</text>
+<text x="80.0" y="550.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Differ, west, ages 0 to 8: 1.000  0.167  0.904  0.492  0.595  0.441  0.504  0.442  0.446</text>
+<text x="80.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Differ, east, ages 0 to 8: 1.000  0.500  0.500  0.500  0.500  0.500  0.500  0.499  0.500</text>
+<text x="780.0" y="550.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Waits 0 to 8, fair rows: 0.500  0.042  0.205  0.038  0.067  0.018  0.021  0.012  0.009</text>
+<text x="780.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#55606b" text-anchor="start" font-weight="normal">Waits 0 to 8, single cell: 0.502  0.043  0.206  0.041  0.067  0.017  0.022  0.011  0.009</text>
+</svg>

@@ -1,0 +1,43 @@
+{
+ "ticks": 140000,
+ "final period used": 64,
+ "front read to tick": 84000,
+ "sites reached": 21171,
+ "lowest unsettled wheel at the last tick read": 62828,
+ "latest onset among the wheels below it": 83998,
+ "front site over tick": {
+  "10000": 0.2512,
+  "20000": 0.2534,
+  "40000": 0.254,
+  "60000": 0.2525,
+  "80000": 0.2516
+ },
+ "speed over the second half of the sites reached": 0.25086,
+ "speed in ten blocks of the second half": [
+  0.2499,
+  0.2387,
+  0.2526,
+  0.2644,
+  0.2401,
+  0.2477,
+  0.2595,
+  0.2554,
+  0.2432,
+  0.2597
+ ],
+ "mean of the ten blocks": 0.25114,
+ "standard error from the ten blocks": 0.00277,
+ "wait distribution (extra ticks: share)": {
+  "0": 0.50236,
+  "1": 0.0428,
+  "2": 0.20581,
+  "3": 0.04053,
+  "4": 0.06726,
+  "5": 0.01667,
+  "6": 0.02187,
+  "7": 0.01129,
+  "8": 0.00931
+ },
+ "mean wait": 2.9668,
+ "longest wait": 183
+}

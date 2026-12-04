@@ -1,0 +1,116 @@
+{
+ "one ring, eastern gate opening": {
+  "beyond the printed cells: white": {
+   "opening blocks at sites 14, 7, 0": [
+    null,
+    0,
+    8
+   ],
+   "ether intact to the west at each opening": [
+    null,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    42,
+    [
+     0
+    ]
+   ]
+  },
+  "beyond the printed cells: ether": {
+   "opening blocks at sites 14, 7, 0": [
+    null,
+    0,
+    8
+   ],
+   "ether intact to the west at each opening": [
+    null,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    42,
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "two rings, eastern gate opening": {
+  "beyond the printed cells: white": {
+   "opening blocks at sites 14, 7, 0": [
+    0,
+    8,
+    19
+   ],
+   "ether intact to the west at each opening": [
+    true,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    86,
+    [
+     0
+    ]
+   ]
+  },
+  "beyond the printed cells: ether": {
+   "opening blocks at sites 14, 7, 0": [
+    0,
+    8,
+    19
+   ],
+   "ether intact to the west at each opening": [
+    true,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    86,
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "three rings, arbitrary east": {
+  "beyond the printed cells: white": {
+   "opening blocks at sites 14, 7, 0": [
+    1,
+    9,
+    20
+   ],
+   "ether intact to the west at each opening": [
+    true,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    90,
+    [
+     0
+    ]
+   ]
+  },
+  "beyond the printed cells: ether": {
+   "opening blocks at sites 14, 7, 0": [
+    1,
+    9,
+    20
+   ],
+   "ether intact to the west at each opening": [
+    true,
+    true,
+    true
+   ],
+   "first departure at or west of the centre (tick, sites)": [
+    90,
+    [
+     0
+    ]
+   ]
+  }
+ }
+}

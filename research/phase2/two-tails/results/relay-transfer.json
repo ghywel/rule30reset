@@ -1,0 +1,44 @@
+{
+ "trials per ring count": 5000,
+ "seed": 20261204,
+ "1 rings": {
+  "opened within 60 blocks": 4040,
+  "first departure at the centre at tick 4n+10, nothing west of it earlier": 4040,
+  "whole-line opening block equals the driven one": 4040,
+  "earliest departure tick seen": 14,
+  "deadline of the theorem (no departure before)": 14,
+  "deadline respected": true,
+  "eastern observers that opened before the origin": 0,
+  "of these: ether to their west at that row, and the origin waited at least b": 0
+ },
+ "2 rings": {
+  "opened within 60 blocks": 1780,
+  "first departure at the centre at tick 4n+10, nothing west of it earlier": 1780,
+  "whole-line opening block equals the driven one": 1780,
+  "earliest departure tick seen": 46,
+  "deadline of the theorem (no departure before)": 46,
+  "deadline respected": true,
+  "eastern observers that opened before the origin": 1780,
+  "of these: ether to their west at that row, and the origin waited at least b": 1780
+ },
+ "3 rings": {
+  "opened within 60 blocks": 645,
+  "first departure at the centre at tick 4n+10, nothing west of it earlier": 645,
+  "whole-line opening block equals the driven one": 645,
+  "earliest departure tick seen": 90,
+  "deadline of the theorem (no departure before)": 90,
+  "deadline respected": true,
+  "eastern observers that opened before the origin": 1290,
+  "of these: ether to their west at that row, and the origin waited at least b": 1290
+ },
+ "4 rings": {
+  "opened within 60 blocks": 233,
+  "first departure at the centre at tick 4n+10, nothing west of it earlier": 233,
+  "whole-line opening block equals the driven one": 233,
+  "earliest departure tick seen": 138,
+  "deadline of the theorem (no departure before)": 122,
+  "deadline respected": true,
+  "eastern observers that opened before the origin": 699,
+  "of these: ether to their west at that row, and the origin waited at least b": 699
+ }
+}

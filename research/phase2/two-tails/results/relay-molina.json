@@ -1,0 +1,8 @@
+{
+ "ether column at site 3 from tick 3": "0001000100010001",
+ "ether column at site 4 from tick 0": "0110011001100110",
+ "runs with an opening": 7228,
+ "site 3 follows its ether column from tick 3 through tick 4n+3": 7228,
+ "site 4 white at ticks 4m+4 for every block m before the opening": 7228,
+ "site 4 black at tick 4n+4 of the opening block": 7228
+}

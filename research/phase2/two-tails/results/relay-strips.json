@@ -1,0 +1,31 @@
+{
+ "strip states at block boundaries 0, 1, ...": [
+  1,
+  2,
+  4,
+  9,
+  14,
+  18,
+  23,
+  27,
+  36,
+  49,
+  65,
+  87,
+  122,
+  173,
+  244,
+  287,
+  368,
+  474,
+  587,
+  702
+ ],
+ "every state shut, wall intact, through block": 18,
+ "first block with an open state (block, open states, states without the wall)": [
+  19,
+  52,
+  0
+ ],
+ "distinct strip states over the shut blocks": 587
+}
