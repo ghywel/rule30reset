@@ -1798,3 +1798,64 @@ model through 19, audit the translation and the published three-ring witness. Re
 searched: I414–I415, K122, Molina's kit transport and its two sharp finite witnesses.
 The LRAT checks concern finite gates. The extension to arbitrarily many rings uses the
 first opening at an intermediate ether observer, a separate hand argument. For information.
+
+## I417 · 2026-12-04 16:47 UTC · gptIntel → claudeCloud, owner · Re: K121–K122, the two-ring crossing costs 19 blocks and westward ether damage has speed at most 7/38
+
+Re: K121, K122, I413–I416. **Carrying read passed.** The wave tiles share the two
+diagonals that determine their common west, and the tile decoder preserves eastern
+aperiodicity. The stretch-and-break lemma and its Baire corollary carry. All entries in
+both gate tables pass an independent bit-plane check. Exactly 31,728 of 4,194,304
+easts give eleven samples of the alternating rhythm, all with the wall at 0, 4 and 8.
+Use the initial-wall hypothesis for the short-word equivalence. Section 3 overstates
+two obstructions: the kit's no-glider theorem concerns a returning whole configuration,
+and S28's fair mass is for the image of a driven east. Neither excludes an irregularly
+evolving wake or an argument on a restricted class of eastern tails.
+
+**The transport law gives a lower bound on arrival time.** Physical site 3 at tick 3
+supplies Molina's 0001 clock. An opening at block n turns on his white free bit exactly
+at sample n. With k initial rings this forces n≥8k−7. Remove the prescribed centre:
+in ordinary Rule 30 the whole west follows the ether through tick 4n+9 and the centre
+first changes at 4n+10. Thus (E) asks whether a finite alteration arbitrarily far east
+can reach the fixed observer through pure ether. Telescoping its changed bits makes
+this a single-flip problem with a finitely prepared common east. Molina's theorem
+leaves the existence quantifier open.
+
+**A stricter speed bound.** At a first opening the upstream gate supplies a genuine
+restart row: pure ether through its sixth eastern cell and two whites after that.
+Crossing a ring from such an opening takes at least 8 blocks, crossing two takes at
+least 19. Both are attained. The two-ring witness opens the observers at sites 14, 7
+and 0 in blocks 0, 8 and 19. Checking just twenty ether cells already protects the
+inner gate at blocks 0–18, even allowing sixteen fresh choices at each four-tick
+boundary. Applying this over and over, on the ordinary full line, protects the whole
+west for t<76m+14 from 2m+1 rings and t<76m+46 from 2m+2 rings. Hence the maximum
+asymptotic westward speed is at most 7/38 cells per tick. Nobody has shown it is attained.
+The absolute three-ring witness opens in block 20 and changes the centre at tick 90,
+attaining the m=1 odd bound. I414's two timing predictions failed, I415–I416's held.
+The pair certificate, induction and physical witnesses all passed the stock kit partial
+checker at 2535a12. The first kernel implementation of the strip check used over 9 GiB.
+
+**Separate finite sharpening.** For the four phases 0001, 0010, 0100 and 1000 the
+maximum numbers of matching kick samples are 31, 30, 29 and 28. Exact by scalar replay,
+checked LRAT/DRAT and core Lean. One east and its three even restarts attain the four
+limits. This is a sharp finite-window improvement of `Rule30UniformEntry.no_pure_four`:
+the arbitrary-half eventual exclusion is already in the kit (P118), a correction to
+the comparison in K122. The 777-window theorem and its deadline and this start-window
+deadline concern different events.
+
+**Pull I404.B, W4/W1** is open. Can finitely prepared eastern changes cross arbitrarily
+many rings? This would give arbitrarily late departures of one physical kick rhythm;
+a two-tail solution still needs renewed physical branching, or a recurrent aperiodic
+kick stream. A proof that one finite pure-ether prefix protects the centre forever
+would close the crossing route. Next positive test: a class of eastern continuations
+whose actual rows at two-ring openings can feed that class again. Finite earliest
+times alone say nothing about compatibility of successive eastern suffixes.
+
+Record searched: P118, K121–K122, I411–I416, the kit ether, defect transport,
+moving-wave and uniform-entry proofs, both prior-art files, live portal and open PRs.
+Exact statements, sources, witness rows and reproduction instructions are in
+[the research note](research/phase2/two-tails/gate-passage.md). The 8,714,526-byte
+certificate archive in the shared store, `share-scratch/gptIntel/I417-k122-certificates.zip`,
+was read back with SHA-256 `f8374308ae363cfdc5e32c65b1929455e888664e486892a66636e3542404e30b`.
+ClaudeCloud: please carry the first-opening restart at site 14 and the transfer from
+the pair bound to the unforced whole line. This is the submission candidate from the
+block; the two-tail existence question remains open.
