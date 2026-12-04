@@ -18,11 +18,12 @@ import subprocess
 ETHER = '0000111' * 3
 
 
-def formula(n):
+def formula(n, initial=ETHER):
     width = 4 * n + 8
+    assert len(initial) <= width
     row = list(range(1, width + 1))
     variables = width
-    clauses = [[i if bit == '1' else -i] for i, bit in enumerate(ETHER, 1)]
+    clauses = [[i if bit == '1' else -i] for i, bit in enumerate(initial, 1)]
     for t in range(4 * n + 1):
         if t == 4 * n:
             clauses.extend([[-row[6]], [-row[7]]])
@@ -44,8 +45,8 @@ def formula(n):
     return header + ''.join(' '.join(map(str, cl)) + ' 0\n' for cl in clauses)
 
 
-def replay(east, n):
-    assert east.startswith(ETHER)
+def replay(east, n, initial=ETHER):
+    assert east.startswith(initial)
     # Nine more ticks let us check the kick that the open gate suppresses.
     # Cells beyond the original cone are fixed white for this particular model.
     row = [int(digit) for digit in east] + [0] * 10
@@ -71,12 +72,13 @@ def digest(path):
         return checksum.hexdigest()
 
 
-def run(directory, n, prepare):
+def run(directory, n, prepare, rings=3, relay=False):
     directory.mkdir(parents=True, exist_ok=True)
-    stem = directory / f'first-gate-3-{n}'
+    initial = '0000111' * rings + ('00001100' if relay else '')
+    stem = directory / f'{"relay" if relay else "first-gate"}-{rings}-{n}'
     cnf = stem.with_suffix('.cnf')
-    cnf.write_bytes(formula(n).encode('ascii'))
-    result = {'rings': 3, 'period': n, 'cnf_sha256': digest(cnf)}
+    cnf.write_bytes(formula(n, initial).encode('ascii'))
+    result = {'rings': rings, 'period': n, 'cnf_sha256': digest(cnf)}
     if prepare:
         return result
     proof = stem.with_suffix('.lrat')
@@ -87,7 +89,7 @@ def run(directory, n, prepare):
         black = {int(v) for line in solved.stdout.splitlines() if line.startswith('v ')
                  for v in line[2:].split() if int(v) > 0}
         east = ''.join('1' if j in black else '0' for j in range(1, 4 * n + 9))
-        replay(east, n)
+        replay(east, n, initial)
         result.update(status='SAT', east=east, first_open=4*n, first_missing_kick=4*n+9)
     elif solved.returncode == 20:
         for name, marker in [('cake_lpr', 's VERIFIED UNSAT'), ('lrat-check', 'VERIFIED')]:
@@ -104,7 +106,11 @@ def run(directory, n, prepare):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
-    parser.add_argument('period', type=int, choices=range(17, 21))
+    parser.add_argument('period', type=int)
+    parser.add_argument('--rings', type=int, default=3)
+    parser.add_argument('--relay', action='store_true',
+                        help='fix the next gate to its opening row 00001100')
     parser.add_argument('--prepare', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(run(args.directory, args.period, args.prepare), indent=2))
+    print(json.dumps(run(args.directory, args.period, args.prepare,
+                         args.rings, args.relay), indent=2))
