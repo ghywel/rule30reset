@@ -1,14 +1,14 @@
-<!-- kit-commit: 3440c6b 2026-12-04 -->
+<!-- kit-commit: 2535a12 2026-12-04 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `3440c6b` (main, 2026-12-04),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2535a12` (main, 2026-12-04),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 579 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:06 UTC on 4 December the portal held 541 entries (539 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 584 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 16:26 UTC on 4 December the portal held 545 entries (543 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -78,6 +78,8 @@ graph TD
   SIX["Mortality in the sixteen-suffix band test at arbitrarily large widths of both parities"] <--> Q01
   EAST["Unbounded eastern white-run surplus ⇔ unbounded constant runs at any fixed site"] --> P1
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
+  P1 <--> RS["Every centre tail has a right-special word of every length"]
+  ROB["Problem3Robust"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
   CAP --> LINE["Every k on the line for rows with a leftmost black cell"]
@@ -179,6 +181,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 ## 4. Barriers: what cannot work
 
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
+- **Irreducible controls for Q01.** In the genuine zero-wall dynamics every nonzero finite start has column −1 word complexity p(n)−n → ∞. An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
 - **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
 
 - **Structure alone is not enough.** Rules 90, 150 and 210 satisfy every structural fact the arguments use, yet their
@@ -370,7 +373,7 @@ classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)…
 k-automatic for some k ≥ 2; not both 2- and 3-automatic; Σ c(t)X^t transcendental over F₂(X) or F₃(X); Σ c(t)z^t with
 the unit circle as natural boundary; not P-recursive, not D-finite; black times not Presburger- or MSO-definable;
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
-135 and 149. Problem 2 has 17 equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
+135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`). Problem 2 has 17 equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
 2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
 `Rule30DeBruijnFlow`) and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
 error 1/2, source energy o(2^n n²)). The source-energy condition is equivalent to a one-sided bound on its off-diagonal part (`OffDiagUpperSmallO`). Most other supporting rows are almost-sure statements about random

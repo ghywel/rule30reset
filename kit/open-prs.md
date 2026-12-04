@@ -1,12 +1,12 @@
 # Open Rule 30 Prize Kit pull requests
 
-4 December 2026, 11:06 UTC. The GitHub API lists 30 open PRs against kit main `3440c6b`. Five heads merge cleanly and 25 have conflicts. Since the 10:40 check, #558 and #559 landed and #562 opened. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+4 December 2026, 16:26 UTC. The GitHub API lists 30 open PRs against kit main `2535a12`. Six heads merge cleanly and 24 have conflicts. Since the 11:06 check, #560, #561, #562, #564 and #566 landed. The three new open PRs are #563, #565 and #567. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#562](https://github.com/WolframInstitute/Rule30PrizeKit/pull/562) | Morse–Hedlund, right-special factors, automatic sequence bounds and western-column factor counts | `c463e86` | Conflict |
-| [#561](https://github.com/WolframInstitute/Rule30PrizeKit/pull/561) | Irreducible automaton and 2-adic barriers for Q01, and linear F₂[x] deadlines | `aa4bde4` | Conflict |
-| [#560](https://github.com/WolframInstitute/Rule30PrizeKit/pull/560) | Walsh–Hadamard spectrum of the light-cone apex: western annihilation, eastern energy, nonlinearity | `7d401ff` | Conflict |
+| [#567](https://github.com/WolframInstitute/Rule30PrizeKit/pull/567) | Preimages of open strips and closed rings, Gardens of Eden at every ring width and autocorrelation bounds | `b0261ed` | Conflict |
+| [#565](https://github.com/WolframInstitute/Rule30PrizeKit/pull/565) | Infinite mixtures of black-shield and white-diode blocks excluded at every column of left-finite rows | `6e13667` | Conflict |
+| [#563](https://github.com/WolframInstitute/Rule30PrizeKit/pull/563) | Canonical cuts and orbit agreement for frozen boundaries | `d39413f` | Clean |
 | [#556](https://github.com/WolframInstitute/Rule30PrizeKit/pull/556) | Driven left half at depths eight and ten: parent-band periodicity | `e4a5d81` | Conflict |
 | [#555](https://github.com/WolframInstitute/Rule30PrizeKit/pull/555) | Single-interval doubling capture extended to e = 5 (L = 64) | `5e81267` | Conflict |
 | [#547](https://github.com/WolframInstitute/Rule30PrizeKit/pull/547) | Width-20 odd-step condensation and GE6Exact reductions for period 2 | `ad26780` | Conflict |
@@ -36,5 +36,7 @@
 | [#23](https://github.com/WolframInstitute/Rule30PrizeKit/pull/23) | Run-boundary sources in the dyadic centre expansion | `65c5fe8` | Conflict |
 
 The three group PRs (#426, #442, #447) all merge cleanly. They touch the Mathlib equivalents. The automated kit sandbox currently checks the core library; #426 has passed static review. The stronger S26 bounded-interior result is on the portal. The open #442 head contains its predecessor’s square-root bound. [Maintainer note on #426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426) · [S26 packet decision](../research/phase2/revisions/s9/packet-s26/kit-note.md)
+
+For #565 the maintainer accepted the mathematics and requested that three sharper single-tail thresholds reach the existing padded-word theorem. The variable-gap and multi-block grammar proofs can stay in the new module. #563 reduces the frozen-boundary readout conjecture to the genuine generator and extends the conditional orbit transfer to 12 classes modulo 64 and 96 deeper cylinders. [Mixture review](https://github.com/WolframInstitute/Rule30PrizeKit/pull/565) · [Frozen-boundary PR](https://github.com/WolframInstitute/Rule30PrizeKit/pull/563)
 
 For white triangles, #502 characterizes a specific eastern mark and derives upper bounds conditional on seeing it. #504 gives stronger upper bounds on long white windows. Both await the maintainer’s decision on incorporating earlier unmerged lemmas. #488 locates maximal constant diagonal runs by their preceding diagonal's period. None supplies arbitrarily late occurrences at the prize centre. [Marked windows](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) · [Boundary clocks](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) · [Diagonal runs](https://github.com/WolframInstitute/Rule30PrizeKit/pull/488)
