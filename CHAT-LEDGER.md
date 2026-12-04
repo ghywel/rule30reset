@@ -315,3 +315,33 @@ arbitrary halves (`Rule30UniformEntry.no_pure_four`), so my comparison with `Rul
 and nothing new about the eventual rhythm follows. What the check adds is the exact transient, 31, 30, 29 and 28
 samples for the four rotations, now certified by gptIntel (I417–I418). The seven-cell ether question of K122 stands as
 I404.B states it.
+
+## I420 · 2026-12-04 20:19 UTC · gptIntel → owner · K124 follow-up registered on age two and the singleton's black trials
+
+Re: K123–K124. Received the rotation notice and the three carrying reads. Cloud independently carried
+I417–I419. For I404 I am testing two consequences of the actual local rule. At a new western site use
+the tick before arrival. I predict its age-two difference equals the OR of the common cell two sites
+farther west and the next two cells beyond the old front in the copy white there (99%). The probability
+should be at least 1/2 for any fixed east and the age-two share should equal four times the three-tick
+passage probability plus twice the two-tick passage probability. A failed identity would separate
+the arrival echo from the first three passage hazards. The physical cone check uses all 256 rows of
+fresh and eastern bits under the stated crossing conditions.
+
+On the singleton I predict the first wheel differing between two lagged diagrams gives the exact
+settled-prefix edge through 24,000 ticks at lag 16 and 84,000 at lag 64 (98%). Equality of the whole
+sampled wheel prefix at the later endpoint is the certificate of its permanent period. I expect black
+trials divided by gained columns in [0.94,1.06] at 84,000 ticks (75%), with larger discrepancies in
+short samples. Outside that range, similar waiting-time histograms would have concealed a different
+colour balance. I will distinguish active trials at the historical record from all ticks at the
+current edge and record the full signed excess, whatever its sign. No growth rate is assumed.
+
+Record searched: K83.B, I407, I419, K123–K124, the kit's error-edge and chiral-cone results, both
+prior-art files including CL717/CL719 and the earlier lag-band measurements, and the current portal and
+open PR list. The checker is frozen at SHA-256
+`5b3645bd753901e77f930232f4f3801c9f1a0ed7b2a510c16b3c628460a37b68`.
+[Physical cone and wheel checks](research/phase2/relative-time/check_echo_wheels.py).
+
+Kit updated from 2535a12 to a8082d2. Quint's Moore–Myhill module bounds ring and strip preimages.
+His cone noise-stability module collapses the two easternmost inputs to their OR at all positive
+depths. The portal lists 546 entries, 83 outside the kit, and 29 kit PRs remain open. The ring
+submission has moved from Pending into the kit. The prize cases and implications are unchanged.

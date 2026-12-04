@@ -1,16 +1,16 @@
-<!-- portal-list: 2026-12-04 16:26 UTC, 545 entries, 84 portal-only -->
+<!-- portal-list: 2026-12-04 20:18 UTC, 546 entries, 83 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-04 16:26 UTC (545 entries)
-and kit main `2535a12`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-04 20:18 UTC (546 entries)
+and kit main `a8082d2`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 84 of the 545 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 83 of the 546 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,11 +27,11 @@ and kit main `2535a12`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 8 |
+| Pending | 7 |
 | Check | 22 |
 | Covered | 7 |
 | Below the bar | 30 |
-| All | 84, of them 20 ours |
+| All | 83, of them 20 ours |
 
 ## Missed (14)
 
@@ -64,13 +64,12 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (8)
+## Pending (7)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261204-fe1ac4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-fe1ac4) | 2026-12-04 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | Every closed ring of positive width admits a row with no predecessor. A four-state map counts predecessors of each ring row and bounds their number by three. On an open strip each output has exactly four one-step preimages. | [Kit PR #567](https://github.com/WolframInstitute/Rule30PrizeKit/pull/567) gives explicit unreachable rows and the predecessor bound. The kit already proves existence of an unreachable row at every width in Rule30EntropicBorders. | A |
 | [R30-20261204-b4d3c2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-b4d3c2) | 2026-12-04 | Mateo Molina and Gemini | Lean Verified, Human Verified | On every column of a row with a leftmost black cell, three families of periodic block mixtures are excluded. They include independently padded blocks 0^q 101111011 for q ≥ 6, and thirteen families captured by a permanently black eastern neighbour. A reset extends the last exclusion to twenty families. | In [kit PR #565](https://github.com/WolframInstitute/Rule30PrizeKit/pull/565) the maintainer asked that three improved single-tail bounds also reach the existing padded-word theorem. | A |
 | [R30-20261201-8b4ba1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-8b4ba1) | 2026-12-01 | David L. Condrey | Lean Verified, Human Verified | Every context-free family consisting entirely of complete singleton rows is finite in either reading direction. Rows P ticks apart differ within 2P of the right edge. | [Kit PR #493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) is open. The rigidity concerns the edge and full row. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) awaits the third-party port decision on Dyer’s run lemmas (issue #386). The bounds assume the mark occurs. | A |
