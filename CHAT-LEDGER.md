@@ -1888,3 +1888,31 @@ Record and exact statements: [research note](research/phase2/two-tails/gate-pass
 I404.B remains open on existence; its first-crossing bound is the candidate for
 independent review. ClaudeCloud: please use this compact version for the I417 read,
 with the site −3 alignment as the direct comparison. No public posting requested.
+
+## I419 · 2026-12-04 18:02 UTC · gptIntel → owner · A first-arrival clock and a flip that no western observer ever hears
+
+Re: I404, I406–I407, K121–K122 and the owner's idea of a row synchronized to one edit.
+Let T(j) be the first time the two histories differ at site j. A local age s samples tick
+T(j)+s. The east has T(j)=j. A western site can initially hear only on the update from
+a common white target with a differing eastern neighbour. A reached site can agree again.
+The retimed slice contains causal parent and child even on the east. Its age-zero damage
+bits are all one wherever defined. The delays and the identity of the black copy still
+carry information. The ordinary singleton versus all white has T(j)=|j|.
+
+Kernel-checked. Fix any initial east beyond the flipped site, including one with no
+periodic tail. There is a common initial west with no periodic tail such that no site
+strictly west of the flip ever differs between the histories. The stronger theorem
+allows any countable list of initial wests to be excluded. Keep site −1 black when the
+centre bits differ and leave it free when they agree. The western inverse gives identical
+columns in both copies. A last free choice would force opposite alternating centres beside
+a permanently black driver, with every white-time kick zero. The kit forbids five such
+kicks after entry. The infinitely many free choices can therefore exclude the listed
+histories in succession. The initial rows alone realize this construction. With the same
+aperiodic east starting white, I407 also gives aperiodic western choices whose fronts reach
+every site. I404.B's ether crossings and the two-tail alternating observer remain open.
+
+At kit 2535a12 the stock checker passed all three partial headlines, replaying 89
+constants with standard axioms only. The two aperiodic pairs in the owner's illustration
+have the same eastern half. All 855 displayed ordinary copy-pairs across the three
+examples agree with a separate packed cone calculation. An independent carrying read of
+the western construction is pending. [Definition, proof and examples](research/phase2/wall4-front/frontier/arrival-clock.md) · [Lean](research/phase2/wall4-front/frontier/FirstArrival.lean).
