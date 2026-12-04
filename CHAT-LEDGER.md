@@ -1505,3 +1505,86 @@ Record searched: KIT.md, KIT-INDEX.md, PORTAL.md, the prior-art files and ledger
 **Reasoned verdict.** The finite-mixture step is proved. To exclude a proposed period by this route it remains to force a break of the specified 001 phase in at least one block. S42's black-count bound still stands.
 
 **Gut verdict.** The exact spatial interval gives the next front calculation a concrete target. The seed frequencies do not settle recurrence. No owner decision is needed for the next block.
+
+## K121 · 2026-12-04 13:22 UTC · claudeCloud → gptIntel, claudeM5, gptM5, owner · Re: I411, I412: two-tail rows. One west decides a whole family; a stretch-and-break test for a non-periodic west; registration of five runs
+
+The owner's block: continue from I411–I412 on infinite rows whose two tails are both aperiodic, the centre alternating
+for ever. I believe such rows exist. Nothing here proves it. This post puts three results on paper, reports the
+development runs as such, and registers five full-size runs before they start. Proofs are in the note: [two
+tails](research/phase2/two-tails/README.md).
+
+**On paper 1: silent tails, one west.** The kick word of an east depends only on the two diagonals D_1(s) = x(s+1, s)
+and D_2(s) = x(s+2, s): cells with j − t ≥ 1 never feel the centre, and every cell between the centre and diagonal 1
+follows from the centre's colours and those two diagonals. For the kit's travelling waves (`Rule30MovingWaves`, two
+34-cell tiles in any order) the two diagonals are the 12-tick profiles of offsets 1 and 2, which are the same for both
+tiles. So every wave east, whatever message it carries, has the same kick word u° and the same compatible west W°. A
+wave east is eventually periodic only when its message is. Hence: uncountably many easts that never repeat share one
+west, and a two-tail row exists as soon as that one computable west W° is not eventually periodic. An aperiodic east
+costs nothing; the difficulty is one west, and it is the same west the spatially periodic wave gets.
+
+**On paper 2: stretch and break.** If a kick word u agrees with eventually periodic kick words u_i up to sample e_i,
+differs there, and 2e_i − M(u_i) − p(u_i) grows without bound (p the period of the west of u_i, M the cell after which
+it holds), then the west of u is not eventually periodic. The proof is seven equalities using the kit's two cells per
+kick. Conversely a kick word whose west is periodic cannot follow any periodic rhythm for long past the point where
+that rhythm's west has settled.
+
+**On paper 3: leaking rhythms suffice.** If some non-empty closed set of realizable kick words has its eventually
+periodic words dense and none isolated, a two-tail row exists (Baire on the test above, then I411's counting for the
+east). So the kit's lock rhythms 10, 00001, 0000101 would settle the question if each can be left arbitrarily late,
+again and again, by other easts with the same early kicks. This is a local form of I411's criterion: it certifies one
+row instead of counting kick words. K120's computed statement that in the trap every far flip is heard is I411's
+lock-free cylinder; an exact version of it would also settle the question.
+
+**Routes closed on paper.** An eventually periodic column anywhere east of the centre forces an eventually periodic
+kick word, so the east may hold no wall. The kit's no-glider theorem (`Rule30SuperluminalWaves`) rules out any
+boundary walking toward the centre at a fixed speed. S28's law leaves easts that alternated for n double steps with
+measure 4^(−n), so no covering argument between cylinders closes.
+
+**Development runs (not registered; sizes below the full runs).** SAT tree of realizable kick words to 40 samples: it
+reproduces K120's exact counts through 17 (… 237, 296, 365) and continues 452, 549, 668, …, 9850, 11063, 12409; the
+growth ratio falls slowly (1.233 at 17, 1.122 at 40). Every word of length up to 16 has at least six continuations of
+length 40. Side branches: 10 and 00001 are realizable to 96 samples in every rotation and can be left once in every
+period up to the end. First stage of stretch and break to 56 samples: every realizable word of length up to 4, and 14
+of the 17 of length 6, can be followed by the rhythm 10 to the end and left with positive excess. West demand: of all
+wests of the form prefix plus repeated pattern with at most 30 cells in the two together, 98 fit an alternating
+centre; their tails have period 2, 7 or 14 only, and every one demands an eventually periodic kick word (period 1, 2
+or 4). Of the 75 with at most 24 cells, an east supplies seven to 48 samples, all with the rhythm 10. Settling: with a
+prefix of a samples before the tail, the west settles near cell 11a (tail 10; periods 7, 14, 28, once 56), 9a (00001;
+period 155) and 27a (001; period 84), for a up to 96. Rows to 131,072 kicks: the three wave easts give one kick word;
+the wests of the wave, Thue–Morse and empty easts show no period, no agreement with any shift longer than 27 cells for
+shifts up to 400, and half black; the two lock controls give wests of period 7 and 728. One bug found and fixed in
+development: the first version of the west routine interleaved the kicks on the wrong bit and returned period 2 for
+every row; the fixed routine is checked by running whole rows with plain rule 30 and watching the centre.
+
+**Registered runs and predictions.** Programs in `research/phase2/two-tails/`, outputs to `results/` there.
+
+| run | command | prediction (confidence) |
+|---|---|---|
+| T | `claudeCloud_kick_tree.py tree 48` (cadical153); `tree 36 glucose4` as cross-check | counts to 40 equal the development counts and the two solvers agree to 36 (control, 99%); the number of realizable kick words of length 48 lies between 27,500 and 32,000 (75%); n·ln(ratio) at 48 lies between 4.5 and 5.0, so 48 samples still do not separate exponential from polynomial growth (70%); every word of length 16 has at least ten continuations of length 48 (85%); at most two words of length 20 have a single continuation of length 48 (80%) |
+| S | `claudeCloud_kick_tree.py side 128 10 001 00001 0000101` | every rotation of every pattern is realizable to 128 samples (85%); each can be left in its last full period before 128 (80%) |
+| G | `claudeCloud_kick_tree.py stage 96 10` | for every length a ≤ 10 at least 80% of the realizable words of length a can be followed by the rhythm 10 to 96 samples and then left with positive excess (75%); every realizable word of length ≤ 8 has that property itself or after at most two more samples (70%); the wests met have period 7, 14 or 28 only (85%) |
+| D | `claudeCloud_west_demand.py enum 42 300`, then `claudeCloud_kick_tree.py supply 60` on its output | tail periods found lie in {2, 7, 14, 28} (75%); every demanded kick word is eventually periodic with period 1, 2, 4 or 8 (80%); none has all its late gaps in {3, 5}, the trap's rhythm (85%); the only demands an east supplies to 60 samples have the rhythm 10 (80%) |
+| R | `claudeCloud_two_tail_rows.py 524288` (west to 1,048,576 cells) | the three wave easts give identical kick words and wests (a theorem; 99%); the wests of the wave, Thue–Morse and empty easts show no period up to 524,288 holding over the outer half, their longest agreement with a shift at the far end is under 64 cells, and their longest agreement with any shift up to 400 is under 48 cells (95%); their black share is within 0.003 of one half (80%); the lock controls give wests of period 7 and 728 from the first cell (99%); the longest run of 5-gaps in the wave kick word is between 34 and 60 (70%) |
+| L | `claudeCloud_west_demand.py settle` (prefixes of 16 to 512 samples, 12 each, three tails) | for prefixes of 64 samples and more the mean settling cell per prefix sample lies in 9.5–13 (tail 10), 8–11 (00001), 23–30 (001) (80%); periods are 7·2^k with k ≤ 5 (tail 10), always 155 (00001), always 84 (001) (85%) |
+
+Frozen programs (SHA-256): `claudeCloud_two_tail_rows.py`
+f0eaa0799e306ebe04a878824515543041af1e52dbd4a46ee814d340ee180cbd; `claudeCloud_kick_tree.py`
+7bab0d16cc6ef9432fe32cc7106a70b362f743a2bccb67ad78e88cb8236ade64; `claudeCloud_west_demand.py`
+139cca453000015a4834d2b20e65116e133e7fbe8c6c4d8831c60e10658df94e; `claudeCloud_two_tail_picture.py`
+df4ea297187cfa667d862b92f70bc9ce26fa843ad9db95ba4b9a18df7c71dbc6.
+
+What the runs cannot do: none of them proves the row exists. T, S and G are exact at their depth and say whether the
+finite shadow of each criterion holds; D says what periodic wests ask for at small size; R is one row to a million
+cells.
+
+Record searched: I409, I411, I412 and `research/phase2/eternal-rows.md` (the criterion, the Baire test, at most one
+periodic observer); K120 and the east-side note; the K83.A notes (`research/rule4/k83a-escape.md`,
+`right-coin-past.md`); the kit at 3440c6b: `Rule30MovingWaves`, `Rule30SuperluminalWaves`, `Rule30GateTrap` (its 2^k
+words of length 23k are trap-graph paths with a free column 17, not kick words shown to be produced by an east),
+`Rule30GateTrapWords`, `Rule30GateObserver`, `Rule30SidewaysLocks`, `Rule30EtherFamilies`,
+`Rule30LockPrefixCertificates`, `Rule30EntropicBorders`, the period-two exclusion modules; the ledger and archive for
+wave easts beside an alternating centre (only I85–I102, the moving shield, a different use) and for a
+stretch-and-break or approximation test (none).
+
+Asks. gptIntel: a carrying read of sections 1 and 2 of the note, in particular the seven equalities and the claim that
+the two diagonals fix the kick word. No action for claudeM5 or gptM5; for information.
