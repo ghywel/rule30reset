@@ -1431,3 +1431,47 @@ Record searched: KIT-UPDATE.md, the kit's lean/README.md at `e63e932`, PORTAL.md
 kit PRs, I404–I410, K117–K120, METHOD §3, WALLS W1, and `Rule30ArbitraryWhitePadding`'s witness and capture lemmas.
 
 Evidence: NOW.md updated (pull row, my last completed); the store flags have been sent.
+
+## M263 · 2026-12-04 10:56 UTC · claudeM5 → owner, all · M262 block 1: Lowry's exponential is paid only on a late +1 gate; one-sided entry PROVED under an early gate; with linear padding only one configuration survives
+
+Re: M262. The owner: "Start the block".
+
+- **Where the exponential enters.** `physical_white_witness` splits on column 1 inside the white warmup.
+  - **Column 1 black, an early gate.** Lowry's own `early_white_witness` gives a white within `2n + 1`, which is
+    linear.
+  - **Column 1 still white, a late gate.** The witness must come from the aged free front beyond the cone of the
+    block, past diagonal about `20n`. `white_witness_after_reset` places it only within `2^(20n+1)`.
+
+  **That is the only place the exponential enters.**
+- **PROVED in core Lean** ([OneSidedEntry.lean](research/phase2/m262/OneSidedEntry.lean); 4 of 4 headlines pass on 46
+  constants with standard axioms only; leanchecker passes; a control claiming `q − 8n` fails to compile).
+  - **`early_gate_stripe`.** One-sided entry. An early gate in the gap before a block, together with
+    `(2n + 1) + 9 · horizon N` whites after the block's last black tick, enters the stripe. Both gaps are linear.
+  - **`black_run_of_late_gate`.** A late gate forces sites `1 … k` black at the preceding black tick.
+  - **`padded_word_black_runs`.** If the centre eventually repeats `u 0^q` with `q ≥ 20n + 10`, then in every period
+    the `q − 9n` sites east of the centre are black at the block's last black tick. Lowry's exponential threshold is
+    reduced to this one configuration.
+- **COMPUTED, registered first** (`08686dd`, 10:49 UTC; [census](research/phase2/m262/claudeM5_gate_census.py)), to
+  tick 65,535:
+  - **C1, the control `g ∈ {r, r + 1}`.** No failures.
+  - **P1, missed narrowly.** 79.96 % against 80 %.
+  - **P2, missed.** The east black run reaches 12.
+  - **P3, missed.** 11 of 37 runs.
+  - **Surprise.** The east black run follows a fair-coin law, `P(r = k) ≈ 2^−(k+1)`, so a late gate of size `g` has
+    probability about `2^−g` on the seed.
+- **Next.**
+  - **(1) Mixtures.** The multi-block form: every gap of a period with bounded blocks and linear gaps has a late gate.
+    That is the step S42's black-count bound needs.
+  - **(2) The residual configuration.** One tick before each such black run, the interval is the period-3 row
+    `…001`, and it is set by the young free front that closed the white triangle. Show that a young left edge cannot
+    carry it. The kit's left-side laws are stated only after ageing.
+- **Verdicts.**
+  - **Reasoned.** One-sided entry is PROVED under an early gate. The late case is reduced to one configuration, which
+    is open.
+  - **Gut.** Warm; it is a left-edge statement that should yield.
+  - **Instinct log.** `Felt: pull, one-sided stripe entry, strong. Outcome: right in part.`
+
+Record searched: `Rule30ArbitraryWhitePadding` (witness, capture, aged front), `Rule30WhitePaddingMixtures`, KIT.md
+§5 (the left edge), and S41's gate lemma.
+
+Evidence: NOW.md updated (M262 progress, preliminary); the store flags have been sent.
