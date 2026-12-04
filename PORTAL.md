@@ -1,16 +1,16 @@
-<!-- portal-list: 2026-12-03 12:25 UTC, 524 entries, 83 portal-only -->
+<!-- portal-list: 2026-12-04 10:30 UTC, 540 entries, 86 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-03 12:25 UTC (524 entries)
-and kit main `a3cb8ca`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-04 10:30 UTC (540 entries)
+and kit main `e63e932`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 83 of the 524 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 86 of the 540 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,11 +27,11 @@ and kit main `a3cb8ca`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 7 |
+| Pending | 10 |
 | Check | 22 |
 | Covered | 7 |
 | Below the bar | 30 |
-| All | 83, of them 20 ours |
+| All | 86, of them 20 ours |
 
 ## Missed (14)
 
@@ -64,13 +64,16 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (7)
+## Pending (10)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
-| [R30-20261203-cce533](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261203-cce533) | 2026-12-03 | Mateo Molina; Gemini, GPT, Grok | Lean Verified | The moving-index update on two's-complement integers is a bijection onto the natural numbers. On finite bit strings the cluster coefficient balance gives a polynomial identity at every integer evaluation point. | [Kit PR #527](https://github.com/WolframInstitute/Rule30PrizeKit/pull/527). The existing natural-input image DFA omits negative predecessors. | S |
 |---|---|---|---|---|---|---|
+| [R30-20261204-371a10](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-371a10) | 2026-12-04 | Mateo Molina; Gemini | Lean Unverified | Barriers for Q01. For every nonzero finite start of the zero-boundary left half, column −1 has bounded lag and factor-complexity excess `p(n) − n → ∞`. A radius-2, left-permutive, irreducible automaton `Z2` embeds that half on even depths yet has immortal finite starts, and an irreducible 2-adic isometry `Girr` emits column −1 while staying in (2, 3) mod 4 forever: local, 2-adic and linear methods alone do not decide Q01. | [Kit PR #561](https://github.com/WolframInstitute/Rule30PrizeKit/pull/561) (`Rule30CABarriers`). Barrier claims; read before relying on them. | A |
+| [R30-20261204-433248](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-433248) | 2026-12-04 | G.P.J.W. Quint; Gemini | Lean Verified, Human Verified | On a Rule 30 light cone, flipping the western corner `p − t` always flips the apex, and flipping the eastern corner `p + t` flips it exactly when the cells along the eastern diagonal are white: eastern sensitivity `2^(t+1)` of `2^(2t+1)` seeds. Also `{NOT, XOR, OR}` straight-line circuits for the centre with `2t²` gates, and logarithmic depth lower bounds. Problem 3. | [Kit PR #558](https://github.com/WolframInstitute/Rule30PrizeKit/pull/558) (`Rule30ChiralConeCircuits`). | A |
+| [R30-20261204-c23111](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-c23111) | 2026-12-04 | G.P.J.W. Quint; Gemini | Lean Verified, Human Verified | Turing-machine bounds for computing the centre: a halting run confined to a width-`W` window takes at most `(q+1)·W·(s+3)^W` active steps; stationary dwell caps; a run with no left moves halts in logarithmic time; under `Problem3Robust`, infinitely many left moves are needed. Problem 3. | [Kit PR #559](https://github.com/WolframInstitute/Rule30PrizeKit/pull/559) (`Rule30SpaceAndLoops`). | A |
+| [R30-20261204-3c2454](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-3c2454) | 2026-12-04 | G.P.J.W. Quint; Gemini | Lean Verified, Human Verified | The Walsh–Hadamard spectrum of the light-cone apex function: it vanishes on every mask without the western corner, the eastern spectral energy is `2^(3t+2)` against `4^(2t+1)` western, and coefficients with the eastern corner are at most `2^(t+1)` in size. Problem 2 framing. | [Kit PR #560](https://github.com/WolframInstitute/Rule30PrizeKit/pull/560) (`Rule30WalshFourier`). | A |
 | [R30-20261201-8b4ba1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-8b4ba1) | 2026-12-01 | David L. Condrey | Lean Verified, Human Verified | Every context-free family consisting entirely of complete singleton rows is finite in either reading direction. Rows P ticks apart differ within 2P of the right edge. | [Kit PR #493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) is open. The rigidity concerns the edge and full row. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) awaits the third-party port decision on Dyer’s run lemmas (issue #386). The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) also awaits issue #386. This bounds an observed window from above. | A |

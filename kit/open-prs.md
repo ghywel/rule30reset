@@ -1,15 +1,21 @@
 # Open Rule 30 Prize Kit pull requests
 
-3 December 2026, 12:28 UTC. The GitHub API lists 25 open PRs against kit main `a3cb8ca`. Six heads merge cleanly and 19 have conflicts. The new head #527 also conflicts in the module count in `Rule30PrizeKit.lean` in a local `git merge-tree` against this main. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+4 December 2026, 10:40 UTC. The GitHub API lists 31 open PRs against kit main `e63e932`. Seven heads merge cleanly and 24 have conflicts. Since 3 December, #527 and #460 landed, and eight new heads arrived (#533, #547, #555, #556, #558–#561); #558–#561 carry four of today's portal entries. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#527](https://github.com/WolframInstitute/Rule30PrizeKit/pull/527) | Signed cluster coefficients and a unique two's-complement predecessor of every natural moving-index row | `40488f7` | Conflict |
+| [#561](https://github.com/WolframInstitute/Rule30PrizeKit/pull/561) | Irreducible automaton and 2-adic barriers for Q01, and linear F₂[x] deadlines | `aa4bde4` | Clean |
+| [#560](https://github.com/WolframInstitute/Rule30PrizeKit/pull/560) | Walsh–Hadamard spectrum of the light-cone apex: western annihilation, eastern energy, nonlinearity | `7d401ff` | Clean |
+| [#559](https://github.com/WolframInstitute/Rule30PrizeKit/pull/559) | Turing-machine space and time bounds for the centre, and left-move necessity under Problem3Robust | `bde47be` | Conflict |
+| [#558](https://github.com/WolframInstitute/Rule30PrizeKit/pull/558) | Chiral closing borders, eastern influence 2^(t+1), and Boolean circuits for the centre | `d707f75` | Conflict |
+| [#556](https://github.com/WolframInstitute/Rule30PrizeKit/pull/556) | Driven left half at depths eight and ten: parent-band periodicity | `e4a5d81` | Conflict |
+| [#555](https://github.com/WolframInstitute/Rule30PrizeKit/pull/555) | Single-interval doubling capture extended to e = 5 (L = 64) | `5e81267` | Conflict |
+| [#547](https://github.com/WolframInstitute/Rule30PrizeKit/pull/547) | Width-20 odd-step condensation and GE6Exact reductions for period 2 | `ad26780` | Conflict |
+| [#533](https://github.com/WolframInstitute/Rule30PrizeKit/pull/533) | Sharpened horizontal hearing: 6- and 7-cell channel caps 13/11 and pair density 7/58 | `d710bc4` | Conflict |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Upper bounds for white windows from the actual boundary clocks | `e7f4541` | Conflict |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | A marked black interruption in a white window | `3a90071` | Conflict |
 | [#493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) | Complete singleton rows forming a context-free language | `8f87a0d` | Clean |
 | [#488](https://github.com/WolframInstitute/Rule30PrizeKit/pull/488) | Maximal constant runs on right diagonals | `1aab799` | Conflict |
-| [#460](https://github.com/WolframInstitute/Rule30PrizeKit/pull/460) | Eight-cell eastern observations and an obstruction to a 001 clock | `1847797` | Clean |
 | [#447](https://github.com/WolframInstitute/Rule30PrizeKit/pull/447) | S28 · Law of the driven right half | `330ad53` | Clean |
 | [#442](https://github.com/WolframInstitute/Rule30PrizeKit/pull/442) | S26 · Limiting density pentagon from every right half | `d7575ee` | Clean |
 | [#430](https://github.com/WolframInstitute/Rule30PrizeKit/pull/430) | Local information forcing the 001 gate | `69e3dfa` | Conflict |

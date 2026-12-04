@@ -1,7 +1,7 @@
-<!-- kit-commit: a3cb8ca 2026-12-03 -->
+<!-- kit-commit: e63e932 2026-12-04 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a3cb8ca` (main, 2026-12-03),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e63e932` (main, 2026-12-04),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
@@ -33,9 +33,9 @@ All three are open. Every result in the kit is partial.
 |---|---|
 | Period 1 | **Proved** for every column, and for every configuration with a leftmost black cell. |
 | Small periods | **Proved:** no eventual period P ≤ 4096 with transient ≤ 8192 (`Rule30Window`); any eventual period has T + P ≥ 16359 (`Rule30FactorWindow`). |
-| Period 2 | Reduced to statements about the zero-boundary left half (Q01 and weaker forms, §3). All **open**. Q01 is proved for every start of width ≤ 52. At width 52 the least uniform even death bound is 96. |
+| Period 2 | Reduced to statements about the zero-boundary left half (Q01 and weaker forms, §3). All **open**. Q01 is proved for every start of width ≤ 52. At width 52 the least uniform even death bound is 96. The right-half dichotomy holds for a right half with at most one black cell (`Rule30PeriodTwoSingleCell`). |
 | Least period 3 | Reduced to the two **open** finite-left statements Left001 and Left011. Finite right halves enter the 14-cell traps. AbsorptionT t001 is **false**. The ether-and-wall route is closed: the 12 × 3 ether has no wall of any width. |
-| Least period 4 | Reduced to Absorption, and to the weaker Lock, for each of 0001, 0011, 0111. Both **open**. The pure ether lies in no trap of width ≤ 20; single-cell and high-support absorption are proved. |
+| Least period 4 | Reduced to Absorption, and to the weaker Lock, for each of 0001, 0011, 0111. Both **open**. The pure ether lies in no trap of width ≤ 20; single-cell and high-support absorption are proved for all three words (`Rule30EtherSingleCell` for 0001, `Rule30EtherSingleCellWords` for 0011 and 0111). |
 | Longer periods | **Open.** Large families of repeating words are excluded (§5). |
 | Problem 2 | **Open.** Many equivalent forms and sufficient conditions (§6); unconditional density bounds are weak (§5). |
 | Problem 3 | **Open.** Unconditionally, every machine computing the centre takes at least k + 1 steps infinitely often, for each k ≤ 13 (`Rule30Problem3Bounds`). |
@@ -103,6 +103,10 @@ graph TD
   RD ∧ Q01Gap ⇒ CQ01. `Rule30ZeroCoastBridge` embeds the gap language in GE2, so NoSeedGE2 ⇒ MassDiverges ⇔ Q01Gap. `Rule30PeriodTwoMass`: a positive linear G mass floor suffices. Galindo refutes the proposed sharp floor (§4). `Rule30PeriodTwoLadder`: the mean
   ladder law is an exact fair-coin count; geometric ladder bounds ⇒ NoSeed p01. `Rule30PeriodTwoNoFloor`: no uniform
   floor H ≤ qA + d with q < 14 (**refuted** by eternal periodic rows).
+- Woś's refinements of the 23-word gap language (`Rule30PeriodTwoQuintupleExclusions`, `Rule30PeriodTwoPure35Exclusions`,
+  `Rule30PeriodTwoGE6Exclusions`): NoSeedGE2TwentyThreeWords ⇒ NoSeedGE2Pure35Refined and ⇒ NoSeedGE2ThirtyWords, each
+  ⇒ no eventual period 2, as do their mass floors and ConjS4 forms; all **open**. No right half reads a periodic `[3,5]`
+  gate5 trace (`not_periodic_gate5_of_pos`), and preperiodic gate walls have no finite seed (`Rule30PeriodTwoPreperiodicWalls`).
 - `Rule30ZeroBoundaryPeriodLanes`: QP P generalises Q01 (QP 2 ⇔ Q01, QP 3 ⇔ Q001); QP P excludes (0^(P−1) 1)^∞, and every
   period-P word with a black and no two adjacent blacks (`Rule30IsolatedBlackQP`);
   P ∣ Q and QP Q ⇒ QP P; QP 4 ⇒ Q01 ∧ C3 w0001.
@@ -164,6 +168,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - Density along progressions (`Rule30LeftAntiPeriod`): half density along dyadic progressions ⇒ Problem 1; Problem 2 ⇒
   no odd eventual period.
 - Words (`Rule30StripCertificates`): Problem 1 ⇔ no finite word is an eventual tail.
+- Linear complexity (`Rule30BerlekampMassey`, core Lean): Problem 1 ⇔ the centre's linear complexity is unbounded
+  (`unbounded_linear_complexity_iff_problem1`). Problem 3's three hardness levels pass to the black-count parity and to
+  site −1 (`Rule30TuringReductions`).
 - Counts (`Rule30SourceTransitions`): on the single seed, the centre is eventually period two ⇔ the error in
   2C ≤ n + 2A + 1 at site −1 stays bounded, for the counts C and A of §5.
 - Problem 3 ⇒ Problem 1 (`Rule30Problem3`, `Rule30Problem3Bounds`); UBE ⇒ Problem 1 (`Rule30BlackPhaseEscape`); the
@@ -332,6 +339,9 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   in absolute charges over groups of four, and the bound adds over a finite list (`Rule30GapPackets`).
 - **Period-2 ether.** The 31 and 495 prefixes force an ether lock and settle CQ01 for each family
   (`Rule30EtherFamilies`).
+- **Truncated ether fronts.** Cutting a compatible periodic west ether to any width w > 0 launches a unit-speed
+  vacuum front, and a finite residue scan excludes every width for five period-3 and period-4 (clock, OR) families
+  (`Rule30TruncatedEtherFront`).
 - **Seven-lock prefixes.** A finite right prefix forces every completion into the width-30 seven-lock exactly when a
   finite branching certificate passes. Such prefixes at arbitrarily late black-centre ages of the singleton would
   exclude an eventual period 2; whether they occur is open (`Rule30LockPrefixCertificates`).
@@ -355,7 +365,8 @@ k-automatic for some k ≥ 2; not both 2- and 3-automatic; Σ c(t)X^t transcende
 the unit circle as natural boundary; not P-recursive, not D-finite; black times not Presburger- or MSO-definable;
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
 135 and 149. Problem 2 has 17 equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
-2k + o(k); block imbalance sublinear) and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
+2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
+`Rule30DeBruijnFlow`) and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
 error 1/2, source energy o(2^n n²)). The source-energy condition is equivalent to a one-sided bound on its off-diagonal part (`OffDiagUpperSmallO`). Most other supporting rows are almost-sure statements about random
 configurations, not facts about the seed.
 
