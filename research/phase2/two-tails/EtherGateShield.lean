@@ -73,7 +73,7 @@ private theorem shift_block {F : Nat → Nat → Bool} (hf : IsR30 F)
       rw [hf]
       simp only [ih,drv]
 
-private theorem wall_blocks {F : Nat → Nat → Bool} (hf : IsR30 F)
+theorem wall_blocks {F : Nat → Nat → Bool} (hf : IsR30 F)
     (h0 : ∀ t, F t 0 = clock t) (n : Nat) (hw : Wall (F 0))
     (hc : ∀ m, m<n → ¬ Opens (F (4*m))) :
     ∀ m, m ≤ n → Wall (F (4*m)) := by
@@ -189,7 +189,7 @@ theorem first_opening_lower_bound {F : Nat → Nat → Bool} (hf : IsR30 F)
 /-- The same ether with sites indexed by all integers. -/
 def refZ (t : Nat) (j : Int) : Bool := ether ((j+3)%7).toNat (1+t)
 
-private theorem refZ_nat (t p : Nat) : refZ t (p : Int) = ref t p := by
+theorem refZ_nat (t p : Nat) : refZ t (p : Int) = ref t p := by
   apply ether_congr _ rfl
   omega
 
@@ -326,6 +326,47 @@ theorem first_opening_centre_time {G : Nat → Int → Bool} (hg : FullRule G)
   rw [mismatch]
   cases refZ (4*n+9) (0-1) <;> decide
 
+/-- If the gate never opens beside the bare wall, the full line keeps its
+    western ether at every tick. -/
+theorem no_opening_west {G : Nat → Int → Bool} (hg : FullRule G)
+    (hw : ∀ j : Int, j ≤ 0 → G 0 j = refZ 0 j) (wall : Wall (driven G 0))
+    (no : ∀ n, ¬ Opens (driven G (4*n))) :
+    ∀ t j, j ≤ 0 → G t j = refZ t j := by
+  let F := driven G
+  have hf : IsR30 F := drv_isR30 _ _
+  have h0 : ∀ t, F t 0 = clock t := drv_col0 _ _
+  have heard (t : Nat) (white : clock t = false) : driven G t 1 = ref t 1 := by
+    let m := t/4
+    let s := t%4
+    have ha : t = 4*m+s := by dsimp [m,s]; omega
+    have w := wall_blocks hf h0 m wall (fun i _ => no i) m (by omega)
+    rw [ha] at white ⊢
+    exact intact_kick hf h0 m s (Nat.mod_lt _ (by decide)) w white
+  intro t
+  exact (couple_until hg hw t (fun u _ => heard u) t (by omega)).1
+
+/-- If the centre follows its ether clock through T then its physical east
+    agrees with the driven half-line at every tick through T. -/
+theorem east_agrees_through {G : Nat → Int → Bool} (hg : FullRule G) (T : Nat)
+    (hc : ∀ t, t ≤ T → G t 0 = refZ t 0) :
+    ∀ t, t ≤ T → ∀ p : Nat, G t p = driven G t p := by
+  intro t
+  induction t with
+  | zero =>
+    intro h p
+    cases p with
+    | zero => exact (hc _ h).trans (refZ_nat _ 0)
+    | succ p => simp [driven,drv]
+  | succ t ih =>
+    intro h p
+    cases p with
+    | zero => exact (hc _ h).trans (refZ_nat _ 0)
+    | succ p =>
+      rw [hg,show ((p+1 : Nat):Int)-1 = (p:Int) by omega,
+          show ((p+1 : Nat):Int)+1 = ((p+2 : Nat):Int) by omega,
+          ih (by omega) p,ih (by omega) (p+1),ih (by omega) (p+2)]
+      rfl
+
 /-- An arbitrary ordinary Rule 30 orbit initially equal to the ether at all
     sites j ≤ 7(q+1) keeps its whole western half through tick 32q+13.
     In ring notation, the first possible change is at tick 32k−18. -/
@@ -353,16 +394,6 @@ theorem full_line_shield {G : Nat → Int → Bool} (hg : FullRule G)
     have hn := first_opening_lower_bound hf h0 q n initial hc ho
     have he := (first_opening_centre_time hg hw wall n hc ho).1
     exact fun t ht => he t (by omega)
-  · have no (n : Nat) : ¬ Opens (F (4*n)) := fun ho => h ⟨n,ho⟩
-    have heard (t : Nat) (_ : t < 32*q+14) (white : clock t = false) :
-        driven G t 1 = ref t 1 := by
-      let m := t/4
-      let s := t%4
-      have ha : t = 4*m+s := by dsimp [m,s]; omega
-      have w := wall_blocks hf h0 m wall (fun i _ => no i) m (by omega)
-      rw [ha] at white ⊢
-      exact intact_kick hf h0 m s (Nat.mod_lt _ (by decide)) w white
-    have he := couple_until hg hw (32*q+14) heard
-    exact fun t ht => (he t (by omega)).1
+  · exact fun t _ => no_opening_west hg hw wall (fun m ho => h ⟨m,ho⟩) t
 
 end EtherGateShield
