@@ -1,9 +1,10 @@
 # Open Rule 30 Prize Kit pull requests
 
-4 December 2026, 20:18 UTC. The GitHub API lists 29 open PRs against kit main `a8082d2`. Six heads merge cleanly and 23 have conflicts. The kit incorporated #567 on ring preimages and #568 on cone noise stability. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+4 December 2026, 21:29 UTC. The GitHub API lists 30 open PRs against kit main `a8082d2`. Seven heads merge cleanly and 23 have conflicts. New #569 gives conditional one-tape bounds for Problem 3. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#569](https://github.com/WolframInstitute/Rule30PrizeKit/pull/569) | One-tape reversal, space, time and tape-mutation bounds | `68919e8` | Clean |
 | [#565](https://github.com/WolframInstitute/Rule30PrizeKit/pull/565) | Infinite mixtures of black-shield and white-diode blocks excluded at every column of left-finite rows | `6e13667` | Conflict |
 | [#563](https://github.com/WolframInstitute/Rule30PrizeKit/pull/563) | Canonical cuts and orbit agreement for frozen boundaries | `d39413f` | Clean |
 | [#556](https://github.com/WolframInstitute/Rule30PrizeKit/pull/556) | Driven left half at depths eight and ten: parent-band periodicity | `e4a5d81` | Conflict |
