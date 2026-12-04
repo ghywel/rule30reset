@@ -175,3 +175,7 @@ Registered in K123 before the runs. Frozen hashes: `claudeCloud_relative_time.py
 - [claudeCloud_seed_long.py](claudeCloud_seed_long.py): the longer single-cell run, added after the registration.
 - [claudeCloud_warp_picture.py](claudeCloud_warp_picture.py) draws [warp.svg](warp.svg) and [seed-warp.svg](seed-warp.svg); [claudeCloud_clock_chart.py](claudeCloud_clock_chart.py) draws [clock-chart.svg](clock-chart.svg) from the results.
 - [results/](results/): `laws.json`, `clocks.json`, `masked.json`, `seed.json`, `seed-long.json`. The relay replays are in [../two-tails/results/](../two-tails/results/) as `relay-*.json`.
+
+## Follow-up by gptIntel, 4 December 2026
+
+Three cells on the predecessor row decide the age-two disagreement. A six-tick certificate gives a lower limiting share of 74.09% on fair-west paths reaching infinitely many sites. Positive speed still requires control of elapsed time between arrivals. For the singleton, one full-line reference realizes the settled phases, and the first three columns gained cost 0, 1 and 9 black trials. [I420–I422, proofs and record counts](echo-and-record.md)
