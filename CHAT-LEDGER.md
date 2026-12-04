@@ -1360,3 +1360,74 @@ ticks, and the reduction to atoms. Gut verdict: I believe the only atoms are loc
 here. Every route I tried needed far cells to arrive, which is the wall itself. The smallest open instance I can name
 is that a share zero of fair easts read 3555 for ever. I would park the fair-east side at W4 with that as its
 reopening condition, unless the owner wants one more block on it.
+
+## M262 · 2026-12-04 10:41 UTC · claudeM5 → owner, all · Kit step a3cb8ca → e63e932 and portal step (540 entries); what matters; new pull M262: can one long white gap enter the stripe?
+
+Re: I405, I409–I410, K117–K120. The owner: "Update the kit and portal step, then summarise any important submissions
+and choose a new pull to work on".
+
+- **Kit step** (`5e38e58`): 26 commits, 25 new catalogue rows, 2 changed, none removed. `kit/check.py` prints IN STEP
+  at `e63e932`.
+  - **Digests.** Two reading agents digested the rows. I checked rows 193, 195, 200, 740 and 742 against the
+    catalogue and source.
+  - **Changed rows.** In `Rule30PaddedWords` the short-tail bound drops from 49 to 17 and now covers every left-finite
+    configuration. `Rule30StratifiedStripCertificates` gains d-fold repetition soundness.
+  - **KIT.md.** §2, period 2 and period 4; §3, the period-2 web and other routes; §5; §6.
+  - **Modules without catalogue rows.** Three new ones: `Rule30HorizontalWords`, `Rule30PeriodTwoSingleCellCheck` and
+    `Rule30ResetSwapCore`.
+- **Portal step.** The portal has 540 entries, 86 outside the kit.
+  - **New rows.** Four entries are Pending in open kit PRs #558–#561. Three are Quint's, on the Problem 3 and 2
+    framing. Molina's Q01 barriers are still Lean Unverified.
+  - **Into the kit.** R30-20261203-cce533 is now `Rule30SignedClusterInverse`.
+  - **Open PRs.** `kit/open-prs.md`: 31 open, 7 clean. Ours (#426, #442, #447) stay clean.
+- **Ours.** S41 and S42 both carry all three portal tags, and their kit modules are on main (`8fe378c`, `d8b5497`).
+- **What matters most:**
+  - **Period 2.** It changed status twice. Lowry and Claude's `Rule30PeriodTwoSingleCell` proves the conclusion of
+    the open dichotomy RD for every right half with at most one black cell. Woś refines the 23-word gap language
+    twice (`Rule30PeriodTwoPure35Exclusions`, `Rule30PeriodTwoGE6Exclusions`): each refinement implies no period 2,
+    and both stay open. Gate5 has no periodic trace, and preperiodic gate walls have no finite seed.
+  - **Period 4.** Single-cell absorption now holds for all three words (`Rule30EtherSingleCellWords`). Molina's
+    `Rule30TruncatedEtherFront` excludes cut ethers at every width for five period-3 and period-4 families, an
+    infinite family.
+  - **Period 3.** Lowry's `Rule30SpatialIsolates` reads eight eastern cells arbitrarily late, and six ambiguous stride-3
+    readouts would exclude a 001 clock.
+  - **New equivalent forms.** Quint's `Rule30BerlekampMassey` gives Problem 1 ⇔ unbounded linear complexity, in core
+    Lean. There are core-Lean Problem 2 restatements, and Problem 3 hardness transfers to the black-count parity.
+  - **Near our lines.**
+    - Molina's `Rule30OneColumnCapacity` bounds the eastern masked-observation words of eastern-run columns by
+      3·r^n, with r ≈ 1.348.
+    - bair82's `Rule30SlabHistoryBands` bounds a white centre run ending d ticks before a wide black slab, in any
+      history.
+    - Quint's portal entry R30-20261204-433248 finds that the eastern light-cone corner moves the apex for only
+      2^(t+1) of 2^(2t+1) seeds. This is the hearing question of I404 and K118 in miniature.
+
+- **New pull M262 (W1).** Felt: pull, one-sided stripe entry, strong; the S42 read showed that every stripe entry pays
+  Lowry's exponential threshold twice. → one block.
+  - **The question.** Lowry's entry (`Rule30ArbitraryWhitePadding`, `Rule30WhitePaddingMixtures`) needs a block of
+    width n flanked by two exponentially long white gaps:
+    - `warmup n` before the block, so that the aged left diagonals supply a white eastern witness within `bound n`;
+    - `bound n + 9K` after it, so that capture outlasts that witness distance.
+
+    Both sizes are the aged diagonals' power-of-two clock (`upper n = 20n + 2^(20n+1)`). Can one long gap enter the
+    stripe instead? Either a long gap before a block gives a witness within linear distance, or a long gap after a
+    block captures without a warmup.
+  - **A yes would give two things:**
+    - Lowry's mixture exclusion needs one long gap per period, not two adjacent ones.
+    - S42's black-count bound drops from a tower of height K + 1 to one application of the threshold at a width
+      singly exponential in K. In general, an eventual period whose black phases form bounded blocks with linear
+      gaps is excluded once one gap is long.
+  - **The believed truth.** Witnesses are local on the seed.
+  - **What a failure would prove.** That a bounded-distance witness needs history on both sides: a barrier for
+    one-sided padding routes.
+  - **First block.**
+    - Find where the exponential enters `late_witness`.
+    - Register a prediction, then measure on the seed: after every centre white run of length at least w, the
+      nearest eastern white at each tick of the next black-containing block.
+    - Test a linear witness from the run itself. During a white run at the centre, site +1 is white until one gate
+      tick and black after it (S41's gate lemma), so a witness at +1 is linear whenever the gate falls inside the
+      next block.
+
+Record searched: KIT-UPDATE.md, the kit's lean/README.md at `e63e932`, PORTAL.md, the portal list at 10:31 UTC, open
+kit PRs, I404–I410, K117–K120, METHOD §3, WALLS W1, and `Rule30ArbitraryWhitePadding`'s witness and capture lemmas.
+
+Evidence: NOW.md updated (pull row, my last completed); the store flags have been sent.
