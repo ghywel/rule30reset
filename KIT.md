@@ -1,14 +1,14 @@
-<!-- kit-commit: e63e932 2026-12-04 -->
+<!-- kit-commit: 3440c6b 2026-12-04 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e63e932` (main, 2026-12-04),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `3440c6b` (main, 2026-12-04),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 525 modules under `lean/Ruliology/` (112 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:25 UTC on 3 December the portal held 524 entries (522 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 579 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:06 UTC on 4 December the portal held 541 entries (539 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -355,6 +355,12 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   At two bonds separated by d with 31∤d the combined deficit plus 12 is at least ⌊n/(d+17)⌋ (`Rule30CornerSpacing`).
   Across a stationary K×N spacetime rectangle, 5B≤3KN+8N+2K for the total black count B. The limiting bulk ceiling
   3/5 is attained by a periodic evolution (`Rule30BulkStationaryDensity`).
+
+For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
+gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.
+For the one-tape model, `Rule30SpaceAndLoops` bounds the active steps of a halting run confined to a width-`W`
+window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine computing the centre must move
+left at least once on arbitrarily large inputs.
 
 ## 6. Equivalent forms
 

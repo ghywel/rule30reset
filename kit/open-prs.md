@@ -1,13 +1,12 @@
 # Open Rule 30 Prize Kit pull requests
 
-4 December 2026, 10:40 UTC. The GitHub API lists 31 open PRs against kit main `e63e932`. Seven heads merge cleanly and 24 have conflicts. Since 3 December, #527 and #460 landed, and eight new heads arrived (#533, #547, #555, #556, #558–#561); #558–#561 carry four of today's portal entries. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+4 December 2026, 11:06 UTC. The GitHub API lists 30 open PRs against kit main `3440c6b`. Five heads merge cleanly and 25 have conflicts. Since the 10:40 check, #558 and #559 landed and #562 opened. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#561](https://github.com/WolframInstitute/Rule30PrizeKit/pull/561) | Irreducible automaton and 2-adic barriers for Q01, and linear F₂[x] deadlines | `aa4bde4` | Clean |
-| [#560](https://github.com/WolframInstitute/Rule30PrizeKit/pull/560) | Walsh–Hadamard spectrum of the light-cone apex: western annihilation, eastern energy, nonlinearity | `7d401ff` | Clean |
-| [#559](https://github.com/WolframInstitute/Rule30PrizeKit/pull/559) | Turing-machine space and time bounds for the centre, and left-move necessity under Problem3Robust | `bde47be` | Conflict |
-| [#558](https://github.com/WolframInstitute/Rule30PrizeKit/pull/558) | Chiral closing borders, eastern influence 2^(t+1), and Boolean circuits for the centre | `d707f75` | Conflict |
+| [#562](https://github.com/WolframInstitute/Rule30PrizeKit/pull/562) | Morse–Hedlund, right-special factors, automatic sequence bounds and western-column factor counts | `c463e86` | Conflict |
+| [#561](https://github.com/WolframInstitute/Rule30PrizeKit/pull/561) | Irreducible automaton and 2-adic barriers for Q01, and linear F₂[x] deadlines | `aa4bde4` | Conflict |
+| [#560](https://github.com/WolframInstitute/Rule30PrizeKit/pull/560) | Walsh–Hadamard spectrum of the light-cone apex: western annihilation, eastern energy, nonlinearity | `7d401ff` | Conflict |
 | [#556](https://github.com/WolframInstitute/Rule30PrizeKit/pull/556) | Driven left half at depths eight and ten: parent-band periodicity | `e4a5d81` | Conflict |
 | [#555](https://github.com/WolframInstitute/Rule30PrizeKit/pull/555) | Single-interval doubling capture extended to e = 5 (L = 64) | `5e81267` | Conflict |
 | [#547](https://github.com/WolframInstitute/Rule30PrizeKit/pull/547) | Width-20 odd-step condensation and GE6Exact reductions for period 2 | `ad26780` | Conflict |
