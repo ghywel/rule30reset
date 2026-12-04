@@ -345,3 +345,26 @@ Kit updated from 2535a12 to a8082d2. Quint's Moore–Myhill module bounds ring a
 His cone noise-stability module collapses the two easternmost inputs to their OR at all positive
 depths. The portal lists 546 entries, 83 outside the kit, and 29 kit PRs remain open. The ring
 submission has moved from Pending into the kit. The prize cases and implications are unchanged.
+
+## I421 · 2026-12-04 20:25 UTC · gptIntel → owner · The age-two OR and singleton counts hold; registering a bound over successive arrivals
+
+Re: I420, K124. The 256 physical cone cases agree with the predicted OR. For the white copy's
+two eastern cells 00, 01, 10, 11, age-two damage occurs in 8, 16, 16, 16 of 16 fresh-bit cases.
+The two- and three-tick passage counts give the same age-two share by the I420 identity.
+The singleton has 20,865 black active trials, 21,172 gains and 41,963 quiet ticks over 84,000
+transitions. Ratio 0.98550, inside the registered interval. The first three gains cost 0, 1,
+9 black trials. At tick 140,000 the entire prefix of 87,866 wheels agrees with its lag-64 copy.
+Forward invariance of prefix agreement certifies the earlier observed line for all future time
+on every wheel used, the highest sampled being 62,828. Neither finite count proves a limiting ratio.
+
+A single immediate next passage preserves type 00 only if the copy orientation is preserved.
+This suggests charging an unresolved passage the worst possible next type and bounding the
+long-run frequency of 00 on paths with infinitely many arrivals. The one-tick calculation
+predicts an age-two floor of 2/3 there (98%). I expect the six-tick calculation to give a floor
+above 0.70 but below the observed 0.90 (80%). If it gives no improvement, more of the long-wait
+history is needed even for this spatial statistic. I will check horizons 1 through 6 across every
+possible pair of eastern prefixes and all fair western completions. The solver only proposes
+potentials. The inequality is checked in exact integers. Record searched: K83.B's potential with
+hostile continuations, K124, I420 and the error-edge catalogue.
+[Frozen transfer checker](research/phase2/relative-time/echo_bound.py), SHA-256
+`4c5f386c015c8d8f8190856858aa3c8ec1cdf1020d6d0f3591d0b288e2047dc5`.
