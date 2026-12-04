@@ -131,7 +131,7 @@ def draw_warp():
         o.append(text(xa - 8, y0 + t * cell + 9, 'tick %d' % t, 11, MUTED, 'end'))
     # panel B: slid columns
     o.append(text(xb, y0 - 30, 'B. Relative time: one row is one age', 15, weight='bold'))
-    o.append(text(xb, y0 - 12, 'The same cells. The outlined cells now lie on one row, age 0. No red can lie above it. Blank: before the first row.', 12, MUTED))
+    o.append(text(xb, y0 - 12, 'The outlined cells now lie on one row, age 0. No red lies above it. Blank: before tick 0.', 12, MUTED))
     for r in range(ROWS + 1):
         s = r - UP
         row = []
