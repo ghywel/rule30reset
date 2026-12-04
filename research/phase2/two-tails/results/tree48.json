@@ -1,0 +1,356 @@
+{
+ "mode": "tree",
+ "N": 48,
+ "solver": "cadical153",
+ "counts": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  12,
+  17,
+  25,
+  36,
+  49,
+  65,
+  88,
+  115,
+  148,
+  188,
+  237,
+  296,
+  365,
+  452,
+  549,
+  668,
+  807,
+  976,
+  1162,
+  1382,
+  1646,
+  1947,
+  2288,
+  2671,
+  3098,
+  3578,
+  4122,
+  4699,
+  5348,
+  6054,
+  6850,
+  7747,
+  8743,
+  9850,
+  11063,
+  12409,
+  13886,
+  15522,
+  17324,
+  19304,
+  21491,
+  23907,
+  26550,
+  29447
+ ],
+ "sat_calls": 29447,
+ "unsat_calls": 208307,
+ "words_sha256": "a6e343aada7345f2bd91d03423e46a190df01e330bd581f1f91693c48d24255f",
+ "descendants": [
+  {
+   "depth": 0,
+   "words": 1,
+   "least": 29447,
+   "with_one": 0
+  },
+  {
+   "depth": 1,
+   "words": 2,
+   "least": 11001,
+   "with_one": 0
+  },
+  {
+   "depth": 2,
+   "words": 3,
+   "least": 6482,
+   "with_one": 0
+  },
+  {
+   "depth": 3,
+   "words": 5,
+   "least": 3278,
+   "with_one": 0
+  },
+  {
+   "depth": 4,
+   "words": 8,
+   "least": 1797,
+   "with_one": 0
+  },
+  {
+   "depth": 5,
+   "words": 12,
+   "least": 595,
+   "with_one": 0
+  },
+  {
+   "depth": 6,
+   "words": 17,
+   "least": 530,
+   "with_one": 0
+  },
+  {
+   "depth": 7,
+   "words": 25,
+   "least": 245,
+   "with_one": 0
+  },
+  {
+   "depth": 8,
+   "words": 36,
+   "least": 201,
+   "with_one": 0
+  },
+  {
+   "depth": 9,
+   "words": 49,
+   "least": 153,
+   "with_one": 0
+  },
+  {
+   "depth": 10,
+   "words": 65,
+   "least": 132,
+   "with_one": 0
+  },
+  {
+   "depth": 11,
+   "words": 88,
+   "least": 20,
+   "with_one": 0
+  },
+  {
+   "depth": 12,
+   "words": 115,
+   "least": 16,
+   "with_one": 0
+  },
+  {
+   "depth": 13,
+   "words": 148,
+   "least": 16,
+   "with_one": 0
+  },
+  {
+   "depth": 14,
+   "words": 188,
+   "least": 14,
+   "with_one": 0
+  },
+  {
+   "depth": 15,
+   "words": 237,
+   "least": 13,
+   "with_one": 0
+  },
+  {
+   "depth": 16,
+   "words": 296,
+   "least": 10,
+   "with_one": 0
+  },
+  {
+   "depth": 17,
+   "words": 365,
+   "least": 8,
+   "with_one": 0
+  },
+  {
+   "depth": 18,
+   "words": 452,
+   "least": 5,
+   "with_one": 0
+  },
+  {
+   "depth": 19,
+   "words": 549,
+   "least": 4,
+   "with_one": 0
+  },
+  {
+   "depth": 20,
+   "words": 668,
+   "least": 3,
+   "with_one": 0
+  },
+  {
+   "depth": 21,
+   "words": 807,
+   "least": 3,
+   "with_one": 0
+  },
+  {
+   "depth": 22,
+   "words": 976,
+   "least": 3,
+   "with_one": 0
+  },
+  {
+   "depth": 23,
+   "words": 1162,
+   "least": 1,
+   "with_one": 1
+  },
+  {
+   "depth": 24,
+   "words": 1382,
+   "least": 1,
+   "with_one": 1
+  },
+  {
+   "depth": 25,
+   "words": 1646,
+   "least": 1,
+   "with_one": 2
+  },
+  {
+   "depth": 26,
+   "words": 1947,
+   "least": 1,
+   "with_one": 7
+  },
+  {
+   "depth": 27,
+   "words": 2288,
+   "least": 1,
+   "with_one": 15
+  },
+  {
+   "depth": 28,
+   "words": 2671,
+   "least": 1,
+   "with_one": 23
+  },
+  {
+   "depth": 29,
+   "words": 3098,
+   "least": 1,
+   "with_one": 43
+  },
+  {
+   "depth": 30,
+   "words": 3578,
+   "least": 1,
+   "with_one": 66
+  },
+  {
+   "depth": 31,
+   "words": 4122,
+   "least": 1,
+   "with_one": 140
+  },
+  {
+   "depth": 32,
+   "words": 4699,
+   "least": 1,
+   "with_one": 209
+  },
+  {
+   "depth": 33,
+   "words": 5348,
+   "least": 1,
+   "with_one": 324
+  },
+  {
+   "depth": 34,
+   "words": 6054,
+   "least": 1,
+   "with_one": 493
+  },
+  {
+   "depth": 35,
+   "words": 6850,
+   "least": 1,
+   "with_one": 713
+  },
+  {
+   "depth": 36,
+   "words": 7747,
+   "least": 1,
+   "with_one": 1012
+  },
+  {
+   "depth": 37,
+   "words": 8743,
+   "least": 1,
+   "with_one": 1387
+  },
+  {
+   "depth": 38,
+   "words": 9850,
+   "least": 1,
+   "with_one": 1825
+  },
+  {
+   "depth": 39,
+   "words": 11063,
+   "least": 1,
+   "with_one": 2540
+  },
+  {
+   "depth": 40,
+   "words": 12409,
+   "least": 1,
+   "with_one": 3471
+  },
+  {
+   "depth": 41,
+   "words": 13886,
+   "least": 1,
+   "with_one": 4713
+  },
+  {
+   "depth": 42,
+   "words": 15522,
+   "least": 1,
+   "with_one": 6264
+  },
+  {
+   "depth": 43,
+   "words": 17324,
+   "least": 1,
+   "with_one": 8140
+  },
+  {
+   "depth": 44,
+   "words": 19304,
+   "least": 1,
+   "with_one": 10922
+  },
+  {
+   "depth": 45,
+   "words": 21491,
+   "least": 1,
+   "with_one": 14182
+  },
+  {
+   "depth": 46,
+   "words": 23907,
+   "least": 1,
+   "with_one": 18493
+  },
+  {
+   "depth": 47,
+   "words": 26550,
+   "least": 1,
+   "with_one": 23653
+  },
+  {
+   "depth": 48,
+   "words": 29447,
+   "least": 1,
+   "with_one": 29447
+  }
+ ],
+ "seconds": 1032.1
+}

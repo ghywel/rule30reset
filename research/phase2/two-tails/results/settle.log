@@ -1,0 +1,18 @@
+10 16 periods [7, 28] settling cell / prefix samples: 0.44 .. 11.44
+10 32 periods [28] settling cell / prefix samples: 8.56 .. 10.72
+10 64 periods [28] settling cell / prefix samples: 9.83 .. 11.56
+10 128 periods [28] settling cell / prefix samples: 10.29 .. 11.60
+10 256 periods [28, 56] settling cell / prefix samples: 10.88 .. 12.27
+10 512 periods [56] settling cell / prefix samples: 12.30 .. 13.07
+00001 16 periods [155] settling cell / prefix samples: 6.69 .. 10.06
+00001 32 periods [155] settling cell / prefix samples: 6.06 .. 9.84
+00001 64 periods [155] settling cell / prefix samples: 8.33 .. 9.91
+00001 128 periods [155] settling cell / prefix samples: 8.59 .. 9.73
+00001 256 periods [155] settling cell / prefix samples: 8.73 .. 9.59
+00001 512 periods [155] settling cell / prefix samples: 8.75 .. 9.54
+001 16 periods [84] settling cell / prefix samples: 10.25 .. 20.75
+001 32 periods [84] settling cell / prefix samples: 16.50 .. 24.38
+001 64 periods [84] settling cell / prefix samples: 20.94 .. 26.19
+001 128 periods [84] settling cell / prefix samples: 24.47 .. 27.09
+001 256 periods [84] settling cell / prefix samples: 26.89 .. 27.55
+001 512 periods [84] settling cell / prefix samples: 27.45 .. 27.77

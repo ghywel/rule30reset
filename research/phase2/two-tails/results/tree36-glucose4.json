@@ -1,0 +1,272 @@
+{
+ "mode": "tree",
+ "N": 36,
+ "solver": "glucose4",
+ "counts": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  12,
+  17,
+  25,
+  36,
+  49,
+  65,
+  88,
+  115,
+  148,
+  188,
+  237,
+  296,
+  365,
+  452,
+  549,
+  668,
+  807,
+  976,
+  1162,
+  1382,
+  1646,
+  1947,
+  2288,
+  2671,
+  3098,
+  3578,
+  4122,
+  4699,
+  5348,
+  6054,
+  6850,
+  7747
+ ],
+ "sat_calls": 7747,
+ "unsat_calls": 42211,
+ "words_sha256": "ab810db7a9e8127e196335267dfc1d118226b7810375197788d4d75b010afe2c",
+ "descendants": [
+  {
+   "depth": 0,
+   "words": 1,
+   "least": 7747,
+   "with_one": 0
+  },
+  {
+   "depth": 1,
+   "words": 2,
+   "least": 2918,
+   "with_one": 0
+  },
+  {
+   "depth": 2,
+   "words": 3,
+   "least": 1715,
+   "with_one": 0
+  },
+  {
+   "depth": 3,
+   "words": 5,
+   "least": 877,
+   "with_one": 0
+  },
+  {
+   "depth": 4,
+   "words": 8,
+   "least": 457,
+   "with_one": 0
+  },
+  {
+   "depth": 5,
+   "words": 12,
+   "least": 165,
+   "with_one": 0
+  },
+  {
+   "depth": 6,
+   "words": 17,
+   "least": 144,
+   "with_one": 0
+  },
+  {
+   "depth": 7,
+   "words": 25,
+   "least": 59,
+   "with_one": 0
+  },
+  {
+   "depth": 8,
+   "words": 36,
+   "least": 47,
+   "with_one": 0
+  },
+  {
+   "depth": 9,
+   "words": 49,
+   "least": 42,
+   "with_one": 0
+  },
+  {
+   "depth": 10,
+   "words": 65,
+   "least": 38,
+   "with_one": 0
+  },
+  {
+   "depth": 11,
+   "words": 88,
+   "least": 6,
+   "with_one": 0
+  },
+  {
+   "depth": 12,
+   "words": 115,
+   "least": 6,
+   "with_one": 0
+  },
+  {
+   "depth": 13,
+   "words": 148,
+   "least": 5,
+   "with_one": 0
+  },
+  {
+   "depth": 14,
+   "words": 188,
+   "least": 5,
+   "with_one": 0
+  },
+  {
+   "depth": 15,
+   "words": 237,
+   "least": 4,
+   "with_one": 0
+  },
+  {
+   "depth": 16,
+   "words": 296,
+   "least": 3,
+   "with_one": 0
+  },
+  {
+   "depth": 17,
+   "words": 365,
+   "least": 3,
+   "with_one": 0
+  },
+  {
+   "depth": 18,
+   "words": 452,
+   "least": 2,
+   "with_one": 0
+  },
+  {
+   "depth": 19,
+   "words": 549,
+   "least": 1,
+   "with_one": 4
+  },
+  {
+   "depth": 20,
+   "words": 668,
+   "least": 1,
+   "with_one": 11
+  },
+  {
+   "depth": 21,
+   "words": 807,
+   "least": 1,
+   "with_one": 19
+  },
+  {
+   "depth": 22,
+   "words": 976,
+   "least": 1,
+   "with_one": 34
+  },
+  {
+   "depth": 23,
+   "words": 1162,
+   "least": 1,
+   "with_one": 48
+  },
+  {
+   "depth": 24,
+   "words": 1382,
+   "least": 1,
+   "with_one": 81
+  },
+  {
+   "depth": 25,
+   "words": 1646,
+   "least": 1,
+   "with_one": 133
+  },
+  {
+   "depth": 26,
+   "words": 1947,
+   "least": 1,
+   "with_one": 210
+  },
+  {
+   "depth": 27,
+   "words": 2288,
+   "least": 1,
+   "with_one": 334
+  },
+  {
+   "depth": 28,
+   "words": 2671,
+   "least": 1,
+   "with_one": 552
+  },
+  {
+   "depth": 29,
+   "words": 3098,
+   "least": 1,
+   "with_one": 833
+  },
+  {
+   "depth": 30,
+   "words": 3578,
+   "least": 1,
+   "with_one": 1197
+  },
+  {
+   "depth": 31,
+   "words": 4122,
+   "least": 1,
+   "with_one": 1662
+  },
+  {
+   "depth": 32,
+   "words": 4699,
+   "least": 1,
+   "with_one": 2356
+  },
+  {
+   "depth": 33,
+   "words": 5348,
+   "least": 1,
+   "with_one": 3223
+  },
+  {
+   "depth": 34,
+   "words": 6054,
+   "least": 1,
+   "with_one": 4416
+  },
+  {
+   "depth": 35,
+   "words": 6850,
+   "least": 1,
+   "with_one": 5953
+  },
+  {
+   "depth": 36,
+   "words": 7747,
+   "least": 1,
+   "with_one": 7747
+  }
+ ],
+ "seconds": 39.3
+}

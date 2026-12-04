@@ -1,0 +1,24 @@
+{
+ "forward": {
+  "fillings_of_sites_7_to_18": 4096,
+  "gate_shut": 3072,
+  "gate_open": 1024,
+  "failures": 0
+ },
+ "backward": {
+  "east_cells": 22,
+  "kicks": 11,
+  "easts_with_the_rhythm": 31728,
+  "sites_1_to_6_at_ticks": {
+   "0": {
+    "000011": 31728
+   },
+   "4": {
+    "000011": 31728
+   },
+   "8": {
+    "000011": 31728
+   }
+  }
+ }
+}

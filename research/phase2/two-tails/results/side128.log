@@ -1,0 +1,17 @@
+10 0 realizable to 128 side branches at 64 depths, last [118, 120, 122, 124, 126] 274 s
+10 1 realizable to 128 side branches at 65 depths, last [119, 121, 123, 125, 127] 391 s
+001 0 realizable to 128 side branches at 45 depths, last [113, 116, 119, 122, 125] 451 s
+001 1 realizable to 128 side branches at 45 depths, last [115, 118, 121, 124, 127] 588 s
+001 2 realizable to 128 side branches at 45 depths, last [114, 117, 120, 123, 126] 681 s
+00001 0 realizable to 128 side branches at 36 depths, last [107, 112, 117, 122, 127] 739 s
+00001 1 realizable to 128 side branches at 36 depths, last [106, 111, 116, 121, 126] 801 s
+00001 2 realizable to 128 side branches at 37 depths, last [105, 110, 115, 120, 125] 833 s
+00001 3 realizable to 128 side branches at 36 depths, last [104, 109, 114, 119, 124] 865 s
+00001 4 realizable to 128 side branches at 35 depths, last [103, 108, 113, 118, 123] 942 s
+0000101 0 realizable to 128 side branches at 26 depths, last [97, 104, 111, 118, 125] 1019 s
+0000101 1 realizable to 128 side branches at 26 depths, last [96, 103, 110, 117, 124] 1050 s
+0000101 2 realizable to 128 side branches at 25 depths, last [95, 102, 109, 116, 123] 1094 s
+0000101 3 realizable to 128 side branches at 24 depths, last [94, 101, 108, 115, 122] 1119 s
+0000101 4 realizable to 128 side branches at 23 depths, last [93, 100, 107, 114, 121] 1206 s
+0000101 5 realizable to 128 side branches at 27 depths, last [99, 106, 113, 120, 127] 1262 s
+0000101 6 realizable to 128 side branches at 26 depths, last [98, 105, 112, 119, 126] 1389 s

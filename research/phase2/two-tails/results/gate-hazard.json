@@ -1,0 +1,129 @@
+{
+ "trials": 100000,
+ "periods": 96,
+ "seed": 20261204,
+ "cells_filled_at_random": 400,
+ "rows": [
+  {
+   "periods": [
+    0,
+    0
+   ],
+   "still_in_at_start": 100000,
+   "first_openings": 25093,
+   "rate_per_period": 0.25093
+  },
+  {
+   "periods": [
+    1,
+    1
+   ],
+   "still_in_at_start": 74907,
+   "first_openings": 13812,
+   "rate_per_period": 0.18438864191597581
+  },
+  {
+   "periods": [
+    2,
+    2
+   ],
+   "still_in_at_start": 61095,
+   "first_openings": 8864,
+   "rate_per_period": 0.14508552254685325
+  },
+  {
+   "periods": [
+    3,
+    3
+   ],
+   "still_in_at_start": 52231,
+   "first_openings": 3938,
+   "rate_per_period": 0.07539583772089373
+  },
+  {
+   "periods": [
+    4,
+    5
+   ],
+   "still_in_at_start": 48293,
+   "first_openings": 7455,
+   "rate_per_period": 0.07718509928975213
+  },
+  {
+   "periods": [
+    6,
+    7
+   ],
+   "still_in_at_start": 40838,
+   "first_openings": 6098,
+   "rate_per_period": 0.07466085508594936
+  },
+  {
+   "periods": [
+    8,
+    11
+   ],
+   "still_in_at_start": 34740,
+   "first_openings": 11550,
+   "rate_per_period": 0.0831174438687392
+  },
+  {
+   "periods": [
+    12,
+    15
+   ],
+   "still_in_at_start": 23190,
+   "first_openings": 4718,
+   "rate_per_period": 0.05086244070720138
+  },
+  {
+   "periods": [
+    16,
+    23
+   ],
+   "still_in_at_start": 18472,
+   "first_openings": 1729,
+   "rate_per_period": 0.011700140753572976
+  },
+  {
+   "periods": [
+    24,
+    31
+   ],
+   "still_in_at_start": 16743,
+   "first_openings": 321,
+   "rate_per_period": 0.0023965239204443646
+  },
+  {
+   "periods": [
+    32,
+    47
+   ],
+   "still_in_at_start": 16422,
+   "first_openings": 38,
+   "rate_per_period": 0.00014462306661795153
+  },
+  {
+   "periods": [
+    48,
+    63
+   ],
+   "still_in_at_start": 16384,
+   "first_openings": 0,
+   "rate_per_period": 0.0
+  },
+  {
+   "periods": [
+    64,
+    95
+   ],
+   "still_in_at_start": 16384,
+   "first_openings": 0,
+   "rate_per_period": 0.0
+  }
+ ],
+ "never_opened_within_periods": 16384,
+ "share_never": 0.16384,
+ "latest_first_opening": 47,
+ "late_examples_sites_7_on": []
+}

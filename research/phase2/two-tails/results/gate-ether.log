@@ -1,0 +1,9 @@
+{"ether_rings": 1, "ether_cells": 7, "trials": 20000, "periods_watched": 150, "gate_opened": 16328, "share": 0.8164, "earliest_period": 1, "median_period": 3, "latest_period": 38}
+{"ether_rings": 2, "ether_cells": 14, "trials": 20000, "periods_watched": 180, "gate_opened": 7257, "share": 0.36285, "earliest_period": 9, "median_period": 17, "latest_period": 46}
+{"ether_rings": 3, "ether_cells": 21, "trials": 20000, "periods_watched": 210, "gate_opened": 2591, "share": 0.12955, "earliest_period": 20, "median_period": 32, "latest_period": 68}
+{"ether_rings": 4, "ether_cells": 28, "trials": 20000, "periods_watched": 240, "gate_opened": 960, "share": 0.048, "earliest_period": 32, "median_period": 44, "latest_period": 71}
+{"ether_rings": 5, "ether_cells": 35, "trials": 20000, "periods_watched": 270, "gate_opened": 316, "share": 0.0158, "earliest_period": 48, "median_period": 56, "latest_period": 81}
+{"ether_rings": 6, "ether_cells": 42, "trials": 20000, "periods_watched": 300, "gate_opened": 111, "share": 0.00555, "earliest_period": 60, "median_period": 69, "latest_period": 95}
+{"ether_rings": 7, "ether_cells": 49, "trials": 20000, "periods_watched": 330, "gate_opened": 39, "share": 0.00195, "earliest_period": 75, "median_period": 82, "latest_period": 93}
+{"ether_rings": 8, "ether_cells": 56, "trials": 20000, "periods_watched": 360, "gate_opened": 20, "share": 0.001, "earliest_period": 86, "median_period": 94, "latest_period": 125}
+{"ether_rings": 9, "ether_cells": 63, "trials": 20000, "periods_watched": 390, "gate_opened": 3, "share": 0.00015, "earliest_period": 101, "median_period": 106, "latest_period": 117}

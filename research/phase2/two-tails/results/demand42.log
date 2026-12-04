@@ -1,0 +1,7 @@
+valid prefixes per length [1, 1, 2, 2, 4, 4, 8, 8, 16, 16, 32, 32, 64, 64, 128, 128, 256, 256, 512, 512, 1024, 1024, 2048, 2048, 4096, 4096, 8192, 8192, 16384, 16384, 32768, 32768, 65536, 65536, 131072, 131072, 262144, 262144, 524288, 524288, 1048576, 1048576, 2097152]
+eventually periodic valid wests: 336  822 s
+  west period 14, kick period 2 : 33
+  west period 14, kick period 4 : 102
+  west period 2, kick period 1 : 96
+  west period 7, kick period 2 : 3
+  west period 7, kick period 4 : 102
