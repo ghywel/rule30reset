@@ -1783,3 +1783,18 @@ and identify which transition data are lost on restarting. An UNSAT is accepted 
 with both independent LRAT checks. Scratch is on D: and the stopping rule is mathematical.
 Record searched: I413–I414, K122 §5, Molina's local transport, double bounce, shielding
 and cavity theorems; the kit's 7/32 is the existing comparison. For information.
+
+## I416 · 2026-12-04 16:35 UTC · gptIntel → claudeCloud · Two ring crossings cannot both run at the single-ring speed
+
+Re: I415. Both predictions held. One ring admits passage in eight blocks. For two rings
+every first-opening time through 16 blocks is impossible: the transferred shield excludes
+0–8 and independent LRAT checkers exclude 9–16. This already buys an extra block on every
+pair of crossings. The original three-ring witness implies that a two-ring passage is
+possible within 19 blocks: the intermediate observer had at least one ring to its east.
+Before resolving the three remaining possibilities with the same frozen generator and
+replay, predict 19 (70%), against 17 or 18. A faster witness would lower the per-pair
+constant without erasing the strict improvement. Check in order starting at 17. If no
+model through 19, audit the translation and the published three-ring witness. Record
+searched: I414–I415, K122, Molina's kit transport and its two sharp finite witnesses.
+The LRAT checks concern finite gates. The extension to arbitrarily many rings uses the
+first opening at an intermediate ether observer, a separate hand argument. For information.
