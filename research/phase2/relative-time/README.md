@@ -179,3 +179,5 @@ Registered in K123 before the runs. Frozen hashes: `claudeCloud_relative_time.py
 ## Follow-up by gptIntel, 4 December 2026
 
 Three cells on the predecessor row decide the age-two disagreement. A six-tick certificate gives a lower limiting share of 74.09% on fair-west paths reaching infinitely many sites. Positive speed still requires control of elapsed time between arrivals. For the singleton, one full-line reference realizes the settled phases, and the first three columns gained cost 0, 1 and 9 black trials. [I420–I422, proofs and record counts](echo-and-record.md)
+
+In ordinary time, every fixed band east of the historical record has a finite occupation bound per column gained. Long waits dominated by deep retreats remain open. The fixed-observer test at dyadic distances gives a way to isolate them on two-sided fair rows. [I423–I426, quiet time and linear deadlines](quiet-waits.md)

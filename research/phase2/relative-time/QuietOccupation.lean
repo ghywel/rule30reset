@@ -109,4 +109,51 @@ theorem erased_through (x y left : Int → Bool) (H : Nat) (white : left 0 = fal
     cone_congr y _ t 1 (fun p lo hi => hy p (by omega) (by omega))]
   exact erased_head left white t
 
+private def coinWords : Nat → List (List Bool)
+  | 0 => [[]]
+  | n+1 => (coinWords n).map (false :: ·) ++ (coinWords n).map (true :: ·)
+
+/-- In the right-half dynamics use black at a mismatching head and the given
+    coin otherwise. A new coin is supplied at every tick. -/
+def force (x y : State) : List Bool → List Bool
+  | [] => []
+  | c :: cs =>
+    let b := if x 0 = y 0 then c else true
+    b :: force (step b x) (step b y) cs
+
+def trials (x y : State) : List Bool → Nat
+  | [] => 0
+  | b :: bs => (if x 0 = y 0 then 0 else 1) + trials (step b x) (step b y) bs
+
+def silent (x y : State) : List Bool → Bool
+  | [] => true
+  | b :: bs => (decide (x 0 = y 0) || b) && silent (step b x) (step b y) bs
+
+/-- K83.B's finite likelihood on the kit's driven right halves. A surviving
+    wall word with m mismatches has exactly 2^m raw fair-coin preimages. -/
+theorem forcing_fibre (x y : State) (w : List Bool) :
+    (coinWords w.length).countP (fun raw => force x y raw == w) =
+      if silent x y w then 2 ^ trials x y w else 0 := by
+  induction w generalizing x y with
+  | nil => rfl
+  | cons b bs ih =>
+    simp only [List.length_cons, coinWords, List.countP_append, List.countP_map,
+      Function.comp_def, force]
+    by_cases h : x 0 = y 0 <;> cases b <;>
+      simp [h, silent, trials, ih, Nat.pow_succ, Nat.pow_add, Nat.two_mul]
+    split <;> simp_all
+
+/-- With no gate mismatch the forced and ordinary histories use the same
+    wall word. This isolates the delay before the first contact. -/
+theorem zero_trials (x y : State) (raw : List Bool) :
+    (trials x y (force x y raw) = 0 ↔ trials x y raw = 0) ∧
+    (trials x y raw = 0 → force x y raw = raw) := by
+  induction raw generalizing x y with
+  | nil => exact ⟨Iff.rfl, fun _ => rfl⟩
+  | cons b bs ih =>
+    by_cases h : x 0 = y 0
+    · obtain ⟨hz, hw⟩ := ih (step b x) (step b y)
+      simpa [force, trials, h] using And.intro hz hw
+    · simp [force, trials, h]
+
 end QuietOccupation
