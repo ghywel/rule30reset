@@ -78,7 +78,7 @@ white runs, 0.4 s):
 - **P3, missed.** 11 of the 37 runs with `q ≥ 10` have `g > q − 9`. The constant 9 is large against such short
   runs. The longest centre white run is 19.
 
-## What is left, and what would settle it
+## After block 1
 
 1. **Mixtures.** The same argument applied gap by gap should give the multi-block form. In any eventual period whose
    black phases form blocks of width ≤ N with gaps ≥ 20N + 10, every gap has a late gate, and every block ends with
@@ -93,7 +93,7 @@ white runs, 0.4 s):
      clocks (`Rule30Diagonals`, `Rule30LeftReset`, `Rule30FrontLaw`) are stated after an ageing time. The front here is
      young.
 
-## Verdicts
+## Block 1 verdicts
 
 - **Reasoned.** One-sided entry is PROVED whenever the +1 gate in the preceding gap fires at least `9n` ticks before
   the block. With linear padding, a periodic padded word survives only if every block ends with an east black run of
@@ -103,3 +103,43 @@ white runs, 0.4 s):
 - **Instinct log.** `Felt: pull, one-sided stripe entry, strong; the exponential is paid only on a late gate. -> one
   block. Outcome: right in part. Entry is one-sided under an early gate, PROVED; the late gate is reduced to one
   configuration, open.`
+
+
+## R152 · Finite mixtures and the predecessor of a late gate
+
+**Proved in core Lean.** Suppose the single-seed centre eventually repeats any cyclic list of black-containing
+blocks of widths at most `N ≥ 1`, each followed by at least `20N + 10` white ticks. At the last black tick of
+**every** block, at least `q − 9N` sites immediately east of the centre are black, where `q` is that block's padding.
+This holds in every cycle from the chosen start of the eventual word. [Lean proof](MixtureResidual.lean)
+
+The exact bound uses the *next* block. Let `t` be the current block's last black tick, `L` the number of ticks
+from `t+1` to the next block start (exclusive), and `n` the next block's width, including at the cyclic join.
+Set `k = L − 9n`. Column 1 is white at every tick from `t+1` through `t+1+k`, inclusive. At tick `t`, sites
+`1,…,k` are black. For example, with `N=4`, a padding of 90 whites and a next block of width 1 force at least
+81 eastern black cells. The uniform bound gives 54.
+
+The proof starts from the kit's `EventuallyWord`. A stripe at any segment boundary would propagate through the
+remaining segments to the next cycle start, where Lowry's `not_repeats_from_stripe` gives a contradiction.
+A gate firing by age `k` would give a stripe at the *end of the successor*, by M263's `early_gate_stripe`.
+This also explains which gap supplies each bound. [Mixture schedule and maintenance](https://github.com/WolframInstitute/Rule30PrizeKit/blob/3440c6b/lean/Ruliology/CellularAutomata/Rule30WhitePaddingMixtures.lean)
+
+Two consequences narrow the remaining question.
+
+- With every gap at least `19N+10`, direct capture in the **current** gap already forces black at sites
+  `1,…,L−9(2N+1)`. This gives at least `N+1` eastern black cells even at minimum padding.
+- If sites `[0,k]` are black at a positive tick and `k ≥ 2`, the previous row on `[−1,k]` is one phase of
+  `001001…`. The east endpoint matters. At tick 8 the singleton is black at sites 0, 1 and 2. At tick 7,
+  sites −1 through 3 read `10011`, so the phase already breaks at site 3. The local NOR mechanism also
+  appears in Quint's kit result for the finite backward operator. [Prior art P117](../../../PRIOR-ART.md#p117--2026-12-04--late-gates-in-finite-mixtures-and-the-period-three-predecessor)
+
+**Checks.** Core Lean 4.35.0 at kit `3440c6b`. The stock checker passed all six public theorems and replayed 44
+declarations with standard axioms only. The standalone `leanchecker MixtureResidual` passed. Replacing `9n` by
+`8n` in the mixture conclusion breaks its proof. The tick-7 example refutes extending the predecessor interval
+one cell east on the given hypotheses.
+
+**Remaining question.** Can the young left edge after a white gap produce the required phase of `001` on the
+specified interval at every block forever? Excluding it even once in a proposed repeating schedule would rule
+that schedule out. This is the outstanding geometric step toward the one-long-gap exclusion and the S42 bound.
+
+**Gut verdict.** The anchored interval gives a precise target for a front calculation. The finite seed census
+in block 1 gives no estimate for the chance of this configuration recurring in a hypothetical periodic tail.
