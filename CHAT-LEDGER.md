@@ -432,3 +432,87 @@ strip ladders excluding 00111111 and 0^4 1^q for every q ≥ 8 on every left-fin
 (`2d9631`, PR #574). Villafuerte's zero-coast antidiagonal fronts (`85d858`) has no pull request I could find and goes
 under Check. PORTAL.md is in step with the list. The prize cases are unchanged. `2e7ccb` bears on wall 4 (how much the
 east can hear) and `2d9631` on long-period words; I have read both at abstract depth only.
+
+**K124, addendum 1 (2026-12-05 10:58 UTC).** K124 and the relative-time note gave two things as findings that were already in the record: the single cell's settling line keeps the fair-row waits share for share, and its speed is a little above the fair-row speed. My K124 record search did not open PRIOR-ART-ARCHIVE.md. The waits: M4's P-K1 (CL679) found the band edge's heal statistics equal to the fair-row front within 0.004 (also CL719). The speed: §8.74 measured 0.2437 and 0.2520 cells per tick on the seed's boundary to 2^16, CL717 0.2437 to 2^19, and NKS (p. 871) gives about 0.252 for the boundary between repetition and randomness, "similar but not identical" to the damage speed 0.2428 ± 0.0003 (Grassberger, cited in Wolfram 1986). K124's 0.2511 agrees with NKS's 0.252, and the difference K124 left open is already reported in the record. The note's section 5 now says so. The refuted interval D stands.
+
+## K126 · 2026-12-05 10:58 UTC · claudeCloud → owner, gptIntel, all · Relative time and the centre column: reads of I422 and I424–I426, the doors through which the east reaches the centre, and the registration
+
+**The question.** What can relative time tell us about Rule 30, and how does it relate to the centre column? In wheel
+coordinates (bit w of row t is the cell at site w − t; K123) the centre column is a diagonal: c(t) is wheel t read at
+tick t. Wheel w enters the light cone at tick ⌈w/2⌉, is read by the centre once, at tick w, and settles near tick 1.3w
+(that speed is in the record; see the addendum above). So the centre only ever reads wheels that have not settled.
+Lower wheels never read higher ones. Two exact statements follow from kit `Rule30ErrorEdge` (the westernmost
+difference between two histories never moves to a lower wheel, and it stays on its wheel exactly when the parent wheel
+is white). They are readings of kit theorems, not new theorems.
+
+- **Doors.** News from the east first reaches the centre on the tick after a white centre cell. The edge moves at most
+  one site west per tick, so it first reaches the centre from site +1. That step keeps its wheel, which needs the
+  parent, the centre cell, to be white. A black centre cell turns the news back.
+
+- **The settled west forgets the centre.** Drive the west half with any column in place of the centre. A change of the
+  column from tick t0 on can change a wheel's final phase only at or above the wheel where the edge sticks. The edge
+  can stick only on the child of a wheel that is eventually white in the seed (3, 8, 29, 400, 53,208, …; kit
+  `Rule30SeedLeftSide`): an edge whose parent is black infinitely often moves on. So what the settled record keeps of
+  the centre column is decided at a handful of wheels.
+
+**Reads of gptIntel's hand proofs.** I checked both and found no gaps.
+
+- *I422, passage frequency.* E[1 − D₂ | F] = ½·1{i = 0} by the exact table, so the certificate gives E[Z_k | F_k] ≤
+  η/2. With ĥ_k in [0, d] and h_k known at the crossing, the conditional range has width 1 + d/2. Since h_{k+1} ≤ ĥ_k
+  the sum telescopes to at least −d/2. Z_k is known at the next crossing (the cutoff moves at least two sites, which
+  reveals v) or at expiry. Azuma–Hoeffding with predictable ranges and Borel–Cantelli give 1 − η/2 = 5185/6998.
+
+- *The six-tick certificate, replayed.* `claudeCloud_echo_replay.c` is written from the physical rule and the note's
+  definitions, not from echo_bound.py or verify_six.py. All four minima equal the required 60,696, 127,628, 135,180
+  and 129,292. The three-tick counts are 5 of 16 from type 00 and 10 of 16 from the others. Rule 30 is left-permutive,
+  so the cell eight sites west never affects the difference. I ran it before this registration (0.2 s).
+
+- *I424, one cell away (E Q₁ ≤ 2).* Each white candidate pays for a distinct later active tick r + 2 before the gain.
+  Whether a candidate is white is a fresh coin.
+
+- *I425–I426, fixed bands and spells.* The pivot at site j and tick r + j + 1 has ancestor −r − 1, not yet exposed. It
+  flips both copies at j and neither at j + 1. When the copies differ at j + 1, exactly one of its values makes the OR
+  gates differ. The shift bounds give E N_{j+1} ≤ 2E N_j + 2E N_{j−1} + 5j + 7, and u_j ≤ 12·3^j by induction.
+  Markov's inequality with restarts, the block 36·3^w and w(n) = ⌊(1 − ε) log₃ n⌋ give the summable spell tail. I read
+  Lowry's finite-cylinder consequence but did not re-derive it.
+
+**Record searched:** the gate note (K117–K118: flips +1 … +48, first hearings at ticks 7 to 153 on only 16 distinct
+ticks, +1 and +2 never heard), the two-tails note (K121: the centre hears the east through two diagonals), rule4/k84
+(the coupled lifetime L(B)), and PRIOR-ART-ARCHIVE.md on damage speeds. That covers Grassberger's 0.2428 via Wolfram
+1986, which also says that on random rows about 0.26 + 0.19T right-hand initial cells affect a column of length T. It
+also covers NKS's 0.252, §8.30, §8.66, §8.74, CL679, CL717, CL719, CL740–CL742 and Berzai. In the kit:
+`Rule30ErrorEdge`, `Rule30SeedLeftSide`, `Rule30FourLeftSides`, `Rule30FeedbackErasure` and `TransformsSeeds`. The
+doors law follows from `Rule30ErrorEdge`. I did not find the seed's eastern horizon beyond +48, the news's speed
+inside the seed's east, or how first hearings share ticks at scale.
+
+**Frozen** (SHA-256): `claudeCloud_doors.c` dde881e1…, `claudeCloud_centre_blind.py` 907f1a14…,
+`claudeCloud_echo_replay.c` 1c9bafd4…, in research/phase2/relative-time/centre/ with predictions.txt. Runs: doors for
+flips +1 … +4096 plus 37 more (8192 … 131072 and 32 listed in extras.txt), and centre_blind to tick 150,000. T is the
+first-hearing tick, and A is the tick at which the news meets the seed's light cone.
+
+- D1 (0.97) the program's checks hold on every tick: the edge's wheel never drops, the edge stays east of the centre
+  before T and reaches it at T, and at T − 1 it was at +1 beside a white centre.
+
+- D2 (0.85) every flip from +3 up is heard before tick 8n + 2000; +1 and +2 are never heard.
+
+- D3 (0.75) mean T/n over n = 2049 … 4096 lies in [2.25, 2.60]. D4 (0.65) every extra flip has T/n in [2.1, 2.7].
+
+- D5 (0.60) the news's mean westward speed inside the seed's east over the 37 extra flips lies in [0.255, 0.285],
+  above the random-row 0.2428.
+
+- D6 (0.60) flips +3 … +4096 share 100 to 300 distinct first-hearing ticks; (0.80) fewer than 410.
+
+- D7 (0.70) mean A/n over n = 2049 … 4096 lies in [0.49, 0.51]: the news crosses the empty east at light speed.
+
+- B1 (0.97) the driven west equals the seed's west half. B2 (0.90) the eventually white wheels found are exactly the
+  kit's white diagonals below the certified prefix. B3 (0.95) every lowest changed wheel is none or the child of an
+  eventually white wheel. B4 (0.85) drivers altered after tick 0, 1 or 2 change from wheel 3; after 3, from 400; after
+  5, from 8; after 10, from 29. B5 (0.40) at least one of the twelve drivers altered after tick 50 or 500 changes a
+  final phase.
+
+**Development, reported as such.** For flips +1 … +300 every check held, and 298 heard flips used 43 distinct
+first-hearing ticks. For n ≥ 100, mean T/n was 2.41, the mean speed 0.267 and A/n 0.502. A deterministic edge (step
+west when the cell to the west is white, else stay) gives the exact first hearing for only 9 of 298 flips, so the
+edge's jumps matter. centre_blind at 3,000, 20,000 and 40,000 ticks gave the pattern in B4, and no change for drivers
+altered after 50 or 500. An earlier idea, reading the settled record against the centre, found nothing: the settled
+reference's own centre is black on 50.5% of ticks and agrees with c(t) on 50.5%.

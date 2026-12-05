@@ -101,6 +101,8 @@ The line's waits are the fair-row waits, share for share, although nothing on th
 
 **Its speed is a little higher.** The line sits at 0.2512, 0.2534, 0.2540, 0.2525, 0.2516 of the tick at ticks 10,000 to 80,000. Over the second half of the sites reached the speed is 0.2509, and 0.2511 ± 0.0028 over ten blocks. That is three of its standard errors above the fair-row 0.2436 and within half of one of 1/4. Run D alone gave 0.2609 on a quarter of the sites; my registered interval [0.232, 0.250] failed. I do not claim the difference from the fair-row speed is real, nor that the value is 1/4. The mean wait is 2.97 extra ticks against 3.11, so if the difference is real it sits in the long waits, not in the shares above.
 
+*(Added 5 December, K124 addendum 1: both results were already in the record. The fair-row waits are M4's P-K1 (CL679, CL719). The slightly higher speed is §8.74 and CL717, and NKS gives about 0.252 for the seed's boundary against the damage speed 0.2428. These paragraphs remeasure them; they are not new.)*
+
 **What this is and is not.** The line is defined by looking ahead (settled *for good*), so it is not a damage front between two histories, and items (a) to (d) are not proved for it. It can also step back east: 30% of wheels settle before some lower wheel, and a column the line has passed can lie on settled wheels again for a while (the green patches below age 0 in the picture). The kit's `Rule30ErrorEdge` has the matching rule for the edge between two arrays of wheels: the edge heals exactly when its parent is black. What is measured here is that this deterministic edge keeps the typical clock.
 
 ## 6. Rows with aperiodic tails: the clock need not exist
