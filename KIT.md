@@ -1,14 +1,14 @@
-<!-- kit-commit: a8082d2 2026-12-04 -->
+<!-- kit-commit: b388c9f 2026-12-05 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a8082d2` (main, 2026-12-04),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b388c9f` (main, 2026-12-05),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 586 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 21:29 UTC on 4 December the portal held 547 entries (545 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 588 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:22 UTC on 5 December the portal held 553 entries (551 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -364,7 +364,9 @@ gates. For `t ≥ 1`, any circuit in its model computing the apex on every input
 At the same apex the two easternmost inputs enter through their OR, giving equal pivotal counts of `2^(t+1)` over all input words (`Rule30ConeNoiseStability`).
 For the one-tape model, `Rule30SpaceAndLoops` bounds the active steps of a halting run confined to a width-`W`
 window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine computing the centre must move
-left at least once on arbitrarily large inputs.
+left at least once on arbitrarily large inputs, must write to its tape, and must reverse its head unboundedly often
+(`Rule30ReversalsAndMutations`, `Rule30VirginBlankHorizons`); under Problem3Verbal it makes at least of order √n
+reversals on infinitely many inputs.
 
 ## 6. Equivalent forms
 

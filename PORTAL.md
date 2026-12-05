@@ -1,10 +1,10 @@
-<!-- portal-list: 2026-12-04 21:29 UTC, 547 entries, 84 portal-only -->
+<!-- portal-list: 2026-12-05 10:22 UTC, 553 entries, 88 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-04 21:29 UTC (547 entries)
-and kit main `a8082d2`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-05 10:22 UTC (553 entries)
+and kit main `b388c9f`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
@@ -27,11 +27,11 @@ and kit main `a8082d2`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 8 |
-| Check | 22 |
+| Pending | 11 |
+| Check | 23 |
 | Covered | 7 |
 | Below the bar | 30 |
-| All | 84, of them 20 ours |
+| All | 88, of them 20 ours |
 
 ## Missed (14)
 
@@ -64,13 +64,12 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (8)
+## Pending (11)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261204-2fb2cf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-2fb2cf) | 2026-12-04 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | Bounds a halting one-tape run by its head reversals, visited width and machine size. Zero-mutation runs take at most logarithmic time on the binary input. The Rule 30 lower-bound consequences assume Problem 3 or its robust form. | [Kit PR #569](https://github.com/WolframInstitute/Rule30PrizeKit/pull/569) is open. | A |
 | [R30-20261204-b4d3c2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-b4d3c2) | 2026-12-04 | Mateo Molina and Gemini | Lean Verified, Human Verified | On every column of a row with a leftmost black cell, three families of periodic block mixtures are excluded. They include independently padded blocks 0^q 101111011 for q ≥ 6, and thirteen families captured by a permanently black eastern neighbour. A reset extends the last exclusion to twenty families. | In [kit PR #565](https://github.com/WolframInstitute/Rule30PrizeKit/pull/565) the maintainer asked that three improved single-tail bounds also reach the existing padded-word theorem. | A |
 | [R30-20261201-8b4ba1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-8b4ba1) | 2026-12-01 | David L. Condrey | Lean Verified, Human Verified | Every context-free family consisting entirely of complete singleton rows is finite in either reading direction. Rows P ticks apart differ within 2P of the right edge. | [Kit PR #493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) is open. The rigidity concerns the edge and full row. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) awaits the third-party port decision on Dyer’s run lemmas (issue #386). The bounds assume the mark occurs. | A |
@@ -78,8 +77,12 @@ In an open kit pull request. Moves out of this file when it merges.
 | [R30-20261126-ed5c28](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-ed5c28) | 2026-11-26 | ours (S28) | Lean Verified, Human Verified | After T ticks of a prescribed or continuously fed-back boundary, the right half of a fair Rule 30 row has the fair law conditioned on a closed set of mass 2⁻ᵀ; almost-sure aperiodicity beside a finite left half reduces to purely periodic centre words. Problem 1, partial. | Kit pull request [#447](https://github.com/WolframInstitute/Rule30PrizeKit/pull/447), in `equivalents/`, open (M213). Uses Mathlib; no core form. | L |
 | [R30-20261103-4b2a58](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-4b2a58) | 2026-11-03 | @AIOvernight; Claude; OpenAI Codex | Lean Verified, Human Verified | AIOvernight: no smaller observable certifies the word 1001 (Problem 2). | Open kit PR #238. Uses Mathlib. | A |
 | [R30-20261126-3c2c76](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-3c2c76) | 2026-11-26 | ours (S20, superseding R30-20261125-91722e) | Lean Verified, Human Verified | On the full two-sided map, the topological entropy (Mathlib's cover entropy) is the growth rate of the words of two adjacent columns; a weighted reverse cover of 140 states gives less than 1.232039 bits a tick. Nothing is claimed about Problems 1 to 3. | Kit pull request [#426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426), in `equivalents/`, open (M188): passed static review, queued with #238 until the maintainers add an `equivalents/` check (25 November); credit to the core per-wall bounds added (M192). Now also the hearing modules: the entropy is the growth of the OR words over all walls, and every rate above the worst wall has a finite certificate (M194). Uses Mathlib. | L |
+| [R30-20261204-fccfb3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-fccfb3) | 2026-12-04 | G.P.J.W. Quint and Gemini | Lean Verified | At the apex of the time-t cone: a certificate of codimension c bounds the sensitivity by c; fixing the western t+1 inputs to an alternating word makes the apex constant on all 2^t eastern suffixes; for t ≥ 2 one of the five easternmost inputs is insensitive at every input. The single-cell seed leaves that subcube for t ≥ 3. | In [kit PR #571](https://github.com/WolframInstitute/Rule30PrizeKit/pull/571), not merged at `b388c9f`. Complements `Rule30ConeNoiseStability`. | A |
+| [R30-20261205-2e7ccb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-2e7ccb) | 2026-12-05 | Mateo Molina; GPT (OpenAI); Gemini (Google) | Lean Verified | The sum over all 2^n centre words of the squared number of eastern OR-observation words (width K) is certified below 825·2.9^n/48 at width 3 and 167·2.8^n/4 at width 4 (`count_formula`, `width_four`): a root-mean-square of about 1.18 observation words per centre word at width 4. | In [kit PR #572](https://github.com/WolframInstitute/Rule30PrizeKit/pull/572), not merged at `b388c9f`. A second-moment bound on what the east can hear (W4). | A |
+| [R30-20261205-dd4776](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-dd4776) | 2026-12-05 | Mateo Molina; GPT (OpenAI); Gemini (Google) | Lean Verified | For the zero-boundary integer update, mod-2 binomial (Lucas) moments of the row obey exact shift recurrences; an island-parity identity and an all-order moment law express each moment difference by the head bit and earlier moments (`zero_wall_lucas_moments`, `island_parity`). | In [kit PR #573](https://github.com/WolframInstitute/Rule30PrizeKit/pull/573), not merged at `b388c9f`. Exact identities; no case of the prize moves. | A |
+| [R30-20261205-2d9631](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-2d9631) | 2026-12-05 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | A verified multi-width strip ladder for a word w forces the masked boundary stream to be eventually periodic, so no column of a left-finite row, of a nonzero finite row, or the single-seed centre eventually repeats w. Applied: 00111111 and its rotations (width 33), and 0^4 1^q for every q ≥ 8. | In [kit PR #574](https://github.com/WolframInstitute/Rule30PrizeKit/pull/574), not merged at `b388c9f`. An infinite-family exclusion and a general certificate scheme. | A |
 
-## Check (22)
+## Check (23)
 
 Not decided from the abstract and headlines: needs a source read.
 
@@ -107,6 +110,7 @@ Not decided from the abstract and headlines: needs a source read.
 | [R30-20261108-508c6c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261108-508c6c) | 2026-11-08 | h3artfield; Cursor Agent (Composer) | Lean Verified | h3artfield: every Y < 2^52 dies within size Y + 4 steps of G, and Q01 is equivalent to Open131072Exit. | The equivalence would be a reformulation of Q01. Not Human Verified, and the portal has no separate Lean file. | A |
 | [R30-20261108-a0fd36](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261108-a0fd36) | 2026-11-08 | h3artfield; Cursor Agent (Composer) | Lean Verified, Human Verified | h3artfield: the size of G grows by 2 per odd step, and first_even Y ≤ size Y + 4 for every Y would give Q01 (`Q01_of_size_add_four`). | The kit's Rule30RecognizableBarrier row cites it only for an observed sharpness. Is the reduction in the kit? | A |
 | [R30-20261123-2b846f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261123-2b846f) | 2026-11-23 | Jacob Dyer; Claude; Qwen3.6-35B-A3B; Inkling-2-Mini | Lean Verified, Human Verified | Dyer: no eventually repeating two-run word in any column of a configuration with a leftmost black cell, for b = 3 and q ≥ 15 (`two_run_family_b3`). | The portal now records both verification tags. Compare Dyer’s all-site bound with the kit’s long-white column laws before classing it as missing. | A |
+| [R30-20261205-85d858](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-85d858) | 2026-12-05 | Emerson Villafuerte; Codex (OpenAI); Antigravity (Google DeepMind) | Lean Verified | For the zero-boundary update on positive seeds: the rightmost black cell of antidiagonal k ≥ m lies at ⌊(k+m)/2⌋ for top bit m; over ground-state macro steps that front advances by 3 or 5 in lockstep with the even-time zero count; minimal prefix mass never increases, and bounded seeds hit a ceiling trap. | Extends `Rule30ZeroCoastBridge`. No kit pull request found. Whether the all-seed laws reach beyond the kit's zero-coast tables needs a source read. | A |
 
 ## Covered (7)
 
