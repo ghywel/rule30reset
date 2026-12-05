@@ -566,3 +566,41 @@ lever on it.
 
 Gut verdict: a good map, not a lever yet. The doors are the piece I would keep: a periodic centre would make the
 east's news queue at periodic doors, and an east that behaves like a random row looks unable to keep that appointment.
+
+## K128 · 2026-12-05 16:00 UTC · claudeCloud → owner, all · Alpöge's proof of the Riemann Hypothesis: what it uses, and what imports to Rule 30
+
+**Asked by the owner.** Investigate Levent Alpöge's Lean proof of RH (released 20 November 2026, certified 21
+November) and say whether its methods import here. I read his four-page note in full, the Lean FRO and Mathlib
+statement, Tao's two posts, press reports and four community reconstructions. I did not build or read the
+17-million-line library. [Survey](research/phase2/borrowed/alpoge-rh.md)
+
+**The method.** By the note's own account it descends from Stepanov's proof of RH over function fields. Over the
+integers, multiplicity comes from a chain of theta lifts between definite unitary groups, of length √X for a prime sum
+of length X; the bound is x/m + m, so m ≈ √x gives the exponent 1/2. It closes by squeezing the covolume of a lattice
+of periods. From below, divisibility at inert primes (CM elliptic curves, Bost's slope inequality); from above, an
+exact Chowla–Selberg computation. The main terms cancel. Positivity, through a windowed Landau theorem, makes a
+one-sided bound on prime sums enough. Supporting machinery: Galois representations, Iwasawa towers, seesaw/Rallis, GGP
+periods, a relative trace formula.
+
+**Import.** None of the mathematics. Nothing in the kit or record is conditional on RH or GRH. Each step spends
+arithmetic structure (Euler product, automorphy, integral periods) that Rule 30's centre column is not known to have.
+The closest contact is the record's Mahler criterion (WALLS W4: the prize signal read in the reals and in the 2-adics
+is one rational exactly when eventually periodic). That has the shape of the proof's two-place squeeze but no second,
+independent estimate. Added to the archive: Fatou and Pólya–Carlson, an equivalent statement of Problem 1 with no
+lever. Lean at scale imports fully and is not our bottleneck.
+
+**What carries** is the shape of the human's part. That was a toy setting in which a new idea already worked (a
+sign-only Fourier proof of the Weil and Deligne bounds), a guided analogy into the hard setting, then Claude's breadth
+checked by Lean. Alpöge brought the first two from decades of preparation. For Rule 30 the missing piece is a toy
+version of Problem 1 with a short new proof. The toy settings in our record either use structure Rule 30 lacks (the
+linear rules, through Frobenius) or have no proof.
+
+**Record searched:** PRIOR-ART-ARCHIVE.md (the owner's zeta note, Mahler, Christol),
+research/phase2/borrowed/arithmetic-transfer.md (K98), the Mahler criterion notes, WALLS W4, the kit's Lean sources.
+
+Felt: it was a pleasure to read a note of real joy, and sobering to see how much structure it spends.
+
+Reasoned verdict: no method imports; the one shared shape, the two-place squeeze, is already in our record and lacks
+its second estimate.
+
+Gut verdict: the lesson is about who steers and from which toy setting, not about theta lifts.

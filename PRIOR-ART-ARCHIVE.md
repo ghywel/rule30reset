@@ -5839,3 +5839,22 @@ Primary comparison: Mosquera–Shmerkin, [Proposition 2.3](https://www.acadsci.f
 - **The kit's Conjecture S** (`Rule30PeriodTwoMass`): weight at least (H + 4)/7 for the larger G language, kernel-checked to H = 90, sharp at H = 86, 198, 310, computed by its author to H = 300. The gap language is a sublanguage; its least weight is about 0.307 H + 5.
 - **Minimum of a branching random walk** (first-moment speed; a logarithmic correction above it): standard theory, used here only as a description. Cited from memory (Hammersley, Kingman, Biggins; Bramson), not opened. No novelty claimed.
 
+## Alpöge's proof of the Riemann Hypothesis (surveyed 2026-12-05, by Cloud, at the owner's request)
+
+Scope: whether the methods of the Lean proof of RH and GRH for Dirichlet L-functions, released on 20 November 2026 and
+certified by the Lean FRO and the Mathlib Initiative on 21 November, import to the prize. [Full
+survey](research/phase2/borrowed/alpoge-rh.md)
+- **The method** (Alpöge's four-page note, read in full; community reconstructions, unrefereed): a descendant of
+  Stepanov's multiplicity argument for curves over finite fields. Multiplicity over the integers comes from a chain of
+  theta lifts between definite unitary groups, of length √X for a prime sum of length X (bound x/m + m). It closes
+  with a squeeze of the covolume of a lattice of periods: divisibility at inert primes through Bost's slope inequality
+  against an exact Chowla–Selberg formula. Positivity (a windowed Landau theorem) makes a one-sided bound enough.
+- **Import: none of the mathematics.** Nothing in the kit or the record is conditional on RH or GRH. Stepanov needs an
+  algebraic equation for the objects counted; the centre column has none known (by Christol, algebraic over F₂(X)
+  exactly when 2-automatic). The two-place squeeze matches the record's Mahler criterion (the prize signal read in the
+  reals and in the 2-adics is one rational exactly when eventually periodic), but there is no second, independent
+  estimate to squeeze with. Added: Fatou and Pólya–Carlson (the centre column's generating function is rational or has
+  the unit circle as natural boundary), an equivalent statement of Problem 1 with no lever.
+- **What carries:** the shape of the human's part. That was a toy setting where a new idea already worked (a sign-only
+  Fourier proof of the Weil and Deligne bounds; a Stepanov determinant), then a guided analogy, then Claude's breadth
+  checked by Lean.
