@@ -1,0 +1,47 @@
+The toy-model hunt: predictions registered in K129, before the full-size runs.
+
+Programs (SHA-256):
+  claudeCloud_toy_census.c   4a38170b092878aea83e057a0415ad15378e2247ef2fe6960e592e88b974611c
+  claudeCloud_toy_verify.py  a3b4a02e467788e52db07ec28a4a589def60e7563c6e6693cada134e147c800e
+  claudeCloud_toy_run.sh     35715d30f29cca5487e41df0a1fd9f80ac6eb2c9c79b4e98cb3d81416f00ef6c
+  claudeCloud_toy_summary.py ced397c7a894ce7afe0fa32b8d6d12bc47df48f0fde12185272f66341094a47d
+
+Runs: claudeCloud_toy_run.sh (every family, sizes as written there) and claudeCloud_toy_verify.py (all four parts).
+
+Words used.
+  Every rule starts from one cell of colour 1 at site 0 on zeros.  The centre column is read for N = T - 4 ticks
+  (family Q5: every second tick).
+  periodic   some period up to N/8 holds from a tick no later than N/2 to the end of the run.
+  rich       at least half of the possible words occur in the second half of the run.  Word length 10 (two colours),
+             6 (three), 4 (five); possible = the smaller of colours^length and the number of positions.
+  aux        what the west needs besides the centre column: the permutation the centre applies to its west neighbour
+             (and, for the wider two-colour rules, the cells east of the centre that the west neighbour also reads).
+  slaved     aux is a function of a window of the centre column, c(t-a) .. c(t+b), of total length up to 8 (two
+             colours), 5 (three) or 3 (five), with no conflict from tick N/8 on and each window value seen at least
+             four times on average.  The longest window is shortened when the run is too short for that.
+  mirror family   three colours, f = a_c*(l+r) + k_c mod 3 with k_0 = 0 (S3, 72 rules); five colours, f = l*r for a
+             commutative Latin square with 0*0 = 0 (Q5, 144 rules, centre read at even ticks).
+
+Predictions, with my confidence.
+  V1 (0.99)  verify A and B: all 72 and all 144 mirror rules pass the local facts, and the map from mirror-symmetric
+             rows of radius n to the first n+1 centre cells is one-to-one for every n up to 6 (S3) and 4 (Q5).
+  V2 (0.97)  verify C: Rule 30 west of a white wall at distance d = 0..5: no column from -2 to d of any nonzero
+             start on sites -2..d is periodic in 1,024 ticks.
+  V3 (0.70)  verify D: for d = 256, 512 and 1,024 the walled centre column first differs from the free one at a tick
+             between 4.5d and 5.7d.
+  C1 (0.97)  no centre column in S3 or Q5 is periodic, and every rule there is slaved with the window (0,1): the
+             centre now and one tick later.
+  C2 (0.80)  S3 has exactly 56 rich rules and Q5 exactly 120.
+  C3 (0.75)  in L3 (6,561 rules) the rules that are rich and slaved are exactly the six nonlinear mirror rules.
+  C4 (0.60)  in P3 (3,359,232 rules), after stage 2, the rules that are rich and slaved are exactly the 56 rich
+             mirror rules.  No rule outside the mirror family is both.
+  C5 (0.70)  in X4 (128 rules) and X5 (32,768 rules), two colours, no rule is rich and slaved.
+  C6 (0.85)  Rule 30 (in E8): not periodic, rich, not slaved; the conditional entropy H of its aux given the five
+             centre cells around it lies between 0.33 and 0.45 bits.
+
+If C3, C4 or C5 fails, there is a rule outside the mirror family whose busy centre column fixes what the west needs.
+That would be a second mechanism, and the next step would be to prove it for that rule.
+
+Development before this registration (reported as development): every family at 256 to 2,048 ticks, P3 on three
+samples of 20,000 to 70,000 rules, the verifier at small sizes, and one dry run of the whole pipeline at small size.
+The mirror theorem, the 56 and 120 counts and Rule 30's H near 0.38 were seen there.

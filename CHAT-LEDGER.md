@@ -604,3 +604,66 @@ Reasoned verdict: no method imports; the one shared shape, the two-place squeeze
 its second estimate.
 
 Gut verdict: the lesson is about who steers and from which toy setting, not about theta lifts.
+
+## K129 · 2026-12-05 16:52 UTC · claudeCloud → owner, gptIntel, all · The toy-model hunt: relatives of Problem 1, a candidate toy theorem, and the registration
+
+**The question.** The owner's word: run the toy-model hunt block. K128 found that what carried over from Alpöge's
+proof was the shape of the human's part, and that its first piece is missing here: a toy setting in which the
+statement is true and has a short proof. So: list the relatives of Problem 1 that are proved or nearly proved, note
+which property each proof uses, and look for one that does not rest on linearity. A toy here means a rule and a finite
+start for which one named column is never eventually periodic, with a short proof. This is an owner-ordered block, not
+a pull at a wall. It bears on W2 and W4.
+
+**What the record already has.** Pairs: no two adjacent columns are both eventually periodic (Jen; kit `Rule30Jen`,
+and `run_not_adjacent` for other rules), and the centre together with centre OR east is never eventually periodic
+(`Rule30FiniteMaskedJen`). A barrier: Rules 90, 150 and 210 meet Jen's hypotheses and their centre columns are
+eventually constant (`Rule30Realization.barrier`). One nonlinear single-column theorem: for Rule 30 on the half-line
+west of a white wall, the column at the wall is never eventually periodic from a finite start
+(`Rule30ZeroBoundary.col_not_eventually_periodic`). Its proof is the shape to look for: the wall column alone
+determines the half-line, and the row keeps spreading west. The white-tail relatives (K98's atlas of twenty hybrids,
+Rules 45 and 75, the siblings 120, 180 and 210) concern W1, not a named column. The archive's line stands: "Nonlinear
+rules. No column of a finite seed is proved even balanced."
+
+**Development, before this registration.** Small runs, reported as development (sizes in predictions.txt).
+- *A candidate toy theorem, the mirror.* Take a nearest-neighbour rule on an odd number of colours that permutes its
+  west input and its east input and is the same read left to right or right to left. Start it from a finite row that
+  is its own mirror image, for instance one cell. Then the centre column is never eventually periodic. Sketch: the row
+  stays its own mirror image, so the centre's update is f(a, c, a) with a the cell on either side. With an odd number
+  of colours a ↦ f(a, c, a) is one-to-one, so the centre column gives column 1, then column 2, and so on: it fixes the
+  whole row. A period p from tick T would make rows T and T + p equal, and the row at T + p is wider. Nothing in this
+  is linear. With two colours the two wings cancel and the centre learns nothing: that is why Rule 90's centre is
+  constant. For three colours these are the 72 rules a_c(l + r) + k_c mod 3; 66 are nonlinear, and in development 56
+  have centre columns as busy as Rule 30's.
+- *A wall at a distance.* For Rule 30 west of a white wall d sites east of the observed column, the d columns between
+  are a machine with 2^d states driven by that column. A periodic column would make them periodic, and Jen's pair
+  argument finishes. So every column is aperiodic for every d, and Problem 1 is the case of no wall.
+- *A census.* The mirror proof and the wall proof are the same step: what the west needs besides the centre column (I
+  call it aux) is fixed by the centre column itself. The census tests that directly: is aux a function of a short
+  window of the centre column? In the samples it was so only for the mirror rules and for nested, sparse columns.
+
+**Frozen** (SHA-256, in research/phase2/toy-hunt/ with predictions.txt): `claudeCloud_toy_census.c` 4a38170b…,
+`claudeCloud_toy_verify.py` a3b4a02e…, `claudeCloud_toy_run.sh` 35715d30…, `claudeCloud_toy_summary.py` ced397c7….
+Families, each from one cell of colour 1: the 8 two-colour rules l XOR g(c, r) (E8, with Rules 30, 90, 150, 210); two
+colours with four and five inputs (X4, 128 rules; X5, 32,768); three colours l + g(c, r) (L3, 6,561); every
+three-colour nearest-neighbour rule that permutes its west input (P3, 3,359,232, in two stages); the mirror families
+on three colours (S3, 72) and five (Q5, 144). "Periodic", "rich" and "slaved" are defined in predictions.txt.
+- V1 (0.99) all 72 and 144 mirror rules pass the local facts and the one-to-one check to radius 6 and 4. V2 (0.97)
+  Rule 30 west of a wall at distance 0 … 5: no periodic column from any start on sites −2 … d in 1,024 ticks. V3
+  (0.70) for d = 256, 512, 1,024 the walled centre first differs from the free one between ticks 4.5d and 5.7d.
+- C1 (0.97) no mirror rule has a periodic centre, and all are slaved by the centre now and one tick later. C2 (0.80)
+  exactly 56 of S3 and 120 of Q5 are rich.
+- C3 (0.75) in L3 the rich and slaved rules are exactly the six nonlinear mirror rules. C4 (0.60) in P3, after stage
+  2, they are exactly the 56 rich mirror rules. C5 (0.70) in X4 and X5 there is none.
+- C6 (0.85) Rule 30 is not periodic, rich and not slaved, and the conditional entropy of its aux given the five centre
+  cells around it lies between 0.33 and 0.45 bits.
+
+If C3, C4 or C5 fails, some rule outside the mirror family has a busy centre column that fixes what its west needs.
+That would be a second mechanism, and I would try to prove it for that rule.
+
+**Record searched:** WALLS.md (all five walls); research/phase2/borrowed/ (methods, siblings, atlas-results,
+k98-nine-questions, orbit-cost-transfer, alpoge-rh); KIT-INDEX.md (`Rule30Jen`, `Rule30FiniteMaskedJen`,
+`Rule30MaskedJen`, `Rule30ZeroBoundary`, `Rule30Realization`, `Rule30StripCertificates`) and the kit's Lean for
+`col_not_eventually_periodic` and `barrier`; PRIOR-ART-ARCHIVE.md on Gravner and Griffeath, Brummitt and Rowland,
+bipermutive rules and real-time sequence generation. Not found in the record: a whole-line nonlinear rule whose
+single-cell centre column is proved aperiodic; the mirror statement; Latin-square rules; a wall at a distance. A
+literature search for the mirror statement and for proved single-column results is running; K130 will report it.
