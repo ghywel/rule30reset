@@ -1,0 +1,2513 @@
+{
+ "E8": {
+  "rules": 8,
+  "totals": {
+   "periodic": 7,
+   "rich": 1
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 2
+   },
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 2
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 1
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 1
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 2
+   }
+  ],
+  "slaved_rich": []
+ },
+ "rule30": {
+  "per": "0",
+  "dens": "0.5015",
+  "quiet": "8",
+  "words": "904",
+  "wordmax": "1024",
+  "slaveL": "0",
+  "H": "0.3831"
+ },
+ "X4": {
+  "rules": 128,
+  "totals": {
+   "periodic": 44,
+   "slaved-sparse": 10,
+   "sparse": 23,
+   "rich": 51
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 2
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 2
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 2
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 2
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 1
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 1
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 2
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 9
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 50
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 7
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 19
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 31
+   }
+  ],
+  "slaved_rich": []
+ },
+ "S3": {
+  "rules": 72,
+  "totals": {
+   "slaved-sparse": 16,
+   "slaved-rich": 56
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-rich",
+    "rules": 56
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 10
+   }
+  ],
+  "slaved_rich": [
+   {
+    "code": "11110",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21110",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12110",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22110",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11210",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21210",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12210",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22210",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11220",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21220",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12220",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22220",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11101",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21101",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12101",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22101",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11111",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21111",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12111",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22111",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11211",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21211",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12211",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22211",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12121",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22121",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11221",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21221",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11202",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21202",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12202",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22202",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12112",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22112",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11212",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21212",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11122",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21122",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12122",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22122",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "11222",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "21222",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12222",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "22222",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   }
+  ],
+  "periodic": 0,
+  "pair_periodic": 0,
+  "windows": {
+   "0,1": 72
+  },
+  "rich": 56,
+  "rich_nonlinear": 56,
+  "words_rich_min_max": [
+   665,
+   704
+  ],
+  "density_rich_min_max": [
+   0.6476,
+   0.6926
+  ]
+ },
+ "Q5": {
+  "rules": 144,
+  "totals": {
+   "slaved-sparse": 24,
+   "slaved-rich": 120
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 4
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-rich",
+    "rules": 120
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 20
+   }
+  ],
+  "slaved_rich": [
+   {
+    "code": "012432304410321",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "012432430301124",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "012433024431102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "012433402130214",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "012434032314201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "012434320104312",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013242043412301",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013242430102413",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013243240401132",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013243402210431",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013244032241103",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013244203140312",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013422034421103",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013422403120314",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013423204410231",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013423420201134",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013424023214301",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "013424230104213",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014232034312401",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014232340102314",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014233042231104",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014233204130412",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014234230301142",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014234302210341",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014322043321104",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014322304120413",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014323024213401",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014323240103214",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014324203310241",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "014324320201143",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021341340402213",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021341403320412",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021343041423102",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021343410203421",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021344013342201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021344301240123",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021431304420312",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021431430302214",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021433401230124",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "021434310204321",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023141043421302",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023141430201423",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023143140402231",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023143401120432",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023144031142203",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023144103240321",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023411034412203",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023413410102234",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023414013124302",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "023414130204123",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024131034321402",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024133041132204",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024133104230421",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024134301120342",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024311043312204",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024311304210423",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024313014123402",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024313140203124",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024314103320142",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "024314310102243",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031241240403312",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031241402230413",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031242041432103",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031242410302431",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031244012243301",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031244201340132",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031421204430213",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031422014423301",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031422401320134",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "031424021234103",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032141042431203",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032141420301432",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032142140403321",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032142401130423",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032144021143302",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032144102340231",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032411024413302",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032411402310234",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032412104430123",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032412410103324",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032414012134203",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "032414120304132",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034121024231403",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034121240301234",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034122041123304",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034124120203341",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034211204310432",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034212140302134",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034214102230143",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "034214210103342",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041231230304412",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041232031342104",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041232310402341",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041233012234401",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041321203340214",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041321320204413",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041322013324401",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041322301420143",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041323021243104",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "041323210403241",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042131032341204",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042131320401342",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042132130304421",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042132301140324",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042133021134402",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042133102430241",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042311023314402",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042311302410243",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042312103340124",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042312310104423",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042313012143204",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "042313120403142",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043121230401243",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043122103420341",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043123120204431",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043123201140234",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043211032214403",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043211203410342",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043212013142304",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "043213102240134",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   }
+  ],
+  "periodic": 0,
+  "pair_periodic": 0,
+  "windows": {
+   "0,1": 144
+  },
+  "rich": 120,
+  "rich_nonlinear": 120,
+  "words_rich_min_max": [
+   592,
+   610
+  ],
+  "density_rich_min_max": [
+   0.788,
+   0.8139
+  ]
+ },
+ "L3": {
+  "rules": 6561,
+  "totals": {
+   "periodic": 1740,
+   "slaved-sparse": 232,
+   "rich": 4328,
+   "sparse": 255,
+   "slaved-rich": 6
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 3
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 3
+   },
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 3
+   },
+   {
+    "kind": "one-sided",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 6
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 54
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-rich",
+    "rules": 6
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 4258
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 154
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 249
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 1731
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "rich",
+    "rules": 16
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "slaved-sparse",
+    "rules": 66
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "sparse",
+    "rules": 6
+   }
+  ],
+  "slaved_rich": [
+   {
+    "code": "12120120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12012120",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12201201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12012201",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12120012",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   },
+   {
+    "code": "12201012",
+    "mirror": "1",
+    "two_sided": "1",
+    "linear": "0",
+    "window": [
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "X5": {
+  "rules": 32768,
+  "totals": {
+   "periodic": 7747,
+   "slaved-sparse": 476,
+   "sparse": 2144,
+   "rich": 22401
+  },
+  "table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 6
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 2
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 6
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 2
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 32
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 88
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 3637
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 22187
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 474
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 2114
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 4070
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "rich",
+    "rules": 126
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "sparse",
+    "rules": 24
+   }
+  ],
+  "slaved_rich": []
+ },
+ "P3": {
+  "rules": 3359232,
+  "stage1_totals": {
+   "periodic": 977703,
+   "slaved-sparse": 91284,
+   "rich": 2091768,
+   "slaved-rich": 56,
+   "sparse": 198421
+  },
+  "stage1_table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 6
+   },
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "one-sided",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 66
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 440
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 58
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-rich",
+    "rules": 56
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 10
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "periodic",
+    "rules": 155147
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 2071827
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 70359
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 173003
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 822484
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "rich",
+    "rules": 19501
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "slaved-sparse",
+    "rules": 20845
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "sparse",
+    "rules": 25418
+   }
+  ],
+  "stage1_listed": 91340,
+  "stage2_rules": 91340,
+  "stage2_totals": {
+   "slaved-sparse": 89637,
+   "slaved-rich": 56,
+   "periodic": 1048,
+   "rich": 137,
+   "sparse": 462
+  },
+  "stage2_table": [
+   {
+    "kind": "linear",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "linear",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 6
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 58
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-rich",
+    "rules": 56
+   },
+   {
+    "kind": "two-sided",
+    "mirror": "mirror",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 10
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "rich",
+    "rules": 23
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "slaved-sparse",
+    "rules": 70320
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-spreads",
+    "class": "sparse",
+    "rules": 22
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "periodic",
+    "rules": 1048
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "rich",
+    "rules": 114
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "slaved-sparse",
+    "rules": 19237
+   },
+   {
+    "kind": "west-only",
+    "mirror": "-",
+    "west": "west-still",
+    "class": "sparse",
+    "rules": 440
+   }
+  ],
+  "stage2_slaved_rich": 56,
+  "stage2_slaved_rich_in_mirror_family": 56,
+  "mirror_rich_rules_found": 56,
+  "mirror_rich_rules": 56,
+  "stage2_slaved_rich_outside_mirror": []
+ },
+ "checks": {
+  "C1": true,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": true,
+  "C6": true
+ }
+}

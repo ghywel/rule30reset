@@ -1,0 +1,14 @@
+fam	idx	code	rperm	onesided	linear	sym	westA	westB	eastB	per	mu	pairper	dens	quiet	words	wordmax	slaveL	slaveA	slaveB	H
+E8	0	240	0	1	1	0	-256	-512	512	1	1	1	0.0000	2045	1	1024	1	0	0	0.0000
+E8	1	210	0	0	0	0	256	512	512	1	1	0	0.0000	2045	1	1024	0	0	0	0.0098
+E8	2	180	0	0	0	0	-256	-512	512	1	2	1	0.0000	2045	1	1024	1	0	0	0.0000
+E8	3	150	1	0	1	1	256	512	512	1	0	0	1.0000	2045	1	1024	0	0	0	0.9186
+E8	4	120	0	0	0	0	-256	-512	512	1	1	1	0.0000	2045	1	1024	1	0	0	0.0000
+E8	5	90	1	0	1	1	256	512	512	1	1	0	0.0000	2045	1	1024	0	0	0	0.0098
+E8	6	60	0	1	1	0	0	0	512	1	0	1	1.0000	2045	1	1024	1	0	0	0.0000
+E8	7	30	0	0	0	0	256	512	512	0	-1	0	0.5015	8	904	1024	0	0	0	0.3831
+#count	E8	linear	-	west-still	periodic	2
+#count	E8	linear	mirror	west-spreads	periodic	2
+#count	E8	west-only	-	west-still	periodic	2
+#count	E8	west-only	-	west-spreads	periodic	1
+#count	E8	west-only	-	west-spreads	rich	1

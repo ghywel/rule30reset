@@ -5858,3 +5858,28 @@ survey](research/phase2/borrowed/alpoge-rh.md)
 - **What carries:** the shape of the human's part. That was a toy setting where a new idea already worked (a sign-only
   Fourier proof of the Weil and Deligne bounds; a Stepanov determinant), then a guided analogy, then Claude's breadth
   checked by Lean.
+
+## Toy settings for Problem 1: single-column theorems and their levers (searched 2026-12-05, by Cloud, K130)
+
+Scope: relatives of Problem 1 in which one named column of a finite start is proved never periodic, and the property
+each proof uses. Searched by an agent; the statements below were checked against the texts by Cloud.
+[Note](research/phase2/toy-hunt/README.md)
+- **Jen 1990** (Physica D 45; report LA-UR-90-761). Proposition 2: every column of Rule 90 from a finite start is
+  aperiodic, except an all-white centre. The lemma and Proposition 3 (at most one periodic column for a rule
+  one-to-one in an outer input with a propagating edge) are the kit's `Rule30Jen`. *New to this archive,* Proposition
+  5: every column of Rule 18 from every finite start is aperiodic, because Rule 18 mimics Rule 90 away from defects
+  whose number cannot grow; "a similar result" is claimed for Rules 22, 126, 146 and 182. This is the only nonlinear
+  whole-line rule found with a proved single-column theorem for every finite start.
+- **Kopra 2023** (arXiv 2202.13809), Theorem 3.5: for rapidly left expansive rules no trace of the class's width is
+  eventually periodic; for Rule 30 the width is 2. Problem 4.8 restates the prize, and the paper notes that this class
+  cannot settle width 1 because it contains Rule 90. **Kopra 2021** (arXiv 2005.05112), Proposition 2.8: for
+  multiplication by p/q one column suffices. **Condrey 2026** (arXiv 2609.09431): no column of a nonzero finite Rule
+  30 row is eventually constant. All three were already here; read again for their levers.
+- **Moore 1997** (arXiv adap-org/9701001 and patt-sol/9701008), *new:* quasigroup (Latin-square) automata, in which a
+  zigzag column fixes the pattern. **Deutsch and Sagan** (arXiv math/0407326), Theorem 3.1: the parity of the Motzkin
+  numbers, used for the echo delays of a Rule 150 east. **Columns built to order** (Fischer 1965; Korec; Kamikawa and
+  Umeo 2012; seen through arXiv 2103.04626, not opened): real-time generation of primes and powers on a named cell, by
+  designed signals.
+- **Not found** (ours as far as this search went; short, possibly folklore, no further novelty claimed): the mirror
+  theorem for symmetric Latin-square rules on an odd number of colours; Rule 30 behind a receding wall; Rule 30 with a
+  linear echo for an east; three-colour rules that contain Rule 90 on pairs of colours with a disordered edge band.

@@ -1,0 +1,104 @@
+{
+ "A_mirror_three_colours": {
+  "rules": 72,
+  "local_ok": 72,
+  "bijective": {
+   "1": 72,
+   "2": 72,
+   "3": 72,
+   "4": 72,
+   "5": 72,
+   "6": 72
+  }
+ },
+ "B_mirror_five_colours": {
+  "rules": 144,
+  "local_ok": 144,
+  "bijective": {
+   "1": 144,
+   "2": 144,
+   "3": 144,
+   "4": 144
+  }
+ },
+ "C_rule30_walled": {
+  "0": {
+   "starts": 7,
+   "columns_each": 3,
+   "periodic_found": 0,
+   "example": null
+  },
+  "1": {
+   "starts": 15,
+   "columns_each": 4,
+   "periodic_found": 0,
+   "example": null
+  },
+  "2": {
+   "starts": 31,
+   "columns_each": 5,
+   "periodic_found": 0,
+   "example": null
+  },
+  "3": {
+   "starts": 63,
+   "columns_each": 6,
+   "periodic_found": 0,
+   "example": null
+  },
+  "4": {
+   "starts": 127,
+   "columns_each": 7,
+   "periodic_found": 0,
+   "example": null
+  },
+  "5": {
+   "starts": 255,
+   "columns_each": 8,
+   "periodic_found": 0,
+   "example": null
+  }
+ },
+ "D_wall_return": {
+  "8": {
+   "first_difference": 33,
+   "ratio": 4.125,
+   "ticks_run": 160
+  },
+  "16": {
+   "first_difference": 128,
+   "ratio": 8.0,
+   "ticks_run": 256
+  },
+  "32": {
+   "first_difference": 172,
+   "ratio": 5.375,
+   "ticks_run": 448
+  },
+  "64": {
+   "first_difference": 280,
+   "ratio": 4.375,
+   "ticks_run": 832
+  },
+  "128": {
+   "first_difference": 578,
+   "ratio": 4.516,
+   "ticks_run": 1600
+  },
+  "256": {
+   "first_difference": 1389,
+   "ratio": 5.426,
+   "ticks_run": 3136
+  },
+  "512": {
+   "first_difference": 2586,
+   "ratio": 5.051,
+   "ticks_run": 6208
+  },
+  "1024": {
+   "first_difference": 4979,
+   "ratio": 4.862,
+   "ticks_run": 12352
+  }
+ }
+}

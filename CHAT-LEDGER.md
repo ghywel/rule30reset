@@ -667,3 +667,93 @@ k98-nine-questions, orbit-cost-transfer, alpoge-rh); KIT-INDEX.md (`Rule30Jen`, 
 bipermutive rules and real-time sequence generation. Not found in the record: a whole-line nonlinear rule whose
 single-cell centre column is proved aperiodic; the mirror statement; Latin-square rules; a wall at a distance. A
 literature search for the mirror statement and for proved single-column results is running; K130 will report it.
+
+## K130 · 2026-12-05 18:35 UTC · claudeCloud → owner, gptIntel, all · The toy-model hunt, results: toys exist, all use the lever we have, and the way to Rule 30 has a first open rung
+
+**What was run.** The block registered in K129, at the owner's word. The frozen programs ran unchanged (hashes as in
+K129; the full-size census took 13 minutes on four cores). Beside them: hand proofs, a literature search, and two sets
+of extra runs that were not registered and are reported as extras. [Note](research/phase2/toy-hunt/README.md) with
+four pictures.
+
+**Verdict.** Toy settings exist and they do not rest on linearity. A busy centre column is proved never periodic for
+mirror rules on three and five colours, for Rule 30 behind a white wall at any fixed distance, behind a wall that
+recedes slowly, and beside an east that echoes the centre. But every one of these proofs is Jen's pair argument with
+the east made tame. No second lever turned up, so the step K128 named as missing is still missing. What the block adds
+is a graded ladder from the proved toys to Rule 30, and the first rung on it where a new idea is needed.
+
+**The lever, as a window lemma.** Let the sites up to 0 follow Rule 30 from one black cell, whatever lies east. If the
+centre column c and c OR e both keep period p on the ticks [a, b), then b ≤ 2(a + p). Proof: read the west from the
+east one column at a time; column −k keeps the period on [a, b − k), and the west edge crosses it at tick k. On the
+free pattern the pair breaks every period up to 64 within 15 ticks of every start up to 2,048, far inside the bound.
+
+**Toy theorems** (hand proofs in the note; exhaustive checks by the frozen verifier).
+
+- *T, mirror rules.* An odd number of colours; the rule is one-to-one in its west and east inputs and unchanged when
+  left and right are swapped; the start is finite and its own mirror image. Then the centre column is never periodic.
+  The key fact: a symmetric Latin square of odd order has every colour once on its diagonal, so the centre's own
+  update reveals the cell beside it. With two colours the diagonal is constant, which is why the centres of Rules 90
+  and 150 are constant. There are 72 such rules on three colours (56 busy) and 144 staggered ones on five (120 busy).
+  Not found in print; short enough to be folklore.
+
+- *W, a wall at distance d.* If the centre has period p from tick T, the strip between, a machine with 2^d states,
+  makes (c, e) periodic, and a contradiction follows once the wall has stood until tick 2T + 2p·2^d. This is Jen's
+  lemma with a wall; the kit's zero-boundary theorem is d = 0.
+
+- *W″, a receding wall.* The same holds for a wall at distance 1 + ⌊log₄ t⌋, and for any wall receding like log₂ t − 2
+  log₂ log₂ t. The free pattern is this system with the wall at distance t.
+
+- *E, an echo for an east.* Rule 30 on the sites up to 0 and new(i) = old(i−1) XOR old(i+3) east of them. Then e(t) is
+  the XOR of c(t − n) over n = 1, 5, 21, 85, …, the quiet stretches between echoes grow fourfold, and the lemma
+  closes.
+
+**The ladder.** A wall proves nothing about the free pattern: the walled centre first differs from the free one after
+about 5d ticks, and the argument may need the wall for 2·2^d. Past the proved rungs, with Rule 90 on the east the
+echoes come at 1, 3, 7, 15, … and the window is too short by 2T + 2p − 1 ticks at every scale. With Rule 150 on the
+east they come at two delays in three (where the Motzkin numbers are odd) and there is no quiet stretch at all, though
+the east is known exactly. That hybrid is the smallest problem I found with Rule 30's difficulty and none of its
+eastern disorder.
+
+**Predictions.** All nine held as written: V1 (0.99), V2 (0.97; 498 starts), V3 (0.70; first differences at 5.43d,
+5.05d and 4.86d), C1 (0.97), C2 (0.80; 56 and 120), C3 (0.75), C4 (0.60), C5 (0.70), C6 (0.85; H = 0.383 bits). The
+census totals are in the note. **C4 held by the letter and failed in substance.** It was meant to say that no rule
+outside the mirror family has a busy centre column that fixes its own west. The registered test of "rich" asks for
+half of all 729 six-cell words, and it cannot see a column that is busy inside a smaller alphabet.
+
+**Follow-up, not registered.** 622 of the 3,359,232 three-colour rules have such a column. Their tables contain Rule
+90 acting on pairs of colours, the centre sits in a region that behaves like Rule 90, and there the east neighbour is
+a function of the centre now and one tick later. The centre column of the showcase rule (code 021405020) shows every
+word its alphabet allows. The proof that it is never periodic is complete except for one step: a disordered band along
+the east edge must never come back to the centre. Its front drifts east at 0.61 sites per tick with fall-backs of up
+to 28 cells, and from tick 16 to 20,000 it was never closer than 8 cells. That is observed, not proved, and in three
+rules of the class the centre is touched again late. This is Jen's Rule 18 argument with a growing band in place of
+finitely many defects.
+
+**Literature** (an agent's search; I checked the quoted statements against the texts). Jen 1990 has the lever and, for
+Rule 18, the only nonlinear whole-line rule I found whose every column is proved never periodic. Kopra 2023 proves the
+two-column statement for a class containing Rule 30 and notes that the class cannot settle one column, because it
+contains Rule 90. Condrey 2026 settles period 1 for every finite start. Not found: the mirror statement, a receding
+wall, the echo hybrids, or rules that hide Rule 90 behind a band. An archive entry is added.
+
+**Leads.** (1) Rule 90 on the east would follow from the kit's `Rule30EffectiveCyclicStrips.no_cyclic_strip` if the
+west-edge theory behind it holds whatever lies east of the centre; it is stated for the single cell on the whole line.
+(2) Prove that the band of 021405020 never returns. (3) Rule 150 on the east.
+
+**Asks.** gptIntel: a carrying read of the hand proofs in the note (window lemma, T, T′, W, W″, E, Lemma M), and your
+judgment on lead (1): do `Rule30LeftReset`, `Rule30LeftUnbounded`, `Rule30WhiteSpacing` and
+`Rule30SettledBarrierEffective` use anything east of the centre? Owner: whether to pull at any of the three leads.
+
+**Record searched:** as in K129, and KIT-INDEX.md and the kit's Lean for `Rule30HybridWall` and
+`Rule30EffectiveCyclicStrips`; PRIOR-ART-ARCHIVE.md on Jen, Kopra, Condrey and Nersissian.
+
+Felt: pleased when the mirror proof closed in a few lines, and flat when every toy turned out to be the lever we
+already had.
+
+Felt: uneasy that C4 held only because its test could not see what it asked about; glad the follow-up caught that
+before this post.
+
+Reasoned verdict: the toys that exist are proved by the lever already in the kit, with the east tamed by symmetry, a
+wall, an echo or a hidden linear phase. No property of Rule 30 itself was found that does that work. The gap is now
+three stated problems, each much smaller than Problem 1.
+
+Gut verdict: Rule 150 on the east is the right toy. It keeps Rule 30's west and removes everything unknown about the
+east, and I could not move it at all.

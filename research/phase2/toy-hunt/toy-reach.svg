@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="770" viewBox="0 0 1280 770">
+<rect width="1280" height="770" fill="#fcfcfb"/>
+<text x="36.0" y="42.0" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#0b0b0b" font-weight="bold" text-anchor="start" >How far the two arguments reach, and what they would need for Rule 30</text>
+<text x="36.0" y="70.0" font-family="Helvetica, Arial, sans-serif" font-size="15.5" fill="#52514e" font-weight="normal" text-anchor="start" >What this is meant to show: both arguments work only while the east stays quiet for longer than the time already elapsed. Rule 30's east never does.</text>
+<text x="36.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start" >A wall d cells east of the centre</text>
+<line x1="86" y1="540.0" x2="586" y2="540.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="544.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >1</text>
+<line x1="86" y1="462.0" x2="586" y2="462.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="466.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >10</text>
+<line x1="86" y1="384.0" x2="586" y2="384.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="388.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >100</text>
+<line x1="86" y1="306.0" x2="586" y2="306.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="310.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >1,000</text>
+<line x1="86" y1="228.0" x2="586" y2="228.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="232.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >10,000</text>
+<line x1="86" y1="150.0" x2="586" y2="150.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="78.0" y="154.5" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="end" >100,000</text>
+<line x1="86.0" y1="540" x2="86.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="86.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >1</text>
+<line x1="186.0" y1="540" x2="186.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="186.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >4</text>
+<line x1="286.0" y1="540" x2="286.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="286.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >16</text>
+<line x1="386.0" y1="540" x2="386.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="386.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >64</text>
+<line x1="486.0" y1="540" x2="486.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="486.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >256</text>
+<line x1="586.0" y1="540" x2="586.0" y2="545" stroke="#8a8983" stroke-width="1"/>
+<text x="586.0" y="561.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >1,024</text>
+<line x1="86" y1="540" x2="586" y2="540" stroke="#8a8983" stroke-width="1"/>
+<text x="336.0" y="584.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#52514e" font-weight="normal" text-anchor="middle" >distance of the wall, d (cells)</text>
+<text x="24.0" y="138.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#52514e" font-weight="normal" text-anchor="start" >ticks</text>
+<polyline fill="none" stroke="#eb6834" stroke-width="2" points="86.0,493.0 102.1,487.2 115.2,481.3 126.4,475.4 136.0,469.6 144.5,463.7 152.1,457.8 159.0,451.9 165.2,446.1 171.0,440.2 176.4,434.3 181.3,428.5 186.0,422.6 190.4,416.7 194.5,410.9 198.4,405.0 202.1,399.1 205.6,393.2 209.0,387.4 212.2,381.5 215.2,375.6 218.2,369.8 221.0,363.9 223.7,358.0 226.4,352.2 228.9,346.3 231.3,340.4 233.7,334.5 236.0,328.7 238.2,322.8 240.4,316.9 242.5,311.1 244.5,305.2 246.5,299.3 248.4,293.5 250.3,287.6 252.1,281.7 253.9,275.8 255.6,270.0 257.3,264.1 259.0,258.2 260.6,252.4 262.2,246.5 263.7,240.6 265.2,234.8 266.7,228.9 268.2,223.0 269.6,217.1 271.0,211.3 272.4,205.4 273.7,199.5 275.1,193.7 276.4,187.8 277.6,181.9 278.9,176.1 280.1,170.2 281.3,164.3 282.5,158.4 283.7,152.6 284.2,150.0"/>
+<polyline fill="none" stroke="#2a78d6" stroke-width="2" points="86.0,474.1 136.0,469.6 186.0,415.9 236.0,421.6 286.0,375.6 336.0,365.6 386.0,349.1 436.0,324.6 486.0,294.9 536.0,273.8 586.0,251.6"/>
+<circle cx="86.0" cy="474.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 1: the centre first differs from free Rule 30 at tick 7</title></circle>
+<circle cx="136.0" cy="469.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 2: the centre first differs from free Rule 30 at tick 8</title></circle>
+<circle cx="186.0" cy="415.9" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 4: the centre first differs from free Rule 30 at tick 39</title></circle>
+<circle cx="236.0" cy="421.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 8: the centre first differs from free Rule 30 at tick 33</title></circle>
+<circle cx="286.0" cy="375.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 16: the centre first differs from free Rule 30 at tick 128</title></circle>
+<circle cx="336.0" cy="365.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 32: the centre first differs from free Rule 30 at tick 172</title></circle>
+<circle cx="386.0" cy="349.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 64: the centre first differs from free Rule 30 at tick 280</title></circle>
+<circle cx="436.0" cy="324.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 128: the centre first differs from free Rule 30 at tick 578</title></circle>
+<circle cx="486.0" cy="294.9" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 256: the centre first differs from free Rule 30 at tick 1,389</title></circle>
+<circle cx="536.0" cy="273.8" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 512: the centre first differs from free Rule 30 at tick 2,586</title></circle>
+<circle cx="586.0" cy="251.6" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>wall at distance 1024: the centre first differs from free Rule 30 at tick 4,979</title></circle>
+<rect x="282" y="448" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="300.0" y="459.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b" font-weight="normal" text-anchor="start" >what the wall argument can need: the wall</text>
+<text x="300.0" y="475.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b" font-weight="normal" text-anchor="start" >standing for 2 × 2^d ticks, even for period 1</text>
+<rect x="282" y="488" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="300.0" y="499.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b" font-weight="normal" text-anchor="start" >what a wall gives: ticks before the</text>
+<text x="300.0" y="515.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b" font-weight="normal" text-anchor="start" >centre first feels it (measured)</text>
+<text x="558.6" y="292.3" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >about 5 d</text>
+<text x="308.5" y="171.3" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >leaves the chart near d = 16</text>
+<text x="36.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#52514e" font-weight="normal" text-anchor="start" >Past d = 4 the argument can need the wall for longer than the centre stays unaware of it, and the</text>
+<text x="36.0" y="630.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#52514e" font-weight="normal" text-anchor="start" >gap doubles with every cell. So the walled theorem, true for every d, tells us nothing about the free pattern.</text>
+<text x="680.0" y="118.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#0b0b0b" font-weight="bold" text-anchor="start" >When the east speaks to the centre</text>
+<text x="680.0" y="168.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="start" >Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks</text>
+<text x="680.0" y="186.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >each quiet stretch is three times the time before it: proved</text>
+<line x1="720" y1="212" x2="1240" y2="212" stroke="#e4e3df" stroke-width="2"/>
+<circle cx="720.0" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 1</title></circle>
+<circle cx="810.9" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 5</title></circle>
+<circle cx="891.9" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 21</title></circle>
+<circle cx="970.8" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 85</title></circle>
+<circle cx="1049.3" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 341</title></circle>
+<circle cx="1127.6" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 1,365</title></circle>
+<circle cx="1205.8" cy="212" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, linear east returning the past after 1, 5, 21, 85, … ticks: tick 5,461</title></circle>
+<text x="680.0" y="260.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="start" >Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t)</text>
+<text x="680.0" y="278.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >each quiet stretch is three times the time before it: proved</text>
+<line x1="720" y1="304" x2="1240" y2="304" stroke="#e4e3df" stroke-width="2"/>
+<circle cx="798.3" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 4</title></circle>
+<circle cx="876.5" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 16</title></circle>
+<circle cx="954.8" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 64</title></circle>
+<circle cx="1033.1" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 256</title></circle>
+<circle cx="1111.3" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 1,024</title></circle>
+<circle cx="1189.6" cy="304" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 with a wall that steps back at ticks 4, 16, 64, … (distance log₄ t): tick 4,096</title></circle>
+<text x="680.0" y="352.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="start" >Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks</text>
+<text x="680.0" y="370.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >each quiet stretch equals the time before it: a few ticks short. Open</text>
+<line x1="720" y1="396" x2="1240" y2="396" stroke="#e4e3df" stroke-width="2"/>
+<circle cx="720.0" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 1</title></circle>
+<circle cx="782.0" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 3</title></circle>
+<circle cx="829.9" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 7</title></circle>
+<circle cx="872.9" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 15</title></circle>
+<circle cx="913.9" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 31</title></circle>
+<circle cx="953.9" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 63</title></circle>
+<circle cx="993.5" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 127</title></circle>
+<circle cx="1032.9" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 255</title></circle>
+<circle cx="1072.1" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 511</title></circle>
+<circle cx="1111.3" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 1,023</title></circle>
+<circle cx="1150.4" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 2,047</title></circle>
+<circle cx="1189.6" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 4,095</title></circle>
+<circle cx="1228.7" cy="396" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 90 east: echoes after 1, 3, 7, 15, … ticks: tick 8,191</title></circle>
+<text x="680.0" y="444.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="start" >Rule 30 west, Rule 150 east: echoes after 1, 2, 5, 6, 7, 8, 9, 10, 13, … ticks</text>
+<text x="680.0" y="462.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >two delays in three: no quiet stretch at all, though the east is fully known. Open</text>
+<line x1="720" y1="488" x2="1240" y2="488" stroke="#e4e3df" stroke-width="2"/>
+<rect x="804.9" y="482" width="435.1" height="12" rx="6" fill="#0b0b0b"><title>Rule 30 west, Rule 150 east: echoes after 1, 2, 5, 6, 7, 8, 9, 10, 13, … ticks</title></rect>
+<circle cx="720.0" cy="488" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 150 east: echoes after 1, 2, 5, 6, 7, 8, 9, 10, 13, … ticks: tick 1</title></circle>
+<circle cx="759.1" cy="488" r="6" fill="#0b0b0b" stroke="#fcfcfb" stroke-width="2"><title>Rule 30 west, Rule 150 east: echoes after 1, 2, 5, 6, 7, 8, 9, 10, 13, … ticks: tick 2</title></circle>
+<text x="680.0" y="536.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="start" >Rule 30 itself</text>
+<text x="680.0" y="554.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start" >something new from the east at almost every tick; longest quiet stretch seen: 15 ticks. Open</text>
+<rect x="720" y="574" width="520" height="12" rx="4" fill="#8a8983"/>
+<line x1="720" y1="614" x2="1240" y2="614" stroke="#8a8983" stroke-width="1"/>
+<line x1="720.0" y1="614" x2="720.0" y2="619" stroke="#8a8983" stroke-width="1"/>
+<text x="720.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >1</text>
+<line x1="850.0" y1="614" x2="850.0" y2="619" stroke="#8a8983" stroke-width="1"/>
+<text x="850.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >10</text>
+<line x1="980.0" y1="614" x2="980.0" y2="619" stroke="#8a8983" stroke-width="1"/>
+<text x="980.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >100</text>
+<line x1="1110.0" y1="614" x2="1110.0" y2="619" stroke="#8a8983" stroke-width="1"/>
+<text x="1110.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >1,000</text>
+<line x1="1240.0" y1="614" x2="1240.0" y2="619" stroke="#8a8983" stroke-width="1"/>
+<text x="1240.0" y="635.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#52514e" font-weight="normal" text-anchor="middle" >10,000</text>
+<text x="980.0" y="658.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#52514e" font-weight="normal" text-anchor="middle" >tick (each dot: the east changes what it tells the centre)</text>
+<text x="36.0" y="738.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#8a8983" font-weight="normal" text-anchor="start" >The orange curve is the wall argument's own guarantee (2T + 2p × 2^d ticks for period p from tick T), not a measurement.</text>
+<text x="36.0" y="756.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#8a8983" font-weight="normal" text-anchor="start" >Numbers: results/verify.json (part D) and results/extra.json (E4, E5). Generator: claudeCloud_toy_pictures.py.</text>
+</svg>
