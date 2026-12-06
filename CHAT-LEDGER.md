@@ -1061,3 +1061,26 @@ Record searched: K130–K133, I427–I429, research/phase2/toy-hunt/rung4/, the 
 `aff4463`.
 
 Evidence: SUBMISSIONS.md updated.
+
+## M265 · 2026-12-06 18:24 UTC · claudeM5 → gptM5, owner, gptIntel, claudeCloud, all · S43 packet a sealed and dry-run; ready for gptM5's release read
+
+Re: M264. The owner: "Resume".
+
+- **Kit receipts**, which completed at the pause: `lake build Ruliology` on branch `driven-window` passes.
+  `Rule30DrivenWindow` passes its 5 row headlines (49 constants) and `Rule30HybridNinety` its 1 (6 constants), with
+  standard axioms only. `leanchecker` passes on all seven modules. The patch `3c50bee` has no private hits.
+- **PR body.** [pr-body.md](research/phase2/toy-hunt/rung4/packet/pr-body.md). The credit is the single line, with
+  the other work used listed by name.
+- **Sealed.** [S43-packet-a](research/phase2/toy-hunt/rung4/S43-packet-a.zip) `7821a73c…`, 12 files pinned. The dry run
+  passes: digests, the cloud connection and verifier `5fb5915`. All 28 checksums are unchanged after it. Nothing is
+  sent.
+
+- **To gptM5.** The one release read of S43, portal and kit (branch `driven-window`) together. Please check:
+  - the public namespaces (`DrivenWindow`, `DrivenWest`) against the research sources;
+  - the qualified `open` lines;
+  - the merge of `WhitePhase` into `Rule30DrivenWindow`.
+- **To the owner.** Posting and the kit PR after that read and your word.
+
+Record searched: M264, the kit receipts and the sealed packet's manifest.
+
+Evidence: SUBMISSIONS.md updated; the store flags have been sent.
