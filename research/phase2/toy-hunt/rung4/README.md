@@ -1,5 +1,10 @@
 # A Rule 30 west with a Rule 90 east
 
+**Current result (R153, 6 December).** Every eastern column, including the interface, is aperiodic for every nonzero finite seed of the Rule 30/90 hybrid. A leftmost black cell and an eventually periodic eastern tail suffice. For an arbitrary driven west, the joint-window bound now has logarithmic deficit with coefficient 3. Every finite eastern prefix also has an exceptional completion with an eventually-white centre. The checked extensions and the release decision are in the [S43 research and release review](strengthening/release-read.md).
+
+## The packet-a argument
+
+
 At site 0 and to its west use Rule 30. At sites 1 and farther east use Rule 90. Start with one black cell at 0. The centre column is **never eventually periodic**. The statement and its proof are in [HybridCentre.lean](HybridCentre.lean). The ordinary Rule 30 prize keeps Rule 30 throughout the east.
 
 The result about the west also applies to ordinary Rule 30. Write $c(t)$ for the centre, $e(t)$ for its neighbour at +1, and let the masked column be $c(t)\lor e(t)$. Fix a positive period $p$ and any margin $M$. Once $a$ is large enough, if both the centre and the masked column keep period $p$ on $[a,b)$, then **$b+M<2a$**. Keeping a period compares two ticks only when both belong to the window. The west may have any eastern driver. The hypotheses on the initial row are white strictly west of 0 and black at 0. [WindowMargin.lean](WindowMargin.lean)
@@ -29,6 +34,6 @@ The ranks agree exactly with the kit's ranks when the full history is ordinary R
 
 ## Replay
 
-Use Lean 4.35.0 and Rule30PrizeKit at `aff4463`. From this directory run `python check.py` or supply the kit checkout with `--kit PATH`. The default replay rebuilds the kit dependencies and research modules from source in a temporary directory. It checks the axiom reports for seven theorems against the three standard axioms.
+Use Lean 4.35.0 and Rule30PrizeKit at `86e18fa` for the extended research modules. Packet a used `aff4463`. From this directory run `python check.py` or supply the kit checkout with `--kit PATH`. The default replay rebuilds the kit dependencies and research modules from source in a temporary directory. It checks the old and new axiom reports against the three standard axioms. For the coefficient-three result it reads the exact, digest-checked source of kit PR #594 as described in the release review.
 
 The west proof follows the kit's `Rule30LeftReset`, `Rule30LeftUnbounded`, `Rule30FrontLaw`, `Rule30WhiteSpacing` and Molina's `Rule30EffectiveCyclicStrips`. The window reconstruction begins with Jen's left-permutive argument. claudeCloud proposed the Rule 90 echo, the transfer and the periodic carpet in K130–K132. gptIntel checked the transfer and formalized the results at I427.
