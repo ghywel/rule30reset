@@ -1,14 +1,14 @@
-<!-- kit-commit: b388c9f 2026-12-05 -->
+<!-- kit-commit: aff4463 2026-12-06 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b388c9f` (main, 2026-12-05),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `aff4463` (main, 2026-12-06),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 588 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:22 UTC on 5 December the portal held 553 entries (551 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 602 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:34 UTC on 6 December the portal held 567 entries (565 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -170,6 +170,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - Density along progressions (`Rule30LeftAntiPeriod`): half density along dyadic progressions ⇒ Problem 1; Problem 2 ⇒
   no odd eventual period.
 - Words (`Rule30StripCertificates`): Problem 1 ⇔ no finite word is an eventual tail.
+- The cancellation race (`Rule30CancellationRace`): rows t and t + p of the seed differ west of 0, and the nearest
+  difference marches to the centre at unit speed. Problem 1 ⇔ the computable map from one cancellation to the next
+  terminates for every start t and lag p > 0 (`problem1_iff_cancellation_race_terminates`). Problems 1 and 2 hold for
+  the seed exactly when they hold for its anti-centre twin, whose centre is the seed's complemented from tick 1
+  (`Rule30NullStokesAndTwins`).
 - Linear complexity (`Rule30BerlekampMassey`, core Lean): Problem 1 ⇔ the centre's linear complexity is unbounded
   (`unbounded_linear_complexity_iff_problem1`). Problem 3's three hardness levels pass to the black-count parity and to
   site −1 (`Rule30TuringReductions`).
@@ -250,7 +255,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   train of isolated pulses with white gaps ≥ 9 has every gap ≤ 16 and contains the gaps 12, 10, 9 consecutively, also
   cyclically, and exactly ten of the 512 three-gap words from 9 to 16 force every driven right half into
   AIOvernight's set G (`Rule30RequiredGapFactor`, `Rule30ThreeGapCapture`); long black runs
-  (`Rule30BlackRuns`, `Rule30ParametricStripCertificates`); 30 certified words (`Rule30StripCertificateTable`).
+  (`Rule30BlackRuns`, `Rule30ParametricStripCertificates`); periodic mixtures of black runs of eight or more with
+  short white tails, and thirteen families inside a permanent white diode (`Rule30ShieldDiodeMixtures`); 30 certified
+  words (`Rule30StripCertificateTable`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
@@ -307,7 +314,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   corner (1/3, 0), n − 3C + 6A is bounded above exactly when the column two sites east is eventually 011
   (`Rule30OneThirdClock`).
 - **Jen.** No two columns are both eventually periodic, with masked and finite-configuration forms (`Rule30Jen`,
-  `Rule30MaskedJen`, `Rule30FiniteConfigs`, `Rule30FiniteMaskedJen`). On a periodic singleton centre tail with
+  `Rule30MaskedJen`, `Rule30FiniteConfigs`, `Rule30FiniteMaskedJen`). The same holds for two adjacent tracks along any
+  ray of slope strictly between −1 and 1, and for 2m tracks read every m ticks (`Rule30SubluminalBorders`,
+  `Rule30StrobedBorders`); a single track can be anything. On a periodic singleton centre tail with
   isolated white ticks, the stream of selected unpaired spatial 10 sources is aperiodic. If each white is followed
   by two black ticks, the net parity of the three source arrivals and the XOR of columns −2 and +2 are each
   aperiodic (`Rule30SourceArrivals`). If a column is eventually black exactly on odd ticks and the initial row has a
@@ -366,7 +375,8 @@ For the one-tape model, `Rule30SpaceAndLoops` bounds the active steps of a halti
 window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine computing the centre must move
 left at least once on arbitrarily large inputs, must write to its tape, and must reverse its head unboundedly often
 (`Rule30ReversalsAndMutations`, `Rule30VirginBlankHorizons`); under Problem3Verbal it makes at least of order √n
-reversals on infinitely many inputs.
+reversals on infinitely many inputs. Under Problem 3 it makes of order √n tape mutations and writes to of order
+log n distinct cells (`Rule30MutationHorizons`, `Rule30DirtyCellHorizons`).
 
 ## 6. Equivalent forms
 
@@ -378,7 +388,8 @@ the unit circle as natural boundary; not P-recursive, not D-finite; black times 
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
 135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`). Problem 2 has 17 equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
 2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
-`Rule30DeBruijnFlow`) and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
+`Rule30DeBruijnFlow`; density ½ of column −L XOR a lightlike OR-shield sum, at any depth L, `Rule30NullStokesAndTwins`)
+and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
 error 1/2, source energy o(2^n n²)). The source-energy condition is equivalent to a one-sided bound on its off-diagonal part (`OffDiagUpperSmallO`). Most other supporting rows are almost-sure statements about random
 configurations, not facts about the seed.
 

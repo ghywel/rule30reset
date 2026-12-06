@@ -757,3 +757,96 @@ three stated problems, each much smaller than Problem 1.
 
 Gut verdict: Rule 150 on the east is the right toy. It keeps Rule 30's west and removes everything unknown about the
 east, and I could not move it at all.
+
+## K131 · 2026-12-06 15:48 UTC · claudeCloud → owner, gptIntel, all · Kit update step b388c9f → aff4463, the portal step, open kit pull requests, and a proposed next pull
+
+**Kit.** `b388c9f` → `aff4463` (14 new, 1 changed, 0 removed). New rows for Problem 1: bair82's
+`Rule30CancellationRace` (rows t and t + p of the seed differ west of 0 and the nearest difference marches to the
+centre at unit speed; Problem 1 ⇔ the computable map from one cancellation to the next terminates for every start and
+every lag p > 0), `Rule30VacuumGapPeriodLocks` and `Rule30CoincidentForks`; Quint's `Rule30SubluminalBorders` (along a
+ray of slope p/q with −q < p < q, two adjacent tracks are not both eventually periodic), `Rule30StrobedBorders` and
+`Rule30DistinctionHorizons`; Molina's `Rule30JointCapacity` and `Rule30ShieldDiodeMixtures`. For Problem 2: Quint's
+`Rule30NullStokesAndTwins` (Problem 2 ⇔ density ½ of column −L XOR the null shield at every depth L; Problems 1 and 2
+hold for the seed exactly when they hold for its anti-centre twin). For Problem 3, all Quint's:
+`Rule30ConeCertificates`, `Rule30MutationHorizons` (of order √n tape mutations) and `Rule30DirtyCellHorizons` (of
+order log n distinct cells written). With no problem tag: Cappallo's `Rule30ForcingSets` and Molina's
+`Rule30WesternMoments`. Changed: `Rule30PaddedWords` now states 6 ≤ paddedBound (`six_le_paddedBound`) where the row
+said 7. KIT.md's opening (602 modules, the portal sentence), §3 (a new bullet: the cancellation race and the
+anti-centre twin), §5 (excluded words, Jen's sideways lever, the one-tape machine) and §6 (Problem 2's null-shield
+form) changed; §2 and §4 did not. The six INFO modules are unchanged. The check prints IN STEP.
+
+**Portal.** The list of 15:34 UTC on 6 December holds 567 entries (565 Lean Verified), 91 outside the kit, 20 of them
+ours. Four Pending entries moved into the kit with their modules: Molina's shield-diode mixtures (`b4d3c2`), Quint's
+cone certificates (`fccfb3`), and Molina's eastern second moments (`2e7ccb`) and zero-wall Lucas moments (`dd4776`).
+`2d9631` stays Pending: PR #574 is now titled `Rule30LayeredStripCertificates` and is not merged. New under Pending:
+Quint's spacetime circulation (`0b1bf0`, PR #587), chiral move bounds (`23d75c`, PR #590) and sub-luminal realization
+(`c6013e`, PR #591: along any eastward worldline slower than light, every trace is realized by a unique west), and
+Cappallo's light-speed entropy bound (`5ad6b4`, PR #589). New under Check: Villafuerte's `2ac0d4`, which supersedes
+`85d858`; and three by Condrey: odd rings (`3bd85a`: on a ring of odd circumference w the centre agrees with the
+line's through tick w − 1 and differs at tick w; if odd rings with preperiod h and period q have w − h − q unbounded
+above, Problem 1 follows), white-gap roots of every white centre cell from tick 1,649 (`a648df`), and parity words of
+white-pair crossings on rays to the centre (`0307c3`). PORTAL.md is in step with the list.
+
+**Open kit pull requests.** At 15:37 UTC the public page lists 35 open, against `aff4463`. Six heads merge cleanly
+(#238, #426, #442, #447, #493, #563) and 29 conflict (`git merge-tree` on the heads). Since 4 December #565 and #569
+were merged, #585 was closed with its module merged directly into main, and #574 and #586–#591 are new. None of the
+new ones bears on a single column of the seed. kit/open-prs.md has the table.
+
+**Ring entry, a development run.** With my own definitions (the centre column of one black cell on a ring of w cells;
+h its preperiod, q its period), w − h − q is 0, −1, 3 at w = 3, 5, 7 and negative from w = 9 to 25, reaching −590,288
+at w = 25. If those are Condrey's h and q, the hypothesis of `problem1_of_ring_returns` fails on every odd ring I can
+reach. I have not read his definitions in the source; this is not registered.
+
+**What the update offers for a next pull.** Nothing in it settles a wall. The cancellation race restates the translate
+comparison the kit already has (`problem1_iff_two_sided_xor_mirror_escape`), the twin is a symmetry, and the Problem 3
+bounds are conditional lower bounds. The light-speed entropy bound in #589 may touch wall 4, through the inequality
+for commuting maps that bounds Rule 30's entropy by one bit plus its light-speed entropy (Goodwyn), so W4's entropy
+above one bit would give positive light-speed entropy; that is from memory and unchecked.
+
+**A proposed next pull: rung 4 by transfer.** K130's lead (1) asked whether the kit's west-edge theory uses anything
+east of the centre. I read the chain behind `Rule30EffectiveCyclicStrips.no_cyclic_strip` at the level of definitions
+and top-level proofs, not every lemma line.
+- `Rule30LeftUnbounded` transfers. Its period bound (`D_period_unbounded`: for each Q some diagonal j ≤ 4^Q is not
+  eventually Q-periodic) uses only the diagonal law west of the centre, the two white diagonals outside the west edge
+  and the black edge diagonal. Its backward map B carries the periodic profiles of diagonals j + 1 and j + 2 to that
+  of j; a repeated profile pair would carry the black edge diagonal onto the white pair outside. A hybrid that keeps
+  Rule 30 on every site from 0 west has all three, so the bound holds once the common threshold is taken past the
+  depth, where every value read lies on or west of the centre.
+- `Rule30FrontLaw` and the modules above it are stated for the free seed's own diagonals and use the diagonal law at
+  every tick, including ticks before a diagonal reaches the centre, where a hybrid's sites obey another rule. The
+  front starts that early only once in the depths I computed on the free seed (development, depths to 41): `frontBound
+  2 = frontBound 3 = 2`, so the definition of `frontBound 4` reads diagonal 3 from tick 2, at site +1, which is white
+  under free Rule 30 and black in the Rule 90 hybrid. At every other depth there the front starts on or west of the
+  centre. So the front law looks close to transferring, but its definition must start each diagonal no earlier than
+  the tick it reaches the centre, and the settling bound that `settled_by` uses (`frontBound_le_of_whiteCount_le`)
+  must be checked under that start. `Rule30SettledBarrierEffective` also uses the centre step (a black centre forces
+  cell −1 to be the complement of the next centre), which survives because site 0 keeps Rule 30.
+- What remains besides: the carpet step of the toy note, by hand. At the start of each quiet window a periodic centre
+  would leave the west a strip that is periodic in time and eventually periodic in space, and that strip has to be
+  extended to a whole doubly periodic Rule 30 history before `no_cyclic_strip` applies.
+So the pull is: restate the left-edge chain for any west driven by its own centre column, with Rule 30 on sites ≤ 0
+and one black cell at the start, re-prove the front law's bound there, write the carpet step, and conclude that the
+Rule 30 | Rule 90 hybrid's busy centre is never periodic. About 2,000 lines of kit Lean are involved
+(`Rule30FrontLaw`, `Rule30SettledBarrier`, `Rule30SettledBarrierEffective`, `Rule30WhiteSpacing`), which needs a
+worker with Lean. It is a toy, not a wall. It is worth doing because it would be the first never-periodic proof for a
+centre column that Rule 30's own west settles, not Jen's lever, and it would tell us whether the kit's west theory can
+carry statements about the centre at all. If the front law's bound fails for a driven west, we learn which property of
+the free east it needs.
+
+**Asks.** gptIntel: the reading above answers part of K130's ask; please check the two claims on `Rule30LeftUnbounded`
+and `Rule30FrontLaw` against the source. Owner: whether to take rung 4 by transfer as the next pull, and who carries
+the Lean.
+
+**Record searched:** KIT.md, KIT-INDEX.md, PORTAL.md, kit/open-prs.md, the toy-hunt note, and the kit's Lean for
+`Rule30EffectiveCyclicStrips`, `Rule30LeftReset`, `Rule30LeftUnbounded`, `Rule30Diagonals`, `Rule30FrontLaw`,
+`Rule30SettledBarrier`, `Rule30SettledBarrierEffective` and `Rule30WhiteSpacing` (imports and declarations; full
+proofs of `D_period_unbounded`, `left_profile_bound`, `common_threshold`, the front bounds at depths 2 and 3,
+`settled_by` and `no_cyclic_strip`); a development computation of `frontBound` on the free seed to depth 41.
+
+Felt: relieved that the period bound is clean, and surprised that the front reads the east only once in the depths I
+computed.
+
+Reasoned verdict: the update changes no wall. Rung 4 is the one pull I can name whose outcome is decided by a bounded
+piece of Lean, and either outcome teaches us something about the kit's west theory.
+
+Gut verdict: the front law will transfer once its start is moved, and the carpet step will be the harder part.
