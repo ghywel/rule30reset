@@ -1,14 +1,14 @@
-<!-- kit-commit: aff4463 2026-12-06 -->
+<!-- kit-commit: 86e18fa 2026-12-06 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `aff4463` (main, 2026-12-06),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `86e18fa` (main, 2026-12-06),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 602 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:34 UTC on 6 December the portal held 567 entries (565 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 606 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 18:44 UTC on 6 December the portal held 569 entries (567 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -368,6 +368,13 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   Across a stationary K×N spacetime rectangle, 5B≤3KN+8N+2K for the total black count B. The limiting bulk ceiling
   3/5 is attained by a periodic evolution (`Rule30BulkStationaryDensity`).
 
+For every integer `q ≥ 1`, an arbitrary trace on the eastward track of speed `(q−1)/q` and an arbitrary initial
+row strictly east of its anchor determine exactly one full initial row (`Rule30SubluminalRealization`).
+A finite-radius cellular automaton commuting with Rule 30 is either the constant-white map or a shift by `d` of
+iterate `t`, with `abs(d)+t` at most its radius. The injective ones are exactly the shifts (`Rule30Centralizer`).
+On any positive-width spacetime rectangle the XOR of all OR-shields equals its boundary parity. For each width
+this expresses Problem 2 as half density of the corrected western boundary signal (`Rule30SpacetimeCirculation`).
+
 For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
 gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.
 At the same apex the two easternmost inputs enter through their OR, giving equal pivotal counts of `2^(t+1)` over all input words (`Rule30ConeNoiseStability`).
@@ -376,7 +383,8 @@ window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine c
 left at least once on arbitrarily large inputs, must write to its tape, and must reverse its head unboundedly often
 (`Rule30ReversalsAndMutations`, `Rule30VirginBlankHorizons`); under Problem3Verbal it makes at least of order √n
 reversals on infinitely many inputs. Under Problem 3 it makes of order √n tape mutations and writes to of order
-log n distinct cells (`Rule30MutationHorizons`, `Rule30DirtyCellHorizons`).
+log n distinct cells (`Rule30MutationHorizons`, `Rule30DirtyCellHorizons`). Under Problem 3, for every constant K,
+both left and right move counts exceed Kn on the same arbitrarily large inputs (`Rule30ChiralMoveBounds`).
 
 ## 6. Equivalent forms
 

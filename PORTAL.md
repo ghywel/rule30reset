@@ -1,16 +1,16 @@
-<!-- portal-list: 2026-12-06 15:34 UTC, 567 entries, 91 portal-only -->
+<!-- portal-list: 2026-12-06 18:44 UTC, 569 entries, 90 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-06 15:34 UTC (567 entries)
-and kit main `aff4463`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-06 18:44 UTC (569 entries)
+and kit main `86e18fa`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 84 of the 547 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 90 of the 569 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,11 +27,11 @@ and kit main `aff4463`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 11 |
+| Pending | 10 |
 | Check | 26 |
 | Covered | 7 |
 | Below the bar | 30 |
-| All | 91, of them 20 ours |
+| All | 90, of them 20 ours |
 
 ## Missed (14)
 
@@ -64,15 +64,14 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (11)
+## Pending (10)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261206-0b1bf0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-0b1bf0) | 2026-12-06 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | The XOR of all OR-shields over a spacetime rectangle telescopes to its four edges (`rectangular_gauss_green_shield_divergence`); seams cancel on rings of any width, with a compact-support parity law and block-wall correlations. | In [kit PR #587](https://github.com/WolframInstitute/Rule30PrizeKit/pull/587) (`Rule30SpacetimeCirculation`), not merged at `aff4463`. The two-dimensional form of the kit's null-ray telescoping (`Rule30NullStokesAndTwins`). | A |
-| [R30-20261206-23d75c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-23d75c) | 2026-12-06 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | One-tape machines: steps split into left, stay and right moves with an exact drift law and a bound on stationary bursts; virgin-blank horizons linear in the left moves; super-linear move lower bounds for every centre machine under Problem 3. | In [kit PR #590](https://github.com/WolframInstitute/Rule30PrizeKit/pull/590) (`Rule30ChiralMoveBounds`), not merged at `aff4463`. Problem 3 conditional bounds, after `Rule30ReversalsAndMutations`. | A |
-| [R30-20261206-c6013e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-c6013e) | 2026-12-06 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | Along eastward sub-luminal worldlines (q·s, x0 + (q−1)·s) any trace is realized by a unique west, extending `Rule30Realization.column_realizable_unique` to every speed (q−1)/q; global antithetic involutions; prefix tail-freedom. | In [kit PR #591](https://github.com/WolframInstitute/Rule30PrizeKit/pull/591) (`Rule30SubluminalRealization`), not merged at `aff4463`. The single-track counterpart of `Rule30SubluminalBorders`: one track can be anything. | A |
+| [R30-20261206-132fcf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-132fcf) | 2026-12-06 | Dusty Galindo and OpenAI Codex (GPT-6.2 Astra) | Lean Verified | One settled black diagonal in the moving frame can undo a step repeatedly. In the singleton, agreement with a doubly periodic tile on [K,H] at age t+n forces K>2n−p under the anchor and room hypotheses. | The three Lean headlines establish the restoration step, its iteration and the tile bound. The notebook derives a singleton centre-and-mask run deficit of at least 3 log₂(a)−O(1) in prose, and 43/2 times log₂(a) up to an additive constant with an additional finite spacing certificate. [Kit PR #594](https://github.com/WolframInstitute/Rule30PrizeKit/pull/594). | S |
+| [R30-20261206-4f55b0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-4f55b0) | 2026-12-06 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | A period r+L with a run of r≥56 whites and remaining width L≤6 is excluded for the singleton centre at every onset. Two-stage preimage pruning supplies certificates for all 32 black-ended blocks of lengths 1 to 6. | Uniform white-run bound to compare with the kit’s black-run block and white-padding exclusions. [Kit PR #593](https://github.com/WolframInstitute/Rule30PrizeKit/pull/593). | A |
 | [R30-20261206-5ad6b4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-5ad6b4) | 2026-12-06 | Trevor Cappallo; Claude (Anthropic) | Lean Verified | Readings of two adjacent right diagonals over n + 6 steps take at most 439·(199/100)^n values (`pairReading_count`), and words of length n + 5 on right diagonals at most 50·(9/5)^n (`realizable_count`): the directional entropy at light speed is below one bit per step. | In [kit PR #589](https://github.com/WolframInstitute/Rule30PrizeKit/pull/589) (`Rule30LightSpeedEntropy`), not merged at `aff4463`. Wall 4 asks the same kind of question in the rest frame, where the entropy is at least one bit. Not Human Verified. | A |
 | [R30-20261201-8b4ba1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-8b4ba1) | 2026-12-01 | David L. Condrey | Lean Verified, Human Verified | Every context-free family consisting entirely of complete singleton rows is finite in either reading direction. Rows P ticks apart differ within 2P of the right edge. | [Kit PR #493](https://github.com/WolframInstitute/Rule30PrizeKit/pull/493) is open. The rigidity concerns the edge and full row. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) awaits the third-party port decision on Dyer’s run lemmas (issue #386). The bounds assume the mark occurs. | A |
@@ -80,7 +79,7 @@ In an open kit pull request. Moves out of this file when it merges.
 | [R30-20261126-ed5c28](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-ed5c28) | 2026-11-26 | ours (S28) | Lean Verified, Human Verified | After T ticks of a prescribed or continuously fed-back boundary, the right half of a fair Rule 30 row has the fair law conditioned on a closed set of mass 2⁻ᵀ; almost-sure aperiodicity beside a finite left half reduces to purely periodic centre words. Problem 1, partial. | Kit pull request [#447](https://github.com/WolframInstitute/Rule30PrizeKit/pull/447), in `equivalents/`, open (M213). Uses Mathlib; no core form. | L |
 | [R30-20261103-4b2a58](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-4b2a58) | 2026-11-03 | @AIOvernight; Claude; OpenAI Codex | Lean Verified, Human Verified | AIOvernight: no smaller observable certifies the word 1001 (Problem 2). | Open kit PR #238. Uses Mathlib. | A |
 | [R30-20261126-3c2c76](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-3c2c76) | 2026-11-26 | ours (S20, superseding R30-20261125-91722e) | Lean Verified, Human Verified | On the full two-sided map, the topological entropy (Mathlib's cover entropy) is the growth rate of the words of two adjacent columns; a weighted reverse cover of 140 states gives less than 1.232039 bits a tick. Nothing is claimed about Problems 1 to 3. | Kit pull request [#426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426), in `equivalents/`, open (M188): passed static review, queued with #238 until the maintainers add an `equivalents/` check (25 November); credit to the core per-wall bounds added (M192). Now also the hearing modules: the entropy is the growth of the OR words over all walls, and every rate above the worst wall has a finite certificate (M194). Uses Mathlib. | L |
-| [R30-20261205-2d9631](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-2d9631) | 2026-12-05 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | A verified multi-width strip ladder for a word w forces the masked boundary stream to be eventually periodic, so no column of a left-finite row, of a nonzero finite row, or the single-seed centre eventually repeats w. Applied: 00111111 and its rotations (width 33), and 0^4 1^q for every q ≥ 8. | In [kit PR #574](https://github.com/WolframInstitute/Rule30PrizeKit/pull/574), now titled `Rule30LayeredStripCertificates`, not merged at `aff4463` (conflicts with main). An infinite-family exclusion and a general certificate scheme. | A |
+| [R30-20261205-2d9631](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261205-2d9631) | 2026-12-05 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified, Human Verified | A verified multi-width strip ladder for a word w forces the masked boundary stream to be eventually periodic, so no column of a left-finite row, of a nonzero finite row, or the single-seed centre eventually repeats w. Applied: 00111111 and its rotations (width 33), and 0^4 1^q for every q ≥ 8. | In [kit PR #574](https://github.com/WolframInstitute/Rule30PrizeKit/pull/574), now titled `Rule30LayeredStripCertificates`, not merged at `aff4463` (conflicts with main). An infinite-family exclusion and a general certificate scheme. | A |
 
 ## Check (26)
 
@@ -148,7 +147,7 @@ Finite instances, tables, single terms of a chain, bounded ranges, elementary fa
 | [R30-20261024-991a71](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261024-991a71) | 2026-10-24 | ours | Lean Verified, Human Verified | Ours: the centre columns of two edge pairs differ by times 8, 13 and 14, each sharp. | Finite instances. Lowry's Rule30TraceEdge holds the general question. | A |
 | [R30-20261024-a129c3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261024-a129c3) | 2026-10-24 | ours | Lean Verified, Human Verified | Ours: the death time at width 74 is at least 134. | A finite instance. | A |
 | [R30-20261024-4dcf69](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261024-4dcf69) | 2026-10-24 | ours | Lean Verified, Human Verified | Ours: the death time at width 76 is at least 138, from a GPU census. | A finite instance. | A |
-| [R30-20261026-e67465](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261026-e67465) | 2026-10-26 | Kovačič; Claude (the portal text is garbled) | Lean Verified | Kovač: a truncation bridge from death bounds to black windows, its width-52 instance, and the first Q001 instances. | Mostly instances. Not Human Verified. | A |
+| [R30-20261026-e67465](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261026-e67465) | 2026-10-26 | Kovačič; Claude (the portal text is garbled) | Lean Verified, Human Verified | Kovač: a truncation bridge from death bounds to black windows, its width-52 instance, and the first Q001 instances. | Mostly instances. Not Human Verified. | A |
 | [R30-20261026-0ef9c8](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261026-0ef9c8) | 2026-10-26 | Jeongseop Lee; OpenAI Codex; Claude Code | Lean Verified, Human Verified | Lee: a period-32 moving-front state with the alternating gates has period 2. | One period of a family. | A |
 | [R30-20261027-1910d0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261027-1910d0) | 2026-10-27 | G.P.J.W. Quint; Gemini (Google) | Lean Verified, Human Verified | Quint: stripe-tail mortality for six- and seven-cell tails. | The next terms of the kit's five-cell hierarchy: a chain. | A |
 | [R30-20261028-e34744](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261028-e34744) | 2026-10-28 | Emerson Villafuerte; Antigravity (Google DeepMind) | Lean Verified, Human Verified | Villafuerte: diagonal defect spectra and black runs L ≤ a − 2 for a ≥ 4, among 88 theorems. | A collection. Its run bound is weaker than Goux's three-fifths bound for large a. | A |
