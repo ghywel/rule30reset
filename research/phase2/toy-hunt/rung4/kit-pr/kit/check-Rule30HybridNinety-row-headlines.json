@@ -1,0 +1,153 @@
+{
+ "claim": "partial",
+ "declared": [
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.East90",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.east_pair_at_interface",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.finite_hybrid_eastern_columns_aperiodic",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.hybrid_centre_not_eventually_periodic",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.hybrid_eastern_columns_aperiodic",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.hybrid_leftmost_margin",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.evolve",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.finite_prefix_allows_white",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.finite_prefix_forces_break",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.evolve.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.evolve.eq_2",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.evolve.eq_def",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.evolve.match_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.TailNinety.Window.eq_1",
+   "standardAxioms": true
+  }
+ ],
+ "headlines": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.hybrid_eastern_columns_aperiodic",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.finite_hybrid_eastern_columns_aperiodic",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.hybrid_centre_not_eventually_periodic",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.finite_prefix_forces_break",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30HybridNinety.Cylinders.finite_prefix_allows_white",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  }
+ ],
+ "importsStatements": true,
+ "module": "Ruliology.CellularAutomata.Rule30HybridNinety",
+ "newAxioms": [],
+ "official": [],
+ "reasons": [],
+ "replay": {
+  "constants": 68,
+  "ok": true
+ },
+ "verdict": "pass",
+ "verifiedTargets": []
+}

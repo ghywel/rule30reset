@@ -1,0 +1,212 @@
+{
+ "imports": {
+  "Carpet": "Ruliology.CellularAutomata.Rule30Certificates.DrivenCarpet",
+  "DrivenWest": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWest",
+  "DrivenFront": "Ruliology.CellularAutomata.Rule30Certificates.DrivenFront",
+  "WindowMargin": "Ruliology.CellularAutomata.Rule30DrivenWindow",
+  "HybridEast": "Ruliology.CellularAutomata.Rule30Certificates.HybridEast",
+  "WestControl": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWestControl",
+  "WindowLog": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWallRate",
+  "WireLog": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWireRate",
+  "LeftmostWindow": "Ruliology.CellularAutomata.Rule30DrivenLogWindow",
+  "TailNinety": "Ruliology.CellularAutomata.Rule30Certificates.HybridTail",
+  "HybridObservers": "Ruliology.CellularAutomata.Rule30HybridNinety",
+  "TailControl": "Ruliology.CellularAutomata.Rule30Certificates.HybridTailControl",
+  "DenseControl": "Ruliology.CellularAutomata.Rule30Certificates.HybridDenseControl"
+ },
+ "files": [
+  {
+   "source": "../packet-b/src/WindowLog.lean",
+   "module": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWallRate",
+   "edits": [
+    [
+     "namespace DrivenWindow.WindowLog\n",
+     "namespace Ruliology.CellularAutomata.Rule30DrivenWindow.WindowLog\n",
+     1
+    ],
+    [
+     "end DrivenWindow.WindowLog",
+     "end Ruliology.CellularAutomata.Rule30DrivenWindow.WindowLog",
+     1
+    ],
+    [
+     "R30-20261206-132fcf",
+     "R30-20261206-b5fe6a",
+     1
+    ],
+    [
+     "open DrivenWest.DrivenFront\n",
+     "open Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront\n",
+     1
+    ]
+   ],
+   "regex": [
+    [
+     "(?<![\\w.])DrivenWest\\b",
+     "Rule30DrivenWest",
+     35
+    ]
+   ]
+  },
+  {
+   "source": "../packet-b/src/WireLog.lean",
+   "module": "Ruliology.CellularAutomata.Rule30Certificates.DrivenWireRate",
+   "edits": [
+    [
+     "namespace DrivenWindow.WireLog\n",
+     "namespace Ruliology.CellularAutomata.Rule30DrivenWindow.WireLog\n",
+     1
+    ],
+    [
+     "end DrivenWindow.WireLog",
+     "end Ruliology.CellularAutomata.Rule30DrivenWindow.WireLog",
+     1
+    ],
+    [
+     "(R30-20261206-132fcf, kit PR #594)",
+     "(`Rule30ReusableWire`, R30-20261206-b5fe6a)",
+     1
+    ],
+    [
+     "open DrivenWest (diag wall)\n",
+     "open Ruliology.CellularAutomata.Rule30DrivenWest (diag wall)\n",
+     1
+    ]
+   ],
+   "regex": [
+    [
+     "(?<![\\w.])DrivenWest\\b",
+     "Rule30DrivenWest",
+     23
+    ]
+   ]
+  },
+  {
+   "source": "../packet-b/src/LeftmostWindow.lean",
+   "module": "Ruliology.CellularAutomata.Rule30DrivenLogWindow",
+   "edits": [
+    [
+     "namespace DrivenWindow\n",
+     "namespace Ruliology.CellularAutomata.Rule30DrivenLogWindow\nopen Rule30DrivenWindow\n",
+     1
+    ],
+    [
+     "end DrivenWindow",
+     "end Ruliology.CellularAutomata.Rule30DrivenLogWindow",
+     1
+    ],
+    [
+     "open Carpet (",
+     "open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (",
+     1
+    ]
+   ]
+  },
+  {
+   "source": "../packet-b/src/TailNinety.lean",
+   "module": "Ruliology.CellularAutomata.Rule30Certificates.HybridTail",
+   "edits": [
+    [
+     "namespace TailNinety\n",
+     "namespace Ruliology.CellularAutomata.Rule30HybridNinety.TailNinety\n",
+     1
+    ],
+    [
+     "end TailNinety",
+     "end Ruliology.CellularAutomata.Rule30HybridNinety.TailNinety",
+     1
+    ]
+   ]
+  },
+  {
+   "source": "kit-src/HybridNinety.lean",
+   "module": "Ruliology.CellularAutomata.Rule30HybridNinety",
+   "edits": [
+    [
+     "namespace DrivenWindow\n",
+     "namespace Ruliology.CellularAutomata.Rule30HybridNinety\nopen Rule30DrivenWindow Rule30DrivenLogWindow\n",
+     1
+    ],
+    [
+     "end DrivenWindow",
+     "end Ruliology.CellularAutomata.Rule30HybridNinety",
+     1
+    ],
+    [
+     "open Carpet (",
+     "open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (",
+     2
+    ]
+   ]
+  },
+  {
+   "source": "../packet-b/src/TailControl.lean",
+   "module": "Ruliology.CellularAutomata.Rule30Certificates.HybridTailControl",
+   "edits": [
+    [
+     "namespace TailControl\n",
+     "namespace Ruliology.CellularAutomata.Rule30HybridNinety.TailControl\n",
+     1
+    ],
+    [
+     "end TailControl",
+     "end Ruliology.CellularAutomata.Rule30HybridNinety.TailControl",
+     1
+    ],
+    [
+     "open DrivenWindow (window_margin)\n",
+     "open Ruliology.CellularAutomata.Rule30DrivenWindow (window_margin)\n",
+     1
+    ],
+    [
+     "open DrivenWest.Control (",
+     "open Ruliology.CellularAutomata.Rule30DrivenWest.Control (",
+     1
+    ],
+    [
+     "private def fill ",
+     "def fill ",
+     1
+    ]
+   ],
+   "regex": [
+    [
+     "(?<![\\w.])DrivenWindow\\b",
+     "Rule30DrivenWindow",
+     2
+    ]
+   ]
+  },
+  {
+   "source": "../packet-b/src/DenseControl.lean",
+   "module": "Ruliology.CellularAutomata.Rule30Certificates.HybridDenseControl",
+   "edits": [
+    [
+     "namespace DenseControl\n",
+     "namespace Ruliology.CellularAutomata.Rule30HybridNinety.DenseControl\n",
+     1
+    ],
+    [
+     "end DenseControl",
+     "end Ruliology.CellularAutomata.Rule30HybridNinety.DenseControl",
+     1
+    ],
+    [
+     "open DrivenWindow (masked_window_margin)\n",
+     "open Ruliology.CellularAutomata.Rule30DrivenWindow (masked_window_margin)\n",
+     1
+    ],
+    [
+     "open DrivenWindow.Carpet (West)\n",
+     "open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (West)\n",
+     1
+    ],
+    [
+     "open TailControl (",
+     "open Ruliology.CellularAutomata.Rule30HybridNinety.TailControl (",
+     1
+    ]
+   ]
+  }
+ ]
+}

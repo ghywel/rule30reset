@@ -1,0 +1,2921 @@
+From b6baedf93c94f6636af0ac36764e04bcc8ca9365 Mon Sep 17 00:00:00 2001
+From: ghywel <320951675+ghywel@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 22:39:04 +0000
+Subject: [PATCH] Add Rule30DrivenWindow, Rule30DrivenLogWindow and
+ Rule30HybridNinety: logarithmic period windows for any Rule 30 west, and
+ every eastern column of the Rule 30/90 hybrid is aperiodic
+
+Rule30DrivenWindow: for any history following Rule 30 west of the centre from
+one black cell, joint period p of the centre and its masked eastern neighbour
+on [a, b) forces b + M < 2a past an age depending only on p and M; in
+ordinary Rule 30 a late near-doubling period of the centre needs a
+white-phase break at site +1.
+
+Rule30DrivenLogWindow: from any row with its leftmost black cell at -d,
+b + 3 floor(log2 a) < 2a + C(p) + d past an explicit onset, uniformly over
+the east, using Rule30ReusableWire inside the driven west.
+
+Rule30HybridNinety: with Rule 30 at sites <= 0 and Rule 90 at sites >= 1,
+every eastern column is aperiodic from any row with a leftmost black cell
+and an eventually periodic eastern tail, including every nonzero finite
+seed; without the tail condition every finite eastern prefix allows both an
+eventually white centre and a forced break.
+
+Ten support modules under Rule30Certificates.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Rule30PrizeKit.lean                           |   2 +-
+ lean/README.md                                |   3 +
+ lean/Ruliology.lean                           |   3 +
+ .../Rule30Certificates/DrivenCarpet.lean      | 198 ++++++
+ .../Rule30Certificates/DrivenFront.lean       | 239 +++++++
+ .../Rule30Certificates/DrivenWallRate.lean    | 309 +++++++++
+ .../Rule30Certificates/DrivenWest.lean        | 613 ++++++++++++++++++
+ .../Rule30Certificates/DrivenWestControl.lean |  83 +++
+ .../Rule30Certificates/DrivenWireRate.lean    | 290 +++++++++
+ .../HybridDenseControl.lean                   |  94 +++
+ .../Rule30Certificates/HybridEast.lean        | 114 ++++
+ .../Rule30Certificates/HybridTail.lean        | 149 +++++
+ .../Rule30Certificates/HybridTailControl.lean |  76 +++
+ .../Rule30DrivenLogWindow.lean                | 116 ++++
+ .../CellularAutomata/Rule30DrivenWindow.lean  | 226 +++++++
+ .../CellularAutomata/Rule30HybridNinety.lean  | 234 +++++++
+ 16 files changed, 2748 insertions(+), 1 deletion(-)
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenCarpet.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenFront.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWallRate.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWest.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWestControl.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWireRate.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/HybridDenseControl.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/HybridEast.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTail.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTailControl.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30DrivenLogWindow.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30DrivenWindow.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30HybridNinety.lean
+
+diff --git a/Rule30PrizeKit.lean b/Rule30PrizeKit.lean
+index 4535204..780d3fe 100644
+--- a/Rule30PrizeKit.lean
++++ b/Rule30PrizeKit.lean
+@@ -18,7 +18,7 @@ Mathlib `56a005855e` (its `v4.35.0` tag), pinned by `lean-toolchain` and `lake-m
+ * **Equivalent forms.** `Rule30Equivalents` proves 120 theorems `problem1_iff_*`, for example
+   `Rule30Equivalents.BinaryIrrational.problem1_iff_irrational_binary`: Problem 1 holds iff the binary
+   number `0.c(0)c(1)c(2)…` is irrational. A proof of any of these right-hand sides proves Problem 1.
+-* **Partial results.** `import Ruliology` brings the whole catalog, 606 modules (periods 1 to 4,
++* **Partial results.** `import Ruliology` brings the whole catalog, 621 modules (periods 1 to 4,
+   black runs, Jen's theorem, barriers, finite configurations). This root does not import it, because the catalog's
+   certificate modules are slow to build; import the modules you need.
+ 
+diff --git a/lean/README.md b/lean/README.md
+index a054de5..15aecb5 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -189,6 +189,9 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
+ 
+ | Module | Added | What it proves | Headline theorems |
+ |---|---|---|---|
++| `Rule30DrivenWindow` | 2026-12-06 | Late joint periods at the centre of any Rule 30 west. A history is driven if it follows Rule 30 at every site ≤ 0 from one black cell at 0, with any dynamics east of the centre. For every period `p > 0` and margin `M` there is an age `margin_deadline p M`, the same for every driven history, past which joint period `p` of the centre and site `+1`, or of the centre and the masked column `c ∨ e`, on a window `[a, b)` forces `b + M < 2a` (`window_margin`, `masked_window_margin`); quantitatively `b + 2(⌊log₂ log₂ a⌋ − period_offset p) < 2a` (`masked_margin_loglog`, and `free_masked_margin_loglog` for the single seed). In ordinary Rule 30 a late near-doubling window of period `p` of the centre alone has a white centre tick at which site `+1` breaks the period (`free_white_phase_break`). The proof reconstructs a doubly periodic Rule 30 carpet from the two periodic columns (`Rule30Certificates.DrivenCarpet`) and transfers the ranked walls and cyclic-strip exclusion of `Rule30EffectiveCyclicStrips` to every driven west (`Rule30Certificates.DrivenWest`, `Rule30Certificates.DrivenFront`). With Rule 86 east of the centre the centre is white from tick 2, so centre-run bounds proved through the east do not transfer (`Rule30Certificates.DrivenWestControl`). Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{ID}). | `window_margin`, `masked_window_margin`, `masked_margin_loglog`, `free_masked_margin_loglog`, `free_white_phase_break` |
++| `Rule30DrivenLogWindow` | 2026-12-06 | Logarithmic period windows for any Rule 30 west, from any row with a leftmost black cell. Let a history follow Rule 30 at every site ≤ 0, with any dynamics east of the centre, and let its initial leftmost black cell be at `−d`. If the centre and the masked column `c ∨ e` keep period `p > 0` on `[a, b)` with `a ≥ 2^(⌊log₂ B(p)⌋ + 1)`, then `b + 3⌊log₂ a⌋ < 2a + 3(⌊log₂ B(p)⌋ + 2) + d`, uniformly over the east, where `B(p)` is the explicit `Rule30DrivenWindow.WireLog.base p` (`leftmost_masked_margin_log_three`). For `p = 1`, `B(1) = 33,593,351`, so the bound holds from `a = 2^26` with constant `81 + d`. A history whose leftmost black cell is at `−d` at tick `T` satisfies `b + M + T < 2a` past `T + WindowLog.deadline p (M + d)` (`restarted_masked_window_at`; `leftmost_masked_window_at` for `T = 0`). The coefficient 3 applies Dusty Galindo's `Rule30ReusableWire` inside the driven west, with six-site spacing of the settled white diagonals (`Rule30Certificates.DrivenWireRate`). `Rule30Certificates.DrivenWallRate` gives coefficient 1 from the multiple-wall restoration alone. Both improve the log-log rate of `Rule30DrivenWindow`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{ID}). | `leftmost_masked_margin_log_three`, `leftmost_masked_window_at`, `restarted_masked_window_at` |
++| `Rule30HybridNinety` | 2026-12-06 | A Rule 30 west with a Rule 90 east: Rule 30 at every site ≤ 0 and Rule 90 at every site ≥ 1. From any initial row with a leftmost black cell, on either side of the interface, and an eventually periodic eastern tail, every column `j ≥ 0` is temporally aperiodic (`hybrid_eastern_columns_aperiodic`). This covers every nonzero finite seed in the kit's `FinConfig` sense (`finite_hybrid_eastern_columns_aperiodic`). The proof matches two far-eastern tail words, whose Rule 90 difference is quiet at site `+1` on late near-doubling windows (`Rule30Certificates.HybridTail`). It then moves the periodic pair west to the interface and restarts at a later leftmost edge, against `Rule30DrivenLogWindow.restarted_masked_window_at`. From one black cell, site `+1` is the XOR of the centre at delays 1, 3, 7, 15, … (`Rule30Certificates.HybridEast`), which refutes a periodic centre directly through `Rule30DrivenWindow.window_margin` (`hybrid_centre_not_eventually_periodic`). The tail condition cannot be dropped. One eastern row keeps the centre white from tick 2 (`Rule30Certificates.HybridTailControl`). With the singleton west, every finite eastern prefix extends to a row whose centre is eventually white (`Cylinders.finite_prefix_allows_white`, from `Rule30Certificates.HybridDenseControl`). It also extends, by finitely many white cells, to a prefix on which every completion breaks a proposed period `p` after `T` at column `j` (`Cylinders.finite_prefix_forces_break`). Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{ID}). | `hybrid_eastern_columns_aperiodic`, `finite_hybrid_eastern_columns_aperiodic`, `hybrid_centre_not_eventually_periodic`, `Cylinders.finite_prefix_forces_break`, `Cylinders.finite_prefix_allows_white` |
+ | `Rule30VacuumGapPeriodLocks` | 2026-12-06 | Uniform 20-cell moving-edge isolated-black certificate, vacuum-gap period locks, and linear-subsequence vacuum-gap deficit on arbitrary backward Rule 30 chains of spatially periodic rows. Exploiting exact lower-triangularity of the moving-edge collar map `Q B x = ((x <<< 2) ^^^ (x ||| (x <<< 1))) % 2^B` in a 3-stage lift (`8 + 8 + 10 = 26` ticks, `512` kernel-checked states covering all `524,288` odd 20-bit words), proves that every left-finite Rule 30 row enters the 4-state collar cycle `{124691, 291707, 866835, 759419}` by age `26` (`iterQ_20_in_core20`) and therefore carries an interior `IsolatedBlack` cell (`010`) at depth `4, 18, 4, 12` at every age `n ≥ 26` (`leftFinite_collar_has_isolatedBlack`). By finite-speed locality and `Rule30InverseDoublingPause.marker_preserves_period`, any vacuum gap of length `Z ≥ 2 * n` (`26 ≤ n ≤ m`) in `Y m` locks the spatial period across `Y (m - n) → Y (m - n + 1)` (`vacuum_gap_locks_period`), so every strict period gain at depth `r ≥ 1` forces `Z ≤ 2 * (m - r + 1) - 1` for all `m ≥ r + 25` (`period_gain_bounds_ancestor_vacuum_gap`) and `Z ≤ 51` at `m = r + 25` (`period_gain_plus25_gap_le_51`). Consequently, every infinite periodic backward chain admits a uniform bound `B` (`51` when periods are unbounded, or `P` when bounded) with `Z ≤ B` for all vacuum gaps of `Y m` at infinitely many `m` (`universal_linear_subsequence_deficit`), and combining directly with `Rule30InverseDoublingPause.triple_ancestor` gives `Z + 6 * g ≤ 2 * m + 5` whenever `g ≥ 1` doublings occur by `r ≤ m - 25` (`gain_count_deficit_bound_6`). Contributed by bair82 with ChatGPT and Gemini. | `iterQ_20_in_core20`, `core20_has_interior_marker`, `leftFinite_collar_has_isolatedBlack`, `vacuum_gap_forces_isolatedBlack`, `vacuum_gap_locks_period`, `period_gain_bounds_ancestor_vacuum_gap`, `period_gain_plus25_gap_le_51`, `vacuum_gap_white_interior_persists`, `vacuum_gap_lt_period`, `universal_linear_subsequence_deficit`, `gain_count_deficit_bound_6` |
+ | `Rule30ForcingSets` | 2026-12-05 | Forcing sets: lists of cells (time, position) whose being white forces a white stretch of the initial row, for every configuration (`Forces`). A set inside the initial row holds every cell it forces (`row_forcing_complete`), and one right diagonal saves half (`diag_forces`). Behind a left edge far fewer cells do. If at tick `T` every `m` consecutive cells among the wheels `0, …, K` behind the leftmost black cell of any configuration hold a black cell (`Detector K T m`), then after a white run-up of `2 T + m - K - 1` cells, `m` white cells of row `T` certify the next `K + 1` cells (`sensor_step`: cut the configuration off left of the window; the light cone hides the cut, and the cut configuration has its leftmost black cell in the window unless the window is white), and for `m = 2 r - 1` a white run of `r` cells on a right diagonal gives those `m` (`run_row_white`). Windows chain (`sensor_chain`), so any forcing set with a long enough stretch grows by `(K + 1) n` cells for `r n` more cells and keeps reading only its stretch (`forces_extend`, `reads_extend`). On one right diagonal the same step bridges a gap: white on the first `k` readings and on `r` readings from reading `T` with `2 (T - k) + m ≤ K` forces white in between (`diag_bridge`). From `Rule30FourFronts` and one kernel evaluation per phase of a strip: from tick 177,575 every 21 consecutive cells among the first 87,867 behind any leftmost black cell hold a black cell (`detector_four`, `window_21_black`), and 21 is exact (`white_run_twenty`, `not_detector_twenty`: the row `A1`, wheels 63,915 to 63,934); from tick 798 every 11 among the first 401 (`detector_400`); for every `K ≤ 87,866`, 21 among the first `K + 1` from tick `16 K + 15` (`detector_zone`). Hence `4,588 + 11 n` cells force `267,471 + 87,867 n` white cells for every `n` and read no others (`sparse_forcing`; the first level is `sparse_forcing_400`), one cell in 7,988 for every length (`sparse_forcing_every`), and `9,177 + 22 n` cells of the rule 30 pattern pin the seed on `-N, …, N` for `N = 267,471 + 87,867 n`, hence the pattern at every cell with `\|p\| + t ≤ N` (`seed_pinned`, `pinned_triangle`; `seed_pinned_400`: `1,209 + 12 n` cells for `N = 1,207 + 401 n`). With the four fronts alone: `133,653 + 11 n` cells for `267,305 + 87,867 n` (`sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`). Gaps on a right diagonal, for every configuration: under a white run of `k` readings, a white run of 11 from reading `T ≥ 177,575` forces a gap of up to 43,922 (`bridge_four`), a white run of 6 from `T ≥ 798` a gap of up to 194 (`bridge_400`), and a white run of 11 every gap `g ≤ 43,922` with `31 g + 351 ≤ k` (`bridge_every`); so a ladder of runs of 11 on one right diagonal multiplies the forced readings by `32 / 31` per rung up to 1,361,933 readings and adds 43,933 per rung after (`ladder_white`, `ladder_growth`, `ladder_tail`). For the single seed, from row 176,968 every 19 consecutive cells among the first 87,867 behind the left edge hold a black cell, and runs of 18 white cells recur every 16 rows (`seed_window_19`, `seed_run_18`). Without evaluation: two adjacent wheels never both stay white (`white_pair_descends`), so periodic adjacent wheels show a black cell within one period (`periodic_pair_black`, `pair_black_four`). After `Rule30FourFronts`, `Rule30SeedLeftSide` and `Rule30DiagonalWords`. No lower bound on forcing sets is claimed. Contributed by Trevor Cappallo with Claude (Anthropic). | `sparse_forcing`, `sparse_forcing_every`, `seed_pinned`, `pinned_triangle`, `forces_extend`, `reads_extend`, `sensor_step`, `sensor_chain`, `diag_bridge`, `bridge_four`, `bridge_400`, `bridge_every`, `ladder_white`, `ladder_growth`, `ladder_tail`, `detector_four`, `window_21_black`, `white_run_twenty`, `not_detector_twenty`, `detector_400`, `detector_zone`, `sparse_forcing_400`, `seed_pinned_400`, `sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`, `seed_window_19`, `seed_run_18`, `white_pair_descends`, `periodic_pair_black`, `pair_black_four`, `diag_forces`, `row_forcing_complete` |
+ | `Rule30DyadicAncestorRays` | 2026-11-28 | For arbitrary inverse depth, a dyadic progression of singleton rows determines a growing western region of the ancestor from eastern observations. The initial image age may be prescribed modulo any positive modulus. Contributed by Troy Lowry with OpenAI Codex. | `syndetic_ancestor_rays` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index 7acdb86..2179263 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -458,6 +458,9 @@ public import Ruliology.CellularAutomata.Rule30SpacetimeCirculation
+ public import Ruliology.CellularAutomata.Rule30Centralizer
+ public import Ruliology.CellularAutomata.Rule30ChiralMoveBounds
+ public import Ruliology.CellularAutomata.Rule30SubluminalRealization
++public import Ruliology.CellularAutomata.Rule30DrivenWindow
++public import Ruliology.CellularAutomata.Rule30DrivenLogWindow
++public import Ruliology.CellularAutomata.Rule30HybridNinety
+ 
+ /-!
+ # Rule 30 Prize: Lean snapshot
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenCarpet.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenCarpet.lean
+new file mode 100644
+index 0000000..2566ca7
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenCarpet.lean
+@@ -0,0 +1,198 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Jen
++
++/-! A pair of temporally periodic windows next to a Rule 30 west determines
++a doubly periodic Rule 30 carpet on an explicit interval of its initial row. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet
++
++open Ruliology.CellularAutomata.Rule30Jen (rule pigeonhole)
++
++abbrev History := Nat → Int → Bool
++
++def West (h : History) : Prop :=
++  ∀ t i, i ≤ 0 → h (t+1) i = rule (h t (i-1)) (h t i) (h t (i+1))
++
++def Window (h : History) (i : Int) (a b p : Nat) : Prop :=
++  ∀ t, a ≤ t → t+p < b → h (t+p) i = h t i
++
++private def columns {p : Nat} (hp : 0 < p) (east centre : Fin p → Bool) :
++    Nat → Fin p → Bool
++  | 0 => east
++  | 1 => centre
++  | d+2 => fun r => xor (columns hp east centre (d+1) ⟨(r.val+1)%p,Nat.mod_lt _ hp⟩)
++               (columns hp east centre (d+1) r || columns hp east centre d r)
++
++private theorem residual {h : History} {i : Int} {a b p : Nat} (hp : 0 < p)
++    (hw : Window h i a b p) (u : Nat) (hu : a+u < b) :
++    h (a+u%p) i = h (a+u) i := by
++  induction u using Nat.strongRecOn with
++  | ind u ih =>
++    by_cases small : u < p
++    · rw [Nat.mod_eq_of_lt small]
++    · have back := ih (u-p) (by omega) (by omega)
++      rw [Nat.mod_eq_sub_mod (by omega : p ≤ u), back]
++      exact (by simpa [show a+(u-p)+p = a+u by omega] using
++        (hw (a+(u-p)) (by omega) (by omega)).symm)
++
++private theorem agrees {h : History} (west : West h) {a b p : Nat} (hp : 0 < p)
++    (e : Window h 1 a b p) (c : Window h 0 a b p) :
++    let f := columns hp (fun r => h (a+r.val) 1) (fun r => h (a+r.val) 0)
++    ∀ d u : Nat, a+u+d < b → f d ⟨u%p,Nat.mod_lt _ hp⟩ = h (a+u) (1-(d : Int)) := by
++  dsimp only
++  intro d
++  induction d using Nat.strongRecOn with
++  | ind d ind =>
++   match d with
++   | 0 => intro u hu; simpa [columns] using residual hp e u (by omega)
++   | 1 => intro u hu; simpa [columns] using residual hp c u (by omega)
++   | d+2 =>
++    have ih := ind d (by omega)
++    have jh := ind (d+1) (by omega)
++    intro u hu
++    dsimp only [columns]
++    have shift : (u%p+1)%p = (u+1)%p := Nat.mod_add_mod _ _ _
++    simp only [shift, jh (u+1) (by omega), jh u (by omega), ih u (by omega)]
++    have step := west (a+u) (1-((d+1 : Nat) : Int)) (by omega)
++    rw [show a+(u+1) = a+u+1 by omega, step]
++    have e1 : 1-((d+1 : Nat) : Int)-1 = 1-((d+2 : Nat) : Int) := by omega
++    have e2 : 1-((d+1 : Nat) : Int)+1 = 1-(d : Int) := by omega
++    simp only [e1,e2,rule,Bool.xor_assoc,Bool.xor_self,Bool.xor_false]
++
++private theorem cycle {p : Nat} (hp : 0 < p) (east centre : Fin p → Bool) :
++    let f := columns hp east centre
++    ∃ m q : Nat, 0 < q ∧ m+q ≤ 2^(2*p) ∧ ∀ n, f (m+n+q) = f (m+n) := by
++  let f := columns hp east centre
++  let word (d : Nat) := List.ofFn fun r : Fin (2*p) =>
++    if h : r.val < p then f d ⟨r.val,h⟩ else f (d+1) ⟨r.val-p,by omega⟩
++  obtain ⟨m,n,lt,le,eq⟩ := pigeonhole (2*p) word (by simp [word])
++  have e0 : f m = f n := by
++    funext r
++    have hh := congrArg (fun l : List Bool => l[r.val]?) eq
++    simpa [word,List.getElem?_ofFn, r.isLt, show r.val < 2*p by omega] using hh
++  have e1 : f (m+1) = f (n+1) := by
++    funext r
++    have hh := congrArg (fun l : List Bool => l[p+r.val]?) eq
++    simpa [word,List.getElem?_ofFn,show p+r.val < 2*p by omega,
++      show ¬p+r.val < p by omega] using hh
++  have onward (u : Nat) : f (m+u) = f (n+u) ∧ f (m+u+1) = f (n+u+1) := by
++    induction u with
++    | zero => simpa using And.intro e0 e1
++    | succ u ih =>
++      refine ⟨by simpa [Nat.add_assoc] using ih.2, ?_⟩
++      change f (m+u+2) = f (n+u+2)
++      funext r
++      change xor (f (m+u+1) _) (f (m+u+1) r || f (m+u) r) =
++        xor (f (n+u+1) _) (f (n+u+1) r || f (n+u) r)
++      rw [ih.1,ih.2]
++  exact ⟨m,n-m,by omega,by omega,fun u => by
++    simpa [show m+u+(n-m) = n+u by omega] using (onward u).1.symm⟩
++
++
++
++
++private def depth (m q : Nat) (i : Int) : Nat := m+((i-m)%q).toNat
++
++private def phase (p : Nat) (hp : 0<p) (v : Int) : Fin p :=
++  ⟨(v%p).toNat,by have := Int.emod_lt_of_pos v (show 0 < (p : Int) by omega); omega⟩
++
++private theorem phase_succ (p : Nat) (hp : 0<p) (v : Int) :
++    phase p hp (v+1) = ⟨((phase p hp v).val+1)%p,Nat.mod_lt _ hp⟩ := by
++  apply Fin.ext
++  change ((v+1)%(p : Int)).toNat = ((v%(p : Int)).toNat+1)%p
++  rw [← Int.emod_add_emod]
++  have nv := Int.emod_nonneg v (by omega : (p : Int) ≠ 0)
++  rw [← Int.toNat_of_nonneg nv]
++  rfl
++
++private theorem fold {α : Type} {f : Nat → α} {m q : Nat} (hq : 0<q)
++    (per : ∀ n, f (m+n+q) = f (m+n)) (n : Nat) :
++    f (m+n%q) = f (m+n) := by
++  induction n using Nat.strongRecOn with
++  | ind n ih =>
++    by_cases h : n<q
++    · rw [Nat.mod_eq_of_lt h]
++    · rw [Nat.mod_eq_sub_mod (by omega : q ≤ n),ih (n-q) (by omega)]
++      have eq := per (n-q)
++      rw [show m+(n-q)+q = m+n by omega] at eq
++      exact eq.symm
++
++private theorem fold_lift {α : Type} {f : Nat → α} {m q : Nat} (hq : 0<q)
++    (per : ∀ n, f (m+n+q) = f (m+n)) (i : Int) (k : Nat) :
++    f (depth m q (i+k)) = f (depth m q i+k) := by
++  have r := Int.emod_nonneg (i-(m:Int)) (show (q:Int) ≠ 0 by omega)
++  let u := ((i-(m:Int))%q).toNat
++  have cast : (u:Int) = (i-m)%q := Int.toNat_of_nonneg r
++  have off : ((i+(k:Int)-m)%q).toNat = (u+k)%q := by
++    rw [show i+(k:Int)-m = (i-m)+k by omega,← Int.emod_add_emod,← cast]
++    rfl
++  simpa only [depth,off,← Nat.add_assoc] using fold hq per (u+k)
++
++private theorem fold_nat {α : Type} {f : Nat → α} {m q : Nat} (hq : 0<q)
++    (per : ∀ n, f (m+n+q) = f (m+n)) (d : Nat) (ge : m≤d) :
++    f (depth m q d) = f d := by
++  have := fold hq per (d-m)
++  have sub : (d:Int)-m = ((d-m : Nat):Int) := by omega
++  unfold depth
++  rw [sub]
++  change f (m + (d-m)%q) = f d
++  simpa [Nat.add_sub_cancel' ge] using this
++
++/-- A west governed by Rule 30 reconstructs a periodic carpet when the centre
++and its east neighbour share a period on a finite time interval. The global
++coordinate of the first row is the given age, even when the window starts far
++from age zero. -/
++theorem periodic_carpet {h : History} (west : West h) {a b p : Nat} (hp : 0 < p)
++    (e : Window h 1 a b p) (c : Window h 0 a b p) :
++    ∃ q : Nat, 0 < q ∧ q ≤ 2^(2*p) ∧ ∃ y : History,
++      (∀ t i, y (t+1) i = rule (y t (i-2)) (y t (i-1)) (y t i)) ∧
++      (∀ t i, y t (i+q) = y t i) ∧ (∀ t i, y (t+p*q) i = y t i) ∧
++      (∀ i : Int, 2*(a:Int)+2-b ≤ i → i ≤ (a:Int)+1-(2^(2*p) : Nat) →
++        h a (i-a) = y a i) := by
++  let east (r : Fin p) := h (a+r.val) 1
++  let centre (r : Fin p) := h (a+r.val) 0
++  let f := columns hp east centre
++  obtain ⟨m,q,hq,bound,per⟩ := cycle hp east centre
++  change ∀ n, f (m+n+q) = f (m+n) at per
++  let z (d v : Int) := f (depth m q d) (phase p hp v)
++  have step (d v : Int) : z (d+1) (v+1) = rule (z (d+2) v) (z (d+1) v) (z d v) := by
++    have l1 : f (depth m q (d+1)) = f (depth m q d+1) := fold_lift hq per d 1
++    have l2 : f (depth m q (d+2)) = f (depth m q d+2) := fold_lift hq per d 2
++    simp only [z,l1,l2,phase_succ]
++    change _ = xor (xor _ _) _
++    rw [Bool.xor_assoc, Bool.xor_self,Bool.xor_false]
++  let y (t : Nat) (i : Int) := z (1+t-i) ((t:Int)-a)
++  refine ⟨q,hq,by omega,y,?_,?_,?_,?_⟩
++  · intro t i
++    dsimp only [y]
++    rw [show 1+((t+1:Nat):Int)-i = (1+t-i)+1 by omega,
++      show ((t+1:Nat):Int)-a = ((t:Int)-a)+1 by omega,
++      show 1+(t:Int)-(i-2) = (1+t-i)+2 by omega,
++      show 1+(t:Int)-(i-1) = (1+t-i)+1 by omega]
++    exact step _ _
++  · intro t i
++    dsimp [y,z,depth]
++    rw [show 1+(t:Int)-(i+q)-m = (1+t-i-m)-q by omega, Int.sub_emod_right]
++  · intro t i
++    dsimp [y,z,depth,phase]
++    change f (m+((1+((t:Int)+p*q)-i-m)%q).toNat) (phase p hp ((t:Int)+p*q-a)) = _
++    unfold phase
++    rw [show 1+((t:Int)+p*q)-i-m = (1+t-i-m)+p*q by omega,
++      show (t:Int)+p*q-a = (t-a)+p*q by omega]
++    simp
++  · intro i lo hi
++    let d := (1+(a:Int)-i).toNat
++    have nz : 0 ≤ 1+(a:Int)-i := by omega
++    have de : (d:Int) = 1+a-i := Int.toNat_of_nonneg nz
++    have ge : m ≤ d := by omega
++    have room : a+0+d < b := by omega
++    have he := agrees west hp e c d 0 room
++    have fdep := fold_nat hq per d ge
++    change h a (i-a) = f (depth m q (1+(a:Int)-i)) (phase p hp ((a:Int)-a))
++    rw [← de,fdep]
++    simpa [f,east,centre,phase,show 1-(d:Int)=i-a by omega] using he.symm
++
++end Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenFront.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenFront.lean
+new file mode 100644
+index 0000000..44a281b
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenFront.lean
+@@ -0,0 +1,239 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenWest
++
++/-! An explicit settling clock, uniform in the eastern history. The diagonal
++    at depth j repeats by tick 2^j. The bound leaves time for a full input
++    period after the update has entered the physical west. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront
++
++open Ruliology.CellularAutomata
++open Ruliology.CellularAutomata.Rule30FrontLaw (periodic_two reset_periodic white_double exists_least)
++open Ruliology.CellularAutomata.Rule30EffectiveCyclicStrips (History Match Law leftEnd rightEnd)
++
++variable {x : History}
++local notation "D" => diag x
++
++/-- The one-bit front test of Rule30FrontLaw applies from any start at
++    which the driven diagonal and its inputs are all in the western half. -/
++theorem front_law (h : West x) {j s L u : Nat} (valid : j+2 ≤ s)
++    (ha : ∀ t, s ≤ t → D j (t+L) = D j t)
++    (hb : ∀ t, s ≤ t → D (j+1) (t+L) = D (j+1) t)
++    (black : D (j+1) (s+u) = true)
++    (white : ∀ w, w < u → D (j+1) (s+w) = false) :
++    (D (j+2) (s+L) = D (j+2) s →
++      ∀ n, D (j+2) (s+n+L) = D (j+2) (s+n)) ∧
++    (D (j+2) (s+L) ≠ D (j+2) s →
++      (∀ n, n ≤ u → D (j+2) (s+n+L) ≠ D (j+2) (s+n)) ∧
++      (∀ n, u < n → D (j+2) (s+n+L) = D (j+2) (s+n))) := by
++  let v := fun n => D (j+2) (s+n)
++  let a := fun n => D j (s+n)
++  let b := fun n => D (j+1) (s+n)
++  have law (n : Nat) : v (n+1) = xor (a n) (b n || v n) := by
++    simpa [v,a,b,Nat.add_assoc] using D_step h j (s+n) (by omega)
++  have pa (n : Nat) (_ : 0 ≤ n) : a (n+L) = a n := by
++    simpa [a,Nat.add_assoc] using ha (s+n) (by omega)
++  have pb (n : Nat) (_ : 0 ≤ n) : b (n+L) = b n := by
++    simpa [b,Nat.add_assoc] using hb (s+n) (by omega)
++  have whites (n : Nat) (_ : 0 ≤ n) (lt : n < u) : b n = false := white n lt
++  have yes := Rule30FrontLaw.front_match law pa pb (Nat.zero_le u) black whites
++  have no := Rule30FrontLaw.front_mismatch law pa pb whites
++  have later := reset_periodic law pa pb (Nat.zero_le u) black
++  constructor
++  · intro eq n
++    simpa [v,Nat.add_assoc] using yes (by simpa [v] using eq) n (Nat.zero_le _)
++  · intro ne
++    constructor
++    · intro n le
++      simpa [v,Nat.add_assoc] using no (by simpa [v] using ne) n (Nat.zero_le _) le
++    · intro n gt
++      simpa [v,Nat.add_assoc] using later n gt
++
++/-- A reset within the first input period settles the next diagonal. If
++    there is no reset in that period, the middle input stays white and the
++    diagonal already repeats after two periods. -/
++private theorem ready {v a b : Nat → Bool} {L : Nat} (pos : 0 < L)
++    (law : ∀ t, v (t+1) = xor (a t) (b t || v t))
++    (ha : ∀ t, a (t+L) = a t) (hb : ∀ t, b (t+L) = b t) :
++    ∀ t, L ≤ t → v (t+2*L) = v t := by
++  by_cases hit : ∃ u, b u = true
++  · obtain ⟨u,hu,first⟩ := exists_least hit
++    have early : u < L := by
++      apply Nat.lt_of_not_ge
++      intro late
++      have eq := hb (u-L)
++      rw [Nat.sub_add_cancel late, hu] at eq
++      exact first (u-L) (by omega) eq.symm
++    have once := reset_periodic (s := 0) law (fun t _ => ha t) (fun t _ => hb t)
++      (Nat.zero_le u) hu
++    exact fun t ht => periodic_two once t (by omega)
++  · have white (t : Nat) : b t = false := by
++      cases e : b t
++      · rfl
++      · exact False.elim (hit ⟨t,e⟩)
++    exact fun t _ => white_double (s := 0) law (fun n _ => ha n) (fun n _ => hb n)
++      (fun n _ => white n) t (Nat.zero_le t)
++
++/-- Uniform explicit onset for all diagonals of every driven west. -/
++theorem periodic (h : West x) (j t : Nat) (old : 2^j ≤ t) :
++    D j (t+2^j) = D j t := by
++  have pair (k : Nat) :
++      (∀ u, 2^k ≤ u → D k (u+2^k) = D k u) ∧
++      (∀ u, 2^(k+1) ≤ u → D (k+1) (u+2^(k+1)) = D (k+1) u) := by
++    induction k with
++    | zero =>
++      refine ⟨fun u _ => by rw [D_zero h,D_zero h], ?_⟩
++      intro u hu
++      obtain ⟨n,rfl⟩ : ∃ n, u = n+1 := ⟨u-1, by simp at hu; omega⟩
++      rw [show n+1+2^(0+1) = (n+2)+1 by omega, D_one h, D_one h]
++    | succ k ih =>
++      obtain ⟨ha,hb⟩ := ih
++      refine ⟨hb, ?_⟩
++      let s := 2^(k+1)
++      have valid : k+2 ≤ s := by
++        exact @Nat.lt_two_pow_self (k+1)
++      have ge : 2^k ≤ s := by dsimp [s]; rw [Nat.pow_succ]; omega
++      have even (n : Nat) : D k (s+(n+s)) = D k (s+n) := by
++        have e := periodic_two ha (s+n) (by omega)
++        simpa only [s,Nat.pow_succ, Nat.mul_comm 2 (2^k), Nat.add_assoc] using e
++      have one (n : Nat) : D (k+1) (s+(n+s)) = D (k+1) (s+n) := by
++        simpa only [Nat.add_assoc] using hb (s+n) (by dsimp [s]; omega)
++      have step (n : Nat) := D_step h k (s+n) (by omega)
++      have ok := ready (v := fun n => D (k+2) (s+n))
++        (a := fun n => D k (s+n)) (b := fun n => D (k+1) (s+n))
++        (Nat.two_pow_pos (k+1)) (fun n => by simpa [Nat.add_assoc] using step n) even one
++      intro u hu
++      change 2^(k+1+1) ≤ u at hu
++      rw [Nat.pow_succ] at hu ⊢
++      have e := ok (u-s) (by dsimp [s]; omega)
++      change D (k+2) (s+(u-s+2*s)) = D (k+2) (s+(u-s)) at e
++      rw [show s+(u-s) = u by dsimp [s]; omega,
++        show s+(u-s+2*s) = u+s*2 by dsimp [s]; omega] at e
++      exact e
++  exact (pair j).1 t old
++
++/-- Pull any eventual constant back to the explicit onset. -/
++theorem settled {j : Nat} (h : West x) {c : Bool}
++    (constant : ∃ a, ∀ t, a ≤ t → D j t = c) (t : Nat) (old : 2^j ≤ t) :
++    D j t = c := by
++  obtain ⟨a,ha⟩ := constant
++  have e := Rule30LeftReset.periodic_iter (periodic h j) a t old
++  have far := Nat.le_mul_of_pos_right a (Nat.two_pow_pos j)
++  rw [← e]
++  exact ha _ (by omega)
++
++private theorem period_back {v : Nat → Bool} {L Q a : Nat}
++    (pos : 0 < L) (known : ∀ t, a ≤ t → v (t+L) = v t)
++    (later : Rule30LeftReset.EvPer v Q) (t : Nat) (old : a ≤ t) :
++    v (t+Q) = v t := by
++  obtain ⟨b,hb⟩ := later
++  have far := Nat.le_mul_of_pos_right b pos
++  have shift := Rule30LeftReset.periodic_iter known b
++  rw [← shift (t+Q) (by omega), show t+Q+b*L = t+b*L+Q by omega,
++    hb _ (by omega), shift _ old]
++
++/-- Any common eventual period Q is effective at depth j from 1+jQ on.
++    The extra tick at the start already covers the clipped western input law. -/
++theorem common_period (hw : West x) {Q m : Nat} (pos : 0 < Q)
++    (allPer : ∀ d, d ≤ m → Rule30LeftReset.EvPer (D d) Q) :
++    ∀ j, j ≤ m → ∀ t, 1+j*Q ≤ t → D j (t+Q) = D j t := by
++  intro j
++  induction j using Nat.strongRecOn with
++  | ind j ih =>
++    intro jm
++    match j with
++    | 0 => intro t _; rw [D_zero hw,D_zero hw]
++    | 1 =>
++      intro t old
++      obtain ⟨n,rfl⟩ : ∃ n, t = n+1 := ⟨t-1, by omega⟩
++      rw [show n+1+Q = (n+Q)+1 by omega, D_one hw, D_one hw]
++    | k+2 =>
++      let s := 1+(k+1)*Q
++      have stepBound : s+Q = 1+(k+2)*Q := by dsimp [s]; rw [Nat.succ_mul (k+1)]; omega
++      have valid : k+2 ≤ s := by
++        have := Nat.le_mul_of_pos_right (k+1) pos
++        dsimp [s]; omega
++      have prev : 1+k*Q ≤ s := by dsimp [s]; rw [Nat.succ_mul]; omega
++      have step (n : Nat) := D_step hw k (s+n) (by omega)
++      have dbl := ready (v := fun n => D (k+2) (s+n))
++        (a := fun n => D k (s+n)) (b := fun n => D (k+1) (s+n)) pos
++        (fun n => by simpa [Nat.add_assoc] using step n)
++        (fun n => by simpa [Nat.add_assoc] using ih k (by omega) (by omega) (s+n) (by omega))
++        (fun n => by simpa [Nat.add_assoc] using ih (k+1) (by omega) (by omega) (s+n) (by dsimp [s]; omega))
++      apply period_back (L := 2*Q) (by omega) _ (allPer _ jm)
++      intro t ht
++      have z := dbl (t-s) (by omega)
++      change D (k+2) (s+(t-s+2*Q)) = D (k+2) (s+(t-s)) at z
++      rwa [show s+(t-s+2*Q) = t+2*Q by omega, show s+(t-s) = t by omega] at z
++
++/-- The kit's numerical age for all ranked pairs up to N, valid for every east. -/
++def threshold (N : Nat) : Nat := 1+(reach N+2)*2^(N+1)
++
++theorem settled_by (hw : West x) (n N : Nat) (hn : n ≤ N) (t : Nat) (old : threshold N ≤ t) :
++    D (wall hw n) t = false ∧ D (wall hw n+2) t = true := by
++  let w := wall hw n
++  let Q := 2^(N+1)
++  have bound := walls_before hw n N hn
++  have rank := exact_rank hw n
++  have ncount : count x w = n+1 := rank.2
++  obtain ⟨b,hb⟩ := black_after_white hw rank.1
++  have periods (j : Nat) (hj : j ≤ w+2) : Rule30LeftReset.EvPer (D j) Q := by
++    by_cases left : j ≤ w
++    · have cnt := count_mono (x := x) left
++      apply Rule30LeftUnbounded.EvPer.of_dvd (D_evper_pow_whiteCount hw j)
++      apply Nat.pow_dvd_pow
++      omega
++    · by_cases next : j = w+1
++      · subst j
++        apply Rule30LeftUnbounded.EvPer.of_dvd (D_evper_pow_whiteCount_pair hw w).2
++        apply Nat.pow_dvd_pow
++        omega
++      · have eq : j = w+2 := by omega
++        subst j
++        exact ⟨b,fun u hu => (hb (u+Q) (Nat.le_trans hu (Nat.le_add_right u Q))).trans (hb u hu).symm⟩
++  have pos : 0 < Q := Nat.two_pow_pos _
++  have nowAt (j : Nat) (hj : j ≤ w+2) (c : Bool)
++      (late : ∃ a, ∀ u, a ≤ u → D j u = c) : D j t = c := by
++    obtain ⟨a,ha⟩ := late
++    have enough : j ≤ reach N+2 := by dsimp [w] at hj; omega
++    have mulBound := Nat.mul_le_mul_right Q enough
++    have since : 1+j*Q ≤ t := by change 1+(reach N+2)*Q ≤ t at old; omega
++    have shifted := Rule30LeftReset.periodic_iter (common_period hw pos periods j hj) a t since
++    have far := Nat.le_mul_of_pos_right a pos
++    rw [← shifted]
++    exact ha _ (by omega)
++  exact ⟨nowAt w (by omega) false rank.1, nowAt (w+2) (by omega) true ⟨b,hb⟩⟩
++
++/-- Explicit driven-west version of the kit's quantitative strip exclusion. -/
++theorem no_cyclic_strip (hw : West x) (q P k A : Nat) (qp : 0 < q) (pp : 0 < P)
++    (old : k + threshold (P+k) ≤ A) (y : History) (law : Law y)
++    (sp : ∀ t i, y t (i+q) = y t i) (tm : ∀ t i, y (t+P) i = y t i) :
++    ¬ Match (leftEnd q k) (reach (P+k)+3) (x A) (y A) := by
++  let f := fun i => wall hw (P+i)
++  have inside : reach (P+k)+3 ≤ threshold (P+k) := by
++    have := Nat.le_mul_of_pos_right (reach (P+k)+2) (Nat.two_pow_pos (P+k+1))
++    unfold threshold; omega
++  have loc (i : Nat) (hi : i < k) : f i ≤ reach (P+k) :=
++    walls_before hw (P+i) (P+k) (by omega)
++  apply fun obs => excludes hw y law q P qp pp sp tm f k A (by omega)
++    (fun i hi => by have := loc i hi; omega) ?_ ?_ ?_ ?_
++  · intro i hi
++    have := wall_lower hw (P+i)
++    dsimp [f,leftEnd]; omega
++  · intro i hi
++    have e := separated hw (P+i)
++    dsimp [f]; rw [←Nat.add_assoc]; omega
++  · intro i hi t ht
++    exact settled_by hw (P+i) (P+k) (by omega) t (by omega)
++  · intro i lo hi
++    apply obs i lo
++    cases k with
++    | zero => simp [rightEnd] at hi; omega
++    | succ k =>
++      have := loc k (by omega)
++      dsimp [rightEnd] at hi; omega
++
++end Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWallRate.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWallRate.lean
+new file mode 100644
+index 0000000..9222f9a
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWallRate.lean
+@@ -0,0 +1,309 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30DrivenWindow
++
++/-! A single-exponential age for masked periodic windows on a driven west.
++The split between nearby settled walls and a bounded clock on a wall-free
++prefix is inspired by Dusty Galindo's R30-20261206-b5fe6a. In the dense case
++we retain the original many-wall restoration. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWindow.WindowLog
++open Ruliology.CellularAutomata Rule30EffectiveCyclicStrips
++open Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront
++variable {x y : History}
++
++/-- An infinite agreement on adjacent moving columns can be inverted all the
++way west, contradicting the black edge and the carpet's spatial period. -/
++private theorem no_adjacent_agreement (hx : Rule30DrivenWest.West x) (hy : Law y)
++    {q A j : Nat} (hq : 0 < q) (sp : ∀ t i, y t (i+q) = y t i) (room : j ≤ A)
++    (match0 : ∀ t ≥ A, x t j = y t j)
++    (match1 : ∀ t ≥ A, x t ((j:Int)+1) = y t ((j:Int)+1)) : False := by
++  have west (s : Nat) (t : Nat) (ht : A ≤ t) :
++      x t ((j:Int)-s) = y t ((j:Int)-s) ∧ x t ((j:Int)-s+1) = y t ((j:Int)-s+1) := by
++    induction s generalizing t with
++    | zero => simpa using And.intro (match0 t ht) (match1 t ht)
++    | succ s ih =>
++      have later := (ih (t+1) (by omega)).2
++      rw [hx.step _ _ (by omega), hy] at later
++      have old := ih t ht
++      rw [show (j:Int)-s+1-1=j-s by omega, old.1,old.2] at later
++      have bit := Bool.xor_left_inj.mp later
++      simpa only [show (j:Int)-(s+1:Nat) = j-s+1-2 by omega,
++        show (j:Int)-s+1-2+1 = j-s by omega] using And.intro bit old.1
++  have edge := (west j A (Nat.le_refl _)).1
++  have dark := (west (j+q) A (Nat.le_refl _)).1
++  rw [show (j:Int)-j=0 by omega,hx.edge] at edge
++  rw [show (j:Int)-(j+q:Nat) = -(q:Int) by omega,hx.dark _ _ (by omega)] at dark
++  have e := sp A (-(q:Int))
++  rw [show -(q:Int)+q=0 by omega,←edge,←dark] at e
++  contradiction
++
++/-- The rank, not the worst possible position of that rank, determines the
++clock required to settle a wall. -/
++theorem settled_at_wall (hx : Rule30DrivenWest.West x) {n N : Nat} (hn : n ≤ N)
++    {t : Nat} (old : 1+(Rule30DrivenWest.wall hx n+2)*2^(N+1) ≤ t) :
++    x t (Rule30DrivenWest.wall hx n) = false ∧ x t ((Rule30DrivenWest.wall hx n+2:Nat):Int) = true := by
++  let w := Rule30DrivenWest.wall hx n
++  let Q := 2^(N+1)
++  have rank := Rule30DrivenWest.exact_rank hx n
++  have ncount : Rule30DrivenWest.count x w = n+1 := rank.2
++  obtain ⟨b,hb⟩ := Rule30DrivenWest.black_after_white hx rank.1
++  have per (j : Nat) (hj : j ≤ w+2) : Rule30LeftReset.EvPer (Rule30DrivenWest.diag x j) Q := by
++    by_cases left : j ≤ w
++    · have cnt := Rule30DrivenWest.count_mono (x := x) left
++      apply Rule30LeftUnbounded.EvPer.of_dvd (Rule30DrivenWest.D_evper_pow_whiteCount hx j)
++      apply Nat.pow_dvd_pow
++      omega
++    · by_cases next : j = w+1
++      · subst j
++        apply Rule30LeftUnbounded.EvPer.of_dvd (Rule30DrivenWest.D_evper_pow_whiteCount_pair hx w).2
++        apply Nat.pow_dvd_pow
++        omega
++      · obtain rfl : j = w+2 := by omega
++        exact ⟨b,fun u hu => (hb (u+Q) (Nat.le_trans hu (Nat.le_add_right u Q))).trans (hb u hu).symm⟩
++  have now (j : Nat) (hj : j ≤ w+2) (c : Bool)
++      (late : ∃ s, ∀ u ≥ s, Rule30DrivenWest.diag x j u = c) : Rule30DrivenWest.diag x j t = c := by
++    obtain ⟨s,hs⟩ := late
++    have bound := Nat.mul_le_mul_right Q hj
++    change 1+(w+2)*Q ≤ t at old
++    have since : 1+j*Q ≤ t := by omega
++    have shifted := Rule30LeftReset.periodic_iter (common_period hx (show 0<Q from Nat.two_pow_pos _) per j hj) s t since
++    have := Nat.le_mul_of_pos_right s (show 0<Q from Nat.two_pow_pos _)
++    rw [← shifted]
++    exact hs _ (by omega)
++  exact ⟨now w (by omega) false rank.1, now (w+2) (by omega) true ⟨b,hb⟩⟩
++
++private theorem tail_from_period {f g : Nat → Bool} {A L : Nat} (hL : 0<L)
++    (fp : ∀ t ≥ A, f (t+L)=f t) (gp : ∀ t ≥ A, g (t+L)=g t)
++    (first : ∀ k < L, f (A+k)=g (A+k)) : ∀ t ≥ A, f t = g t := by
++  suffices ∀ k, f (A+k)=g (A+k) from fun t ht => by simpa [Nat.add_sub_cancel' ht] using this (t-A)
++  intro k
++  induction k using Nat.strongRecOn with
++  | ind k ih =>
++    by_cases small : k<L
++    · exact first k small
++    · have e := ih (k-L) (by omega)
++      have e1 := fp (A+(k-L)) (by omega)
++      have e2 := gp (A+(k-L)) (by omega)
++      rw [show A+(k-L)+L = A+k by omega] at e1 e2
++      exact e1.trans (e.trans e2.symm)
++
++/-- For at most n+1 white walls through J the two adjacent columns at its far
++end both have clock B = 2^(n+1). A match for PB ticks consequently persists. -/
++theorem sparse (hx : Rule30DrivenWest.West x) (hy : Law y)
++    {A q P N j : Nat} (hq : 0 < q) (hP : 0 < P) (sp : ∀ t i, y t (i+q)=y t i)
++    (tm : ∀ t i, y (t+P) i=y t i)
++    (few : Rule30DrivenWest.count x (j+1) ≤ N+1)
++    (old : 1+(j+1)*2^(N+1) ≤ A) {l : Int}
++    (wide : l + 2*(P*2^(N+1):Nat) ≤ j)
++    (obs : Match l (j+1:Nat) (x A) (y A)) : False := by
++  let B := 2^(N+1)
++  let L := P*B
++  have bpos : 0<B := Nat.two_pow_pos _
++  have lp : 0 < L := Nat.mul_pos hP bpos
++  have per (i : Nat) (hi : i ≤ j+1) : Rule30LeftReset.EvPer (Rule30DrivenWest.diag x i) B := by
++    have cnt := Rule30DrivenWest.count_mono (x := x) hi
++    apply Rule30LeftUnbounded.EvPer.of_dvd (Rule30DrivenWest.D_evper_pow_whiteCount hx i)
++    apply Nat.pow_dvd_pow
++    omega
++  have enough : j+1 ≤ A := by have := Nat.le_mul_of_pos_right (j+1) bpos; change 1+(j+1)*B ≤ A at old; omega
++  have same (i : Nat) (lo : j ≤ i) (hi : i ≤ j+1) : ∀ t ≥ A, x t i = y t i := by
++    have pbound := Nat.mul_le_mul_right B hi
++    have fp := common_period hx bpos per i hi
++    apply tail_from_period (L:=L) lp
++    · intro t ht
++      exact Rule30LeftReset.periodic_iter fp P t (by change 1+(j+1)*B ≤ A at old; omega)
++    · intro t ht
++      rw [show L = B*P by dsimp [L]; rw [Nat.mul_comm]]
++      exact Rule30LeftReset.periodic_iter (s:=0) (f:=fun t => y t i) (fun t _ => tm t i) B t (by omega)
++    · intro k hk
++      have cone := Rule30DrivenWest.copy_forward x y hx hy A k l (j+1:Nat) (by omega) obs
++      exact cone i (by change l+2*(L:Nat) ≤ j at wide; omega) (by omega)
++  exact no_adjacent_agreement hx hy hq sp (by omega) (same j (by omega) (by omega))
++    (by simpa using same (j+1) (by omega) (by omega))
++
++/-- Bounded depth sufficient for either many ranked walls or two diagonals
++with a common short clock. Here P bounds the moving-frame carpet period. -/
++def depthBudget (P k : Nat) := 2*k + 2*(P*2^(P+k+1)) + 3
++
++private theorem strip (hx : Rule30DrivenWest.West x) (hy : Law y)
++    {q P U k A : Nat} (hq : 0<q) (hP : 0<P) (leP : P ≤ U)
++    (sp : ∀ t i, y t (i+q)=y t i) (tm : ∀ t i, y (t+P) i=y t i)
++    (old : k+1+(depthBudget U k+5)*2^(U+k+1) ≤ A)
++    (obs : Match (leftEnd q k) (depthBudget U k+4:Nat) (x A) (y A)) : False := by
++  let N := U+k
++  let B := 2^(N+1)
++  let j := depthBudget U k
++  change k+1+(j+5)*B ≤ A at old
++  change Match (leftEnd q k) (j+4:Nat) (x A) (y A) at obs
++  have bpos : 0<B := Nat.two_pow_pos _
++  have jfit := Nat.le_mul_of_pos_right (j+5) bpos
++  by_cases dense : Rule30DrivenWest.wall hx N ≤ j+1
++  · let f := fun i => Rule30DrivenWest.wall hx (P+i)
++    have loc (i : Nat) (hi : i<k) : f i ≤ j+1 := by
++      have small : P+i ≤ N := by dsimp [N]; omega
++      have ord : Rule30DrivenWest.wall hx (P+i) ≤ Rule30DrivenWest.wall hx N := by
++        apply Nat.le_of_not_gt
++        intro bad
++        have c := Rule30DrivenWest.count_mono (x:=x) (Nat.le_of_lt bad)
++        rw [(Rule30DrivenWest.exact_rank hx _).2, (Rule30DrivenWest.exact_rank hx _).2] at c
++        have eq : P+i=N := by omega
++        rw [eq] at bad
++        omega
++      exact Nat.le_trans ord dense
++    apply Rule30DrivenWest.excludes hx y hy q P hq hP sp tm f k A (by omega)
++      (fun i hi => by have := loc i hi; omega) ?_ ?_ ?_ ?_
++    · intro i hi
++      have := Rule30DrivenWest.wall_lower hx (P+i)
++      dsimp [leftEnd,f]; omega
++    · intro i hi
++      have e := Rule30DrivenWest.separated hx (P+i)
++      dsimp [f]; rw [←Nat.add_assoc]; omega
++    · intro i hi t ht
++      have loc' := loc i hi
++      have mbound := Nat.mul_le_mul_right B (show f i+2 ≤ j+5 by omega)
++      apply settled_at_wall hx (N:=N) (show P+i ≤ N by dsimp [N]; omega)
++      change 1+(f i+2)*B ≤ t
++      omega
++    · intro i lo hi
++      apply obs i lo
++      cases k with
++      | zero => simp [rightEnd] at hi; omega
++      | succ k =>
++        have := loc k (by omega)
++        dsimp [rightEnd] at hi; omega
++  · have few := Rule30DrivenWest.count_mono (x:=x) (show j+1 ≤ Rule30DrivenWest.wall hx N by omega)
++    have rank := (Rule30DrivenWest.exact_rank hx N).2
++    have mulP := Nat.mul_le_mul_right B leP
++    have wide : leftEnd q k+2*(P*B:Nat) ≤ j := by
++      change _ ≤ ((2*k+2*(U*B)+3:Nat):Int)
++      unfold leftEnd; omega
++    have sub := Nat.mul_le_mul_right B (show j+1 ≤ j+5 by omega)
++    apply sparse hx hy hq hP sp tm (N:=N) (j:=j) (by omega)
++      (by change 1+(j+1)*B ≤ A; omega) wide
++    intro i lo hi
++    exact obs i lo (by omega)
++
++def deadline (p M : Nat) : Nat :=
++  let Q := 2^(2*p)
++  let U := p*Q
++  let k := (M+Q+3)/2
++  let j := depthBudget U k
++  max (k+1+(j+5)*2^(U+k+1)) (j+Q+3)
++
++theorem window_at {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b M : Nat}
++    (hp : 0<p) (old : deadline p M ≤ a)
++    (east : Carpet.Window h 1 a b p) (centre : Carpet.Window h 0 a b p) :
++    b+M<2*a := by
++  let Q := 2^(2*p)
++  let U := p*Q
++  let k := (M+Q+3)/2
++  let j := depthBudget U k
++  change max (k+1+(j+5)*2^(U+k+1)) (j+Q+3) ≤ a at old
++  apply Classical.byContradiction
++  intro near
++  obtain ⟨q,hq,size,y,hy,sp,tm,agree⟩ := Carpet.periodic_carpet west hp east centre
++  change q≤Q at size
++  have mulP : p*q ≤ U := Nat.mul_le_mul_left p size
++  apply strip (movingWest west seed) hy (k:=k) (A:=a) hq (Nat.mul_pos hp hq) mulP sp tm (Nat.le_trans (Nat.le_max_left _ _) old)
++  intro i lo hi
++  apply agree i
++  · unfold leftEnd at lo
++    have : M+Q+2 ≤ 2*k := by dsimp [k]; omega
++    omega
++  · change i ≤ (a:Int)+1-(Q:Nat)
++    change i ≤ (j+4:Nat) at hi
++    omega
++
++/-- The improved age is uniform in the actual, possibly nonlinear east. -/
++theorem masked_window_at {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b M : Nat}
++    (hp : 0<p) (old : deadline p M ≤ a)
++    (centre : Carpet.Window h 0 a b p)
++    (aux : ∀ t, a≤t → t+p<b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b+M<2*a := by
++  let g : History := fun t i => if i ≤ 0 then h t i else h t 0 || h t 1
++  have gw : Carpet.West g := by
++    intro t i hi
++    by_cases hz : i=0
++    · subst i
++      simp [g,west t 0 (by decide), Rule30Jen.rule]
++    · have left : i-1 ≤ 0 := by omega
++      have right : i+1 ≤ 0 := by omega
++      simpa [g,hi,left,right] using west t i hi
++  exact window_at gw (by intro i hi; simpa [g,hi] using seed i hi) hp old
++    (by simpa [Carpet.Window,g] using aux) (by simpa [Carpet.Window,g] using centre)
++
++/-- Two extra ticks of margin cost at most a factor four in starting age. -/
++theorem deadline_step (p M : Nat) : deadline p (M+2) ≤ 4*deadline p M := by
++  let Q := 2^(2*p)
++  let U := p*Q
++  let k := (M+Q+3)/2
++  let B := 2^(U+k+1)
++  let j := depthBudget U k
++  have kk : (M+2+Q+3)/2 = k+1 := by dsimp [k]; omega
++  have dbl : 2^(U+(k+1)+1) = B*2 := by rw [show U+(k+1)+1 = (U+k+1)+1 by omega, Nat.pow_succ]
++  have jj : depthBudget U (k+1) ≤ 2*j := by
++    dsimp only [j,depthBudget]
++    rw [dbl, ←Nat.mul_assoc U B 2]
++    change 2*(k+1)+2*(U*B*2)+3 ≤ 2*(2*k+2*(U*B)+3)
++    omega
++  have stepBound := Nat.mul_le_mul (show depthBudget U (k+1)+5 ≤ 2*(j+5) by omega)
++    (Nat.le_refl (B*2))
++  have eqprod : 2*(j+5)*(B*2) = 4*((j+5)*B) := by
++    rw [show 4 = 2*2 by rfl]
++    ac_rfl
++  rw [eqprod] at stepBound
++  change max ((M+2+Q+3)/2+1+_) _ ≤ 4*max (k+1+(j+5)*B) (j+Q+3)
++  rw [kk]
++  change max (k+1+1+(depthBudget U (k+1)+5)*2^(U+(k+1)+1)) (depthBudget U (k+1)+Q+3) ≤ _
++  rw [dbl]
++  have lo := Nat.le_max_left (k+1+(j+5)*B) (j+Q+3)
++  have hi := Nat.le_max_right (k+1+(j+5)*B) (j+Q+3)
++  apply Nat.max_le.mpr
++  constructor
++  · apply Nat.le_trans _ (Nat.mul_le_mul_left 4 lo)
++    rw [Nat.mul_add 4 (k+1)]
++    exact Nat.add_le_add ((fun z : Nat => (show z+1+1 ≤ 4*(z+1) by omega)) k) stepBound
++  · apply Nat.le_trans _ (Nat.mul_le_mul_left 4 hi)
++    apply Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_right jj Q) 3)
++    exact (fun a b : Nat => (show 2*a+b+3 ≤ 4*(a+b+3) by omega)) j Q
++
++theorem deadline_geometric (p s : Nat) : deadline p (2*s) ≤ deadline p 0 * 4^s := by
++  induction s with
++  | zero => simp
++  | succ s ih =>
++    rw [Nat.mul_succ, Nat.pow_succ, ← Nat.mul_assoc]
++    have one := deadline_step p (2*s)
++    have mult := Nat.mul_le_mul_right 4 ih
++    omega
++
++/-- Uniform logarithmic deficit. For each positive p the term subtracted
++from log₂ a is constant across all eastern histories. -/
++theorem masked_margin_log {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b : Nat} (hp : 0<p)
++    (large : 2^((deadline p 0).log2+1) ≤ a)
++    (centre : Carpet.Window h 0 a b p)
++    (aux : ∀ t, a≤t → t+p<b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b + Nat.log2 a < 2*a + (deadline p 0).log2+2 := by
++  let C := (deadline p 0).log2+1
++  let s := (a.log2-C)/2
++  have apos : 0<a := Nat.lt_of_lt_of_le (Nat.two_pow_pos _) large
++  have csmall : C≤a.log2 := (Nat.le_log2 (Nat.ne_of_gt apos)).2 large
++  have fit : C+2*s ≤ a.log2 := by dsimp only [s]; omega
++  have pbound : deadline p 0 ≤ 2^C := Nat.le_of_lt (Nat.lt_log2_self)
++  have prod := Nat.mul_le_mul_right (4^s) pbound
++  have power : 2^C*4^s = 2^(C+2*s) := by
++    rw [Nat.pow_add 2 C (2*s), Nat.pow_mul 2 2 s]
++  rw [power] at prod
++  have scale := deadline_geometric p s
++  have expBound := Nat.pow_le_pow_right (by decide : 0<2) fit
++  have upto : 2^a.log2 ≤ a := (Nat.le_log2 (Nat.ne_of_gt apos)).1 (Nat.le_refl _)
++  have m := masked_window_at west seed (M:=2*s) hp (by omega) centre aux
++  dsimp only [s,C] at m csmall
++  omega
++
++end Ruliology.CellularAutomata.Rule30DrivenWindow.WindowLog
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWest.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWest.lean
+new file mode 100644
+index 0000000..0f6427e
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWest.lean
+@@ -0,0 +1,613 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30EffectiveCyclicStrips
++
++/-! Driven-west versions of the Rule30PrizeKit reset, pair-profile and strip arguments.
++Moving coordinate i corresponds to physical site i - t. All local updates used
++in the driven history have output at or west of the physical origin. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWest
++open Ruliology.CellularAutomata
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30EffectiveCyclicStrips (History Match Law leftEnd rightEnd)
++open Ruliology.CellularAutomata.Rule30LeftReset (EvPer EvWhite periodic_iter)
++open Ruliology.CellularAutomata.Rule30LeftUnbounded (Trunc zero win B Bpow pairCode pairCode_inj pairCode_lt
++  pigeonhole Bpow_zero win_trunc zero_trunc xor_cancel)
++
++structure West (x : History) : Prop where
++  step : ∀ (t : Nat) (i : Int), i ≤ (t : Int) + 1 →
++    x (t + 1) i = rule (x t (i - 2)) (x t (i - 1)) (x t i)
++  dark : ∀ t i, i < 0 → x t i = false
++  edge : ∀ t, x t 0 = true
++
++variable {x : History}
++abbrev diag (x : History) (j t : Nat) := x t (j : Int)
++local notation "D" => diag x
++
++theorem D_zero (h : West x) (t : Nat) : D 0 t = true := h.edge t
++
++theorem D_one (h : West x) (t : Nat) : D 1 (t + 1) = true := by
++  have eq := h.step t 1 (by omega)
++  simpa [diag, rule, h.dark t (-1) (by decide), h.edge] using eq
++
++theorem D_step (h : West x) (j t : Nat) (ht : j + 2 ≤ t) :
++    D (j+2) (t+1) = xor (D j t) (D (j+1) t || D (j+2) t) := by
++  have e := h.step t (↑(j + 2 : Nat)) (by omega)
++  simpa only [diag, rule, show ((j+2 : Nat) : Int)-2 = (j : Int) by omega,
++    show ((j+2 : Nat) : Int)-1 = ((j+1 : Nat) : Int) by omega] using e
++
++-- Shift the clock into the west before using the kit's unrestricted stream lemmas.
++theorem next (h : West x) {j L : Nat} (ha : EvPer (D j) L) (hb : EvPer (D (j+1)) L) :
++    EvPer (D (j+2)) L ∨ EvWhite (D (j+1)) := by
++  obtain ⟨a, ha⟩ := ha
++  obtain ⟨b, hb⟩ := hb
++  let s := max (j+2) (max a b)
++  have step (t : Nat) := D_step h j (s+t) (by dsimp [s]; omega)
++  have res := Rule30LeftReset.period_or_white (s := 0) (L := L)
++    (x := fun t => D (j+2) (s+t)) (a := fun t => D j (s+t)) (b := fun t => D (j+1) (s+t))
++    (fun t => by simpa [Nat.add_assoc] using step t)
++    (fun t _ => by simpa [Nat.add_assoc] using ha (s+t) (by dsimp [s]; omega))
++    (fun t _ => by simpa [Nat.add_assoc] using hb (s+t) (by dsimp [s]; omega))
++  rcases res with e | e
++  · left
++    refine ⟨s+L, fun t ht => ?_⟩
++    simpa [← Nat.add_assoc, show s + (t-s) = t by omega] using e (t-s) (by omega)
++  · right
++    exact ⟨s, fun t ht => by simpa [show s + (t-s) = t by omega] using e (t-s) (by omega)⟩
++
++theorem double (h : West x) {j L : Nat} (ha : EvPer (D j) L) (hb : EvWhite (D (j+1))) :
++    EvPer (D (j+2)) (2*L) := by
++  obtain ⟨a, ha⟩ := ha
++  obtain ⟨b, hb⟩ := hb
++  let s := max (j+2) (max a b)
++  have step (t : Nat) := D_step h j (s+t) (by dsimp [s]; omega)
++  have res := Rule30LeftReset.white_double (s := 0) (L := L)
++    (x := fun t => D (j+2) (s+t)) (a := fun t => D j (s+t)) (b := fun t => D (j+1) (s+t))
++    (fun t => by simpa [Nat.add_assoc] using step t)
++    (fun t _ => by simpa [Nat.add_assoc] using ha (s+t) (by dsimp [s]; omega))
++    (fun t _ => hb (s+t) (by dsimp [s]; omega))
++  refine ⟨s, fun t ht => ?_⟩
++  simpa [← Nat.add_assoc, show s + (t-s) = t by omega] using res (t-s) (by omega)
++
++open Classical in
++noncomputable def count (x : History) : Nat → Nat
++  | 0 => 0
++  | j+1 => count x j + (if EvWhite (diag x (j+1)) then 1 else 0)
++
++local notation "whiteCount" => count x
++theorem D_zero_evper (h : West x) (L : Nat) : EvPer (D 0) L :=
++  ⟨0, fun t _ => by rw [D_zero h, D_zero h]⟩
++
++theorem D_one_evper (h : West x) (L : Nat) : EvPer (D 1) L :=
++  ⟨1, fun t ht => by
++    obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
++    rw [show s + 1 + L = (s + L) + 1 by omega, D_one h, D_one h]⟩
++
++theorem D_evper_pow_whiteCount_pair (h : West x) :
++    ∀ j, EvPer (D j) (2 ^ whiteCount j) ∧ EvPer (D (j + 1)) (2 ^ whiteCount j) := by
++  intro j
++  induction j with
++  | zero => exact ⟨D_zero_evper h _, D_one_evper h _⟩
++  | succ j ih =>
++    obtain ⟨h1, h2⟩ := ih
++    by_cases hw : EvWhite (D (j + 1))
++    · have hc : whiteCount (j + 1) = whiteCount j + 1 := by
++        simp only [count, hw, ↓reduceIte]
++      rw [hc, Nat.pow_succ, Nat.mul_comm]
++      exact ⟨h2.two, double h h1 hw⟩
++    · have hc : whiteCount (j + 1) = whiteCount j := by
++        simp only [count, hw, ↓reduceIte, Nat.add_zero]
++      rw [hc]
++      rcases next h h1 h2 with h | h
++      · exact ⟨h2, h⟩
++      · exact absurd h hw
++
++theorem D_evper_pow_whiteCount (h : West x) (j : Nat) : EvPer (D j) (2 ^ whiteCount j) :=
++  (D_evper_pow_whiteCount_pair h j).1
++
++
++def signature (x : History) (Q S : Nat) : Nat → (Nat → Bool) × (Nat → Bool)
++  | 0 => (zero, zero)
++  | 1 => (zero, win (diag x 0) Q S)
++  | i + 2 => (win (diag x i) Q S, win (diag x (i + 1)) Q S)
++
++local notation "Sig" => signature x
++
++theorem Sig_trunc (Q S : Nat) : ∀ i, Trunc Q (Sig Q S i).1 ∧ Trunc Q (Sig Q S i).2
++  | 0 => ⟨zero_trunc Q, zero_trunc Q⟩
++  | 1 => ⟨zero_trunc Q, win_trunc _ Q S⟩
++  | _ + 2 => ⟨win_trunc _ Q S, win_trunc _ Q S⟩
++
++
++theorem B_Sig_succ (hw : West x) {m Q S : Nat} (hQ : 0 < Q) (hS : m + 2 ≤ S)
++    (hper : ∀ j, j ≤ m + 1 → ∀ t, S ≤ t → D j (t + Q) = D j t) :
++    ∀ i, i ≤ m + 1 → B Q (Sig Q S (i + 1)) = Sig Q S i := by
++  intro i hi
++  match i with
++  | 0 =>
++    show B Q (zero, win (D 0) Q S) = (zero, zero)
++    unfold B
++    rw [Prod.mk.injEq]
++    refine ⟨funext fun r => ?_, rfl⟩
++    simp only [win, zero, D_zero hw]
++    split
++    · split <;> simp [*]
++    · rfl
++  | 1 =>
++    show B Q (win (D 0) Q S, win (D 1) Q S) = (zero, win (D 0) Q S)
++    unfold B
++    rw [Prod.mk.injEq]
++    refine ⟨funext fun r => ?_, rfl⟩
++    simp only [win, zero, D_zero hw]
++    split
++    · rename_i hr
++      have h1 : ∀ x, D 1 (S + x) = true := by
++        intro x
++        obtain ⟨s, hs⟩ : ∃ s, S + x = s + 1 := ⟨S + x - 1, by omega⟩
++        rw [hs, D_one hw]
++      have h1' : D 1 S = true := by have := h1 0; simpa using this
++      split <;> simp [*]
++    · rfl
++  | i + 2 =>
++    show B Q (win (D (i + 1)) Q S, win (D (i + 2)) Q S) = (win (D i) Q S, win (D (i + 1)) Q S)
++    unfold B
++    rw [Prod.mk.injEq]
++    refine ⟨funext fun r => ?_, rfl⟩
++    simp only [win]
++    split
++    · rename_i hr
++      have hstep := D_step hw i (S + r) (by omega)
++      rw [show S + r + 1 = S + (r + 1) by omega] at hstep
++      try simp only [hr, ↓reduceIte]
++      split
++      · rename_i hr1
++        try simp only [hr1, ↓reduceIte]
++        rw [hstep, xor_cancel]
++      · rename_i hr1
++        try simp only [hQ, ↓reduceIte]
++        have hwrap : D (i + 2) (S + 0) = D (i + 2) (S + (r + 1)) := by
++          show D (i + 2) S = D (i + 2) (S + (r + 1))
++          rw [show S + (r + 1) = S + Q by omega, hper (i + 2) (by omega) S (Nat.le_refl S)]
++        first
++          | rw [hwrap, hstep, xor_cancel]
++          | (rw [Nat.add_zero] at hwrap; rw [hwrap, hstep, xor_cancel])
++    · rfl
++
++theorem Bpow_Sig (hw : West x) {m Q S : Nat} (hQ : 0 < Q) (hS : m + 2 ≤ S)
++    (hper : ∀ j, j ≤ m + 1 → ∀ t, S ≤ t → D j (t + Q) = D j t) :
++    ∀ k i, k ≤ i → i ≤ m + 2 → Bpow Q k (Sig Q S i) = Sig Q S (i - k) := by
++  intro k
++  induction k with
++  | zero => intro i _ _; simp [Bpow]
++  | succ k ih =>
++    intro i hk hi
++    simp only [Bpow]
++    rw [ih i (by omega) hi, show i - k = (i - (k + 1)) + 1 by omega,
++      B_Sig_succ hw hQ hS hper (i - (k + 1)) (by omega)]
++
++theorem Sig_inj (hw : West x) {m Q S : Nat} (hQ : 0 < Q) (hS : m + 2 ≤ S)
++    (hper : ∀ j, j ≤ m + 1 → ∀ t, S ≤ t → D j (t + Q) = D j t) :
++    ∀ a b, a < b → b ≤ m + 2 → Sig Q S a ≠ Sig Q S b := by
++  intro a b hab hb heq
++  have h1 : Sig Q S 0 = Sig Q S (b - a) := by
++    have e1 := Bpow_Sig hw hQ hS hper a a (Nat.le_refl _) (by omega)
++    have e2 := Bpow_Sig hw hQ hS hper a b (by omega) hb
++    rw [Nat.sub_self] at e1
++    rw [← e1, heq, e2]
++  have h2 : Sig Q S 1 = (zero, zero) := by
++    have e3 := Bpow_Sig hw hQ hS hper (b - a - 1) (b - a) (by omega) (by omega)
++    rw [show b - a - (b - a - 1) = 1 by omega] at e3
++    rw [← e3, ← h1]
++    exact Bpow_zero Q _
++  have := congrArg (fun p => p.2 0) h2
++  simp [signature, win, zero, hQ, D_zero hw] at this
++
++
++theorem left_profile_bound (hw : West x) {m Q S : Nat} (hQ : 0 < Q) (hS : m + 2 ≤ S)
++    (hper : ∀ j, j ≤ m + 1 → ∀ t, S ≤ t → D j (t + Q) = D j t) : m + 3 ≤ 2 ^ (2 * Q) := by
++  apply pigeonhole (2 ^ (2 * Q)) (m + 3) (fun i => pairCode Q (Sig Q S i))
++  · intro i _; exact pairCode_lt Q _
++  · intro i j hi hj hij
++    have hij' : Sig Q S i = Sig Q S j :=
++      pairCode_inj (Sig_trunc Q S i).1 (Sig_trunc Q S i).2 (Sig_trunc Q S j).1 (Sig_trunc Q S j).2
++        hij
++    rcases Nat.lt_trichotomy i j with h | h | h
++    · exact absurd hij' (Sig_inj hw hQ hS hper i j h (by omega))
++    · exact h
++    · exact absurd hij'.symm (Sig_inj hw hQ hS hper j i h (by omega))
++
++theorem common_threshold {Q : Nat} : ∀ m, (∀ j, j ≤ m → EvPer (D j) Q) →
++    ∃ S, 1 ≤ S ∧ ∀ j, j ≤ m → ∀ t, S ≤ t → D j (t + Q) = D j t := by
++  intro m
++  induction m with
++  | zero =>
++    intro h
++    obtain ⟨T, hT⟩ := h 0 (Nat.le_refl _)
++    refine ⟨T + 1, by omega, fun j hj t ht => ?_⟩
++    have : j = 0 := by omega
++    subst this
++    exact hT t (by omega)
++  | succ m ih =>
++    intro h
++    obtain ⟨S, hS1, hS⟩ := ih (fun j hj => h j (by omega))
++    obtain ⟨T, hT⟩ := h (m + 1) (Nat.le_refl _)
++    refine ⟨max S T, by omega, fun j hj t ht => ?_⟩
++    rcases Nat.lt_or_ge j (m + 1) with hlt | hge
++    · exact hS j (by omega) t (by omega)
++    · have : j = m + 1 := by omega
++      subst this
++      exact hT t (by omega)
++
++
++theorem D_common_period_bound (hw : West x) {m Q : Nat} (hQ : 0 < Q)
++    (h : ∀ j, j ≤ m + 1 → EvPer (D j) Q) : m + 3 ≤ 2 ^ (2 * Q) := by
++  obtain ⟨S, hS, hper⟩ := common_threshold (m + 1) h
++  exact left_profile_bound hw hQ (S := S+m+2) (by omega) (fun j hj t ht => hper j hj t (by omega))
++
++theorem D_period_unbounded (hw : West x) (Q : Nat) (hQ : 0 < Q) :
++    ∃ j, j ≤ 2 ^ (2 * Q) ∧ ¬ EvPer (D j) Q := by
++  by_cases h : ∃ j, j ≤ 2 ^ (2 * Q) ∧ ¬ EvPer (D j) Q
++  · exact h
++  · exfalso
++    have hall : ∀ j, j ≤ 2 ^ (2 * Q) → EvPer (D j) Q := fun j hj =>
++      Classical.byContradiction fun hj' => h ⟨j, hj, hj'⟩
++    have hpos : 0 < 2 ^ (2 * Q) := Nat.two_pow_pos _
++    have := D_common_period_bound hw hQ (m := 2 ^ (2 * Q) - 1) (fun j hj => hall j (by omega))
++    omega
++
++
++
++
++-- At a settled white diagonal, the two input streams agree on their common tail.
++theorem equal_before_white (h : West x) {j T : Nat} (w : ∀ t, T ≤ t → D (j+2) t = false)
++    (t : Nat) (ht : T ≤ t) (hj : j+2 ≤ t) : D j t = D (j+1) t := by
++  have e := D_step h j t hj
++  rw [w t ht, w (t+1) (by omega)] at e
++  revert e
++  cases D j t <;> cases D (j+1) t <;> decide
++
++theorem no_two_white (h : West x) : ∀ j, ¬(EvWhite (D j) ∧ EvWhite (D (j+1))) := by
++  intro j
++  induction j with
++  | zero =>
++    rintro ⟨⟨T, ht⟩, _⟩
++    have e := ht T (by omega)
++    rw [D_zero h] at e
++    contradiction
++  | succ j ih =>
++    rintro ⟨w, ⟨T, hT⟩⟩
++    apply ih
++    refine ⟨?_, w⟩
++    obtain ⟨U,hU⟩ := w
++    exact ⟨max (j+2) (max T U), fun t ht => (equal_before_white h hT t (by omega) (by omega)).trans
++      (hU t (by omega))⟩
++
++theorem black_after_white (h : West x) {j : Nat} (w : EvWhite (D j)) :
++    ∃ T, ∀ t, T ≤ t → D (j+2) t = true := by
++  obtain ⟨U, hU⟩ := w
++  let V := max U (j+2)
++  have hit : ∃ t, V ≤ t ∧ D (j+1) t = true := by
++    apply Classical.byContradiction
++    intro no
++    apply no_two_white h j
++    refine ⟨⟨U,hU⟩, V, fun t ht => ?_⟩
++    cases eq : D (j+1) t
++    · rfl
++    · exact False.elim (no ⟨t,ht,eq⟩)
++  obtain ⟨t,ht,black⟩ := hit
++  have step (a : Nat) (ha : V ≤ a) : D (j+2) (a+1) = (D (j+1) a || D (j+2) a) := by
++    rw [D_step h j a (by dsimp [V] at *; omega), hU a (by dsimp [V] at *; omega), Bool.false_xor]
++  refine ⟨t+1, fun a ha => ?_⟩
++  obtain ⟨n,rfl⟩ : ∃ n, a = t+1+n := ⟨a-(t+1),by omega⟩
++  induction n with
++  | zero => rw [Nat.add_zero, step t ht, black]; rfl
++  | succ n ih =>
++    rw [show t+1+(n+1) = (t+1+n)+1 by omega, step _ (by omega), ih (by omega), Bool.or_true]
++
++theorem count_unbounded (h : West x) (N : Nat) :
++    ∃ j, j ≤ 2 ^ (2 * 2 ^ N) ∧ N < whiteCount j := by
++  obtain ⟨j, bound, hj⟩ := D_period_unbounded h (2 ^ N) (Nat.two_pow_pos _)
++  refine ⟨j, bound, Classical.byContradiction fun hc => hj ?_⟩
++  exact Rule30LeftUnbounded.EvPer.of_dvd (D_evper_pow_whiteCount h j) (Nat.pow_dvd_pow 2 (by omega))
++
++theorem count_le : ∀ j, whiteCount j ≤ j
++  | 0 => by simp [count]
++  | j+1 => by
++    have := count_le j
++    simp only [count]
++    split <;> omega
++
++-- A white diagonal of explicitly bounded depth past any prescribed depth.
++theorem white_past (h : West x) (m : Nat) :
++    ∃ j, m < j ∧ j ≤ 2 ^ (2 * 2 ^ m) ∧ EvWhite (D j) := by
++  obtain ⟨z,bound,big⟩ := count_unbounded h m
++  have ex : ∃ i, m < whiteCount i := ⟨z,big⟩
++  obtain ⟨i,hi,least⟩ := Rule30FrontLaw.exists_least ex
++  have hle : i ≤ z := by
++    apply Classical.byContradiction
++    intro e
++    exact least z (by omega) big
++  refine ⟨i, by have := count_le (x:=x) i; omega, by omega, ?_⟩
++  cases i with
++  | zero => simp [count] at hi
++  | succ i =>
++    have prev := least i (by omega)
++    apply Classical.byContradiction
++    intro nw
++    simp [count, nw] at hi
++    contradiction
++
++
++open Ruliology.CellularAutomata.Rule30WhiteSpacing (EvBlack not_white_black)
++
++theorem white_index_ge_two (h : West x) {j : Nat} (w : EvWhite (D j)) : 2 ≤ j := by
++  obtain ⟨T,hT⟩ := w
++  match j with
++  | 0 => have := hT T (by omega); rw [D_zero h] at this; contradiction
++  | 1 => have := hT (T+1) (by omega); rw [D_one h] at this; contradiction
++  | j+2 => omega
++
++theorem white_before_black (h : West x) {j : Nat} (hb : EvBlack (D (j+2))) : EvWhite (D j) := by
++  obtain ⟨T, hT⟩ := hb
++  refine ⟨max T (j+2), fun t ht => ?_⟩
++  have hs := D_step h j t (by omega)
++  rw [hT t (by omega), hT (t+1) (by omega)] at hs
++  cases eq : D j t <;> simp [eq] at hs ⊢
++
++theorem no_black_pair (hwst : West x) (j : Nat) : ¬ (EvBlack (D (j + 2)) ∧ EvBlack (D (j + 3))) := by
++  rintro ⟨h1, h2⟩
++  exact no_two_white hwst j ⟨white_before_black hwst h1, white_before_black hwst (j := j + 1) h2⟩
++
++theorem no_white_gap_two (hwst : West x) (j : Nat) : ¬ (EvWhite (D j) ∧ EvWhite (D (j + 2))) := by
++  rintro ⟨h1, h2⟩
++  exact not_white_black h2 (black_after_white hwst h1)
++
++theorem no_white_gap_three (hwst : West x) (j : Nat) : ¬ (EvWhite (D j) ∧ EvWhite (D (j + 3))) := by
++  rintro ⟨hw, ⟨T, hT⟩⟩
++  have hj := white_index_ge_two hwst hw
++  obtain ⟨S, hS⟩ := black_after_white hwst hw
++  have hb : EvBlack (D (j + 1)) := by
++    refine ⟨max (j+4) (max T S), fun t ht => ?_⟩
++    rw [equal_before_white hwst (j := j+1) hT t (by omega) (by omega)]
++    exact hS t (by omega)
++  have hn := no_black_pair hwst (j - 1)
++  have he1 : j - 1 + 2 = j + 1 := by omega
++  have he2 : j - 1 + 3 = j + 2 := by omega
++  rw [he1, he2] at hn
++  exact hn ⟨hb, ⟨S, hS⟩⟩
++
++theorem no_white_gap_four (hwst : West x) (j : Nat) : ¬ (EvWhite (D j) ∧ EvWhite (D (j + 4))) := by
++  rintro ⟨hw, ⟨T, hT⟩⟩
++  obtain ⟨S, hS⟩ := black_after_white hwst hw
++  have hb : EvBlack (D (j + 3)) := by
++    refine ⟨max (j+4) (max T S), fun t ht => ?_⟩
++    rw [← equal_before_white hwst (j := j+2) hT t (by omega) (by omega)]
++    exact hS t (by omega)
++  exact no_black_pair hwst j ⟨⟨S, hS⟩, hb⟩
++
++theorem white_spacing (hwst : West x) {i j : Nat} (hi : EvWhite (D i)) (hj : EvWhite (D j)) (hij : i < j) :
++    i + 5 ≤ j := by
++  by_cases h : i + 5 ≤ j
++  · exact h
++  exfalso
++  have hcases : j = i + 1 ∨ j = i + 2 ∨ j = i + 3 ∨ j = i + 4 := by omega
++  rcases hcases with rfl | rfl | rfl | rfl
++  · exact no_two_white hwst i ⟨hi, hj⟩
++  · exact no_white_gap_two hwst i ⟨hi, hj⟩
++  · exact no_white_gap_three hwst i ⟨hi, hj⟩
++  · exact no_white_gap_four hwst i ⟨hi, hj⟩
++
++
++
++theorem count_mono {i j : Nat} (hij : i ≤ j) : whiteCount i ≤ whiteCount j := by
++  induction j with
++  | zero =>
++    obtain rfl : i = 0 := by omega
++    exact Nat.le_refl _
++  | succ j ih =>
++    by_cases eq : i = j+1
++    · exact eq ▸ Nat.le_refl _
++    · have := ih (by omega)
++      simp only [count]
++      split <;> omega
++
++def reach (n : Nat) : Nat := 2 ^ (2 * 2 ^ n)
++
++theorem exists_rank (h : West x) (n : Nat) :
++    ∃ j, n+1 ≤ whiteCount j ∧ ∀ i < j, ¬n+1 ≤ whiteCount i := by
++  obtain ⟨j,_,hj⟩ := count_unbounded h n
++  exact Rule30FrontLaw.exists_least ⟨j,hj⟩
++
++/-- The n-th eventually white diagonal, counted from zero. -/
++noncomputable def wall (h : West x) (n : Nat) := Classical.choose (exists_rank h n)
++
++private theorem first (h : West x) (n : Nat) :
++    n+1 ≤ whiteCount (wall h n) ∧ ∀ i < wall h n, ¬n+1 ≤ whiteCount i :=
++  Classical.choose_spec (exists_rank h n)
++
++theorem exact_rank (hw : West x) (n : Nat) : EvWhite (D (wall hw n)) ∧ whiteCount (wall hw n) = n + 1 := by
++  have h := first hw n
++  generalize e : wall hw n = j at *
++  cases j with
++  | zero => simp [count] at h
++  | succ j =>
++    have prev := h.2 j (by omega)
++    by_cases white : EvWhite (D (j + 1))
++    · have hi := h.1
++      rw [count, ite_eq_left white] at hi
++      exact ⟨white, by rw [count, ite_eq_left white]; omega⟩
++    · have hi := h.1
++      rw [count, ite_eq_right white] at hi
++      omega
++
++/-- Consecutive eventually white left diagonals are separated by at least five indices. -/
++theorem separated (hw : West x) (n : Nat) : wall hw n + 5 ≤ wall hw (n + 1) := by
++  have a := exact_rank hw n
++  have b := exact_rank (hw : West x) (n + 1)
++  apply white_spacing hw a.1 b.1
++  apply Classical.byContradiction
++  intro h
++  have order := count_mono (x:=x) (by omega : wall hw (n + 1) ≤ wall hw n)
++  omega
++
++
++
++theorem walls_before (h : West x) (n N : Nat) (hn : n ≤ N) : wall h n ≤ reach N := by
++  obtain ⟨j,bound,big⟩ := count_unbounded h N
++  apply Classical.byContradiction
++  intro outside
++  have hd : j ≤ reach N := bound
++  exact (first h n).2 j (by omega) (by omega)
++
++theorem wall_white (h : West x) (n : Nat) : EvWhite (D (wall h n)) := (exact_rank h n).1
++theorem wall_lower (h : West x) : ∀ n, 5*n ≤ wall h n
++  | 0 => by omega
++  | n+1 => by have := wall_lower h n; have := separated h n; omega
++
++theorem settled_by (h : West x) : ∀ N, ∃ T, ∀ n, n ≤ N → ∀ t, T ≤ t →
++    D (wall h n) t = false ∧ D (wall h n+2) t = true := by
++  intro N
++  induction N with
++  | zero =>
++    obtain ⟨a,ha⟩ := wall_white h 0
++    obtain ⟨b,hb⟩ := black_after_white h (wall_white h 0)
++    refine ⟨max a b, fun n hn t ht => ?_⟩
++    obtain rfl : n = 0 := by omega
++    exact ⟨ha t (by omega), hb t (by omega)⟩
++  | succ n ih =>
++    obtain ⟨a,ha⟩ := ih
++    obtain ⟨b,hb⟩ := wall_white h (n+1)
++    obtain ⟨c,hc⟩ := black_after_white h (wall_white h (n+1))
++    refine ⟨max a (max b c), fun i hi t ht => ?_⟩
++    rcases Nat.lt_or_ge i (n+1) with lt | ge
++    · exact ha i (by omega) t (by omega)
++    · obtain rfl : i = n+1 := by omega
++      exact ⟨hb t (by omega),hc t (by omega)⟩
++
++theorem copy_forward (x y : History) (vx : West x) (vy : Law y) (A n : Nat) (l r : Int)
++    (west : r ≤ (A : Int)) (initial : Match l r (x A) (y A)) : Match (l + 2 * n) r (x (A + n)) (y (A + n)) := by
++  induction n with
++  | zero => simpa using initial
++  | succ n ih =>
++    intro i lo hi
++    rw [Nat.add_succ, vx.step _ _ (by omega), vy, ih (i - 2) (by omega) (by omega), ih (i - 1) (by omega) (by omega),
++      ih i (by omega) hi]
++
++/-- One aligned white/black pair restores ancestor agreement two sites farther west. -/
++theorem restore (x y : History) (vx : West x) (vy : Law y) (a : Nat) (l r J : Int)
++    (west : r ≤ (a : Int)+1) (obs : Match l r (x (a + 1)) (y (a + 1))) (room : l ≤ J ∧ J + 3 ≤ r)
++    (white : x a J = y a J) (bx : x a (J + 2) = true) (byy : y a (J + 2) = true) :
++    Match (l - 2) J (x a) (y a) := by
++  have recover (i : Int) (lo : l ≤ i + 2) (hi : i + 2 ≤ r)
++      (b : x a (i + 1) = y a (i + 1)) (c : x a (i + 2) = y a (i + 2)) : x a i = y a i := by
++    have step := obs (i + 2) lo hi
++    rw [vx.step a _ (by omega), vy a _] at step
++    simp only [show i + 2 - 2 = i by omega, show i + 2 - 1 = i + 1 by omega, rule, b, c] at step
++    exact Bool.xor_left_inj.mp step
++  have neighbor : x a (J + 1) = y a (J + 1) := by
++    have step := obs (J + 3) (by omega) room.2
++    rw [vx.step a _ (by omega), vy a _] at step
++    simpa only [show J + 3 - 2 = J + 1 by omega, show J + 3 - 1 = J + 2 by omega, rule, bx, byy,
++      Bool.true_or, Bool.xor_true, Bool.not_inj_iff] using step
++  have readBack (n : Nat) (hz : l - 2 ≤ J - n) :
++      x a (J - n) = y a (J - n) ∧ x a (J - n + 1) = y a (J - n + 1) := by
++    induction n with
++    | zero => simpa using And.intro white neighbor
++    | succ n ih =>
++      have ⟨b, c⟩ := ih (by omega)
++      have e1 : J - (n + 1 : Nat) + 1 = J - n := by omega
++      have e2 : J - (n + 1 : Nat) + 2 = J - n + 1 := by omega
++      exact ⟨recover _ (by omega) (by omega) (by rwa [e1]) (by rwa [e2]), by rwa [e1]⟩
++  intro i low high
++  have atI : J - ((J - i).toNat : Int) = i := by omega
++  simpa only [atI] using (readBack (J - i).toNat (by omega)).1
++
++
++theorem excludes (hw : West x) (y : History) (law : Law y) (q P : Nat) (space : 0 < q) (time : 0 < P)
++    (sp : ∀ a i, y a (i + q) = y a i) (tm : ∀ a i, y (a + P) i = y a i) (f : Nat → Nat)
++    (k A : Nat) (old : k ≤ A)
++    (inside : ∀ i < k, f i + 3 ≤ A-k)
++    (place : ∀ i < k, leftEnd q (i + 1) + 2 * (P - 1 : Nat) ≤ (f i : Int))
++    (separated : ∀ i, i + 1 < k → f i + 3 ≤ f (i + 1))
++    (stable : ∀ i < k, ∀ t ≥ A - k, D (f i) t = false ∧ D (f i + 2) t = true) :
++    ¬Match (leftEnd q k) (rightEnd f k) (x A) (y A) := by
++  induction k generalizing A with
++  | zero =>
++    intro obs
++    have at0 := obs 0 (by simp [leftEnd]) (by simp [rightEnd])
++    have before := obs (-(q : Int)) (by simp [leftEnd]) (by simp [rightEnd])
++    have dark := hw.dark A (-(q : Int)) (by omega)
++    have lit := hw.edge A
++    have opposite := sp A (-(q : Int))
++    rw [show -(q : Int) + q = 0 by omega, ← at0, ← before, dark, lit] at opposite
++    contradiction
++  | succ k ih =>
++    intro obs
++    let J := f k
++    let a := A - 1
++    have age : a + 1 = A := by dsimp [a]; omega
++    have lower := place k (by omega)
++    change Match (leftEnd q (k + 1)) (↑(f k + 3)) (x A) (y A) at obs
++    have room := inside k (by omega)
++    have copied := copy_forward x y hw law A (P - 1) _ _ (by omega) obs
++    have real (t : Nat) (ht : A - (k + 1) ≤ t) :
++        x t (J : Int) = false ∧ x t ((J : Int) + 2) = true := by
++      simpa [J, diag] using stable k (by omega) t ht
++    have prior := real a (by dsimp [a]; omega)
++    have future := real (A + (P - 1)) (by omega)
++    have earlier (i : Int) : y (A + (P - 1)) i = y a i := by
++      rw [show A + (P - 1) = a + P by omega, tm]
++    have atWhite := copied (J : Int) (by dsimp [J]; omega) (by dsimp [J]; omega)
++    have atBlack := copied ((J : Int) + 2) (by dsimp [J]; omega) (by dsimp [J]; omega)
++    rw [earlier, future.1] at atWhite
++    rw [earlier, future.2] at atBlack
++    have restored := restore x y hw law a (leftEnd q (k + 1)) (↑(f k + 3)) J
++      (by dsimp [a]; omega) (by simpa only [age] using obs) (by dsimp [J]; omega)
++      (prior.1.trans atWhite) prior.2 atBlack.symm
++    apply ih a (by omega) (fun i hi => by have := inside i (by omega); dsimp [a]; omega) (fun i hi => place i (by omega)) (fun i hi => separated i (by omega))
++      (fun i hi t ht => stable i (by omega) t (by dsimp [a] at ht; omega))
++    intro i low high
++    apply restored i (by unfold leftEnd at *; omega)
++    cases k with
++    | zero => dsimp [rightEnd] at high; dsimp [J]; omega
++    | succ k =>
++      have rel := separated k (by omega)
++      dsimp [rightEnd] at high; dsimp [J]; omega
++
++
++theorem no_cyclic_strip (hw : West x) (q P k : Nat) (qp : 0 < q) (pp : 0 < P) :
++    ∃ R age : Nat, ∀ A, age ≤ A → ∀ y : History, Law y →
++    (∀ t i, y t (i + q) = y t i) → (∀ t i, y (t + P) i = y t i) →
++    ¬ Match (leftEnd q k) (R : Int) (x A) (y A) := by
++  let f := fun i => wall hw (P+i)
++  obtain ⟨T,hT⟩ := settled_by hw (P+k)
++  have mono : ∀ i j, i ≤ j → wall hw i ≤ wall hw j := by
++    intro i j hij
++    induction j with
++    | zero =>
++      obtain rfl : i = 0 := by omega
++      exact Nat.le_refl _
++    | succ j ih =>
++      by_cases eq : i=j+1
++      · exact eq ▸ Nat.le_refl _
++      · have := ih (by omega)
++        have := separated hw j
++        omega
++  refine ⟨rightEnd f k, k + T + wall hw (P+k) + 3, ?_⟩
++  intro A old y law sp tm
++  apply excludes hw y law q P qp pp sp tm f k A (by omega)
++  · intro i hi
++    have := mono (P+i) (P+k) (by omega)
++    dsimp [f]; omega
++  · intro i hi
++    have := wall_lower hw (P+i)
++    dsimp [leftEnd,f]; omega
++  · intro i hi
++    have := separated hw (P+i)
++    dsimp [f]; rw [←Nat.add_assoc]; omega
++  · intro i hi t ht
++    exact hT (P+i) (by omega) t (by omega)
++
++end Ruliology.CellularAutomata.Rule30DrivenWest
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWestControl.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWestControl.lean
+new file mode 100644
+index 0000000..234a101
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWestControl.lean
+@@ -0,0 +1,83 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenWest
++
++/-! Positive and negative controls for driven-west transfer. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWest.Control
++open Ruliology.CellularAutomata
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30EffectiveCyclicStrips (History)
++
++theorem freeWest : West Rule30EffectiveCyclicStrips.edge where
++  step t i _ := Rule30EffectiveCyclicStrips.genuine_law t i
++  dark t i hi := by
++    apply Rule30Jen.cell_eq_false_of_lt
++    omega
++  edge t := by simpa [Rule30EffectiveCyclicStrips.edge] using Rule30Jen.cell_left_edge t
++
++theorem free_count : ∀ j, count Rule30EffectiveCyclicStrips.edge j = Rule30LeftReset.whiteCount j
++  | 0 => rfl
++  | j+1 => by
++    simp only [count, Rule30LeftReset.whiteCount, free_count j]
++    rfl
++
++theorem free_wall (n : Nat) : wall freeWest n = Rule30EffectiveCyclicStrips.wall n := by
++  have us := Classical.choose_spec (exists_rank freeWest n)
++  have kit := Classical.choose_spec (Rule30EffectiveCyclicStrips.exists_rank n)
++  change n+1 ≤ count _ (wall freeWest n) ∧ ∀ i < wall freeWest n, ¬ n+1 ≤ count _ i at us
++  change n+1 ≤ Rule30LeftReset.whiteCount (Rule30EffectiveCyclicStrips.wall n) ∧
++    ∀ i < Rule30EffectiveCyclicStrips.wall n, ¬ n+1 ≤ Rule30LeftReset.whiteCount i at kit
++  simp only [free_count] at us
++  rcases Nat.lt_trichotomy (wall freeWest n) (Rule30EffectiveCyclicStrips.wall n) with lt | eq | gt
++  · exact (kit.2 _ lt us.1).elim
++  · exact eq
++  · exact (us.2 _ gt kit.1).elim
++
++/-- Rule 30 west and at zero, reflected Rule 30 (Rule 86) east. -/
++def mirror : History
++  | 0, i => decide (i=0)
++  | t+1, i =>
++    if i ≤ 0 then rule (mirror t (i-1)) (mirror t i) (mirror t (i+1))
++    else rule (mirror t (i+1)) (mirror t i) (mirror t (i-1))
++
++theorem mirror_west (t : Nat) (i : Int) (hi : i ≤ 0) :
++    mirror (t+1) i = rule (mirror t (i-1)) (mirror t i) (mirror t (i+1)) := by
++  simp [mirror,hi]
++
++theorem mirror_symmetric (t : Nat) : ∀ i : Int, mirror t (-i) = mirror t i := by
++  induction t with
++  | zero => intro i; simp [mirror]
++  | succ t ih =>
++    intro i
++    by_cases hz : i = 0
++    · simp [hz]
++    · simp only [mirror]
++      rw [show -i-1 = -(i+1) by omega, show -i+1 = -(i-1) by omega,
++        ih (i+1), ih (i-1), ih i]
++      by_cases h : i ≤ 0
++      · simp [h, show ¬ -i ≤ 0 by omega]
++      · simp [h, show -i ≤ 0 by omega]
++
++/-- The centre is white at tick 2 and stays white forever. -/
++theorem mirror_white_from_two : ∀ n, mirror (2+n) 0 = false
++  | 0 => by decide
++  | n+1 => by
++    have step := mirror_west (2+n) 0 (by decide)
++    simp only [Int.zero_sub, Int.zero_add, mirror_white_from_two n, rule,
++      Bool.false_or, mirror_symmetric (2+n) 1, Bool.xor_self] at step
++    exact step
++
++/-- The white-run margin for the genuine singleton in Rule30SettledBarrier
++cannot be transferred to a west with unrestricted eastern dynamics. -/
++theorem mirror_defeats_white_margin :
++    ¬ ∃ A, ∀ a, A ≤ a → ∀ L,
++      (∀ i, i < L → mirror (a+i) 0 = false) → L ≤ a := by
++  rintro ⟨A,h⟩
++  obtain bad := h (2+A) (by omega) (3+A) (fun i _ => by
++    simpa [Nat.add_assoc] using mirror_white_from_two (A+i))
++  omega
++
++end Ruliology.CellularAutomata.Rule30DrivenWest.Control
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWireRate.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWireRate.lean
+new file mode 100644
+index 0000000..1c6fbff
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWireRate.lean
+@@ -0,0 +1,290 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30ReusableWire
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenWallRate
++
++/-! Driven-west use of Dusty Galindo's reusable-step theorem (`Rule30ReusableWire`, R30-20261206-b5fe6a).
++The strengthened rate formalizes the wall/clock dichotomy with explicit
++uniform ages. The six-spacing argument follows the kit's Rule30WhiteSpacing. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWindow.WireLog
++open Ruliology.CellularAutomata Rule30EffectiveCyclicStrips
++open Ruliology.CellularAutomata.Rule30DrivenWest (diag wall)
++variable {x y : History}
++
++private theorem six_spacing_seed (hw : Rule30DrivenWest.West x) {j : Nat}
++    (white : Rule30LeftReset.EvWhite (diag x j)) (next : Rule30LeftReset.EvWhite (diag x (j+5))) :
++    j=2 := by
++  have hj := Rule30DrivenWest.white_index_ge_two hw white
++  obtain ⟨B,hB⟩ := Rule30DrivenWest.black_after_white hw white
++  obtain ⟨U,hU⟩ := next
++  let s := max (j+8) (max B U)
++  have eq (t : Nat) (ht : s ≤ t) : diag x (j+1) t = diag x (j+3) t := by
++    have old : max (j+8) (max B U) ≤ t := ht
++    have e3 := Rule30DrivenWest.D_step hw (j+1) t (by omega)
++    have e4 := Rule30DrivenWest.D_step hw (j+2) t (by omega)
++    have e0 := Rule30DrivenWest.equal_before_white hw (j:=j+3) hU t (by omega) (by omega)
++    have e1 := Rule30DrivenWest.equal_before_white hw (j:=j+3) hU (t+1) (by omega) (by omega)
++    rw [hB t (by omega)] at e3 e4
++    rw [←e0,←e1] at e4
++    cases a : diag x (j+1) t <;> cases b : diag x (j+3) t <;> simp_all
++  have flip (t : Nat) (ht : s ≤ t) : diag x (j+1) (t+1) = !(diag x (j+1) t) := by
++    have old : max (j+8) (max B U) ≤ t := ht
++    have e := Rule30DrivenWest.D_step hw (j+1) t (by omega)
++    rw [hB t (by omega),←eq (t+1) (by omega)] at e
++    cases bit : diag x (j+1) t <;> simp_all
++  by_cases small : j=2
++  · exact small
++  obtain ⟨k,rfl⟩ : ∃ k, j=k+3 := ⟨j-3,by omega⟩
++  obtain ⟨T,hT⟩ := white
++  have earlier : Rule30WhiteSpacing.EvBlack (diag x (k+2)) := by
++    refine ⟨max T s, fun t ht => ?_⟩
++    have valid : max (k+3+8) (max B U) ≤ t := Nat.le_trans (Nat.le_max_right T s) ht
++    have e := Rule30DrivenWest.D_step hw (k+2) t (by omega)
++    rw [hT t (by omega), flip t (by omega)] at e
++    cases a : diag x (k+2) t <;> cases b : diag x (k+4) t <;> simp_all
++  exact False.elim (Rule30DrivenWest.no_white_gap_three hw k ⟨Rule30DrivenWest.white_before_black hw earlier, ⟨T,hT⟩⟩)
++
++private theorem wall_lower (hx : Rule30DrivenWest.West x) (n : Nat) : 6*n ≤ wall hx n+1 := by
++  induction n with
++  | zero => omega
++  | succ n ih =>
++    have sep := Rule30DrivenWest.separated hx n
++    by_cases hz : n=0
++    · omega
++    have lower := Rule30DrivenWest.wall_lower hx n
++    by_cases eq : wall hx (n+1) = wall hx n+5
++    · have w := Rule30DrivenWest.wall_white hx (n+1)
++      rw [eq] at w
++      have exceptional := six_spacing_seed hx (Rule30DrivenWest.wall_white hx n) w
++      omega
++    · omega
++
++private def evolve (u : Int → Bool) : History
++  | 0 => u
++  | n+1 => fun i => Rule30Jen.rule (evolve u n (i-2)) (evolve u n (i-1)) (evolve u n i)
++
++/-- Up to the western clipping line at the initial age, every future step
++agrees with the unrestricted continuation of that row: moving updates read
++only to their west. -/
++private theorem continuation (hx : Rule30DrivenWest.West x) (t m : Nat) (i : Int) (hi : i≤(t:Int)+1) :
++    evolve (x t) m i = x (t+m) i := by
++  induction m generalizing i with
++  | zero => simp [evolve]
++  | succ m ih =>
++    change Rule30Jen.rule _ _ _ = x (t+m+1) i
++    rw [hx.step _ _ (by omega), ih _ (by omega), ih _ (by omega), ih _ hi]
++
++/-- A permanently black moving wire in the clipped physical west suffices
++for Galindo's backwards iteration. -/
++private theorem driven_wire (hx : Rule30DrivenWest.West x) (hy : Law y) {q P : Nat}
++    (hq : 0<q) (hP : 0<P) (sp : ∀ t i, y t (i+q)=y t i) (tm : ∀ t i, y (t+P) i=y t i)
++    (t n : Nat) (j : Nat) {K H : Int} (black : ∀ u≥t, x u ((j:Int)+2)=true)
++    (near : K+2*(P:Int) ≤ j) (far : j+3+4*(q:Int)*n ≤ H)
++    (clip : H ≤ (t:Int)) (out : Match K H (x (t+n)) (y (t+n))) : 2*(n:Int)-q < K := by
++  let X := evolve (x t)
++  let Z := fun (m : Nat) => y (t+m)
++  have sx (m : Nat) : Rule30ReusableWire.Step (X m) (X (m+1)) := by
++    intro i
++    simp only [X,evolve,show i+2-2=i by omega,show i+2-1=i+1 by omega]
++  have sy (m : Nat) : Rule30ReusableWire.Step (Z m) (Z (m+1)) := by
++    intro i
++    simp only [Z,Nat.add_succ,hy (t+m) (i+2),show i+2-2=i by omega,show i+2-1=i+1 by omega]
++  have out' : Rule30ReusableWire.Agree (X n) (Z n) K H :=
++    fun i lo hi => (continuation hx t n i (by omega)).trans (out i lo hi)
++  have nonneg := Int.mul_nonneg (show 0 ≤ 4*(q:Int) by omega) (show 0 ≤ (n:Int) by omega)
++  have cone (k : Nat) := Rule30DrivenWest.copy_forward x y hx hy (t+n) k K H
++    (by omega) out
++  have common (m : Nat) (hm : m<n) : X m ((j:Int)+2)=true ∧ Z m ((j:Int)+2)=true := by
++    refine ⟨(continuation hx t m _ (by omega)).trans (black _ (by omega)),?_⟩
++    let k := (m+P-n%P)%P
++    have hk : k<P := Nat.mod_lt _ hP
++    have modEq : (n+k)%P=m%P := by
++      dsimp [k]
++      rw [Nat.add_mod_mod, Nat.add_mod, Nat.add_mod_mod, show n%P+(m+P-n%P)=m+P by have := Nat.mod_lt n hP; omega]
++      simp
++    have phase (v : Nat) : Z v ((j:Int)+2) = Z (v%P) ((j:Int)+2) := by
++      have h := Rule30LeftReset.periodic_iter (f:=fun a=>Z a ((j:Int)+2)) (s:=0) (L:=P)
++        (fun a _ => by simpa [Z,Nat.add_assoc] using tm (t+a) ((j:Int)+2)) (v/P) (v%P) (by omega)
++      rwa [Nat.mul_comm (v/P) P, Nat.mod_add_div] at h
++    have e := cone k ((j:Int)+2) (by omega) (by omega)
++    rw [phase m,←modEq,←phase (n+k)]
++    simpa [Z,Nat.add_assoc] using e.symm.trans (black (t+n+k) (by omega))
++  have backwards := Rule30ReusableWire.iterate_one_anchor sx sy hq (fun m => sp (t+m))
++    (A:=K-2*n) (B:=H-4*(q:Int)*n) (j:=(j:Int)) n (by omega) (by omega) common
++    (by simpa using out')
++  apply Classical.byContradiction
++  intro bad
++  have a := backwards (-(q:Int)) (by omega) (by omega)
++  have b := backwards 0 (by omega) (by omega)
++  change x t (-(q:Int)) = y (t+0) (-(q:Int)) at a
++  change x t 0 = y (t+0) 0 at b
++  rw [hx.dark t _ (by omega)] at a
++  rw [hx.edge] at b
++  have e := sp (t+0) (-(q:Int))
++  rw [show -(q:Int)+q=0 by omega,←a,←b] at e
++  contradiction
++
++def budget (Q U s : Nat) : Nat :=
++  let k := 3*s+Q+2
++  let N := s+U+Q+2
++  let B := 2^(N+1)
++  let j := 2*k+2*(U*B)+3
++  let H := j+4+4*Q*k
++  max (k+H+Q+3) (k+1+(j+4)*B)
++
++/-- At the explicitly bounded age a margin of 6s is forced. -/
++theorem window_at {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b s : Nat}
++    (hp : 0<p) (old : budget (2^(2*p)) (p*2^(2*p)) s ≤ a)
++    (east : Carpet.Window h 1 a b p) (centre : Carpet.Window h 0 a b p) :
++    b+6*s<2*a := by
++  let Q := 2^(2*p)
++  let U := p*Q
++  let k := 3*s+Q+2
++  let N := s+U+Q+2
++  let B := 2^(N+1)
++  let j := 2*k+2*(U*B)+3
++  let H := j+4+4*Q*k
++  change max (k+H+Q+3) (k+1+(j+4)*B) ≤ a at old
++  apply Classical.byContradiction
++  intro near
++  obtain ⟨q,hq,size,y,hy,sp,tm,agree⟩ := Carpet.periodic_carpet west hp east centre
++  change q≤Q at size
++  have leP : p*q ≤ U := Nat.mul_le_mul_left p size
++  let x := moving h
++  have hx : Rule30DrivenWest.West x := movingWest west seed
++  have obs : Match (leftEnd q k) (H:Nat) (x a) (y a) := by
++    intro i lo hi
++    apply agree i
++    · unfold leftEnd at lo
++      dsimp only [k] at lo; omega
++    · change i ≤ (a:Int)+1-(Q:Nat)
++      omega
++  have bpos : 0<B := Nat.two_pow_pos _
++  let w := wall hx N
++  by_cases found : w≤j+1
++  · have low := wall_lower hx N
++    have head : leftEnd q k+2*(p*q:Nat) ≤ w := by
++      change 6*N ≤ w+1 at low
++      dsimp only [N,k,leftEnd] at low ⊢
++      omega
++    have mulq := Nat.mul_le_mul_right k (Nat.mul_le_mul_left 4 size)
++    have far : (w:Int)+3+4*(q:Int)*k ≤ H := by
++      rw [←show ((4*q*k:Nat):Int) = 4*(q:Int)*k by simp]
++      dsimp only [H]; omega
++    have ub := Nat.mul_le_mul_right B (show w+2≤j+4 by omega)
++    have black (u : Nat) (hu : a-k≤u) : x u ((w:Int)+2)=true := by
++      have ss := WindowLog.settled_at_wall hx (n:=N) (N:=N) (Nat.le_refl _) (t:=u)
++        (by change 1+(w+2)*B ≤ u; omega)
++      rw [←show ((w+2:Nat):Int) = (w:Int)+2 by omega]; exact ss.2
++    have step := driven_wire hx hy hq (Nat.mul_pos hp hq) sp tm (a-k) k w (K:=leftEnd q k) (H:=(H:Nat)) black
++      head far (by omega) (by rw [Nat.sub_add_cancel (by omega : k≤a)]; exact obs)
++    unfold leftEnd at step
++    omega
++  · have c := Rule30DrivenWest.count_mono (x:=x) (show j+1≤w by omega)
++    have rank := (Rule30DrivenWest.exact_rank hx N).2
++    change Rule30DrivenWest.count x w = N+1 at rank
++    have scr := Nat.mul_le_mul_right B leP
++    have wide : leftEnd q k + 2*((p*q)*B:Nat) ≤ j := by dsimp only [j,leftEnd]; omega
++    have ub := Nat.mul_le_mul_right B (show j+1≤j+4 by omega)
++    apply WindowLog.sparse hx hy hq (Nat.mul_pos hp hq) sp tm (N:=N) (j:=j) (by omega)
++      (by change 1+(j+1)*B ≤ a; omega) wide
++    intro i lo hi
++    apply obs i lo
++    have e : j+1≤H := by dsimp [H]; omega
++    omega
++
++theorem masked_window_at {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b s : Nat}
++    (hp : 0<p) (old : budget (2^(2*p)) (p*2^(2*p)) s ≤ a)
++    (centre : Carpet.Window h 0 a b p)
++    (aux : ∀ t, a≤t → t+p<b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b+6*s<2*a := by
++  let g : History := fun t i => if i ≤ 0 then h t i else h t 0 || h t 1
++  have gw : Carpet.West g := by
++    intro t i hi
++    by_cases hz : i=0
++    · subst i
++      simp [g,west t 0 (by decide), Rule30Jen.rule]
++    · have left : i-1 ≤ 0 := by omega
++      have right : i+1 ≤ 0 := by omega
++      simpa [g,hi,left,right] using west t i hi
++  exact window_at gw (by intro i hi; simpa [g,hi] using seed i hi) hp old
++    (by simpa [Carpet.Window,g] using aux) (by simpa [Carpet.Window,g] using centre)
++
++/-- Each factor four in the age budget permits six more ticks of deficit. -/
++theorem budget_step (Q U s : Nat) (hQ : 0<Q) : budget Q U (s+1) ≤ 4*budget Q U s := by
++  let k := 3*s+Q+2
++  let k' := 3*(s+1)+Q+2
++  let B := 2^(s+U+Q+2+1)
++  let B' := 2^(s+1+U+Q+2+1)
++  let j := 2*k+2*(U*B)+3
++  let j' := 2*k'+2*(U*B')+3
++  let H := j+4+4*Q*k
++  let H' := j'+4+4*Q*k'
++  have kpos : 3≤k := by dsimp only [k]; omega
++  have kk : k'=k+3 := by dsimp only [k',k]; omega
++  have kb : k'≤2*k := by omega
++  have bb : B'=B*2 := by
++    change 2^(s+1+U+Q+2+1)=2^(s+U+Q+2+1)*2
++    rw [show s+1+U+Q+2+1 = (s+U+Q+2+1)+1 by omega, Nat.pow_succ]
++  have jj : j'≤2*j := by
++    change 2*k'+2*(U*B')+3 ≤ 2*(2*k+2*(U*B)+3)
++    rw [kk,bb,←Nat.mul_assoc U B 2]; omega
++  have hk := Nat.mul_le_mul_left (4*Q) kb
++  rw [Nat.mul_left_comm (4*Q) 2 k] at hk
++  have hh : H' ≤ 2*H := by change j'+4+4*Q*k' ≤ 2*(j+4+4*Q*k); omega
++  have prod := Nat.mul_le_mul (show j'+4 ≤ 2*(j+4) by omega) (Nat.le_of_eq bb)
++  have eqprod : 2*(j+4)*(B*2) = 4*((j+4)*B) := by
++    rw [show 4 = 2*2 by rfl]; ac_rfl
++  rw [eqprod] at prod
++  change max (k'+H'+Q+3) (k'+1+(j'+4)*B') ≤ 4*max (k+H+Q+3) (k+1+(j+4)*B)
++  apply Nat.max_le.mpr
++  constructor
++  · apply Nat.le_trans _ (Nat.mul_le_mul_left 4 (Nat.le_max_left _ _))
++    exact (fun a b c d e : Nat => fun (s : a≤2*b) (t : c≤2*d) =>
++      (show a+c+e+3 ≤ 4*(b+d+e+3) by omega)) _ _ _ _ Q kb hh
++  · apply Nat.le_trans _ (Nat.mul_le_mul_left 4 (Nat.le_max_right _ _))
++    rw [Nat.mul_add 4 (k+1)]
++    exact Nat.add_le_add ((fun a b : Nat => fun (s : a≤2*b) =>
++      (show a+1 ≤ 4*(b+1) by omega)) k' k kb) prod
++
++theorem budget_geometric (Q U s : Nat) (hQ : 0<Q) : budget Q U s ≤ budget Q U 0*4^s := by
++  induction s with
++  | zero => simp
++  | succ s ih =>
++    rw [Nat.pow_succ,←Nat.mul_assoc]
++    have st := budget_step Q U s hQ
++    have mult := Nat.mul_le_mul_right 4 ih
++    omega
++
++def base (p : Nat) := budget (2^(2*p)) (p*2^(2*p)) 0
++
++/-- For every driven west, a jointly masked p-periodic window at age a has
++deficit at least 3 log₂(a) up to an explicit additive constant in p. -/
++theorem masked_margin_log_three {h : History} (west : Carpet.West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i=0)) {p a b : Nat} (hp : 0<p)
++    (large : 2^((base p).log2+1) ≤ a) (centre : Carpet.Window h 0 a b p)
++    (aux : ∀ t, a≤t → t+p<b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b + 3*a.log2 < 2*a + 3*((base p).log2+2) := by
++  let C := (base p).log2+1
++  let s := (a.log2-C)/2
++  have ap : a ≠ 0 := Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.two_pow_pos _) large)
++  have csmall : C≤a.log2 := (Nat.le_log2 ap).2 large
++  have fit : C+2*s ≤ a.log2 := by dsimp only [s]; omega
++  have pbound : base p ≤ 2^C := Nat.le_of_lt Nat.lt_log2_self
++  have prod := Nat.mul_le_mul_right (4^s) pbound
++  have power : 2^C*4^s = 2^(C+2*s) := by rw [Nat.pow_add 2 C (2*s),Nat.pow_mul 2 2 s]
++  rw [power] at prod
++  have scale := budget_geometric (2^(2*p)) (p*2^(2*p)) s (Nat.two_pow_pos _)
++  change _ ≤ base p * 4^s at scale
++  have expBound := Nat.pow_le_pow_right (by decide : 0<2) fit
++  have upto : 2^a.log2 ≤ a := (Nat.le_log2 ap).1 (Nat.le_refl _)
++  have m := masked_window_at west seed (s:=s) hp (by omega) centre aux
++  dsimp only [s,C] at m csmall
++  omega
++
++end Ruliology.CellularAutomata.Rule30DrivenWindow.WireLog
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridDenseControl.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridDenseControl.lean
+new file mode 100644
+index 0000000..9bd17bf
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridDenseControl.lean
+@@ -0,0 +1,94 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.HybridTailControl
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30HybridNinety.DenseControl
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30DrivenWindow (masked_window_margin)
++open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (West)
++open Ruliology.CellularAutomata.Rule30HybridNinety.TailControl (joined kept law90)
++
++/-- Evolve the requested prefix by Rule 90 up to K, then choose site 1
++to equal site -1. Its value is computed from the preceding western row. -/
++private def feedback (x : Nat → Bool) (K : Nat) : Nat → Int → Bool
++  | 0, i => if i ≤ 0 then decide (i=0) else x i.toNat
++  | t+1, i =>
++    if i ≤ 0 then rule (feedback x K t (i-1)) (feedback x K t i) (feedback x K t (i+1))
++    else if t < K then xor (feedback x K t (i-1)) (feedback x K t (i+1))
++    else rule (feedback x K t (-2)) (feedback x K t (-1)) (feedback x K t 0)
++
++private theorem triangle {w : Nat → Int → Bool} {K : Nat}
++    (early : ∀ t, t < K → ∀ i : Nat, w (t+1) ((i+1:Nat):Int) =
++      xor (w t (i:Int)) (w t ((i+2:Nat):Int))) :
++    ∀ i t : Nat, i+t ≤ K → joined w t (i:Int) = w t (i:Int) := by
++  intro i
++  induction i using Nat.strongRecOn with
++  | ind i ih =>
++    intro t ht
++    by_cases near : i ≤ 1
++    · exact kept (by omega)
++    obtain ⟨r,rfl⟩ : ∃ r, i=r+2 := ⟨i-2,by omega⟩
++    have old := early t (by omega) r
++    have new := law90 w t r
++    have lr := ih r (by omega) t (by omega)
++    have mid := ih (r+1) (by omega) (t+1) (by omega)
++    change joined w (t+1) ((r+1:Nat):Int) = xor (joined w t (r:Int)) (joined w t ((r+2:Nat):Int)) at new
++    rw [mid, lr, old] at new
++    exact (Bool.xor_right_inj.mp new).symm
++
++/-- Every cylinder of initial eastern rows contains a completion making
++the centre permanently white after some finite time, keeping the same
++singleton west and both prescribed local laws. -/
++theorem eventually_white_completion (x : Nat → Bool) (K : Nat) :
++    ∃ h : Nat → Int → Bool, West h ∧
++      (∀ i ≤ (0:Int), h 0 i = decide (i=0)) ∧
++      TailNinety.EastStep (fun t i => h t (i:Int)) ∧
++      (∀ i : Nat, 1 ≤ i → i ≤ K → h 0 (i:Int) = x i) ∧
++      ∃ S, ∀ t, S ≤ t → h t 0 = false := by
++  let w := feedback x K
++  have law : West w := by
++    intro t i hi
++    simp [w,feedback,hi]
++  have initial (i : Int) (hi : i ≤ 0) : w 0 i = decide (i=0) := by simp [w, feedback, hi]
++  have eqSide (n : Nat) (hn : K+1 ≤ n) : w n 1 = w n (-1) := by
++    obtain ⟨t,rfl⟩ : ∃ t, n=t+1 := ⟨n-1, by omega⟩
++    simp [w, feedback, show ¬t<K by omega]
++  obtain ⟨S,hS,wS⟩ : ∃ S, K+1 ≤ S ∧ w S 0 = false := by
++    apply Classical.byContradiction
++    intro none
++    have dark (t : Nat) (ht : K+1 ≤ t) : w t 0 = true := by
++      cases e : w t 0 with
++      | true => rfl
++      | false => exact (none ⟨t,ht,e⟩).elim
++    obtain ⟨N, bound⟩ := masked_window_margin law initial 1 0 (by decide)
++    let a := max N (K+1)
++    have early : K+1 ≤ a := Nat.le_max_right _ _
++    have bad := bound a (2*a) (Nat.le_max_left _ _)
++      (fun t lo _ => (dark (t+1) (by omega)).trans (dark t (by omega)).symm)
++      (fun t lo _ => by simp [dark (t+1) (by omega),dark t (by omega)])
++    omega
++  have lock (n : Nat) : w (S+n) 0 = false := by
++    induction n with
++    | zero => simpa using wS
++    | succ n ih =>
++      rw [←Nat.add_assoc, law _ 0 (by decide), show (0:Int)-1 = -1 by rfl,
++        Int.zero_add,ih,eqSide (S+n) (by omega)]
++      simp [rule]
++  have newLaw : West (joined w) := by
++    intro t i hi
++    rw [kept (by omega), kept (show i-1 ≤ 1 by omega), kept (show i ≤ 1 by omega),
++      kept (show i+1 ≤ 1 by omega), law t i hi]
++  have early (t : Nat) (ht : t < K) (i : Nat) :
++      w (t+1) ((i+1:Nat):Int) = xor (w t (i:Int)) (w t ((i+2:Nat):Int)) := by
++    simp [w, feedback,show ¬(i:Int)+1 ≤ 0 by omega,ht]
++    rw [show (i:Int)+1+1 = (i:Int)+2 by omega]
++  refine ⟨joined w,newLaw,fun i hi => (kept (by omega)).trans (initial i hi),law90 w,?_,S,?_⟩
++  · intro i hi hiK
++    rw [triangle early i 0 (by omega)]
++    simp [w, feedback, show i ≠ 0 by omega]
++  · intro t ht
++    rw [kept (by decide),show t=S+(t-S) by omega,lock]
++
++end Ruliology.CellularAutomata.Rule30HybridNinety.DenseControl
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridEast.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridEast.lean
+new file mode 100644
+index 0000000..7542b0b
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridEast.lean
+@@ -0,0 +1,114 @@
++module
++
++public import Init
++
++/-! The single-cell Rule 30 / Rule 90 hybrid. On the eastern half, a jump of
++    power-of-two length reads just its two endpoints. This gives the quiet
++    windows for every putatively periodic centre, with their exact endpoints. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30HybridNinety
++
++def H : Nat → Int → Bool
++  | 0, i => decide (i = 0)
++  | t+1, i =>
++    if i ≤ 0 then xor (H t (i-1)) (H t i || H t (i+1))
++    else xor (H t (i-1)) (H t (i+1))
++
++theorem H_zero (i : Int) : H 0 i = decide (i = 0) := rfl
++
++theorem H_west (t : Nat) (i : Int) (hi : i ≤ 0) :
++    H (t+1) i = xor (H t (i-1)) (H t i || H t (i+1)) := by
++  simp [H, hi]
++
++theorem H_east (t : Nat) (i : Int) (hi : 0 < i) :
++    H (t+1) i = xor (H t (i-1)) (H t (i+1)) := by
++  simp [H, Int.not_le.mpr hi]
++
++abbrev east (t i : Nat) : Bool := H t (i : Int)
++
++private theorem step (t i : Nat) :
++    east (t+1) (i+1) = xor (east t i) (east t (i+2)) := by
++  unfold east
++  rw [H_east _ _ (by omega)]
++  congr 2 <;> omega
++
++private theorem cancel (a b c : Bool) : xor (xor a b) (xor b c) = xor a c := by
++  cases a <;> cases b <;> cases c <;> rfl
++
++/-- Squaring the rule cancels the two middle paths. The west endpoint
++    may be the driven centre itself. -/
++theorem east_jump (k t i : Nat) :
++    east (t+2^k) (i+2^k) = xor (east t i) (east t (i+2*2^k)) := by
++  induction k generalizing t i with
++  | zero => simpa using step t i
++  | succ k ih =>
++    rw [Nat.pow_succ]
++    let r := 2^k
++    change east (t+r*2) (i+r*2) = xor (east t i) (east t (i+2*(r*2)))
++    rw [show t+r*2 = t+r+r by omega, show i+r*2 = i+r+r by omega, ih (t+r) (i+r)]
++    rw [ih t i, show i+r+2*2^k = (i+2*r)+r by dsimp [r]; omega, ih t (i+2*r)]
++    rw [show i+2*r+2*2^k = i+2*(r*2) by dsimp [r]; omega, cancel]
++
++theorem east_outside (t i : Nat) (h : t < i) : east t i = false := by
++  induction t generalizing i with
++  | zero => simp [east, H, show i ≠ 0 by omega]
++  | succ t ih =>
++    obtain ⟨i, rfl⟩ : ∃ j, i = j+1 := ⟨i-1, by omega⟩
++    rw [step, ih i (by omega), ih (i+2) (by omega)]
++    rfl
++
++/-- XOR of the centre at the first j delays 1, 3, 7, 15, … . Only
++    queried when the oldest delay has arrived. -/
++def echoPrefix : Nat → Nat → Bool
++  | 0, _ => false
++  | j+1, t => xor (echoPrefix j t) (H (t+1-2^(j+1)) 0)
++
++/-- After j echoes, the remainder is one cell at distance 2^j. -/
++theorem east_remainder (j t : Nat) (lo : 2^j ≤ t+1) :
++    east t 1 = xor (echoPrefix j t) (east (t+1-2^j) (2^j)) := by
++  induction j with
++  | zero => simp [echoPrefix]
++  | succ j ih =>
++    have positive : 0 < 2^j := Nat.pow_pos (by decide)
++    rw [Nat.pow_succ] at lo
++    rw [ih (by omega)]
++    let r := 2^j
++    let u := t+1-2^(j+1)
++    have stepAt := east_jump j u 0
++    have shift : t+1-2^j = u+r := by dsimp [u,r]; rw [Nat.pow_succ]; omega
++    rw [shift]
++    have jump : east (u+r) r = xor (H u 0) (east u (2^(j+1))) := by
++      simpa [r,east,Nat.pow_succ,Nat.mul_comm] using stepAt
++    change xor (echoPrefix j t) (east (u+r) r) = _
++    rw [jump, echoPrefix, Bool.xor_assoc]
++
++/-- Exactly the delays 2^i-1, 1 ≤ i ≤ j, contribute between successive
++    echo arrivals. The proof uses the finite initial light cone. -/
++theorem east_echo {j t : Nat} (lo : 2^j ≤ t+1) (hi : t+1 < 2^(j+1)) :
++    east t 1 = echoPrefix j t := by
++  rw [east_remainder j t lo, east_outside]
++  · simp
++  · rw [Nat.pow_succ] at hi
++    omega
++
++private theorem echo_periodic {T p : Nat}
++    (hc : ∀ s, T ≤ s → H (s+p) 0 = H s 0) (j t : Nat) (lo : 2^j+T ≤ t+1) :
++    echoPrefix j (t+p) = echoPrefix j t := by
++  induction j with
++  | zero => rfl
++  | succ j ih =>
++    have low : 2^j+T ≤ t+1 := by rw [Nat.pow_succ] at lo; omega
++    simp only [echoPrefix, ih low]
++    rw [show t+p+1-2^(j+1) = (t+1-2^(j+1))+p by omega, hc _ (by omega)]
++/-- On the window [2^j-1+T, 2^(j+1)-1), site +1 shares the period p. -/
++theorem east_window {T p j t : Nat}
++    (hc : ∀ s, T ≤ s → H (s+p) 0 = H s 0)
++    (lo : 2^j+T ≤ t+1) (hi : t+p+1 < 2^(j+1)) :
++    H (t+p) 1 = H t 1 := by
++  change east (t+p) 1 = east t 1
++  rw [east_echo (j := j) (by omega) hi, east_echo (j := j) (by omega) (by omega)]
++  exact echo_periodic hc j t lo
++
++end Ruliology.CellularAutomata.Rule30HybridNinety
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTail.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTail.lean
+new file mode 100644
+index 0000000..8e6db7c
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTail.lean
+@@ -0,0 +1,149 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Jen
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30HybridNinety.TailNinety
++open Ruliology.CellularAutomata.Rule30Jen (EventuallyPeriodic periodic_mul pigeonhole)
++
++/-- Sites strictly east of the interface obey Rule 90. Site zero is driven. -/
++def EastStep (z : Nat → Nat → Bool) : Prop :=
++  ∀ t i, z (t+1) (i+1) = xor (z t i) (z t (i+2))
++
++private theorem jump {z} (law : EastStep z) (k t i : Nat) :
++    z (t+2^k) (i+2^k) = xor (z t i) (z t (i+2*2^k)) := by
++  induction k generalizing t i with
++  | zero => simpa using law t i
++  | succ k ih =>
++    rw [Nat.pow_succ]
++    let r := 2^k
++    change z (t+r*2) (i+r*2) = xor (z t i) (z t (i+2*(r*2)))
++    rw [show t+r*2=t+r+r by omega, show i+r*2=i+r+r by omega, ih (t+r) (i+r)]
++    rw [ih t i, show i+r+2*2^k=(i+2*r)+r by dsimp [r]; omega, ih t (i+2*r)]
++    rw [show i+2*r+2*2^k=i+2*(r*2) by dsimp [r]; omega]
++    cases z t i <;> cases z t (i+2*2^k) <;> cases z t (i+2*(r*2)) <;> rfl
++
++/-- With zero boundary, the effect at site 1 of a finite initial
++difference vanishes between successive dyadic arrival bands. -/
++theorem finite_difference_quiet {z} (law : EastStep z)
++    (boundary : ∀ t, z t 0 = false) {B : Nat} (initial : ∀ i, B ≤ i → z 0 i = false)
++    {j t : Nat} (lo : 2^j ≤ t+1) (hi : t+1+B ≤ 2^(j+1)) : z t 1 = false := by
++  have outside (s : Nat) : ∀ i, B+s ≤ i → z s i = false := by
++    induction s with
++    | zero => simpa using initial
++    | succ s ih =>
++      intro i fit
++      obtain ⟨i,rfl⟩ : ∃ u, i=u+1 := ⟨i-1,by omega⟩
++      rw [law, ih i (by omega), ih (i+2) (by omega)]; rfl
++  have remainder : ∀ k, 2^k ≤ t+1 → z t 1 = z (t+1-2^k) (2^k) := by
++    intro k
++    induction k with
++    | zero => simp
++    | succ k ih =>
++      intro enough
++      have pos := Nat.two_pow_pos k
++      rw [Nat.pow_succ] at enough ⊢
++      let u := t+1-2^k*2
++      have hop := jump law k u 0
++      simp only [Nat.zero_add, boundary, Bool.false_xor] at hop
++      rw [ih (by omega), show t+1-2^k = u+2^k by dsimp [u]; omega, hop, Nat.mul_comm 2]
++  rw [remainder j lo, outside _ _ (by rw [Nat.pow_succ] at hi; omega)]
++
++/-- Match the whole far-east tails at two times separated by a multiple of
++the proposed centre period. In coordinates D+t+i each row stays q-periodic
++and evolves from its own tail by XOR at offsets 0 and 2. -/
++private theorem match_tails {z} (law : EastStep z)
++    (tail : EventuallyPeriodic (z 0)) {p T : Nat} (hp : 0 < p) :
++    ∃ S P k B, T ≤ S ∧ 0 < P ∧ P = k*p ∧
++      ∀ i, B ≤ i → z (S+P) i = z S i := by
++  obtain ⟨D,q,hq,initial⟩ := tail
++  let f := fun t i => z t (D+t+i)
++  have space (t : Nat) : ∀ i, f t (i+q) = f t i := by
++    induction t with
++    | zero =>
++      intro i
++      simpa only [f, Nat.add_zero, Nat.zero_add, Nat.add_assoc] using initial (D+i) (by omega)
++    | succ t ih =>
++      intro i
++      have update (x : Nat) : f (t+1) x = xor (f t x) (f t (x+2)) := by
++        dsimp [f]
++        simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using law t (D+t+x)
++      rw [update, update, ih, show i+q+2 = (i+2)+q by omega, ih]
++  let A := fun m => T+m*(p*q)
++  let word := fun m => (List.range q).map (f (A m))
++  obtain ⟨m,n,hmn,_,eq⟩ := pigeonhole q word (by simp [word])
++  have atSlot (i : Nat) (hi : i<q) : f (A m) i = f (A n) i := by
++    have h := congrArg (fun l : List Bool => l.getD i false) eq
++    simpa only [word, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range hi,
++      Option.map_some, Option.getD_some] using h
++  have wrap (s x : Nat) : f s x = f s (x%q) := by
++    have e := periodic_mul (f:=f s) (T:=0) (P:=q) (fun i _ => space s i) (x/q) (x%q) (by omega)
++    rwa [Nat.mul_comm (x/q), Nat.mod_add_div] at e
++  let P := (n-m)*(p*q)
++  have shift : A n = A m+P := by
++    dsimp [A,P]; rw [Nat.sub_mul]; have := Nat.mul_le_mul_right (p*q) (show m ≤ n by omega); omega
++  have pp : 0 < P := Nat.mul_pos (by omega) (Nat.mul_pos hp hq)
++  refine ⟨A m,P,(n-m)*q,D+A n,by dsimp [A]; omega,pp,by simp [P,Nat.mul_assoc,Nat.mul_comm],?_⟩
++  intro i hi
++  let x := i-(D+A n)
++  have late : D+A n+x = i := by dsimp [x]; omega
++  have early : D+A m+(x+((n-m)*p)*q) = i := by
++    rw [Nat.mul_assoc]
++    change D+A m+(x+P)=i
++    omega
++  rw [←shift, ←late]
++  change f (A n) x = _
++  rw [wrap (A n), ←atSlot _ (Nat.mod_lt _ hq), ←wrap (A m) x]
++  have per := periodic_mul (f:=f (A m)) (T:=0) (P:=q) (fun i _ => space (A m) i) ((n-m)*p) x (by omega)
++  rw [←per]
++  change z (A m) (D+A m+(x+((n-m)*p)*q)) = _
++  rw [early,late]
++
++def Window (h : Nat → Int → Bool) (i : Int) (a b p : Nat) : Prop :=
++  ∀ t, a ≤ t → t+p < b → h (t+p) i = h t i
++
++/-- Any eventually spatially periodic initial east forces quiet windows of
++bounded deficit from doubling, assuming a temporally periodic centre.
++The wind-up, phase and spatial period of the east are unrestricted. -/
++theorem periodic_tail_windows {h : Nat → Int → Bool}
++    (law : EastStep (fun t i => h t (i:Int)))
++    (tail : EventuallyPeriodic (fun i : Nat => h 0 (i:Int)))
++    (centre : EventuallyPeriodic (fun t => h t 0)) :
++    ∃ p M, 0<p ∧ ∀ N, ∃ a b, N≤a ∧ 2*a≤b+M ∧ Window h 0 a b p ∧ Window h 1 a b p := by
++  obtain ⟨T,p,hp,c⟩ := centre
++  obtain ⟨S,P,k,B,hS,hP,period,matchB⟩ := match_tails law tail (T:=T) hp
++  have cp (t : Nat) (ht : T ≤ t) : h (t+P) 0 = h t 0 := by
++    rw [period]; exact periodic_mul (f:=fun s => h s 0) (P:=p) c k t ht
++  let d := fun (t i : Nat) => xor (h (S+t+P) (i:Int)) (h (S+t) (i:Int))
++  have dl : EastStep d := by
++    intro t i
++    dsimp [d]
++    rw [show S+(t+1)+P=S+t+P+1 by omega, show S+(t+1)=S+t+1 by omega]
++    have l := law (S+t+P) i
++    have r := law (S+t) i
++    dsimp at l r
++    rw [l,r]
++    generalize h (S+t+P) (i:Int) = x
++    generalize h (S+t+P) ((i:Int)+2) = y
++    generalize h (S+t) (i:Int) = u
++    generalize h (S+t) ((i:Int)+2) = v
++    cases x <;> cases y <;> cases u <;> cases v <;> rfl
++  have bc (t : Nat) : d t 0 = false := by simp [d,cp (S+t) (by omega)]
++  have finite (i : Nat) (hi : B ≤ i) : d 0 i = false := by simp [d,matchB i hi]
++  refine ⟨P,S+B,hP,?_⟩
++  intro N
++  let j := N+B+1
++  let R := 2^j
++  have big : j<R := Nat.lt_two_pow_self
++  refine ⟨S+R-1,S+2*R-B,by dsimp [j] at big; omega,by dsimp [j] at big; omega,?_,?_⟩
++  · intro t lo hi; exact cp t (by dsimp [j] at big; omega)
++  · intro t lo hi
++    have off := finite_difference_quiet dl bc finite (j:=j) (t:=t-S)
++      (by change R ≤ _; dsimp [j] at big; omega)
++      (by rw [Nat.pow_succ]; change _ ≤ R*2; dsimp [j] at big; omega)
++    dsimp [d] at off
++    rw [show S+(t-S)=t by dsimp [j] at big; omega] at off
++    simpa using off
++
++end Ruliology.CellularAutomata.Rule30HybridNinety.TailNinety
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTailControl.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTailControl.lean
+new file mode 100644
+index 0000000..454d331
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/HybridTailControl.lean
+@@ -0,0 +1,76 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.HybridTail
++public import Ruliology.CellularAutomata.Rule30DrivenWindow
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenWestControl
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30HybridNinety.TailControl
++open Ruliology.CellularAutomata.Rule30Jen (rule EventuallyPeriodic)
++open Ruliology.CellularAutomata.Rule30DrivenWindow (window_margin)
++open Ruliology.CellularAutomata.Rule30DrivenWest.Control (mirror mirror_west mirror_white_from_two)
++
++/-- Invert the Rule 90 equation eastward. Prescribing the two interface
++traces determines every eastern site at every time, including time zero. -/
++def fill (c e : Nat → Bool) : Nat → Nat → Bool
++  | 0, t => c t
++  | 1, t => e t
++  | i+2, t => xor (fill c e i t) (fill c e (i+1) (t+1))
++
++def joined (h : Nat → Int → Bool) (t : Nat) (i : Int) : Bool :=
++  if i ≤ 0 then h t i else fill (fun s => h s 0) (fun s => h s 1) i.toNat t
++
++theorem kept {h} {t : Nat} {i : Int} (hi : i ≤ 1) : joined h t i = h t i := by
++  by_cases west : i ≤ 0
++  · simp [joined,west]
++  · have eq : i = 1 := by omega
++    subst i; rfl
++
++private theorem filled {h} (t i : Nat) :
++    joined h t (i:Int) = fill (fun s => h s 0) (fun s => h s 1) i t := by
++  cases i with
++  | zero => rfl
++  | succ i => simp [joined, show ¬(i:Int)+1 ≤ 0 by omega]
++
++theorem law90 (h : Nat → Int → Bool) :
++    TailNinety.EastStep (fun t i => joined h t (i:Int)) := by
++  intro t i
++  change joined h (t+1) ((i+1:Nat):Int) = xor (joined h t (i:Int)) (joined h t ((i+2:Nat):Int))
++  simp only [filled, fill]
++  rw [←Bool.xor_assoc, Bool.xor_self, Bool.false_xor]
++
++/-- Even for Rule 90 itself, allowing arbitrary eastern initial states
++admits a singleton-west hybrid whose centre is white forever from tick 2.
++Its eastern initial row cannot be eventually spatially periodic. -/
++theorem arbitrary_east_counterexample :
++    ∃ h : Nat → Int → Bool,
++      Rule30DrivenWindow.Carpet.West h ∧
++      (∀ i ≤ (0:Int), h 0 i = decide (i=0)) ∧
++      TailNinety.EastStep (fun t i => h t (i:Int)) ∧
++      (∀ n, h (2+n) 0 = false) ∧
++      ¬ EventuallyPeriodic (fun i : Nat => h 0 (i:Int)) := by
++  let h := joined mirror
++  have west : Rule30DrivenWindow.Carpet.West h := by
++    intro t i hi
++    dsimp only [h]
++    rw [kept (by omega), kept (show i-1 ≤ 1 by omega), kept (show i ≤ 1 by omega),
++      kept (show i+1 ≤ 1 by omega), mirror_west t i hi]
++  have seed (i : Int) (hi : i ≤ 0) : h 0 i = decide (i=0) := by
++    rw [show h 0 i = mirror 0 i from kept (by omega)]
++    rfl
++  have white (n : Nat) : h (2+n) 0 = false := mirror_white_from_two n
++  refine ⟨h, west, seed, law90 mirror, white, ?_⟩
++  intro tail
++  have cp : EventuallyPeriodic (fun t => h t 0) := by
++    refine ⟨2,1,by decide,?_⟩
++    intro t ht
++    rw [show t+1=2+(t-1) by omega, show t=2+(t-2) by omega]
++    simp only [white]
++  obtain ⟨p,M,hp,windows⟩ := TailNinety.periodic_tail_windows (law90 mirror) tail cp
++  obtain ⟨N,bound⟩ := window_margin west seed p M hp
++  obtain ⟨a,b,ha,fit,centre,east⟩ := windows N
++  have := bound a b ha east centre
++  omega
++
++end Ruliology.CellularAutomata.Rule30HybridNinety.TailControl
+diff --git a/lean/Ruliology/CellularAutomata/Rule30DrivenLogWindow.lean b/lean/Ruliology/CellularAutomata/Rule30DrivenLogWindow.lean
+new file mode 100644
+index 0000000..9eecf55
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30DrivenLogWindow.lean
+@@ -0,0 +1,116 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenWireRate
++
++/-! Moving the initial black edge away from the observed interface. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenLogWindow
++open Rule30DrivenWindow
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (History West Window)
++
++/-- A black site with only white sites strictly to its west. -/
++def LeftmostAt (h : History) (t : Nat) (z : Int) : Prop :=
++  h t z = true ∧ ∀ i, i < z → h t i = false
++
++private theorem recover_west {h : History} (west : West h)
++    (t : Nat) (i : Int) (hi : i ≤ 0) :
++    h t (i-1) = xor (h (t+1) i) (h t i || h t (i+1)) := by
++  rw [west t i hi]
++  simp [rule]
++
++/-- Each step west preserves the observed period at the cost of one tick
++from the right endpoint. Both columns refer to the same shortened window. -/
++private theorem shift_pair {h : History} (west : West h) {a b p : Nat}
++    (centre : Window h 0 a b p) (east : Window h 1 a b p) (d : Nat) :
++    Window h (-(d:Int)) a (b-d) p ∧ Window h (1-(d:Int)) a (b-d) p := by
++  induction d with
++  | zero => simpa using And.intro centre east
++  | succ d ih =>
++    let i : Int := -(d:Int)
++    have right : i+1 = 1-(d:Int) := by dsimp [i]; omega
++    have here : i ≤ 0 := by dsimp [i]; omega
++    constructor
++    · intro t ht ht'
++      rw [show (-((d+1:Nat):Int)) = i-1 by dsimp [i]; omega]
++      rw [recover_west west (t+p) i here, recover_west west t i here,
++        show t+p+1 = (t+1)+p by omega, ih.1 (t+1) (by omega) (by omega),
++        ih.1 t ht (by omega), right, ih.2 t ht (by omega)]
++    · intro t ht ht'
++      rw [show 1-((d+1:Nat):Int) = -(d:Int) by omega]
++      exact ih.1 t ht (by omega)
++
++/-- Turn the masked pair into two periodic columns at the initial left edge. -/
++private theorem shift_to_edge {h : History} (west : West h) {d : Nat}
++    (edge : LeftmostAt h 0 (-(d:Int))) {p a b : Nat} (centre : Window h 0 a b p)
++    (mask : ∀ t, a ≤ t → t+p < b →
++      (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    ∃ f : History, West f ∧ (∀ i ≤ (0:Int), f 0 i = decide (i=0)) ∧
++      Window f 1 a (b-d) p ∧ Window f 0 a (b-d) p := by
++  let g : History := fun t i => if i ≤ 0 then h t i else h t 0 || h t 1
++  have gw : West g := by
++    intro t i hi
++    by_cases hz : i = 0
++    · subst i; simp [g, west t 0 (by decide), rule]
++    · have hr : i+1 ≤ 0 := by omega
++      have hl : i-1 ≤ 0 := by omega
++      simpa [g, hi, hl, hr] using west t i hi
++  obtain ⟨c,e⟩ := shift_pair gw (by simpa [g,Carpet.Window] using centre)
++    (by simpa [g,Carpet.Window] using mask) d
++  let f : History := fun t i => g t (i-d)
++  have fw : West f := by
++    intro t i hi
++    simpa only [f, show i-1-d=i-d-1 by omega, show i+1-d=i-d+1 by omega] using
++      gw t (i-d) (by omega)
++  have fs (i : Int) (hi : i ≤ 0) : f 0 i = decide (i = 0) := by
++    dsimp [f,g]
++    simp only [ite_eq_left (show i-d ≤ 0 by omega)]
++    by_cases eq : i = 0
++    · simpa [eq] using edge.1
++    · simpa [eq] using edge.2 (i-d) (by omega)
++  exact ⟨f,fw,fs,by simpa only [f,Window] using e,by simpa [f,Window] using c⟩
++
++/-- The initial black edge may be d sites west of the observed interface.
++The translated window loses d ticks on the right. -/
++theorem leftmost_masked_window_at {h : History} (west : West h) {d : Nat}
++    (edge : LeftmostAt h 0 (-(d:Int))) {p M a b : Nat} (hp : 0 < p)
++    (old : WindowLog.deadline p (M+d) ≤ a) (centre : Window h 0 a b p)
++    (mask : ∀ t, a ≤ t → t+p < b →
++      (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) : b+M < 2*a := by
++  obtain ⟨f,fw,fs,e,c⟩ := shift_to_edge west edge centre mask
++  have bound := WindowLog.window_at fw fs hp old e c
++  omega
++
++/-- Logarithmic deficit for an arbitrary black left edge in the west and
++arbitrary initial data and subsequent dynamics east of the interface. -/
++theorem leftmost_masked_margin_log_three {h : History} (west : West h) {d : Nat}
++    (edge : LeftmostAt h 0 (-(d:Int))) {p a b : Nat} (hp : 0 < p)
++    (large : 2^((WireLog.base p).log2+1) ≤ a) (centre : Window h 0 a b p)
++    (mask : ∀ t, a ≤ t → t+p < b →
++      (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b + 3*a.log2 < 2*a + 3*((WireLog.base p).log2+2) + d := by
++  obtain ⟨f,fw,fs,e,c⟩ := shift_to_edge west edge centre mask
++  have bound := WireLog.masked_margin_log_three fw fs hp large c (fun t lo hi => by
++    rw [c t lo hi,e t lo hi])
++  omega
++
++/-- The same west can be observed after any restart time T at which a
++leftmost black site is present in it. Age and endpoint shift together. -/
++theorem restarted_masked_window_at {h : History} (west : West h) {T d : Nat}
++    (edge : LeftmostAt h T (-(d:Int))) {p M a b : Nat} (hp : 0 < p)
++    (old : T+WindowLog.deadline p (M+d) ≤ a) (centre : Window h 0 a b p)
++    (mask : ∀ t, a ≤ t → t+p < b →
++      (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) : b+M+T < 2*a := by
++  let f : History := fun t i => h (T+t) i
++  have fw : West f := by
++    intro t i hi
++    simpa [f,Nat.add_assoc] using west (T+t) i hi
++  have fe : LeftmostAt f 0 (-(d:Int)) := by simpa [LeftmostAt,f] using edge
++  have bound := leftmost_masked_window_at fw fe (M:=M) (a:=a-T) (b:=b-T) hp (by omega)
++    (fun t lo hi => by simpa only [f,← Nat.add_assoc] using centre (T+t) (by omega) (by omega))
++    (fun t lo hi => by simpa only [f,← Nat.add_assoc] using mask (T+t) (by omega) (by omega))
++  omega
++
++end Ruliology.CellularAutomata.Rule30DrivenLogWindow
+diff --git a/lean/Ruliology/CellularAutomata/Rule30DrivenWindow.lean b/lean/Ruliology/CellularAutomata/Rule30DrivenWindow.lean
+new file mode 100644
+index 0000000..e29fcb9
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30DrivenWindow.lean
+@@ -0,0 +1,226 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenCarpet
++public import Ruliology.CellularAutomata.Rule30Certificates.DrivenFront
++
++/-! Any fixed deficit from doubling is eventually too small for two adjacent
++periodic windows on a single-seed Rule 30 west, whatever drives the east. -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30DrivenWindow
++
++open Ruliology.CellularAutomata.Rule30EffectiveCyclicStrips (History Law Match leftEnd)
++open Carpet (West Window)
++
++def moving (h : History) (t : Nat) (i : Int) := h t (i - t)
++
++theorem movingWest {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0)) :
++    Rule30DrivenWest.West (moving h) := by
++  have step (t : Nat) (i : Int) (hi : i ≤ (t : Int) + 1) :
++      moving h (t+1) i = Ruliology.CellularAutomata.Rule30Jen.rule
++        (moving h t (i-2)) (moving h t (i-1)) (moving h t i) := by
++    unfold moving
++    rw [law _ _ (by omega)]
++    congr 1 <;> congr 1 <;> omega
++  have dark (t : Nat) : ∀ i : Int, i < 0 → moving h t i = false := by
++    induction t with
++    | zero => intro i hi; simpa [moving, show i ≠ 0 by omega] using seed i (by omega)
++    | succ t ih =>
++      intro i hi
++      rw [step _ _ (by omega), ih _ (by omega), ih _ (by omega), ih i hi]
++      rfl
++  refine ⟨step, dark, ?_⟩
++  intro t
++  induction t with
++  | zero => simpa [moving] using seed 0 (by omega)
++  | succ t ih =>
++    rw [step _ _ (by omega), dark _ _ (by decide), dark _ _ (by decide), ih]
++    rfl
++
++private theorem reach_mono {i j : Nat} (le : i ≤ j) : Rule30DrivenWest.reach i ≤ Rule30DrivenWest.reach j :=
++  Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by decide) le))
++
++private theorem threshold_mono {i j : Nat} (le : i ≤ j) :
++    Rule30DrivenWest.DrivenFront.threshold i ≤ Rule30DrivenWest.DrivenFront.threshold j :=
++  Nat.add_le_add_left (Nat.mul_le_mul (Nat.add_le_add_right (reach_mono le) 2)
++    (Nat.pow_le_pow_right (by decide) (Nat.succ_le_succ le))) 1
++
++/-- For Q = 4^p, use k = ceil((M+Q+2)/2) restoration steps. At
++    n = pQ+k the strip needs k+threshold(n) ticks and reaches depth
++    reach(n)+3. The latter must be at most a+1−Q for the carpet to cover it. -/
++def margin_deadline (p M : Nat) : Nat :=
++  let Q := 2^(2*p)
++  let k := (M+Q+3)/2
++  let n := p*Q+k
++  max (k + Rule30DrivenWest.DrivenFront.threshold n) (Rule30DrivenWest.reach n + Q + 2)
++
++/-- The same numerical deadline works for every eastern history. -/
++theorem window_margin_at {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0))
++    (p M : Nat) (hp : 0 < p) (a b : Nat) (old : margin_deadline p M ≤ a)
++    (east : Window h 1 a b p) (centre : Window h 0 a b p) : b+M < 2*a := by
++  let Q := 2^(2*p)
++  let k := (M+Q+3)/2
++  let n := p*Q+k
++  change max (k+Rule30DrivenWest.DrivenFront.threshold n) (Rule30DrivenWest.reach n+Q+2) ≤ a at old
++  apply Classical.byContradiction
++  intro short
++  obtain ⟨q,hq,size,y,ly,sy,ty,agree⟩ := Carpet.periodic_carpet law hp east centre
++  change q ≤ Q at size
++  have prod := Nat.mul_le_mul_left p size
++  have le : p*q+k ≤ n := Nat.add_le_add_right prod k
++  have ready := threshold_mono le
++  have reaches := reach_mono le
++  apply Rule30DrivenWest.DrivenFront.no_cyclic_strip (movingWest law seed) q (p*q) k a
++    hq (Nat.mul_pos hp hq) (by omega) y ly sy ty
++  intro i lo hi
++  apply agree i
++  · unfold leftEnd at lo
++    have : M+Q+2 ≤ 2*k := by dsimp [k]; omega
++    omega
++  · change i ≤ (a:Int)+1-(Q:Nat)
++    omega
++
++theorem window_margin {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0))
++    (p M : Nat) (hp : 0 < p) :
++    ∃ N, ∀ a b, N ≤ a → Window h 1 a b p → Window h 0 a b p →
++      b + M < 2*a := ⟨margin_deadline p M, window_margin_at law seed p M hp⟩
++/-- The same conclusion holds for the information the centre actually reads.
++Writing the masked bit into the eastern neighbour leaves every western update valid. -/
++theorem masked_window_margin_at {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0))
++    (p M : Nat) (hp : 0 < p) :
++    ∀ a b, margin_deadline p M ≤ a → Window h 0 a b p →
++      (∀ t, a ≤ t → t+p < b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) →
++      b + M < 2*a := by
++  let g : History := fun t i => if i ≤ 0 then h t i else h t 0 || h t 1
++  have gw : West g := by
++    intro t i hi
++    by_cases hz : i = 0
++    · subst i
++      simp [g, law t 0 (by decide), Ruliology.CellularAutomata.Rule30Jen.rule]
++    · have right : i+1 ≤ 0 := by omega
++      have left : i-1 ≤ 0 := by omega
++      simpa [g, hi, right, left] using law t i hi
++  have bound := window_margin_at gw (by intro i hi; simpa [g, hi] using seed i hi) p M hp
++  exact fun a b old centre aux => bound a b old
++    (by simpa [Carpet.Window, g] using aux) (by simpa [Carpet.Window, g] using centre)
++
++theorem masked_window_margin {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0))
++    (p M : Nat) (hp : 0 < p) :
++    ∃ N, ∀ a b, N ≤ a → Window h 0 a b p →
++      (∀ t, a ≤ t → t+p < b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) →
++      b + M < 2*a := ⟨margin_deadline p M, masked_window_margin_at law seed p M hp⟩
++
++open Ruliology.CellularAutomata.Rule30Jen (cell)
++
++/-- Ordinary singleton Rule 30: a shared period of c and c OR e on [a,b)
++    is subject to the uniform deadline. -/
++theorem free_masked_margin (p M : Nat) (hp : 0 < p) :
++    ∀ a b, margin_deadline p M ≤ a → Window cell 0 a b p →
++      (∀ t, a ≤ t → t+p < b → (cell (t+p) 0 || cell (t+p) 1) = (cell t 0 || cell t 1)) →
++      b+M < 2*a := masked_window_margin_at (fun _ _ _ => rfl) (fun _ _ => rfl) p M hp
++
++/-- The p-dependent constant in the iterated logarithm bound. -/
++def period_offset (p : Nat) : Nat :=
++  let Q := 2^(2*p)
++  p*Q+(Q+3)/2+3
++
++/-- Margin 2s is available at age 2^(2^(s+period_offset(p))). -/
++theorem margin_deadline_dyadic (p s : Nat) (hp : 0 < p) :
++    margin_deadline p (2*s) ≤ 2^(2^(s+period_offset p)) := by
++  let Q := 2^(2*p)
++  let k := (2*s+Q+3)/2
++  let n := p*Q+k
++  let Z := 2*2^n
++  let R := 2^Z
++  have eK : k = s+(Q+3)/2 := by dsimp only [k]; omega
++  have eN : s+period_offset p = n+3 := by
++    change s+(p*Q+(Q+3)/2+3) = p*Q+k+3
++    omega
++  have eZ : 2^(n+1) = Z := by simp [Z,Nat.pow_succ,Nat.mul_comm]
++  have eR : 2^(2^(n+3)) = R^4 := by
++    change 2^(2^(n+3)) = (2^Z)^4
++    rw [← Nat.pow_mul, Nat.pow_add]
++    congr 1
++    change 2^n*8 = (2*(2^n))*4
++    omega
++  have Qn : Q ≤ n := by
++    have := Nat.le_mul_of_pos_left Q hp
++    dsimp only [n]; omega
++  have kn : k ≤ n := Nat.le_add_left _ _
++  have nZ : n ≤ Z := by
++    have := @Nat.lt_two_pow_self n
++    dsimp only [Z]; omega
++  have ZR : Z < R := @Nat.lt_two_pow_self Z
++  have R2 : 2 ≤ R := by
++    have := Nat.two_pow_pos n
++    dsimp only [Z] at ZR; omega
++  have square : 2*R ≤ R^2 := by
++    simpa [Nat.pow_succ] using Nat.mul_le_mul_right R R2
++  have first : k+1+(R+2)*Z ≤ (R+2)*(Z+1) := by
++    rw [Nat.mul_succ]; omega
++  have second : R+Q+2 ≤ (R+2)*(Z+1) := by
++    have pos := Nat.two_pow_pos n
++    have lower : (R+2)*2 ≤ (R+2)*(Z+1) :=
++      Nat.mul_le_mul_left _ (by dsimp only [Z]; omega)
++    omega
++  have factors := Nat.mul_le_mul (show R+2 ≤ R^2 by omega) (show Z+1 ≤ R^2 by omega)
++  have quartic : R^2*R^2 = R^4 := (Nat.pow_add R 2 2).symm
++  change max (k+(1+(R+2)*2^(n+1))) (R+Q+2) ≤ _
++  rw [eN,eR,eZ]
++  rw [quartic] at factors
++  exact Nat.le_trans (Nat.max_le.mpr ⟨by omega, second⟩) factors
++
++/-- For a fixed period, the deficit is at least twice floor(log₂ log₂ a)
++    up to an additive p-dependent constant. Both logarithms are floored. -/
++theorem masked_margin_loglog {h : History} (law : West h)
++    (seed : ∀ i ≤ (0 : Int), h 0 i = decide (i = 0))
++    {p a b : Nat} (hp : 0 < p) (large : period_offset p ≤ Nat.log2 (Nat.log2 a))
++    (ha : 2 ≤ a) (centre : Window h 0 a b p)
++    (aux : ∀ t, a ≤ t → t+p < b → (h (t+p) 0 || h (t+p) 1) = (h t 0 || h t 1)) :
++    b+2*(Nat.log2 (Nat.log2 a)-period_offset p) < 2*a := by
++  let s := Nat.log2 (Nat.log2 a)-period_offset p
++  have logpos : 0 < Nat.log2 a := (Nat.le_log2 (by omega)).2 (show 2^1 ≤ a by omega)
++  have power1 : 2^Nat.log2 a ≤ a := (Nat.le_log2 (by omega)).1 (Nat.le_refl _)
++  have power2 : 2^Nat.log2 (Nat.log2 a) ≤ Nat.log2 a :=
++    (Nat.le_log2 (by omega)).1 (Nat.le_refl _)
++  have bound := margin_deadline_dyadic p s hp
++  have phase : s+period_offset p = Nat.log2 (Nat.log2 a) := Nat.sub_add_cancel large
++  rw [phase] at bound
++  exact masked_window_margin_at law seed p (2*s) hp a b
++    (Nat.le_trans bound (Nat.le_trans (Nat.pow_le_pow_right (by decide) power2) power1)) centre aux
++
++theorem free_masked_margin_loglog {p a b : Nat} (hp : 0 < p)
++    (large : period_offset p ≤ Nat.log2 (Nat.log2 a)) (ha : 2 ≤ a)
++    (centre : Window cell 0 a b p)
++    (aux : ∀ t, a ≤ t → t+p < b → (cell (t+p) 0 || cell (t+p) 1) = (cell t 0 || cell t 1)) :
++    b+2*(Nat.log2 (Nat.log2 a)-period_offset p) < 2*a :=
++  masked_margin_loglog (fun _ _ _ => rfl) (fun _ _ => rfl) hp large ha centre aux
++
++/-- In ordinary Rule 30, if the centre is periodic on a sufficiently late,
++near-doubling window, its eastern neighbour breaks that period at a white
++phase within the same window. This only assumes local centre periodicity. -/
++theorem free_white_phase_break (p M a b : Nat) (hp : 0 < p)
++    (old : margin_deadline p M ≤ a) (long : 2*a ≤ b+M)
++    (centre : Carpet.Window cell 0 a b p) :
++    ∃ t, a ≤ t ∧ t+p < b ∧ cell t 0 = false ∧ cell (t+p) 1 ≠ cell t 1 := by
++  apply Classical.byContradiction
++  intro none
++  have masked (t : Nat) (lo : a ≤ t) (hi : t+p < b) :
++      (cell (t+p) 0 || cell (t+p) 1) = (cell t 0 || cell t 1) := by
++    rw [centre t lo hi]
++    cases c : cell t 0 with
++    | true => rfl
++    | false =>
++      have agree : cell (t+p) 1 = cell t 1 := Classical.byContradiction
++        (fun differ => none ⟨t, lo, hi, c, differ⟩)
++      rw [agree]
++  have := free_masked_margin p M hp a b old centre masked
++  omega
++
++end Ruliology.CellularAutomata.Rule30DrivenWindow
+diff --git a/lean/Ruliology/CellularAutomata/Rule30HybridNinety.lean b/lean/Ruliology/CellularAutomata/Rule30HybridNinety.lean
+new file mode 100644
+index 0000000..1c4b0b6
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30HybridNinety.lean
+@@ -0,0 +1,234 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.HybridEast
++public import Ruliology.CellularAutomata.Rule30DrivenWindow
++public import Ruliology.CellularAutomata.Rule30DrivenLogWindow
++public import Ruliology.CellularAutomata.Rule30Certificates.HybridTail
++public import Ruliology.CellularAutomata.Rule30Certificates.HybridDenseControl
++public import Ruliology.CellularAutomata.Rule30FiniteConfigs
++
++/-! The Rule 30 / Rule 90 hybrid: Rule 30 at every site ≤ 0 and Rule 90 at every
++site ≥ 1. From one black cell the centre is never eventually periodic. From any
++row with a leftmost black cell and an eventually periodic eastern tail, no
++eastern column is. Without the tail condition, every finite eastern prefix
++allows both behaviours (`Cylinders`). -/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30HybridNinety
++open Rule30DrivenWindow Rule30DrivenLogWindow
++open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (History West Window)
++open Ruliology.CellularAutomata.Rule30Jen (rule EventuallyPeriodic)
++
++/-- The centre follows Rule 30, as does the entire west. The initially
++white east follows Rule 90. From one black cell the centre never settles
++into any temporal period. -/
++theorem hybrid_centre_not_eventually_periodic :
++    ¬ EventuallyPeriodic (fun t => H t 0) := by
++  rintro ⟨T, p, hp, hc⟩
++  obtain ⟨N, bound⟩ := window_margin (h := H) H_west
++    (fun i _ => H_zero i) p (2*T+1) hp
++  let j := N + 1
++  have large : j < 2^j := Nat.lt_two_pow_self
++  let a := 2^j - 1 + T
++  let b := 2^(j+1) - 1
++  have pos := Nat.two_pow_pos j
++  have old : N ≤ a := by dsimp [a,j] at *; omega
++  have east : Carpet.Window H 1 a b p := by
++    intro t lo hi
++    apply east_window hc (j := j) <;> dsimp [a,b] at * <;> omega
++  have centre : Carpet.Window H 0 a b p := fun t lo _ => hc t (by dsimp [a] at lo; omega)
++  have contradiction := bound a b old east centre
++  dsimp [a,b] at contradiction
++  rw [Nat.pow_succ] at contradiction
++  omega
++
++/-- Rule 90 acts at each strictly eastern site. -/
++def East90 (h : History) : Prop :=
++  ∀ t i : Nat, h (t+1) (↑(i+1)) = xor (h t (↑i)) (h t (↑(i+2)))
++
++/-- In either half, the western boundary of a nonempty left-finite row
++moves one site west per tick. This includes a seed entirely east of zero. -/
++private theorem advance_leftmost {h : History} (west : West h) (east : East90 h)
++    {z : Int} (start : LeftmostAt h 0 z) (t : Nat) : LeftmostAt h t (z-t) := by
++  induction t with
++  | zero => simpa using start
++  | succ t ih =>
++    have shift (i : Int) (hi : i < z-t) : h (t+1) i = h t (i+1) := by
++      by_cases bound : i ≤ 0
++      · rw [west t i bound, ih.2 _ (by omega), ih.2 i hi]
++        simp [rule]
++      · let j := (i-1).toNat
++        have atSite : (↑(j+1):Int) = i := by dsimp [j]; omega
++        have atLeft : (j:Int) = i-1 := by dsimp [j]; omega
++        have atRight : (↑(j+2):Int) = i+1 := by dsimp [j]; omega
++        have eq := east t j
++        rw [atSite, atLeft, atRight, ih.2 _ (by omega)] at eq
++        simpa using eq
++    constructor
++    · rw [shift _ (by omega), show z-((t+1:Nat):Int)+1=z-t by omega]
++      exact ih.1
++    · intro i hi
++      rw [shift i (by omega)]
++      exact ih.2 _ (by omega)
++
++/-- A near-doubling common period is impossible for the centre and its
++neighbour starting from any row with a leftmost black site, on either side. -/
++theorem hybrid_leftmost_margin {h : History} (west : West h) (east : East90 h)
++    {z : Int} (start : LeftmostAt h 0 z) (p M : Nat) (hp : 0 < p) :
++    ∃ N, ∀ a b, N ≤ a → Window h 0 a b p → Window h 1 a b p → b+M < 2*a := by
++  let T := z.toNat
++  let d := (-z).toNat
++  have atEdge := advance_leftmost west east start T
++  rw [show z-(T:Int) = -(d:Int) by dsimp [T,d]; omega] at atEdge
++  refine ⟨T+WindowLog.deadline p (M+d),?_⟩
++  intro a b old hc he
++  have bound := restarted_masked_window_at west atEdge hp old hc (fun t lo hi => by
++    rw [hc t lo hi, he t lo hi])
++  omega
++
++/-- A periodic pair to the east propagates back through the linear region,
++losing one tick at the endpoint per site crossed. -/
++theorem east_pair_at_interface {h : History} (east : East90 h) (j : Nat) {a b p : Nat}
++    (c : Window h (j:Int) a b p) (e : Window h (↑(j+1)) a b p) :
++    Window h 0 a (b-j) p ∧ Window h 1 a (b-j) p := by
++  induction j generalizing b with
++  | zero => simpa using And.intro c e
++  | succ j ih =>
++    have parent (t : Nat) : h t (j:Int) = xor (h (t+1) (↑(j+1))) (h t (↑(j+2))) := by
++      rw [east t j]; simp
++    have left : Window h (j:Int) a (b-1) p := by
++      intro t lo hi
++      rw [parent (t+p), parent t, show t+p+1=(t+1)+p by omega,
++        c (t+1) (by omega) (by omega), e t lo (by omega)]
++    have both := ih left (fun t lo hi => c t lo (by omega))
++    simpa only [show b-1-j=b-(j+1) by omega] using both
++
++/-- With Rule 30 to the west and Rule 90 to the east, the interface
++and every column east of it are aperiodic. Initially there need only be
++a leftmost black cell and an eventually spatially periodic eastern tail. -/
++theorem hybrid_eastern_columns_aperiodic {h : History} (west : West h) (east : East90 h)
++    {z : Int} (start : LeftmostAt h 0 z)
++    (tail : EventuallyPeriodic (fun i : Nat => h 0 (i:Int))) (j : Nat) :
++    ¬ EventuallyPeriodic (fun t => h t (j:Int)) := by
++  let f : History := fun t i => h t ((j:Int)+i)
++  have law : TailNinety.EastStep (fun t i : Nat => f t (i:Int)) := by
++    intro t i
++    simpa [f,Nat.add_assoc,Int.add_assoc] using east t (j+i)
++  have shifted : EventuallyPeriodic (fun i : Nat => f 0 (i:Int)) := by
++    obtain ⟨T,p,hp,rep⟩ := tail
++    refine ⟨T,p,hp,fun i hi => ?_⟩
++    simpa [f,Nat.add_assoc,Int.add_assoc] using rep (j+i) (by omega)
++  intro per
++  obtain ⟨p,M,hp,quiet⟩ := TailNinety.periodic_tail_windows law shifted (by simpa [f] using per)
++  obtain ⟨N,bound⟩ := hybrid_leftmost_margin west east start p (M+j) hp
++  obtain ⟨a,b,old,long,c,e⟩ := quiet N
++  obtain ⟨here,next⟩ := east_pair_at_interface east j
++    (by simpa [TailNinety.Window,Window,f] using c)
++    (by simpa [TailNinety.Window,Window,f] using e)
++  have short := bound a (b-j) old here next
++  omega
++
++/-- Every nonzero finite seed is included, even when it starts wholly
++east of the interface. Here FinConfig is the official kit predicate. -/
++theorem finite_hybrid_eastern_columns_aperiodic {h : History}
++    (west : West h) (east : East90 h)
++    (finite : Ruliology.CellularAutomata.Rule30PeriodTwoSideways.FinConfig (h 0))
++    (nonzero : ∃ i, h 0 i = true) (j : Nat) :
++    ¬ EventuallyPeriodic (fun t => h t (j:Int)) := by
++  obtain ⟨z,black,white⟩ := Ruliology.CellularAutomata.Rule30FiniteConfigs.exists_leftmost finite nonzero
++  apply hybrid_eastern_columns_aperiodic west east (z:=z) ⟨black,white⟩ _ j
++  obtain ⟨W,bound⟩ := finite
++  refine ⟨W+1,1,by decide,?_⟩
++  intro i hi
++  exact (bound ((i+1:Nat):Int) (by omega)).trans (bound (i:Int) (by omega)).symm
++
++/-! Opposite behaviours occur in every cylinder of initial eastern data
++when the initial west is the single black edge. -/
++
++namespace Cylinders
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet (History West)
++
++/-- The value x 0 is ignored. The centre is initially black. -/
++def evolve (x : Nat → Bool) : History
++  | 0, i => if i ≤ 0 then decide (i=0) else x i.toNat
++  | t+1, i => if i ≤ 0 then rule (evolve x t (i-1)) (evolve x t i) (evolve x t (i+1))
++              else xor (evolve x t (i-1)) (evolve x t (i+1))
++
++private theorem west (x : Nat → Bool) : West (evolve x) := by
++  intro t i hi
++  simp [evolve,hi]
++
++private theorem east (x : Nat → Bool) : East90 (evolve x) := by
++  intro t i
++  simp only [evolve, ite_eq_right (show ¬ ((↑(i+1:Nat)):Int) ≤ 0 by omega)]
++  congr 2 <;> omega
++
++private theorem cone {x y : Nat → Bool} {R : Nat}
++    (same : ∀ i, 1 ≤ i → i ≤ R → x i = y i) (t : Nat) (i : Int) (fit : i+t ≤ R) :
++    evolve x t i = evolve y t i := by
++  induction t generalizing i with
++  | zero =>
++    by_cases hi : i ≤ 0
++    · simp [evolve,hi]
++    · simp [evolve,hi,same i.toNat (by omega) (by omega)]
++  | succ t ih =>
++    simp only [evolve,ih (i-1) (by omega),ih i (by omega),ih (i+1) (by omega)]
++
++/-- Every initial prefix can be extended by finitely many white cells to
++a longer cylinder on which one common witness defeats the proposed period
++p after T at observer j. The rest of the east is arbitrary. -/
++theorem finite_prefix_forces_break (x : Nat → Bool) (K j T p : Nat) (hp : 0 < p) :
++    ∃ R t, K ≤ R ∧ T ≤ t ∧ ∀ y : Nat → Bool,
++      (∀ i, 1 ≤ i → i ≤ R → y i = if i ≤ K then x i else false) →
++      evolve y (t+p) (j:Int) ≠ evolve y t (j:Int) := by
++  let z (i : Nat) := if i ≤ K then x i else false
++  have edge : LeftmostAt (evolve z) 0 0 := by
++    refine ⟨rfl,fun i hi => ?_⟩
++    simp [evolve,show i ≤ 0 by omega,show i ≠ 0 by omega]
++  have tail : Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic
++      (fun i : Nat => evolve z 0 (i:Int)) := by
++    refine ⟨K+1,1,by decide,fun i hi => ?_⟩
++    simp [evolve,z,show ¬i ≤ K by omega,show ¬i+1 ≤ K by omega,
++      show i ≠ 0 by omega,show ¬(i:Int)+1 ≤ 0 by omega]
++  have aper := hybrid_eastern_columns_aperiodic (west z) (east z) edge tail j
++  obtain ⟨t,ht,broken⟩ : ∃ t, T ≤ t ∧ evolve z (t+p) (j:Int) ≠ evolve z t (j:Int) := by
++    apply Classical.byContradiction
++    intro none
++    exact aper ⟨T,p,hp,fun t ht => Classical.byContradiction (fun diff => none ⟨t,ht,diff⟩)⟩
++  let R := max K (j+t+p)
++  refine ⟨R,t,Nat.le_max_left _ _,ht,?_⟩
++  intro y same
++  have room := Nat.le_max_right K (j+t+p)
++  have agree (i : Nat) (hi : 1 ≤ i) (bound : i ≤ R) : y i = z i := same i hi bound
++  rwa [cone agree (t+p) (j:Int) (by dsimp [R]; omega),cone agree t (j:Int) (by dsimp [R]; omega)]
++
++/-- In the same space of initial eastern rows, the prescribed prefix can
++also be completed to an orbit whose centre is eventually white. -/
++theorem finite_prefix_allows_white (x : Nat → Bool) (K : Nat) :
++    ∃ y : Nat → Bool, (∀ i, 1 ≤ i → i ≤ K → y i = x i) ∧
++      ∃ S, ∀ t, S ≤ t → evolve y t 0 = false := by
++  obtain ⟨h,hw,seed,he,keep,S,locks⟩ := DenseControl.eventually_white_completion x K
++  let y (i : Nat) := h 0 (i:Int)
++  have actual (t : Nat) (i : Int) : evolve y t i = h t i := by
++    induction t generalizing i with
++    | zero =>
++      by_cases hi : i ≤ 0
++      · simpa [evolve,hi] using (seed i hi).symm
++      · simp [evolve,hi,y,Int.toNat_of_nonneg (show 0 ≤ i by omega)]
++    | succ t ih =>
++      by_cases hi : i ≤ 0
++      · simp only [evolve,ite_eq_left hi,ih,hw t i hi]
++      · let k := (i-1).toNat
++        have eq := he t k
++        change h (t+1) ((k+1:Nat):Int) = xor (h t (k:Int)) (h t ((k+2:Nat):Int)) at eq
++        rw [show ((k+1:Nat):Int) = i by dsimp [k]; omega,
++          show (k:Int) = i-1 by dsimp [k]; omega,
++          show ((k+2:Nat):Int) = i+1 by dsimp [k]; omega] at eq
++        simpa only [evolve,ite_eq_right hi,ih] using eq.symm
++  exact ⟨y,keep,S,fun t ht => (actual t 0).trans (locks t ht)⟩
++
++end Cylinders
++
++end Ruliology.CellularAutomata.Rule30HybridNinety
+-- 
+2.54.0 (Apple Git-157)
+
