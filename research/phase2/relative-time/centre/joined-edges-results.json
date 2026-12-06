@@ -1,0 +1,39 @@
+{
+  "flip_range": [
+    3,
+    128
+  ],
+  "horizon": 1024,
+  "paths_heard": 126,
+  "pairs": 7875,
+  "cutoff_beyond_horizon": 0,
+  "joined_before_cutoff": 1787,
+  "split_before_cutoff": 1588,
+  "rejoined_before_cutoff": 1177,
+  "equal_at_last_prehearing_tick": 540,
+  "equal_at_endpoint": 540,
+  "first_join_at_hearing_only": 0,
+  "first_split_at_hearing_only": 0,
+  "all_split_transitions": 4157,
+  "splits_after_black_parent": 4157,
+  "first_witness": {
+    "flips": [
+      3,
+      4
+    ],
+    "join": [
+      2,
+      2
+    ],
+    "split": [
+      4,
+      1,
+      2
+    ],
+    "rejoin": [
+      5,
+      1
+    ],
+    "cutoff": 7
+  }
+}

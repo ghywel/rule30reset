@@ -25,3 +25,28 @@ K127's separate C program.
 Record searched with `python tools/find_known.py "joined edges" "shared
 doors" "separate again" "first hearing"`. K127 lists 236 first-hearing
 ticks for 4,094 perturbations and explicitly leaves separation unmeasured.
+
+## Results
+
+All 126 centres heard the extra cell before tick 1,024. Their first-hearing
+times exactly matched the independently written K127 C program. Of 7,875
+pairs, 1,787 joined before first hearing, **1,588 of those split (88.86%)**,
+and 1,177 of the split pairs later rejoined. All three registered predictions
+held. Of 4,157 split transitions, all 4,157 followed a black parent.
+
+There were 540 pairs sharing their first-hearing tick. They were already
+together at site +1 one tick earlier. Conversely, if one edge is about to
+reach the centre and the other shares its site at that tick, both are at +1
+with the same white parent and both are heard next. Thus endpoint co-location
+and a pre-hearing join count different events.
+
+The simplest witness adds a cell at +3 or +4 in separate histories. Both
+edges occupy site +2 at tick 2. At tick 4 they occupy +1 and +2, then both
+occupy +1 at tick 5. The +3 perturbation is heard at tick 7. A separate
+hand-sized replay with sets of black sites reproduced these coordinates.
+A common edge can hide a difference farther east. In a binary row, two
+perturbations first differing from the baseline at the same site agree
+with each other through that site. Their eastern differences survive and
+can separate the edges again.
+
+[Exact counts and witness](joined-edges-results.json) · [Frozen program](gptIntel_joined_edges.py)

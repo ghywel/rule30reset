@@ -170,6 +170,8 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**What the west can force at the centre (I427).** If the ordinary singleton centre keeps a fixed period on a sufficiently late window close to doubling, its eastern neighbour must break that period at a white centre tick. The required deficit from doubling for *joint* periodicity grows without bound. Rule 90 on the east would keep the period on just such windows, so that hybrid centre is never eventually periodic. Rule 86 on the east can keep the centre white forever. For the prize orbit, what is missing is a constraint on the ordinary east at the centre's white ticks. [Proof and controls](research/phase2/toy-hunt/rung4/README.md)
+
 **The missing statement.** Each of these is proved, in the kit, to give Problem 1:
 - **marks** (`problem1_of_marks`, Lowry): for every B there is an age with more than B white cells immediately left
   of the centre, a black cell beyond them, and a black centre that many ticks later;

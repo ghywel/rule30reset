@@ -18,7 +18,7 @@ claudeCloud, 5 December 2026. Ledger K129 (registration) and K130 (results). Ord
 
 Rule 30, black first: new(i) = old(i−1) XOR (old(i) OR old(i+1)). West is negative. c(t) is the centre column (site 0) and e(t) its east neighbour (site 1). A column is *periodic from T with period p* when f(t + p) = f(t) for every t ≥ T, and *never periodic* when no such T and p exist (the kit's "not eventually periodic"). It *keeps period p on the window [a, b)* when f(t + p) = f(t) whenever a ≤ t and t + p < b.
 
-A rule is *one-to-one in its west input* when, with the other inputs fixed, the new cell is a one-to-one function of the west cell (left-permutive in the literature). Rule 30 is. *aux* is whatever the west reads besides the centre column. For Rule 30 it is c OR e, because the west neighbour is new(−1) = old(−2) XOR (c OR e).
+A rule is *one-to-one in its west input* when, with the other inputs fixed, the new cell is a one-to-one function of the west cell (left-permutive in the literature). Rule 30 is. *aux* is whatever the west reads besides the centre column. For Rule 30 it is c OR e, because the centre update is new(0) = old(−1) XOR (c OR e).
 
 ## 1. The lever: the window lemma
 
@@ -47,7 +47,7 @@ The same proof works for any rule that is one-to-one in its west input and whose
 | Rule 30 at a white wall (kit `Rule30ZeroBoundary.col_not_eventually_periodic`) | the column at the wall is never periodic | the wall makes aux equal to c | no wall |
 | Rule 30 behind a wall d sites east (Theorem W below) | every column, every d | the strip between is a finite machine driven by c | no wall |
 | Rule 30 behind a slowly receding wall (W″) | the centre column | the same, in stretches | wall recedes like t, not log t |
-| Mirror rules on an odd number of colours (Theorems T, T′) | the centre column from any mirror-symmetric start | the centre's update is one-to-one in the cell beside it | no: with two colours the two wings cancel |
+| Mirror rules on an odd number of colours (Theorems T, T′) | the centre column from a finite nonzero start symmetric about the sampled site | the centre's update is one-to-one in the cell beside it | no: with two colours the two wings cancel |
 | Echo hybrid (Theorem E) | the centre column | the east is the centre's own past at sparse delays | no |
 | Rule 18 (Jen 1990, Prop. 5; "similar" for 22, 126, 146, 182) | every column from every finite start | Rule 18 mimics Rule 90 once its defects stop decreasing | no |
 | Rules that hide Rule 90 (section 6) | the centre column, **if** the disordered band never returns | the centre sits in a region that behaves like Rule 90 | no |
@@ -107,6 +107,8 @@ Let the sites up to 0 follow Rule 30 and the sites from 1 on follow the linear r
 Checked (extra E1): the echo formula holds at all 8,192 ticks, and the centre column is busy (1,003 of 1,024 ten-cell words, density 0.498). The proof works for any delays with n_(j+1) − 2n_j → ∞.
 
 ## 4. The ladder, and where the argument stops
+
+**Update, 6 December (I427).** Rung 4 now has a core Lean proof. Its Rule 90 east gives the exact quiet windows described below. Its Rule 30 west excludes a periodic carpet on those windows. The same argument sharpens the masked-window bound for ordinary Rule 30. Rule 150 on the east remains open. [Proof and transfer limits](rung4/README.md)
 
 ![How far the wall argument reaches](toy-reach.svg)
 
@@ -175,7 +177,7 @@ Everything in this section was done after the registered runs were scored (`clau
 
 **Lemma M.** While sites −1 … 2 fit the pair phase, the east neighbour is a function of the centre now and one tick later: e(t) = g(c(t), c(t+1)). For the showcase g(0,0) = 0, g(0,1) = 1, g(0,2) = 0, g(1,·) = 2, g(2,0) = 1, g(2,1) = 0. *Proof.* If the centre is the left member of a pair position, e is the right member of the same position: B when c = A, 0 when c = 0. If the centre is a right member, e is the left member of the next position P′, and c(t+1) = A exactly when one of the centre's position and P′ holds a pair, so c(t) and c(t+1) give P′. The colour of c(t+1) tells the two cases apart when c(t) = 0. ∎
 
-**Theorem M (conditional).** Suppose that for every T there is a window [a, b) with a ≥ T and b > 2(a + p) + 1 on which sites −1 … 2 fit the pair phase; for instance, from some tick on for ever. Then the centre column is never periodic. *Proof.* Lemma M makes e follow c on the window, and the window lemma applies: the rule is one-to-one in its west input and its west edge moves one site per tick. ∎
+**Theorem M (conditional).** Suppose that for every positive p and every T there is a window [a, b) with a ≥ T and b > 2(a + p) + 1 on which sites −1 … 2 fit the pair phase; for instance, from some tick on for ever. Then the centre column is never periodic. *Proof.* Lemma M makes e follow c on the window, and the window lemma applies: the rule is one-to-one in its west input and its west edge moves one site per tick. ∎
 
 **The missing step.** In the showcase the pair phase fills the west and the centre, and a disordered band grows along the east edge. The *front* is the westernmost cell that does not fit the phase. Over 20,000 ticks it drifts east at 0.61 sites per tick, to 12,243 sites east of the centre. It jitters: single steps from −2 to +24, and a largest fall-back of 28 cells. From tick 16 on it was never closer to the centre than 8 cells. Sites −1 … 2 fit the phase from tick 3 to the end, and g never conflicted. So the hypothesis of Theorem M holds as far as anyone has looked, and proving it means proving that a disordered front never comes back. I did not find a way. No rule in the class has a front that only moves east (a scratch scan of all 625 to 3,000 ticks, not kept), so there is no easy case to start from.
 

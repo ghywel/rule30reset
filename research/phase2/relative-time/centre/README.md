@@ -59,6 +59,8 @@ Drive the west half with any column d(t) in place of the centre: keep wheels 0 â
 
 Every lowest changed wheel is a child of an eventually white wheel (B3), as the rule requires. Four of the twelve drivers changed after tick 50 or 500 stopped at wheel 87,867 (B5). The rest left every certified final phase alone. A constant white or black column from tick 500 on is eventually periodic. Its settled west is the real one's on all 112,511 certified wheels. **So whatever settles on the west carries no trace of whether the centre is periodic.** A proof of Problem 1 has to use the unsettled band between the settling line and the light cone, or the east. This is the relative-time reading of kit `Rule30FourLeftSides` and `Rule30ErrorEdge`, checked on driven halves; it is not a new theorem.
 
+**I429 carrying read (6 December).** The door and the necessary condition for a fixed stopping wheel both carry. A shared western edge can split before hearing: this happened to 1,588 of the 1,787 pairs that met in the registered +3 through +128 census. The finite settled prefix supports the listed driver comparisons through its certified depth. Identical infinite settled histories and a periodic set of actual arrival ticks would each need a further argument. [Registered census and witness](joined-edges.md)
+
 ## 5. What this says about the centre column
 
 - **The centre is where two clocks meet.** The diagonal reads each wheel at the tick equal to its number. The news from the east keeps its own clock: light speed across the empty east, then the random-row damage speed. The centre hears the east only when its diagonal catches a news edge, and only through one of its own white cells.

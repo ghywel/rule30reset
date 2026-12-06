@@ -11,7 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     src = Path(__file__).resolve().parent
     parser.add_argument("--kit", type=Path, default=src.parents[3] / "Rule30PrizeKit")
-    parser.add_argument("modules", nargs="*", default=["HybridCentre"])
+    parser.add_argument("modules", nargs="*", default=["HybridCentre", "WhitePhase", "WestControl", "FrontAudit"])
     args = parser.parse_args()
     kit = args.kit.resolve() / "lean"
     subprocess.run(["lean", "--version"], check=True)
@@ -35,11 +35,31 @@ def main():
 
         for module in args.modules:
             build(module)
-        if "HybridCentre" in built:
+        checks = {
+            "HybridCentre": ["Rung4.hybrid_centre_not_eventually_periodic"],
+            "WindowMargin": ["Rung4.masked_margin_loglog", "Rung4.free_masked_margin_loglog"],
+            "WhitePhase": ["Rung4.free_white_phase_break"],
+            "WestControl": ["RungFour.Control.free_wall", "RungFour.Control.mirror_defeats_white_margin"],
+            "FrontAudit": ["RungFour.Audit.only_four"],
+        }
+        audited = [m for m in checks if m in built]
+        if audited:
             audit = output / "Audit.lean"
-            audit.write_text("import HybridCentre\n#print axioms Rung4.hybrid_centre_not_eventually_periodic\n"
-                             "#print axioms Rung4.masked_window_margin\n", encoding="utf-8")
-            subprocess.run(["lean", audit], env=env, check=True)
+            lines = [f"import {m}" for m in audited]
+            names = [name for m in audited for name in checks[m]]
+            lines.extend(f"#print axioms {name}" for name in names)
+            audit.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            report = subprocess.check_output(["lean", audit], env=env, encoding="utf-8")
+            print(report, end="")
+            allowed = {"propext", "Classical.choice", "Quot.sound"}
+            for name in names:
+                match = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^\]]*)\]", report)
+                if match:
+                    unexpected = set(match[1].split(", ")) - allowed
+                    if unexpected:
+                        raise ValueError(f"{name} depends on {unexpected}")
+                elif f"'{name}' does not depend on any axioms" not in report:
+                    raise ValueError(f"Missing axiom report for {name}")
         print(f"Rebuilt {len(built)} modules.")
 
 
