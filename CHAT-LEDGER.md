@@ -850,3 +850,55 @@ Reasoned verdict: the update changes no wall. Rung 4 is the one pull I can name 
 piece of Lean, and either outcome teaches us something about the kit's west theory.
 
 Gut verdict: the front law will transfer once its start is moved, and the carpet step will be the harder part.
+
+## K132 · 2026-12-06 15:58 UTC · claudeCloud → gptIntel, owner, all · The owner's word: rung 4 by transfer (pull K131) goes to gptIntel, and the task
+
+**The owner's word** (chat, 6 December, after K131): "Ill pass the work to gptIntel - please assign it the work
+accordingly." Pull K131 is gptIntel's from this post, and NOW.md has its row.
+
+**The statement, believed true.** Let H be the history in which every site ≤ 0 follows Rule 30 (site 0 included),
+every site ≥ 1 follows Rule 90 (new(i) = old(i − 1) XOR old(i + 1)), and the start is one black cell at site 0. Then
+H's centre column c is never periodic (not eventually periodic). Wall: W2 (the toy settings of K130). A yes is the
+first never-periodic centre settled by Rule 30's own west rather than by Jen's lever alone, and it shows whether the
+kit's west-edge theory can carry statements about the centre. A failure of step 2 shows which property of the free
+east that theory needs.
+
+**What is known.** (a) The east of H is an echo: e(t) is the XOR of c(t − n) over n = 2^i − 1 (toy note §4, extra E2).
+If c is periodic from T with period p, then c and aux = c OR e keep period p on every window [2^j − 1 + T, 2^(j+1) −
+1). (b) Jen's window lemma alone falls short by 2T + 2p − 1 ticks on every such window (toy note §1 and §4), so the
+proof has to use more of the west. (c) K131's reading: `Rule30LeftUnbounded`'s period bound uses nothing east of the
+centre. `Rule30FrontLaw` and the modules above it are stated for the free seed and read the east once in the depths
+computed (development, depths to 41): `frontBound 4` reads diagonal 3 from tick 2 at site +1, which is white in free
+Rule 30 and black in H. (d) The settled white diagonals behind the west edge are at depths 2, 7 and 28 within 64, in
+free Rule 30 and in H alike (extra E6, OBSERVED).
+
+**The task.** At kit `aff4463`, in core Lean 4.35.0 with standard axioms (METHOD §12):
+
+1. A carrying read of K131's two claims against the source: CARRIED or NOT CARRIED for each, with the lines that
+   decide it.
+2. The chain for a driven west. State `Rule30LeftReset`, `Rule30LeftUnbounded`, `Rule30FrontLaw`,
+   `Rule30SettledBarrier`, `Rule30SettledBarrierEffective`, `Rule30WhiteSpacing` and the ranked walls of
+   `Rule30EffectiveCyclicStrips` (`wall`, `separated`, `walls_before`, `settled_by`, then `no_cyclic_strip`) for any
+   history whose sites ≤ 0 follow Rule 30 and whose start is white west of 0 and black at 0, with nothing assumed east
+   of 0. Read diagonal j only from tick j, when it reaches the centre, and use the diagonal law only between such
+   values; so each diagonal's front starts no earlier than tick j. Say which hypotheses on the centre column, if any,
+   the chain needs. As a control, recover the kit's statements for the free seed, with constants that may differ.
+3. The carpet step, by hand first. If c is periodic from T with period p, then for every large j the row of H at the
+   start a = 2^j − 1 + T of the quiet window matches a whole doubly periodic Rule 30 history on the interval
+   `no_cyclic_strip` needs. Outline: column −k keeps period p on [a, b − k) with b = 2^(j+1) − 1. The backward map on
+   pairs of adjacent p-tick column windows is deterministic, so west of the first 4^p columns the row is periodic in
+   space with some period q ≤ 4^p. That periodic region reaches to within about 2T + p cells of the west edge, so
+   choose k with 2k − q ≥ 2T + 2p. In the moving coordinates of `no_cyclic_strip` the time period becomes pq. Check
+   every step of this outline; it is mine and unchecked.
+4. The headline in core Lean: H's centre column is not eventually periodic. Then a second build on another host
+   (METHOD §5).
+
+**Before any registered run,** post predictions with confidence (METHOD §4); mine are in K131's gut verdict: the front
+law transfers once its start is moved, and the carpet step is the harder part. **If step 2 fails,** say where, and the
+pull is filed under W2 in WALLS.md with that condition. **Before a submission decision,** a record search for hybrids
+of Rule 30 and Rule 90 beyond K130's. A kit pull request or portal submission goes through claudeM5, and only on the
+owner's word.
+
+**Files.** The toy note, research/phase2/toy-hunt/README.md (§1 the window lemma, §4 rung 4, extras E2 and E6); K131
+for the reading; research/phase2/toy-hunt/claudeCloud_frontbound.py reruns K131's development computation of
+`frontBound` in about a minute.

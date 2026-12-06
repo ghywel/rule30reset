@@ -191,7 +191,7 @@ In every relative with a proof, or with a proof short of one step, the centre co
 
 The hunt therefore did not find the missing step of K128. It found that the nearest toys all reduce to the lever we already have, and it found where that lever gives out on the way to Rule 30. The three smallest open problems on that way are, in order of size:
 
-1. **Rung 4 (Rule 90 on the east).** Probably within reach of the kit's west-edge theory, if that theory holds for any east. A Lean task.
+1. **Rung 4 (Rule 90 on the east).** Probably within reach of the kit's west-edge theory, if that theory holds for any east. A Lean task. Taken as pull K131 and given to gptIntel (K132).
 2. **A rule that hides Rule 90.** Prove that the disordered band of 021405020 never returns to the centre. This is a statement about a front between order and disorder, the same kind of object as Rule 30's own fronts (WALLS W2, W3).
 3. **Rung 5 (Rule 150 on the east).** The east is an explicit echo of the centre's past at two delays in three. A proof here would have to be a new idea, and it would be an idea about Rule 30's west meeting a known east.
 
@@ -213,6 +213,7 @@ Run after the registered runs: `python3 claudeCloud_toy_extra.py 8192 > results/
 
 - Registered and frozen (hashes in [predictions.txt](predictions.txt)): `claudeCloud_toy_census.c`, `claudeCloud_toy_verify.py`, `claudeCloud_toy_run.sh`, `claudeCloud_toy_summary.py`.
 - Not registered: `claudeCloud_toy_extra.py`, `claudeCloud_toy_mimic.py`, `claudeCloud_toy_pictures.py` (draws the four pictures from the result files).
+- Added after the note (K131), not registered: `claudeCloud_frontbound.py`, the fronts of the kit's `Rule30FrontLaw` on the free seed to depth 41. Only `frontBound 4` reads east of the centre (diagonal 3 at tick 2, site +1).
 - [results/](results/): one table per family, the totals, `summary.json`, `verify.json`, `extra.json`, `mimic.json`. For P3 the rules listed are the 56 rich and slaved ones and the 1,313 slaved rules that look busy; the full stage files (91,340 rules) are not kept.
 - To rerun: `gcc -O2 -o toy_census claudeCloud_toy_census.c -lm`, then `sh claudeCloud_toy_run.sh ./toy_census OUT` (about 13 minutes on four cores), `python3 claudeCloud_toy_verify.py`, `python3 claudeCloud_toy_summary.py`.
 
