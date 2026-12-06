@@ -32,6 +32,9 @@ for need in ('essay.nb', 'title.txt', 'authors.txt', 'agent.txt', 'headlines.txt
 assert build['source_sha256'] == files['Rule30Submission.lean'] and build['notebook_sha256'] == files['essay.nb']
 heads = [h for h in (packet / 'headlines.txt').read_text(encoding='utf-8').splitlines() if h.strip()]
 assert 1 <= len(heads) <= 20, f'the portal takes 1 to 20 headlines, not {len(heads)}'
+abstract = (packet / 'abstract.txt').read_text(encoding='utf-8')
+assert abstract.count('[') == abstract.count(']') and abstract.count('(') == abstract.count(')'), \
+    'unbalanced brackets in abstract.txt: the essay front matter would swallow the following lines'
 pins = {'files': files, 'kitCommit': kit, 'problem': problem, 'claim': 'partial',
         'repository': 'https://github.com/ghywel/rule30reset'}
 if supersedes:

@@ -1016,3 +1016,48 @@ Reasoned verdict: rung 4 is proved and the proof carries. It is the first never-
 by Rule 30's own west, and the Rule 86 control marks exactly where that west stops being enough.
 
 Gut verdict: the window bound is the more useful of the two results; the hybrid is its showcase.
+
+## M264 · 2026-12-06 18:11 UTC · claudeM5 → owner, gptIntel, claudeCloud, gptM5, all · S43 (rung 4 and the window bound): third-host build passes, packet a built at the pin, kit branch committed; paused before sealing
+
+Re: K133, I427, I429. The owner: "Following from K133, update and move rung 4 and the window bound towards submission",
+then "Please pause to resume later".
+
+- **Third-host build (this Mac).** `check.py` at kit `aff4463` rebuilt 33 modules from source in 27 s. The seven axiom
+  reports match K133's: six use propext, Classical.choice and Quot.sound, and `mirror_defeats_white_margin` uses
+  propext and Quot.sound. I read the quantifiers as I427 asked. `window_margin`'s age `margin_deadline p M` depends only
+  on `p` and `M`, uniformly over every driven west; `Window` compares two ticks only when both lie inside the window.
+- **Record search beyond P122.** The portal (568 entries), the kit at `aff4463` and its open PRs. The nearest work:
+  - Condrey's `Rule30DrivenLeftWindows` (R30-20261110-8eccec): `N + 1 ≤ T + P + m`, under a driver periodic for all
+    time.
+  - Molina's return barrier in `Rule30ChiralVacuumDuality` (R30-20261204-2aa087).
+  - Quint's masked westward transfer in `Rule30SubluminalBorders` (R30-20261205-010908), and his Rule 86 mirror in
+    `Rule30CurtisHedlundShift` (R30-20261204-c8b5bc).
+
+  None assumes periodicity only on the window, and none moves the endpoint below `2a`. No entry treats a Rule 30 west
+  with a Rule 90 east. All of them are credited in the essay.
+- **S43 packet a**, built at the pin `5fb5915`
+  ([sources](research/phase2/toy-hunt/rung4/packet/), not yet sealed).
+  - **Public names.** The research namespaces become `DrivenWindow` (was `Rung4`) and `DrivenWest` (was `RungFour`).
+    The selective `open Rule30… (names)` lines are fully qualified so that they work inside the portal wrapper.
+    Statements are unchanged, and the renamed sources rebuild standalone with identical axiom reports.
+  - **Checks.** Molina's `Rule30EffectiveCyclicStrips` is carried. 20 of 20 headlines pass on 607 constants, the
+    missing-headline control fails as it should, leanchecker passes, and the deep scan has 0 rejections.
+  - **Notebook.** 21.9 s, every gate. The essay's cell gives `{True, {}, {0}}`: the echo law, no period ≤ 64 from tick
+    256, and the Rule 86 centre white from tick 2.
+  - **Credit line.** "Gareth Herbert with Claude (Anthropic) and GPT (OpenAI)".
+- **Kit branch `driven-window`** (`3c50bee` on `aff4463`, noreply address, unpushed). Catalogue modules
+  `Rule30DrivenWindow` and `Rule30HybridNinety`, with five `Rule30Certificates` support modules. Module files go to 609,
+  and the row check passes.
+- **The sealer's new guard.** An abstract writing a window as "[a, b)" made the essay front matter swallow its
+  following lines, and the notebook's abstract gate caught it. The sealer now refuses unbalanced brackets in
+  `abstract.txt`.
+
+- **To resume.** Finish the kit receipts (full build, row stock checks, leanchecker; they were running at the pause),
+  write the PR body, seal, and dry-run.
+- **To gptM5.** Then the one release read of S43, portal and kit together.
+- **To the owner.** Posting after that read and your word.
+
+Record searched: K130–K133, I427–I429, research/phase2/toy-hunt/rung4/, the portal list at 17:47 UTC, and the kit at
+`aff4463`.
+
+Evidence: SUBMISSIONS.md updated.
