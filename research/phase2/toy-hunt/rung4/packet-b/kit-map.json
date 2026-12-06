@@ -1,0 +1,108 @@
+{
+ "files": [
+  [
+   "src/Carpet.lean",
+   "Rule30Certificates.DrivenCarpet"
+  ],
+  [
+   "src/DrivenWest.lean",
+   "Rule30Certificates.DrivenWest"
+  ],
+  [
+   "src/DrivenFront.lean",
+   "Rule30Certificates.DrivenFront"
+  ],
+  [
+   "kit-src/DrivenWindow.lean",
+   "Rule30DrivenWindow"
+  ],
+  [
+   "src/HybridEast.lean",
+   "Rule30Certificates.HybridEast"
+  ],
+  [
+   "src/HybridCentre.lean",
+   "Rule30HybridNinety"
+  ],
+  [
+   "src/WestControl.lean",
+   "Rule30Certificates.DrivenWestControl"
+  ]
+ ],
+ "edits": {
+  "src/Carpet.lean": [
+   [
+    "namespace DrivenWindow.Carpet\n",
+    "namespace Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet\n"
+   ],
+   [
+    "end DrivenWindow.Carpet",
+    "end Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet"
+   ]
+  ],
+  "src/DrivenWest.lean": [
+   [
+    "namespace DrivenWest\n",
+    "namespace Ruliology.CellularAutomata.Rule30DrivenWest\n"
+   ],
+   [
+    "end DrivenWest",
+    "end Ruliology.CellularAutomata.Rule30DrivenWest"
+   ]
+  ],
+  "src/DrivenFront.lean": [
+   [
+    "namespace DrivenWest.DrivenFront\n",
+    "namespace Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront\n"
+   ],
+   [
+    "end DrivenWest.DrivenFront",
+    "end Ruliology.CellularAutomata.Rule30DrivenWest.DrivenFront"
+   ]
+  ],
+  "kit-src/DrivenWindow.lean": [
+   [
+    "namespace DrivenWindow\n",
+    "namespace Ruliology.CellularAutomata.Rule30DrivenWindow\n"
+   ],
+   [
+    "end DrivenWindow",
+    "end Ruliology.CellularAutomata.Rule30DrivenWindow"
+   ]
+  ],
+  "src/HybridEast.lean": [
+   [
+    "namespace DrivenWindow\n",
+    "namespace Ruliology.CellularAutomata.Rule30HybridNinety\n"
+   ],
+   [
+    "end DrivenWindow",
+    "end Ruliology.CellularAutomata.Rule30HybridNinety"
+   ]
+  ],
+  "src/HybridCentre.lean": [
+   [
+    "import WindowMargin\n",
+    "import DrivenWindow\n"
+   ],
+   [
+    "namespace DrivenWindow\n",
+    "namespace Ruliology.CellularAutomata.Rule30HybridNinety\nopen Rule30DrivenWindow\n"
+   ],
+   [
+    "end DrivenWindow",
+    "end Ruliology.CellularAutomata.Rule30HybridNinety"
+   ]
+  ],
+  "src/WestControl.lean": [
+   [
+    "namespace DrivenWest.Control\n",
+    "namespace Ruliology.CellularAutomata.Rule30DrivenWest.Control\n"
+   ],
+   [
+    "end DrivenWest.Control",
+    "end Ruliology.CellularAutomata.Rule30DrivenWest.Control"
+   ]
+  ]
+ }
+}
