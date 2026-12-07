@@ -1,14 +1,14 @@
-<!-- kit-commit: 46066f9 2026-12-07 -->
+<!-- kit-commit: 7ac259a 2026-12-07 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `46066f9` (main, 2026-12-07),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `7ac259a` (main, 2026-12-07),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 608 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:25 UTC on 7 December the portal held 578 entries (576 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 609 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 22:17 UTC on 7 December the portal held 583 entries (580 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -380,6 +380,8 @@ For every integer `q ≥ 1`, an arbitrary trace on the eastward track of speed `
 row strictly east of its anchor determine exactly one full initial row (`Rule30SubluminalRealization`).
 A finite-radius cellular automaton commuting with Rule 30 is either the constant-white map or a shift by `d` of
 iterate `t`, with `abs(d)+t` at most its radius. The injective ones are exactly the shifts (`Rule30Centralizer`).
+Rule 30 has no coarse-graining at any supercell size `N`: a projection of the `N`-cell rows that commutes with the
+supercell rule, in the sense of Israeli and Goldenfeld, is one-to-one or constant (`Rule30CoarseGraining`).
 On any positive-width spacetime rectangle the XOR of all OR-shields equals its boundary parity. For each width
 this expresses Problem 2 as half density of the corrected western boundary signal (`Rule30SpacetimeCirculation`).
 

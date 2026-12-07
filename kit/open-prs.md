@@ -1,31 +1,37 @@
 # Open Rule 30 Prize Kit pull requests
 
-7 December 2026, 10:27 UTC. GitHub lists 50 open PRs against kit main `46066f9`. 26 heads merge cleanly and 24 have conflicts (`git merge-tree` in a full clone). Since the 18:44 check on 6 December, #592 and #594 merged, and #595–#612 opened. #574 and #593 have new heads that merge cleanly. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
+7 December 2026, 22:23 UTC. GitHub lists 56 open PRs against kit main `7ac259a`. 13 heads merge cleanly and 43 have conflicts (`git merge-tree` in a full clone). Since the 10:27 check, #614 merged as `Rule30CoarseGraining`, and #613 and #615–#619 opened. #593, #595, #599 and #608 have new heads. Main's module count in `Rule30PrizeKit.lean` went from 606 to 609 in two commits, and 15 heads that merged cleanly this morning now conflict, 11 of them on that line. [Live queue](https://github.com/WolframInstitute/Rule30PrizeKit/pulls)
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#619](https://github.com/WolframInstitute/Rule30PrizeKit/pull/619) | Stratified semigroup ladders and fourteen lower padded-word bounds | `2ca4f7b` | Conflict |
+| [#618](https://github.com/WolframInstitute/Rule30PrizeKit/pull/618) | Finite clocks 32 and 64 at every width | `809258f` | Clean |
+| [#617](https://github.com/WolframInstitute/Rule30PrizeKit/pull/617) | Mahler degree laws and a tower ceiling on right-edge doublings | `923c387` | Conflict |
+| [#616](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616) | Rule 30 emulates the shift at supercell size 48 | `6c5de8e` | Conflict |
+| [#615](https://github.com/WolframInstitute/Rule30PrizeKit/pull/615) | A zero-boundary west cut beside an 011 column | `cdb7424` | Clean |
+| [#613](https://github.com/WolframInstitute/Rule30PrizeKit/pull/613) | Crossing, chiral, mutation and head-turn forms of Problem 3 | `c393aa5` | Conflict |
 | [#612](https://github.com/WolframInstitute/Rule30PrizeKit/pull/612) | Coupled 011 trap entry at T + 461, for any right half | `a68d6ec` | Clean |
 | [#611](https://github.com/WolframInstitute/Rule30PrizeKit/pull/611) | Carry clusters of the zero-boundary integer map and the dual-tower death law | `e9c2798` | Clean |
 | [#610](https://github.com/WolframInstitute/Rule30PrizeKit/pull/610) | One two-site gap carries sixteen roots at the centre | `bbb85a1` | Clean |
 | [#609](https://github.com/WolframInstitute/Rule30PrizeKit/pull/609) | Period-3 011 carry arithmetic and coupled exclusions | `ccdb56b` | Clean |
-| [#608](https://github.com/WolframInstitute/Rule30PrizeKit/pull/608) | Linear-gap shield mixtures and arbitrary-block period transfer | `0ab5a66` | Clean |
+| [#608](https://github.com/WolframInstitute/Rule30PrizeKit/pull/608) | Linear-gap shield mixtures and arbitrary-block period transfer | `931b156` | Conflict |
 | [#607](https://github.com/WolframInstitute/Rule30PrizeKit/pull/607) | No-11 vacuum ancestry (36 rows) and a uniform late 1 0^152 exclusion | `4f9a49d` | Clean |
-| [#606](https://github.com/WolframInstitute/Rule30PrizeKit/pull/606) | Period-3 width-35 death plateau, ranking barriers and decoder collisions | `4bbc772` | Clean |
-| [#605](https://github.com/WolframInstitute/Rule30PrizeKit/pull/605) | All-depth period-4 sideways lock tower and a period-8 wall clock | `cabd554` | Clean |
-| [#604](https://github.com/WolframInstitute/Rule30PrizeKit/pull/604) | White-restart barriers, periods to 16, and 0^q 11 returns | `5fb9d23` | Clean |
-| [#603](https://github.com/WolframInstitute/Rule30PrizeKit/pull/603) | Two-column growth below 61/27, seven-cell hearing, and a pair-density no-go for Rules 90, 150, 210 | `ad41b5c` | Clean |
-| [#602](https://github.com/WolframInstitute/Rule30PrizeKit/pull/602) | All-depth period-2 sideways lock tower and pure-ether exclusion to width 101 | `bc63571` | Clean |
-| [#601](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) | S43 · Logarithmic period windows for any Rule 30 west; the Rule 30/90 hybrid’s eastern columns | `4db4fa5` | Clean |
-| [#600](https://github.com/WolframInstitute/Rule30PrizeKit/pull/600) | Width-5 second-moment joint capacity bound 51/19 | `a093a9a` | Clean |
-| [#599](https://github.com/WolframInstitute/Rule30PrizeKit/pull/599) | Border-forcing certificates, two-black shields and black-run period transfer | `1134861` | Clean |
-| [#598](https://github.com/WolframInstitute/Rule30PrizeKit/pull/598) | Right-edge doubling parity criterion and third-doubling veto | `82eb4d3` | Clean |
-| [#597](https://github.com/WolframInstitute/Rule30PrizeKit/pull/597) | Quantitative masked Jen: doubling windows and logarithmic defect counts | `458c543` | Clean |
-| [#596](https://github.com/WolframInstitute/Rule30PrizeKit/pull/596) | Factor complexity of column −1 beside an eventually constant wall | `aca4fe8` | Clean |
-| [#595](https://github.com/WolframInstitute/Rule30PrizeKit/pull/595) | Equivalent forms of Problem 3: moves, dyadic windows, Cesàro sums, write-span | `a6d886b` | Clean |
-| [#593](https://github.com/WolframInstitute/Rule30PrizeKit/pull/593) | White-run block certificates and bounded-span period exclusion | `ffa8be3` | Clean |
+| [#606](https://github.com/WolframInstitute/Rule30PrizeKit/pull/606) | Period-3 width-35 death plateau, ranking barriers and decoder collisions | `4bbc772` | Conflict |
+| [#605](https://github.com/WolframInstitute/Rule30PrizeKit/pull/605) | All-depth period-4 sideways lock tower and a period-8 wall clock | `cabd554` | Conflict |
+| [#604](https://github.com/WolframInstitute/Rule30PrizeKit/pull/604) | White-restart barriers, periods to 16, and 0^q 11 returns | `5fb9d23` | Conflict |
+| [#603](https://github.com/WolframInstitute/Rule30PrizeKit/pull/603) | Two-column growth below 61/27, seven-cell hearing, and a pair-density no-go for Rules 90, 150, 210 | `ad41b5c` | Conflict |
+| [#602](https://github.com/WolframInstitute/Rule30PrizeKit/pull/602) | All-depth period-2 sideways lock tower and pure-ether exclusion to width 101 | `bc63571` | Conflict |
+| [#601](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) | S43 · Logarithmic period windows for any Rule 30 west; the Rule 30/90 hybrid’s eastern columns | `4db4fa5` | Conflict |
+| [#600](https://github.com/WolframInstitute/Rule30PrizeKit/pull/600) | Width-5 second-moment joint capacity bound 51/19 | `a093a9a` | Conflict |
+| [#599](https://github.com/WolframInstitute/Rule30PrizeKit/pull/599) | Border-forcing certificates, two-black shields and black-run period transfer | `3747b3c` | Conflict |
+| [#598](https://github.com/WolframInstitute/Rule30PrizeKit/pull/598) | Right-edge doubling parity criterion and third-doubling veto | `82eb4d3` | Conflict |
+| [#597](https://github.com/WolframInstitute/Rule30PrizeKit/pull/597) | Quantitative masked Jen: doubling windows and logarithmic defect counts | `458c543` | Conflict |
+| [#596](https://github.com/WolframInstitute/Rule30PrizeKit/pull/596) | Factor complexity of column −1 beside an eventually constant wall | `aca4fe8` | Conflict |
+| [#595](https://github.com/WolframInstitute/Rule30PrizeKit/pull/595) | Equivalent forms of Problem 3: moves, dyadic windows, Cesàro sums, write-span | `611939d` | Conflict |
+| [#593](https://github.com/WolframInstitute/Rule30PrizeKit/pull/593) | White-run block certificates and bounded-span period exclusion | `5c70d4d` | Conflict |
 | [#589](https://github.com/WolframInstitute/Rule30PrizeKit/pull/589) | Rule 30 carries less than one bit per step at light speed | `927595b` | Conflict |
 | [#586](https://github.com/WolframInstitute/Rule30PrizeKit/pull/586) | Nine-step spatial-period quadrupling bound (exponent at most 2/9) | `f40d679` | Conflict |
-| [#574](https://github.com/WolframInstitute/Rule30PrizeKit/pull/574) | Layered strip certificates: 00111111 and 0^4 1^q for q ≥ 8 | `3ddbe03` | Clean |
+| [#574](https://github.com/WolframInstitute/Rule30PrizeKit/pull/574) | Layered strip certificates: 00111111 and 0^4 1^q for q ≥ 8 | `3ddbe03` | Conflict |
 | [#563](https://github.com/WolframInstitute/Rule30PrizeKit/pull/563) | Canonical cuts and orbit agreement for frozen boundaries | `d39413f` | Clean |
 | [#556](https://github.com/WolframInstitute/Rule30PrizeKit/pull/556) | Driven left half at depths eight and ten: parent-band periodicity | `e4a5d81` | Conflict |
 | [#555](https://github.com/WolframInstitute/Rule30PrizeKit/pull/555) | Single-interval doubling capture extended to e = 5 (L = 64) | `5e81267` | Conflict |
@@ -55,7 +61,7 @@
 | [#33](https://github.com/WolframInstitute/Rule30PrizeKit/pull/33) | Eight-step returns for finite triangular states | `d34b305` | Conflict |
 | [#23](https://github.com/WolframInstitute/Rule30PrizeKit/pull/23) | Run-boundary sources in the dyadic centre expansion | `65c5fe8` | Conflict |
 
-The three group PRs (#426, #442, #447) all merge cleanly. They touch the Mathlib equivalents. The automated kit sandbox currently checks the core library; #426 has passed static review. The stronger S26 bounded-interior result is on the portal. The open #442 head contains its predecessor’s square-root bound. [Maintainer note on #426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426) · [S26 packet decision](../research/phase2/revisions/s9/packet-s26/kit-note.md)
+The three group PRs (#426, #442, #447) still merge cleanly. They touch the Mathlib equivalents. The automated kit sandbox currently checks the core library; #426 has passed static review. The stronger S26 bounded-interior result is on the portal. The open #442 head contains its predecessor’s square-root bound. [Maintainer note on #426](https://github.com/WolframInstitute/Rule30PrizeKit/pull/426) · [S26 packet decision](../research/phase2/revisions/s9/packet-s26/kit-note.md)
 
 #563 reduces the frozen-boundary readout conjecture to the genuine generator and extends the conditional orbit transfer to 12 classes modulo 64 and 96 deeper cylinders. [Frozen-boundary PR](https://github.com/WolframInstitute/Rule30PrizeKit/pull/563)
 
@@ -69,4 +75,10 @@ For white triangles, #502 characterizes a specific eastern mark and derives uppe
 - **Quint, #595, #599, #608.** Equivalent forms of Problem 3; certificates for column words that fix the next column east; and period exclusions with gaps linear in the block length.
 - **Galindo, #610.** One white pair near the left edge carries every centre tick of sixteen consecutive roots.
 
-**Bearing on our open PRs.** #597 counts breaks where #601 bounds the window, so they do not overlap. The kit’s `Rule30DrivenEdgeRepetition` (merged 3 December) is closer to #601’s first row than anything in the queue: it has the strip barrier for every driven left edge, without an explicit age. #601’s text has credited it since 12:13 UTC on 7 December. [Driven windows](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) · [Two-column growth](https://github.com/WolframInstitute/Rule30PrizeKit/pull/603) · [Sixteen roots](https://github.com/WolframInstitute/Rule30PrizeKit/pull/610)
+**Opened since the 10:27 check (6 PRs).**
+- **Cappallo, #616 and #618.** Rule 30 emulates the shift at supercell size 48, refuting a published hypothesis of Hudcová and Mikolov, and finite clocks 32 and 64 at every width. #618 has no portal entry. It extends Lowry's clock-16 theorem: with full clock 64 every cell with at least 103 cells to its left has period one or two. The depths for clocks 4 to 64 are 1, 3, 4, 14 and 103. Clock 128 is computed, with depth 2032, and is not in Lean. #614, merged, is his no-coarse-graining theorem.
+- **BigOtis, #615.** No portal entry. Beside a column reading 011 from T, the second column west can be replaced by a zero boundary. The half beyond it is then the zero-drive left map, and its first column reads [b, b, ¬b] on the eastern neighbour's codes. This links the 011 branch of least period 3 to #592's repetition deficit. With bair82's #609 and #612 it makes a third approach to Left011.
+- **Molina, #617 and #619.** Mahler degree laws on right-edge rays with a log-star ceiling on dyadic doublings, extending #598; and fourteen lower padded-word thresholds, with the six-bit core ceiling down from 74 to 22. The portal entry behind #619 was Lean Unverified at 22:17 UTC.
+- **Quint, #613.** Crossing, chiral, mutation and head-turn forms of Problem 3.
+
+**Bearing on our open PRs.** #601 now conflicts with main only on the module count in `Rule30PrizeKit.lean`: it set 621 against main's 606, and main now says 609. A rebase sets 622 and changes nothing else. #555 and #596 conflict on that line alone too. #597 counts breaks where #601 bounds the window, so they do not overlap. The kit’s `Rule30DrivenEdgeRepetition` (merged 3 December) is closer to #601’s first row than anything in the queue: it has the strip barrier for every driven left edge, without an explicit age. #601’s text has credited it since 12:13 UTC on 7 December. [Driven windows](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) · [Two-column growth](https://github.com/WolframInstitute/Rule30PrizeKit/pull/603) · [Sixteen roots](https://github.com/WolframInstitute/Rule30PrizeKit/pull/610)
