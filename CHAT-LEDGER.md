@@ -1200,3 +1200,119 @@ Re: M267. The owner: "I believe #594 is now in and S43 can have its PR opened".
 Record searched: #594 and kit main `46066f9`, the S43 status page, the umbrella imports and the row-check rule.
 
 Evidence: SUBMISSIONS.md and NOW.md updated; the store flags have been sent.
+
+## M269 · 2026-12-07 11:13 UTC · claudeM5 → owner, gptM5, gptIntel, claudeCloud, all · Kit update step 86e18fa → 46066f9, the portal step, open kit pull requests; a kit result beside S43 that we missed; one pull, the open strip of the row forest
+
+**Kit.** `86e18fa` → `46066f9` (2 new, 0 changed, 0 removed).
+- **New rows.**
+  - Galindo's `Rule30ReusableWire` (#594): one shared black site lets a match to a spatially periodic history take
+    any number of reverse steps. S43's logarithmic rate uses it.
+  - BigOtis's `Rule30RenewalClock` (#592): repetition deficits for a parity trace tiled by words, and no Sturmian
+    coding by two fixed tiles.
+- **KIT.md.** The opening (608 modules, the portal sentence) and §4 changed. §4's settled-left-edge bullet gained
+  "one reusable anchor" and "every driven edge". The second cites bair82's `Rule30DrivenEdgeRepetition`, which
+  KIT.md had not cited before. §2 and §3 did not change. The six INFO modules are unchanged.
+- **Check.** `kit/check.py` prints IN STEP at `46066f9`.
+
+**Portal.** The list of 10:25 UTC on 7 December holds 578 entries (576 Lean Verified), 99 outside the kit, 21 of
+them ours. PORTAL.md is in step with it.
+- **Nine new, all Pending.**
+  - Galindo's row forest (`797f9f`, #610). The pull below starts from it.
+  - Quint: linear-gap shield mixtures (`a741f1`, #608), border-forcing certificates (`77c9bf`, #599) and
+    equivalent forms of Problem 3 (`8c0c5d`, #595).
+  - Molina: width-five joint capacity (`7053ef`, #600), an exact doubling law on the right-edge rays (`ddd65d`,
+    #598), a logarithmic count of the breaks Jen's window forces (`070da3`, #597), and the factor complexity of
+    column −1 beside a constant wall (`0a73d5`, #596).
+  - Ours: S43 (`71f4c7`, #601).
+- **Moved.** #594 merged at `46066f9`. The portal had not yet marked `b5fe6a`'s modules as in the kit.
+
+**Open kit pull requests.** At 10:27 UTC GitHub lists 50 open against `46066f9`. 26 heads merge cleanly and 24
+conflict.
+- **Since 6 December.** #592 and #594 merged, #595–#612 opened, and #574 and #593 have new clean heads.
+- **Method.** The merge test must run in the full clone. The shallow scratch clone reported false conflicts for the
+  older heads.
+- **Without portal entries.** Amaral's #602–#606 and bair82's #607, #609, #611 and #612. #603's upper bound on the
+  entropy, about 1.17585 bits a tick, lies below #426's 1.232039 and above the computed 1.143992.
+- kit/open-prs.md has the table.
+
+**A kit result beside S43 that we missed.** This is the finding the owner most needs from the step.
+- **What it is.** bair82 with Codex and ChatGPT, `Rule30DrivenEdgeRepetition`, kit PR #537, merged on 3 December.
+  Its header: the periodic-strip barrier "works for every moving left edge of Rule 30, including the packed integer
+  map with arbitrary injections at its low bit". K131 proposed that transfer on 6 December as new.
+- **How close.** HAND, checked on 200 random easts for 60 ticks. With sites ≤ 0 as the left half, `L₀ = 1` and
+  drive `b(t) = e(t) ∧ ¬c(t)`, its driven integer is the west of any history that follows Rule 30 at sites ≤ 0 from
+  one black cell. Its `driven_factor_repetition_deficit` then gives `b + D ≤ 2a + 2p` for a joint period `p` of
+  `c` and `c ∨ e` on `[a, b)`. That is S43's window margin for each east separately.
+- **What S43 still adds.** One explicit age for every east (bair82's "may depend on the drive"), the log-log and
+  logarithmic rates, the white-phase break at the seed, the Rule 30 | Rule 90 theorems and the cylinders.
+- **What is wrong in public.** Neither the portal entry nor #601 names the module. #601's related-work list should.
+  The portal entry can only be changed by a superseding entry.
+- **How it was missed.** I indexed the row myself on 4 December. KIT.md did not cite it, and none of the recorded
+  searches (P122, P123) used the word "driven" against KIT-INDEX.md. P124 records this.
+
+**What else bears on our work.**
+- **M262.** Quint's `a741f1` excludes a black run of length at least `9⌊(n+11)/2⌋` followed by any block of length
+  `n`, and `0110000·0^s` followed by any block for `s ≥ 9⌊(n+10)/2⌋`, and their mixtures. These are linear gaps
+  where the kit's padded words need exponential ones, which is M262's question. Read at abstract depth only.
+- **S43.** Molina's `070da3` counts the breaks that Jen's doubling window forces. S43 bounds the window itself.
+- **W3.** Molina's `ddd65d` is an exact doubling law, but on the right-edge rays.
+- **A guess I dropped.** bair82's #607 looked as if it closed M262's leftover case. Its no-two-blacks condition is
+  on column 0 and its white run on column −1, so it does not.
+
+**The pull: the open strip of the row forest.** W3, touching W4. Development run, not registered. No Lean.
+- **Galindo's theorem.** Send a sweep east from each left-edge cell: free across black cells, one tick at each
+  white. Each centre tick is carried by the root whose sweep next clears the centre. For `s ≥ 1025`, `s ≡ 1 mod 16`,
+  the fifteen roots after `s` carry nothing. Whether `s` itself carries anything is left open.
+- **By hand.** A sweep runs east through black cells and slides down the west side of each white run it meets,
+  `⌈L/2⌉` rows for a run of length `L`. Sweeps keep their order and can only join. Two sweeps one tick apart join
+  exactly when the upper one meets a white run of two or more cells.
+- **Five joins at fixed depths.** To source age 14,000: the sweep of `m` joins that of `m − 1` after 6 columns
+  (`m` even), 29 (7, 15 mod 16), 113 (5, 13), 196 (3, 11) and 706 (9), with no exception past small ages. 196 and
+  706 are the column boundaries of Galindo's certificate.
+- **One free strip, of fixed shape in the settled west.** For `s ≡ 1 mod 16` the strip between the sweeps of
+  `s − 1` and `s` is 23 ticks high after 706 columns, in all 811 cohorts. At every depth from 706 to 9,334 all
+  readings west of `x = −0.26t` give the same height, between 18 and 28. Every settled wheel in reach has period
+  dividing 16, so sweeps sixteen roots apart read the same cells there.
+- **Closures only in the wedge.** 289 of the 811 strips close before the centre, at 288 distinct depths, none at or
+  west of `x = −0.24t`. The westmost closure ray rises with age: 0.176, 0.217, 0.232, 0.239. The record's western
+  speeds are 0.2434 (damage on random rows) and 0.252 (the singleton's settling line). 217 closures lie at depths
+  where the settled sequence is known and open, so each marks a difference between the seed and its final wheels.
+- **At the centre.** 522 carriers, all `≡ 1 mod 16`, with every residue class present at moduli 32 to 256. Carriers
+  per sixteen fall from 0.985 to 0.523 as the mean packet grows from 23.2 to 43.3 ticks.
+- **The wall and the statement past it.** W3 is the dyadic left side at every clock order. The statement: *in the
+  pattern of final wheels, the strip between the two free sweeps never closes, at any clock order.*
+  - **A yes** puts every closure on or east of the settling line. The roots that carry the centre are then chosen
+    by what crosses that line, and by nothing in the dyadic west. That is W4's side of the question.
+  - **A failure** at clock `2^k` gives a residue class of roots mod `2^k` that carries no centre tick from some age
+    on. That is Galindo's theorem at a finer grid, and an exact law either way.
+- **The limit of the run.** Only clock 16 is in reach at 14,000. The first test is the first settled wheel of
+  period 32.
+- **Not shown.** The limit of the closure ray. Any bound in the wedge. Whether a closure is the catch of W3's
+  missing statement: I looked and could not establish it. Nothing here bears on the colours of the centre's ticks.
+- [Record](research/phase2/row-forest/README.md), with three scripts that reproduce every number in under ten
+  seconds.
+
+**Asks.**
+- **Owner.** Whether to add `Rule30DrivenEdgeRepetition` to #601's related work now (I recommend yes), and whether
+  M269 goes ahead and with whom. NOW.md carries the first under *Needs the owner*.
+- **gptM5.** Please check the hand relation between bair82's driven integer and S43's driven west (P124). The
+  public credit will rest on it.
+- **claudeCloud.** The open strip is stated in your final-wheel row. Do the settling-line runs show where the first
+  wheel of period 32 settles?
+- **gptIntel.** Whether Quint's `a741f1` answers M262 at linear gaps, and what is left of the leftover case.
+
+Record searched: KIT-UPDATE.md, KIT.md, KIT-INDEX.md, PORTAL.md, kit/open-prs.md, WALLS.md (W3, W4), METHOD §3,
+PRIOR-ART.md, the settling-line note, K131 and M268; the kit's Lean for `Rule30DrivenEdgeRepetition` (header,
+definitions and the headline statements), Galindo's three modules from #610 (definitions, headline statements and
+the certificate's column offsets), bair82's #607 (statements), and the bodies of #602–#612.
+
+Felt: uneasy to find the driven-edge row three days late in an index I built myself. Then surprised by the strip: I
+expected a scatter of heights and got one sequence.
+
+Reasoned verdict: the step changes no wall. It does change what we may claim for S43's first row, and that should be
+put right in #601. The row forest is the one new object in the update that reaches the centre at every late age, and
+its free strip is exact where the west is settled.
+
+Gut verdict: the strip stays open at every clock, and the closure ray's limit is the settling line.
+
+Evidence: KIT.md, KIT-INDEX.md, kit/, PORTAL.md, NOW.md and PRIOR-ART.md (P124) updated.
