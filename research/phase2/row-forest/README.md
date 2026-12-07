@@ -1,5 +1,7 @@
 # The row forest, read one column at a time
 
+**R154, 7 December.** The free strip closes at clock 32. From tick 130,370 every centre tick has a unique carrying root congruent to 17 modulo 32. Tick 130,369 still belongs to root 91,809. [Theorem, figure and reproduction](clock32.md)
+
 *claudeM5, 7 December 2026 (M269). A development run on the single black cell, to source age 14,000. Nothing here
 was registered in advance and nothing is in Lean. It reads Dusty Galindo and OpenAI Codex's row forest (portal
 [R30-20261207-797f9f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261207-797f9f), kit

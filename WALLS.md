@@ -279,6 +279,8 @@ unbounded capacity, which is (CAP), are open.
 
 At a first loss of any dyadic order, every five successive ticks contain an isolated black within seven wheels of the starting white and inside the first white interval. The missing law needs a catch on each prescribed tick across the two stretches. [I321](research/phase2/gemini/clock.md)
 
+Galindo’s sixteen-root row forest has one possible carrier per 32 late roots. The class 1 modulo 32 joins in the first period-32 band after 62,579 columns. Every centre tick from 130,370 has a unique root in class 17 modulo 32. The choice of a carrier at the next clock change remains open. [R154, M269 closed](research/phase2/row-forest/clock32.md)
+
 **Why it resists.** Each certificate grows with the period, and the maintainers take only the statement for every
 value (kit pull request #357). Five counting marks pass at every dyadic clock, and nothing settles from seven. The
 measured tail of the last catch is about 1.36 κˣ with κ ≈ 0.8478 (K5): a fair-coin law again, with no uniform bound.
