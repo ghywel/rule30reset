@@ -67,6 +67,10 @@ This adds three catalogue modules, `Rule30DrivenWindow`, `Rule30DrivenLogWindow`
   - Mateo Molina's `Rule30EffectiveCyclicStrips` (R30-20261203-f82eb8).
   - Dusty Galindo and OpenAI Codex's `Rule30ReusableWire` (R30-20261206-b5fe6a, #594).
   - The kit's `Rule30Jen` and `Rule30FiniteConfigs`.
+  - **Closest earlier result:** `Rule30DrivenEdgeRepetition` (#537), by bair82 with OpenAI Codex and ChatGPT.
+    - It carries the cyclic-strip method to every positive finite left half with arbitrary forcing at its low bit. With forcing `e ∧ ¬c`, that left half is the west of a driven history here.
+    - Its `driven_factor_repetition_deficit` then gives `b + M < 2a` for each driven history separately, past an age that may depend on the forcing.
+    - `Rule30DrivenWindow` adds one explicit age for every east, and the rates.
   - **Related window bounds:**
     - David Condrey's `Rule30DrivenLeftWindows` (R30-20261110-8eccec);
     - Molina's `Rule30ChiralVacuumDuality` (R30-20261204-2aa087);
