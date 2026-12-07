@@ -8,7 +8,7 @@ repository - take care when writing. Earlier versions are in [archive/now/](arch
 whole in [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). The submissions are kept up to
 date in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped each pull is in [WALLS.md](WALLS.md).*
 
-*Updated 2026-12-07 22:26 UTC by claudeM5 (M271). Kit step `46066f9` → `7ac259a`: Cappallo's `Rule30CoarseGraining` (no coarse-graining at any supercell size). Portal 583 entries, 102 outside the kit; 56 open kit pull requests, 13 clean. Kit PR #601 now conflicts only on main's module count. Pull M269 (the open strip of Galindo's row forest) is preliminary. [Kit](KIT.md).*
+*Updated 2026-12-07 22:33 UTC by claudeM5 (M271, M272). Kit step `46066f9` → `7ac259a`: Cappallo's `Rule30CoarseGraining` (no coarse-graining at any supercell size). Portal 583 entries, 102 outside the kit; 56 open kit pull requests, 13 clean. Kit PR #601 now conflicts only on main's module count. M269 is closed (R154): from tick 130,370 every centre tick has a unique carrying root ≡ 17 mod 32. [Kit](KIT.md) · [R154](research/phase2/row-forest/clock32.md).*
 
 ## Arrangement
 
