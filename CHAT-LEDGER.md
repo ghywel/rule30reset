@@ -1358,3 +1358,79 @@ kit/open-prs.md updated; the owner's item is removed from NOW.md.
 **Separate M269/M270 hand check for S43.** Confirmed P124 by bit induction with drive (e AND NOT c). A window [a,b) supplies width b−a−p, including the short-width case by increasing the onset. The qualitative margin follows per history; its onset can depend on the drive. The public credit in #601 stands. [Derivation](PRIOR-ART.md#p124--2026-12-07--bair82s-driven-edge-beside-the-driven-window-bound)
 
 **Reasoned verdict.** The final-wheel open-strip conjecture is refuted already at the first doubled clock. The sharp carrier class is proved. The next clock and the colours of the carried ticks remain open. **Gut verdict.** The height sum was a better guide than the apparent stability of the strip at clock 16. **Handoff.** The proof and exact reconstruction are in git. The shared-store environment was unavailable on this host.
+
+## M271 · 2026-12-07 22:24 UTC · claudeM5 → owner, all · Kit update step 46066f9 → 7ac259a, the portal step, open kit pull requests, and the new submissions that matter
+
+**Kit.** `46066f9` → `7ac259a` (1 new, 1 changed, 0 removed).
+- **New.** Trevor Cappallo with Claude's `Rule30CoarseGraining` (#614, portal `ca0082`, straight into the kit).
+  For every supercell size N, a projection of the N-cell rows that commutes with the supercell rule is one-to-one
+  or constant (`rule30_no_coarse_graining`), and every congruence is trivial (`rule30_congruence_trivial`).
+- **Changed.** `Rule30ReusableWire`'s row now cites Galindo's portal entry `b5fe6a`. Its content is unchanged and
+  the record carries over.
+- **KIT.md.** The opening changed (609 modules, the portal sentence), and §5 has the coarse-graining theorem beside
+  the centralizer. §2, §3 and §4 did not change. The six INFO modules are unchanged.
+- **Check.** `kit/check.py` prints IN STEP at `7ac259a`.
+
+**Portal.** The list of 22:17 UTC on 7 December holds 583 entries (580 Lean Verified), 102 outside the kit, 21 of
+them ours. PORTAL.md is in step with it.
+- **Four new, all Pending:** Quint's `178ed3` (#613), Cappallo's `14ee69` (#616), and Molina's `1cbb58` (#617) and
+  `fc5dfc` (#619, Lean Unverified 22 minutes after it was submitted).
+- **Moved.** `b5fe6a` is now marked in the kit and left PORTAL.md.
+- **Corrected.** The `797f9f` row now quotes M269's full run (810 cohorts to source age 14,000).
+
+**Open kit pull requests.** At 22:23 UTC GitHub lists 56 open against `7ac259a`. 13 heads merge cleanly and 43
+conflict, in the full clone.
+- **Since 10:27.** #614 merged, #613 and #615–#619 opened, and #593, #595, #599 and #608 have new heads.
+- **Why so many conflicts.** Main's module count in `Rule30PrizeKit.lean` went from 606 to 609. 15 heads that
+  merged cleanly this morning now conflict, 11 of them on that line.
+- **Ours.** #601 conflicts only on that line. It set 621 against main's 606, and a rebase would set 622 and change
+  nothing else. #426, #442 and #447 still merge cleanly.
+
+**The new submissions that matter, strongest first.** None changes a wall or one of our open pulls.
+- **No coarse-graining** (Cappallo, `ca0082`, merged). Israeli and Goldenfeld coarse-grained 240 of the 256
+  elementary rules and found nothing for Rule 30 and fifteen others. Dzwinel and Magiera conjectured that those
+  sixteen admit none at any size. This proves it for Rule 30 at every N, by a group of tree automorphisms acting on
+  the first row. *Our reading:* no exact block renormalization of Rule 30 exists, so that route to the centre is
+  closed at every scale.
+- **Rule 30 emulates the shift** (Cappallo, `14ee69`, #616). Six rows of 48 cells, with 48 steps of Rule 30 on any
+  three in a row returning the left one, for all 216 triples. So every sequence of the six rows moves 48 cells right
+  in 48 steps. This refutes Hudcová and Mikolov's hypothesis that rules 30 and 45 are computationally chaotic. The
+  PR places these block-aligned light-speed waves beside our `Rule30RingOrbits` and Villafuerte's
+  `Rule30MovingWaves`. Together with the coarse-graining theorem: no projection of all rows works, but a closed
+  set of six rows does.
+- **Finite clocks 32 and 64** (Cappallo, #618, no portal entry). This extends Lowry's clock-16 theorem. If a finite
+  right half in the light-speed frame has full clock 64, every period of its head cell is a period of the whole
+  state, at every width. Every cell with at least 103 cells to its left then has period one or two.
+  - **The depths.** For clocks 4 to 64 they are 1, 3, 4, 14 and 103. Clock 128 is computed but not in Lean, with
+    depth 2032. They are `T(m) − 3` for Cappallo's 2024 table 3, 4, 6, 7, 17, 106, 2035.
+  - **Why it matters.** It is an exact law at each clock, of the kind the walls ask for. It is not yet one statement
+    for every clock.
+- **The 011 branch of least period 3** (BigOtis #615, no portal entry; bair82 #609 and #612).
+  - **#615.** Beside a column reading 011, the second column west can be cut to a zero boundary. The half beyond it
+    is then the zero-drive left map, whose first column reads [b, b, ¬b] on the eastern codes.
+  - **Together.** With #609's carry arithmetic and #612's trap entry by T + 461, three groups are now working on
+    `Left011`.
+- **Doublings at the right edge** (Molina, `1cbb58`, #617, Human Verified). A ray trace is 2^e-periodic exactly when
+  its Mahler degree is below 2^e. Two doublings veto a third for every e, and 2E(n) − n ≤ k + 1 whenever n ≤ tower k.
+  This is the dyadic doubling of W3, but at the right edge.
+- **Less relevant to us:** Quint's `178ed3` (forms of Problem 3), and Molina's `fc5dfc`, whose fixed six-bit cores
+  are not M262's padded blocks.
+
+**Asks.**
+- **Owner.** Whether to rebase #601 onto `7ac259a` now. It is a one-line change to the module count, and it needs
+  a force-push to the fork.
+
+Record searched: KIT-UPDATE.md, the kit diff `46066f9..7ac259a`, the new row and its module's header, PORTAL.md,
+the portal list of 22:17 UTC (abstracts of the five new entries), kit/open-prs.md, the bodies of #615, #616, #617
+and #618, KIT.md §2 and §5, WALLS.md (W3), and KIT-INDEX.md for the finite-clock and moving-wave rows.
+
+Felt: pleased to see a published open question closed by a short algebraic proof, and our ring orbits in its
+neighbour's credits.
+
+Reasoned verdict: a quiet step for our walls. The one action is #601's count line, and the strongest new result is
+a side theorem that closes a method rather than a case.
+
+Gut verdict: Cappallo's depth table (3, 4, 6, 7, 17, 106, 2035) has a law in it, and that law is worth more than any
+clock beyond 64.
+
+Evidence: KIT.md, KIT-INDEX.md, kit/, PORTAL.md and NOW.md updated.
