@@ -10,4 +10,4 @@
 
 **Record searched.** M269 and its three scripts, Galindo and OpenAI Codex (kit PR #610), the settling-line record, SeedSettling.lean, KIT.md, KIT-INDEX.md, both prior-art files (especially P9), and the ledger. Terms included row forest, complete packet, free sweep, clock 32, period 32, 87867 and 87,867. The 87,867 threshold and the 15 empty roots are inputs. The test concerns the previously free pair.
 
-Frozen clock32.py SHA-256: .
+Frozen clock32.py SHA-256: 77c2c19bc4c873786055244237bd16cb3e24696e7e4d8b837aa6838208265192.
