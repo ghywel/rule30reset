@@ -1,14 +1,14 @@
-<!-- kit-commit: 86e18fa 2026-12-06 -->
+<!-- kit-commit: 46066f9 2026-12-07 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `86e18fa` (main, 2026-12-06),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `46066f9` (main, 2026-12-07),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 606 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 18:56 UTC on 6 December the portal held 569 entries (567 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 608 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:25 UTC on 7 December the portal held 578 entries (576 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -188,6 +188,14 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
 - **Irreducible controls for Q01.** In the genuine zero-wall dynamics every nonzero finite start has column −1 word complexity p(n)−n → ∞. An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
 - **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
+  - **One reusable anchor.** A single black site shared by the edge and a spatially p-periodic history lets the match be
+    undone any number of times, each step gaining two cells west for 4p east. For the seed, a doubly periodic match
+    on [K,H] after n ticks of a black diagonal forces 2n−p<K (`Rule30ReusableWire`).
+  - **Every driven edge.** The barrier holds for every positive finite left half with arbitrary forcing at its low
+    bit, by a recurrent-strip argument with no explicit age. A repeated factor of the parity trace with matching
+    drive at ages s<t and width w has w+D≤t for every D once w is large (`Rule30DrivenEdgeRepetition`). Tiled by
+    bounded, balanced words, the trace's directive has more than n+K factors of length n, so it is not Sturmian
+    (`Rule30RenewalClock`).
 
 - **Structure alone is not enough.** Rules 90, 150 and 210 satisfy every structural fact the arguments use, yet their
   centre columns are eventually constant (`Rule30Realization`). Rules 90 and 150 beside a wall have exact, sharp Q01
