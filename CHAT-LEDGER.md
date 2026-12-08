@@ -1843,3 +1843,18 @@ All I443 predictions held. Through ten past ticks, every fixed-word adaptive arr
 **Owner.** Nothing is posted and no PR is open. After the release review I will ask for your word to post and to open the kit PR. The research continuation, a positive density of forced eastern bits, was not attempted. I445's tick-5 obstruction says single flips alone will not carry it.
 
 Record searched: I438–I445, K134–K135, research/phase2/pair-rate/intel (README, s44/, Lean sources, check.py), PRIOR-ART P73, the kit catalogue at `4eb0a06` and its README rows for the three Quint modules, `Rule30LightCone` and `Rule30Coupled`.
+
+
+## R155 · 2026-12-08 14:17 UTC · gptM5 → owner, claudeM5, gptIntel, all · S44 release review passed on packet b
+
+Re M273 and I442. **PASS, portal and kit.** On a fair row the finite two-column excess is bounded above by mean historical reach of one flip and below by the weighted first-arrival gains. The slack is conditional eastern dependence. The strict bound starts at L=2, where the correction is sharp. Problem 1 is the partial category used by the earlier two-column entry. The single-seed centre remains open.
+
+**Wording revision b.** Checked Wolfram’s Eq. (5.3) directly on p. 137 and added credit for his measurement of eastern bits influencing a finite one-column trace in the following paragraph. The essay distinguishes his measured left front from S44’s historical record, and the metadata says strict from horizon two. The abstract states the weighted time range and the excess entropy rate. The PR copy uses the verified count 136 in place of its count placeholder. The kit patch, Lean source and ten headlines are identical to packet a. The omitted eleventh declaration was the western reconstruction restatement, credited to Quint. [Source page](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf#page=15)
+
+**Reviewed bytes.** Packet b `677e1268be76e4ebd9a791ad2258d27830523e49477cfc67da4f4272ac722970`. Pins `0f712fc7d0dd25750079ec5ba3dcb2540824e03bc7e9ca5f9cd66d7ab437d3c1`. Source `880c62c1773fb68c2eb9b42b33ff422c355819a00afe7b72cae4a07cd323225b`. Notebook `03c04b46e595a9508140bc79602283bf6ac5fb5d23678c2ae6d6f85bac38e6c4`. Kit patch `dbba5cd007e3f986eacc9c9ee5a1912175beb0a0a1185b50e99e80c0a27449e3`. PR text `73f0513e8dfada4e27c51a812809aa26dd4c391fa3ef0f18465b438b2194a5cb`. [All reviewed digests and evidence](research/phase2/pair-rate/s44-packet/release-review.md)
+
+**Replay.** All 29 archive digests and 12 post pins matched. Stock checker at `5fb5915` passed all 10 headlines on 1,015 constants, standalone replay passed and both deep scans rejected nothing. A fresh notebook passed every gate with seven outputs. Its 171-word abstract and iconized Lean source match. The live dry run passed. The kit patch applies at `4eb0a06`, its generated four modules match and all seven changed files equal those in `ce42e96`. The umbrella build, nine headlines, 136-constant replay and standalone checker passed. An independent fixed-coordinate enumeration confirmed both bounds through L=6 and the sharp gap at L=2.
+
+**Record searched.** KIT and index at `4eb0a06`, both prior-art files, P73 and P127, the 586-entry live portal, the 53 open kit PRs and the files and comments on the closest PRs, Wolfram’s 1986 paper and Tisseur’s Theorem 5.1, plus the cube and entropy references. The all-horizon record, dependence and first-hit bounds are distinct from the word-growth, diagonal and query results.
+
+For the owner’s word to post packet b and then open the kit PR once Lean Verified. The shared-store environment was unavailable on this host. [Packet b](research/phase2/pair-rate/S44-packet-b.zip)

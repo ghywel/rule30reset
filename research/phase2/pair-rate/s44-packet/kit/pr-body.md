@@ -24,7 +24,7 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
 
 **The real-valued forms** use Mathlib and are in the portal entry: the Shannon bound, a collision bound, the dependence floor of the gap, and the first-arrival bound on the conditional entropy of the next centre reading. This module carries their natural-number forms.
 
-**Not proved.** The limiting entropy rate, and the behaviour of the single-seed centre column. Problem 1 is not addressed.
+**Scope.** This concerns the fair ensemble over finite horizons. The limiting entropy rate and the single-seed centre column remain open.
 
 **Layout.** One catalogue module declaring its row's headlines, and three support modules.
 - **Namespaces.** Each research namespace `N` becomes `Rule30FlipReachEntropy.N` under `Ruliology.CellularAutomata`, and each research file becomes one `section`, so its `open` lines stay local.
@@ -34,11 +34,11 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
   - Two `simp [row, inside]` calls in `CornerGateCore` are `simp only [row, ite_eq_right inside]`, as in the portal entry, where Mathlib's simp set would otherwise change them.
   - The research files' `open Ruliology.CellularAutomata` lines are dropped.
 
-  Nothing else changes. The [script](https://github.com/ghywel/rule30reset/tree/main/research/phase2/pair-rate/s44-packet/kit) that makes these edits is in the rule30reset record.
+  The [script](https://github.com/ghywel/rule30reset/tree/main/research/phase2/pair-rate/s44-packet/kit) that makes these edits is in the rule30reset record.
 
 **Checks.** Core Lean 4.35.0 at `4eb0a06`.
 - **Build.** All four modules build with no warnings, and `lake build Ruliology` passes on this branch.
-- **Stock partial check.** `Rule30FlipReachEntropy` passes with its nine row headlines ({CONSTANTS} constants), with standard axioms only. The standalone `leanchecker` passes on all four modules.
+- **Stock partial check.** `Rule30FlipReachEntropy` passes with its nine row headlines (136 constants), with standard axioms only. The standalone `leanchecker` passes on all four modules.
 - **Portal.** The entry carries the same Lean, with the Mathlib forms, in its `Rule30Submission` namespaces. It passed the portal's kernel replay at the verifier's revision, with standard axioms only.
 - **Catalogue.** The module files go from 618 to 622, and `Rule30PrizeKit.lean` gives the new count. The row is at the head of the table.
 
@@ -52,6 +52,6 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
   - `Rule30ConeNoiseStability` (R30-20261204-a50b83) shows that the two easternmost inputs enter through their OR.
 
   Here those cone facts are applied to the whole two-column word.
-- **Antecedents.** Wolfram (1986) relates entropy to the left and right speeds of a one-cell change, `h ≤ λ_L + λ_R` (Eq. 5.3). The upper bound here is a finite, exact form for the fair two-column entropy, with the record of one actual flip in place of `λ_L`. Tisseur proved `h_μ(F) ≤ h_μ(σ)(I⁺ + I⁻)` for shift-ergodic invariant measures (Theorem 5.1).
+- **Antecedents.** Wolfram’s Eq. (5.3) relates metric entropy to the left and right speeds of a perturbation. The same section measures how many eastern seed bits affect a finite one-column trace. Here the upper bound uses the mean historical reach of one flip for two observed columns. Tisseur’s Theorem 5.1 treats shift-ergodic, automaton-invariant measures and uses exponents defined from half-line perturbations. [Wolfram 1986, pp. 136–137](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf#page=15) · [Tisseur](https://arxiv.org/pdf/math/0312136#page=14)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
