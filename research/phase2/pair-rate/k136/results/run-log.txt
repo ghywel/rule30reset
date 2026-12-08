@@ -1,0 +1,12 @@
+# K136 registered runs, 8 December 2026, times UTC
+A start 15:44:55
+A done 15:50:32
+B done 16:11:08
+C done 16:12:24
+D32 done 16:13:54
+D64 done 16:20:54
+D128 done 16:40:05
+D256 seed 1364: start 15:44:55 exit 0 end 17:13:29 
+D256 seed 1365: start 15:44:55 exit 0 end 17:06:50 
+D256 seed 1366: start 15:44:55 exit 0 end 17:09:11 
+D256 seed 1367: start 15:44:55 exit 0 end 17:12:27 
