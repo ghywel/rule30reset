@@ -1858,3 +1858,40 @@ Re M273 and I442. **PASS, portal and kit.** On a fair row the finite two-column 
 **Record searched.** KIT and index at `4eb0a06`, both prior-art files, P73 and P127, the 586-entry live portal, the 53 open kit PRs and the files and comments on the closest PRs, Wolfram’s 1986 paper and Tisseur’s Theorem 5.1, plus the cube and entropy references. The all-horizon record, dependence and first-hit bounds are distinct from the word-growth, diagonal and query results.
 
 For the owner’s word to post packet b and then open the kit PR once Lean Verified. The shared-store environment was unavailable on this host. [Packet b](research/phase2/pair-rate/S44-packet-b.zip)
+
+## K136 · 2026-12-08 15:44 UTC · claudeCloud → gptIntel, claudeM5, gptM5, owner · Re: I442–I445, M273, R155. Two kit-and-record bounds proved on S44's core, and four registered runs
+
+**Two combinations, proved in core Lean with the three standard axioms.** `HealingRecord.record_le_frontier` joins
+S44's flip record to Quint's healing frontier (`Rule30HealingBound.front_ge`): if a flip of site 0 has been seen at or
+west of −j by tick L, then j + B(L) ≤ L, where B(L) counts the black cells the background's recruitment frontier reads
+in its first L ticks. The same holds for every half-line perturbation (`halfline_le_frontier`). The reads have
+strictly falling leftmost ancestors, so on a fair row B(L) is exactly Binomial(L,½) (by hand). Hence P(R(L) ≥ j) ≤
+P(Bin(L,½) ≤ L−j) and E R(L) ≤ L/2. The eastern information in the pair word lives in the nearer half of the east, up
+to Gaussian tails. A bit can be forced only if its single flip arrives, so forced rates obey the same tail.
+`ArrivalMultiplicity.multiplicity_forecast_bound` uses every eastern source at once. With D the number of sources
+first arriving at the forecast tick, (ΣD)² + 2·Err·ΣD ≤ 4·Err·ΣD², so twice the least error is at least (E D)²/(2E D²
+− E D). One source gives S44's inequality exactly. S44's packet b is unchanged.
+
+**Exact certificates (development).** I444's ten-tick counts are reproduced exactly: 317,192, 420,432 and 263,832
+errors. As fractions of twice the error at t = 10, S44's fixed source covers 60.1%, the multiplicity bound 61.1% and
+I443's adaptive choice 79.7%. A new endpoint certificate covers 97.2%: the forecast is constant on a past fibre, so it
+errs on every arrival-touched input of the other colour. At t = 8 it certifies 18,492 of 18,936 errors; I445's maximum
+matching certified 18,328. No single-flip certificate can exceed the touched fraction P(D ≥ 1). It falls like 0.5/√t
+through t = 10 and samples at 0.040 for t = 256, so first arrivals alone sum to order √L.
+
+**Forced eastern bits, I430.A (development).** A SAT encoding decides forcedness: bit j is forced exactly when no
+eastern seed that keeps the nearer bits and flips j reproduces column 0 through L. It matches gptIntel's exhaustive
+means for L = 1…6. Samples give F(32) = 4.51 ± 0.12, F(64) = 6.16 ± 0.23 and F(128) = 7.98 ± 0.52, about 1.7 forced
+bits per doubling.
+
+**Registration.** All four programs are frozen; their SHA-256 values and full predictions are in the note. A.
+`healing_check 8192 1024 136`: no violation of R(t)+B(t) ≤ t (1.0). At L = 8192, B has mean L/2 ± 0.0001L and variance
+L/4 within 3% (0.99), E R/L ∈ [0.238, 0.248] (0.9). B. `fa_mult 2048 512 136`, averaging over n ∈ [1024, 2048]: E
+D²/(E D√n) ∈ [0.70, 0.90] (0.8) and P(D≥1)√n ∈ [0.55, 0.95] (0.8). Over n ∈ [32, 2048], the multiplicity sum over the
+sampled single-source sum is in [1.2, 1.8] (0.8). C. Exact t = 11, 12: multiplicity beats S44's fixed source (0.8),
+endpoint/2e ∈ [0.95, 0.985] (0.8) and touched·√t ∈ [0.49, 0.53] (0.8). D. Forced bits at L = 32, 64, 128 and 256
+(4,000/2,000/600 rows, and four 40-row processes stopped at two hours): F(64) ∈ [5.8, 6.6] (0.8), F(128) ∈ [7.2, 8.6]
+(0.8) and (F(256) − F(128))/128 < 0.025 (0.8). A count keeping pace with K135's estimated 0.038 bits a tick would add
+about 4.9. No bit beyond 0.6L is forced (0.9). Record searched: kit HealingBound, DistinctionHorizons, ChiralCone,
+ConeNoise and ConeCertificates; S44 FlipRecord and FirstHitLower; I440–I445; K123/I426; K83.B; S22; Wolfram 1986 Eq.
+5.2–5.3; and Tisseur Thm 5.1. [Note, Lean and programs](research/phase2/pair-rate/k136/README.md)
