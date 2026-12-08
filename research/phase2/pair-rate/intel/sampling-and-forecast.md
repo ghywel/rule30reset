@@ -29,6 +29,18 @@ The bounds p ≤ log₂(1+p) ≤ p/ln 2 hold on [0,1]. Consequently exponential 
 
 Count a contact against **all** survivors, including those with a censored first-difference depth. At tick 8,191 the archived table reports 6,952 contacts, 45,848 finite-depth survivors and 202,955 censored-depth survivors. The contact estimate is 6,952/248,803, or 2.794%. The summary script's 15.16% conditions on a resolved depth. The K135 plot omits this terminal mean depth. [Archived depth counts](../results/agree-depth.tsv)
 
+## A sharper test using the shared driver
+
+For a fixed temporal word c, let S_c(L) be the probability of agreement between two independent eastern starts. The physical change of coordinates writes the Shannon excess G(L) as the mean, over c, of the Shannon entropy of the masked output of one uniform eastern start. Applying the collision lower bound within each drive fibre and then Jensen's inequality gives
+
+~~~text
+G(L) ≥ E_c[−log₂ S_c(L)] ≥ −log₂ S(L).
+~~~
+
+Consequently it suffices, for each sufficiently large L, to find a proportion at least δ of length-L drivers with S_c(L) ≤ 2^(−aL), for some fixed a,δ>0. This gives liminf G(L)/L ≥ aδ and the same lower bound on the lower mean historical single-flip speed. Exceptional drivers may keep S(L) from decaying exponentially. The change of coordinates, the unconditional collision bound and the physical record bound are kernel-checked. The conditional comparison here applies the usual Shannon–collision inequality separately to each finite output distribution. [Physical change of coordinates](DrivenCollision.lean) · [Finite collision and record bounds](DrivenCollisionBits.lean)
+
+Even the last few driver bits improve the collision floor with the existing counts. If the final r bits are black and the preceding bit is white, those black bits impose no further tests. Before that suffix, conditioning the fresh last bit to be white gives agreement probability 2S(L−r)−S(L−r−1). The class has probability 2^(−r−1). If only the last k bits are inspected, the remaining all-black suffix class has probability 2^(−k) and agreement probability S(L−k). Average the negative base-two logarithms of these probabilities with their class weights. At L=27 and k=5 this gives 3.97979185 bits, up from 3.97438426 bits using the unconditional collision probability. The exact Shannon excess is already larger at this finite length. The potential gain for the wall is the weaker requirement on long typical or positive-proportion drivers. [Exact S(22) through S(27)](physical-counts.tsv)
+
 ## What the plain run supports
 
 The no-copy control has 6,490 survivors out of 20,000,000,000 at L=384. Under ideal independent fair trials the count has the binomial law. At S(384)=0.000000334 the exact lower-tail probability of observing at most 6,490 is less than 0.009967. It decreases for all larger probabilities. Inverting this test gives a one-sided 99% upper confidence bound 0.000000334 for S(384), or a lower confidence bound of 21.513648 bits for −log₂ S(384). The replay bounds the binomial sum by positive, outward-rounded decimal arithmetic. The actual code takes a fixed seed for xoshiro256** with SplitMix initialization by OpenMP thread. The confidence statement models this pseudorandom sample as independent, ideal fair bits. The 16-run cloning estimates play no role here. [Plain sampler](../claudeCloud_agree_plain.cpp) · [Counts](../results/plain384.txt) · [Replay](forecast_audit.py)
