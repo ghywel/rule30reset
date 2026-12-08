@@ -1,4 +1,4 @@
-This adds one catalogue module, `Rule30FlipReachEntropy`, with three support modules under `Rule30Certificates/`. On a fair row, it bounds the information in two adjacent Rule 30 columns above and below by how far west one flipped cell reaches.
+This adds one catalogue module, `Rule30FlipReachEntropy`, with three support modules under `Rule30Certificates/`. On a fair row, it bounds the information in two adjacent Rule 30 columns above and below by how far west one flipped cell reaches, and keeps that reach behind the healing frontier of `Rule30HealingBound`.
 
 **The setting.** Take independent fair bits at sites `-L-1` through `L`. `PhysicalEntropy.label L` is the word of sites `-1` and `0` from tick 0 through tick `L`. `OriginMean.record L u` is the greatest distance west reached through tick `L` by a flip of site 0, its historical westward record.
 
@@ -12,6 +12,11 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
 
 **The exact deficit** (`EastDependence.inside_record`). The directed edges inside the fibres and the summed records add to `L · 2^n` exactly. So the gap between the two sides of the bound is an averaged conditional dual total correlation of the eastern seed bits.
 
+**The frontier ceiling.**
+- **One flip** (`HealingRecord.reach_le_frontier`). A flip seen at or west of `-j` by tick `L` satisfies `j + B ≤ L`, where `B = recruitCount (evol x) L` counts the black cells read in the first `L` ticks by the recruitment frontier of `Rule30HealingBound`.
+- **Any eastern change** (`HealingRecord.halfline_le_frontier`). The same holds for every change confined to the eastern half-line.
+- On a fair row the frontier's reads are fair coins, so `B` is binomial and the mean record is at most `L/2`. That step is by hand and is explained in the portal entry.
+
 **The gap.**
 - **Zero at `L = 1`** (`CornerSharp.product_one`).
 - **Strict from `L = 2`** (`CornerPhysicalCount.physical_product`). On `2^L` faces, the two furthest eastern inputs enter through their OR and split the word three to one. Each face costs a factor `27/16`. The faces come from `Rule30Certificates.FlipReachCorner`.
@@ -21,6 +26,7 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
 - **First contact** (`FirstHitLower.first_contact`). On a first arrival from depth `j`, a row and its flip at `j` share their western history and have opposite next centre colours.
 - **Paired errors** (`FirstHitLower.paired_errors`). So any forecast of the centre from the western past errs on exactly one of the two.
 - **Summed** (`FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast`). Over the cube, twice the forecast errors bound the record gains.
+- **All sources at once** (`ArrivalMultiplicity.multiplicity_forecast_bound`). With `D` the number of listed eastern sources first arriving at the forecast tick and `e` the forecast's error, summed over the cube, `(ΣD)² + 2(Σe)(ΣD) ≤ 4(Σe)(ΣD²)`. With one source it reduces to `FirstHitLower.finite_forecast_bound`.
 
 **The real-valued forms** use Mathlib and are in the portal entry: the Shannon bound, a collision bound, the dependence floor of the gap, and the first-arrival bound on the conditional entropy of the next centre reading. This module carries their natural-number forms.
 
@@ -38,14 +44,14 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
 
 **Checks.** Core Lean 4.35.0 at `4eb0a06`.
 - **Build.** All four modules build with no warnings, and `lake build Ruliology` passes on this branch.
-- **Stock partial check.** `Rule30FlipReachEntropy` passes with its nine row headlines (136 constants), with standard axioms only. The standalone `leanchecker` passes on all four modules.
+- **Stock partial check.** `Rule30FlipReachEntropy` passes with its twelve row headlines (179 constants), with standard axioms only. The standalone `leanchecker` passes on all four modules.
 - **Portal.** The entry carries the same Lean, with the Mathlib forms, in its `Rule30Submission` namespaces. It passed the portal's kernel replay at the verifier's revision, with standard axioms only.
 - **Catalogue.** The module files go from 618 to 622, and `Rule30PrizeKit.lean` gives the new count. The row is at the head of the table.
 
 **Portal entry.** [{PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}).
 
 **Credit.** Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
-- **Other work used.** The kit's `Rule30LightCone` and `Rule30Coupled`.
+- **Other work used.** The kit's `Rule30LightCone`, `Rule30Coupled` and `Rule30HealingBound`. The cumulative recruitment count used here (`recruitCount`, `K_eq_sub_one_add_recruitCount`) is G.P.J.W. Quint's extension with Gemini (R30-20261104-7c7878).
 - **Closest earlier results.** G.P.J.W. Quint's modules with Gemini:
   - `Rule30EntropicBorders` (R30-20261203-a9d89e) reconstructs the western triangle from columns `-1` and `0`.
   - `Rule30ChiralConeCircuits` (R30-20261204-433248) shows that a flip at the eastern corner of a light cone reaches its apex exactly when the inward diagonal is white.

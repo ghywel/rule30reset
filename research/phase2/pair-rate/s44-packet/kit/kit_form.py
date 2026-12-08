@@ -7,7 +7,8 @@ root Ruliology.CellularAutomata.Rule30FlipReachEntropy. Each research module bec
 lines stay local; its top-level namespace N becomes Rule30FlipReachEntropy.N, and references between modules then
 resolve through the enclosing namespace. Mathlib modules stay at the portal: the kit gets the natural-number forms.
 Sources are the research files in ../../intel (and ../../../entangled-pairs/TracePairs.lean), with the packet's
-src/ copies where they exist and the kit-only edits in EDITS. EastDependence is a Mathlib file; only its
+src/ copies where they exist (HealingRecord and ArrivalMultiplicity come from ../../k136 through src/) and the
+kit-only edits in EDITS. EastDependence is a Mathlib file; only its
 natural-number part goes in (`Deficit`).
 """
 import re
@@ -22,7 +23,8 @@ ROOT = 'Ruliology.CellularAutomata.Rule30FlipReachEntropy'
 CA = 'Ruliology.CellularAutomata.'
 NAMES = {'CubeBoundary', 'CubeCollision', 'FlipRecord', 'PhysicalEntropy', 'OriginMean', 'FirstHitLower',
          'FirstHitMean', 'EastCorner', 'CornerGates', 'CornerDeficit', 'CornerOrder', 'CornerPhysical',
-         'CornerGateCore', 'CornerPhysicalCount', 'CornerSharp', 'TracePairs', 'EastDependence'}
+         'CornerGateCore', 'CornerPhysicalCount', 'CornerSharp', 'TracePairs', 'EastDependence', 'HealingRecord',
+         'ArrivalMultiplicity'}
 
 FILES = [
     ('Rule30Certificates.FlipReachCube', ['Init'],
@@ -37,9 +39,10 @@ FILES = [
      'The two furthest eastern inputs of the adjacent-column cone: after a black cell they enter through their OR, '
      'and on a gate event of probability 2^-L the word splits their four values three to one.',
      ['TracePairs', 'CornerGates', 'EastCorner', 'CornerDeficit', 'CornerOrder', 'CornerPhysical', 'CornerGateCore']),
-    ('Rule30FlipReachEntropy', [CA + 'Rule30Certificates.FlipReachCorner'],
+    ('Rule30FlipReachEntropy', [CA + 'Rule30Certificates.FlipReachCorner', CA + 'Rule30HealingBound'],
      None,
-     ['OriginMean', 'Deficit', 'FirstHitLower', 'FirstHitMean', 'CornerPhysicalCount', 'CornerSharp']),
+     ['OriginMean', 'Deficit', 'FirstHitLower', 'FirstHitMean', 'CornerPhysicalCount', 'CornerSharp',
+      'HealingRecord', 'ArrivalMultiplicity']),
 ]
 
 ROW_DOC = """/-!
@@ -55,12 +58,19 @@ law (`OriginMean.threshold_window`).
 * `EastDependence.inside_record`: the directed single-bit edges inside the word fibres and the summed records add up
   to L * 2^n exactly; the difference between the two sides of the entropy bound is the averaged conditional dual
   total correlation of the eastern seed bits.
+* `HealingRecord.reach_le_frontier`, `HealingRecord.halfline_le_frontier`: a flip of site 0 seen at or west of -j by
+  tick L satisfies j + B <= L, where B counts the black cells read in the first L ticks by the recruitment frontier of
+  `Rule30HealingBound`; the same bound holds for every change confined to the eastern half-line. On a fair row the
+  reads are fair coins, so the mean record is at most L/2.
 * `CornerPhysicalCount.physical_product`, `CornerSharp.product_two`: at every L >= 2, 2^L faces in the two furthest
   eastern inputs split three to one, each costing a factor 27/16 in the product; at L = 2 the bound is attained.
 * `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`,
   `FirstHitMean.origin_band_forecast`: on a first arrival from depth j the row and its flip at j have the same
   western history and opposite next centre colours, so every forecast from the western past errs on one of the two;
   summed over a finite cube, twice the errors bound the record gains.
+* `ArrivalMultiplicity.multiplicity_forecast_bound`: with D the number of listed eastern sources first arriving at the
+  forecast tick and e the error of any forecast from the western past, summed over a finite cube,
+  (sum D)^2 + 2 (sum e)(sum D) <= 4 (sum e)(sum D^2); with one source this is `FirstHitLower.finite_forecast_bound`.
 
 The real-valued forms (Shannon entropy, the collision bound, the dependence floor and the conditional entropy of the
 next centre reading) use Mathlib and are in the portal entry.

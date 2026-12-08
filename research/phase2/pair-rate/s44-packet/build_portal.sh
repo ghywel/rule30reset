@@ -11,7 +11,7 @@ FILES=()
 for m in FlipRecord CubeBoundary CubeTable PhysicalEntropy CubeRotation OriginMean TracePairs PairFibre DrivenCollision \
     ShannonRecord CollisionBits CubeCollision CubeFin DrivenCollisionBits EastDependence CornerOrder CornerDeficit \
     CornerGates EastCorner CornerPhysical CornerGateCore CornerPhysicalCount CornerBits CornerPhysicalFinal CornerSharp \
-    FirstHitLower FirstHitMean ForecastBits; do
+    FirstHitLower FirstHitMean ForecastBits HealingRecord ArrivalMultiplicity; do
   if [ $m = TracePairs ]; then FILES+=../../entangled-pairs/TracePairs.lean
   elif [ -f $HERE/src/$m.lean ]; then FILES+=$HERE/src/$m.lean
   else FILES+=$m.lean; fi

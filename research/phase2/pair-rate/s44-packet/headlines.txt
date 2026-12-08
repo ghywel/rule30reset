@@ -1,6 +1,8 @@
 Rule30Submission.OriginMean.entropy_origin_record
 Rule30Submission.DrivenCollisionBits.driven_entropy_record
 Rule30Submission.EastDependence.mean_record_decomposition
+Rule30Submission.HealingRecord.reach_le_frontier
+Rule30Submission.HealingRecord.halfline_le_frontier
 Rule30Submission.CornerPhysicalFinal.physical_dependence_floor
 Rule30Submission.CornerPhysicalCount.physical_product
 Rule30Submission.CornerSharp.product_two
@@ -8,3 +10,4 @@ Rule30Submission.EastCorner.split
 Rule30Submission.FirstHitLower.first_contact
 Rule30Submission.FirstHitMean.origin_band_forecast
 Rule30Submission.ForecastBits.mean_record_gain_le_conditional
+Rule30Submission.ArrivalMultiplicity.multiplicity_forecast_bound

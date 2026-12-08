@@ -1,4 +1,4 @@
-From ce42e96588bb60061ee434835615e50211cee9e4 Mon Sep 17 00:00:00 2001
+From 1ccfea78d8624fbaf7d49ab1a78fd0b27664a6ea Mon Sep 17 00:00:00 2001
 From: ghywel <320951675+ghywel@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 14:02:19 +0000
 Subject: [PATCH] Add Rule30FlipReachEntropy: the entropy of two adjacent Rule
@@ -11,22 +11,25 @@ stated in natural numbers as a product inequality over the word fibres. The
 directed edges inside the fibres and the summed records add to L * 4^(L+1)
 exactly. The gap is zero at L = 1 and, from L = 2, at least 2^L faces of
 the two furthest eastern inputs split three to one, a factor 27/16 each,
-attained at L = 2. On a first arrival a row and its flip share their
-western past and differ at the next centre reading, so forecast errors
-bound the record gains.
+attained at L = 2. The record stays behind the recruitment frontier of
+Rule30HealingBound: a flip seen at depth j by tick L leaves at most L - j
+black frontier reads, and the same holds for every eastern half-line change.
+On a first arrival a row and its flip share their western past and differ at
+the next centre reading, so forecast errors bound the record gains; counting
+every source that arrives at once gives a Cauchy-Schwarz form of the bound.
 
 Three support modules under Rule30Certificates.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- Rule30PrizeKit.lean                           |   2 +-
- lean/README.md                                |   1 +
- lean/Ruliology.lean                           |   1 +
- .../Rule30Certificates/FlipReachCorner.lean   | 970 ++++++++++++++++++
- .../Rule30Certificates/FlipReachCube.lean     | 465 +++++++++
- .../Rule30Certificates/FlipReachPhysical.lean | 331 ++++++
- .../Rule30FlipReachEntropy.lean               | 696 +++++++++++++
- 7 files changed, 2465 insertions(+), 1 deletion(-)
+ Rule30PrizeKit.lean                           |    2 +-
+ lean/README.md                                |    1 +
+ lean/Ruliology.lean                           |    1 +
+ .../Rule30Certificates/FlipReachCorner.lean   |  970 ++++++++++++++++
+ .../Rule30Certificates/FlipReachCube.lean     |  465 ++++++++
+ .../Rule30Certificates/FlipReachPhysical.lean |  331 ++++++
+ .../Rule30FlipReachEntropy.lean               | 1022 +++++++++++++++++
+ 7 files changed, 2791 insertions(+), 1 deletion(-)
  create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCorner.lean
  create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCube.lean
  create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachPhysical.lean
@@ -46,14 +49,14 @@ index b2ebd1d..9acf0a9 100644
    certificate modules are slow to build; import the modules you need.
  
 diff --git a/lean/README.md b/lean/README.md
-index b2f4975..7cde91e 100644
+index b2f4975..f3640ad 100644
 --- a/lean/README.md
 +++ b/lean/README.md
 @@ -189,6 +189,7 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
  
  | Module | Added | What it proves | Headline theorems |
  |---|---|---|---|
-+| `Rule30FlipReachEntropy` | 2026-12-08 | Finite single-flip reach bounds on the entropy of two adjacent Rule 30 columns over a fair row. On independent fair bits at sites `-L-1` through `L`, `PhysicalEntropy.label L` is the word of sites `-1` and `0` from tick 0 through tick `L`, and `OriginMean.record L u` is the greatest distance west reached through tick `L` by a flip of site 0. In natural numbers, `2^(n 2^n) ≤ 2^(2^n (L+2) + Σ record) · Π m^m` over the word fibres, `n = 2L+2`; taking logarithms, the Shannon entropy of the word is at most `L + 2` plus the mean record (`OriginMean.entropy_origin_record`). A fibre of `m` points has at most `m log₂ m` directed edges inside it (`Rule30Certificates.FlipReachCube`), and an eastern input changes the word exactly when its flip has reached site 0, which a rotation of the cube turns into a record event of the flip at 0 (`Rule30Certificates.FlipReachPhysical`). The directed edges inside the fibres and the summed records add to `L · 2^n` exactly (`EastDependence.inside_record`), so the gap between the two sides is an averaged conditional dual total correlation of the eastern seed bits. The gap is zero at `L = 1` (`CornerSharp.product_one`) and strict from `L = 2`: on `2^L` faces the two furthest eastern inputs enter through their OR and split the word three to one, each costing a factor `27/16` (`CornerPhysicalCount.physical_product`, from `Rule30Certificates.FlipReachCorner`), which is attained at `L = 2` (`CornerSharp.product_two`). In the other direction, on a first arrival from depth `j` a row and its flip at `j` share their western history and have opposite next centre colours (`FirstHitLower.first_contact`), so any forecast of the centre from the western past errs on exactly one of the two (`FirstHitLower.paired_errors`); summed over the cube, twice the forecast errors bound the record gains (`FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast`). The real-valued forms use Mathlib and are in the portal entry. Built on `Rule30LightCone` and `Rule30Coupled`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}). | `OriginMean.entropy_origin_record`, `EastDependence.inside_record`, `CornerPhysicalCount.physical_product`, `CornerSharp.product_one`, `CornerSharp.product_two`, `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast` |
++| `Rule30FlipReachEntropy` | 2026-12-08 | Finite single-flip reach bounds on the entropy of two adjacent Rule 30 columns over a fair row. On independent fair bits at sites `-L-1` through `L`, `PhysicalEntropy.label L` is the word of sites `-1` and `0` from tick 0 through tick `L`, and `OriginMean.record L u` is the greatest distance west reached through tick `L` by a flip of site 0. In natural numbers, `2^(n 2^n) ≤ 2^(2^n (L+2) + Σ record) · Π m^m` over the word fibres, `n = 2L+2`; taking logarithms, the Shannon entropy of the word is at most `L + 2` plus the mean record (`OriginMean.entropy_origin_record`). A fibre of `m` points has at most `m log₂ m` directed edges inside it (`Rule30Certificates.FlipReachCube`), and an eastern input changes the word exactly when its flip has reached site 0, which a rotation of the cube turns into a record event of the flip at 0 (`Rule30Certificates.FlipReachPhysical`). The directed edges inside the fibres and the summed records add to `L · 2^n` exactly (`EastDependence.inside_record`), so the gap between the two sides is an averaged conditional dual total correlation of the eastern seed bits. A flip seen at or west of `-j` by tick `L` satisfies `j + B ≤ L`, where `B` counts the black cells read in the first `L` ticks by the recruitment frontier of `Rule30HealingBound` (`HealingRecord.reach_le_frontier`); the same holds for every change confined to the eastern half-line (`HealingRecord.halfline_le_frontier`). On a fair row these reads are fair coins, so the mean record is at most `L/2`. The gap is zero at `L = 1` (`CornerSharp.product_one`) and strict from `L = 2`: on `2^L` faces the two furthest eastern inputs enter through their OR and split the word three to one, each costing a factor `27/16` (`CornerPhysicalCount.physical_product`, from `Rule30Certificates.FlipReachCorner`), which is attained at `L = 2` (`CornerSharp.product_two`). In the other direction, on a first arrival from depth `j` a row and its flip at `j` share their western history and have opposite next centre colours (`FirstHitLower.first_contact`), so any forecast of the centre from the western past errs on exactly one of the two (`FirstHitLower.paired_errors`); summed over the cube, twice the forecast errors bound the record gains (`FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast`). Counting every listed eastern source that first arrives at the forecast tick, Cauchy–Schwarz gives `(ΣD)² + 2(Σe)(ΣD) ≤ 4(Σe)(ΣD²)`, which reduces to the one-source bound (`ArrivalMultiplicity.multiplicity_forecast_bound`). The real-valued forms use Mathlib and are in the portal entry. Built on `Rule30LightCone`, `Rule30Coupled` and `Rule30HealingBound`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}). | `OriginMean.entropy_origin_record`, `EastDependence.inside_record`, `CornerPhysicalCount.physical_product`, `CornerSharp.product_one`, `CornerSharp.product_two`, `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast`, `HealingRecord.reach_le_frontier`, `HealingRecord.halfline_le_frontier`, `ArrivalMultiplicity.multiplicity_forecast_bound` |
  | `Rule30VacuumGapPeriodLocks` | 2026-12-06 | Uniform 20-cell moving-edge isolated-black certificate, vacuum-gap period locks, and linear-subsequence vacuum-gap deficit on arbitrary backward Rule 30 chains of spatially periodic rows. Exploiting exact lower-triangularity of the moving-edge collar map `Q B x = ((x <<< 2) ^^^ (x ||| (x <<< 1))) % 2^B` in a 3-stage lift (`8 + 8 + 10 = 26` ticks, `512` kernel-checked states covering all `524,288` odd 20-bit words), proves that every left-finite Rule 30 row enters the 4-state collar cycle `{124691, 291707, 866835, 759419}` by age `26` (`iterQ_20_in_core20`) and therefore carries an interior `IsolatedBlack` cell (`010`) at depth `4, 18, 4, 12` at every age `n ≥ 26` (`leftFinite_collar_has_isolatedBlack`). By finite-speed locality and `Rule30InverseDoublingPause.marker_preserves_period`, any vacuum gap of length `Z ≥ 2 * n` (`26 ≤ n ≤ m`) in `Y m` locks the spatial period across `Y (m - n) → Y (m - n + 1)` (`vacuum_gap_locks_period`), so every strict period gain at depth `r ≥ 1` forces `Z ≤ 2 * (m - r + 1) - 1` for all `m ≥ r + 25` (`period_gain_bounds_ancestor_vacuum_gap`) and `Z ≤ 51` at `m = r + 25` (`period_gain_plus25_gap_le_51`). Consequently, every infinite periodic backward chain admits a uniform bound `B` (`51` when periods are unbounded, or `P` when bounded) with `Z ≤ B` for all vacuum gaps of `Y m` at infinitely many `m` (`universal_linear_subsequence_deficit`), and combining directly with `Rule30InverseDoublingPause.triple_ancestor` gives `Z + 6 * g ≤ 2 * m + 5` whenever `g ≥ 1` doublings occur by `r ≤ m - 25` (`gain_count_deficit_bound_6`). Contributed by bair82 with ChatGPT and Gemini. | `iterQ_20_in_core20`, `core20_has_interior_marker`, `leftFinite_collar_has_isolatedBlack`, `vacuum_gap_forces_isolatedBlack`, `vacuum_gap_locks_period`, `period_gain_bounds_ancestor_vacuum_gap`, `period_gain_plus25_gap_le_51`, `vacuum_gap_white_interior_persists`, `vacuum_gap_lt_period`, `universal_linear_subsequence_deficit`, `gain_count_deficit_bound_6` |
  | `Rule30ForcingSets` | 2026-12-05 | Forcing sets: lists of cells (time, position) whose being white forces a white stretch of the initial row, for every configuration (`Forces`). A set inside the initial row holds every cell it forces (`row_forcing_complete`), and one right diagonal saves half (`diag_forces`). Behind a left edge far fewer cells do. If at tick `T` every `m` consecutive cells among the wheels `0, …, K` behind the leftmost black cell of any configuration hold a black cell (`Detector K T m`), then after a white run-up of `2 T + m - K - 1` cells, `m` white cells of row `T` certify the next `K + 1` cells (`sensor_step`: cut the configuration off left of the window; the light cone hides the cut, and the cut configuration has its leftmost black cell in the window unless the window is white), and for `m = 2 r - 1` a white run of `r` cells on a right diagonal gives those `m` (`run_row_white`). Windows chain (`sensor_chain`), so any forcing set with a long enough stretch grows by `(K + 1) n` cells for `r n` more cells and keeps reading only its stretch (`forces_extend`, `reads_extend`). On one right diagonal the same step bridges a gap: white on the first `k` readings and on `r` readings from reading `T` with `2 (T - k) + m ≤ K` forces white in between (`diag_bridge`). From `Rule30FourFronts` and one kernel evaluation per phase of a strip: from tick 177,575 every 21 consecutive cells among the first 87,867 behind any leftmost black cell hold a black cell (`detector_four`, `window_21_black`), and 21 is exact (`white_run_twenty`, `not_detector_twenty`: the row `A1`, wheels 63,915 to 63,934); from tick 798 every 11 among the first 401 (`detector_400`); for every `K ≤ 87,866`, 21 among the first `K + 1` from tick `16 K + 15` (`detector_zone`). Hence `4,588 + 11 n` cells force `267,471 + 87,867 n` white cells for every `n` and read no others (`sparse_forcing`; the first level is `sparse_forcing_400`), one cell in 7,988 for every length (`sparse_forcing_every`), and `9,177 + 22 n` cells of the rule 30 pattern pin the seed on `-N, …, N` for `N = 267,471 + 87,867 n`, hence the pattern at every cell with `\|p\| + t ≤ N` (`seed_pinned`, `pinned_triangle`; `seed_pinned_400`: `1,209 + 12 n` cells for `N = 1,207 + 401 n`). With the four fronts alone: `133,653 + 11 n` cells for `267,305 + 87,867 n` (`sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`). Gaps on a right diagonal, for every configuration: under a white run of `k` readings, a white run of 11 from reading `T ≥ 177,575` forces a gap of up to 43,922 (`bridge_four`), a white run of 6 from `T ≥ 798` a gap of up to 194 (`bridge_400`), and a white run of 11 every gap `g ≤ 43,922` with `31 g + 351 ≤ k` (`bridge_every`); so a ladder of runs of 11 on one right diagonal multiplies the forced readings by `32 / 31` per rung up to 1,361,933 readings and adds 43,933 per rung after (`ladder_white`, `ladder_growth`, `ladder_tail`). For the single seed, from row 176,968 every 19 consecutive cells among the first 87,867 behind the left edge hold a black cell, and runs of 18 white cells recur every 16 rows (`seed_window_19`, `seed_run_18`). Without evaluation: two adjacent wheels never both stay white (`white_pair_descends`), so periodic adjacent wheels show a black cell within one period (`periodic_pair_black`, `pair_black_four`). After `Rule30FourFronts`, `Rule30SeedLeftSide` and `Rule30DiagonalWords`. No lower bound on forcing sets is claimed. Contributed by Trevor Cappallo with Claude (Anthropic). | `sparse_forcing`, `sparse_forcing_every`, `seed_pinned`, `pinned_triangle`, `forces_extend`, `reads_extend`, `sensor_step`, `sensor_chain`, `diag_bridge`, `bridge_four`, `bridge_400`, `bridge_every`, `ladder_white`, `ladder_growth`, `ladder_tail`, `detector_four`, `window_21_black`, `white_run_twenty`, `not_detector_twenty`, `detector_400`, `detector_zone`, `sparse_forcing_400`, `seed_pinned_400`, `sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`, `seed_window_19`, `seed_run_18`, `white_pair_descends`, `periodic_pair_black`, `pair_black_four`, `diag_forces`, `row_forcing_complete` |
  | `Rule30DyadicAncestorRays` | 2026-11-28 | For arbitrary inverse depth, a dyadic progression of singleton rows determines a growing western region of the ancestor from eastern observations. The initial image age may be prescribed modulo any positive modulus. Contributed by Troy Lowry with OpenAI Codex. | `syndetic_ancestor_rays` |
@@ -1855,13 +1858,14 @@ index 0000000..9d3f647
 +end
 diff --git a/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean b/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean
 new file mode 100644
-index 0000000..4ff80c6
+index 0000000..bb0e181
 --- /dev/null
 +++ b/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean
-@@ -0,0 +1,696 @@
+@@ -0,0 +1,1022 @@
 +module
 +
 +public import Ruliology.CellularAutomata.Rule30Certificates.FlipReachCorner
++public import Ruliology.CellularAutomata.Rule30HealingBound
 +
 +/-!
 +# Two Rule 30 columns and the westward reach of one flipped cell
@@ -1876,12 +1880,19 @@ index 0000000..4ff80c6
 +* `EastDependence.inside_record`: the directed single-bit edges inside the word fibres and the summed records add up
 +  to L * 2^n exactly; the difference between the two sides of the entropy bound is the averaged conditional dual
 +  total correlation of the eastern seed bits.
++* `HealingRecord.reach_le_frontier`, `HealingRecord.halfline_le_frontier`: a flip of site 0 seen at or west of -j by
++  tick L satisfies j + B <= L, where B counts the black cells read in the first L ticks by the recruitment frontier of
++  `Rule30HealingBound`; the same bound holds for every change confined to the eastern half-line. On a fair row the
++  reads are fair coins, so the mean record is at most L/2.
 +* `CornerPhysicalCount.physical_product`, `CornerSharp.product_two`: at every L >= 2, 2^L faces in the two furthest
 +  eastern inputs split three to one, each costing a factor 27/16 in the product; at L = 2 the bound is attained.
 +* `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`,
 +  `FirstHitMean.origin_band_forecast`: on a first arrival from depth j the row and its flip at j have the same
 +  western history and opposite next centre colours, so every forecast from the western past errs on one of the two;
 +  summed over a finite cube, twice the errors bound the record gains.
++* `ArrivalMultiplicity.multiplicity_forecast_bound`: with D the number of listed eastern sources first arriving at the
++  forecast tick and e the error of any forecast from the western past, summed over a finite cube,
++  (sum D)^2 + 2 (sum e)(sum D) <= 4 (sum e)(sum D^2); with one source this is `FirstHitLower.finite_forecast_bound`.
 +
 +The real-valued forms (Shannon entropy, the collision bound, the dependence floor and the conditional entropy of the
 +next centre reading) use Mathlib and are in the portal entry.
@@ -2553,6 +2564,324 @@ index 0000000..4ff80c6
 +theorem product_two : 2^(internal 2) * 27^((2:Nat)^2) = massProduct 2 * 16^((2:Nat)^2) := by decide
 +
 +end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerSharp
++
++end
++
++section
++
++/-! The westward record of one flipped cell never passes the kit's
++recruitment frontier (`Rule30HealingBound`). The frontier reads one cell a
++tick and climbs a diagonal on each black read, so a record of depth j by
++tick L permits at most L − j black reads among the first L. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord
++
++open Rule30Realization (evol)
++open FlipRecord (Row flip reached)
++open Rule30HealingBound (IsR30Z K recruitCount front_ge front_pos_nonincreasing
++  K_eq_sub_one_add_recruitCount)
++
++theorem evol_isR30 (x : Row) : IsR30Z (evol x) := by
++  intro t p
++  rfl
++
++theorem start_agree (x : Row) : ∀ p : Int, p ≤ -1 → evol (flip x 0) 0 p = evol x 0 p := by
++  intro p hp
++  show flip x 0 p = x p
++  simp [FlipRecord.flip, show p ≠ 0 by omega]
++
++/-- The frontier's spatial position never moves east. -/
++theorem front_mono (E : Nat → Int → Bool) {s : Nat} :
++    ∀ L : Nat, s ≤ L → K E L - (L : Int) ≤ K E s - (s : Int)
++  | 0, h => by
++    have : s = 0 := by omega
++    subst this
++    exact Int.le_refl _
++  | L + 1, h => by
++    by_cases hs : s = L + 1
++    · subst hs
++      exact Int.le_refl _
++    · have ih := front_mono E (s := s) L (by omega)
++      have step := front_pos_nonincreasing E L
++      omega
++
++/-- **Record below the frontier.** If one flip at the origin has been seen
++at or west of −j by tick L, then j plus the number of black cells read by
++the background's recruitment frontier in its first L ticks is at most L. -/
++theorem reach_le_frontier (x : Row) (L j : Nat) (h : reached x L j) :
++    j + recruitCount (evol x) L ≤ L := by
++  obtain ⟨t, ht, p, hp, ne⟩ := h
++  have hf := front_ge (evol_isR30 x) (evol_isR30 (flip x 0)) (start_agree x) t p ne
++  have hm := front_mono (evol x) L ht
++  have hk := K_eq_sub_one_add_recruitCount (evol x) L
++  omega
++
++/-- The same frontier caps every eastern half-line change, not only one flip:
++a difference seen at site p by tick L satisfies −p + B ≤ L. -/
++theorem halfline_le_frontier (x y : Row) (agree : ∀ p : Int, p ≤ -1 → y p = x p)
++    (L t : Nat) (ht : t ≤ L) (p : Int) (ne : evol y t p ≠ evol x t p) :
++    -p + (recruitCount (evol x) L : Int) ≤ (L : Int) := by
++  have hf := front_ge (evol_isR30 x) (evol_isR30 y) (by intro q hq; exact agree q hq) t p ne
++  have hm := front_mono (evol x) L ht
++  have hk := K_eq_sub_one_add_recruitCount (evol x) L
++  omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord
++
++end
++
++section
++
++/-! Several eastern sources can first reach the target on the same tick.
++Each first arrival pairs two inputs with one forecast error between them
++(`FirstHitLower.paired_errors`). Counting every error once for each arrival
++it serves and applying Cauchy–Schwarz gives, for any predictor of the target
++from its western past and any finite list of sources,
++
++  (Σ D)² + 2·(Σ miss)·(Σ D) ≤ 4·(Σ miss)·(Σ D²),
++
++where D counts the listed sources first arriving on an input. With one
++source this is `FirstHitLower.finite_forecast_bound`. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity
++
++open FlipRecord (Row flip shifted)
++open FirstHitLower (arrival misses occurred window paired_errors arrival_involution sum_flip)
++open CubeBoundary (sumx total flipBit write)
++
++/-- Upstream `flip_window` is private; the same three-line proof. -/
++theorem flip_window (base : Row) {m j : Nat} (hj : j<m) (u : CubeBoundary.Row) :
++    window base m (flipBit u j) = flip (window base m u) j := by
++  funext p
++  by_cases pos : 0≤p ∧ p<(m:Int)
++  · by_cases target : p=(j:Int)
++    · subst p; simp [window,flipBit,write,FlipRecord.flip,hj]
++    · simp [window,flipBit,write,FlipRecord.flip,pos,target,
++        show p.toNat≠j by omega]
++  · have h : p ≠ (j:Int) := by omega
++    simp [window,FlipRecord.flip,pos,h]
++
++theorem occurred_le (x : Row) (t j : Nat) : occurred x t j ≤ 1 := by
++  classical
++  by_cases h : arrival (shifted x j) t j <;> simp [occurred, h]
++
++theorem misses_le (x : Row) (t : Nat) (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    misses x t F ≤ 1 := by
++  unfold misses
++  exact Bool.toNat_le _
++
++theorem sumx_mul (n : Nat) (x : CubeBoundary.Row) (c : Nat) (f : CubeBoundary.Row → Nat) :
++    sumx n x (fun u => c * f u) = c * sumx n x f := by
++  induction n generalizing x with
++  | zero => rfl
++  | succ n ih => simp only [sumx, ih, Nat.mul_add]
++
++theorem sumx_total (n : Nat) (x : CubeBoundary.Row) (k : Nat) (f : Nat → CubeBoundary.Row → Nat) :
++    sumx n x (fun u => total k (fun i => f i u)) = total k (fun i => sumx n x (f i)) := by
++  induction k with
++  | zero =>
++    show sumx n x (fun _ => 0) = 0
++    rw [CubeBoundary.sumx_const]; simp
++  | succ k ih =>
++    show sumx n x (fun u => total k (fun i => f i u) + f k u) = total k (fun i => sumx n x (f i)) + sumx n x (f k)
++    rw [CubeBoundary.sumx_add, ih]
++
++theorem total_mul (k c : Nat) (f : Nat → Nat) : total k f * c = total k (fun i => f i * c) := by
++  induction k with
++  | zero => simp [total]
++  | succ k ih => simp only [total, Nat.add_mul, ih]
++
++theorem total_le (k : Nat) (f : Nat → Nat) (h : ∀ i, f i ≤ 1) : total k f ≤ k := by
++  induction k with
++  | zero => simp [total]
++  | succ k ih => simp only [total]; have := h k; omega
++
++/-- One source: twice the errors it pairs equal its arrival count. -/
++theorem pair_sum (base : Row) (m t j : Nat) (pos : 0<j) (hj : j<m) (x : CubeBoundary.Row)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    2 * sumx m x (fun u => occurred (window base m u) t j * misses (window base m u) t F) =
++      sumx m x (fun u => occurred (window base m u) t j) := by
++  classical
++  have inv : ∀ u, occurred (window base m (flipBit u j)) t j = occurred (window base m u) t j := by
++    intro u
++    rw [flip_window base hj]
++    by_cases hit : arrival (shifted (window base m u) j) t j
++    · have hit' : arrival (shifted (flip (window base m u) j) j) t j :=
++        (arrival_involution _ t j pos).mpr hit
++      simp [occurred, hit, hit']
++    · have hit' : ¬ arrival (shifted (flip (window base m u) j) j) t j :=
++        fun h => hit ((arrival_involution _ t j pos).mp h)
++      simp [occurred, hit, hit']
++  have pt : ∀ u, occurred (window base m u) t j * misses (window base m u) t F +
++      occurred (window base m u) t j * misses (window base m (flipBit u j)) t F =
++      occurred (window base m u) t j := by
++    intro u
++    rw [flip_window base hj]
++    by_cases hit : arrival (shifted (window base m u) j) t j
++    · have pe := paired_errors pos F hit
++      simp only [occurred, hit, ite_true, Nat.one_mul]
++      exact pe
++    · simp [occurred, hit]
++  have swap : sumx m x (fun u => occurred (window base m u) t j * misses (window base m (flipBit u j)) t F) =
++      sumx m x (fun u => occurred (window base m u) t j * misses (window base m u) t F) := by
++    rw [← sum_flip m j hj x (fun u => occurred (window base m u) t j * misses (window base m u) t F)]
++    apply CubeBoundary.sumx_congr
++    intro u
++    rw [inv u]
++  have tot := CubeBoundary.sumx_congr m x pt
++  rw [CubeBoundary.sumx_add, swap] at tot
++  omega
++
++/-- Pointwise inequality behind Cauchy–Schwarz for a zero-one weight. -/
++theorem point_cs (p q d e : Nat) (he : e ≤ 1) :
++    2 * p * q * (d * e) ≤ p * p * e + q * q * (d * d * e) := by
++  rcases Nat.lt_or_ge e 1 with h0 | h1
++  · have : e = 0 := by omega
++    subst this; simp
++  · have : e = 1 := by omega
++    subst this
++    simp only [Nat.mul_one]
++    -- 2·p·(q·d) ≤ p·p + (q·d)·(q·d)
++    have key : ∀ a b : Nat, 2 * a * b ≤ a * a + b * b := by
++      intro a b
++      rcases Nat.le_total a b with hab | hab
++      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le hab
++        simp only [Nat.mul_add, Nat.add_mul, Nat.two_mul, Nat.mul_comm c a]
++        omega
++      · obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le hab
++        simp only [Nat.mul_add, Nat.add_mul, Nat.two_mul, Nat.mul_comm c b]
++        omega
++    have := key p (q * d)
++    calc 2 * p * q * d = 2 * p * (q * d) := by simp only [Nat.mul_assoc]
++      _ ≤ p * p + q * d * (q * d) := this
++      _ = p * p + q * q * (d * d) := by
++        simp only [Nat.mul_assoc, Nat.mul_left_comm d q d]
++
++/-- Cauchy–Schwarz on the cube for a zero-one weight e and a bounded d. -/
++theorem cube_cs (n : Nat) (x : CubeBoundary.Row) (d e : CubeBoundary.Row → Nat) (K : Nat)
++    (he : ∀ u, e u ≤ 1) (hd : ∀ u, d u ≤ K) :
++    sumx n x (fun u => d u * e u) * sumx n x (fun u => d u * e u) ≤
++      sumx n x e * sumx n x (fun u => d u * d u * e u) := by
++  have gen : ∀ p q : Nat, 2 * p * q * sumx n x (fun u => d u * e u) ≤
++      p * p * sumx n x e + q * q * sumx n x (fun u => d u * d u * e u) := by
++    intro p q
++    rw [← sumx_mul, ← sumx_mul, ← sumx_mul, ← CubeBoundary.sumx_add]
++    exact CubeBoundary.sumx_le n x (fun u => point_cs p q (d u) (e u) (he u))
++  have h := gen (sumx n x (fun u => d u * e u)) (sumx n x e)
++  rcases Nat.eq_zero_or_pos (sumx n x e) with h0 | hpos
++  · have small : sumx n x (fun u => d u * e u) ≤ sumx n x (fun u => K * e u) :=
++      CubeBoundary.sumx_le n x (fun u => Nat.mul_le_mul_right (e u) (hd u))
++    rw [sumx_mul, h0, Nat.mul_zero] at small
++    have z : sumx n x (fun u => d u * e u) = 0 := by omega
++    rw [z]; simp
++  · -- h : 2·S1·S0·S1 ≤ S1·S1·S0 + S0·S0·S2, so S0·(S1·S1) ≤ S0·(S0·S2)
++    have h' : sumx n x e * (sumx n x (fun u => d u * e u) * sumx n x (fun u => d u * e u)) ≤
++        sumx n x e * (sumx n x e * sumx n x (fun u => d u * d u * e u)) := by
++      have e1 : 2 * sumx n x (fun u => d u * e u) * sumx n x e * sumx n x (fun u => d u * e u) =
++          2 * (sumx n x e * (sumx n x (fun u => d u * e u) * sumx n x (fun u => d u * e u))) := by
++        simp only [Nat.mul_comm, Nat.mul_left_comm]
++      have e2 : sumx n x (fun u => d u * e u) * sumx n x (fun u => d u * e u) * sumx n x e =
++          sumx n x e * (sumx n x (fun u => d u * e u) * sumx n x (fun u => d u * e u)) := by
++        simp only [Nat.mul_comm]
++      have e3 : sumx n x e * sumx n x e * sumx n x (fun u => d u * d u * e u) =
++          sumx n x e * (sumx n x e * sumx n x (fun u => d u * d u * e u)) := by
++        simp only [Nat.mul_assoc]
++      rw [e1, e2, e3] at h
++      omega
++    exact Nat.le_of_mul_le_mul_left h' hpos
++
++theorem total_congr (k : Nat) (f g : Nat → Nat) (h : ∀ i, i < k → f i = g i) :
++    total k f = total k g := by
++  induction k with
++  | zero => rfl
++  | succ k ih =>
++    simp only [total]
++    rw [ih (fun i hi => h i (by omega)), h k (by omega)]
++
++theorem two_total (k : Nat) (f : Nat → Nat) : 2 * total k f = total k (fun i => 2 * f i) := by
++  induction k with
++  | zero => simp [total]
++  | succ k ih => simp only [total, Nat.mul_add, ih]
++
++/-- **Multiplicity forecast bound.** For every exterior, every predictor of
++the target from its whole western past and every list of k valid eastern
++sources, with D the number of listed sources first arriving at tick t+1 and
++e the predictor's error indicator, summed over the free cube:
++(ΣD)² + 2·(Σe)·(ΣD) ≤ 4·(Σe)·(ΣD²). -/
++theorem multiplicity_forecast_bound (base : Row) (m t k : Nat) (x : CubeBoundary.Row)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) (source : Nat → Nat)
++    (valid : ∀ i<k, 0<source i ∧ source i<m) :
++    sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) *
++        sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) +
++      2 * sumx m x (fun u => misses (window base m u) t F) *
++        sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) ≤
++      4 * sumx m x (fun u => misses (window base m u) t F) *
++        sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++          total k (fun i => occurred (window base m u) t (source i))) := by
++  -- names for the four sums
++  have hD : ∀ u, total k (fun i => occurred (window base m u) t (source i)) ≤ k :=
++    fun u => total_le k _ (fun i => occurred_le _ t _)
++  have he : ∀ u, misses (window base m u) t F ≤ 1 := fun u => misses_le _ t F
++  -- 2·Σ D·e = Σ D
++  have half : 2 * sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++      misses (window base m u) t F) =
++      sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) := by
++    have step1 : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++        misses (window base m u) t F) =
++        total k (fun i => sumx m x (fun u => occurred (window base m u) t (source i) *
++          misses (window base m u) t F)) := by
++      rw [← sumx_total]
++      apply CubeBoundary.sumx_congr
++      intro u
++      rw [total_mul]
++    rw [step1, two_total, sumx_total]
++    apply total_congr
++    intro i hi
++    exact pair_sum base m t (source i) (valid i hi).1 (valid i hi).2 x F
++  -- Σ D²e + Σ D ≤ Σ D·e + Σ D²
++  have shift : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++        total k (fun i => occurred (window base m u) t (source i)) * misses (window base m u) t F) +
++      sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) ≤
++      sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++        misses (window base m u) t F) +
++      sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++        total k (fun i => occurred (window base m u) t (source i))) := by
++    rw [← CubeBoundary.sumx_add, ← CubeBoundary.sumx_add]
++    apply CubeBoundary.sumx_le
++    intro u
++    have hu := he u
++    rcases Nat.lt_or_ge (misses (window base m u) t F) 1 with h0 | h1
++    · have z : misses (window base m u) t F = 0 := by omega
++      rw [z]
++      simp only [Nat.mul_zero, Nat.zero_add]
++      exact Nat.le_mul_self _
++    · have o : misses (window base m u) t F = 1 := by omega
++      rw [o]
++      simp only [Nat.mul_one]
++      omega
++  have cs := cube_cs m x (fun u => total k (fun i => occurred (window base m u) t (source i)))
++    (fun u => misses (window base m u) t F) k he hD
++  -- abbreviations as plain numbers for the final arithmetic
++  generalize hS0 : sumx m x (fun u => misses (window base m u) t F) = S0 at *
++  generalize hS1 : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++      misses (window base m u) t F) = S1 at *
++  generalize hS2 : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++      total k (fun i => occurred (window base m u) t (source i)) * misses (window base m u) t F) = S2 at *
++  generalize hSD : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i))) = SD at *
++  generalize hSDD : sumx m x (fun u => total k (fun i => occurred (window base m u) t (source i)) *
++      total k (fun i => occurred (window base m u) t (source i))) = SDD at *
++  -- now: half : 2*S1 = SD; shift : S2 + SD ≤ S1 + SDD; cs : S1*S1 ≤ S0*S2
++  subst half
++  have a1 : 2 * S1 * (2 * S1) = 4 * (S1 * S1) := by
++    simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
++  have a2 : 2 * S0 * (2 * S1) = 4 * (S0 * S1) := by
++    simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
++  have a3 : 4 * S0 * SDD = 4 * (S0 * SDD) := by simp only [Nat.mul_assoc]
++  have b1 : S2 + S1 ≤ SDD := by omega
++  have b2 : S0 * S2 + S0 * S1 ≤ S0 * SDD := by
++    rw [← Nat.mul_add]; exact Nat.mul_le_mul_left S0 b1
++  rw [a1, a2, a3]
++  omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity
 +
 +end
 -- 

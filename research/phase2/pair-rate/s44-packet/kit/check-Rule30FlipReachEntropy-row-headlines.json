@@ -3,6 +3,71 @@
  "declared": [
   {
    "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.cube_cs",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.flip_window",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.misses_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.multiplicity_forecast_bound",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.occurred_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.pair_sum",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.point_cs",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.sumx_mul",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.sumx_total",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.total_congr",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.total_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.total_mul",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.two_total",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
    "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerPhysicalCount.physical_deficit",
    "standardAxioms": true
   },
@@ -159,6 +224,31 @@
   {
    "kind": "def",
    "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.FirstHitMean.previous",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.evol_isR30",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.front_mono",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.halfline_le_frontier",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.reach_le_frontier",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.start_agree",
    "standardAxioms": true
   },
   {
@@ -365,6 +455,45 @@
    "ok": true,
    "problems": [],
    "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.reach_le_frontier",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.HealingRecord.halfline_le_frontier",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30FlipReachEntropy.ArrivalMultiplicity.multiplicity_forecast_bound",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
   }
  ],
  "importsStatements": true,
@@ -373,7 +502,7 @@
  "official": [],
  "reasons": [],
  "replay": {
-  "constants": 136,
+  "constants": 179,
   "ok": true
  },
  "verdict": "pass",

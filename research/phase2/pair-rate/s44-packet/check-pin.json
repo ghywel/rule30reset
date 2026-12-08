@@ -3,6 +3,71 @@
  "declared": [
   {
    "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.cube_cs",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.flip_window",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.misses_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.multiplicity_forecast_bound",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.occurred_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.pair_sum",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.point_cs",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.sumx_mul",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.sumx_total",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.total_congr",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.total_le",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.total_mul",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.two_total",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
    "name": "Rule30Submission.CollisionBits.collision_entropy_record",
    "standardAxioms": true
   },
@@ -928,6 +993,31 @@
   },
   {
    "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.evol_isR30",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.front_mono",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.halfline_le_frontier",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.reach_le_frontier",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.start_agree",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
    "name": "Rule30Submission.OriginMean.entropy_origin_record",
    "standardAxioms": true
   },
@@ -1762,6 +1852,11 @@
    "standardAxioms": true
   },
   {
+   "kind": "def",
+   "name": "Rule30Submission.HealingRecord.front_mono.match_1_1",
+   "standardAxioms": true
+  },
+  {
    "kind": "theorem",
    "name": "Rule30Submission.OriginMean.originHit.eq_1",
    "standardAxioms": true
@@ -2235,6 +2330,32 @@
    ],
    "found": true,
    "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.reach_le_frontier",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Rule30Submission.HealingRecord.halfline_le_frontier",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
    "name": "Rule30Submission.CornerPhysicalFinal.physical_dependence_floor",
    "ok": true,
    "problems": [],
@@ -2315,6 +2436,19 @@
    "ok": true,
    "problems": [],
    "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Rule30Submission.ArrivalMultiplicity.multiplicity_forecast_bound",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
   }
  ],
  "importsStatements": true,
@@ -2323,7 +2457,7 @@
  "official": [],
  "reasons": [],
  "replay": {
-  "constants": 1015,
+  "constants": 1058,
   "ok": true
  },
  "verdict": "pass",
