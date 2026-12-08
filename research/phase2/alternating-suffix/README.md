@@ -1,4 +1,4 @@
-# K138–K139 · Black-ending alternating suffixes: what they are, how they grow, and the lock
+# K138–K140 · Black-ending alternating suffixes: what they are, how they grow, and the lock
 
 **PROVED** in Lean, with standard axioms only:
 - I455's suffix criterion is exactly the question of unbounded black runs in the centre column;
@@ -20,7 +20,7 @@
 - the lock-streak law held exactly to 17 locks;
 - the centre's black-run census failed its registered chi-square (p = 0.007).
 
-So K139 also registers a replication on fresh ticks (§8), reported in K140.
+So K139 registered a replication on fresh ticks (§8). It passed in K140 (p = 0.59 for black runs), so that failure was a fluctuation.
 
 This note continues I455 at the owner's request, with this focus:
 
@@ -232,7 +232,7 @@ The unregistered columns agree too: the two-cell share, the speed of the black e
 
 **What it means for I455's question.** To 2^24, nothing tells the single cell's centre apart from a fair row in how its black runs are built: the same stripe ages, lock shares and front speeds in every band, and the longest runs come from lock streaks. Whether the widths are unbounded is whether this goes on for ever, a one-orbit question (W2). The census failure is the only registered result out of line, and §8 tests it.
 
-## 8. Replication of the census on fresh ticks (registered in K139, before the run)
+## 8. Replication of the census on fresh ticks (registered in K139, run in K140)
 
 The single cell's centre on ticks 2^24 to 2^25 comes from K92.5.D's file in the shared store, `share-scratch/claudeIntel/K92.5D/N42-centre-column-2p25.bin`, with the SHA-256 above. On ticks 0 to 2^24, the same script reproduced `S-census.tsv` exactly. No one in the record has computed the run census of the fresh range. K92.5.D used that range for window-bias statistics and found no bias, which slightly favours a pass.
 
@@ -247,6 +247,20 @@ Command: `python3 replicate.py centre-2p25.bin 16777216 33554432 R1 > R1.md`. Th
 | Q5 | A black run of length at least 24 starts in the range. | 0.39 (the coin-toss value) |
 
 If the bias of §7 is real, Q1, Q3 and Q4 should fail together.
+
+**Result (K140): the bias did not repeat.** The run checked both hashes first ([results/replication-R1.md](results/replication-R1.md)).
+
+| # | Result |
+|---|---|
+| Q1 | **held**: black runs pass at p = 0.587 (4,193,693 runs) |
+| Q2 | **held**: white runs pass at p = 0.865 |
+| Q3 | **held**: the length-4 black residual is +0.87 |
+| Q4 | **held**: the length-19 black residual is −1.06 (5 runs against 8 expected) |
+| Q5 | did not happen: the longest black run from 2^24 to 2^25 is 21 (from 23,059,326), which its confidence said was the likelier outcome |
+
+Over the whole range 0 to 2^25 (descriptive, not registered; [results/whole-2p25.md](results/whole-2p25.md)), both colours pass: p = 0.143 for black runs and 0.437 for white. The length-4 bin still reads +2.64 there, but only because the first half carries it; the fresh half alone is +0.87. The longest runs to 2^25 are the same as to 2^24: black 23 from 1,174,512 and white 22 from 5,241,994.
+
+So P2's failure was most likely a fluctuation. The census of the single cell's centre gives no sign of a bias on black runs, for or against long ones.
 
 Frozen SHA-256:
 
