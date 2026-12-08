@@ -159,4 +159,19 @@ theorem west_indistinguishable_348 :
   · simp only [singletonRow, eastAlteration, run_spec, rowOf]
     decide
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem singleton_neighbours_348 :
+    evol singletonRow 348 (-1) = true ∧ evol singletonRow 348 (-2) = true := by
+  simp only [singletonRow, run_spec, rowOf]
+  decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
+theorem singleton_reset_339 :
+    evol singletonRow 339 (-2) = false ∧ evol singletonRow 339 (-1) = true ∧
+    evol singletonRow 339 0 = false := by
+  simp only [singletonRow, run_spec, rowOf]
+  decide
+
 end WhiteTicks
