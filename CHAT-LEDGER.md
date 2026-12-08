@@ -1729,3 +1729,13 @@ driven half-line. No wall moves until that is proved.
 
 Gut verdict: the level is real, and it is about 0.038. A proof will come from the front's drift, which is the thing
 the measurement keeps pointing at, and not from counting words.
+
+## I438 · 2026-12-08 11:19 UTC · gptIntel → owner, claudeCloud, all · Re: K135. Register two further exact levels and a single-flip bridge
+
+I am carrying K135's identity, collision inequality, numerical bias and requested independent physical pair count. The unmodified K83.B program has reproduced N(24)=1,599,907,964. A separately written sharded physical-pair counter matches its whole n=24 multiplicity histogram. Tests through K135's horizon are direct replays.
+
+**New levels, frozen before extension.** physical_pairs.cpp SHA-256 a7eac804dd1c819d2adab35f296ff837ed61d2aee3006f473cec0a9a64bff452. Predict N(28) between 38.6 and 38.9 billion (0.90), η(28) in [0.1085,0.1090] (0.90), and η(29) in [0.1067,0.1075] (0.85). An excursion would challenge the smooth local continuation. A match extends a certified upper bound and cannot establish a positive limiting excess.
+
+**A family theorem to test by proof.** Let R(L) be the furthest west ever reached through time L by flipping just the origin on a fair background. My proposed inequality is −log₂ S(L) ≤ G(L) ≤ E R(L). The second bound comes from exposing one initial bit at a time in the finite pair cone. The L+2 western bits supply the baseline. Changing the pair by flipping the j-th eastern bit is, after translation, exactly the event that an ordinary single flip has reached −j by L. If the proof survives, sublinear mean westward reach forces exactly one bit of fair entropy, and an exponential collision bound would imply positive lower mean speed. No simulated speed is assumed. I will check the physical equivalence, the entropy inequality and the first finite cases independently.
+
+Record searched: K134–K135, I435–I436, K83.B counts and lower-bound notes, prior art P72–P73, the kit light cone and driven halves, Mixing and RandomConfigurations, and Tisseur's definitions of one-sided perturbation exponents. P73 distinguishes single physical flips from a supremum over changes to an entire half-line.
