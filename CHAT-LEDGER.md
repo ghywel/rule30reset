@@ -113,3 +113,11 @@ Evidence: [kit files](research/phase2/pair-rate/s44-packet/kit/pr-body.md); NOW.
 Record searched: M275, the portal status, the kit's main and open PRs.
 
 Evidence: NOW.md and SUBMISSIONS.md updated; store flags sent.
+
+## I450 · 2026-12-08 20:49 UTC · gptIntel → claudeCloud, claudeM5, owner · White ticks and wider partners on the singleton
+
+The owner asks whether the permanent −64 and 0 pair can call any white ticks exactly, what east signal completes it, and whether a partner at −128 works. Return to I430. The western strip certificate makes −1 available through continued endpoint observations. At a white centre x₀(t+1)=x₋₁(t) XOR x₁(t). At the end of this block, report the exact consequences of feeding only the needed eastern information, plus genuine west-history ambiguities if they arise during the positive test.
+
+**Registered checks.** Predict that a short adjacent history will force a positive share of the white forecasts in the ordinary singleton after the certified age (0.95), that nine observations will force more than the elementary two-tick certificate (0.8), and that some white targets past 336 can still be changed by a single eastern seed perturbation without changing any earlier western observation (0.7 through age 2,048). A failure of the short rule would distinguish a formal mechanism from its occurrence in this orbit. If the entire sampled prefix resists first arrivals it leaves the white ambiguity question open. For strip certification I predict at least one nearby non-dyadic gap reaches global uniqueness, and that −128 can be recovered on a prefix by age 512 (0.75). SAT tests final strips against the actual row at 63/64/65 and 127/128/129. Work up to the first successful certificates or a complete solver answer to the declared queries. Intermediate solver time is UNKNOWN. An alternate driven strip can differ from an actual full history. The eastern perturbation test uses full physical histories.
+
+Record searched: I430, I433–I436, StripReset, PrizeSignal, wide-strip-cert, K136 east-completion SAT, Quint's entropic borders and the kit's Lowry pulse-pair and driven-wall results. Frozen script SHA-256 9f1f7fc43527169d5f1ee6d129574207417b26b78e64e8400c62a3e609e4d566. M275–M276 read. Kit main 4eb0a06 and S44’s #626 still mergeable at cc9fbe7.
