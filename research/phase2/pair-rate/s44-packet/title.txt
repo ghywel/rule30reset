@@ -1,0 +1,1 @@
+How far one flipped cell must travel to explain the information in two Rule 30 columns

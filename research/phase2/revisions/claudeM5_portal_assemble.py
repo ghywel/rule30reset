@@ -10,6 +10,8 @@ and through the `open` line for the pin's modules. Nothing else in a file change
 the pin also declares is refused, since a renamed copy could not extend it.
 With KEEP_KIT_NAMESPACES=1 in the environment, carried modules keep their kit namespaces and are not wrapped (as
 the posted S26 source did); only this entry's own modules go under `Rule30Submission`.
+With OWN_NO_OPEN=1, this entry's own modules are wrapped without the `open Ruliology.CellularAutomata` line, for
+sources that open it themselves: a second open makes names such as `evol` ambiguous (S44).
 Usage: python3 -I claudeM5_portal_assemble.py KIT_LEAN PIN_LEAN HEADER OUT OWN.lean [OWN.lean ...]
 """
 import os, pathlib, re, sys
@@ -65,7 +67,9 @@ def main():
     clash = roots & pin_roots
     assert not clash, f'these namespaces are also declared at the pin: {sorted(clash)}'
 
-    def plain(name, text, wrap=True):
+    own_open = os.environ.get('OWN_NO_OPEN') != '1'
+
+    def plain(name, text, wrap=True, open_ca=True):
         lines = text.split('\n')
         body = [l for l in lines if l.strip() not in ('module', '@[expose] public section', 'public section')
                 and not IMPORT.match(l)]
@@ -81,13 +85,14 @@ def main():
         for r in sorted(roots, key=len, reverse=True):
             t = re.sub(re.escape(CA + r) + r'(?![\w])', 'Rule30Submission.' + r, t)
         assert all(m.group(1) not in roots for m in re.finditer(re.escape(CA) + r'([\w.]*\w)', t)), name
-        return 'namespace Rule30Submission\nopen Ruliology.CellularAutomata\n\n' + t + '\n\nend Rule30Submission'
+        opener = 'open Ruliology.CellularAutomata\n' if open_ca else ''
+        return 'namespace Rule30Submission\n' + opener + '\n' + t + '\n\nend Rule30Submission'
 
     parts = [''.join(f'import {i}\n' for i in pin_imports), '\n', header.read_text(encoding='utf-8').rstrip('\n'), '\n']
     for m, t in carried:
         parts.append(f'\n/-! ## Carried from the kit at main: {m.replace(CA, "")} -/\n\n{plain(m, t, not keep)}\n')
     for name, t in owned:
-        parts.append(f'\n/-! ## {name} -/\n\n{plain(name, t)}\n')
+        parts.append(f'\n/-! ## {name} -/\n\n{plain(name, t, True, own_open)}\n')
     text = ''.join(parts)
     out.write_bytes(text.encode('utf-8'))
     print(out, len(text.encode('utf-8')), 'bytes;', 'pin imports:', ', '.join(i.replace(CA, '') for i in pin_imports))

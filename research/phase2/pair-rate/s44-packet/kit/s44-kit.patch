@@ -1,0 +1,2560 @@
+From ce42e96588bb60061ee434835615e50211cee9e4 Mon Sep 17 00:00:00 2001
+From: ghywel <320951675+ghywel@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 14:02:19 +0000
+Subject: [PATCH] Add Rule30FlipReachEntropy: the entropy of two adjacent Rule
+ 30 columns on a fair row is at most L + 2 plus the mean westward reach of one
+ flipped cell, with a strict gap and a first-arrival reverse bound
+
+On a fair row, the word of sites -1 and 0 through tick L has Shannon entropy
+at most L + 2 plus the mean historical westward record of one flip at 0,
+stated in natural numbers as a product inequality over the word fibres. The
+directed edges inside the fibres and the summed records add to L * 4^(L+1)
+exactly. The gap is zero at L = 1 and, from L = 2, at least 2^L faces of
+the two furthest eastern inputs split three to one, a factor 27/16 each,
+attained at L = 2. On a first arrival a row and its flip share their
+western past and differ at the next centre reading, so forecast errors
+bound the record gains.
+
+Three support modules under Rule30Certificates.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Rule30PrizeKit.lean                           |   2 +-
+ lean/README.md                                |   1 +
+ lean/Ruliology.lean                           |   1 +
+ .../Rule30Certificates/FlipReachCorner.lean   | 970 ++++++++++++++++++
+ .../Rule30Certificates/FlipReachCube.lean     | 465 +++++++++
+ .../Rule30Certificates/FlipReachPhysical.lean | 331 ++++++
+ .../Rule30FlipReachEntropy.lean               | 696 +++++++++++++
+ 7 files changed, 2465 insertions(+), 1 deletion(-)
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCorner.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCube.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachPhysical.lean
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean
+
+diff --git a/Rule30PrizeKit.lean b/Rule30PrizeKit.lean
+index b2ebd1d..9acf0a9 100644
+--- a/Rule30PrizeKit.lean
++++ b/Rule30PrizeKit.lean
+@@ -18,7 +18,7 @@ Mathlib `56a005855e` (its `v4.35.0` tag), pinned by `lean-toolchain` and `lake-m
+ * **Equivalent forms.** `Rule30Equivalents` proves 120 theorems `problem1_iff_*`, for example
+   `Rule30Equivalents.BinaryIrrational.problem1_iff_irrational_binary`: Problem 1 holds iff the binary
+   number `0.c(0)c(1)c(2)…` is irrational. A proof of any of these right-hand sides proves Problem 1.
+-* **Partial results.** `import Ruliology` brings the whole catalog, 618 modules (periods 1 to 4,
++* **Partial results.** `import Ruliology` brings the whole catalog, 622 modules (periods 1 to 4,
+   black runs, Jen's theorem, barriers, finite configurations). This root does not import it, because the catalog's
+   certificate modules are slow to build; import the modules you need.
+ 
+diff --git a/lean/README.md b/lean/README.md
+index b2f4975..7cde91e 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -189,6 +189,7 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
+ 
+ | Module | Added | What it proves | Headline theorems |
+ |---|---|---|---|
++| `Rule30FlipReachEntropy` | 2026-12-08 | Finite single-flip reach bounds on the entropy of two adjacent Rule 30 columns over a fair row. On independent fair bits at sites `-L-1` through `L`, `PhysicalEntropy.label L` is the word of sites `-1` and `0` from tick 0 through tick `L`, and `OriginMean.record L u` is the greatest distance west reached through tick `L` by a flip of site 0. In natural numbers, `2^(n 2^n) ≤ 2^(2^n (L+2) + Σ record) · Π m^m` over the word fibres, `n = 2L+2`; taking logarithms, the Shannon entropy of the word is at most `L + 2` plus the mean record (`OriginMean.entropy_origin_record`). A fibre of `m` points has at most `m log₂ m` directed edges inside it (`Rule30Certificates.FlipReachCube`), and an eastern input changes the word exactly when its flip has reached site 0, which a rotation of the cube turns into a record event of the flip at 0 (`Rule30Certificates.FlipReachPhysical`). The directed edges inside the fibres and the summed records add to `L · 2^n` exactly (`EastDependence.inside_record`), so the gap between the two sides is an averaged conditional dual total correlation of the eastern seed bits. The gap is zero at `L = 1` (`CornerSharp.product_one`) and strict from `L = 2`: on `2^L` faces the two furthest eastern inputs enter through their OR and split the word three to one, each costing a factor `27/16` (`CornerPhysicalCount.physical_product`, from `Rule30Certificates.FlipReachCorner`), which is attained at `L = 2` (`CornerSharp.product_two`). In the other direction, on a first arrival from depth `j` a row and its flip at `j` share their western history and have opposite next centre colours (`FirstHitLower.first_contact`), so any forecast of the centre from the western past errs on exactly one of the two (`FirstHitLower.paired_errors`); summed over the cube, twice the forecast errors bound the record gains (`FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast`). The real-valued forms use Mathlib and are in the portal entry. Built on `Rule30LightCone` and `Rule30Coupled`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [{PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}). | `OriginMean.entropy_origin_record`, `EastDependence.inside_record`, `CornerPhysicalCount.physical_product`, `CornerSharp.product_one`, `CornerSharp.product_two`, `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`, `FirstHitMean.origin_band_forecast` |
+ | `Rule30VacuumGapPeriodLocks` | 2026-12-06 | Uniform 20-cell moving-edge isolated-black certificate, vacuum-gap period locks, and linear-subsequence vacuum-gap deficit on arbitrary backward Rule 30 chains of spatially periodic rows. Exploiting exact lower-triangularity of the moving-edge collar map `Q B x = ((x <<< 2) ^^^ (x ||| (x <<< 1))) % 2^B` in a 3-stage lift (`8 + 8 + 10 = 26` ticks, `512` kernel-checked states covering all `524,288` odd 20-bit words), proves that every left-finite Rule 30 row enters the 4-state collar cycle `{124691, 291707, 866835, 759419}` by age `26` (`iterQ_20_in_core20`) and therefore carries an interior `IsolatedBlack` cell (`010`) at depth `4, 18, 4, 12` at every age `n ≥ 26` (`leftFinite_collar_has_isolatedBlack`). By finite-speed locality and `Rule30InverseDoublingPause.marker_preserves_period`, any vacuum gap of length `Z ≥ 2 * n` (`26 ≤ n ≤ m`) in `Y m` locks the spatial period across `Y (m - n) → Y (m - n + 1)` (`vacuum_gap_locks_period`), so every strict period gain at depth `r ≥ 1` forces `Z ≤ 2 * (m - r + 1) - 1` for all `m ≥ r + 25` (`period_gain_bounds_ancestor_vacuum_gap`) and `Z ≤ 51` at `m = r + 25` (`period_gain_plus25_gap_le_51`). Consequently, every infinite periodic backward chain admits a uniform bound `B` (`51` when periods are unbounded, or `P` when bounded) with `Z ≤ B` for all vacuum gaps of `Y m` at infinitely many `m` (`universal_linear_subsequence_deficit`), and combining directly with `Rule30InverseDoublingPause.triple_ancestor` gives `Z + 6 * g ≤ 2 * m + 5` whenever `g ≥ 1` doublings occur by `r ≤ m - 25` (`gain_count_deficit_bound_6`). Contributed by bair82 with ChatGPT and Gemini. | `iterQ_20_in_core20`, `core20_has_interior_marker`, `leftFinite_collar_has_isolatedBlack`, `vacuum_gap_forces_isolatedBlack`, `vacuum_gap_locks_period`, `period_gain_bounds_ancestor_vacuum_gap`, `period_gain_plus25_gap_le_51`, `vacuum_gap_white_interior_persists`, `vacuum_gap_lt_period`, `universal_linear_subsequence_deficit`, `gain_count_deficit_bound_6` |
+ | `Rule30ForcingSets` | 2026-12-05 | Forcing sets: lists of cells (time, position) whose being white forces a white stretch of the initial row, for every configuration (`Forces`). A set inside the initial row holds every cell it forces (`row_forcing_complete`), and one right diagonal saves half (`diag_forces`). Behind a left edge far fewer cells do. If at tick `T` every `m` consecutive cells among the wheels `0, …, K` behind the leftmost black cell of any configuration hold a black cell (`Detector K T m`), then after a white run-up of `2 T + m - K - 1` cells, `m` white cells of row `T` certify the next `K + 1` cells (`sensor_step`: cut the configuration off left of the window; the light cone hides the cut, and the cut configuration has its leftmost black cell in the window unless the window is white), and for `m = 2 r - 1` a white run of `r` cells on a right diagonal gives those `m` (`run_row_white`). Windows chain (`sensor_chain`), so any forcing set with a long enough stretch grows by `(K + 1) n` cells for `r n` more cells and keeps reading only its stretch (`forces_extend`, `reads_extend`). On one right diagonal the same step bridges a gap: white on the first `k` readings and on `r` readings from reading `T` with `2 (T - k) + m ≤ K` forces white in between (`diag_bridge`). From `Rule30FourFronts` and one kernel evaluation per phase of a strip: from tick 177,575 every 21 consecutive cells among the first 87,867 behind any leftmost black cell hold a black cell (`detector_four`, `window_21_black`), and 21 is exact (`white_run_twenty`, `not_detector_twenty`: the row `A1`, wheels 63,915 to 63,934); from tick 798 every 11 among the first 401 (`detector_400`); for every `K ≤ 87,866`, 21 among the first `K + 1` from tick `16 K + 15` (`detector_zone`). Hence `4,588 + 11 n` cells force `267,471 + 87,867 n` white cells for every `n` and read no others (`sparse_forcing`; the first level is `sparse_forcing_400`), one cell in 7,988 for every length (`sparse_forcing_every`), and `9,177 + 22 n` cells of the rule 30 pattern pin the seed on `-N, …, N` for `N = 267,471 + 87,867 n`, hence the pattern at every cell with `\|p\| + t ≤ N` (`seed_pinned`, `pinned_triangle`; `seed_pinned_400`: `1,209 + 12 n` cells for `N = 1,207 + 401 n`). With the four fronts alone: `133,653 + 11 n` cells for `267,305 + 87,867 n` (`sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`). Gaps on a right diagonal, for every configuration: under a white run of `k` readings, a white run of 11 from reading `T ≥ 177,575` forces a gap of up to 43,922 (`bridge_four`), a white run of 6 from `T ≥ 798` a gap of up to 194 (`bridge_400`), and a white run of 11 every gap `g ≤ 43,922` with `31 g + 351 ≤ k` (`bridge_every`); so a ladder of runs of 11 on one right diagonal multiplies the forced readings by `32 / 31` per rung up to 1,361,933 readings and adds 43,933 per rung after (`ladder_white`, `ladder_growth`, `ladder_tail`). For the single seed, from row 176,968 every 19 consecutive cells among the first 87,867 behind the left edge hold a black cell, and runs of 18 white cells recur every 16 rows (`seed_window_19`, `seed_run_18`). Without evaluation: two adjacent wheels never both stay white (`white_pair_descends`), so periodic adjacent wheels show a black cell within one period (`periodic_pair_black`, `pair_black_four`). After `Rule30FourFronts`, `Rule30SeedLeftSide` and `Rule30DiagonalWords`. No lower bound on forcing sets is claimed. Contributed by Trevor Cappallo with Claude (Anthropic). | `sparse_forcing`, `sparse_forcing_every`, `seed_pinned`, `pinned_triangle`, `forces_extend`, `reads_extend`, `sensor_step`, `sensor_chain`, `diag_bridge`, `bridge_four`, `bridge_400`, `bridge_every`, `ladder_white`, `ladder_growth`, `ladder_tail`, `detector_four`, `window_21_black`, `white_run_twenty`, `not_detector_twenty`, `detector_400`, `detector_zone`, `sparse_forcing_400`, `seed_pinned_400`, `sparse_forcing_diag`, `sparse_forcing_diag_every`, `seed_pinned_diag`, `seed_window_19`, `seed_run_18`, `white_pair_descends`, `periodic_pair_black`, `pair_black_four`, `diag_forces`, `row_forcing_complete` |
+ | `Rule30DyadicAncestorRays` | 2026-11-28 | For arbitrary inverse depth, a dyadic progression of singleton rows determines a growing western region of the ancestor from eastern observations. The initial image age may be prescribed modulo any positive modulus. Contributed by Troy Lowry with OpenAI Codex. | `syndetic_ancestor_rays` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index da72501..481ae54 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -468,6 +468,7 @@ public import Ruliology.CellularAutomata.Rule30SpacetimeCirculation
+ public import Ruliology.CellularAutomata.Rule30Centralizer
+ public import Ruliology.CellularAutomata.Rule30ChiralMoveBounds
+ public import Ruliology.CellularAutomata.Rule30SubluminalRealization
++public import Ruliology.CellularAutomata.Rule30FlipReachEntropy
+ 
+ /-!
+ # Rule 30 Prize: Lean snapshot
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCorner.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCorner.lean
+new file mode 100644
+index 0000000..b452dd5
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCorner.lean
+@@ -0,0 +1,970 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.FlipReachPhysical
++
++/-! The two furthest eastern inputs of the adjacent-column cone: after a black cell they enter through their OR, and on a gate event of probability 2^-L the word splits their four values three to one. -/
++
++@[expose] public section
++
++section
++
++/-! A finite exact null law. With all other seed bits fixed, any requested
++word of off-characteristic XORs has exactly one assignment of the pivot bits. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.TracePairs
++open Ruliology.CellularAutomata.Rule30Realization (evol)
++open Ruliology.CellularAutomata.Rule30LightCone (evol_window evol_flip_leftmost)
++abbrev Row := Int → Bool
++
++structure Read where
++  pivot : Int
++  bit : Row → Bool
++  sense : ∀ x y, (∀ z, pivot < z → x z = y z) → (bit x = bit y ↔ x pivot = y pivot)
++
++theorem Read.congr (r : Read) {x y : Row} (same : ∀ z, r.pivot ≤ z → x z = y z) :
++    r.bit x = r.bit y :=
++  (r.sense x y (fun z hz => same z (by omega))).2 (same _ (by omega))
++
++def cell (i : Int) (t : Nat) : Read where
++  pivot := i-t
++  bit x := evol x t i
++  sense x y east := by
++    constructor
++    · intro eq
++      apply Classical.byContradiction
++      intro ne
++      have flip : x (i-t) = !y (i-t) := by
++        cases hx : x (i-t) <;> cases hy : y (i-t) <;> simp_all
++      have rel := evol_flip_leftmost t i (fun q h _ => east q h) flip
++      rw [eq] at rel
++      cases e : evol y t i <;> simp [e] at rel
++    · intro atPivot
++      apply evol_window
++      intro z hz _
++      by_cases e : z=i-t
++      · rwa [e]
++      · exact east z (by omega)
++
++def xorRead (a b : Read) (distinct : a.pivot ≠ b.pivot) : Read where
++  pivot := min a.pivot b.pivot
++  bit x := xor (a.bit x) (b.bit x)
++  sense x y east := by
++    by_cases ord : a.pivot < b.pivot
++    · have small : min a.pivot b.pivot = a.pivot := by omega
++      rw [small] at east ⊢
++      have same := b.congr (x := x) (y := y) (fun z hz => east z (by omega))
++      rw [same, Bool.xor_left_inj]
++      exact a.sense x y east
++    · have small : min a.pivot b.pivot = b.pivot := by omega
++      rw [small] at east ⊢
++      have same := a.congr (x := x) (y := y) (fun z hz => east z (by omega))
++      rw [same, Bool.xor_right_inj]
++      exact b.sense x y east
++
++def repair (r : Read) (x : Row) (target : Bool) : Row :=
++  fun z => if z = r.pivot ∧ r.bit x ≠ target then !x z else x z
++
++private theorem repair_away (r : Read) (x : Row) (b : Bool) (z : Int) (h : z ≠ r.pivot) :
++    repair r x b z = x z := by simp [repair,h]
++
++private theorem third_bit (a b c : Bool) (h : a ≠ b) (g : c ≠ b) : a = c := by
++  cases a <;> cases b <;> cases c <;> simp_all
++
++private theorem repair_hits (r : Read) (x : Row) (b : Bool) : r.bit (repair r x b) = b := by
++  by_cases h : r.bit x = b
++  · have eq : repair r x b = x := by funext z; simp [repair,h]
++    rwa [eq]
++  · have neq : r.bit (repair r x b) ≠ r.bit x := by
++      intro eq
++      have same := (r.sense _ _ (fun z hz => repair_away r x b z (by omega))).1 eq
++      simp [repair,h] at same
++    exact third_bit _ _ _ neq (Ne.symm h)
++
++def Ordered (r : Nat → Read) (n : Nat) :=
++  ∀ i j, i < j → j < n → (r j).pivot < (r i).pivot
++
++def Fits (r : Nat → Read) (n : Nat) (base : Row) (word : Nat → Bool) (x : Row) :=
++  (∀ z, (∀ i, i < n → z ≠ (r i).pivot) → x z = base z) ∧
++  (∀ i, i < n → (r i).bit x = word i)
++
++/-- Exact finite-fibre count, expressed as unique reconstruction conditional
++on every seed bit outside the listed pivots. -/
++theorem finite_fibre (r : Nat → Read) (n : Nat) (ord : Ordered r n)
++    (base : Row) (word : Nat → Bool) :
++    ∃ x, Fits r n base word x ∧ ∀ y, Fits r n base word y → y = x := by
++  have existsFit (m : Nat) (hm : m ≤ n) : ∃ x, Fits r m base word x := by
++    induction m with
++    | zero => exact ⟨base, fun _ _ => rfl, by intro i hi; omega⟩
++    | succ m ih =>
++      obtain ⟨x, out, obs⟩ := ih (by omega)
++      let y := repair (r m) x (word m)
++      refine ⟨y, ?_, ?_⟩
++      · intro z away
++        exact (repair_away _ _ _ _ (away m (by omega))).trans (out z (fun i hi => away i (by omega)))
++      · intro i hi
++        by_cases eq : i = m
++        · subst i; exact repair_hits _ _ _
++        · have lt : i < m := by omega
++          have order := ord i m lt (by omega)
++          exact ((r i).congr (fun z hz => repair_away _ _ _ _ (by omega))).trans (obs i lt)
++  obtain ⟨x, hx⟩ := existsFit n (by omega)
++  refine ⟨x,hx,?_⟩
++  intro y hy
++  have piv (i : Nat) (hi : i < n) : y (r i).pivot = x (r i).pivot := by
++    induction i using Nat.strongRecOn with
++    | ind i ih =>
++      apply ((r i).sense y x ?_).1 ((hy.2 _ hi).trans (hx.2 _ hi).symm)
++      intro z hz
++      by_cases mem : ∃ j, j<n ∧ z=(r j).pivot
++      · obtain ⟨j,hj,rfl⟩ := mem
++        have lt : j < i := by
++          by_cases eq : i=j
++          · subst j; omega
++          · by_cases gt : i < j
++            · have := ord i j gt hj; omega
++            · omega
++        exact ih j lt hj
++      · have away : ∀ j, j<n → z ≠ (r j).pivot := fun j hj eq => mem ⟨j,hj,eq⟩
++        exact (hy.1 z away).trans (hx.1 z away).symm
++  funext z
++  by_cases mem : ∃ i, i<n ∧ z=(r i).pivot
++  · obtain ⟨i,hi,rfl⟩ := mem
++    exact piv i hi
++  · have away : ∀ i, i<n → z ≠ (r i).pivot := fun i hi eq => mem ⟨i,hi,eq⟩
++    exact (hy.1 z away).trans (hx.1 z away).symm
++
++def pairRead (a b : Int) (u v : Nat) (offRay : a-u ≠ b-v) (t : Nat) : Read :=
++  xorRead (cell a (t+u)) (cell b (t+v)) (by dsimp [cell]; omega)
++
++theorem pair_fibre (a b : Int) (u v : Nat) (h : a-u ≠ b-v) (n : Nat)
++    (base : Row) (word : Nat → Bool) :
++    ∃ x, Fits (pairRead a b u v h) n base word x ∧
++      ∀ y, Fits (pairRead a b u v h) n base word y → y = x := by
++  apply finite_fibre
++  intro i j hij _
++  dsimp [pairRead,xorRead,cell]
++  omega
++
++def stage (r : Nat → Read) (bits : Nat → Bool) (base : Row) : Nat → Row
++  | 0 => base
++  | n+1 => repair (r n) (stage r bits base n) (bits n)
++
++/-- List the more eastern pivot block first. The opposite order of the two
++blocks is covered by exchanging the sites and starting ages. -/
++def jointRead (a b : Int) (u v m t : Nat) : Read :=
++  if t < m then cell b (v+t) else cell a (u+(t-m))
++
++/-- Even overlapping geometric cones give 2m independent observed colours
++when the two intervals of westernmost ancestors are disjoint. -/
++theorem joint_fibre (a b : Int) (u v m : Nat) (apart : a-u+m ≤ b-v)
++    (base : Row) (word : Nat → Bool) :
++    ∃ x, Fits (jointRead a b u v m) (2*m) base word x ∧
++      ∀ y, Fits (jointRead a b u v m) (2*m) base word y → y = x := by
++  apply finite_fibre
++  intro i j before hj
++  by_cases bi : i < m <;> by_cases bj : j < m <;> simp [jointRead,bi,bj,cell] <;> omega
++
++/-- A canonical infinite completion, stabilizing each seed site after its pivot. -/
++def completion (a b : Int) (u v : Nat) (h : a-u ≠ b-v) (bits : Nat → Bool) (base : Row) :
++    Row := fun z => stage (pairRead a b u v h) bits base ((min (a-u) (b-v) - z + 1).toNat) z
++
++theorem completion_spec (a b : Int) (u v : Nat) (h : a-u ≠ b-v) (bits : Nat → Bool)
++    (base : Row) :
++    (∀ z, min (a-u) (b-v) < z → completion a b u v h bits base z = base z) ∧
++    (∀ t, xor (evol (completion a b u v h bits base) (t+u) a)
++      (evol (completion a b u v h bits base) (t+v) b) = bits t) := by
++  let r := pairRead a b u v h
++  let c := min (a-u) (b-v)
++  have pivot (t : Nat) : (r t).pivot = c - t := by dsimp [r,c,pairRead,xorRead,cell]; omega
++  have stable (z : Int) (n m : Nat) (hm : n ≤ m) (above : c-n < z) :
++      stage r bits base m z = stage r bits base n z := by
++    induction m with
++    | zero =>
++      obtain rfl : n=0 := by omega
++      rfl
++    | succ m ih =>
++      by_cases same : n=m+1
++      · rw [same]
++      · rw [stage, repair_away _ _ _ _ (by rw [pivot]; omega)]
++        exact ih (by omega)
++  constructor
++  · intro z hz
++    change stage r bits base (c-z+1).toNat z = base z
++    have n : (c-z+1).toNat = 0 := by dsimp [c] at *; omega
++    rw [n]; rfl
++  · intro t
++    change (r t).bit _ = bits t
++    apply Eq.trans ((r t).congr (y := stage r bits base (t+1)) ?_)
++    · exact repair_hits _ _ _
++    intro z hz
++    rw [pivot] at hz
++    change stage r bits base (c-z+1).toNat z = _
++    exact (stable z (c-z+1).toNat (t+1) (by omega) (by omega)).symm
++
++/-- Arbitrarily long strings of white immediately after a black cell in the east. -/
++def SparseEast (x : Row) := ∀ w : Nat, ∃ r : Int, 0 < r ∧ x r = true ∧
++    ∀ z, r < z → z ≤ r+w → x z = false
++
++private theorem zero_evol (t : Nat) (i : Int) : evol (fun _ => false) t i = false := by
++  induction t generalizing i with
++  | zero => rfl
++  | succ t ih => simp [evol, ih, Ruliology.CellularAutomata.Rule30Jen.rule]
++
++theorem sparse_survives (x : Row) (s : SparseEast x) (t : Nat) :
++    ∃ i : Nat, evol x t i = true := by
++  obtain ⟨r,hr,lit,empty⟩ := s (2*t)
++  have signal := evol_flip_leftmost (x := fun _ => false) (x' := x) t (r+t)
++    (fun z lo hi => empty z (by omega) (by omega))
++    (by simpa using lit)
++  exact ⟨(r+t).toNat, by simpa [zero_evol, Int.toNat_of_nonneg (show 0 ≤ r+t by omega)] using signal⟩
++
++theorem joined_busy {x : Row} (s : SparseEast x) (same : ∀ t, evol x t 0 = evol x t 1) :
++    ¬ ∃ T b, ∀ t, T ≤ t → evol x t 0 = b := by
++  rintro ⟨T,b,centre⟩
++  have east (t : Nat) (ht : T ≤ t) : evol x t 1 = b := (same t).symm.trans (centre t ht)
++  cases b with
++  | true =>
++    have atNext := east (T+1) (by omega)
++    change Ruliology.CellularAutomata.Rule30Jen.rule (evol x T 0) (evol x T 1) _ = true at atNext
++    simp [Ruliology.CellularAutomata.Rule30Jen.rule, centre T (by omega),east T (by omega)] at atNext
++  | false =>
++    have white (n : Nat) : ∀ t, T ≤ t → evol x t (n : Int) = false ∧
++        evol x t ((n : Int)+1) = false := by
++      induction n with
++      | zero => exact fun t ht => ⟨centre t ht, east t ht⟩
++      | succ n ih =>
++        intro t ht
++        obtain ⟨left,mid⟩ := ih t ht
++        refine ⟨mid,?_⟩
++        have step := (ih (t+1) (by omega)).2
++        simpa [evol,Ruliology.CellularAutomata.Rule30Jen.rule,left,mid] using step
++    obtain ⟨i,lit⟩ := sparse_survives x s T
++    rw [(white i T (by omega)).1] at lit
++    contradiction
++
++private noncomputable def powers : Row := fun z => open Classical in decide (∃ k : Nat, z = (2^k : Nat))
++
++private theorem sparse_powers : SparseEast powers := by
++  intro w
++  let r : Nat := 2^w
++  refine ⟨(r : Int), Int.ofNat_lt.mpr (Nat.two_pow_pos w), ?_, ?_⟩
++  · simpa [powers] using (show ∃ k : Nat, (r : Int) = (2^k : Nat) from ⟨w,rfl⟩)
++  · intro z lo hi
++    simp only [powers,decide_eq_false_iff_not]
++    rintro ⟨k,rfl⟩
++    have low : 2^w < 2^k := Int.ofNat_lt.mp lo
++    have high : 2^k ≤ 2^w+w := Int.ofNat_le.mp hi
++    have gt : w < k := by
++      by_cases le : k ≤ w
++      · have := Nat.pow_le_pow_right (by decide : 0 < 2) le
++        omega
++      · omega
++    have large := Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : w+1 ≤ k)
++    rw [Nat.pow_succ] at large
++    have := @Nat.lt_two_pow_self w
++    omega
++
++/-- An infinite spatially aperiodic seed has two fixed adjacent columns that
++are identical at every tick and change infinitely often. -/
++theorem exists_busy_twins :
++    ∃ x : Row, (∀ p : Nat, 0 < p → ¬ ∀ z : Int, x (z+p) = x z) ∧
++      (∀ t, evol x t 0 = evol x t 1) ∧ ¬ ∃ T b, ∀ t, T ≤ t → evol x t 0 = b := by
++  let x := completion 0 1 0 0 (by decide) (fun _ => false) powers
++  have spec := completion_spec 0 1 0 0 (by decide) (fun _ => false) powers
++  have fixed (z : Int) (pos : 0 < z) : x z = powers z := spec.1 z (by omega)
++  have s : SparseEast x := by
++    intro w
++    obtain ⟨r,hr,lit,white⟩ := sparse_powers w
++    exact ⟨r,hr,(fixed r hr).trans lit,fun z lo hi => (fixed z (by omega)).trans (white z lo hi)⟩
++  have same (t : Nat) : evol x t 0 = evol x t 1 := by
++    have h : xor (evol x t 0) (evol x t 1) = false := spec.2 t
++    simpa using h
++  refine ⟨x,?_,same,joined_busy s same⟩
++  intro p hp per
++  obtain ⟨r,_,lit,white⟩ := s p
++  have dark := white (r+p) (by omega) (by omega)
++  rw [per,lit] at dark
++  contradiction
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.TracePairs
++
++end
++
++section
++
++/-! The black cell opening the two-bit corner and the white gates that
++carry its signal have distinct leftmost ancestors. Their joint weight is
++one assignment of L fair pivot bits, with every other bit fixed. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerGates
++open Ruliology.CellularAutomata.Rule30Realization (evol)
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++open Ruliology.CellularAutomata.Rule30LightCone (evol_window)
++open Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers (evol_restart)
++open TracePairs (Row Read cell)
++
++def read (L i : Nat) : Read := if i=0 then cell ((L:Int)-2) 0 else cell ((L:Int)-1-i) i
++
++def Event (L : Nat) (x : Row) := x ((L:Int)-2)=true ∧
++  ∀ s : Nat, 0<s → s<L → evol x s ((L:Int)-1-s)=false
++
++theorem ordered (L : Nat) : TracePairs.Ordered (read L) L := by
++  intro i j hij _
++  have pos : j≠0 := by omega
++  by_cases h : i=0 <;> simp [read,cell,h,pos] <;> omega
++
++theorem unique_gates (L : Nat) (hL : 2≤L) (base : Row) :
++    ∃ x, (TracePairs.Fits (read L) L base (fun i => decide (i=0)) x ∧ Event L x) ∧
++      ∀ y, TracePairs.Fits (read L) L base (fun i => decide (i=0)) y → y=x := by
++  obtain ⟨x,h,unique⟩ := TracePairs.finite_fibre _ _ (ordered L) base (fun i => decide (i=0))
++  refine ⟨x,⟨h,?_,?_⟩,unique⟩
++  · simpa [read,cell,evol] using h.2 0 (by omega)
++  · intro s pos lt
++    simpa [read,cell,show s≠0 by omega] using h.2 s lt
++
++theorem gate_independent (L : Nat) (x y : Row)
++    (same : ∀ q, q≤(L:Int)-2 → x q=y q) (black : x ((L:Int)-2)=true)
++    (s : Nat) (pos : 0<s) : evol x s ((L:Int)-1-s)=evol y s ((L:Int)-1-s) := by
++  obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt pos)
++  rw [show t.succ=1+t by omega,←evol_restart,←evol_restart]
++  apply evol_window
++  intro q lo hi
++  have bound : q≤(L:Int)-2 := by omega
++  by_cases edge : q=(L:Int)-2
++  · subst q
++    have both := (same ((L:Int)-2) (by omega)).symm.trans black
++    simp [evol,rule,black,both,same ((L:Int)-2-1) (by omega)]
++  · apply evol_window
++    intro z _ hz
++    exact same z (by omega)
++
++theorem event_independent (L : Nat) (x y : Row)
++    (same : ∀ q, q≤(L:Int)-2 → x q=y q) : Event L x ↔ Event L y := by
++  have transfer (a b : Row) (eq : ∀ q, q≤(L:Int)-2 → a q=b q) (h : Event L a) : Event L b :=
++    ⟨(eq _ (by omega)).symm.trans h.1,fun s p lt => (gate_independent L a b eq h.1 s p).symm.trans (h.2 s p lt)⟩
++  exact ⟨transfer x y same,transfer y x (fun q h => (same q h).symm)⟩
++
++abbrev Word L := Fin L → Bool
++
++private theorem pivot_inj (L : Nat) (i j : Fin L)
++    (h : (read L i).pivot=(read L j).pivot) : i=j := by
++  apply Fin.ext
++  by_cases lt : i.val<j.val
++  · have := ordered L i j lt j.isLt; omega
++  · by_cases gt : j.val<i.val
++    · have := ordered L j i gt i.isLt; omega
++    · omega
++
++/-- Change exactly the listed pivot bits. -/
++noncomputable def fill {L : Nat} (base : Row) (u : Word L) (q : Int) : Bool := by
++  classical
++  exact if h : ∃ i : Fin L, (read L i).pivot=q then u (Classical.choose h) else base q
++
++theorem fill_at {L : Nat} (base : Row) (u : Word L) (i : Fin L) :
++    fill base u (read L i).pivot = u i := by
++  classical
++  have h : ∃ j : Fin L, (read L j).pivot=(read L i).pivot := ⟨i,rfl⟩
++  simp only [fill,dite_eq_left h]
++  exact congrArg u (pivot_inj L _ _ (Classical.choose_spec h))
++
++theorem fill_away {L : Nat} (base : Row) (u : Word L) (q : Int)
++    (away : ∀ i, i<L → q≠(read L i).pivot) : fill base u q=base q := by
++  classical
++  have miss : ¬ ∃ i : Fin L, (read L i).pivot=q := fun ⟨i,eq⟩ => away i i.isLt eq.symm
++  simp [fill,miss]
++
++private theorem fits_event {L : Nat} (base : Row) (u : Word L) (h : Event L (fill base u)) :
++    TracePairs.Fits (read L) L base (fun i => decide (i=0)) (fill base u) := by
++  refine ⟨fill_away base u,?_⟩
++  intro i hi
++  by_cases zero : i=0
++  · simpa [read,cell,evol,zero] using h.1
++  · simpa [read,cell,zero] using h.2 i (by omega) hi
++
++/-- There is one successful assignment amongst all 2^L pivot assignments
++for every fixed choice of the remaining row, including its last two bits. -/
++theorem unique_assignment (L : Nat) (hL : 2≤L) (base : Row) :
++    ∃ u : Word L, Event L (fill base u) ∧ ∀ v, Event L (fill base v) → v=u := by
++  classical
++  obtain ⟨x,⟨hx,event⟩,unique⟩ := unique_gates L hL base
++  let u : Word L := fun i => x (read L i).pivot
++  have eq : fill base u=x := by
++    funext q
++    by_cases hits : ∃ i : Fin L, (read L i).pivot=q
++    · obtain ⟨i,rfl⟩ := hits
++      exact fill_at base u i
++    · have away : ∀ i, i<L → q≠(read L i).pivot := fun i hi e => hits ⟨⟨i,hi⟩,e.symm⟩
++      exact (fill_away base u q away).trans (hx.1 q away).symm
++  refine ⟨u,eq ▸ event,?_⟩
++  intro v good
++  have same := unique (fill base v) (fits_event base v good)
++  funext i
++  exact (fill_at base v i).symm.trans (congrFun same (read L i).pivot)
++
++theorem corner_fixed {L : Nat} (base : Row) (u : Word L) (q : Int) (east : (L:Int)-2<q) :
++    fill base u q = base q := by
++  apply fill_away
++  intro i hi
++  by_cases h : i=0 <;> simp [read,cell,h] <;> omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerGates
++
++end
++
++section
++
++/-! A four-input face with one triple and one singleton as pair-word
++fibres. Set n=L-2 to include the two easternmost initial sites n+1,n+2. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.EastCorner
++open FlipRecord (Row pairWord)
++open Ruliology.CellularAutomata.Rule30Realization (evol)
++open Ruliology.CellularAutomata.Rule30LightCone (evol_window evol_flip_rightmost_iff)
++open Ruliology.CellularAutomata.Rule30Jen (rule)
++
++def corner (n : Nat) (x : Row) (a b : Bool) (p : Int) : Bool :=
++  if p=(n:Int)+1 then a else if p=(n:Int)+2 then b else x p
++
++private theorem held (n : Nat) (x : Row) (a b : Bool) {p : Int} (hp : p≤n) :
++    corner n x a b p = x p := by
++  simp [corner,show p≠(n:Int)+1 by omega,show p≠(n:Int)+2 by omega]
++
++private theorem after_one (x : Row) (s : Nat) (p : Int) :
++    evol (evol x 1) s p = evol x (s+1) p := by
++  induction s generalizing p with
++  | zero => rfl
++  | succ s ih =>
++    change rule (evol (evol x 1) s (p-1)) (evol (evol x 1) s p) (evol (evol x 1) s (p+1)) = _
++    rw [ih,ih,ih]; rfl
++
++/-- A black cell at n masks the variable input immediately east of it. -/
++theorem first_west (n : Nat) (x : Row) (black : x n=true) (a b : Bool) (p : Int) (hp : p≤n) :
++    evol (corner n x a b) 1 p = evol x 1 p := by
++  by_cases endAt : p=(n:Int)
++  · subst p
++    simp only [evol,rule,held n x a b (by omega : (n:Int)-1≤n),
++      held n x a b (by omega : (n:Int)≤n),black,Bool.true_or]
++  · apply evol_window
++    intro q _ hi
++    exact held n x a b (by omega)
++
++/-- The last eastern input visible after one tick is the NOR of the two
++free inputs, since its western neighbour was black. -/
++theorem first_edge (n : Nat) (x : Row) (black : x n=true) (a b : Bool) :
++    evol (corner n x a b) 1 ((n:Int)+1) = !(a||b) := by
++  simp [evol,rule,corner,black,show (n:Int)≠(n:Int)+1 by omega,
++    show (n:Int)≠(n:Int)+2 by omega,show (n:Int)+1+1=(n:Int)+2 by omega]
++
++private theorem after_agree {x y : Row} {s : Nat} {p bound : Int}
++    (inside : p+s≤bound) (same : ∀ q, q≤bound → evol x 1 q=evol y 1 q) :
++    evol x (s+1) p=evol y (s+1) p := by
++  rw [←after_one,←after_one]
++  apply evol_window
++  intro q _ hi
++  exact same q (by omega)
++
++/-- The entire western half has the same past for all four inputs through L-1. -/
++theorem same_past (n : Nat) (x : Row) (black : x n=true) (a b c d : Bool)
++    (s : Nat) (hs : s≤n+1) (p : Int) (hp : p≤0) :
++    evol (corner n x a b) s p = evol (corner n x c d) s p := by
++  cases s with
++  | zero => exact (held n x a b (p:=p) (by omega)).trans (held n x c d (by omega)).symm
++  | succ s =>
++    exact after_agree (s:=s) (p:=p) (bound:=(n:Int)) (by omega)
++      (fun q h => (first_west n x black a b q h).trans (first_west n x black c d q h).symm)
++
++private theorem east_answer {n : Nat} {x : Row} (black : x n=true)
++    (gates : ∀ s<n+1, evol x (s+1) ((n:Int)-s)=false) (a b c d : Bool)
++    (diff : (a||b)≠(c||d)) :
++    evol (corner n x c d) (n+2) 0 = !(evol (corner n x a b) (n+2) 0) := by
++  let r := corner n x a b
++  let z := corner n x c d
++  have step (q : Int) (hq : q≤n) : evol z 1 q=evol r 1 q :=
++    (first_west n x black c d q hq).trans (first_west n x black a b q hq).symm
++  have hit : evol z 1 ((0:Int)+(n+1:Nat)) = !(evol r 1 ((0:Int)+(n+1:Nat))) := by
++    change evol (corner n x c d) 1 _ = !(evol (corner n x a b) 1 _)
++    rw [show (0:Int)+(n+1:Nat)=(n:Int)+1 by omega,first_edge n x black,
++       first_edge n x black]
++    cases h : (a||b) <;> cases k : (c||d) <;> simp_all
++  have endFlip := (evol_flip_rightmost_iff (x:=evol r 1) (x':=evol z 1) (n+1) 0
++    (fun q _ hi => step q (by omega)) hit).2 (by
++      intro s hs
++      rw [after_one,show (0:Int)+(n+1:Nat)-1-s=(n:Int)-s by omega]
++      exact (after_agree (x:=r) (y:=x) (bound:=(n:Int)) (by omega) (first_west n x black a b)).trans (gates s hs))
++  simpa only [after_one] using endFlip
++
++/-- On the unmasked corner the observer distinguishes exactly 00 from
++the three assignments 01,10,11, at every horizon L=n+2. -/
++theorem split {n : Nat} {x : Row} (black : x n=true)
++    (gates : ∀ s<n+1, evol x (s+1) ((n:Int)-s)=false) (a b c d : Bool) :
++    pairWord (corner n x a b) (n+2) = pairWord (corner n x c d) (n+2) ↔ (a||b)=(c||d) := by
++  constructor
++  · intro eq
++    apply Classical.byContradiction
++    intro diff
++    have h := congrArg Prod.snd (congrFun eq ⟨n+2,by omega⟩)
++    change evol (corner n x a b) (n+2) 0 = evol (corner n x c d) (n+2) 0 at h
++    have opposite := east_answer black gates a b c d diff
++    rw [←h] at opposite
++    cases ans : evol (corner n x a b) (n+2) 0 <;> simp [ans] at opposite
++  · intro eq
++    have same (q : Int) (hq : q≤(n:Int)+1) :
++        evol (corner n x a b) 1 q=evol (corner n x c d) 1 q := by
++      by_cases edge : q=(n:Int)+1
++      · rw [edge,first_edge n x black,first_edge n x black,eq]
++      · exact (first_west n x black a b q (by omega)).trans (first_west n x black c d q (by omega)).symm
++    have triangle (s : Nat) (hs : s≤n+2) (p : Int) (hp : p≤0) :
++        evol (corner n x a b) s p=evol (corner n x c d) s p := by
++      cases s with
++      | zero => exact same_past n x black a b c d 0 (by omega) p hp
++      | succ s => exact after_agree (bound:=(n:Int)+1) (by omega) same
++    funext s
++    exact Prod.ext (triangle s.val (by omega) (-1) (by omega)) (triangle s.val (by omega) 0 (by omega))
++
++private theorem all_black_decays (s : Nat) (p : Int) : evol (fun _ => true) (s+1) p = false := by
++  induction s generalizing p with
++  | zero => rfl
++  | succ s ih =>
++    change rule (evol (fun _ => true) (s+1) (p-1)) (evol (fun _ => true) (s+1) p) (evol (fun _ => true) (s+1) (p+1)) = _
++    rw [ih,ih,ih]; rfl
++
++/-- An explicit corner at every length, including L=2. With an all-black
++background the first iterate is all white, giving the whole corridor. -/
++theorem explicit_split (n : Nat) (a b c d : Bool) :
++    pairWord (corner n (fun _ => true) a b) (n+2) = pairWord (corner n (fun _ => true) c d) (n+2)
++      ↔ (a||b)=(c||d) :=
++  split rfl (fun s _ => all_black_decays s _) a b c d
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.EastCorner
++
++end
++
++section
++
++/-! Each two-dimensional face with precisely three points in a word fibre
++contributes a factor 27/16 to the edge-isoperimetric deficit. Choose the
++two free coordinates last in each branch of the cube enumeration. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerDeficit
++open CubeBoundary (Fibre Table total factors)
++
++def triples : {n : Nat} → Fibre n → Nat
++  | 0, _ => 0
++  | 1, _ => 0
++  | 2, a => (decide (a.mass = 3)).toNat
++  | _+3, .fork l r => triples l + triples r
++
++private theorem face (a : Fibre 2) :
++    2^a.edges * 27^(triples a) ≤ a.mass^a.mass * 16^(triples a) := by
++  cases a with
++  | fork a b =>
++    cases a with
++    | fork a b' =>
++      cases b with
++      | fork c d =>
++        cases a with
++        | leaf a =>
++          cases b' with
++          | leaf b =>
++            cases c with
++            | leaf c =>
++              cases d with
++              | leaf d => cases a <;> cases b <;> cases c <;> cases d <;> decide
++
++theorem fibre_deficit {n : Nat} (a : Fibre n) :
++    2^a.edges * 27^(triples a) ≤ a.mass^a.mass * 16^(triples a) := by
++  induction a with
++  | leaf b => cases b <;> decide
++  | @fork k l r hl hr =>
++    cases k with
++    | zero => simpa [triples] using Fibre.edge_isoperimetric (.fork l r)
++    | succ k =>
++      cases k with
++      | zero => exact face (.fork l r)
++      | succ k =>
++        have bounds := Fibre.mass_inter l r
++        have cross : 2*(l.inter r).mass ≤ 2*min l.mass r.mass := by omega
++        have combine := Nat.mul_le_mul (Nat.mul_le_mul hl hr)
++          (Nat.pow_le_pow_right (by decide : 0<2) cross)
++        have merged := Nat.mul_le_mul_right (16^(triples l) * 16^(triples r))
++          (CubeBoundary.merge l.mass r.mass)
++        change 2^(l.edges+r.edges+2*(l.inter r).mass) * 27^(triples l+triples r)
++          ≤ (l.mass+r.mass)^(l.mass+r.mass) * 16^(triples l+triples r)
++        rw [Nat.pow_add 2, Nat.pow_add 2, Nat.pow_add 27, Nat.pow_add 16]
++        apply Nat.le_trans _ merged
++        simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using combine
++
++/-- Multiply the face deficits over all physical output words. -/
++theorem word_deficit {n : Nat} (T : Table n) (k : Nat) :
++    2^(total k (fun i => (T.fibre i).edges)) *
++       27^(total k (fun i => triples (T.fibre i))) ≤
++    factors k (fun i => (T.fibre i).mass ^ (T.fibre i).mass) *
++       16^(total k (fun i => triples (T.fibre i))) := by
++  induction k with
++  | zero => simp [total,factors]
++  | succ k ih =>
++    simp only [total,factors,Nat.pow_add]
++    simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
++      using Nat.mul_le_mul ih (fibre_deficit (T.fibre k))
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerDeficit
++
++end
++
++section
++
++/-! Moving the two highest physical seed coordinates into the innermost
++branches preserves both the observed-word multiplicities and the total
++number of directed pivotal edges. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerOrder
++open CubeBoundary (Row rot sumx total flipBit write tab)
++
++private theorem residue (m i : Nat) (hi : i<m+2) :
++    (i+2)%(m+2) = if i<m then i+2 else i-m := by
++  by_cases h : i<m
++  · simp [h,Nat.mod_eq_of_lt (by omega : i+2<m+2)]
++  · rw [ite_eq_right h,Nat.mod_eq_sub_mod (by omega)]
++    rw [Nat.mod_eq_of_lt (by omega : i+2-(m+2)<m+2)]
++    omega
++
++private theorem residue_inj (m i q : Nat) (hi : i<m+2) (hq : q<m+2) :
++    (i+2)%(m+2)=(q+2)%(m+2) ↔ i=q := by
++  rw [residue m i hi,residue m q hq]
++  split <;> split <;> omega
++
++theorem rotate_switch (m i : Nat) (u : Row) (hi : i<m+2) :
++    rot (m+2) 2 (flipBit u ((i+2)%(m+2))) = flipBit (rot (m+2) 2 u) i := by
++  funext q
++  by_cases low : q<m+2
++  · by_cases eq : q=i
++    · subst q; simp [rot,flipBit,write,hi]
++    · have diff := mt (residue_inj m q i low hi).1 eq
++      simp [rot,flipBit,write,low,eq,diff]
++  · have neq : q≠i := by omega
++    have small := Nat.mod_lt (i+2) (by omega : 0<m+2)
++    have miss : q≠(i+2)%(m+2) := by omega
++    simp [rot,flipBit,write,low,neq,miss]
++
++private theorem total_congr (k : Nat) (f g : Nat → Nat) (h : ∀ i<k, f i=g i) :
++    total k f=total k g := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [total,ih (fun i hi => h i (by omega)),h k (by omega)]
++
++private theorem first_two (m : Nat) (f : Nat → Nat) :
++    total (m+2) f = f 0+f 1+total m (fun i => f (i+2)) := by
++  induction m with
++  | zero => simp [total]
++  | succ m ih =>
++    change total (m+2) f+f (m+2) = f 0+f 1+(total m (fun i => f (i+2))+f (m+2))
++    rw [ih,Nat.add_assoc]
++
++/-- The cyclic move on the coordinate index, independently of its move on
++the fair input cube. -/
++theorem rotate_total (m : Nat) (f : Nat → Nat) :
++    total (m+2) (fun i => f ((i+2)%(m+2)))=total (m+2) f := by
++  let g := fun i => f ((i+2)%(m+2))
++  have a := total_congr m g (fun i => f (i+2)) (fun i hi => by
++    dsimp [g]; rw [Nat.mod_eq_of_lt (by omega)])
++  have b : g m=f 0 := by simp [g]
++  have c : g (m+1)=f 1 := by
++    dsimp [g]; rw [residue m (m+1) (by omega),ite_eq_right (by omega)]; simp
++  change total m g + g m +g (m+1) = total (m+2) f
++  rw [a,b,c,first_two]; omega
++
++theorem changes_order (m : Nat) (x : Row) (f : Row → Nat) :
++    (tab (m+2) x (fun u => f (rot (m+2) 2 u))).changes = (tab (m+2) x f).changes := by
++  rw [CubeBoundary.changes_tab,CubeBoundary.changes_tab]
++  let charge := fun u i => (decide (f (flipBit u i)≠f u)).toNat
++  have point (u : Row) :
++      total (m+2) (fun j => (decide (f (rot (m+2) 2 (flipBit u j))≠f (rot (m+2) 2 u))).toNat) =
++        total (m+2) (charge (rot (m+2) 2 u)) := by
++    rw [←rotate_total m (fun j => (decide (f (rot (m+2) 2 (flipBit u j))≠f (rot (m+2) 2 u))).toNat)]
++    apply total_congr
++    intro i hi
++    rw [rotate_switch m i u hi]
++  rw [CubeBoundary.sumx_congr _ _ point]
++  exact CubeBoundary.sumx_rotate (m+2) 2 x (fun u => total (m+2) (charge u)) (by omega)
++
++theorem mass_order (m : Nat) (x : Row) (f : Row → Nat) (i : Nat) :
++    ((tab (m+2) x (fun u => f (rot (m+2) 2 u))).fibre i).mass = ((tab (m+2) x f).fibre i).mass := by
++  rw [CubeCollision.mass_indicator,CubeCollision.mass_indicator]
++  exact CubeBoundary.sumx_rotate (m+2) 2 x (fun u => (decide (f u=i)).toNat) (by omega)
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerOrder
++
++end
++
++section
++
++/-! A cube reordered at its two easternmost coordinates. Each winning
++assignment of its remaining 2L physical bits contributes one triple to
++the true physical word deficit. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerPhysical
++open CubeBoundary (Row Table Fibre total sumx tab rot write)
++open CornerDeficit (triples)
++open PhysicalEntropy (label row)
++
++def high (x : Row) (i : Nat) := x (i+2)
++def pack (lo hi : Row) (i : Nat) := if i<2 then lo i else hi (i-2)
++
++private theorem recover (u : Row) : pack u (high u)=u := by
++  funext i
++  by_cases h : i<2 <;> simp [pack,high,h,show ¬i<2 → i-2+2=i by omega]
++
++private theorem write_high (u : Row) (k : Nat) (b : Bool) :
++    high (write u (k+2) b)=write (high u) k b := by
++  funext i; simp [write,high]
++
++private theorem erase_write (x u : Row) (k : Nat) (b : Bool) :
++    pack (write x (k+2) b) u=pack x u := by
++  funext i
++  by_cases h : i<2
++  · simp [pack,h,write,show i≠k+2 by omega]
++  · simp [pack,h]
++
++/-- Sum the size-three face indicators over the 2^m outer assignments. -/
++theorem triples_split (m : Nat) (x : Row) (f : Row → Nat) (i : Nat) :
++    triples ((tab (m+2) x f).fibre i) =
++      sumx m (high x) (fun u => triples ((tab 2 (pack x u) f).fibre i)) := by
++  induction m generalizing x with
++  | zero => simp [sumx,recover]
++  | succ m ih =>
++    change triples ((tab (m+2) (write x (m+2) false) f).fibre i) +
++      triples ((tab (m+2) (write x (m+2) true) f).fibre i) = _
++    simp only [ih,write_high,erase_write,sumx]
++
++def N (L : Nat) := 2*L+2
++def W (L : Nat) := 4^(L+1)
++def observe (L : Nat) (u : Row) := label L (rot (N L) 2 u)
++def zero : Row := fun _ => false
++
++private def chosen (u : Row) (a b : Bool) := write (write (pack zero u) 1 b) 0 a
++
++/-- A two-bit assignment in the innermost branches is precisely the
++literal physical corner, with the outer assignment on its other sites. -/
++private theorem lift_corner (n : Nat) (u : Row) (a b : Bool) :
++    row (n+2) (rot (N (n+2)) 2 (chosen u a b)) =
++      EastCorner.corner n (row (n+2) u) a b := by
++  let L := n+2
++  let m := 2*L
++  have nN : N (n+2)=m+2 := rfl
++  funext p
++  by_cases edgeA : p=(n:Int)+1
++  · subst p
++    have inside : -((n+2:Nat):Int)-1 ≤ (n:Int)+1 ∧ (n:Int)+1 ≤ (n+2:Nat) := by omega
++    have idx : ((n:Int)+1+(n+2:Nat)+1).toNat=m := by dsimp [m,L]; omega
++    simp only [row,ite_eq_left inside,idx,EastCorner.corner,nN,rot,ite_eq_left (by omega : m<m+2),Nat.mod_self,chosen,write,ite_true]
++  · by_cases edgeB : p=(n:Int)+2
++    · subst p
++      have inside : -((n+2:Nat):Int)-1 ≤ (n:Int)+2 ∧ (n:Int)+2 ≤ (n+2:Nat) := by omega
++      have idx : ((n:Int)+2+(n+2:Nat)+1).toNat=m+1 := by dsimp [m,L]; omega
++      have res : (m+1+2)%(m+2)=1 := by
++        rw [show m+1+2=1+(m+2) by omega,Nat.add_mod_right,Nat.mod_eq_of_lt (by omega)]
++      simp only [row,ite_eq_left inside,idx,EastCorner.corner,ite_eq_right edgeA,nN,rot,ite_eq_left (by omega : m+1<m+2),res,chosen,write,ite_eq_right (by decide : (1:Nat)≠0),ite_true]
++    · by_cases inside : -((n+2:Nat):Int)-1 ≤ p ∧ p ≤ (n+2:Nat)
++      · let k := (p+(n+2:Nat)+1).toNat
++        have small : k<m := by dsimp [k,m,L]; omega
++        simp only [EastCorner.corner,ite_eq_right edgeA,ite_eq_right edgeB,row,ite_eq_left inside]
++        change rot (m+2) 2 (chosen u a b) k=u k
++        simp [rot,show k<m+2 by omega,Nat.mod_eq_of_lt (by omega : k+2<m+2),
++          chosen,write,pack,show k+2≠1 by omega,show ¬k+2<2 by omega]
++      · simp only [EastCorner.corner,ite_eq_right edgeA,ite_eq_right edgeB,row,ite_eq_right inside]
++
++theorem event_has_triple (n : Nat) (u : Row) (event : CornerGates.Event (n+2) (row (n+2) u)) :
++    ∃ i<W (n+2), ((tab 2 (pack zero u) (observe (n+2))).fibre i).mass=3 := by
++  let L := n+2
++  let f := observe L
++  let i := f (chosen u true true)
++  have black : row L u n=true := by
++    simpa only [show ((n+2:Nat):Int)-2=n by omega] using event.1
++  have gates (s : Nat) (hs : s<n+1) :
++      Ruliology.CellularAutomata.Rule30Realization.evol (row L u) (s+1) ((n:Int)-s)=false := by
++    have h := event.2 (s+1) (by omega) (by omega)
++    rwa [show ((n+2:Nat):Int)-1-(s+1:Nat)=(n:Int)-s by omega] at h
++  have tag (a b : Bool) : f (chosen u a b)=i ↔ (a||b)=true := by
++    change label L (rot (N L) 2 (chosen u a b)) = label L (rot (N L) 2 (chosen u true true)) ↔ _
++    rw [PhysicalEntropy.label_eq,lift_corner,lift_corner]
++    exact EastCorner.split black gates a b true true
++  refine ⟨i,PhysicalEntropy.encode_lt ..,?_⟩
++  have no : f (chosen u false false)≠i := fun h => by simpa using (tag false false).1 h
++  have y1 := (tag true false).2 rfl
++  have y2 := (tag false true).2 rfl
++  have y3 := (tag true true).2 rfl
++  change ((decide (f (chosen u false false)=i)).toNat + (decide (f (chosen u true false)=i)).toNat) +
++    ((decide (f (chosen u false true)=i)).toNat + (decide (f (chosen u true true)=i)).toNat) = 3
++  simp [no,y1,y2,y3]
++
++private theorem total_member (k : Nat) (f : Nat → Nat) (i : Nat) (hi : i<k) : f i≤total k f := by
++  induction k with
++  | zero => omega
++  | succ k ih =>
++    rw [total]
++    by_cases eq : i=k
++    · subst i; omega
++    · have := ih (by omega); omega
++
++private theorem exchange (n k : Nat) (x : Row) (f : Row → Nat → Nat) :
++    sumx n x (fun u => total k (f u)) = total k (fun i => sumx n x (fun u => f u i)) := by
++  induction k with
++  | zero => simp [total,CubeBoundary.sumx_const]
++  | succ k ih =>
++    change sumx n x (fun u => total k (f u)+f u k) = _
++    rw [CubeBoundary.sumx_add,ih]; rfl
++
++noncomputable def won (L : Nat) (u : Row) : Nat := by
++  classical
++  exact if CornerGates.Event L (row L u) then 1 else 0
++
++/-- A literal bound on the physical table's total number of size-three
++fibres, one per successful assignment outside the two easternmost sites. -/
++theorem events_le_triples (L : Nat) (hL : 2≤L) :
++    sumx (2*L) zero (won L) ≤
++      total (W L) (fun i => triples ((tab (N L) zero (observe L)).fibre i)) := by
++  classical
++  obtain ⟨n,rfl⟩ : ∃ n, L=n+2 := ⟨L-2,by omega⟩
++  let L := n+2
++  let G := fun (u : Row) i => triples ((tab 2 (pack zero u) (observe L)).fibre i)
++  have sing (u : Row) : won L u≤total (W L) (G u) := by
++    by_cases good : CornerGates.Event L (row L u)
++    · obtain ⟨i,hi,tri⟩ := event_has_triple n u good
++      have h := total_member (W L) (G u) i hi
++      change (decide (((tab 2 (pack zero u) (observe L)).fibre i).mass=3)).toNat ≤ _ at h
++      change ((tab 2 (pack zero u) (observe L)).fibre i).mass=3 at tri
++      rw [decide_eq_true tri] at h
++      simpa only [won,ite_eq_left good,Bool.toNat_true] using h
++    · simp [won,good]
++  have lower := CubeBoundary.sumx_le (2*L) zero sing
++  rw [exchange] at lower
++  exact Nat.le_trans lower (Nat.le_of_eq (congrArg (total (W L)) (funext (fun i => (triples_split (2*L) zero (observe L) i).symm))))
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerPhysical
++
++end
++
++section
++
++/-! Count the corner faces by exposing the actual physical bits from east
++to west. The gate at its leftmost input retains exactly one of that bit's
++two branches; each intervening free input doubles the count. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerGateCore
++open CubeBoundary (Row write sumx points points_spec points_sum)
++open PhysicalEntropy (row coordinate)
++open CornerGates (Event)
++
++private noncomputable def weight (P : Prop) : Nat := by classical exact if P then 1 else 0
++
++private theorem local_sum (k : Nat) (x : Row) (f g : Row → Nat)
++    (same : ∀ u, (∀ i, k≤i → u i=x i) → f u=g u) : sumx k x f=sumx k x g := by
++  rw [←points_sum,←points_sum,List.map_congr_left (fun u hu => same u ((points_spec _ _ _).1 hu))]
++
++private theorem read_stable (L k : Nat) (r : TracePairs.Read) (piv : r.pivot=coordinate L k)
++    (x y : Row) (same : ∀ i, k≤i → x i=y i) : r.bit (row L x)=r.bit (row L y) := by
++  apply r.congr
++  intro q h
++  by_cases inside : -(L:Int)-1≤q ∧ q≤L
++  · simp only [row,ite_eq_left inside]
++    apply same
++    rw [piv] at h
++    unfold coordinate at h
++    omega
++  · simp only [row,ite_eq_right inside]
++
++private theorem different (L k : Nat) (hk : k<2*L+2) (x : Row) (r : TracePairs.Read)
++    (piv : r.pivot=coordinate L k) :
++    r.bit (row L (write x k false)) ≠ r.bit (row L (write x k true)) := by
++  intro eq
++  have atP := (r.sense _ _ (by
++    intro q hq
++    rw [piv] at hq
++    have miss : (q+(L:Int)+1).toNat≠k ∨ q < -(L:Int)-1 := by unfold coordinate at hq; omega
++    by_cases inside : -(L:Int)-1≤q ∧ q≤L
++    · simp [row,inside,write,show (q+(L:Int)+1).toNat≠k by omega]
++    · simp only [row,ite_eq_right inside])).1 eq
++  have lo : -(L:Int)-1≤coordinate L k := by unfold coordinate; omega
++  have hi : coordinate L k≤L := by unfold coordinate; omega
++  have idx : (coordinate L k+L+1).toNat=k := by unfold coordinate; omega
++  simp [piv,row,lo,hi,idx,write] at atP
++
++/-- Corner read contributes one surviving branch at its pivot, irrespective
++of which eastern values were already assigned. -/
++private theorem one_branch (L k : Nat) (hk : k<2*L+2) (r : TracePairs.Read)
++    (piv : r.pivot=coordinate L k) (x : Row) (target : Bool) (rest : Row → Prop) (M : Nat)
++    (mass : ∀ b, sumx k (write x k b) (fun u => weight (rest u))=M) :
++    sumx (k+1) x (fun u => weight (r.bit (row L u)=target ∧ rest u))=M := by
++  classical
++  have branch (b : Bool) :
++      sumx k (write x k b) (fun u => weight (r.bit (row L u)=target ∧ rest u)) =
++        if r.bit (row L (write x k b))=target then M else 0 := by
++    by_cases matchBit : r.bit (row L (write x k b))=target
++    · rw [ite_eq_left matchBit,←mass b]
++      apply local_sum
++      intro u hu
++      rw [read_stable L k r piv u _ hu,matchBit]
++      simp [weight]
++    · rw [ite_eq_right matchBit]
++      calc
++        _ = sumx k (write x k b) (fun _ => 0) := by
++          apply local_sum
++          intro u hu
++          rw [read_stable L k r piv u _ hu]
++          simp [weight,matchBit]
++        _ = 0 := by simp [CubeBoundary.sumx_const]
++  rw [sumx,branch,branch]
++  have diff := different L k hk x r piv
++  cases h : r.bit (row L (write x k false)) <;>
++    cases g : r.bit (row L (write x k true)) <;> cases target <;> simp_all
++
++private def gates (L s : Nat) (u : Row) := ∀ i, s≤i → i<L →
++  (CornerGates.read L i).bit (row L u)=false
++
++private theorem gates_next (L s : Nat) (hs : s<L) (u : Row) :
++    gates L s u ↔ (CornerGates.read L s).bit (row L u)=false ∧ gates L (s+1) u := by
++  constructor
++  · intro h; exact ⟨h s (by omega) hs,fun i lo hi => h i (by omega) hi⟩
++  · rintro ⟨now,next⟩ i lo hi
++    by_cases eq : i=s
++    · exact eq ▸ now
++    · exact next i (by omega) hi
++
++private theorem lower_gates (L s m : Nat) (pos : 0<s) (ends : s+m=L) (x : Row) :
++    sumx (2*m+1) x (fun u => weight (gates L s u))=2^(m+1) := by
++  induction m generalizing s x with
++  | zero =>
++    have vac (u : Row) : gates L s u := by intro i lo hi; omega
++    simp [weight,vac,CubeBoundary.sumx_const]
++  | succ m ih =>
++    let k := 2*(m+1)
++    have kp : (CornerGates.read L s).pivot=coordinate L k := by
++      simp [CornerGates.read,TracePairs.cell,coordinate,k,show s≠0 by omega]
++      omega
++    have shape : (fun u => weight (gates L s u)) =
++       (fun u => weight ((CornerGates.read L s).bit (row L u)=false ∧ gates L (s+1) u)) := by
++      funext u; rw [propext (gates_next L s (by omega) u)]
++    rw [shape]
++    apply one_branch L k (by dsimp [k]; omega) _ kp
++    intro b
++    have lower (y : Row) := ih (s+1) (by omega) (by omega) y
++    change sumx (2*m+2) (write x k b) _ = _
++    rw [sumx,lower,lower,Nat.pow_succ 2 (m+1),Nat.mul_two]
++
++theorem winner_mass (L : Nat) (hL : 2≤L) : sumx (2*L) CornerPhysical.zero (CornerPhysical.won L)=2^L := by
++  classical
++  let k := 2*L-1
++  have kp : (CornerGates.read L 0).pivot=coordinate L k := by
++    simp [CornerGates.read,TracePairs.cell,coordinate,k]; omega
++  have shape : CornerPhysical.won L =
++      (fun u => weight ((CornerGates.read L 0).bit (row L u)=true ∧ gates L 1 u)) := by
++    funext u
++    have eq : Event L (row L u) ↔ (CornerGates.read L 0).bit (row L u)=true ∧ gates L 1 u := by
++      constructor
++      · intro h; refine ⟨h.1,?_⟩; intro i hi hmax
++        simpa [CornerGates.read,TracePairs.cell,show i≠0 by omega] using h.2 i (by omega) hmax
++      · rintro ⟨first,tail⟩; refine ⟨first,?_⟩; intro i hi hmax
++        simpa [CornerGates.read,TracePairs.cell,show i≠0 by omega] using tail i (by omega) hmax
++    simp [CornerPhysical.won,weight,eq]
++  rw [shape,show 2*L=k+1 by dsimp [k]; omega]
++  apply one_branch L k (by dsimp [k]; omega) _ kp
++  intro b
++  have rem := lower_gates L 1 (L-1) (by omega) (by omega) (write CornerPhysical.zero k b)
++  rwa [show 2*(L-1)+1=k by dsimp [k]; omega,show L-1+1=L by omega] at rem
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerGateCore
++
++end
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCube.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCube.lean
+new file mode 100644
+index 0000000..4d02924
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachCube.lean
+@@ -0,0 +1,465 @@
++module
++
++
++/-! Finite fair cubes: fibre tables, the entropy-influence inequality in natural numbers, rotation of the free bits, and collision counts. -/
++
++@[expose] public section
++
++section
++
++/-! The edge-isoperimetric inequality on binary cubes, in integer form so
++the kernel check needs neither real logarithms nor analysis. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++private theorem merge_left (a b : Nat) (h : a≤b) :
++    2^(2*a) * a^a * b^b ≤ (a+b)^(a+b) := by
++  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le h
++  have square : 4*a*(a+j) ≤ (a+(a+j))^2 := by
++    rw [Nat.pow_succ,Nat.pow_one]
++    rw [Nat.mul_assoc 4 a]
++    simp only [Nat.mul_add,Nat.add_mul, Nat.mul_comm j a]
++    omega
++  have small : a+j ≤ a+(a+j) := by omega
++  have both := Nat.mul_le_mul (Nat.pow_le_pow_left square a) (Nat.pow_le_pow_left small j)
++  rw [← Nat.pow_mul,← Nat.pow_add] at both
++  rw [show a+(a+j)=2*a+j by omega]
++  rw [Nat.pow_mul (a:=2), show 2^2=4 by decide, Nat.pow_add (a+j), Nat.mul_pow, Nat.mul_pow] at *
++  rw [show a+(a+j)=2*a+j by omega] at both
++  simpa only [Nat.mul_assoc] using both
++
++/-- Merging two fibre counts produces at least two bits per minority count
++when the resulting log mass is measured in base two. -/
++theorem merge (a b : Nat) :
++    2^(2*min a b) * a^a * b^b ≤ (a+b)^(a+b) := by
++  by_cases h : a≤b
++  · simpa [Nat.min_eq_left h] using merge_left a b h
++  · have h' : b≤a := by omega
++    simpa [Nat.min_eq_right h', Nat.add_comm, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
++      using merge_left b a h'
++
++/-- Indicator tree of a subset of the n-dimensional binary cube. -/
++inductive Fibre : Nat → Type
++  | leaf : Bool → Fibre 0
++  | fork {n : Nat} : Fibre n → Fibre n → Fibre (n+1)
++
++namespace Fibre
++
++def mass : {n : Nat} → Fibre n → Nat
++  | _,.leaf b => b.toNat
++  | _,.fork l r => l.mass + r.mass
++
++def inter : {n : Nat} → Fibre n → Fibre n → Fibre n
++  | _,.leaf a,.leaf b => .leaf (a && b)
++  | _,.fork l r,.fork s t => .fork (l.inter s) (r.inter t)
++
++theorem mass_inter {n : Nat} (a b : Fibre n) :
++    (a.inter b).mass ≤ a.mass ∧ (a.inter b).mass ≤ b.mass := by
++  induction a with
++  | leaf a => cases b with | leaf b => cases a <;> cases b <;> decide
++  | fork l r hl hr =>
++    cases b with | fork s t =>
++      have := hl s
++      have := hr t
++      simp only [inter,mass]
++      omega
++
++/-- Number of directed single-bit flips internal to this fibre. -/
++def edges : {n : Nat} → Fibre n → Nat
++  | _,.leaf _ => 0
++  | _,.fork l r => l.edges + r.edges + 2*(l.inter r).mass
++
++
++/-- Sharp binary edge-isoperimetry: if a fibre has m vertices and e
++directed internal edges, then e ≤ m log₂ m, here expressed as 2^e ≤ m^m. -/
++theorem edge_isoperimetric {n : Nat} (a : Fibre n) : 2^a.edges ≤ a.mass^a.mass := by
++  induction a with
++  | leaf b => cases b <;> decide
++  | fork l r hl hr =>
++    have h := mass_inter l r
++    have cross : 2*(l.inter r).mass ≤ 2*min l.mass r.mass := by omega
++    have prod := Nat.mul_le_mul (Nat.mul_le_mul hl hr)
++      (Nat.pow_le_pow_right (by decide : 0<2) cross)
++    change 2^(l.edges+r.edges+2*(l.inter r).mass) ≤ (l.mass+r.mass)^(l.mass+r.mass)
++    rw [Nat.pow_add 2, Nat.pow_add 2]
++    apply Nat.le_trans prod
++    simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
++      using merge l.mass r.mass
++
++end Fibre
++
++def total : Nat → (Nat → Nat) → Nat
++  | 0,_ => 0
++  | k+1,f => total k f + f k
++
++def factors : Nat → (Nat → Nat) → Nat
++  | 0,_ => 1
++  | k+1,f => factors k f * f k
++
++private theorem total_add (k : Nat) (f g : Nat → Nat) :
++    total k (fun i => f i + g i) = total k f + total k g := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [total,ih]; omega
++
++private theorem total_twice (k : Nat) (f : Nat → Nat) :
++    total k (fun i => 2*f i) = 2*(total k f) := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [total,ih]; omega
++
++private theorem total_delta (k a : Nat) :
++    total k (fun i => if a=i then 1 else 0) = if a<k then 1 else 0 := by
++  induction k with
++  | zero => rfl
++  | succ k ih =>
++    simp only [total,ih]
++    split <;> split <;> split <;> omega
++
++private theorem total_zero (k : Nat) : total k (fun _ => 0) = 0 := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp [total,ih]
++
++/-- A finite-valued observable on a binary cube, splitting the domain
++coordinates in a fixed order. The leaf labels are any natural numbers. -/
++inductive Table : Nat → Type
++  | leaf : Nat → Table 0
++  | fork {n : Nat} : Table n → Table n → Table (n+1)
++
++namespace Table
++
++def fibre (i : Nat) : {n : Nat} → Table n → Fibre n
++  | _,.leaf j => .leaf (decide (j=i))
++  | _,.fork l r => .fork (fibre i l) (fibre i r)
++
++def covered (k : Nat) : {n : Nat} → Table n → Prop
++  | _,.leaf j => j<k
++  | _,.fork l r => covered k l ∧ covered k r
++
++/-- Number of aligned inputs at which two output tables disagree. -/
++def differ : {n : Nat} → Table n → Table n → Nat
++  | _,.leaf i,.leaf j => if i=j then 0 else 1
++  | _,.fork l r,.fork s t => differ l s + differ r t
++
++/-- Sum, over coordinates, of the number of vertices whose single-bit flip
++changes the label. Divide by 2^n to get total influence. -/
++def changes : {n : Nat} → Table n → Nat
++  | _,.leaf _ => 0
++  | _,.fork l r => changes l + changes r + 2*differ l r
++
++private theorem cross_partition {n : Nat} (k : Nat) (a b : Table n) (ha : covered k a) :
++    total k (fun i => ((fibre i a).inter (fibre i b)).mass) + differ a b = 2^n := by
++  induction a with
++  | leaf x =>
++    cases b with
++    | leaf y =>
++      change x<k at ha
++      by_cases he : x=y
++      · subst y
++        have eqf : (fun i => ((fibre i (.leaf x)).inter (fibre i (.leaf x))).mass) =
++            (fun i => if x=i then 1 else 0) := by
++          funext i; by_cases h : x=i <;> simp [fibre,Fibre.inter,Fibre.mass,h]
++        rw [eqf,total_delta,ite_eq_left ha]; simp [differ]
++      · have eqf : (fun i => ((fibre i (.leaf x)).inter (fibre i (.leaf y))).mass) =
++            (fun _ => 0) := by
++          funext i
++          by_cases h : x=i
++          · subst i; simp [fibre,Fibre.inter,Fibre.mass,Ne.symm he]
++          · simp [fibre,Fibre.inter,Fibre.mass,h]
++        rw [eqf,total_zero]; simp [differ,he]
++  | fork l r hl hr =>
++    cases b with | fork s t =>
++      have h1 := hl s ha.1
++      have h2 := hr t ha.2
++      simp only [fibre,Fibre.inter,Fibre.mass,differ,total_add,Nat.pow_succ]
++      omega
++
++theorem edge_partition {n : Nat} (k : Nat) (a : Table n) (h : covered k a) :
++    total k (fun i => (fibre i a).edges) + changes a = n*2^n := by
++  induction a with
++  | leaf j =>
++    change total k (fun _ => 0) + 0 = 0
++    simp [total_zero]
++  | @fork n l r hl hr =>
++    have h1 := hl h.1
++    have h2 := hr h.2
++    have h3 := cross_partition k l r h.1
++    simp only [fibre,Fibre.edges,changes,total_add,total_twice]
++    rw [show (n+1)*2^(n+1) = 2*(n*2^n)+2*(2^n) by
++      rw [Nat.pow_succ, Nat.add_mul, Nat.one_mul, ←Nat.mul_assoc]; omega]
++    omega
++
++private theorem fibre_product {n : Nat} (a : Table n) (k : Nat) :
++    2^(total k (fun i => (fibre i a).edges)) ≤
++    factors k (fun i => (fibre i a).mass^(fibre i a).mass) := by
++  induction k with
++  | zero => exact Nat.le_refl 1
++  | succ k ih =>
++    simp only [total,Nat.pow_add,factors]
++    exact Nat.mul_le_mul ih (Fibre.edge_isoperimetric (fibre k a))
++
++/-- Uniform-cube Shannon entropy is bounded by total flip influence, exactly
++in natural arithmetic. Take log₂ and divide by 2^n on both sides. -/
++theorem entropy_influence {n : Nat} (a : Table n) (k : Nat) (h : covered k a) :
++    2^(n*2^n) ≤ 2^(changes a) * factors k (fun i => (fibre i a).mass^(fibre i a).mass) := by
++  rw [←edge_partition k a h, Nat.add_comm, Nat.pow_add]
++  exact Nat.mul_le_mul_left _ (fibre_product a k)
++
++end Table
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++end
++
++section
++
++/-! Tabulate a physical observable on finitely many free Boolean coordinates.
++The directed label-changing edge count is exactly the sum of actual single-bit
++pivotality indicators, including both orientations of each changed edge. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++abbrev Row := Nat → Bool
++
++def write (x : Row) (i : Nat) (b : Bool) : Row := fun q => if q=i then b else x q
++
++def flipBit (x : Row) (i : Nat) : Row := write x i (!(x i))
++
++def tab : (n : Nat) → Row → (Row → Nat) → Table n
++  | 0,x,f => .leaf (f x)
++  | n+1,x,f => .fork (tab n (write x n false) f) (tab n (write x n true) f)
++
++def sumx : Nat → Row → (Row → Nat) → Nat
++  | 0,x,f => f x
++  | n+1,x,f => sumx n (write x n false) f + sumx n (write x n true) f
++
++theorem sumx_add (n : Nat) (x : Row) (f g : Row → Nat) :
++    sumx n x (fun u => f u+g u) = sumx n x f + sumx n x g := by
++  induction n generalizing x with
++  | zero => rfl
++  | succ n ih => simp only [sumx,ih]; omega
++
++theorem sumx_const (n : Nat) (x : Row) (c : Nat) :
++    sumx n x (fun _ => c) = 2^n*c := by
++  induction n generalizing x with
++  | zero => simp [sumx]
++  | succ n ih => simp [sumx,ih,Nat.pow_succ,Nat.mul_right_comm]; omega
++
++theorem sumx_congr (n : Nat) (x : Row) {f g : Row → Nat} (h : ∀ u, f u = g u) :
++    sumx n x f = sumx n x g := by rw [show f=g from funext h]
++
++theorem sumx_le (n : Nat) (x : Row) {f g : Row → Nat} (h : ∀ u, f u ≤ g u) :
++    sumx n x f ≤ sumx n x g := by
++  induction n generalizing x with
++  | zero => exact h x
++  | succ n ih => exact Nat.add_le_add (ih _) (ih _)
++
++theorem tab_covered (n : Nat) (x : Row) (f : Row → Nat) (k : Nat) (h : ∀ u, f u<k) :
++    Table.covered k (tab n x f) := by
++  induction n generalizing x with
++  | zero => exact h x
++  | succ n ih => exact ⟨ih _,ih _⟩
++
++private theorem write_flip_comm (x : Row) (k j : Nat) (b : Bool) (h : k≠j) :
++    write (flipBit x j) k b = flipBit (write x k b) j := by
++  funext q
++  by_cases a : q=k
++  · subst q; simp [write,flipBit,h]
++  · by_cases d : q=j
++    · subst q; simp [write,flipBit,Ne.symm h]
++    · simp [write,flipBit,a,d]
++
++theorem flip_write_same (x : Row) (j : Nat) (b : Bool) :
++    flipBit (write x j b) j = write x j (!b) := by
++  funext q
++  by_cases h : q=j <;> simp [write,flipBit,h]
++
++private theorem differ_comm {n : Nat} (a b : Table n) : a.differ b = b.differ a := by
++  induction a with
++  | leaf i => cases b with | leaf j => simp [Table.differ,eq_comm]
++  | fork l r hl hr => cases b with | fork s t => simp [Table.differ,hl s,hr t]
++
++private theorem differ_flip (n j : Nat) (x : Row) (f : Row → Nat) (h : n≤j) :
++    (tab n x f).differ (tab n (flipBit x j) f) =
++      sumx n x (fun u => (decide (f (flipBit u j) ≠ f u)).toNat) := by
++  induction n generalizing x with
++  | zero =>
++    by_cases eq : f (flipBit x j)=f x <;> simp [tab,sumx,Table.differ,eq,Ne.symm]
++  | succ n ih =>
++    simp only [tab,sumx,Table.differ,write_flip_comm _ n j _ (by omega), ih _ (by omega)]
++
++theorem changes_tab (n : Nat) (x : Row) (f : Row → Nat) :
++    (tab n x f).changes =
++      sumx n x (fun u => total n (fun j => (decide (f (flipBit u j) ≠ f u)).toNat)) := by
++  induction n generalizing x with
++  | zero => rfl
++  | succ n ih =>
++    have left := differ_flip n n (write x n false) f (Nat.le_refl n)
++    have right := differ_flip n n (write x n true) f (Nat.le_refl n)
++    rw [flip_write_same] at left right
++    change (tab n (write x n true) f).differ (tab n (write x n false) f) = _ at right
++    rw [differ_comm] at right
++    simp only [tab,Table.changes,ih,sumx,total,sumx_add]
++    change (tab n (write x n false) f).differ (tab n (write x n true) f) = _ at left
++    omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++end
++
++section
++
++/-! Uniform cube expectations are unchanged by rotation of the free bits.
++The exterior of the cube is held fixed. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++def rot (n j : Nat) (u : Row) (i : Nat) :=
++  if i<n then u ((i+j)%n) else u i
++
++def points : Nat → Row → List Row
++  | 0,x => [x]
++  | n+1,x => points n (write x n false) ++ points n (write x n true)
++
++theorem points_spec (n : Nat) (x u : Row) :
++    u ∈ points n x ↔ ∀ i, n≤i → u i=x i := by
++  induction n generalizing x with
++  | zero =>
++    simp only [points,List.mem_singleton]
++    exact ⟨fun h i _ => congrFun h i, fun h => funext (fun i => h i (Nat.zero_le i))⟩
++  | succ n ih =>
++    simp only [points,List.mem_append,ih]
++    constructor
++    · rintro (h|h) i hi <;> simpa [write,show i≠n by omega] using h i (by omega)
++    · intro h
++      have base : ∀ i, n≤i → u i=write x n (u n) i := by
++        intro i hi
++        by_cases eq : i=n
++        · simp [eq,write]
++        · simpa [write,eq] using h i (by omega)
++      cases b : u n
++      · exact Or.inl (by simpa [b] using base)
++      · exact Or.inr (by simpa [b] using base)
++
++theorem points_nodup (n : Nat) (x : Row) : (points n x).Nodup := by
++  induction n generalizing x with
++  | zero => simp [points]
++  | succ n ih =>
++    rw [points,List.nodup_append]
++    refine ⟨ih _,ih _,?_⟩
++    intro a ha b hb e
++    obtain aa := (points_spec n _ a).1 ha n (Nat.le_refl n)
++    obtain bb := (points_spec n _ b).1 hb n (Nat.le_refl n)
++    simp [write] at aa bb
++    rw [e,bb] at aa
++    contradiction
++
++theorem points_sum (n : Nat) (x : Row) (f : Row → Nat) :
++    ((points n x).map f).sum = sumx n x f := by
++  induction n generalizing x with
++  | zero => simp [points,sumx]
++  | succ n ih => simp [points,sumx,List.map_append,ih]
++
++private theorem compose (n i j : Nat) (x : Row) (hn : 0<n) :
++    rot n i (rot n j x) = rot n (i+j) x := by
++  funext q
++  by_cases hq : q<n
++  · simp [rot,hq,Nat.mod_lt _ hn,Nat.mod_add_mod,Nat.add_assoc]
++  · simp [rot,hq]
++
++private theorem cancel_rot (n j : Nat) (hn : 0<n) (x : Row) :
++    rot n (n-j%n) (rot n j x) = x ∧ rot n j (rot n (n-j%n) x) = x := by
++  rw [compose _ _ _ _ hn, compose _ _ _ _ hn, Nat.add_comm j]
++  refine ⟨?_,?_⟩ <;> funext i <;> by_cases h : i<n
++  all_goals try simp [rot,h]
++  all_goals
++    have calcmod : (i+(n-j%n+j))%n=i := by
++      rw [←Nat.add_assoc,←Nat.add_mod_mod (i+(n-j%n)) j n]
++      rw [show i+(n-j%n)+j%n=i+n by have := Nat.mod_lt j hn; omega,Nat.add_mod_right,Nat.mod_eq_of_lt h]
++    rw [calcmod]
++
++/-- Rotation permutes all completions of the n free sites at fixed exterior,
++for every function on completed rows. -/
++theorem sumx_rotate (n j : Nat) (x : Row) (f : Row → Nat) (hn : 0<n) :
++    sumx n x (fun u => f (rot n j u)) = sumx n x f := by
++  have inv := cancel_rot n j hn
++  have dn : ((points n x).map (rot n j)).Nodup := by
++    change List.Pairwise (· ≠ ·) ((points n x).map (rot n j))
++    rw [List.pairwise_map]
++    apply List.Pairwise.imp (l:=points n x) _ (points_nodup n x)
++    intro a b h e
++    apply h
++    have h1 := congrArg (rot n (n-j%n)) e
++    rwa [(inv a).1,(inv b).1] at h1
++  have perm := (List.perm_ext_iff_of_nodup dn (points_nodup n x)).2 (by
++    intro v
++    rw [List.mem_map]
++    constructor
++    · rintro ⟨u,hu,rfl⟩
++      apply (points_spec n _ _).2
++      intro i hi
++      simpa [rot,show ¬i<n by omega] using (points_spec n _ _).1 hu i hi
++    · intro hv
++      refine ⟨rot n (n-j%n) v, ?_,(inv v).2⟩
++      apply (points_spec n _ _).2
++      intro i hi
++      simpa [rot, show ¬i<n by omega] using (points_spec n _ _).1 hv i hi)
++  have sums := (perm.map f).sum_nat
++  rw [List.map_map] at sums
++  simpa only [Function.comp_def,points_sum] using sums
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeBoundary
++
++end
++
++section
++
++/-! Counting an observable with its physical fibres. In particular the
++sum of squared fibre sizes counts all ordered pairs with the same label. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeCollision
++open CubeBoundary (Row sumx total tab Table Fibre)
++
++private theorem total_plus (k : Nat) (f g : Nat → Nat) :
++    total k (fun i => f i + g i) = total k f + total k g := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [total,ih]; omega
++
++private theorem point (k j : Nat) (g : Nat → Nat) :
++    total k (fun i => (decide (j=i)).toNat * g i) = if j<k then g j else 0 := by
++  induction k with
++  | zero => simp [total]
++  | succ k ih =>
++    rw [total,ih]
++    by_cases eq : j=k
++    · subst k; simp
++    · by_cases h : j<k <;> simp [eq,h,show (j<k+1) ↔ j<k by omega]
++
++/-- Sum an arbitrary nonnegative payoff by fibre multiplicity. -/
++theorem sumx_payoff (n k : Nat) (x : Row) (f : Row → Nat) (g : Nat → Nat)
++    (covered : ∀ u, f u<k) :
++    sumx n x (fun u => g (f u)) = total k (fun i => ((tab n x f).fibre i).mass * g i) := by
++  induction n generalizing x with
++  | zero => simp only [sumx,tab,Table.fibre,Fibre.mass,point,ite_eq_left (covered x)]
++  | succ n ih => simp only [sumx,tab,Table.fibre,Fibre.mass,Nat.add_mul,total_plus,ih]
++
++/-- The size of the actual physical input fibre, with no support restriction. -/
++theorem mass_indicator (n : Nat) (x : Row) (f : Row → Nat) (i : Nat) :
++    ((tab n x f).fibre i).mass = sumx n x (fun u => (decide (f u=i)).toNat) := by
++  induction n generalizing x with
++  | zero => rfl
++  | succ n ih => simp only [tab,Table.fibre,Fibre.mass,sumx,ih]
++
++/-- Exactly the ordered pair count; no independence assumptions concerning
++different output labels enter this identity. -/
++theorem squared_mass_collision (n k : Nat) (x : Row) (f : Row → Nat) (covered : ∀ u, f u<k) :
++    total k (fun i => ((tab n x f).fibre i).mass * ((tab n x f).fibre i).mass) =
++      sumx n x (fun u => sumx n x (fun v => (decide (f u=f v)).toNat)) := by
++  rw [←sumx_payoff n k x f (fun i => ((tab n x f).fibre i).mass) covered]
++  apply CubeBoundary.sumx_congr
++  intro u
++  rw [mass_indicator]
++  apply CubeBoundary.sumx_congr
++  intro v
++  by_cases eq : f u=f v <;> simp [eq,Ne.symm]
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CubeCollision
++
++end
+diff --git a/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachPhysical.lean b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachPhysical.lean
+new file mode 100644
+index 0000000..9d3f647
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30Certificates/FlipReachPhysical.lean
+@@ -0,0 +1,331 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.FlipReachCube
++public import Ruliology.CellularAutomata.Rule30LightCone
++public import Ruliology.CellularAutomata.Rule30Coupled
++
++/-! The adjacent-column word at sites -1 and 0, the historical westward record of one flipped cell, and the identification of each eastern pivotal input with a record event. -/
++
++@[expose] public section
++
++section
++
++/-! Pivotal inputs of a finite adjacent-column word, identified with the
++historical westward reach of one physical flip. Time zero is included. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.FlipRecord
++
++open Rule30Realization (evol)
++open Rule30LightCone (evol_flip_leftmost evol_window)
++open Rule30Jen (rule)
++open Rule30Ether (drv drv_col0 drv_init)
++abbrev Row := Int → Bool
++
++def flip (x : Row) (j : Int) (q : Int) := if q = j then !(x q) else x q
++def shifted (x : Row) (j q : Int) := x (q+j)
++
++def pairWord (x : Row) (L : Nat) (t : Fin (L+1)) :=
++  (evol x t (-1), evol x t 0)
++
++/-- The record is at least j if a single flip at zero has been heard at or
++west of -j by tick L. This allows the front to have retreated by tick L. -/
++def reached (x : Row) (L j : Nat) : Prop :=
++  ∃ t ≤ L, ∃ p : Int, p ≤ -(j:Int) ∧ evol (flip x 0) t p ≠ evol x t p
++
++theorem confined_left {x y : Row} {q : Int} {L : Nat}
++    (start : ∀ p, p ≤ q → x p = y p)
++    (edge : ∀ t ≤ L, evol x t q = evol y t q) :
++    ∀ t ≤ L, ∀ p ≤ q, evol x t p = evol y t p := by
++  intro t
++  induction t with
++  | zero => intro _ p hp; exact start p hp
++  | succ t ih =>
++    intro ht p hp
++    by_cases eq : p=q
++    · simpa [eq] using edge (t+1) ht
++    · simp only [evol, ih (by omega) (p-1) (by omega),
++        ih (by omega) p hp, ih (by omega) (p+1) (by omega)]
++
++theorem shift_evol (x : Row) (j : Int) (t : Nat) (p : Int) :
++    evol (shifted x j) t p = evol x t (p+j) := by
++  induction t generalizing p with
++  | zero => rfl
++  | succ t ih =>
++    simp only [evol, ih, show p-1+j=p+j-1 by omega, show p+1+j=p+j+1 by omega]
++
++theorem flip_shift (x : Row) (j : Int) :
++    flip (shifted x j) 0 = shifted (flip x j) j := by
++  funext p
++  by_cases h : p=0 <;> simp [flip,shifted,h, show p+j=j ↔ p=0 by omega]
++
++/-- Exact bit-by-bit identification. Translation is needed before taking
++expectations; different j's need not use the same recentered background. -/
++theorem eastern_pivotal_iff (x : Row) (L j : Nat) (pos : 0<j) :
++    pairWord (flip x j) L ≠ pairWord x L ↔ reached (shifted x j) L j := by
++  have start : ∀ p : Int, p ≤ 0 → flip x j p = x p := by
++    intro p hp; simp [flip, show p ≠ (j:Int) by omega]
++  constructor
++  · intro hp
++    apply Classical.byContradiction
++    intro noHit
++    apply hp
++    funext t
++    apply Prod.ext
++    all_goals
++      apply Classical.byContradiction
++      intro ne
++    · apply noHit
++      refine ⟨t.val, by omega, -1-(j:Int), by omega, ?_⟩
++      simpa only [pairWord,flip_shift,shift_evol,Int.sub_add_cancel] using ne
++    · apply noHit
++      refine ⟨t.val, by omega, 0-(j:Int), by omega, ?_⟩
++      simpa only [pairWord,flip_shift,shift_evol,Int.sub_add_cancel] using ne
++  · rintro ⟨t,ht,p,hp,ne⟩ eq
++    have edge (s : Nat) (hs : s ≤ L) : evol (flip x j) s 0 = evol x s 0 :=
++      congrArg Prod.snd (congrFun eq ⟨s,by omega⟩)
++    apply ne
++    rw [flip_shift,shift_evol,shift_evol]
++    exact confined_left start edge t ht (p+j) (by omega)
++
++/-- All L+2 other inputs inside the adjacent-pair cone are pivotal on
++every single background. Each has a path directly to a westernmost foot. -/
++theorem western_pivotal (x : Row) (L : Nat) (j : Int)
++    (low : -(L:Int)-1 ≤ j) (high : j ≤ 0) : pairWord (flip x j) L ≠ pairWord x L := by
++  intro eq
++  by_cases hj : j=0
++  · subst j
++    have h := congrArg Prod.snd (congrFun eq ⟨0,by omega⟩)
++    change flip x 0 0 = x 0 at h
++    simp [flip] at h
++  · let t := (-1-j).toNat
++    have loc : (-1:Int)-t=j := by dsimp [t]; omega
++    have phys := evol_flip_leftmost (x:=x) (x':=flip x j) t (-1)
++      (fun q h _ => by simp [flip,show q≠j by omega])
++      (by simp [loc,flip])
++    have h := congrArg Prod.fst (congrFun eq ⟨t,by dsimp [t]; omega⟩)
++    change evol (flip x j) t (-1) = evol x t (-1) at h
++    rw [h] at phys
++    cases evol x t (-1) <;> simp_all
++
++theorem pair_local (x y : Row) (L : Nat)
++    (same : ∀ q : Int, -(L:Int)-1 ≤ q → q ≤ (L:Int) → x q = y q) :
++    pairWord x L = pairWord y L := by
++  funext t
++  exact Prod.ext (evol_window (fun q h k => same q (by omega) (by omega)))
++    (evol_window (fun q h k => same q (by omega) (by omega)))
++
++def centre (x : Row) (t : Nat) := evol x t 0
++def gate (c : Nat → Bool) (x : Row) (t : Nat) :=
++  c t || drv c (fun i => x (i:Int)) t 1
++
++private theorem driver_prefix {c e start : Nat → Bool} {T : Nat}
++    (eq : ∀ t ≤ T, c t = e t) : ∀ t ≤ T, ∀ p, drv c start t p = drv e start t p := by
++  intro t
++  induction t with
++  | zero =>
++    intro _ p
++    cases p with
++    | zero => simpa only [drv_col0] using eq 0 (by omega)
++    | succ p => rfl
++  | succ t ih =>
++    intro ht p
++    cases p with
++    | zero => simpa only [drv_col0] using eq (t+1) ht
++    | succ p => simp only [drv,ih (by omega)]
++
++private theorem next_from_gate (x : Row) (t : Nat) :
++    centre x (t+1) = xor (evol x t (-1)) (gate (centre x) x t) := by
++  change xor (evol x t (-1)) (evol x t 0 || evol x t 1) = _
++  have he : evol x t 1 = drv (centre x) (fun i => x (i:Int)) t 1 :=
++    Rule30Coupled.right_eq_drv x t 1
++  rw [he]
++  rfl
++
++/-- For starts sharing their initial western half, the two gates fed
++the first centre agree for L readings exactly when the two *physical*
++centres agree through age L. Both gates use the same external drive. -/
++theorem common_drive_iff {x y : Row} (west : ∀ p, p ≤ 0 → x p = y p) (L : Nat) :
++    (∀ t < L, gate (centre x) x t = gate (centre x) y t) ↔
++      (∀ t ≤ L, centre x t = centre y t) := by
++  have sameDrive {k : Nat} (h : ∀ t ≤ k, centre x t = centre y t) :
++      gate (centre x) y k = gate (centre y) y k := by
++    unfold gate
++    rw [h k (by omega), driver_prefix h k (by omega) 1]
++  constructor
++  · intro masks t
++    have byAge (k : Nat) (limit : k ≤ L) : ∀ i ≤ k, centre x i = centre y i := by
++      induction k with
++      | zero => intro i hi; have := west 0 (by decide); simpa [show i=0 by omega,centre,evol] using this
++      | succ k ih =>
++        have past := ih (by omega)
++        intro i hi
++        by_cases old : i ≤ k
++        · exact past i old
++        · rw [show i=k+1 by omega, next_from_gate, next_from_gate,
++              confined_left west past k (by omega) (-1) (by decide), masks k (by omega), sameDrive past]
++    exact fun ht => byAge L (by omega) t ht
++  · intro centres t ht
++    have past : ∀ i ≤ t, centre x i = centre y i := fun i hi => centres i (by omega)
++    have step := centres (t+1) (by omega)
++    rw [next_from_gate,next_from_gate,confined_left west past t (by omega) (-1) (by decide)] at step
++    rw [sameDrive past]
++    exact Bool.xor_right_inj.mp step
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.FlipRecord
++
++end
++
++section
++
++/-! Physical adjacent-pair entropy and the historical westward reach of a
++single flipped bit, both on the same finite fair background cube. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.PhysicalEntropy
++
++open FlipRecord (pairWord flip shifted reached)
++open CubeBoundary (total flipBit write sumx tab factors)
++open Ruliology.CellularAutomata.Rule30Realization (evol)
++
++abbrev Bits := Nat → Bool
++def coordinate (L j : Nat) : Int := (j:Int) - L - 1
++
++/-- The 2L+2 bits of the physical cone occupy sites −L−1 through L. -/
++def row (L : Nat) (u : Bits) (q : Int) : Bool :=
++  if -(L:Int)-1 ≤ q ∧ q ≤ (L:Int) then u (q+L+1).toNat else false
++
++theorem row_switch (L j : Nat) (hi : j<2*L+2) (u : Bits) :
++    row L (flipBit u j) = flip (row L u) (coordinate L j) := by
++  funext q
++  by_cases inside : -(L:Int)-1 ≤ q ∧ q ≤ (L:Int)
++  · by_cases hit : q = coordinate L j
++    · have index : (q+L+1).toNat = j := by dsimp [coordinate] at hit; omega
++      rw [FlipRecord.flip, ite_eq_left hit]
++      simp [row,inside,flipBit,write,index]
++    · have index : (q+L+1).toNat ≠ j := by dsimp [coordinate] at hit; omega
++      simp only [FlipRecord.flip,ite_eq_right hit,row,ite_eq_left inside,flipBit,write,ite_eq_right index]
++  · have miss : q ≠ coordinate L j := by dsimp [coordinate]; omega
++    simp only [FlipRecord.flip,ite_eq_right miss,row,ite_eq_right inside]
++
++def digit (p : Bool × Bool) := p.1.toNat + 2*p.2.toNat
++private theorem digit_lt (p : Bool × Bool) : digit p < 4 := by
++  obtain ⟨a,b⟩ := p
++  cases a <;> cases b <;> decide
++private theorem digit_inj (p q : Bool × Bool) (h : digit p = digit q) : p=q := by
++  obtain ⟨a,b⟩ := p
++  obtain ⟨a',b'⟩ := q
++  cases a <;> cases b <;> cases a' <;> cases b' <;> simp_all [digit]
++
++def encode : Nat → (Nat → Bool × Bool) → Nat
++  | 0,_ => 0
++  | n+1,f => 4*encode n f + digit (f n)
++
++theorem encode_lt (n : Nat) (f : Nat → Bool × Bool) : encode n f < 4^n := by
++  induction n with
++  | zero => exact Nat.zero_lt_one
++  | succ n ih => have := digit_lt (f n); rw [encode,Nat.pow_succ]; omega
++
++theorem encode_eq (n : Nat) (f g : Nat → Bool × Bool) :
++    encode n f = encode n g ↔ ∀ i < n, f i = g i := by
++  induction n with
++  | zero => simp [encode]
++  | succ n ih =>
++    constructor
++    · intro eq i hi
++      have hf := digit_lt (f n)
++      have hg := digit_lt (g n)
++      change 4*encode n f + digit (f n) = 4*encode n g + digit (g n) at eq
++      by_cases last : i=n
++      · subst i; exact digit_inj (f n) (g n) (by omega)
++      · exact ih.mp (by omega) i (by omega)
++    · intro words
++      rw [encode,encode,(ih.2 (fun j hj => words j (by omega))),words n (by omega)]
++
++def label (L : Nat) (u : Bits) :=
++  encode (L+1) (fun t => (evol (row L u) t (-1), evol (row L u) t 0))
++
++theorem label_eq (L : Nat) (u v : Bits) :
++    label L u = label L v ↔ pairWord (row L u) L = pairWord (row L v) L := by
++  rw [label,label,encode_eq]
++  constructor
++  · intro equal; funext t; exact equal t.val t.isLt
++  · intro equal i hi; exact congrFun equal ⟨i,hi⟩
++
++noncomputable def hit (L : Nat) (u : Bits) (j : Nat) : Nat := by
++  classical
++  exact (decide (reached (shifted (row L u) (j+1:Nat)) L (j+1))).toNat
++
++theorem west_pivot (L : Nat) (u : Bits) (i : Nat) (h : i<L+2) :
++    label L (flipBit u i) ≠ label L u := by
++  intro eq
++  have eq' := (label_eq ..).1 eq
++  rw [row_switch _ _ (by omega)] at eq'
++  exact FlipRecord.western_pivotal _ _ _ (by dsimp [coordinate]; omega)
++    (by dsimp [coordinate]; omega) eq'
++
++theorem east_pivot (L : Nat) (u : Bits) (j : Nat) (h : j<L) :
++    (decide (label L (flipBit u (L+2+j)) ≠ label L u)).toNat = hit L u j := by
++  classical
++  unfold hit
++  have pos : coordinate L (L+2+j) = ((j+1:Nat):Int) := by dsimp [coordinate]; omega
++  have iff : label L (flipBit u (L+2+j)) ≠ label L u ↔
++      reached (shifted (row L u) (j+1:Nat)) L (j+1) := by
++    apply (not_congr (label_eq L (flipBit u (L+2+j)) u)).trans
++    rw [row_switch _ _ (by omega),pos]
++    exact FlipRecord.eastern_pivotal_iff _ _ _ (by omega)
++  apply congrArg Bool.toNat
++  by_cases yes : label L (flipBit u (L+2+j)) ≠ label L u
++  · exact (decide_eq_true yes).trans (decide_eq_true (iff.mp yes)).symm
++  · exact (decide_eq_false yes).trans (decide_eq_false (fun h => yes (iff.mpr h))).symm
++
++private theorem total_split (a b : Nat) (f : Nat → Nat) :
++    total (a+b) f = total a f + total b (fun j => f (a+j)) := by
++  induction b with
++  | zero => simp [total]
++  | succ b ih =>
++    change total (a+b) f + f (a+b) = total a f + (total b (fun j => f (a+j)) + f (a+b))
++    rw [ih,Nat.add_assoc]
++
++private theorem total_congr (a : Nat) (f g : Nat → Nat) (h : ∀ j<a, f j = g j) :
++    total a f = total a g := by
++  induction a with
++  | zero => rfl
++  | succ a ih => simp only [total,h a (by omega),ih (fun i hi => h i (by omega))]
++
++private theorem total_ones (a : Nat) : total a (fun _ => 1) = a := by
++  induction a with
++  | zero => rfl
++  | succ a ih => simp [total,ih]
++
++/-- On each fixed full input, the pivotal tally equals L+2 compulsory
++western pivots plus the translated single-flip historical reach indicators. -/
++theorem pivotal_total (L : Nat) (u : Bits) :
++    total (2*L+2) (fun j => (decide (label L (flipBit u j) ≠ label L u)).toNat) =
++      L+2+total L (hit L u) := by
++  rw [show 2*L+2 = (L+2)+L by omega,total_split]
++  have west := total_congr (L+2) (fun j => (decide (label L (flipBit u j) ≠ label L u)).toNat)
++    (fun _ => 1) (fun j hj => by simp [west_pivot L u j hj])
++  rw [west,total_ones]
++  exact congrArg (L+2+·) (total_congr _ _ _ (east_pivot L u))
++
++/-- Integer form of H(pair word) ≤ L+2 + expected historical eastern pivotal
++count. Each fair cube row carries all 2L+2 seed bits. At site j the term is
++the event that a single flip on the shifted background reached −j by age L. -/
++theorem entropy_reach (L : Nat) :
++    let n := 2*L+2
++    let x : Bits := fun _ => false
++    let T := tab n x (label L)
++    2^(n*2^n) ≤
++      2^(2^n*(L+2) + sumx n x (fun u => total L (hit L u))) *
++      factors (4^(L+1)) (fun i => (T.fibre i).mass ^ (T.fibre i).mass) := by
++  dsimp only
++  let n := 2*L+2
++  let x : Bits := fun _ => false
++  have bound := CubeBoundary.Table.entropy_influence (tab n x (label L)) (4^(L+1))
++    (CubeBoundary.tab_covered n x (label L) _ (fun _ => encode_lt ..))
++  rw [CubeBoundary.changes_tab,
++      CubeBoundary.sumx_congr n x (fun u => pivotal_total L u),
++      CubeBoundary.sumx_add n x (fun _ => L+2) (fun u => total L (hit L u)),
++      CubeBoundary.sumx_const] at bound
++  exact bound
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.PhysicalEntropy
++
++end
+diff --git a/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean b/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean
+new file mode 100644
+index 0000000..4ff80c6
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30FlipReachEntropy.lean
+@@ -0,0 +1,696 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30Certificates.FlipReachCorner
++
++/-!
++# Two Rule 30 columns and the westward reach of one flipped cell
++
++On a row of independent fair bits, observe sites -1 and 0 from tick 0 through tick L. `PhysicalEntropy.label L` is
++that word, on the cube of the 2L+2 seed bits at sites -L-1 through L. `OriginMean.record L u` is the greatest distance
++west reached through tick L by a flip of site 0; each threshold is read on a ring whose windows carry its full-line
++law (`OriginMean.threshold_window`).
++
++* `OriginMean.entropy_origin_record`: in natural numbers, 2^(n 2^n) <= 2^(2^n (L+2) + sum of records) * prod m^m over
++  the word fibres, n = 2L+2. Taking logarithms: the Shannon entropy of the word is at most L+2 plus the mean record.
++* `EastDependence.inside_record`: the directed single-bit edges inside the word fibres and the summed records add up
++  to L * 2^n exactly; the difference between the two sides of the entropy bound is the averaged conditional dual
++  total correlation of the eastern seed bits.
++* `CornerPhysicalCount.physical_product`, `CornerSharp.product_two`: at every L >= 2, 2^L faces in the two furthest
++  eastern inputs split three to one, each costing a factor 27/16 in the product; at L = 2 the bound is attained.
++* `FirstHitLower.first_contact`, `FirstHitLower.paired_errors`, `FirstHitMean.origin_record_forecast`,
++  `FirstHitMean.origin_band_forecast`: on a first arrival from depth j the row and its flip at j have the same
++  western history and opposite next centre colours, so every forecast from the western past errs on one of the two;
++  summed over a finite cube, twice the errors bound the record gains.
++
++The real-valued forms (Shannon entropy, the collision bound, the dependence floor and the conditional entropy of the
++next centre reading) use Mathlib and are in the portal entry.
++-/
++
++@[expose] public section
++
++section
++
++/-! Transfer each shifted pivotal event to the same origin of a finite
++uniform ring. Only the background is periodized; the damage flips one site. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.OriginMean
++
++open PhysicalEntropy (row hit label Bits)
++open FlipRecord (pairWord shifted reached)
++open CubeBoundary (sumx total tab factors rot)
++
++def ring (L : Nat) (u : Bits) (q : Int) :=
++  u (((q+L+1) % ((2*L+2:Nat):Int)).toNat)
++
++theorem ring_inside (L : Nat) (u : Bits) (q : Int)
++    (lo : -(L:Int)-1 ≤ q) (hi : q ≤ (L:Int)) : row L u q = ring L u q := by
++  have inside : -(L:Int)-1 ≤ q ∧ q ≤ (L:Int) := ⟨lo,hi⟩
++  simp only [row,ite_eq_left inside,ring,
++    Int.emod_eq_of_lt (show 0 ≤ q+L+1 by omega) (show q+L+1 < ((2*L+2:Nat):Int) by omega)]
++
++private theorem mod_shift (a : Int) (j n : Nat) (positive : 0<n) :
++    ((a % (n:Int)).toNat + j) % n = ((a+(j:Int)) % (n:Int)).toNat := by
++  have lo := Int.emod_nonneg a (by omega : (n:Int) ≠ 0)
++  have lo' := Int.emod_nonneg (a+(j:Int)) (by omega : (n:Int) ≠ 0)
++  apply Int.ofNat_inj.mp
++  rw [Int.toNat_of_nonneg lo']
++  change ((((a % (n:Int)).toNat+j:Nat):Int) % n) = _
++  rw [Int.natCast_add,Int.toNat_of_nonneg lo,Int.emod_add_emod]
++
++theorem ring_rotate (L j : Nat) (u : Bits) :
++    shifted (ring L u) (j:Int) = ring L (rot (2*L+2) j u) := by
++  funext q
++  let n := 2*L+2
++  let a := q+(L:Int)+1
++  have pos : 0<n := by dsimp [n]; omega
++  have lo := Int.emod_nonneg a (by omega : (n:Int) ≠ 0)
++  have hi := Int.emod_lt_of_pos a (by omega : (0:Int) < n)
++  have small : (a % (n:Int)).toNat < n := by omega
++  change u (((q+(j:Int)+L+1) % (n:Int)).toNat) =
++    rot n j u ((a % (n:Int)).toNat)
++  rw [rot, ite_eq_left small,mod_shift a j n pos]
++  have eq : q+(j:Int)+L+1 = a+(j:Int) := by dsimp [a]; omega
++  rw [eq]
++
++noncomputable def originHit (L : Nat) (u : Bits) (j : Nat) : Nat := by
++  classical
++  exact (decide (reached (ring L u) L (j+1))).toNat
++
++theorem hit_rotate (L : Nat) (u : Bits) (j : Nat) :
++    hit L u j = originHit L (rot (2*L+2) (j+1) u) j := by
++  classical
++  have base := FlipRecord.pair_local (row L u) (ring L u) L (ring_inside L u)
++  have flipped : pairWord (FlipRecord.flip (row L u) (j+1:Nat)) L =
++      pairWord (FlipRecord.flip (ring L u) (j+1:Nat)) L := by
++    apply FlipRecord.pair_local
++    intro q lo hi
++    simp only [FlipRecord.flip,ring_inside L u q lo hi]
++  have relate : reached (shifted (row L u) (j+1:Nat)) L (j+1) ↔
++      reached (ring L (rot (2*L+2) (j+1) u)) L (j+1) := by
++    rw [←ring_rotate]
++    rw [←FlipRecord.eastern_pivotal_iff _ _ _ (by omega),
++        ←FlipRecord.eastern_pivotal_iff _ _ _ (by omega),base,flipped]
++  unfold hit originHit
++  apply congrArg Bool.toNat
++  by_cases yes : reached (shifted (row L u) (j+1:Nat)) L (j+1)
++  · exact (decide_eq_true yes).trans (decide_eq_true (relate.mp yes)).symm
++  · exact (decide_eq_false yes).trans (decide_eq_false (fun h => yes (relate.mpr h))).symm
++
++/-- Tail-sum formula for one physical origin flip. Its summands are nested
++historical reach events; each grid distance reached contributes one. -/
++noncomputable def record (L : Nat) (u : Bits) := total L (originHit L u)
++
++private theorem sum_total (n k : Nat) (x : Bits) (f : Bits → Nat → Nat) :
++    sumx n x (fun u => total k (f u)) = total k (fun j => sumx n x (fun u => f u j)) := by
++  induction k with
++  | zero => simp only [total,CubeBoundary.sumx_const,Nat.mul_zero]
++  | succ k ih =>
++    change sumx n x (fun u => total k (f u) + f u k) =
++      total k (fun j => sumx n x (fun u => f u j)) + sumx n x (fun u => f u k)
++    rw [CubeBoundary.sumx_add,ih]
++
++private theorem total_congr (k : Nat) (f g : Nat → Nat) (h : ∀ j<k, f j = g j) :
++    total k f = total k g := by
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [total,h k (by omega),ih (fun j hj => h j (by omega))]
++
++private theorem reached_down (r : FlipRecord.Row) (L j k : Nat) (le : j ≤ k)
++    (hk : reached r L k) : reached r L j := by
++  obtain ⟨t,ht,p,hp,diff⟩ := hk
++  exact ⟨t,ht,p,by omega,diff⟩
++
++/-- Positive threshold d depends on an interval of exactly 2L+2 seed
++sites. Thus its fair full-line probability is also its fair ring frequency
++at circumference 2L+2, even when the interval crosses the ring seam. -/
++theorem threshold_window (L d : Nat) (pos : 0<d) (r s : FlipRecord.Row)
++    (same : ∀ p : Int, -(L:Int)-1-d ≤ p → p ≤ (L:Int)-d → r p=s p) :
++    reached r L d ↔ reached s L d := by
++  let a := shifted r (-(d:Int))
++  let b := shifted s (-(d:Int))
++  have localEq (p : Int) (lo : -(L:Int)-1 ≤ p) (hi : p ≤ L) : a p=b p := by
++    exact same _ (by omega) (by omega)
++  have canon (v : FlipRecord.Row) : shifted (shifted v (-(d:Int))) (d:Int) = v := by
++    funext p
++    exact congrArg v (by omega : p+(d:Int)+(-d:Int)=p)
++  have unshiftA : shifted a d = r := canon r
++  have unshiftB : shifted b d = s := canon s
++  have tr := FlipRecord.pair_local a b L localEq
++  have fl : pairWord (FlipRecord.flip a d) L = pairWord (FlipRecord.flip b d) L := by
++    apply FlipRecord.pair_local
++    intro p lo hi
++    simp only [FlipRecord.flip,localEq p lo hi]
++  rw [←unshiftA,←unshiftB,←FlipRecord.eastern_pivotal_iff _ _ _ pos,
++      ←FlipRecord.eastern_pivotal_iff _ _ _ pos,tr,fl]
++
++theorem outside_reach (L d : Nat) (far : L<d) (r : FlipRecord.Row) : ¬reached r L d := by
++  rintro ⟨t,ht,p,hp,diff⟩
++  apply diff
++  apply Ruliology.CellularAutomata.Rule30LightCone.evol_window
++  intro q hlow hhigh
++  simp [FlipRecord.flip,show q ≠ 0 by omega]
++
++private theorem total_one_prefix (k s : Nat) :
++    total k (fun j => (decide (j<s)).toNat) = min k s := by
++  induction k with
++  | zero => rfl
++  | succ k ih =>
++    rw [total,ih]
++    by_cases lt : k<s
++    · simp only [decide_eq_true lt,Bool.toNat_true]
++      omega
++    · simp only [decide_eq_false lt,Bool.toNat_false]
++      omega
++
++/-- The numerical record is the largest positive displacement reached,
++with 0 when none was reached. This identifies it without expected values. -/
++theorem record_tail (L : Nat) (u : Bits) (d : Nat) (pos : 0<d) (small : d≤L) :
++    d ≤ record L u ↔ reached (ring L u) L d := by
++  classical
++  have initialSegment (k : Nat) :
++      ∃ s ≤ k, (∀ j < k, (j<s ↔ reached (ring L u) L (j+1))) := by
++    induction k with
++    | zero => exact ⟨0,by omega,fun j hj => by omega⟩
++    | succ k ih =>
++      obtain ⟨s,sk,prior⟩ := ih
++      by_cases last : reached (ring L u) L (k+1)
++      · exact ⟨k+1,by omega,fun j hj => ⟨fun _ => reached_down _ _ _ _ (by omega) last,fun _ => hj⟩⟩
++      · refine ⟨s,by omega,fun j hj => ?_⟩
++        by_cases endAt : j=k
++        · subst j; exact ⟨fun h => by omega,fun h => (last h).elim⟩
++        · exact prior j (by omega)
++  obtain ⟨s,smallS,hs⟩ := initialSegment L
++  have value : record L u = s := by
++    unfold record
++    rw [total_congr L (originHit L u) (fun j => (decide (j<s)).toNat) (fun j hj => ?_),
++      total_one_prefix, Nat.min_eq_right smallS]
++    unfold originHit
++    by_cases lt : j<s
++    · exact congrArg Bool.toNat ((decide_eq_true ((hs j hj).mp lt)).trans (decide_eq_true lt).symm)
++    · exact congrArg Bool.toNat ((decide_eq_false (fun h => lt ((hs j hj).mpr h))).trans (decide_eq_false lt).symm)
++  rw [value, ← show d-1<s ↔ reached (ring L u) L d by simpa [show d-1+1=d by omega] using hs (d-1) (by omega)]
++  omega
++
++
++/-- Exact re-rooting: summing all translated physical pivot events over the
++fair seed cube gives the sum of the numerical records of one origin flip. -/
++theorem recenter_mean (L : Nat) (x : Bits) :
++    sumx (2*L+2) x (fun u => total L (hit L u)) =
++      sumx (2*L+2) x (record L) := by
++  unfold record
++  rw [sum_total,sum_total]
++  apply total_congr
++  intro j _
++  rw [CubeBoundary.sumx_congr _ _ (fun u => hit_rotate L u j)]
++  exact CubeBoundary.sumx_rotate (2*L+2) (j+1) x (fun u => originHit L u j) (by omega)
++
++/-- The finite entropy of the physical two-column trace, bounded by its
++compulsory western information and the mean maximum leftward reach of
++one single-site perturbation, in an exact product of natural numbers. -/
++theorem entropy_origin_record (L : Nat) :
++    let n := 2*L+2
++    let x : Bits := fun _ => false
++    let T := tab n x (label L)
++    2^(n*2^n) ≤
++      2^(2^n*(L+2) + sumx n x (record L)) *
++      factors (4^(L+1)) (fun i => (T.fibre i).mass ^ (T.fibre i).mass) := by
++  dsimp only
++  have bound := PhysicalEntropy.entropy_reach L
++  dsimp only at bound
++  rwa [recenter_mean] at bound
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.OriginMean
++
++end
++
++section
++
++/-! The natural-number part of the deficit identity: directed edges inside the word fibres plus
++the summed single-flip records equal L times the cube size. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.EastDependence
++open CubeBoundary (tab sumx total)
++open PhysicalEntropy (label)
++
++def inside (L : Nat) : Nat :=
++  total (4^(L+1)) (fun i => ((tab (2*L+2) (fun _ => false) (label L)).fibre i).edges)
++
++/-- Every directed flip internal to a physical word fibre is an eastern bit.
++The complement among eastern bits counts the single-flip mean west record. -/
++theorem inside_record (L : Nat) :
++    inside L + sumx (2*L+2) (fun _ => false) (OriginMean.record L) =
++      L * 2^(2*L+2) := by
++  let n := 2*L+2
++  let x : PhysicalEntropy.Bits := fun _ => false
++  have partition := CubeBoundary.Table.edge_partition (4^(L+1)) (tab n x (label L))
++    (CubeBoundary.tab_covered n x (label L) _ (fun _ => PhysicalEntropy.encode_lt ..))
++  rw [CubeBoundary.changes_tab, CubeBoundary.sumx_congr n x (fun u => PhysicalEntropy.pivotal_total L u),
++      CubeBoundary.sumx_add n x (fun _ => L+2) (fun u => total L (PhysicalEntropy.hit L u)),
++      CubeBoundary.sumx_const, OriginMean.recenter_mean] at partition
++  change inside L + (2^n*(L+2) + sumx n x (OriginMean.record L)) = n*2^n at partition
++  rw [show n = (L+2)+L by dsimp [n]; omega, Nat.add_mul] at partition
++  dsimp [n,x] at partition ⊢
++  rw [Nat.mul_comm (2^((L+2)+L)) (L+2)] at partition
++  rw [show (L+2)+L=2*L+2 by omega] at partition
++  omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.EastDependence
++
++end
++
++section
++
++/-! Every first arrival pairs two otherwise identical western observation
++pasts with opposite next target colours. Thus any prediction costs at
++least half the mass of each single-site first-arrival event. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.FirstHitLower
++open FlipRecord (Row flip shifted reached confined_left flip_shift shift_evol)
++open Ruliology.CellularAutomata.Rule30Realization (evol)
++
++/-- First time the historical record of a flip at zero reaches depth j. -/
++def arrival (x : Row) (t j : Nat) : Prop := reached x (t+1) j ∧ ¬reached x t j
++
++/-- The predictor can see the whole closed western half-line. -/
++def past (x : Row) (t : Nat) (s : Fin (t+1)) (p : {p : Int // p≤0}) :=
++  evol x s.val p.val
++
++def misses (x : Row) (t : Nat) (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :=
++  (decide (F (past x t) ≠ evol x (t+1) 0)).toNat
++
++/-- On a physical first arrival from j>0, both orientations have the
++same western history through t and opposite target colours at t+1. -/
++theorem first_contact {x : Row} {t j : Nat} (pos : 0<j) (a : arrival (shifted x j) t j) :
++    past (flip x j) t = past x t ∧ evol (flip x j) (t+1) 0 ≠ evol x (t+1) 0 := by
++  have start : ∀ q : Int, q≤0 → flip x j q = x q := by
++    intro q hq; simp [FlipRecord.flip,show q≠(j:Int) by omega]
++  have prev : ∀ s ≤ t, ∀ p : Int, p≤0 → evol (flip x j) s p = evol x s p := by
++    intro s hs p hp
++    apply Classical.byContradiction
++    intro diff
++    apply a.2
++    refine ⟨s,hs,p-(j:Int),by omega,?_⟩
++    simpa only [flip_shift,shift_evol,Int.sub_add_cancel] using diff
++  refine ⟨?_,?_⟩
++  · funext s p; exact prev s.val (by omega) p.val p.property
++  · intro latest
++    have centre : ∀ s ≤ t+1, evol (flip x j) s 0 = evol x s 0 := by
++      intro s hs
++      by_cases earlier : s≤t
++      · exact prev s earlier 0 (by omega)
++      · rwa [show s=t+1 by omega]
++    obtain ⟨s,hs,p,hp,ne⟩ := a.1
++    apply ne
++    rw [flip_shift,shift_evol,shift_evol]
++    exact confined_left start centre s hs (p+j) (by omega)
++
++/-- One forecast error, exactly, on the two equiprobable completions of a
++coordinate when a first arrival occurs. This holds for every past-only rule. -/
++theorem paired_errors {x : Row} {t j : Nat} (pos : 0<j)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool)
++    (h : arrival (shifted x j) t j) :
++    misses x t F + misses (flip x j) t F = 1 := by
++  obtain ⟨old,diff⟩ := first_contact pos h
++  unfold misses
++  rw [old]
++  cases a : F (past x t) <;> cases b : evol x (t+1) 0 <;>
++    cases c : evol (flip x j) (t+1) 0 <;> simp_all
++
++/-- The arrival event has both orientations together. -/
++theorem arrival_involution (x : Row) (t j : Nat) (pos : 0<j) :
++    arrival (shifted (flip x j) j) t j ↔ arrival (shifted x j) t j := by
++  have flip_twice : flip (flip x j) j = x := by
++    funext p; by_cases h : p=(j:Int) <;> simp [FlipRecord.flip,h]
++  simp only [arrival,←FlipRecord.eastern_pivotal_iff _ _ _ pos,flip_twice]
++  simp only [ne_comm]
++
++/-- A record reaching depth j+1 by tick t+1 already reached depth j
++by tick t. Radius one prevents skipping an intermediate depth. -/
++theorem previous_depth {x : Row} {t j : Nat} (h : reached x (t+1) (j+1)) :
++    reached x t j := by
++  obtain ⟨s,hs,p,hp,diff⟩ := h
++  cases s with
++  | zero =>
++    change flip x 0 p ≠ x p at diff
++    have hp0 : p≠0 := by omega
++    simp [FlipRecord.flip,hp0] at diff
++  | succ s =>
++    apply Classical.byContradiction
++    intro no
++    have same (q : Int) (hq : q≤-(j:Int)) : evol (flip x 0) s q=evol x s q := by
++      apply Classical.byContradiction
++      exact fun ne => no ⟨s,by omega,q,hq,ne⟩
++    exact diff (by simp only [evol,same (p-1) (by omega),same p (by omega),same (p+1) (by omega)])
++
++/-- Distinct westward thresholds cannot have the same first tick. -/
++theorem one_gain {x : Row} {t j k : Nat} (hj : arrival x t j) (hk : arrival x t k) : j=k := by
++  have ordered {a b : Nat} (small : a<b) (ha : arrival x t a) (hb : arrival x t b) : False := by
++    have bump : reached x (t+1) (a+1) := by
++      obtain ⟨s,hs,p,hp,ne⟩ := hb.1
++      exact ⟨s,hs,p,by omega,ne⟩
++    exact ha.2 (previous_depth bump)
++  by_cases eq : j=k
++  · exact eq
++  · by_cases lt : j<k
++    · exact (ordered lt hj hk).elim
++    · exact (ordered (by omega : k<j) hk hj).elim
++
++
++private theorem flip_comm (u : CubeBoundary.Row) (k j : Nat) (b : Bool) (h : k≠j) :
++    CubeBoundary.write (CubeBoundary.flipBit u j) k b =
++      CubeBoundary.flipBit (CubeBoundary.write u k b) j := by
++  funext q
++  by_cases a : q=k
++  · subst q; simp [CubeBoundary.write,CubeBoundary.flipBit,h]
++  · by_cases d : q=j
++    · subst q; simp [CubeBoundary.write,CubeBoundary.flipBit,Ne.symm h]
++    · simp [CubeBoundary.write,CubeBoundary.flipBit,a,d]
++
++private theorem exterior_flip (n j : Nat) (hj : n≤j) (u : CubeBoundary.Row)
++    (f : CubeBoundary.Row → Nat) :
++    CubeBoundary.sumx n u (fun v => f (CubeBoundary.flipBit v j)) =
++      CubeBoundary.sumx n (CubeBoundary.flipBit u j) f := by
++  induction n generalizing u with
++  | zero => rfl
++  | succ n ih =>
++    simp only [CubeBoundary.sumx,ih (by omega),flip_comm _ n j _ (by omega)]
++
++theorem sum_flip (n j : Nat) (hj : j<n) (u : CubeBoundary.Row)
++    (f : CubeBoundary.Row → Nat) :
++    CubeBoundary.sumx n u (fun v => f (CubeBoundary.flipBit v j)) = CubeBoundary.sumx n u f := by
++  induction n generalizing u with
++  | zero => omega
++  | succ n ih =>
++    by_cases low : j<n
++    · simp only [CubeBoundary.sumx,ih low]
++    · have eq : j=n := by omega
++      subst j
++      simp only [CubeBoundary.sumx,exterior_flip _ _ (Nat.le_refl n),CubeBoundary.flip_write_same,Bool.not_false,Bool.not_true]
++      omega
++
++/-- Assign sites 0,…,m−1 freely, holding the full exterior at base. -/
++def window (base : Row) (m : Nat) (v : CubeBoundary.Row) (p : Int) : Bool :=
++  if 0≤p ∧ p<(m:Int) then v p.toNat else base p
++
++private theorem flip_window (base : Row) {m j : Nat} (hj : j<m) (u : CubeBoundary.Row) :
++    window base m (CubeBoundary.flipBit u j) = FlipRecord.flip (window base m u) j := by
++  funext p
++  by_cases pos : 0≤p ∧ p<(m:Int)
++  · by_cases target : p=(j:Int)
++    · subst p; simp [window,CubeBoundary.flipBit,CubeBoundary.write,FlipRecord.flip,hj]
++    · simp [window,CubeBoundary.flipBit,CubeBoundary.write,FlipRecord.flip,pos,target,
++        show p.toNat≠j by omega]
++  · have h : p ≠ (j:Int) := by omega
++    simp [window,FlipRecord.flip,pos,h]
++
++noncomputable def occurred (x : Row) (t j : Nat) : Nat := by
++  classical
++  exact if arrival (shifted x j) t j then 1 else 0
++
++/-- Exact integer comparison on each finite box, at arbitrary fixed exterior.
++The target's entire western past is available. Use m=n+1 to include every
++positive site from which a first hit can reach the target by tick n. -/
++theorem finite_forecast_bound (base : Row) (m t j : Nat) (pos : 0<j) (hj : j<m)
++    (x : CubeBoundary.Row) (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    CubeBoundary.sumx m x (fun u => occurred (window base m u) t j) ≤
++      2*CubeBoundary.sumx m x (fun u => misses (window base m u) t F) := by
++  classical
++  let e := fun u => misses (window base m u) t F
++  have h (u : CubeBoundary.Row) : occurred (window base m u) t j ≤ e u + e (CubeBoundary.flipBit u j) := by
++    dsimp only [e]
++    rw [flip_window base hj]
++    by_cases hit : arrival (shifted (window base m u) j) t j
++    · rw [paired_errors pos F hit]
++      simp [occurred,hit]
++    · simp [occurred,hit]
++  have total := CubeBoundary.sumx_le m x h
++  rw [CubeBoundary.sumx_add,sum_flip m j hj x e] at total
++  change CubeBoundary.sumx m x _ ≤ 2*CubeBoundary.sumx m x e
++  omega
++
++/-- A finite list of candidate sources costs at most one copy of the error
++bound per source. Choosing a narrow band is legitimate without assuming
++independence between the different first arrivals. -/
++theorem band_forecast_bound (base : Row) (m t k : Nat) (x : CubeBoundary.Row)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) (source : Nat → Nat)
++    (valid : ∀ i<k, 0<source i ∧ source i<m) :
++    CubeBoundary.total k (fun i => CubeBoundary.sumx m x
++        (fun u => occurred (window base m u) t (source i))) ≤
++      k*(2*CubeBoundary.sumx m x (fun u => misses (window base m u) t F)) := by
++  induction k with
++  | zero => simp [CubeBoundary.total]
++  | succ k ih =>
++    rw [CubeBoundary.total,Nat.succ_mul]
++    exact Nat.add_le_add (ih (fun i hi => valid i (by omega)))
++      (finite_forecast_bound base m t (source k) (valid k (by omega)).1 (valid k (by omega)).2 x F)
++
++/-- Sum over every positive source in causal range at tick t+1. -/
++theorem all_sources_forecast_bound (base : Row) (t : Nat) (x : CubeBoundary.Row)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    CubeBoundary.total (t+1) (fun i => CubeBoundary.sumx (t+2) x
++        (fun u => occurred (window base (t+2) u) t (i+1))) ≤
++      (t+1)*(2*CubeBoundary.sumx (t+2) x (fun u => misses (window base (t+2) u) t F)) :=
++  band_forecast_bound base (t+2) t (t+1) x F (fun i => i+1) (fun _ _ => ⟨by omega,by omega⟩)
++
++noncomputable def crossed (x : Row) (t j : Nat) : Nat := by
++  classical
++  exact if reached x t j then 1 else 0
++
++noncomputable def firstCrossing (x : Row) (t j : Nat) : Nat := by
++  classical
++  exact if arrival x t j then 1 else 0
++
++/-- Pathwise tail sums: an increase of the record counts exactly the new
++thresholds. Choose all causally accessible depths or any nominated band. -/
++theorem count_gains (x : Row) (t k : Nat) (depth : Nat → Nat) :
++    CubeBoundary.total k (fun i => crossed x (t+1) (depth i)) =
++      CubeBoundary.total k (fun i => crossed x t (depth i)) +
++      CubeBoundary.total k (fun i => firstCrossing x t (depth i)) := by
++  classical
++  have monotone {j : Nat} (h : reached x t j) : reached x (t+1) j := by
++    obtain ⟨s,hs,p,hp,ne⟩ := h
++    exact ⟨s,by omega,p,hp,ne⟩
++  have split (j : Nat) : crossed x (t+1) j = crossed x t j + firstCrossing x t j := by
++    by_cases old : reached x t j
++    · simp [crossed,firstCrossing,arrival,old,monotone old]
++    · by_cases new : reached x (t+1) j <;> simp [crossed,firstCrossing,arrival,old,new]
++  induction k with
++  | zero => rfl
++  | succ k ih => simp only [CubeBoundary.total,ih,split (depth k)]; omega
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.FirstHitLower
++
++end
++
++section
++
++/-! A first-arrival lower bound for the same one-origin finite fair cone
++as the entropy upper bound. Recentring takes place after averaging over
++the backgrounds; the flipped perturbation itself is never periodized. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.FirstHitMean
++open FirstHitLower (arrival past misses occurred crossed firstCrossing)
++open PhysicalEntropy (row coordinate)
++open OriginMean (ring)
++open FlipRecord (shifted reached)
++open CubeBoundary (sumx total)
++abbrev Bits := CubeBoundary.Row
++
++private theorem source_errors (t j : Nat) (x : Bits) (hj : 0<j) (small : j≤t+1)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    let L := t+1
++    sumx (2*L+2) x (fun u => occurred (row L u) t j) ≤
++      2*sumx (2*L+2) x (fun u => misses (row L u) t F) := by
++  dsimp only
++  let L := t+1
++  let k := L+1+j
++  let E := fun u => misses (row L u) t F
++  have hk : k<2*L+2 := by dsimp [k,L]; omega
++  have site : coordinate L k=(j:Int) := by dsimp [coordinate,k]; omega
++  have bound (u : Bits) : occurred (row L u) t j ≤ E u + E (CubeBoundary.flipBit u k) := by
++    classical
++    dsimp only [E]
++    rw [PhysicalEntropy.row_switch _ _ hk,site]
++    by_cases hit : arrival (shifted (row L u) j) t j
++    · rw [FirstHitLower.paired_errors hj F hit]; simp [occurred,hit]
++    · simp [occurred,hit]
++  have h := CubeBoundary.sumx_le (2*L+2) x bound
++  rw [CubeBoundary.sumx_add,FirstHitLower.sum_flip _ k hk x E] at h
++  change sumx (2*L+2) x (fun u => occurred (row L u) t j) ≤ 2*sumx (2*L+2) x E
++  omega
++
++private theorem recenter_one (t j : Nat) (x : Bits) (hj : 0<j) :
++    let L := t+1
++    sumx (2*L+2) x (fun u => occurred (row L u) t j) =
++      sumx (2*L+2) x (fun u => firstCrossing (ring L u) t j) := by
++  dsimp only
++  let L := t+1
++  let n := 2*L+2
++  have connect (u : Bits) (s : Nat) (hs : s≤L) :
++      reached (shifted (row L u) j) s j ↔ reached (shifted (ring L u) j) s j := by
++    apply OriginMean.threshold_window s j hj
++    intro p pl ph
++    apply OriginMean.ring_inside L u (p+j) <;> omega
++  have eq (u : Bits) : occurred (row L u) t j =
++      firstCrossing (ring L (CubeBoundary.rot n j u)) t j := by
++    classical
++    have reach := connect u (t+1) (Nat.le_refl L)
++    have prior := connect u t (by dsimp [L]; omega)
++    rw [OriginMean.ring_rotate] at reach prior
++    unfold occurred firstCrossing arrival
++    simp only [reach,prior]
++    congr 1
++  exact (CubeBoundary.sumx_congr n x eq).trans
++    (CubeBoundary.sumx_rotate n j x (fun u => firstCrossing (ring L u) t j) (by dsimp [n]; omega))
++
++/-- Count first arrivals of one origin flip in a candidate band and compare
++with the total number of mistakes on the physical finite fair input cube. -/
++theorem origin_band_forecast (t k : Nat) (x : Bits) (source : Nat → Nat)
++    (valid : ∀ i<k, 0<source i ∧ source i≤t+1)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    let L := t+1
++    sumx (2*L+2) x (fun u => total k (fun i => firstCrossing (ring L u) t (source i))) ≤
++      k*(2*sumx (2*L+2) x (fun u => misses (row L u) t F)) := by
++  dsimp only
++  induction k with
++  | zero => simp [total,CubeBoundary.sumx_const]
++  | succ k ih =>
++    have last := valid k (by omega)
++    have endBit := source_errors t (source k) x last.1 last.2 F
++    dsimp only at endBit
++    rw [recenter_one t (source k) x last.1] at endBit
++    rw [Nat.succ_mul k (2*sumx (2*(t+1)+2) x (fun u => misses (row (t+1) u) t F))]
++    simp only [total,CubeBoundary.sumx_add]
++    exact Nat.add_le_add (ih (fun i hi => valid i (by omega))) endBit
++
++/-- Historical record at the previous tick, on the same uniform ring as
++the current-tick record. Each marginal uses its ordinary fair-cone law. -/
++noncomputable def previous (t : Nat) (u : Bits) :=
++  total (t+1) (fun i => crossed (ring (t+1) u) t (i+1))
++
++private theorem totals_eq (k : Nat) (f g : Nat → Nat) (eq : ∀ i, f i=g i) :
++    total k f = total k g := by rw [show f=g from funext eq]
++
++/-- The aggregate gain of the ordinary origin flip, as a natural-number
++inequality on the same fair cube counting the physical forecast errors.
++Here L=t+1 is the number of past ticks. -/
++theorem origin_record_forecast (t : Nat) (x : Bits)
++    (F : (Fin (t+1) → {p : Int // p≤0} → Bool) → Bool) :
++    let L := t+1
++    sumx (2*L+2) x (OriginMean.record L) ≤
++      sumx (2*L+2) x (previous t) +
++      L*(2*sumx (2*L+2) x (fun u => misses (row L u) t F)) := by
++  dsimp only
++  let L := t+1
++  have partition (u : Bits) : OriginMean.record L u =
++      previous t u + total L (fun i => firstCrossing (ring L u) t (i+1)) := by
++    classical
++    have h : OriginMean.record L u = total L (fun i => crossed (ring L u) L (i+1)) := by
++      apply totals_eq
++      intro i
++      by_cases hit : reached (ring L u) L (i+1) <;> simp [OriginMean.originHit,crossed,hit]
++    exact h.trans (FirstHitLower.count_gains (ring L u) t L (fun i => i+1))
++  rw [CubeBoundary.sumx_congr (2*L+2) x partition,CubeBoundary.sumx_add]
++  apply Nat.add_le_add_left
++  apply origin_band_forecast t L x (fun i => i+1) _ F
++  intro i hi
++  exact ⟨by omega,by dsimp [L] at hi; omega⟩
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.FirstHitMean
++
++end
++
++section
++
++/-! A quantitative deficit comparison on the true fair physical cube:
++at least 2^L of the two-eastern-input faces split three to one. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerPhysicalCount
++noncomputable section
++open CornerPhysical (N W won zero observe)
++open CubeBoundary (sumx total tab)
++open CornerDeficit (triples)
++
++theorem winner_mass (L : Nat) (hL : 2≤L) :
++    sumx (2*L) zero (won L)=2^L := CornerGateCore.winner_mass L hL
++
++/-- At least 2^L winning faces in the physical adjacent-column table.
++Each has size three in exactly one actual word fibre. -/
++theorem physical_triples (L : Nat) (hL : 2≤L) :
++    2^L ≤ total (W L) (fun i => triples ((tab (N L) zero (observe L)).fibre i)) := by
++  rw [←winner_mass L hL]
++  exact CornerPhysical.events_le_triples L hL
++
++/-- Combine the sharp phase-space face count with the integer table
++deficit. Both multiplicities and directed pivot counts below are the
++ordinary unrotated physical values. -/
++theorem physical_deficit (L : Nat) :
++    let C := tab (N L) zero (PhysicalEntropy.label L)
++    let q := total (W L) (fun i => triples ((tab (N L) zero (observe L)).fibre i))
++    2^((N L)*2^(N L)-C.changes) * 27^q ≤
++      CubeBoundary.factors (W L) (fun i => (C.fibre i).mass^(C.fibre i).mass)*16^q := by
++  dsimp only
++  let n := N L
++  let A := tab n zero (observe L)
++  let C := tab n zero (PhysicalEntropy.label L)
++  have cover : A.covered (W L) := CubeBoundary.tab_covered _ _ _ _ (fun _ => PhysicalEntropy.encode_lt ..)
++  have edges := CubeBoundary.Table.edge_partition (W L) A cover
++  have changes : A.changes=C.changes := CornerOrder.changes_order (2*L) zero (PhysicalEntropy.label L)
++  have mass (i : Nat) : (A.fibre i).mass=(C.fibre i).mass :=
++    CornerOrder.mass_order (2*L) zero (PhysicalEntropy.label L) i
++  have exp : (N L)*2^(N L)-C.changes = total (W L) (fun i => (A.fibre i).edges) := by
++    change total (W L) (fun i => (A.fibre i).edges) + A.changes = (N L)*2^(N L) at edges
++    rw [changes] at edges
++    omega
++  have raw := CornerDeficit.word_deficit A (W L)
++  simp only [mass] at raw
++  rw [exp]
++  exact raw
++
++
++private theorem reduce_exponent (a m k q : Nat) (hk : k≤q)
++    (full : a*27^q ≤ m*16^q) : a*27^k ≤ m*16^k := by
++  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hk
++  rw [Nat.pow_add,Nat.pow_add,←Nat.mul_assoc,←Nat.mul_assoc] at full
++  have extra : 16^j ≤ 27^j := Nat.pow_le_pow_left (by decide : 16≤27) j
++  have bound := Nat.le_trans (Nat.mul_le_mul_left (a*27^k) extra) full
++  exact Nat.le_of_mul_le_mul_right bound (Nat.pow_pos (by decide : 0<16))
++
++/-- Quantitative strict deficit, entirely in natural numbers, for every
++physical adjacent pair of length L+1 with L ≥ 2. -/
++theorem physical_product (L : Nat) (hL : 2≤L) :
++    let T := tab (N L) zero (PhysicalEntropy.label L)
++    2^(total (W L) (fun i => (T.fibre i).edges)) * 27^(2^L) ≤
++      CubeBoundary.factors (W L) (fun i => (T.fibre i).mass^(T.fibre i).mass) * 16^(2^L) := by
++  dsimp only
++  let T := tab (N L) zero (PhysicalEntropy.label L)
++  have covered : T.covered (W L) := CubeBoundary.tab_covered _ _ _ _ (fun _ => PhysicalEntropy.encode_lt ..)
++  have partition := CubeBoundary.Table.edge_partition (W L) T covered
++  have exp : total (W L) (fun i => (T.fibre i).edges)=(N L)*2^(N L)-T.changes := by
++    change total (W L) (fun i => (T.fibre i).edges) + T.changes = (N L)*2^(N L) at partition
++    omega
++  rw [exp]
++  exact reduce_exponent _ _ _ _ (physical_triples L hL) (physical_deficit L)
++
++end
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerPhysicalCount
++
++end
++
++section
++
++/-! Exact controls of the strict bound. At L=1 the entropy and record
++coincide; at L=2 the integer product attains the universal factor 27/16
++on all four certified faces. The kernel evaluates the physical table. -/
++namespace Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerSharp
++open CubeBoundary (tab total factors)
++
++def table (L : Nat) := tab (2*L+2) (fun _ => false) (PhysicalEntropy.label L)
++def internal (L : Nat) := total (4^(L+1)) (fun i => ((table L).fibre i).edges)
++def massProduct (L : Nat) := factors (4^(L+1)) (fun i => ((table L).fibre i).mass ^ ((table L).fibre i).mass)
++
++set_option maxRecDepth 10000 in
++theorem product_one : 2^(internal 1) = massProduct 1 := by decide
++
++set_option maxRecDepth 10000 in
++set_option maxHeartbeats 4000000 in
++theorem product_two : 2^(internal 2) * 27^((2:Nat)^2) = massProduct 2 * 16^((2:Nat)^2) := by decide
++
++end Ruliology.CellularAutomata.Rule30FlipReachEntropy.CornerSharp
++
++end
+-- 
+2.54.0 (Apple Git-157)
+
