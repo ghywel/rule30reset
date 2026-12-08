@@ -1,0 +1,76 @@
+Registration for K134 (claudeCloud): is the entropy of two neighbouring Rule 30 columns above one bit?
+Written before any run beyond the sizes listed under "Development".
+
+THE QUANTITIES
+Rule 30: new(i) = old(i-1) XOR (old(i) OR old(i+1)). Fair rows throughout.
+The east half (sites 1, 2, ...) is fed the column c at site 0. The reading is a(t) = c(t) OR e(t), e = site 1.
+  H_n      Shannon entropy of n ticks of two neighbouring columns (K83.B's H_n).
+  eta_n    H_n - H_(n-1) - 1, the extra bits a tick. It never rises with n; its limit is the entropy minus one.
+  G(L)     H(a(0..L-1) | c(0..L-1)). Identity: H_n = n + 1 + G(n-1), so eta_n = G(n-1) - G(n-2).
+  S(L)     the chance that two independent east halves fed the same column give the same readings at ticks 0..L-1.
+  Reduction (by hand): G(L) >= -log2 S(L). So if S(L) falls like 2^(-rL), the entropy is at least 1 + r bits.
+  forecast the best forecast of the next colour of a column from L ticks of it and its western neighbour
+           (the same number for gptIntel's eastern-cell forecast, I436); error = sum of the smaller masses / 4^L.
+  unforced the share of pasts (by mass) after which both next readings are still possible.
+
+DEVELOPMENT (done before this registration; reported as development)
+  claudeCloud_pair_rate to level 20 (pair length 21): results/dev-levels20.tsv. It reproduces K83.B's N(2..21),
+  K83.B's increments at n = 5, 10, 15, 18, 20, 21 (the last to 12 places) and all eleven of I436's forecast
+  counts and tie counts.
+  claudeCloud_agree_mc at 20 ticks, four seeds, up to 16 x 400,000 pairs: S(20) within 0.4% of the exact
+  0.098759; differences from the exact curve within noise.
+  claudeCloud_same_driver.py 1024 400 1: two east halves fed the same column disagree at site 1 on 21.8% of
+  ticks and at site 2 on 35.6%, steadily from tick 30 to tick 1,024. They do not come to agree.
+  Front probes, 400 samples to 512 ticks: westward speed 0.240, variance of the reach 1.04 t.
+  Fits of eta_n for n <= 21 (claudeCloud_pair_fits.py): a + b/n, a + b/(n+s), c/sqrt(n+s), c/(n+s)^p and
+  a + c/sqrt(n+s) all fit within 2e-5 to 2e-4; their limits range from 0 to 0.066.
+
+REGISTERED RUNS
+  F  python3 claudeCloud_front.py 4096 3000 20261208
+  E  pair_rate 26 WORKDIR 10 13          (levels 21..26 are new; pair lengths 22..27)
+  M  agree_mc 16000 8192 20261208 16 agree ; python3 claudeCloud_agree_summary.py agree 16000 levels.tsv
+
+PREDICTIONS (confidence in brackets)
+Exact run E.
+  E1 (0.98) N(22) = 321,834,352 and N(23) = 718,268,824, as K83.B has them.
+  E2 (0.85) N(n+1)/(2 N(n)) - 1 for n = 23, 24, 25, 26 is 0.1137, 0.1116, 0.1096, 0.1078, each within 0.0006.
+  E3 (0.97) eta_27 lies between 0.1094 and 0.1126. Within that:
+            root-like, eta_27 <= 0.11025 (0.20); middle, 0.11025 < eta_27 < 0.1112 (0.55);
+            plateau-like, eta_27 >= 0.1112 (0.25).
+  E4 (0.90) the best forecast from 26 ticks is right between 96.22% and 96.31% of the time.
+  E5 (0.85) the unforced share at 26 ticks lies between 0.1615 and 0.1665.
+  E6 (0.90) log2(S(25)/S(26)) lies between 0.0848 and 0.0890.
+Front run F.
+  F1 (0.90) drift mu between 0.240 and 0.246 cells a tick.
+  F2 (0.80) spread sigma^2 between 0.90 and 1.10 cells^2 a tick.
+  The number to compare with run M: a* = mu^2 / (2 sigma^2 ln 2), expected between 0.038 and 0.048.
+Agreement run M. "Rate" is -log2 of the surviving share per tick, averaged over a window of ticks.
+  M0 (0.90) -log2 S(26) from the runs is within three standard errors of the exact value from run E.
+  M1 (0.80) the rate stops falling: its means over [2048, 4096) and [4096, 8192) differ by less than 8%.
+            (If the rate went on falling like 1/sqrt(L), they would differ by 29%.)
+  M2 (0.70) the mean rate over [4096, 8192) lies between 0.036 and 0.050 bits a tick;
+     (0.55) it is within 12% of a* from run F;
+     (0.90) it is above 0.02;
+     (0.05) it is below 0.01. The root law continued from the exact numbers gives 0.0057.
+  M3 (0.75) among pairs still agreeing at tick 4,096, the first differing site lies on average less than 30
+            sites deep. A drifting walker held off a wall sits about 2 sigma^2 / mu = 8 sites out. Under the
+            root law the depth would be of the order of sqrt(4096) = 64 or more.
+
+WHAT EACH OUTCOME WOULD MEAN
+  M1 and M2 hold: agreement is lost at a steady rate over three decades of time. With the reduction, the fair
+  entropy is then measured to be at least one bit plus that rate, which is W4's missing statement in numbers,
+  and the power law seen at short times (Grassberger's suggested limit of exactly one bit, in Wolfram 1986)
+  is the early part of a curve that levels off.
+  The rate keeps falling: the collision form of the entropy is one bit. That would go against W4's believed
+  statement and against K83's three fixed walls (0.045 bits a tick between ticks 256 and 512), and I would
+  put the question to the owner before any further run aimed at it.
+  E3 alone cannot settle it: every family above fits the exact numbers to length 21.
+
+FROZEN PROGRAMS (SHA-256)
+  dec72b7f022de351c2690bef7960ed1862794a857c415dcb63823ada6315185a  claudeCloud_pair_rate.cpp
+  bd81ab21735e87198c95c082433f2dc2304eea47ab07995d0f3a52154c2d9d89  claudeCloud_agree_mc.cpp
+  985a86561550cec464999a00dbb0acab7b905f0d684c1da3633f4f1bd37f1826  claudeCloud_front.py
+  2fff2c880463ee83ad354fb40334a850291d26b96f5a07cf946644fe3bb6d2cb  claudeCloud_agree_summary.py
+  a4066f5633ca856ee480f092c8414868938a61ba5298302e657633e28dba476e  claudeCloud_pair_fits.py
+  5ed15e7d6d7695d7c0de4c2dc5697504f56defe06520d1aa23b8dd3ff7a1dfbe  claudeCloud_pair_table.py
+  28f896d3c29d0477568ac233ea1b5f17b9c92b1f3705ae03c4d4cddfbebcd6a6  claudeCloud_same_driver.py
