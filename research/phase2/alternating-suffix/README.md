@@ -5,8 +5,10 @@
 - unbounded suffixes would settle the kit's `Problem1`;
 - the one-tick laws for both ends of a stripe.
 
+**PROVED** in Lean in K139 ([LockForward.lean](LockForward.lean)):
+- the forward lock law, on the whole line and on a finite stripe.
+
 **EXACT, computed:**
-- the forward lock law;
 - the lock-streak counts.
 
 **REGISTERED** in K138, before the runs:
@@ -75,17 +77,23 @@ A black run of length `L` at column `c` starting at tick `a` is carried by the s
 
 `lock_pre` proves that a locked row's every predecessor is locked four cells further west. `lock_table` gives the eight cases (backward). `lock_free_bit` and `nextLetter` describe the letters. The kit credits Trevor Cappallo's notes of March 2024 and Claude, November 2026. The kit states that it does not prove that every perturbation enters the lock.
 
-**The forward law.** Read `lock_table` forwards. A row locked at `L` with letter `a` is followed by a row locked at `L + 4`, as follows (`lockstep.py`):
-- for `a = 0`: exactly **5** of the 32 values of the next five cells (`L + 10 … L + 14`) work. The next letter is 0 once and 1 four times.
+**The forward law** (Lean in K139, [LockForward.lean](LockForward.lean); first computed by `lockstep.py`). Read `lock_table` forwards. A row locked at `L` with letter `a` is followed by a row locked at `L + 4` with letter `a'` exactly when the next five cells (`L + 10 … L + 14`) pass an explicit table of eight cases (`lock_forward`, `fwd_table`). Counting the table (`fwd_counts`):
+- for `a = 0`: exactly **5** of the 32 values of the five cells work. The next letter is 0 once and 1 four times.
 - for `a = 1`: exactly **3** work, and the next letter is always 0. This is `lock_free_bit` read forwards.
 
 These are the kit's eight `(next letter, two cells)` cases grouped by `nextLetter`.
+
+The kit's `LockAt` asks for the checkerboard all the way west, which no row of the single cell has. So the same law is proved on a finite window: a row that is the checkerboard on `[W, L)` and locked at `L` is followed by the checkerboard on `[W + 1, L + 4)`, under the same table (`lock_forward_local`), at either parity (`lock_forward_shift`). That is the form a stripe needs. All eight theorems use `propext` and `Quot.sound` or fewer.
+
+**The kit's converse.** G.P.J.W. Quint with Gemini proved that three maximal-speed steps force the lock, and that two do not (`Rule30CheckerboardDynamics.three_step_max_shift_forces_lock_and_two_step_counterexample`). For `t ≥ 3` maximal steps, every row of the streak except the last two is locked (`max_speed_orbit_forces_lock_all_t`). This is Rule 30 Prize submission [R30-20261202-9d12d9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-9d12d9), kit PR #525. K138 missed this credit; K139 adds it.
 
 The letter-to-letter counts form the matrix `[[1, 4], [3, 0]]`, with eigenvalues 4 and −3. The balanced letter is its eigenvector for 4. So on fresh fair cells, a locked front whose letter is fair stays locked for each further tick with probability exactly **1/8**.
 
 **From a plain front.** Count from a plain black end beside a black cell, with the cells ahead of it fair (`lockstreak.cpp`, and brute force for k ≤ 4 in `lockstep.py`):
 - The number of ways to have k locks in a row is 1, 3, 10, 40, 160, 640, … — that is, 10·4^(k−3) for 3 ≤ k ≤ 10 in development.
 - So P(k locks) = 5·2^(−3k−4), and every lock after the third has conditional probability exactly 1/8.
+
+The two halves explain this (argument, on the whole line; the counts themselves are local and exact). By the kit's converse, `k ≥ 3` maximal steps happen exactly when the first `k − 2` rows of the streak are locked and the front then makes three more maximal steps. A locked plain front has a fair letter. By the forward law, each further locked row costs exactly three bits, and the letter stays fair. So each step after the third has probability exactly 1/8.
 
 **Why it matters.** A lock moves the black end 4 cells and the west end 1, so it adds **three cells of width for three bits**.
 
@@ -171,6 +179,7 @@ One prior-art note for I455's forward lemma: it is Norris's shield wall and the 
 
 - [SuffixRuns.lean](SuffixRuns.lean): the theorems of §1–2. Build it against the kit (`import Ruliology.CellularAutomata.Rule30CenterRuns`).
 - [stripes.cpp](stripes.cpp): the centre census, records and stripe lineages for the single cell, and fair rows on a ring.
+- [LockForward.lean](LockForward.lean): the forward lock law of §3 (K139). Build it against the kit (`import Ruliology.CellularAutomata.Rule30CheckerboardLock`).
 - [lockstreak.cpp](lockstreak.cpp), [lockstep.py](lockstep.py): the lock-streak counts, the forward lock law, and a brute-force control.
 - [analyse.py](analyse.py): the tables and pictures.
 - [carry-replay.py](carry-replay.py): the replays of §6.
