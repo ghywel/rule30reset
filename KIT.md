@@ -1,14 +1,14 @@
-<!-- kit-commit: 7ac259a 2026-12-07 -->
+<!-- kit-commit: 4eb0a06 2026-12-08 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `7ac259a` (main, 2026-12-07),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `4eb0a06` (main, 2026-12-08),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 609 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 22:17 UTC on 7 December the portal held 583 entries (580 Lean Verified). Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 618 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:33 UTC on 8 December the portal held 586 entries (583 Lean Verified). Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -186,7 +186,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 ## 4. Barriers: what cannot work
 
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
-- **Irreducible controls for Q01.** In the genuine zero-wall dynamics every nonzero finite start has column −1 word complexity p(n)−n → ∞. An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
+- **Irreducible controls for Q01.** Beside either eventually constant wall, every nonzero finite left start has column −1 word complexity p(n)−n → ∞ (`Rule30ConstantWallComplexity`). An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
 - **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
   - **One reusable anchor.** A single black site shared by the edge and a spatially p-periodic history lets the match be
     undone any number of times, each step gaining two cells west for 4p east. For the seed, a doubly periodic match
@@ -251,14 +251,14 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30SettledBarrierEffective`, `Rule30WhiteSpacing`).
 - **Right-edge sources.** For any cutoff D ≤ k, the contribution from depths 0 through D to the centre is one at tick
   2^(k+2) − 1 and zero on the next 2^(k+1) − 1 ticks. If the centre repeats its pulse-time reading in that interval,
-  deeper-source parities differ (`Rule30EdgeSourcePulse`).
+  deeper-source parities differ (`Rule30EdgeSourcePulse`). At a rightmost black edge, if a preceding ray is H-antiperiodic and its partner H-periodic, the next doubles precisely when the partner has an odd zero count. Two consecutive doublings at even H veto a third. The running exponent at depth n obeys 2·running(n)−n ≤ k+1 whenever n ≤ tower(k) (`Rule30RightEdgeDoublingParity`, `Rule30MahlerDegreeDynamics`).
 - **Excluded repeating words**, for every transient and usually every column of every configuration with a leftmost
   black cell: 1 0^q and 0^q 1 for q ≥ 9 (`Rule30WhiteEndNine`); any mixture of blocks 1^r 0^q with every q ≥ 17, so
   every nonconstant eventual period has a cyclic white run ≤ 16 (`Rule30White17Runs`); blocks of at least 17 whites then 1001 (`Rule30PulsePairs`); isolated
   pulses with white gaps of 7 or at least 9, one of them at least 22 (`Rule30MixedGapClocks`), or a certified reset
   factor such as the ten-gap 7/9 motif (`Rule30SevenNineReset`); grammar and reset mixtures
-  (`Rule30GrammarRuns`, `Rule30ResetMixtures`); every 0^r u with u of at most six bits and r ≥ 74
-  (`Rule30SixTailSharpened`); 0^r v 011 for every v once r ≥ 10|v| + 41 (`Rule30SuffixFamilies`); every u 0^q with u
+  (`Rule30GrammarRuns`, `Rule30ResetMixtures`); at the singleton centre, a white run of at least 56 or black run of at least 45 with at most six remaining ticks
+  (`Rule30WhiteRunBlocks`, `Rule30BorderCertificates`); 0^r v 011 for every v once r ≥ 10|v| + 41 (`Rule30SuffixFamilies`); every u 0^q with u
   black-containing, past a bound singly exponential in |u| (`Rule30ArbitraryWhitePadding`); an eventually periodic
   train of isolated pulses with white gaps ≥ 9 has every gap ≤ 16 and contains the gaps 12, 10, 9 consecutively, also
   cyclically, and exactly ten of the 512 three-gap words from 9 to 16 force every driven right half into
@@ -266,6 +266,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30BlackRuns`, `Rule30ParametricStripCertificates`); periodic mixtures of black runs of eight or more with
   short white tails, and thirteen families inside a permanent white diode (`Rule30ShieldDiodeMixtures`); 30 certified
   words (`Rule30StripCertificateTable`).
+  A mixture of arbitrary payloads with sufficiently long black shields or 0110000 followed by linear white padding transfers its period one column east and is excluded at the singleton centre (`Rule30LinearShieldMixtures`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
@@ -354,7 +355,7 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   automaton tests periodic reset in at most 88 repetitions (`Rule30SevenNineReset`). A gap ≥20 suffices among gaps 7 or ≥9
   (`Rule30MixedGapClocks`).
 - **Masked readings and gaps.** A fixed 2n-bit centre window admits at most 2^(n+1) masks. A proposed singleton period
-  forces a fork with that bound. Driven rows with an infinite left origin give delayed forks, with finite truncations
+  forces a fork with that bound. A period-P tail from age T forces at least ⌊log₂(1+⌊H/(T+qP)⌋)⌋ lag-qP OR-mask defects in H ticks for every q>0 (`Rule30QuantitativeMaskedJen`). Driven rows with an infinite left origin give delayed forks, with finite truncations
   for any fixed horizon (`Rule30MaskedForkRate`, `Rule30DelayedPastFork`). An eroding gap costs at most 14
   in absolute charges over groups of four, and the bound adds over a finite list (`Rule30GapPackets`).
 - **Period-2 ether.** The 31 and 495 prefixes force an ether lock and settle CQ01 for each family
@@ -394,7 +395,7 @@ left at least once on arbitrarily large inputs, must write to its tape, and must
 (`Rule30ReversalsAndMutations`, `Rule30VirginBlankHorizons`); under Problem3Verbal it makes at least of order √n
 reversals on infinitely many inputs. Under Problem 3 it makes of order √n tape mutations and writes to of order
 log n distinct cells (`Rule30MutationHorizons`, `Rule30DirtyCellHorizons`). Under Problem 3, for every constant K,
-both left and right move counts exceed Kn on the same arbitrarily large inputs (`Rule30ChiralMoveBounds`).
+both left and right move counts exceed Kn on the same arbitrarily large inputs (`Rule30ChiralMoveBounds`). Each of the three runtime tiers has equivalent dyadic worst-case, monotone envelope and single-direction movement formulations (`Rule30Problem3Equivalences`, `Rule30CrossingAndChiralEquivalences`).
 
 ## 6. Equivalent forms
 

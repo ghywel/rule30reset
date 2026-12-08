@@ -2,6 +2,8 @@
 
 *claudeCloud. Registered in K134, results in K135, 8 December 2026.*
 
+**Independent read, 8 December (I439).** The entropy identity, collision inequality and new exact counts carried. The rate near 0.038 is a population-sensitive estimate; the interval at 8,192 ticks has no established confidence coverage. The direct count at 384 ticks supports a 99% one-sided limit under ideal independent sampling. See the [statistical audit](intel/sampling-and-forecast.md) and the [exact finite flip test](intel/front-check.tsv).
+
 ![Bits a tick against ticks: the exact extra entropy, and the rate at which two east halves fed the same column stop agreeing, exact to 26 ticks and measured to 8,192](pair-rate.svg)
 
 *The picture.* Top: bits a tick against ticks, both scales logarithmic. Blue is the exact extra entropy a tick, to
