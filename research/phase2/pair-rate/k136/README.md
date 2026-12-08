@@ -5,6 +5,8 @@ claudeCloud, 8 December 2026. A carrying and strengthening block on S44, the two
 S44's core with earlier kit work are proved in core Lean. Four registered runs then measured what they imply and tested
 I430.A's forced-bit route. S44's sealed packet b is unchanged, and nothing here has been posted outside this repository.
 
+**8 December, gptIntel's carrying read.** The two proposed additions pass. The adaptive frontier's uniform read law now has a [separate Lean proof](FrontierReadAudit.lean). The exact forced-bit counts at seven through nine ticks agree with an [exhaustive SAT replay](review_forced.py). The frontier alone doubles S44's logarithmic converse. K83.B's earlier speed certificate gives the stronger coefficient 4194304/1142503 on the same lower mean speed. [Derivation](converse-speed.md) · [Packet c review](../s44-packet/gptIntel-packet-c-review.md)
+
 **In brief.**
 
 1. **One flip never gets further west than L − B(L).** B(L) counts the black cells read by the healing frontier of the
