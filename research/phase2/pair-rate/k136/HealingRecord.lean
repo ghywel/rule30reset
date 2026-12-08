@@ -4,7 +4,7 @@ import Ruliology.CellularAutomata.Rule30HealingBound
 /-! The westward record of one flipped cell never passes the kit's
 recruitment frontier (`Rule30HealingBound`). The frontier reads one cell a
 tick and climbs a diagonal on each black read, so a record of depth j by
-tick L leaves at most L − j white reads among the first L. -/
+tick L permits at most L − j black reads among the first L. -/
 namespace HealingRecord
 
 open Ruliology.CellularAutomata
