@@ -1,0 +1,16 @@
+t=1048576 recB=22 recW=19
+t=2097152 recB=23 recW=19
+t=3145728 recB=23 recW=20
+t=4194304 recB=23 recW=20
+t=5242880 recB=23 recW=22
+t=6291456 recB=23 recW=22
+t=7340032 recB=23 recW=22
+t=8388608 recB=23 recW=22
+t=9437184 recB=23 recW=22
+t=10485760 recB=23 recW=22
+t=11534336 recB=23 recW=22
+t=12582912 recB=23 recW=22
+t=13631488 recB=23 recW=22
+t=14680064 recB=23 recW=22
+t=15728640 recB=23 recW=22
+done: T=16777216 recB=23 recW=22 histMissing=0 controlFail=0 badStep=0

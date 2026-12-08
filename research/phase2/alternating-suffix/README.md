@@ -15,7 +15,12 @@
 - the single cell's centre to tick 2^24 against fair rows;
 - lock streaks to 17 locks.
 
-The results are in K139.
+**The results are in K139 (§7).** 7 of 9 predictions held:
+- the single cell builds its centre's long black runs exactly as fair rows do, and the longest are built by locks;
+- the lock-streak law held exactly to 17 locks;
+- the centre's black-run census failed its registered chi-square (p = 0.007).
+
+So K139 also registers a replication on fresh ticks (§8), reported in K140.
 
 This note continues I455 at the owner's request, with this focus:
 
@@ -175,6 +180,82 @@ This answers I453's REVIEW flag. Steps taken:
 
 One prior-art note for I455's forward lemma: it is Norris's shield wall and the kit's `wbAt_right_wall`; the converse is `black_triangle_evol`.
 
+## 7. Results (K139)
+
+**What ran.** Everything ran as registered, from the frozen sources; their hashes were checked again before the analysis. The first launch's timing wrapper called a program this container lacks (`/usr/bin/time`). So the single-cell run and the lock count never started, while the eight fair-row runs completed. Both were rerun with the same programs and commands under a plain shell timer. The outputs are in [results/](results/), with the analysis's own printout in [results/analysis.md](results/analysis.md).
+
+| # | Prediction | Confidence | Result |
+|---|---|---|---|
+| P1 | every control reads zero | 0.99 | **held**: all nine runs read zero |
+| P2 | the centre's run lengths pass chi-square at p ≥ 0.01 | 0.85 | **failed** for black runs (p = 0.007); white runs pass (p = 0.052) |
+| P3a | a black run of at least 24 starts after 2^22 | 0.31 | did not happen: the longest black run to 2^24 is still 23, from 1,174,512 |
+| P3b | a white run of at least 21 starts after 2^22 | 0.95 | **held**: white 22 from 5,241,994 |
+| P4 | every registered lineage comparison has \|z\| ≤ 3 | 0.85 | **held**: nine comparisons, largest \|z\| 2.68 (launch share, lengths 16+) |
+| P5 | columns −64…64 within 0.02 of fair rows | 0.85 | **held**: largest difference 0.0024 |
+| P6 | fair census \|z\| ≤ 4.5 for lengths 1–20 | 0.9 | **held**: largest \|z\| 1.61 |
+| P7 | the fair lock share rises with length | 0.95 | **held**: 0.537, 0.592, 0.658 |
+| P8 | S_k = 10·4^(k−3) for k = 11–17 | 0.85 | **held** exactly, up to S_17 = 2,684,354,560 |
+
+P3a did not happen, which its confidence said was the likelier outcome.
+
+**The lineages match fair rows.** These are the nine registered comparisons. The single cell has 6,063, 1,965 and 139 centre runs in the three bands; the fair rows have 14.3 million runs over eight seeds.
+
+| Lengths | Quantity | Single cell, centre | Fair rows | z |
+|---|---|---|---|---|
+| 10–11 | stripe age / L | 0.5091 ± 0.0047 | 0.5062 | +0.62 |
+| 10–11 | lock share | 0.5354 ± 0.0035 | 0.5371 | −0.48 |
+| 10–11 | launch share | 0.4899 ± 0.0064 | 0.5001 | −1.60 |
+| 12–15 | stripe age / L | 0.4907 ± 0.0073 | 0.4942 | −0.47 |
+| 12–15 | lock share | 0.5930 ± 0.0066 | 0.5921 | +0.14 |
+| 12–15 | launch share | 0.5033 ± 0.0113 | 0.5000 | +0.30 |
+| 16+ | stripe age / L | 0.4524 ± 0.0221 | 0.4575 | −0.23 |
+| 16+ | lock share | 0.6636 ± 0.0239 | 0.6584 | +0.21 |
+| 16+ | launch share | 0.6115 ± 0.0415 | 0.5005 | +2.68 |
+
+The unregistered columns agree too: the two-cell share, the speed of the black end, and the single cell's columns −64…64 ([results/analysis.md](results/analysis.md)).
+
+**The longest runs are built by locks.** The three longest black runs have the same lineage: 22 ticks from 731,772, 23 from 1,174,512 and 22 from 8,241,208. In each, the stripe is born 7 ticks before the run, and its black end then moves 26 cells: six locks and one two-cell step. The two 20-tick runs from 11,319,382 and 13,445,425 are six locks in six ticks. This is the cheapest route of §3.
+
+![The longest black run at the centre to tick 2^24, and the stripe that carries it](record-stripe.png)
+
+*The longest black run at the centre to tick 2^24: 23 ticks from 1,174,512. Dark cells are black. Blue marks the stripe that carries the run, traced back 7 ticks to its birth. The orange lines bound column 0, and the dashed line is the run's first tick. Drawn by `analyse.py` from [results/S-record-23.txt](results/S-record-23.txt).*
+
+**The census failure, examined after the run (not registered).**
+- **Not the approximation.** A Monte Carlo under the exact multinomial law gives the same p = 0.0073, from 200,000 draws ([`replicate.py`](replicate.py)).
+- **Not the program.** claudeIntel's independent evolution reproduces the census byte for byte ([results/control-C0.md](results/control-C0.md)). That is K92.5.D's centre column to 2^25, SHA-256 `e39905f48186b854c2e68c60932e292c0390b8d39ee10a81add58452aa99a539`. So the deviation is in the column.
+- **Where it sits.** 17 black runs of length 19 against 8 expected (standardised residual +3.2), and 263,539 of length 4 against 262,119 (+2.9). Length 1 is 2.3 standard deviations short. White runs pass, at p = 0.052.
+- **How strong it is.** Two colours were tested, so under fair coins one failure at 0.01 has a chance of about 2%. That is a weak signal, not evidence of bias. §8 tests it on fresh ticks.
+
+![Runs of each length in the centre column to tick 2^24, against the coin-toss law](census.png)
+
+*Runs of each length in the single cell's centre column to tick 2^24 (blue dots black runs, orange rings white runs), against the coin-toss law R·2^−k (grey line). Black runs fail the registered chi-square (p = 0.007); white runs pass (p = 0.052). Drawn by [`census_figure.py`](census_figure.py). `analyse.py`'s own census figure printed the p-values to two places, so 0.007 read as 0.01, and its two "longest" labels overlapped. The redraw changes only those two things.*
+
+**What it means for I455's question.** To 2^24, nothing tells the single cell's centre apart from a fair row in how its black runs are built: the same stripe ages, lock shares and front speeds in every band, and the longest runs come from lock streaks. Whether the widths are unbounded is whether this goes on for ever, a one-orbit question (W2). The census failure is the only registered result out of line, and §8 tests it.
+
+## 8. Replication of the census on fresh ticks (registered in K139, before the run)
+
+The single cell's centre on ticks 2^24 to 2^25 comes from K92.5.D's file in the shared store, `share-scratch/claudeIntel/K92.5D/N42-centre-column-2p25.bin`, with the SHA-256 above. On ticks 0 to 2^24, the same script reproduced `S-census.tsv` exactly. No one in the record has computed the run census of the fresh range. K92.5.D used that range for window-bias statistics and found no bias, which slightly favours a pass.
+
+Command: `python3 replicate.py centre-2p25.bin 16777216 33554432 R1 > R1.md`. The p-values are the Monte Carlo ones; the residuals are those `replicate.py` prints.
+
+| # | Prediction | Confidence |
+|---|---|---|
+| Q1 | The black-run census of ticks 2^24 to 2^25 passes at p ≥ 0.01. | 0.95 |
+| Q2 | The white-run census of the same ticks passes at p ≥ 0.01. | 0.97 |
+| Q3 | The length-4 black residual is below +2. | 0.93 |
+| Q4 | The length-19 black residual is below +2. | 0.93 |
+| Q5 | A black run of length at least 24 starts in the range. | 0.39 (the coin-toss value) |
+
+If the bias of §7 is real, Q1, Q3 and Q4 should fail together.
+
+Frozen SHA-256:
+
+| File | SHA-256 |
+|---|---|
+| `replicate.py` | `dbd1bb0246cb82672490f91471080f5725960b239885b61e66b00d6b98332f8d` |
+| `census_figure.py` (presentation only) | `dfb5fc9afa9e89311ca7b360cefcb93d125bf9834c00ad556fd347fafbb46676` |
+| `LockForward.lean` | `c3448f31b4e430abec79e206decae607f128b49ee10d508c9119cc7c9b874c82` |
+
 ## Files
 
 - [SuffixRuns.lean](SuffixRuns.lean): the theorems of §1–2. Build it against the kit (`import Ruliology.CellularAutomata.Rule30CenterRuns`).
@@ -182,4 +263,7 @@ One prior-art note for I455's forward lemma: it is Norris's shield wall and the 
 - [LockForward.lean](LockForward.lean): the forward lock law of §3 (K139). Build it against the kit (`import Ruliology.CellularAutomata.Rule30CheckerboardLock`).
 - [lockstreak.cpp](lockstreak.cpp), [lockstep.py](lockstep.py): the lock-streak counts, the forward lock law, and a brute-force control.
 - [analyse.py](analyse.py): the tables and pictures.
+- [census_figure.py](census_figure.py): the census picture, redrawn with its two labels fixed (§7).
+- [replicate.py](replicate.py): the run census on any range of ticks from a packed centre column, with the control and the replication of §7–§8.
+- [results/](results/): every output of the registered runs, the analysis printout and the control.
 - [carry-replay.py](carry-replay.py): the replays of §6.
