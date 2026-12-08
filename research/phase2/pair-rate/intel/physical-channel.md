@@ -45,7 +45,7 @@ The error function min(p,1−p) is 1-Lipschitz. Therefore 0≤R_d(j)−R_1(j)≤
 
 $$R_d(m+k-1)\le R_1(m)+\sqrt{(\ln2)(d-1)/(2k)}.$$
 
-Indeed, if the left side exceeds R_1(m) by x>0, all k differences for j=m,…,m+k−1 are at least x. The exact adjacent success at m=26 thus gives at least 95% optimal one-tick accuracy at every gap d≥2 from a memory of 25+2117(d−1). At gap 64 the unrounded expression gives 133,362 ticks. This is an existence bound for a predictor from finite histories, with no black reset assumption, and does not assert computational efficiency or typical acquisition time.
+Indeed, if the left side exceeds R_1(m) by x>0, all k differences for j=m,…,m+k−1 are at least x. The exact adjacent success at m=26 thus gives at least 95% optimal one-tick accuracy at every gap d≥2 from a memory of 25+2117(d−1). At gap 64 the unrounded expression gives 133,362 ticks. Accounting for the information already obtained by the first d ticks gives a much smaller budget G(d−1). At gap 64 it gives 18,729 ticks using the length-28 count. These are finite-history existence bounds. [One-column identity and stronger bound](horizontal-vertical.md)
 
 For r future target bits instead of one, the western space-time band of sites −r,…,0 over the n past ticks is sufficient. For a larger past rectangle, reconstruct its omitted western portion from the observed pair −r,−r+1 and the missing time-n interior. The terminal pivots of that reconstruction are all at most −r−n. Every cell of the given band and each future target at times n,…,n+r−1 uses initial inputs no further west than −r−n+1. Left permutivity again makes the terminal bits independent of all those data and target answers jointly. Arbitrarily large past rectangles generate the whole observed western past.
 

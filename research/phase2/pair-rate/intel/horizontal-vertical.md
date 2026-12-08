@@ -1,0 +1,23 @@
+# What a single vertical trace remembers of the western seed
+
+Let $B=(X_0(0),\dots,X_0(L))$ be one column's first $L+1$ observations on a two-sided fair Rule 30 row. Let $I=(X_{-1}(0),\dots,X_{-L}(0))$ be the initial horizontal segment to its west. Write $H_1(n)$ for the entropy of an adjacent pair of length $n$. The same finite excess $G(L)=H_1(L+1)-(L+2)$ that bounds information about the eastern seed has the following one-column description:
+
+$$H(I\mid B)=H(B_1,\ldots,B_L\mid I,B_0)=G(L).$$
+
+Given $B$, the adjacent western column through tick $L-1$ and the initial segment $I$ determine each other. Recover westward one column at a time from the rule $\mathrm{left}=\mathrm{new}\mathbin{\mathrm{XOR}}(\mathrm{old}\lor\mathrm{right})$. Conversely, use $I$ as initial data and $B$ as boundary to recover the adjacent column by ordinary forward evolution in the triangle. Including the adjacent western observation at tick $L$ adds exactly one independent bit, with westernmost initial ancestor $-L-1$. Thus $H_1(L+1)=H(B,I)+1$. Both $B$ and $(I,B_0)$ have entropy $L+1$, by left permutivity and the fair seed law respectively. Subtraction gives both equalities. [Western triangle in Lean](WesternFibre.lean) · [Finite pivot counts](ChannelPivots.lean)
+
+Consequently a single vertical word acquires $L-G(L)$ bits about the horizontal segment. Its residual joint uncertainty per initial site tends to $h-1$, where $h$ is the fair adjacent-pair entropy rate. For example at $L=27$ this is at most 4.905590 bits of uncertainty among the 27 western cells. Knowing their joint entropy does not specify which individual colours a reader can recover. [Exact finite values](physical-counts.tsv)
+
+There is also an exact physical meaning for the collision probability $S(L)$. Draw two full fair initial rows with a common western half through site 0 and independent eastern halves. Then $S(L)$ is precisely the chance their ordinary centre traces agree through tick $L$. To see this conditional on both eastern seeds, the first row's initial western bits supply an independent fair centre drive by triangular inversion. Feeding this drive to each eastern seed gives equal masked readings until the first physical disagreement: while the centres agree the two western interiors evolve identically, and their next centre colours differ exactly when the masked readings do. This event equality for fixed rows is checked in Lean. [Common-drive theorem](FlipRecord.lean)
+
+Equivalently take two independent full rows conditioned to have the same $B$. Then $S(L)$ is the probability their respective $I$ agree. For each fixed $B=b$ the $L$ driven masked readings determine the adjacent western word through tick $L-1$ by XOR with $b_1,\dots,b_L$. The triangle above identifies this word with $I$. Averaging the conditional collision over the uniform $b$ proves the claim. Conditioning instead on agreement of $(I,B_0)$ gives the previous physical experiment, since each conditioning event has probability $2^{-L-1}$.
+
+## The finite forecast cost after the first possible contact
+
+At separation $d$ let $V$ be the first $d$ readings of the site $-d$, and put $L=d-1$. All the bits used by $(I,B)$ are at or east of $1-d$, while the fresh pivots of $V$ are at or west of $-d$. Hence $V$ is independent of $(I,B)$ jointly. At this duration the two endpoint records are exactly independent fair words. Nevertheless their joint residual uncertainty about the intervening seed is already just $G(d-1)$. The eastern word accounts for all the information acquired up to that point.
+
+At finite memory $j$, let $e_d(j)$ be the conditional entropy and $R_d(j)$ the optimal error of the next eastern colour from length-$j$ endpoint histories. The rectangle identity says the cumulative penalty $\sum_{j=0}^{N-1}(e_d(j)-e_1(j))$ is precisely the information those histories have acquired about the initial interior. Each summand is nonnegative. Thus the entire penalty still available after memory $d$ is at most $G(d-1)$, its residual uncertainty at that time. The same binary-entropy curvature argument as in the finite rectangle note now gives, for any $m,k\ge1$ and $r=\max(m,d)$,
+
+$$R_d(r+k-1)\le R_1(m)+\sqrt{\frac{(\ln 2)G(d-1)}{2k}}.$$
+
+For $d=64$ the outward-rounded length-28 entropy bound gives $G(63)\le H_1(28)+36(1+\eta(28))-65\le8.819118961041$ bits. With the exact adjacent accuracy at memory 26 this already guarantees at least 95% optimal accuracy from 18,729 observations of the two endpoints. The earlier whole-interior budget gives 133,362. Both are existence bounds for a finite-history predictor. [Rectangle and risk inequalities](physical-channel.md) · [Exact adjacent counts](../results/levels26.tsv)
