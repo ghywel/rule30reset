@@ -1,16 +1,16 @@
-<!-- portal-list: 2026-12-08 11:29 UTC, 586 entries, 96 portal-only -->
+<!-- portal-list: 2026-12-08 20:58 UTC, 587 entries, 97 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-08 11:29 UTC (586 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-08 20:58 UTC (587 entries)
 and kit main `4eb0a06`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 96 of the 586 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 97 of the 587 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,11 +27,11 @@ and kit main `4eb0a06`. Find new portal-only entries with `python3 tools/portal/
 |---|---|
 | Missed | 14 |
 | Port | 3 |
-| Pending | 16 |
+| Pending | 17 |
 | Check | 26 |
 | Covered | 7 |
 | Below the bar | 30 |
-| All | 96, of them 21 ours |
+| All | 97, of them 22 ours |
 
 ## Missed (14)
 
@@ -64,12 +64,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (16)
+## Pending (17)
 
 In an open kit pull request. Moves out of this file when it merges.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261208-983ac1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-983ac1) | 2026-12-08 | ours (S44) | Lean Verified | For two adjacent columns on a fair row, the excess Shannon information is at most the mean historical westward reach of a single flip. The strict gap measures conditional dependence. Healing supplies a pathwise frontier bound and first arrivals supply reverse bounds. | [Kit PR #626](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626), open at `cc9fbe7`. The published source replayed at `5fb5915`. | L |
 | [R30-20261208-727d74](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-727d74) | 2026-12-08 | G.P.J.W. Quint and Gemini | Lean Unverified | In the kit’s binary-input one-tape model, linear-time computability is equivalent to a machine taking at most n+1 steps, and to an eventual slope ≤1/m for every positive m with a machine that may depend on m. Gives unit-slope and quantified forms of Problem 3. | [Kit PR #625](https://github.com/WolframInstitute/Rule30PrizeKit/pull/625). Statements read at the [PR head](https://github.com/topics-ledger-framework/Rule30PrizeKit/blob/7646bd75091c2d195a02cfe93d5412f1af2ddc96/lean/Ruliology/CellularAutomata/Rule30LinearSpeedup.lean#L1488) while the portal was checking the compiled module. | S |
 | [R30-20261208-d68be4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4) | 2026-12-08 | G.P.J.W. Quint and Gemini | Lean Verified, Human Verified | Expresses signed centre discrepancy as a western boundary term plus twice a cone sum of the 100 and 000 defects. Gives equivalent Tauberian tests for Problem 2, including vanishing relative discrepancy at all odd-mantissa dyadic horizons. | [Kit PR #621](https://github.com/WolframInstitute/Rule30PrizeKit/pull/621). These are exact conditions on singleton frequencies. [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261208-d68be4&kind=lean) | S |
 | [R30-20261208-44ac87](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-44ac87) | 2026-12-08 | Mateo Molina and Gemini | Lean Verified, Human Verified | Arbitrary-onset period-two controls preserve any prescribed finite collection of singleton right-edge rays. Rules 30, 120, 180 and 210 share a doubling law, while 120 on seed 11 and 210 on their stated control have constant centres eventually. Includes a Rule 60 dyadic defect expansion and exact two-cube polarization. | [Kit PR #620](https://github.com/WolframInstitute/Rule30PrizeKit/pull/620). The controls qualify conclusions drawn from edge parity. [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261208-44ac87&kind=lean) | S |
