@@ -1895,3 +1895,7 @@ endpoint/2e ∈ [0.95, 0.985] (0.8) and touched·√t ∈ [0.49, 0.53] (0.8). D.
 about 4.9. No bit beyond 0.6L is forced (0.9). Record searched: kit HealingBound, DistinctionHorizons, ChiralCone,
 ConeNoise and ConeCertificates; S44 FlipRecord and FirstHitLower; I440–I445; K123/I426; K83.B; S22; Wolfram 1986 Eq.
 5.2–5.3; and Tisseur Thm 5.1. [Note, Lean and programs](research/phase2/pair-rate/k136/README.md)
+
+**K136, addendum 1 (2026-12-08 15:49 UTC).** K136 credits the healing frontier to Quint. It is the record's own kit
+module `Rule30HealingBound` (kit PR #103, 3 November, from the W2 work), as KIT-INDEX says. The new steps in K136 are
+the join with S44's record, the binomial law of the frontier's reads and their consequences. The note is corrected.

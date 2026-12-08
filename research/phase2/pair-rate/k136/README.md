@@ -11,8 +11,8 @@ packet b is unchanged; nothing here is posted anywhere.
 Both modules build on the S44 sources and the kit with only `propext`, `Classical.choice` and `Quot.sound`.
 `python3 check.py [BUILD_DIR]` rebuilds them and audits the five headlines.
 
-**The flip record stays behind the healing frontier** (`HealingRecord.lean`). Quint's
-`Rule30HealingBound.front_ge` says that every perturbation of the half-line east of −1 stays east of a
+**The flip record stays behind the healing frontier** (`HealingRecord.lean`). The record's own kit module
+`Rule30HealingBound` (kit PR #103, 3 November, from the W2 work) proves in `front_ge` that every perturbation of the half-line east of −1 stays east of a
 recruitment frontier K, which starts at −1 and climbs by one whenever the background cell it reads is black.
 Joining it to S44's record gives
 
