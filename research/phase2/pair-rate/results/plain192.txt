@@ -1,0 +1,12 @@
+pairs 400000000 LMAX 192 seed 20261208
+L   8  agreeing    105103291  -log2 S 1.92819  rate over [0, 8): 0.00000 (0.00000)
+L  16  agreeing     52468843  -log2 S 2.93047  rate over [8, 16): 0.12528 (0.00002)
+L  20  agreeing     39499166  -log2 S 3.34011  rate over [16, 20): 0.10241 (0.00003)
+L  26  agreeing     27003237  -log2 S 3.88880  rate over [20, 26): 0.09145 (0.00003)
+L  32  agreeing     19154765  -log2 S 4.38422  rate over [26, 32): 0.08257 (0.00003)
+L  48  agreeing      8542913  -log2 S 5.54913  rate over [32, 48): 0.07281 (0.00002)
+L  64  agreeing      4188207  -log2 S 6.57752  rate over [48, 64): 0.06427 (0.00003)
+L  96  agreeing      1172240  -log2 S 8.41459  rate over [64, 96): 0.05741 (0.00004)
+L 128  agreeing       368064  -log2 S 10.08583  rate over [96, 128): 0.05223 (0.00006)
+L 192  agreeing        43241  -log2 S 13.17531  rate over [128, 192): 0.04827 (0.00010)
+real	0m6.788s

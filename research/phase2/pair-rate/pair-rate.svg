@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="930" viewBox="0 0 1120 930">
+<rect width="1120" height="930" fill="#fcfcfb"/>
+<text x="90.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#0b0b0b" font-weight="bold" text-anchor="start">Two east halves of Rule 30, fed the same column, lose agreement at a steady rate</text>
+<text x="90.0" y="58.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#52514e" font-weight="normal" text-anchor="start">Bits per tick against ticks so far, both scales logarithmic. A root law would keep falling along the grey line; the measured rate levels off instead.</text>
+<line x1="90" y1="482.0" x2="1060" y2="482.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="487.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.005</text>
+<line x1="90" y1="426.1" x2="1060" y2="426.1" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="431.1" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.01</text>
+<line x1="90" y1="370.2" x2="1060" y2="370.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="375.2" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.02</text>
+<line x1="90" y1="296.4" x2="1060" y2="296.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="301.4" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.05</text>
+<line x1="90" y1="240.5" x2="1060" y2="240.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="245.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.1</text>
+<line x1="90" y1="184.6" x2="1060" y2="184.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="189.6" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.2</text>
+<line x1="90" y1="110.7" x2="1060" y2="110.7" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="115.7" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.5</text>
+<line x1="90.0" y1="500" x2="90.0" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="90.0" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">1</text>
+<line x1="162.8" y1="500" x2="162.8" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="162.8" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">2</text>
+<line x1="235.6" y1="500" x2="235.6" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="235.6" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">4</text>
+<line x1="308.4" y1="500" x2="308.4" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="308.4" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">8</text>
+<line x1="381.2" y1="500" x2="381.2" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="381.2" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">16</text>
+<line x1="454.1" y1="500" x2="454.1" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="454.1" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">32</text>
+<line x1="526.9" y1="500" x2="526.9" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="526.9" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">64</text>
+<line x1="599.7" y1="500" x2="599.7" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="599.7" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">128</text>
+<line x1="672.5" y1="500" x2="672.5" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="672.5" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">256</text>
+<line x1="745.3" y1="500" x2="745.3" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="745.3" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">512</text>
+<line x1="818.1" y1="500" x2="818.1" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="818.1" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">1,024</text>
+<line x1="890.9" y1="500" x2="890.9" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="890.9" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">2,048</text>
+<line x1="963.7" y1="500" x2="963.7" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="963.7" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">4,096</text>
+<line x1="1036.6" y1="500" x2="1036.6" y2="505" stroke="#8a8983" stroke-width="1"/>
+<text x="1036.6" y="522.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">8,192</text>
+<line x1="90" y1="500" x2="1060" y2="500" stroke="#8a8983" stroke-width="1"/>
+<text x="575.0" y="544.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="middle">ticks</text>
+<text x="28.0" y="84.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">bits per tick</text>
+<path d="M404.7,241.4 L1036.6,483.9" fill="none" stroke="#8a8983" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="762.0" y="416.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">a root law continued from the exact numbers</text>
+<line x1="778.2" y1="314.0" x2="1060" y2="314.0" stroke="#eb6834" stroke-width="1" opacity="0.45"/>
+<text x="1060.0" y="294.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="end">level from tick 1,024 on: 0.0402 bits a tick, as measured</text>
+<line x1="818.1" y1="318.4" x2="963.7" y2="318.4" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1060.0" y="340.4" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="end">256,000 pairs to tick 4,096, corrected: 0.0381 (dashed)</text>
+<path d="M90.0,110.7 L162.8,144.7 L205.4,153.2 L235.6,159.7 L259.1,165.9 L278.2,172.3 L294.4,178.6 L308.4,183.7 L320.8,189.1 L331.9,193.6 L341.9,198.1 L351.0,201.8 L359.4,205.5 L367.2,208.5 L374.5,211.4 L381.2,214.0 L387.6,216.3 L393.6,218.5 L399.3,220.6 L404.7,222.6 L409.8,224.4 L414.7,226.2 L419.4,227.8 L423.8,229.4 L428.1,230.9 L432.2,232.4" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>extra bits of entropy at 1 ticks of memory: 0.500000 (exact)</title><circle cx="90.0" cy="110.7" r="5.5" fill="#fcfcfb"/><circle cx="90.0" cy="110.7" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 2 ticks of memory: 0.327820 (exact)</title><circle cx="162.8" cy="144.7" r="5.5" fill="#fcfcfb"/><circle cx="162.8" cy="144.7" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 3 ticks of memory: 0.295009 (exact)</title><circle cx="205.4" cy="153.2" r="5.5" fill="#fcfcfb"/><circle cx="205.4" cy="153.2" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 4 ticks of memory: 0.272318 (exact)</title><circle cx="235.6" cy="159.7" r="5.5" fill="#fcfcfb"/><circle cx="235.6" cy="159.7" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 5 ticks of memory: 0.252210 (exact)</title><circle cx="259.1" cy="165.9" r="5.5" fill="#fcfcfb"/><circle cx="259.1" cy="165.9" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 6 ticks of memory: 0.232917 (exact)</title><circle cx="278.2" cy="172.3" r="5.5" fill="#fcfcfb"/><circle cx="278.2" cy="172.3" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 7 ticks of memory: 0.215302 (exact)</title><circle cx="294.4" cy="178.6" r="5.5" fill="#fcfcfb"/><circle cx="294.4" cy="178.6" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 8 ticks of memory: 0.202200 (exact)</title><circle cx="308.4" cy="183.7" r="5.5" fill="#fcfcfb"/><circle cx="308.4" cy="183.7" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 9 ticks of memory: 0.189036 (exact)</title><circle cx="320.8" cy="189.1" r="5.5" fill="#fcfcfb"/><circle cx="320.8" cy="189.1" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 10 ticks of memory: 0.178824 (exact)</title><circle cx="331.9" cy="193.6" r="5.5" fill="#fcfcfb"/><circle cx="331.9" cy="193.6" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 11 ticks of memory: 0.169031 (exact)</title><circle cx="341.9" cy="198.1" r="5.5" fill="#fcfcfb"/><circle cx="341.9" cy="198.1" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 12 ticks of memory: 0.161466 (exact)</title><circle cx="351.0" cy="201.8" r="5.5" fill="#fcfcfb"/><circle cx="351.0" cy="201.8" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 13 ticks of memory: 0.154364 (exact)</title><circle cx="359.4" cy="205.5" r="5.5" fill="#fcfcfb"/><circle cx="359.4" cy="205.5" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 14 ticks of memory: 0.148627 (exact)</title><circle cx="367.2" cy="208.5" r="5.5" fill="#fcfcfb"/><circle cx="367.2" cy="208.5" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 15 ticks of memory: 0.143428 (exact)</title><circle cx="374.5" cy="211.4" r="5.5" fill="#fcfcfb"/><circle cx="374.5" cy="211.4" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 16 ticks of memory: 0.138937 (exact)</title><circle cx="381.2" cy="214.0" r="5.5" fill="#fcfcfb"/><circle cx="381.2" cy="214.0" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 17 ticks of memory: 0.134930 (exact)</title><circle cx="387.6" cy="216.3" r="5.5" fill="#fcfcfb"/><circle cx="387.6" cy="216.3" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 18 ticks of memory: 0.131266 (exact)</title><circle cx="393.6" cy="218.5" r="5.5" fill="#fcfcfb"/><circle cx="393.6" cy="218.5" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 19 ticks of memory: 0.127975 (exact)</title><circle cx="399.3" cy="220.6" r="5.5" fill="#fcfcfb"/><circle cx="399.3" cy="220.6" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 20 ticks of memory: 0.124883 (exact)</title><circle cx="404.7" cy="222.6" r="5.5" fill="#fcfcfb"/><circle cx="404.7" cy="222.6" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 21 ticks of memory: 0.122075 (exact)</title><circle cx="409.8" cy="224.4" r="5.5" fill="#fcfcfb"/><circle cx="409.8" cy="224.4" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 22 ticks of memory: 0.119423 (exact)</title><circle cx="414.7" cy="226.2" r="5.5" fill="#fcfcfb"/><circle cx="414.7" cy="226.2" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 23 ticks of memory: 0.116990 (exact)</title><circle cx="419.4" cy="227.8" r="5.5" fill="#fcfcfb"/><circle cx="419.4" cy="227.8" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 24 ticks of memory: 0.114699 (exact)</title><circle cx="423.8" cy="229.4" r="5.5" fill="#fcfcfb"/><circle cx="423.8" cy="229.4" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 25 ticks of memory: 0.112574 (exact)</title><circle cx="428.1" cy="230.9" r="5.5" fill="#fcfcfb"/><circle cx="428.1" cy="230.9" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>extra bits of entropy at 26 ticks of memory: 0.110578 (exact)</title><circle cx="432.2" cy="232.4" r="5.5" fill="#fcfcfb"/><circle cx="432.2" cy="232.4" r="3.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<text x="447.3" y="218.4" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">extra bits of entropy a tick, exact to 26 ticks of memory</text>
+<text x="447.3" y="236.4" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">(0.110578 at the end, never rising)</text>
+<path d="M90.0,125.7 L162.8,162.5 L205.4,158.2 L235.6,174.2 L259.1,177.3 L278.2,187.3 L294.4,196.4 L308.4,202.5 L320.8,209.7 L331.9,213.7 L341.9,219.1 L351.0,221.8 L359.4,225.5 L367.2,227.8 L374.5,230.8 L381.2,233.0 L387.6,235.4 L393.6,237.5 L399.3,239.7 L404.7,241.7 L409.8,243.5 L414.7,245.4 L419.4,247.0 L423.8,248.7 L428.1,250.1 L432.2,251.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>agreement lost at tick 1: 0.41504 bits (exact)</title><circle cx="90.0" cy="125.7" r="5.5" fill="#fcfcfb"/><circle cx="90.0" cy="125.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 2: 0.26303 bits (exact)</title><circle cx="162.8" cy="162.5" r="5.5" fill="#fcfcfb"/><circle cx="162.8" cy="162.5" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 3: 0.27753 bits (exact)</title><circle cx="205.4" cy="158.2" r="5.5" fill="#fcfcfb"/><circle cx="205.4" cy="158.2" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 4: 0.22741 bits (exact)</title><circle cx="235.6" cy="174.2" r="5.5" fill="#fcfcfb"/><circle cx="235.6" cy="174.2" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 5: 0.21893 bits (exact)</title><circle cx="259.1" cy="177.3" r="5.5" fill="#fcfcfb"/><circle cx="259.1" cy="177.3" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 6: 0.19331 bits (exact)</title><circle cx="278.2" cy="187.3" r="5.5" fill="#fcfcfb"/><circle cx="278.2" cy="187.3" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 7: 0.17276 bits (exact)</title><circle cx="294.4" cy="196.4" r="5.5" fill="#fcfcfb"/><circle cx="294.4" cy="196.4" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 8: 0.16016 bits (exact)</title><circle cx="308.4" cy="202.5" r="5.5" fill="#fcfcfb"/><circle cx="308.4" cy="202.5" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 9: 0.14652 bits (exact)</title><circle cx="320.8" cy="209.7" r="5.5" fill="#fcfcfb"/><circle cx="320.8" cy="209.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 10: 0.13934 bits (exact)</title><circle cx="331.9" cy="213.7" r="5.5" fill="#fcfcfb"/><circle cx="331.9" cy="213.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 11: 0.13042 bits (exact)</title><circle cx="341.9" cy="219.1" r="5.5" fill="#fcfcfb"/><circle cx="341.9" cy="219.1" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 12: 0.12603 bits (exact)</title><circle cx="351.0" cy="221.8" r="5.5" fill="#fcfcfb"/><circle cx="351.0" cy="221.8" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 13: 0.12033 bits (exact)</title><circle cx="359.4" cy="225.5" r="5.5" fill="#fcfcfb"/><circle cx="359.4" cy="225.5" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 14: 0.11694 bits (exact)</title><circle cx="367.2" cy="227.8" r="5.5" fill="#fcfcfb"/><circle cx="367.2" cy="227.8" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 15: 0.11279 bits (exact)</title><circle cx="374.5" cy="230.8" r="5.5" fill="#fcfcfb"/><circle cx="374.5" cy="230.8" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 16: 0.10976 bits (exact)</title><circle cx="381.2" cy="233.0" r="5.5" fill="#fcfcfb"/><circle cx="381.2" cy="233.0" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 17: 0.10646 bits (exact)</title><circle cx="387.6" cy="235.4" r="5.5" fill="#fcfcfb"/><circle cx="387.6" cy="235.4" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 18: 0.10369 bits (exact)</title><circle cx="393.6" cy="237.5" r="5.5" fill="#fcfcfb"/><circle cx="393.6" cy="237.5" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 19: 0.10099 bits (exact)</title><circle cx="399.3" cy="239.7" r="5.5" fill="#fcfcfb"/><circle cx="399.3" cy="239.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 20: 0.09849 bits (exact)</title><circle cx="404.7" cy="241.7" r="5.5" fill="#fcfcfb"/><circle cx="404.7" cy="241.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 21: 0.09627 bits (exact)</title><circle cx="409.8" cy="243.5" r="5.5" fill="#fcfcfb"/><circle cx="409.8" cy="243.5" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 22: 0.09409 bits (exact)</title><circle cx="414.7" cy="245.4" r="5.5" fill="#fcfcfb"/><circle cx="414.7" cy="245.4" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 23: 0.09222 bits (exact)</title><circle cx="419.4" cy="247.0" r="5.5" fill="#fcfcfb"/><circle cx="419.4" cy="247.0" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 24: 0.09033 bits (exact)</title><circle cx="423.8" cy="248.7" r="5.5" fill="#fcfcfb"/><circle cx="423.8" cy="248.7" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 25: 0.08873 bits (exact)</title><circle cx="428.1" cy="250.1" r="5.5" fill="#fcfcfb"/><circle cx="428.1" cy="250.1" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>agreement lost at tick 26: 0.08710 bits (exact)</title><circle cx="432.2" cy="251.6" r="5.5" fill="#fcfcfb"/><circle cx="432.2" cy="251.6" r="3.5" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<path d="M400.3,241.1 L438.3,254.3 L475.9,265.8 L512.3,276.0 L548.1,284.7 L584.5,292.7 L621.2,298.9 L657.6,304.1 L693.9,308.1 L730.3,310.2 L766.8,312.6 L803.2,314.1 L839.5,314.1 L875.9,313.3 L912.3,314.0 L948.7,315.1 L985.1,314.1 L1019.9,313.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>ticks 16 to 22: 0.09924 bits a tick lost (s.e. 0.00051), measured</title><circle cx="400.3" cy="241.1" r="6.5" fill="#fcfcfb"/><circle cx="400.3" cy="241.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 23 to 32: 0.08421 bits a tick lost (s.e. 0.00046), measured</title><circle cx="438.3" cy="254.3" r="6.5" fill="#fcfcfb"/><circle cx="438.3" cy="254.3" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 33 to 46: 0.07303 bits a tick lost (s.e. 0.00030), measured</title><circle cx="475.9" cy="265.8" r="6.5" fill="#fcfcfb"/><circle cx="475.9" cy="265.8" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 47 to 65: 0.06436 bits a tick lost (s.e. 0.00043), measured</title><circle cx="512.3" cy="276.0" r="6.5" fill="#fcfcfb"/><circle cx="512.3" cy="276.0" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 66 to 92: 0.05776 bits a tick lost (s.e. 0.00033), measured</title><circle cx="548.1" cy="284.7" r="6.5" fill="#fcfcfb"/><circle cx="548.1" cy="284.7" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 93 to 131: 0.05233 bits a tick lost (s.e. 0.00025), measured</title><circle cx="584.5" cy="292.7" r="6.5" fill="#fcfcfb"/><circle cx="584.5" cy="292.7" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 132 to 186: 0.04846 bits a tick lost (s.e. 0.00021), measured</title><circle cx="621.2" cy="298.9" r="6.5" fill="#fcfcfb"/><circle cx="621.2" cy="298.9" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 187 to 263: 0.04543 bits a tick lost (s.e. 0.00030), measured</title><circle cx="657.6" cy="304.1" r="6.5" fill="#fcfcfb"/><circle cx="657.6" cy="304.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 264 to 372: 0.04320 bits a tick lost (s.e. 0.00027), measured</title><circle cx="693.9" cy="308.1" r="6.5" fill="#fcfcfb"/><circle cx="693.9" cy="308.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 373 to 527: 0.04213 bits a tick lost (s.e. 0.00026), measured</title><circle cx="730.3" cy="310.2" r="6.5" fill="#fcfcfb"/><circle cx="730.3" cy="310.2" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 528 to 746: 0.04089 bits a tick lost (s.e. 0.00029), measured</title><circle cx="766.8" cy="312.6" r="6.5" fill="#fcfcfb"/><circle cx="766.8" cy="312.6" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 747 to 1,055: 0.04010 bits a tick lost (s.e. 0.00048), measured</title><circle cx="803.2" cy="314.1" r="6.5" fill="#fcfcfb"/><circle cx="803.2" cy="314.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 1,056 to 1,492: 0.04012 bits a tick lost (s.e. 0.00047), measured</title><circle cx="839.5" cy="314.1" r="6.5" fill="#fcfcfb"/><circle cx="839.5" cy="314.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 1,493 to 2,110: 0.04050 bits a tick lost (s.e. 0.00024), measured</title><circle cx="875.9" cy="313.3" r="6.5" fill="#fcfcfb"/><circle cx="875.9" cy="313.3" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 2,111 to 2,984: 0.04015 bits a tick lost (s.e. 0.00038), measured</title><circle cx="912.3" cy="314.0" r="6.5" fill="#fcfcfb"/><circle cx="912.3" cy="314.0" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 2,985 to 4,220: 0.03964 bits a tick lost (s.e. 0.00032), measured</title><circle cx="948.7" cy="315.1" r="6.5" fill="#fcfcfb"/><circle cx="948.7" cy="315.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 4,221 to 5,968: 0.04011 bits a tick lost (s.e. 0.00034), measured</title><circle cx="985.1" cy="314.1" r="6.5" fill="#fcfcfb"/><circle cx="985.1" cy="314.1" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<g><title>ticks 5,969 to 8,191: 0.04048 bits a tick lost (s.e. 0.00019), measured</title><circle cx="1019.9" cy="313.4" r="6.5" fill="#fcfcfb"/><circle cx="1019.9" cy="313.4" r="4.5" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<text x="98.1" y="242.5" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="normal" text-anchor="start">agreement lost a tick:</text>
+<text x="98.1" y="260.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">exact to 26 ticks (filled),</text>
+<text x="98.1" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">measured to 8,192 (open)</text>
+<g><title>legend</title><circle cx="665.0" cy="102.0" r="6" fill="#fcfcfb"/><circle cx="665.0" cy="102.0" r="4" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<text x="677.0" y="107.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">extra bits of entropy a tick (exact)</text>
+<g><title>legend</title><circle cx="665.0" cy="124.0" r="6" fill="#fcfcfb"/><circle cx="665.0" cy="124.0" r="4" fill="#eb6834" stroke="#eb6834" stroke-width="2"/></g>
+<text x="677.0" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">agreement lost a tick (exact)</text>
+<g><title>legend</title><circle cx="665.0" cy="146.0" r="6" fill="#fcfcfb"/><circle cx="665.0" cy="146.0" r="4" fill="#fcfcfb" stroke="#eb6834" stroke-width="2"/></g>
+<text x="677.0" y="151.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">agreement lost a tick (measured, 16 runs of 16,000 pairs)</text>
+<text x="90.0" y="590.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0b0b0b" font-weight="bold" text-anchor="start">The exact extra bits times √n: flat at the old record, then rising</text>
+<text x="90.0" y="611.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">Flat would mean a root law, falling to zero. This is the bottom of a curve with a floor.</text>
+<line x1="90" y1="850.0" x2="530" y2="850.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="855.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.57</text>
+<line x1="90" y1="808.0" x2="530" y2="808.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="813.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.58</text>
+<line x1="90" y1="766.0" x2="530" y2="766.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="771.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.59</text>
+<line x1="90" y1="724.0" x2="530" y2="724.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="729.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.60</text>
+<line x1="90" y1="682.0" x2="530" y2="682.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="687.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.61</text>
+<line x1="90" y1="640.0" x2="530" y2="640.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="80.0" y="645.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0.62</text>
+<text x="109.1" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">6</text>
+<text x="166.5" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">9</text>
+<text x="223.9" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">12</text>
+<text x="281.3" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">15</text>
+<text x="338.7" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">18</text>
+<text x="396.1" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">21</text>
+<text x="453.5" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">24</text>
+<text x="510.9" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">27</text>
+<line x1="90" y1="850" x2="530" y2="850" stroke="#8a8983" stroke-width="1"/>
+<text x="310.0" y="894.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="middle">length n of the two-column word, ticks</text>
+<path d="M109.1,649.3 L128.3,655.8 L147.4,686.3 L166.5,696.3 L185.7,733.3 L204.8,753.0 L223.9,784.7 L243.0,798.9 L262.2,818.2 L281.3,826.4 L300.4,834.4 L319.6,838.0 L338.7,839.7 L357.8,840.9 L377.0,840.2 L396.1,840.4 L415.2,839.2 L434.3,838.5 L453.5,836.9 L472.6,835.3 L491.7,833.1 L510.9,830.8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>n = 6: 0.617785</title><circle cx="109.1" cy="649.3" r="6.5" fill="#fcfcfb"/><circle cx="109.1" cy="649.3" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 7: 0.616239</title><circle cx="128.3" cy="655.8" r="6.5" fill="#fcfcfb"/><circle cx="128.3" cy="655.8" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 8: 0.608967</title><circle cx="147.4" cy="686.3" r="6.5" fill="#fcfcfb"/><circle cx="147.4" cy="686.3" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 9: 0.606601</title><circle cx="166.5" cy="696.3" r="6.5" fill="#fcfcfb"/><circle cx="166.5" cy="696.3" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 10: 0.597783</title><circle cx="185.7" cy="733.3" r="6.5" fill="#fcfcfb"/><circle cx="185.7" cy="733.3" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 11: 0.593091</title><circle cx="204.8" cy="753.0" r="6.5" fill="#fcfcfb"/><circle cx="204.8" cy="753.0" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 12: 0.585541</title><circle cx="223.9" cy="784.7" r="6.5" fill="#fcfcfb"/><circle cx="223.9" cy="784.7" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 13: 0.582175</title><circle cx="243.0" cy="798.9" r="6.5" fill="#fcfcfb"/><circle cx="243.0" cy="798.9" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 14: 0.577576</title><circle cx="262.2" cy="818.2" r="6.5" fill="#fcfcfb"/><circle cx="262.2" cy="818.2" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 15: 0.575630</title><circle cx="281.3" cy="826.4" r="6.5" fill="#fcfcfb"/><circle cx="281.3" cy="826.4" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 16: 0.573712</title><circle cx="300.4" cy="834.4" r="6.5" fill="#fcfcfb"/><circle cx="300.4" cy="834.4" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 17: 0.572853</title><circle cx="319.6" cy="838.0" r="6.5" fill="#fcfcfb"/><circle cx="319.6" cy="838.0" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 18: 0.572461</title><circle cx="338.7" cy="839.7" r="6.5" fill="#fcfcfb"/><circle cx="338.7" cy="839.7" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 19: 0.572173</title><circle cx="357.8" cy="840.9" r="6.5" fill="#fcfcfb"/><circle cx="357.8" cy="840.9" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 20: 0.572324</title><circle cx="377.0" cy="840.2" r="6.5" fill="#fcfcfb"/><circle cx="377.0" cy="840.2" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 21: 0.572287</title><circle cx="396.1" cy="840.4" r="6.5" fill="#fcfcfb"/><circle cx="396.1" cy="840.4" r="4.5" fill="#fcfcfb" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 22: 0.572581</title><circle cx="415.2" cy="839.2" r="6.5" fill="#fcfcfb"/><circle cx="415.2" cy="839.2" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 23: 0.572734</title><circle cx="434.3" cy="838.5" r="6.5" fill="#fcfcfb"/><circle cx="434.3" cy="838.5" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 24: 0.573130</title><circle cx="453.5" cy="836.9" r="6.5" fill="#fcfcfb"/><circle cx="453.5" cy="836.9" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 25: 0.573493</title><circle cx="472.6" cy="835.3" r="6.5" fill="#fcfcfb"/><circle cx="472.6" cy="835.3" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 26: 0.574015</title><circle cx="491.7" cy="833.1" r="6.5" fill="#fcfcfb"/><circle cx="491.7" cy="833.1" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<g><title>n = 27: 0.574578</title><circle cx="510.9" cy="830.8" r="6.5" fill="#fcfcfb"/><circle cx="510.9" cy="830.8" r="4.5" fill="#2a78d6" stroke="#2a78d6" stroke-width="2"/></g>
+<text x="285.1" y="782.8" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">to 21: the earlier record (open)</text>
+<text x="510.9" y="816.8" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#0b0b0b" font-weight="normal" text-anchor="end">22 to 27: new (filled)</text>
+<text x="650.0" y="590.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#0b0b0b" font-weight="bold" text-anchor="start">Pairs that still agree settle into one state</text>
+<text x="650.0" y="611.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="start">Mean depth, in sites, of the first site where the two rows differ.</text>
+<line x1="650" y1="850.0" x2="1060" y2="850.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="640.0" y="855.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">0</text>
+<line x1="650" y1="797.5" x2="1060" y2="797.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="640.0" y="802.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">3</text>
+<line x1="650" y1="745.0" x2="1060" y2="745.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="640.0" y="750.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">6</text>
+<line x1="650" y1="692.5" x2="1060" y2="692.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="640.0" y="697.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">9</text>
+<line x1="650" y1="640.0" x2="1060" y2="640.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="640.0" y="645.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="end">12</text>
+<text x="650.0" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">1</text>
+<text x="744.6" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">8</text>
+<text x="839.2" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">64</text>
+<text x="933.8" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">512</text>
+<text x="1028.5" y="872.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#8a8983" font-weight="normal" text-anchor="middle">4,096</text>
+<line x1="650" y1="850" x2="1060" y2="850" stroke="#8a8983" stroke-width="1"/>
+<text x="855.0" y="894.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#52514e" font-weight="normal" text-anchor="middle">ticks</text>
+<path d="M650.0,801.2 L681.5,799.0 L713.1,791.7 L731.5,785.2 L744.6,780.5 L763.1,773.1 L776.2,767.1 L794.6,757.9 L807.7,750.8 L826.1,740.9 L839.2,733.3 L857.7,723.2 L870.8,716.7 L889.2,708.1 L902.3,702.4 L920.8,697.4 L933.8,695.4 L952.3,689.2 L965.4,688.3 L983.8,691.8 L996.9,689.4 L1015.4,687.1 L1028.5,685.4 L1046.9,691.4" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<g><title>tick 1: mean depth 2.79 sites</title><circle cx="650.0" cy="801.2" r="6" fill="#fcfcfb"/><circle cx="650.0" cy="801.2" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 2: mean depth 2.91 sites</title><circle cx="681.5" cy="799.0" r="6" fill="#fcfcfb"/><circle cx="681.5" cy="799.0" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 4: mean depth 3.33 sites</title><circle cx="713.1" cy="791.7" r="6" fill="#fcfcfb"/><circle cx="713.1" cy="791.7" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 6: mean depth 3.70 sites</title><circle cx="731.5" cy="785.2" r="6" fill="#fcfcfb"/><circle cx="731.5" cy="785.2" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 8: mean depth 3.97 sites</title><circle cx="744.6" cy="780.5" r="6" fill="#fcfcfb"/><circle cx="744.6" cy="780.5" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 12: mean depth 4.39 sites</title><circle cx="763.1" cy="773.1" r="6" fill="#fcfcfb"/><circle cx="763.1" cy="773.1" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 16: mean depth 4.74 sites</title><circle cx="776.2" cy="767.1" r="6" fill="#fcfcfb"/><circle cx="776.2" cy="767.1" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 24: mean depth 5.27 sites</title><circle cx="794.6" cy="757.9" r="6" fill="#fcfcfb"/><circle cx="794.6" cy="757.9" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 32: mean depth 5.67 sites</title><circle cx="807.7" cy="750.8" r="6" fill="#fcfcfb"/><circle cx="807.7" cy="750.8" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 48: mean depth 6.24 sites</title><circle cx="826.1" cy="740.9" r="6" fill="#fcfcfb"/><circle cx="826.1" cy="740.9" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 64: mean depth 6.67 sites</title><circle cx="839.2" cy="733.3" r="6" fill="#fcfcfb"/><circle cx="839.2" cy="733.3" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 96: mean depth 7.25 sites</title><circle cx="857.7" cy="723.2" r="6" fill="#fcfcfb"/><circle cx="857.7" cy="723.2" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 128: mean depth 7.61 sites</title><circle cx="870.8" cy="716.7" r="6" fill="#fcfcfb"/><circle cx="870.8" cy="716.7" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 192: mean depth 8.11 sites</title><circle cx="889.2" cy="708.1" r="6" fill="#fcfcfb"/><circle cx="889.2" cy="708.1" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 256: mean depth 8.44 sites</title><circle cx="902.3" cy="702.4" r="6" fill="#fcfcfb"/><circle cx="902.3" cy="702.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 384: mean depth 8.72 sites</title><circle cx="920.8" cy="697.4" r="6" fill="#fcfcfb"/><circle cx="920.8" cy="697.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 512: mean depth 8.83 sites</title><circle cx="933.8" cy="695.4" r="6" fill="#fcfcfb"/><circle cx="933.8" cy="695.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 768: mean depth 9.19 sites</title><circle cx="952.3" cy="689.2" r="6" fill="#fcfcfb"/><circle cx="952.3" cy="689.2" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 1,024: mean depth 9.24 sites</title><circle cx="965.4" cy="688.3" r="6" fill="#fcfcfb"/><circle cx="965.4" cy="688.3" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 1,536: mean depth 9.04 sites</title><circle cx="983.8" cy="691.8" r="6" fill="#fcfcfb"/><circle cx="983.8" cy="691.8" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 2,048: mean depth 9.17 sites</title><circle cx="996.9" cy="689.4" r="6" fill="#fcfcfb"/><circle cx="996.9" cy="689.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 3,072: mean depth 9.31 sites</title><circle cx="1015.4" cy="687.1" r="6" fill="#fcfcfb"/><circle cx="1015.4" cy="687.1" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 4,096: mean depth 9.41 sites</title><circle cx="1028.5" cy="685.4" r="6" fill="#fcfcfb"/><circle cx="1028.5" cy="685.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<g><title>tick 6,144: mean depth 9.06 sites</title><circle cx="1046.9" cy="691.4" r="6" fill="#fcfcfb"/><circle cx="1046.9" cy="691.4" r="4" fill="#1baf7a" stroke="#1baf7a" stroke-width="2"/></g>
+<text x="1060.0" y="673.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#0b0b0b" font-weight="bold" text-anchor="end">about 9.2 sites from tick 768 on</text>
+</svg>

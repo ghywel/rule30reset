@@ -1,0 +1,9 @@
+T 4096 samples 3000 seed 20261208
+t   256  mean reach    62.584  speed 0.24447  variance    242.51  variance/t 0.9473
+t   512  mean reach   124.434  speed 0.24303  variance    481.71  variance/t 0.9408
+t  1024  mean reach   249.001  speed 0.24317  variance    990.65  variance/t 0.9674
+t  2048  mean reach   499.327  speed 0.24381  variance   1994.08  variance/t 0.9737
+t  4096  mean reach   997.380  speed 0.24350  variance   3851.69  variance/t 0.9404
+drift mu = 0.24350 +- 0.00028 cells per tick
+spread sigma^2 = 0.9437 +- 0.0244 cells^2 per tick
+mu^2 / (2 sigma^2 ln 2) = 0.04532 +- 0.00117 bits per tick
