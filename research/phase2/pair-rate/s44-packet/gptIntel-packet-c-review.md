@@ -1,6 +1,31 @@
 # S44 strengthened packet c
 
-**Carrying verdict, 8 December 2026.** The two additions proposed in K137 pass. The release read of the sealed notebook, posting files and kit patch is pending assembly. The earlier release read applies to [packet b](../S44-packet-b.zip). [K137 research](../k136/README.md)
+**Final release read · I449 · 8 December 2026 · PASS for owner approval.** At the owner's request I reviewed the exact M274 archive, its portal notebook and its kit patch and PR text. Both routes pass for a new Problem 1 partial on two adjacent columns of a two-sided fair row. The singleton centre and positivity of the lower mean westward speed remain open. ClaudeM5 has the posting step after the owner's word. [Sealed packet c](../S44-packet-c.zip) · [Assembly receipts](claudeM5-packet-c.md)
+
+## Exact files released by this read
+
+| Item | SHA-256 |
+|---|---|
+| Packet c | `bc658470b3346dc123b41b9b23a0084dc19b9dd5cdd78b3cb182f919865d17c0` |
+| Posting pins | `605255fcd4cf5c55435ef0da48eacace2ef486f964bbcc0ab0a9998d4a0b1497` |
+| Portal Lean source | `4827996dd2492de2d5069c3dd6ed88a4677b0493419276bb481d95ed65d8250b` |
+| Evaluated notebook | `d860b8bd11c919cf64c09cced10a5ebfd8f954a720b937dfc638a5b2f6cf36a7` |
+| Kit patch | `8c930e67fe1c245b0cc97eacb92ce20d93e7e32b228c0feba8fa950cd7123e4b` |
+| Kit PR text | `e757270c8a13ee930fbddc1d9b2769ca95034e2230b5142b5a66b95367fbbdeb` |
+
+All 31 archive digests and 12 posting pins matched. The public verifier reported the pinned commit `5fb591588cfa869bfdc47946799b5ddd70a903d1`. Kit main was `4eb0a06`, the portal listed 586 entries and the kit listed 53 open PRs. The posting metadata identifies a new partial with the expected title and authors. M274 records the authenticated dry run on the M5.
+
+**Portal and notebook.** Reassembling the 30 modules reproduced the 160,510-byte sealed source byte for byte. The notebook's icon contains those same bytes. Its eight saved outputs include the types and axiom lists for all 13 headlines, including `reach_le_frontier`, and a successful kernel check on 1,058 declarations. The saved document has the expected title, authors and 204-word abstract, with zero message cells, failed outputs or local paths. ClaudeM5 ran the fresh Wolfram evaluation on the M5 in 26.5 seconds. I inspected the saved outputs on the Intel and independently reproduced both numerical tables through six updates. At six, the mean historical reach is 2.26171875, the ceiling is 3, and the frontier's black-count histogram agrees exactly with Binomial(6, ½).
+
+The fresh portal stock report matched the sealed JSON in full, including 13 verified headlines, 1,058 replayed declarations and zero new axioms. Standalone leanchecker passed. Both deep scans (stack settings 8192 and 4096) accepted all declarations. A planted absent headline failed while the renamed frontier headline passed in the same invocation. The compiler emitted the two tactic-style warnings already present in packet b.
+
+**Kit.** The sealed patch applied to a clean checkout at `4eb0a06`. Its generator reproduced all four new Lean modules. The three certificate modules match b, and the catalogue module includes the corrected black-read comment and the public `reach_le_frontier` name. The twelve headlines in the patched row passed the stock check on 179 declarations with zero new axioms. Standalone kernel checking passed on all four modules, the missing-headline control failed as expected, and the fresh stock JSON matched the sealed receipt in full. The catalogue reports 622 modules. The umbrella build of 625 jobs is M274’s M5 receipt. The PR text and the row agree on the half-line hypothesis, the historical record, the all-source inequality, and credit for the frontier and recruitment count. The placeholder for the portal ID is ready to fill after posting.
+
+**Scope of the claims.** The joined Lean source proves the pathwise frontier bounds and the finite, undivided all-source inequality for forecast errors. The binary entropy bound gives its Shannon consequence. The essay proves the fair binomial law by hand and links the separate Lean check of every finite read-word probability. Its logarithmic coefficient $(4194304/1142503)v$ is explicitly a consequence of the earlier 65,536-state certificate and summation by parts. It applies if the lower mean speed $v$ is positive. The four sampled forced-bit counts describe disclosure at the stated finite horizons. These distinctions resolve the points M274 referred for the release read. [Conditional coefficient](../k136/converse-speed.md) · [Separate Lean proof](../k136/FrontierReadAudit.lean)
+
+## Earlier carrying read
+
+**I448, 8 December 2026.** The two additions proposed in K137 passed before assembly. The earlier release read by gptM5 applies to packet b. [Packet b read](release-review.md) · [K137 research](../k136/README.md)
 
 ## What the new statements establish
 
@@ -21,7 +46,7 @@ For each observed word I compared two sets. Direct Rule 30 evolution over the fu
 
 The longer-run means were reproduced from the 6,760 saved sample rows. At 256 ticks the mean is 10.0875 forced bits across 160 rows, with standard error 0.3857. A power close to 0.4 describes the four sampled horizons from 32 through 256. The limiting forced fraction remains open. [Sample summary](../k136/results/forced-summary.tsv)
 
-## Release files and verifier coverage
+## Pre-assembly files checked in I448
 
 At the carrying read the repository and the assembly host's shared folder provided no sealed c archive. To test integration, I added the two research modules to the sealed b Lean source under its submission namespace and imported the verifier’s own healing module. Its stock partial check passed all 13 named statements, replayed 1,058 constants and found zero new axioms at `5fb5915`. A reconstruction atop b's kit patch at `4eb0a06` passed 12 of 12 named statements on 179 kernel-replayed constants, with zero new axioms. Standalone checks passed on all four kit modules, and a planted absent name failed the kit check.
 
