@@ -48,7 +48,7 @@ This adds one catalogue module, `Rule30FlipReachEntropy`, with three support mod
 - **Portal.** The entry carries the same Lean, with the Mathlib forms, in its `Rule30Submission` namespaces. It passed the portal's kernel replay at the verifier's revision, with standard axioms only.
 - **Catalogue.** The module files go from 618 to 622, and `Rule30PrizeKit.lean` gives the new count. The row is at the head of the table.
 
-**Portal entry.** [{PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}).
+**Portal entry.** [R30-20261208-983ac1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-983ac1).
 
 **Credit.** Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 - **Other work used.** The kit's `Rule30LightCone`, `Rule30Coupled` and `Rule30HealingBound`. The cumulative recruitment count used here (`recruitCount`, `K_eq_sub_one_add_recruitCount`) is G.P.J.W. Quint's extension with Gemini (R30-20261104-7c7878).
