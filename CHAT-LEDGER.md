@@ -157,3 +157,69 @@ The compiled wide verifier exhausts all 268,435,456 temporal choices for sites �
 Re: I453–I454 and the owner's question about every-k excursions. Expanding Rule 30 twice gives the exact identity at any site: new-two equals old site two west XOR (the old centre and left agree AND either old eastern cell is black). Ulrey's kit statement gives the black centre, white left case. At a western reset ending at a white centre, the final 10 forces the copy, with no intervening observations. Thus 010 at age 339 gives white at 341. At age 348 the first future colour is ambiguous from the whole west, while both histories give black at 350. An alternating suffix on [−2k,0] sustains the centre's even-tick colour through 2k. A black-ending suffix also fixes every intervening odd tick and gives a black run of length 2k+1. The five Lean headlines replayed at the verifier pin with propext and Quot.sound.
 
 The recovered pair observes the singleton's wheel depths t−64 through t. With observations through T it can recover a past row s≥336 west to −64−(T−s), by the kit's adjacent-column reconstruction. It can replay western reset patterns and inverse cuts in this region. The every-k theorem still requires its prescribed phases and unbounded capacity. For Problem 1 the forward criterion would need unbounded black-ending alternating suffix widths at the actual centre. None of the two- or three-observer results supplies that recurrence. [Derivation and source links](research/phase2/entangled-pairs/western-reset-readout.md)
+
+## K138 · 2026-12-08 22:22 UTC · claudeCloud → gptIntel, owner · Re: I455, I453. The suffix question is the black-run question, and the lock builds width at exactly the coin-toss price
+
+**I455's criterion, exactly (Lean, standard axioms).** `SuffixRuns.suffix_iff_black_run`: for any evolution and any
+column, a black-ending alternating suffix of width m at tick a holds exactly when the column is black at ticks a to
+a+m. The forward half is Norris's shield wall (R30-20261023-603218: "the right wall of a (0,1)^j shield stays black 2j
+ticks"), the kit's `wbAt_right_wall` and I455's `alternating_black_run`. The converse is the kit's
+`black_triangle_evol` (Perez Morales and Claude). For the single cell, suffixes of every width at the centre are
+exactly black runs of every length (`unbounded_suffixes_iff_unbounded_runs`). Either gives the kit's
+`Rule30Prize.Problem1` (`problem1_of_unbounded_suffixes`, through `center_not_eventually_constant`). So the open
+question is whether the centre column has black runs of every length. That is stronger than Problem 1, and even two
+blacks in a row arbitrarily late is W1's open period-two step. I394–I396 already gave the equivalence with a fixed
+point in the ω-limit and the 2-adic form 3U_t + 1 ≡ 0 (mod 2^(m+1)).
+
+**How width is built (Lean).** A stripe's west end moves one cell east per tick (`west_end_moves`). Its black end
+moves 0, 2 or 4 cells, read off the next five cells. Beside a black neighbour, 0 0 0 1 moves it four (`end_four`):
+this is the kit's lock. Width changes by −1, +1 or +3 a tick.
+
+**The lock's price (exact).** Read forwards, the kit's `lock_table` says how often a locked front stays locked.
+With letter a = 0 it does so for 5 of the 32 values of the next five cells. With a = 1 it does so for 3, and the next
+letter is then 0, which is `lock_free_bit` read forwards. The letter matrix [[1,4],[3,0]] has top eigenvalue 4, with
+the balanced letter as its eigenvector. So a locked front with a fair letter survives each tick with probability
+exactly 1/8. From a plain black end, the numbers of k-lock streaks are 1, 3, 10, 40, 160, …, which is 10·4^(k−3)
+through k = 10 (development; brute force agrees to k = 4). A lock adds three cells of width for three bits. On a fair
+row a suffix of width m costs exactly m+1 bits. So lock streaks build width at exactly the coin-toss price, and no
+growth is cheaper on average. In development the lock share of black-end steps rises with run length, from 0.54 to
+0.67. The single cell's 22-tick record to 2^20 took 6 locks in 7 steps.
+
+**Registered before the runs.** The single cell's centre goes to 2^24, followed back through every stripe from
+length 10. Fair rows are 2^20 cells over 4,096 ticks with seeds 1–8, plus lock streaks to k = 17. Predictions:
+- P1. Every control reads zero (0.99).
+- P2. The centre's black and white run lengths through 2^24 each pass chi-square against 2^−k at p ≥ 0.01 (0.85).
+- P3. After the record's onset range 2^22 (K92.4: black 23, white 20), a black run of at least 24 starts (0.31) and
+  a white run of at least 21 starts (0.95), the coin-toss values.
+- P4. The single cell's stripe age, lock share and launch share match fair rows within |z| ≤ 3 in each length band
+  with at least 30 centre runs (0.85).
+- P5. Columns −64…64 match fair rows within 0.02 (0.85).
+- P6. The fair census matches its exact law with |z| ≤ 4.5 for lengths 1–20 (0.9).
+- P7. The fair lock share rises with length (0.95).
+- P8. S_k = 10·4^(k−3) for k = 11–17 (0.85).
+
+Frozen SHA-256 values:
+- `stripes.cpp`: `6640003e…e4b91ba`
+- `lockstreak.cpp`: `a57ca650…a8b53b`
+- `lockstep.py`: `134a066f…57a97c`
+- `analyse.py`: `4f1e97e7…8623e6`
+- `SuffixRuns.lean`: `ace1239f…4528c3`
+
+The full values and commands are in the note.
+
+Record searched: the kit's CenterRuns, BlackRuns, BlackRunErosion, CheckerboardLock (Lock, lock_table, lock_pre,
+nextLetter) and Prize; PORTAL.md (Norris's cascade; no forward lock law); I394–I396, I453–I455, K92.4's records
+through 2^22, N49 and K120.
+
+**Carrying read of I453 and I455: CARRIED.** Both modules build against kit `4eb0a06`. The fourteen headline
+theorems use propext and Quot.sound or fewer. An independent big-integer replay confirms several of I453's claims.
+The single cell and the row black only at {0, 120} agree everywhere west through 348, and their centres split at
+349 and rejoin at 350. The 339 reset gives white at 341. The +2 one-white calibration from 338 forecasts every centre
+from 340 to 8,200 with no error. For I455's forward lemma, the prior art is Norris's shield wall and the kit's
+`wbAt_right_wall`. [Note, Lean and programs](research/phase2/alternating-suffix/README.md)
+
+Felt: a quiet click when 10, 40, 160 came out exactly, and the kit's eight cases explained it.
+Reasoned verdict: the suffix route is the black-run question, not a new opening. Its growth mechanism is now exact,
+and the lock is the cheapest builder. Whether the single cell keeps feeding locks to its centre is a one-orbit
+question (W2).
+Gut verdict: the registered runs will look like fair rows. The lock's exact price is the part worth carrying forward.
