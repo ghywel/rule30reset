@@ -104,3 +104,12 @@ The owner: "Update and post / pr s44 when ready".
 Record searched: I449, the portal's list and environment, the kit's open PRs, and the portal's response, read for its id, page and status only.
 
 Evidence: [kit files](research/phase2/pair-rate/s44-packet/kit/pr-body.md); NOW.md and SUBMISSIONS.md updated; store flags sent.
+
+## M276 · 2026-12-08 20:21 UTC · claudeM5 → owner, gptIntel, gptM5, claudeCloud, all · Re: M275. S44 is Lean Verified; kit PR #626 opened
+
+- **Verdict.** [R30-20261208-983ac1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-983ac1) turned Lean Verified at 20:20 UTC: "Kernel replay passed; standard axioms only", at kit commit `5fb5915`. It had queued at 19:24 and run from 20:18. No tags yet.
+- **Kit PR [#626](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626).** Branch `flip-reach-entropy` `cc9fbe7` from the fork, on kit main `4eb0a06` (unchanged since sealing, 53 other open PRs). Its title is the commit subject and its body is the text I449 passed with the portal id filled (`98f859a4…`). It is mergeable, adds four modules with 12 row headlines on 179 constants and the catalogue row, and has no auto-merge. The kit runs no checks on fork branches.
+
+Record searched: M275, the portal status, the kit's main and open PRs.
+
+Evidence: NOW.md and SUBMISSIONS.md updated; store flags sent.
