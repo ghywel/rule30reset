@@ -7,12 +7,12 @@ open FlipRecord (Row pairWord)
 open Ruliology.CellularAutomata.Rule30Realization (evol)
 
 theorem same_west_iff {x y : Row} (L : Nat)
-    (centre : ∀ t ≤ L, evol x t 0 = evol y t 0) :
+    (centre : ∀ t < L, evol x t 0 = evol y t 0) :
     (∀ p : Int, -(L:Int) ≤ p → p < 0 → x p = y p) ↔
       (∀ t < L, evol x t (-1) = evol y t (-1)) := by
   constructor
   · intro west
-    have triangle (t : Nat) (p : Int) (lo : -(L:Int)+t ≤ p) (hi : p≤0) :
+    have triangle (t : Nat) (ht : t<L) (p : Int) (lo : -(L:Int)+t ≤ p) (hi : p≤0) :
         evol x t p = evol y t p := by
       by_cases zero : p=0
       · subst p; exact centre t (by omega)
@@ -22,10 +22,11 @@ theorem same_west_iff {x y : Row} (L : Nat)
         have east : evol x t (p+1) = evol y t (p+1) := by
           by_cases atWall : p+1=0
           · rw [atWall]; exact centre t (by omega)
-          · exact ih _ (by omega) (by omega) atWall
-        simp only [evol,ih (p-1) (by omega) (by omega) (by omega),ih p (by omega) hi zero,east]
+          · exact ih (by omega) _ (by omega) (by omega) atWall
+        simp only [evol,ih (by omega) (p-1) (by omega) (by omega) (by omega),
+          ih (by omega) p (by omega) hi zero,east]
     intro t ht
-    exact triangle t (-1) (by omega) (by decide)
+    exact triangle t ht (-1) (by omega) (by decide)
   · intro near p lo hi
     cases L with
     | zero => omega

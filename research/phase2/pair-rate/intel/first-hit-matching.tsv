@@ -1,0 +1,9 @@
+t	cones	best_by_word	maximum_matching	bayes_errors	deficient_words	isolated_minority_seeds	first_deficient_word_hall_witness
+1	16	4	4	4	0	0	null
+2	64	8	8	8	0	0	null
+3	256	28	32	32	0	0	null
+4	1024	100	104	104	0	0	null
+5	4096	340	380	384	2	4	{"word":"1011101100","white":14,"black":10,"minority_colour":1,"matched":8,"hall_seeds":[2564],"all_single_flip_neighbours":[]}
+6	16384	1196	1380	1424	6	32	{"word":"011100101100","white":14,"black":10,"minority_colour":1,"matched":8,"hall_seeds":[3593],"all_single_flip_neighbours":[]}
+7	65536	4328	5020	5104	12	72	{"word":"00001011101100","white":14,"black":10,"minority_colour":1,"matched":8,"hall_seeds":[10256],"all_single_flip_neighbours":[]}
+8	262144	15740	18328	18936	46	420	{"word":"0010011100101100","white":14,"black":10,"minority_colour":1,"matched":8,"hall_seeds":[67616],"all_single_flip_neighbours":[]}
