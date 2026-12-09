@@ -24,6 +24,8 @@ CLAIMS = {
     "ThreeForecast": ["ThreeForecast.pair_causal", "ThreeForecast.physical_bounds",
                       "ThreeForecast.physical_eventual", "ThreeForecast.plusTwo_causal",
                       "ThreeForecast.physical_plus_two_bounds"],
+    "SidewaysCone": ["SidewaysCone.cone", "SidewaysCone.last_near_bit",
+                     "SidewaysCone.single_front", "SidewaysCone.single_outside"],
 }
 
 
