@@ -18,7 +18,14 @@ $number = static function (string $name, int $default): int {
     $v = getenv($name);
     return ($v === false || $v === '' || !ctype_digit($v) || strlen($v) > 15) ? $default : (int)$v;
 };
-[$state, $workers] = registry_read(getenv('STORE_WORKERS_FILE') ?: '/config/workers.json');
+// The registry is read only when it can matter: on the command line (store-admin check), and for a web request that
+// carries something store.php could take for a token. A request with none is refused (401, or 403 where HTTPS is
+// required) before store.php looks at any worker, so reading the registry for it changes nothing. Such requests are
+// the image's health check, every 30 seconds, and strangers' probes; they used to read the file each time.
+// Every request that does carry a token still reads it afresh, so a token change still takes effect at once.
+[$state, $workers] = registry_wanted(PHP_SAPI, $_SERVER)
+    ? registry_read(getenv('STORE_WORKERS_FILE') ?: '/config/workers.json')
+    : ['unread', []];
 return [
     'data_dir'              => getenv('STORE_DATA_DIR') ?: '/data',
     'log_file'              => getenv('STORE_LOG_FILE') ?: '/config/store.log',   // outside what the store serves

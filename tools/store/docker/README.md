@@ -21,6 +21,8 @@ folders on the NAS, so the container can be replaced at any time and nothing is 
 | `rule30-store.yaml` | The file to paste into TrueNAS (or give to `docker compose`). |
 | `store-image.workflow.yml` | Builds, checks and publishes the image on GitHub. Not active where it sits. |
 | `test_container.py` | The checks: the server's own 49, then 55 on the container, the reviews' findings and the certificates. |
+| `test_registry_reads.py` | Checks, without Docker, that the server touches `workers.json` only for requests that carry a token. |
+| `registry_reads_router.php` | That test's router: logs each open of the registry. Not in the image. |
 
 ## How an image reaches the NAS
 
@@ -118,7 +120,9 @@ them; an installation does not need them.
 
 `store-admin token add NAME`, `token import NAME SHA256`, `token remove NAME` and `token list`, in the app's shell.
 
-- **A change takes effect at once,** with no restart: the server reads the registry at each request.
+- **A change takes effect at once,** with no restart: the server reads the registry at each request that carries a
+  token. A request without one (the health check every 30 seconds, a stranger's probe) is refused before any worker
+  is looked up, so the server leaves the file alone for it.
 - **A change is reported only after it is saved.** The new registry is written beside the old one, read back, and
   put in its place in one step. If any of that fails, the command says so and exits 1, the old registry is still
   in force, and no token is printed.
@@ -168,6 +172,10 @@ when it is not run as root, which skips one).
    4 of the 5 added for the second fail, and the server's own checks pass only 44 of 49 (ledger K13).
 4. A certificate from Pebble, the Let's Encrypt project's test authority, by the challenge that needs only the
    HTTPS port: 5.
+
+Without Docker, `python3 tools/store/docker/test_registry_reads.py` runs `store.php` with this folder's `config.php`
+under PHP's built-in server and counts every touch of the registry: none for a request without a token, one read for
+each request with one, and a revoked token refused on the next request: 15 checks.
 
 **Not tested here**, because it needs the NAS and the router: a certificate from Let's Encrypt itself for the
 public name, the port forward, and TrueNAS's handling of the YAML. Tested on Linux only (x86-64).

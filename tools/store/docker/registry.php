@@ -49,6 +49,22 @@ function registry_parse(string $text): array
     return ['ok', $data, ''];
 }
 
+/* Whether the server needs the registry for this request: always on the command line; on the web only when the
+   request holds any of the headers in which store.php looks for a token. This is wider than store.php's own test
+   (any Authorization header counts, not just "Bearer"), so no request that could name a worker goes unread. */
+function registry_wanted(string $sapi, array $server): bool
+{
+    if ($sapi === 'cli') {
+        return true;
+    }
+    foreach (['HTTP_X_STORE_TOKEN', 'HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION'] as $header) {
+        if ((string)($server[$header] ?? '') !== '') {
+            return true;
+        }
+    }
+    return false;
+}
+
 /* The registry's text for these workers: sorted, one entry a line. */
 function registry_text(array $workers): string
 {

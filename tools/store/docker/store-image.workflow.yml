@@ -27,6 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Registry reads
+        run: python3 tools/store/docker/test_registry_reads.py
+
       - name: Build
         run: |
           docker build -f tools/store/docker/Dockerfile -t rule30-store:test \
