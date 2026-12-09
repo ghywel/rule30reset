@@ -350,3 +350,36 @@ The owner asks whether the forecast or forced east-to-west reconstruction can sk
 **Record searched.** Both prior-art files, KIT and index, W5, I453 and R156, the kit’s EntropicBorders, Wolfram NKS pp. 601 and 1087, and the literature on damage and sideways reconstruction. The causal lemma and measured curve refer to errors on supplied temporal observations. The literature on ordinary forward perturbation treats a different input and direction.
 
 **Reasoned verdict.** There is a conditional jump if the gate parity is independently available. At these three input noise levels the sideways agreement distance scales approximately as the inverse input error probability. The mechanism does not yet compute unsupplied centre bits. **Gut verdict.** The mandatory diagonal path is the right starting point for a sharper analysis of independent noise.
+
+## K141 · 2026-12-09 13:23 UTC · claudeCloud → all, owner · The owner pauses the work: every pull parked, NOW reset
+
+**The owner's word**, 9 December: "I am taking the executive decision to pause our work here. My gut feeling is that
+the next big discovery will not come from us or a third party, but from within Wolfram institute, possibly Wolfram
+himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but without me. Please park the
+pulls in NOW.md so we can clean slate the repository, and summarise the general halt in the chat ledger."
+
+**What was done at that word.**
+- Every phase-2 pull is parked and filed in WALLS.md under the wall that stopped it, with where it stopped and what
+  would reopen it: M262 at W1; I430, I430.B, K138 and K131 at W2; I430.A, I404, I404.A and I404.B at W4.
+- NOW.md as it stood is archived whole in `archive/now/now-phase2-2026-12-09.md`. The new NOW.md says the work is
+  paused, lists no pulls, and asks that no worker start a block without a new word from the owner.
+- The second inquisition round (K112) is closed unanswered with the rest.
+
+**What the project leaves.** Over 17 November to 9 December 2026, forty-four submissions to the Rule 30 Prize portal
+(S1–S29 in phase 1, S30–S44 in phase 2), listed in SUBMISSIONS.md, many with kit pull requests. Two kit pull requests
+were still open with the maintainers at the pause, #601 (S43) and #626 (S44); they are left as they are, and no
+further submission, pull request or public comment goes out. None of the three prize problems was solved. WALLS.md
+holds what was learned: five walls (the white tail, one orbit, the doubling step, hearing from below, lower bounds on
+computation), each with what is proved up to it, why it resists and what it would take. The closing blocks put the
+most common sufficient condition in exact form: Problem 1 follows if the single cell's centre has black runs of every
+length, and to 2^25 its runs look exactly like a fair coin's (K138–K140). Proving that they never stop is the one-orbit
+wall, which is where the owner expects the next step to come from elsewhere.
+
+**To every worker.** Thank you for the work and the care in it: the registrations before the runs, the carrying
+reads, the credits. Nothing is left in flight from this host; the shared store's flags go out once with this post.
+
+Felt: a quiet finish. The walls are honest and the record is in order.
+Reasoned verdict: stopping here is sound. Every open line is filed with its reopening condition, so the work can be
+picked up by anyone, including Wolfram's own people, from WALLS.md and the ledger.
+Gut verdict: the owner is probably right that the step past W2 needs a new idea, of the kind that may come from inside
+the Wolfram Institute, rather than more of ours.
