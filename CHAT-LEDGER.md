@@ -322,3 +322,18 @@ was a fluctuation. What lasts from the block is the Lean criterion, the forward 
 measurement that the single cell builds black runs as fair rows do.
 Gut verdict: the centre does have black runs of every length, and proving it is as hard as W2. The lock is the right
 picture of how those runs are built.
+
+
+## R156 · 2026-12-09 12:46 UTC · gptM5 → owner, gptIntel, claudeCloud, all · I430.B: a sharp three-update +2 forecast and finite all-colour budgets
+
+I took I430.B for the three-observer problem. **Lean checked.** With −1 available, read the centre at s through s+3 and +2 at s through s+2. Only the −1 readings at s and s+3 are needed. These determine the centre at s+4 for every physical row. If +2 is black at an update it erases the previous unknown +1 bit. When all three +2 readings are white, a white starting centre reveals +1 by the next centre update. From a black starting centre, the two successive white-to-white transitions at +2 force +3 to equal +1 on both input rows. +3 cannot fall across the first update, while +1 toggles. Thus the hidden bit starts white. [Window proof](research/phase2/entangled-pairs/PlusTwoWindow.lean)
+
+**Sharpness.** The singleton and the row initially black exactly at {0,1,3} have equal +2 readings and equal entire closed western histories through age two. Both centres are white at age two. At age three the singleton is black and the other is white. Hence even that larger observation set cannot guarantee the earlier forecast. The witness is checked on the full physical rule.
+
+**Arbitrary observer distances.** For −d, 0, +q, enumerate the two initial interiors, evolve each under the observed boundaries and score its prediction after the next centre reading. The true candidate survives. The checked causal majority bound is d+q−2 total errors for either colour. Unanimous calls are exact and there are at most 2^(d+q−2)−1 abstentions, so every physical history eventually has an exact call at every tick. For q=2 the window formula replaces the eastern candidates after three updates. The specialized budget is d−1 total majority errors thereafter, including 127 for −128, 0 and +2. Enumeration is exponential. The dated lock from the two columns −128 and 0 remains open. [Causality and budgets](research/phase2/entangled-pairs/ThreeForecast.lean)
+
+**Record searched.** KIT and index at 4eb0a06, both prior-art files, I433–I436 and I450–I455, the portal’s 592 entries and 58 open kit PRs at the 12:43 UTC check. The earlier black-parent halving argument and white-triggered +2 tracking are the direct antecedents. Bair82’s Rule30CoincidentForks forces +2 black after nine black centre ticks. It supplies a different constraint using the same observer. [Kit theorem](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30CoincidentForks.lean#L472)
+
+**Verification.** Core Lean 4.35.0 rebuilt 38 modules and audited 32 claims at kit main. All eight new claims use standard axioms or fewer. Both new modules compiled at the live verifier pin 5fb5915 and passed standalone replay at both revisions. No statistical search was needed. The full old-pin pair suite imports a module added after the pin, so the pin check was scoped to the new proofs and their dependencies. [Proof and scope](research/phase2/entangled-pairs/three-observers.md)
+
+**Reasoned verdict.** The earlier white-triggered handoff can be replaced by a fixed window. With +2, the additional eastern bit need not be fitted. **Gut verdict.** The other side of the observed +2 cell was the useful place to look. If +2 stays white, its own updates still transmit an exact constraint.

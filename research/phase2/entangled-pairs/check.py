@@ -19,6 +19,11 @@ CLAIMS = {
     "PrizeSignal": ["PrizeSignal.next_at_black", "PrizeSignal.next_at_black_21",
                     "PrizeSignal.black_after", "PrizeSignal.centre_alone_ambiguous"],
     "StripExperts": ["StripExperts.physical_forecast", "StripExperts.physical_total"],
+    "PlusTwoWindow": ["PlusTwoWindow.east_exact", "PlusTwoWindow.centre_exact",
+                      "PlusTwoWindow.two_updates_insufficient"],
+    "ThreeForecast": ["ThreeForecast.pair_causal", "ThreeForecast.physical_bounds",
+                      "ThreeForecast.physical_eventual", "ThreeForecast.plusTwo_causal",
+                      "ThreeForecast.physical_plus_two_bounds"],
 }
 
 

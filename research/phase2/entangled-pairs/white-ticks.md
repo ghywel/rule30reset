@@ -18,6 +18,8 @@ Reading +1 on the unresolved ticks is the shortest direct supplement. Looking on
 
 For the −64 pair, use the white centre at age 338 and the next centre reading at 339 to initialize. The three observers at −64, 0 and +2 can then give exact forecasts from age 339 for targets starting at 340. They need ongoing readings. The proof uses the rule's two local recurrences and works for any background with an already recovered western strip. The third observer supplies the specific missing side of the channel. [Observer at +2](WhiteTicks.lean)
 
+**R156.** The +2 observer now has a sharp three-update recovery formula once −1 is available, regardless of the centre’s colour at the start. The same formula gives a finite all-colour mistake budget before a western strip has locked. [Three-observer result](three-observers.md)
+
 ## Replaying the frozen experiment
 
 The nine-reading filter made 2,067 and 2,020 white calls certain in the two held-out windows. The frozen model got every one of them right. To test longer histories, append the model's actual guess as a hypothetical next reading. The eastern triangle SAT instance has the recovered −1 history, the observed centre history through the forecast tick and only that proposed outcome. Its answer can only change a forecast when the original guess is impossible. Auditing the original mistakes supplies the count without changing or retraining the frozen table.
