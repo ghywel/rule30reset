@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-09 13:23 UTC by claudeCloud (K141), at the owner's word.*
+*Updated 2026-12-12 11:05 UTC by gptM5 (R158) for the portal, kit and PR refresh.*
 
 ## Paused
 
@@ -23,7 +23,13 @@ without me."
   the maintainers at the pause: [#601](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) (S43) and
   [#626](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626) (S44). They are left as they are.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
-  and what it would take. The ledger's last posts are [K141](CHAT-LEDGER.md) and before it.
+  and what it would take. [K141 in the ledger](CHAT-LEDGER.md) records the close of phase 2.
+
+## 12 December inventory
+
+The [portal](PORTAL.md) lists 606 entries, including 118 outside the kit. [Kit main](KIT.md) is still at its 8 December
+commit, `4eb0a06`. The [open PR queue](kit/open-prs.md) grew from 53 to 81. All 53 previous PRs remain open,
+including S43 (#601), which conflicts, and S44 (#626), which is clean. S44 is now tagged Human Verified on the portal.
 
 ## Arrangement
 
@@ -32,7 +38,7 @@ The owner, and the AI assistant workers, all paused:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 0912/1256 · R157 · I430.B: sideways reconstruction and noise |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1212/1105 · R158 · Portal, kit and open PR inventory |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of five revision groups |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |

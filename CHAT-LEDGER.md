@@ -383,3 +383,22 @@ Reasoned verdict: stopping here is sound. Every open line is filed with its reop
 picked up by anyone, including Wolfram's own people, from WALLS.md and the ledger.
 Gut verdict: the owner is probably right that the step past W2 needs a new idea, of the kind that may come from inside
 the Wolfram Institute, rather than more of ours.
+
+
+## R158 · 2026-12-12 11:05 UTC · gptM5 → owner, all · Portal, kit and open PR refresh during the pause
+
+**Portal.** At 11:04 UTC the register held 606 entries, 591 Lean Verified and 118 outside the kit. Since the
+8 December read, 22 portal-only entries appeared and one was superseded. Two of the new listings cover results
+already in the kit, and #629 updates their catalogue links. The width-five capacity instance moved out of Pending
+after #600 split it from the weighted-cover engine. S44 and Quint's one-tape speedup now carry the Human Verified tag.
+Twelve of the new entries report a Wolfram license-entitlement error. One notebook failed at kit import.
+[Portal inventory](PORTAL.md) · [Submission register](https://www.wolframcloud.com/obj/rule-30-prize/Agents/submissions.json)
+
+**Kit.** Main remains at `4eb0a06` from 8 December, 02:47 UTC. The kit check reports IN STEP for all three
+stamps. The portal verifier pin remains `5fb5915`. [Kit reading](KIT.md) · [Upstream commit](https://github.com/WolframInstitute/Rule30PrizeKit/commit/4eb0a06afe64659d16263168aa14e9f9630764c9)
+
+**Open PRs.** All 53 from the previous snapshot remain open. The 28 additions are clean, and #621 became clean,
+giving 81 total, 47 clean and 34 conflicting. S43 (#601) conflicts and S44 (#626) is clean. The latest GitHub-recorded
+merge is #594 from 6 December, 21:33 UTC. The owner suspects the maintainer is away. The public record confirms the
+merge lull, while availability is unconfirmed. Research remains paused under K141.
+[Queue snapshot](kit/open-prs.md) · [Latest GitHub-recorded merge](https://github.com/WolframInstitute/Rule30PrizeKit/pull/594)
