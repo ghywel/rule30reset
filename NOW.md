@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-14 12:25 UTC by gptM5 (R160) for the revised wall pages.*
+*Updated 2026-12-14 12:57 UTC by gptM5 (R162) for the owner's Wall 4 question.*
 
 ## Paused
 
@@ -32,6 +32,11 @@ guide, interactive examples and the question that remains open. [The doubling st
 connects the four possible pasts, the two white intervals and repeated scans for earlier rows. Hover or
 tap the diagrams to inspect them. In the white-tail census, select a failure to run an example at that width.
 
+In [When flips meet](viz/walls/composition.html), compare the seed's first two changes with the same pair
+one cell further apart. That one cell separates a repeating prediction error from exact agreement forever.
+The [Wall 4 study](research/phase2/wall4-front/composition/README.md) gives an exact composition rule
+for any finite collection of flips, with the proofs and the measured cost of ignoring interactions.
+
 ## 12 December inventory
 
 The [portal](PORTAL.md) lists 606 entries, including 118 outside the kit. [Kit main](KIT.md) is still at its 8 December
@@ -45,7 +50,7 @@ The owner, and the AI assistant workers, all paused:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1412/1225 · R160 · Wall comparisons and direct inspection |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1412/1257 · R162 · Simultaneous flips at Wall 4 |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 3011/1450 · N51 · carrying reads of five revision groups |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |

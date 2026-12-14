@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When flips meet · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="composition.js" defer></script>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 of 5 &nbsp; / &nbsp; <a href="hearing.html">Hearing from below</a> &nbsp; / &nbsp; Multiple flips</div>
+      <div class="lead">
+        <h1>When flips meet</h1>
+        <p>Take one row and mark every cell that changes colour on the next tick. Can we predict what happens by following each of those changes separately?</p>
+      </div>
+    </div>
+    <div class="flow" id="presets" role="group" aria-label="Choose a flip experiment">
+      <button value="first">Seed · −1 and +1</button>
+      <button value="apart">Move left flip to −2</button>
+      <button value="adjacent">Adjacent flips</button>
+      <button value="triple">Three interacting flips</button>
+      <button value="many">All changes at tick 16</button>
+    </div>
+    <section class="panel lab">
+      <div class="figuretop">
+        <h3>One row, one tick later</h3>
+        <div class="flow">
+          <label for="age">Seed tick</label>
+          <button id="back" aria-label="Earlier seed tick">−</button>
+          <input type="number" min="0" max="48" id="age" value="0">
+          <button id="forward" aria-label="Later seed tick">+</button>
+          <button id="natural">Use actual changes</button>
+        </div>
+      </div>
+      <p id="setup" class="note"></p>
+      <canvas id="row" class="plot" role="img" aria-label="The seed row, altered row, selected flips, independent prediction, interaction correction and exact next change."></canvas>
+      <div id="local" class="inspector"></div>
+      <p class="note"><b>Click a column to switch its flip on or off.</b> The first two strips show the original and altered rows. A blue square means the two copies differ. XOR means an odd number of contributions changes the result. Orange marks where two adjacent flips reverse that prediction.</p>
+    </section>
+    <div class="sub">
+      <h2>How far does simple addition work?</h2>
+      <p>Each blue diagram starts with the same flips. In the first, every flip runs alone against the original row, then we combine the differences by XOR. In the second, we make all the changes together. Orange marks every mistake in the first prediction.</p>
+    </div>
+    <section class="panel lab">
+      <div class="flow" id="compare"><button value="first">−1 and +1</button><button value="apart">−2 and +1</button><button value="many">All changes at tick 16</button></div>
+      <div class="prompt">
+        <div class="flow" id="horizons"><button value="8">8 ticks</button><button value="24">24 ticks</button><button value="48">48 ticks</button></div>
+        <div class="flow"><label for="view">First diagram</label><select id="view"></select></div>
+      </div>
+      <div class="summary" id="totals"></div>
+      <div class="flow" id="overlays">
+        <button value="error">XOR mistakes</button>
+        <button value="births">New corrections</button>
+        <button value="residual">Errors after correction</button>
+      </div>
+      <canvas id="planes" class="plot" role="img" aria-label="Aligned diagrams of independent damage, actual damage and interference over time."></canvas>
+      <div class="inspector" id="probe"></div>
+      <p class="note">Counts cover the span of the flips, expanding by one site on each side per tick. Time runs down from the selected tick. Site 0 is directly under the seed. Hover or tap anywhere to inspect the same cell in all three diagrams. Arrow keys move the crosshairs.</p>
+      <div id="story" class="readout"></div>
+    </section>
+    <div class="explain">
+      <article><h3>Why the first mistake happens</h3><p>When the middle and right parents are both white, changing either one turns their OR on. Changing both also turns it on. The two single effects would cancel under XOR. For any original colours, changing those two parents together requires one extra toggle at the middle site.</p></article>
+      <article><h3>How to repair the sum</h3><p>Keep all the separate damage patterns. Whenever two different patterns contribute at neighbouring sites, add a correction at the left site on the next tick. Count contributions modulo two. Each new correction then spreads as a single flip against the original evolving row and can cause further interactions.</p></article>
+    </div>
+    <section class="end">
+      <h2>What this tells us</h2>
+      <div>
+        <p>A single extra site of separation can remove every collision. With many flips, newly created corrections can matter at every step. The corrected sum reconstructs the whole change exactly, though running the two rows directly usually takes less work.</p>
+        <p class="note"><a href="hearing.html">← Back to one flip</a> · <a href="../../research/phase2/wall4-front/composition/README.md">Derivation and numerical results</a> · <a href="../../research/phase2/wall4-front/composition/Composition.lean">Checked identities</a></p>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

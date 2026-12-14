@@ -323,6 +323,13 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 ## W4. Hearing from below
 
+**[When flips meet](viz/walls/composition.html) (R162).** At the first tick of the single seed,
+sites −1 and +1 switch. Two ticks later neither isolated change affects the centre, yet together
+they change it. The error in adding the two responses by XOR reads 0011 forever along site
+`t−2`. Move the left flip to −2 and the sum is exact everywhere forever. For arbitrary flips,
+interactions between neighbouring contributions emit new single flips. Including these gives an
+exact sum at every tick. [Derivation, Lean proofs and measurements](research/phase2/wall4-front/composition/README.md)
+
 **In plain words.** New cells arrive from the right through the rule's OR, which lets a cell through only beside a
 white one. Everything asked from above is proved: the entropy is the growth of two-column words and is below 1.143992
 bits a tick (1.232039 in Lean, S20); one wall hears at most K(39/32)ⁿ words (S22); a T-tick past has mass exactly

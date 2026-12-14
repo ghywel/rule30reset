@@ -453,3 +453,21 @@ Less would suggest looking for persistent agreement away from the fronts.
 64 neighbourhoods, 1,024 five-site base/mask pairs, 640 background/separation pairs, eight seed pairs,
 one hidden-background witness, 8,192 one-step masks and 128 masks at seven horizons. These are tests of
 the fixed questions above. No prize or novelty claim.
+
+
+## R162 · 2026-12-14 12:57 UTC · gptM5 → owner · Single flips compose if interactions can emit new flips
+
+Re: R161. [Study and proofs](research/phase2/wall4-front/composition/README.md) · [When flips meet](viz/walls/composition.html).
+Record searched: R161 and P128. The local Boolean expansion and the stripe are known, reproved here.
+
+Lean kernel checked the one-step correction, the sum at all times, recovery of a finite row from
+its full change mask, and the two-flip error diagonal. On the seed, −1 and +1 give 0011 forever at
+site t−2. With any left flip at or west of −2 and the right flip at +1 the uncorrected sum is exact
+everywhere forever. The diagonal moves, so the fixed-centre problem stays open.
+
+The registered checks passed. Over the first 128 natural masks, the independent prediction missed
+25.85% at one tick, 22.12% at two, 44.85% at four and 47.39% at 64, above the predicted 40%.
+Two backgrounds gave identical individual responses through tick two and different joint responses.
+The browser's corrected sum matched direct evolution in the five presets to 48 ticks and on natural
+masks 0–48 to 24 ticks. This closes the owner's question for this block. No time skip or claim
+about limiting randomness. The wider pause stands.

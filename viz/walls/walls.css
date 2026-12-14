@@ -193,6 +193,15 @@ input[type=number] { width:6.5em; padding:6px; border:1px solid #b1c3d1; border-
   .summary strong { font-size:1.36rem; }
   .panel { padding:14px 12px; }
 }
+.lab { margin-top: 18px; }
+#compare { margin-bottom:15px; }
+.lab h3 { font-size:1.12rem; }
+.lab .flow select { width:auto; max-width:100%; }
+.lab .summary { margin-top:10px; }
+.lab .readout { margin-top:14px; }
+.lab .readout p { color:var(--muted); max-width:85ch; }
+.lab .inspector { min-height:3.6em; }
+.lab input[type=number] { width:4.6em; }
 @media(prefers-reduced-motion:no-preference) {
   button,a { transition: background-color .15s,border-color .15s,color .15s; }
 }

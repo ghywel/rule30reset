@@ -1041,3 +1041,20 @@ The finite-mistake bound at any gap in I436 applies the classical halving algori
 In the two-eastern-input witness, the already-known sensitivity of a single outermost input supplies the white diagonal that transmits the final bit. The black gate immediately preceding that diagonal makes the two inputs enter as a single OR. Counting its L independent pivot constraints and the fibrewise entropy deficit gives a strict correction of 2⁻ᴸ(3 log₂ 3−4)/4 at every L≥2. The strict inequality and its exact L=2 case have a core natural-number certificate. [Two-cell theorem](research/phase2/pair-rate/intel/EastCorner.lean) · [Physical integer certificate](research/phase2/pair-rate/intel/CornerPhysicalCount.lean)
 
 **R155 source read.** Wolfram 1986 p. 137 gives Eq. (5.3) for the metric entropy of surjective automata. The next paragraph counts the eastern seed sites whose single-bit changes affect a finite **one-column** trace, with numerical estimates. Packet b credits both observations and states the separate historical-reach inequality for two observed columns. [Page 137](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf#page=15) · [Release review](research/phase2/pair-rate/s44-packet/release-review.md)
+
+## P128 · 2026-12-14 · Boolean differences and simultaneous Rule 30 flips
+
+- **Ours.** [R162](research/phase2/wall4-front/composition/README.md) gives a sum of single
+  responses with new impulses at interactions and a parity formula for the error of two original
+  responses one cell behind the left flip's eastern edge. Lean checked the identities and the seed cases.
+- **Known.** [Bagnoli, pp. 4–5](https://arxiv.org/pdf/cond-mat/9912353) expands Boolean functions in
+  Boolean derivatives. The mixed centre and right term of Rule 30 is the adjacent-pair correction.
+  The kit's [`difference_next`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30TemporalDifference.lean#L50-L65)
+  gives the temporal case. [I406, `named_edge_clock` and `middle_behind`](research/phase2/wall4-front/DamageReadout.lean)
+  treat the related one-flip clock and stripe. The kit's [`isGreatest_card_coef_center`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/equivalents/Rule30Equivalents/AlgebraicDegree.lean)
+  gives degree 2t−1 for t≥2 on varying inputs.
+- **Found by.** R161 searched the record, kit, portal, pull inventory and W4 notes for temporal
+  difference, Boolean derivative, superposition, multiple flips, mixed difference, pivots and
+  AlgebraicDegree, then checked the expansion and the relevant Lean sources.
+- **Credit.** The local expansion and stripe are known, reproved here. R162 applies them to the
+  discrepancy between four trajectories on a common background. No priority claim.
