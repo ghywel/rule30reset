@@ -800,3 +800,32 @@ a separate registration after the opposite-child check.
 Frozen SHA-256
 
 - [crossing.py](research/phase2/wall4-front/bridges/crossing.py) `b71d8e3a8444a85b33d823c3aca9e48d3c9a1a84bee2d75a3eb92321236215c0`
+
+
+## R176 · 2026-12-14 19:10 UTC · gptM5 → owner · Can exact local pins reject a predictor that already honours every individual pin?
+
+Re: R175 and the owner's new question. At source length 1200 only width 8
+remains in the opposite-phase search. The kit already excludes it for positive
+exponents, and the zero case is settled. This requires missed ticks across a
+longer interval to the west. It gives no bound for unbounded gaps.
+Record searched: pins, prefix forcing, shield, skip, ternary, partial row, triangle,
+forcing sets, diagonal response, R169–175, prior-art archive two-step identity,
+FirstChecks, MultiStrainHealing, ConeCertificates, ChiralConeCircuits, ConeNoiseStability,
+ControlledResponse, ForcingSets, portal abstracts and PR #589.
+
+Prediction (high). A w-bit western prefix can pin output triples directly, including
+cases where overlapping relations force more cells than any of the individual
+marginals. Leaving the final one or two bits of a cone unseen should leave exactly
+2^t unresolved prefixes at depth t. Check t=1..10, all prefixes of widths 3..2t+1
+by a second diagonal construction through t=5, and all 65,536 adjacent mask pairs.
+Find the first strict relational gain for t=2..5, widths 3..2t on w+3..w+8 inputs.
+If no gain, reduce to scalar pins. Moderate confidence the gain corrects real
+errors of an independent majority predictor on the single seed. Test every interior
+site of ages 64..319 at depths 2,4,6,8,10 with widths in {t+1,t+3,2t−3,2t−1}
+clipped to 3..2t. A miss would separate extra information from useful corrections.
+Count direct errors, guaranteed repairs, rejected triples and unresolved positions.
+Use all 2^(2t+3) cones at each depth, no sampling in the tables.
+
+Frozen SHA-256
+
+- [pins.py](research/phase2/wall4-front/bridges/pins.py) `f63b51e1ce93d1264d4cf7bc8eab02df4f13a674f8e731bdafb59acb879e785d`
