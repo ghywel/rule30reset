@@ -431,3 +431,25 @@ All five pages now support direct inspection. [Equal gaps](viz/walls/one-orbit.h
 answers, [a changed input](viz/walls/doubling.html) can prevent a reset, and [a different background](viz/walls/hearing.html)
 can stop a flip travelling west. [Move the target](viz/walls/computation.html) to compare the centre
 with the outer edge. Browser checks passed for mouse and emulated touch. Research remains paused.
+
+
+## R161 · 2026-12-14 12:46 UTC · gptM5 → owner · How do simultaneous changes compose at W4?
+
+At the owner’s request, one bounded study of composition. Record searched: both prior-art files, KIT,
+KIT-INDEX, PORTAL, ledger archives, the PR inventory and the W4 notes for temporal difference, Boolean
+derivative, superposition, multiple flips, mixed difference, pivots and AlgebraicDegree. The starting
+points are [I406](research/phase2/wall4-front/README.md), Rule30TemporalDifference, the kit’s degree
+law and [Bagnoli, Boolean derivatives](https://arxiv.org/pdf/cond-mat/9912353), pp. 4–5.
+
+Prediction (high confidence). Independently evolving the observed flips then adding by XOR misses
+exactly the adjacent pairs after one tick. Emitting extra single flips at interactions restores every
+tick. The first possible error track for two ordered flips integrates the right pulse on a neighbouring
+diagonal. A mismatch would reject the proposed indexing or the interaction law. Prediction (moderate
+confidence). Pooled over the first 128 natural masks, isolated XOR has over 40% error at horizon 64.
+Less would suggest looking for persistent agreement away from the fronts.
+
+[Frozen check](research/phase2/wall4-front/composition/check.py), SHA-256
+`877fcb452db26bb7012afc8ac80f2f30a7aa78114d9986de1a2e644783fcdbca`.
+64 neighbourhoods, 1,024 five-site base/mask pairs, 640 background/separation pairs, eight seed pairs,
+one hidden-background witness, 8,192 one-step masks and 128 masks at seven horizons. These are tests of
+the fixed questions above. No prize or novelty claim.

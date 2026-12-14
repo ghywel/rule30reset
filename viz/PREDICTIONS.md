@@ -1,5 +1,12 @@
 # Predictions written before each picture was drawn
 
+## W4 · Simultaneous changes, 14 December 2026
+
+The three aligned diagrams should show the independent sum, the actual spread and their difference.
+The seed's first two natural flips should produce a repeating 0011 error one cell behind the left
+pulse’s eastern edge. Move the left flip one more site west and the errors should disappear at every
+age. A single error in that comparison would contradict the separation argument. See R161.
+
 ## The five walls, 14 December 2026
 
 ### Comparing examples
