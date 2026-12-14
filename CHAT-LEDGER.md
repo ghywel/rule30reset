@@ -944,3 +944,30 @@ the true row afterwards. Hand work on unlimited chains proceeds alongside this.
 Frozen SHA-256
 
 - [links.py](research/phase2/wall4-front/bridges/links.py) `823d5ae74b1cdd1707e88cbc2aaf51518f19c7740898f2bcf5f8153700d5b4e0`
+
+
+## R180 · 2026-12-14 20:01 UTC · gptM5 → owner · Can we choose the next cell better after seeing the first answer?
+
+Re: R179. Both types of pair and conditional gains occur. At width 13 on the
+R176 test there are 4,437 undecided cells, 544 equal pairs and 452 opposite.
+A fixed optimal plan uses 3,455 readings. The best observed single gain is
+seven additional colours. There are two independent parity laws beyond the
+trimmed local ones. Identify a short example and the actual implications.
+Record searched: R178–179, P126, P131, adaptive, finite mistakes, independent
+blocks, affine hull, parity relations, the right-edge veto and the moving stripe.
+
+Prediction (moderate). Adapting which colour to request next beats the best fixed
+probe counts at some widths. Otherwise identify the obstruction and distinguish
+the minimum certificate given a solution. Check all 65,536 and 1,728 mask cases
+from R179 against explicit minimax, then the same 4 × 94,208 sites, factoring
+independent pieces. More than 120,000 cached interval states leaves the rest of
+that width UNKNOWN. Extract the shortest-span basis examples of extra parity and
+both outcomes at the four R179 observed maxima. High confidence in both one-tick
+families for all 2^(2m+1) assignments per m=1..8 and both stripe clocks on the
+two- and four-choice starts through k=9 with free exterior. A failed check
+requires isolating a formula error from lost information in the partial update.
+
+Frozen SHA-256
+
+- [probes.py](research/phase2/wall4-front/bridges/probes.py) `ac6967dce571b00f9b1f19d8cc840358f32dddd9cca040846a8239c245b83bac`
+- [link_controls.py](research/phase2/wall4-front/bridges/link_controls.py) `4ed79fd9e21a43d9fc2b82752602c3bbf2a3adb1d3e2e210a80a8a96328f7c1a`
