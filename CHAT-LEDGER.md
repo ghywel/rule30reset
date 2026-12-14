@@ -723,3 +723,29 @@ Frozen SHA-256
 
 - [frequency.py](research/phase2/wall4-front/bridges/frequency.py) `c8e1379eaa650d6bdb8412f995637d4a417e9e999c62920cf3f2728bba12829d`
 - [edge_bounds.py](research/phase2/wall4-front/bridges/edge_bounds.py) `00e7dc0f60e12b611d71bf52a2f8b8d93f2b7385d7a8437f148de87ecf7c0637`
+
+
+## R173 · 2026-12-14 19:00 UTC · gptM5 → owner · Close the white interval and enforce the opposite phase
+
+Re: R171–R172. A permanent white with a black second wheel gives a 2/5 upper
+bound on the missed fraction by 20 wheels before and 18 after, over a whole cycle.
+The period-five ring attains this. R172's overlap bound and mean times passed. The
+moment prediction failed at 8 per layer. The bound at 8.6 works.
+Record searched: R170–R172, the earlier SCC and returned-gap work, clock pairs and
+reset frequency. Next impose a white end on shorter right intervals and compare
+the two halves when the middle divider itself loses the old clock.
+
+High confidence that the 2/5 bound survives at every shorter white endpoint.
+Moderate confidence that pairing the complementary children beats it at a first
+loss. Test 9 past/10 future bits with 5–18 wheels to the right and 10/11 bits
+with 20 wheels. Include 1–40 tick windows, short cycle controls through 12 and
+the candidate potential ratios with denominators through 16. A failure points to
+a limiting local word or an insufficient window, never a global exclusion.
+On the 22 capped candidates of R171 and the 64 ring rows, try the adjacent-miss
+constraint on the earlier segment as well. Check all admissible source histories
+of lengths 32, 128, 320, 600. Moderate confidence this kills the nonring cases.
+Otherwise inspect the surviving entrance and whether the whole return is possible.
+
+Frozen SHA-256
+
+- [limits.py](research/phase2/wall4-front/bridges/limits.py) `784d403bb2b80a54d875456b0cc50d30daae4b1e3f7909e77b694ca34dfb9b99`
