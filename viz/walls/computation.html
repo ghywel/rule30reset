@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The cost of one bit · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="computation.js" defer></script>
+</head>
+<body data-wall="5">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 5 of 5 &nbsp; / &nbsp; Problem 3 · Lower bounds on computation</div>
+      <div class="lead">
+        <h1>The cost of one bit</h1>
+        <p>Start with one black cell. You’re given just a number, <i>n</i>. What colour is the centre cell after <i>n</i> ticks? Try cutting away work, then see what any correct machine must read.</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>From a single seed to the target</h3>
+          <div class="legend"><span class="chip" style="--c:#17232c">Black</span><span class="chip" style="--c:#eef1f1">White</span><span class="chip" style="--c:#184bc6">Centre</span><span class="chip" style="--c:#ffcb46">Target</span></div>
+        </div>
+        <canvas id="cone" class="plot" role="img" aria-label="The diamond of cells that could influence a chosen centre cell"></canvas>
+        <figcaption>Time runs down. A change travels at most one column per tick. Follow both slopes up from the gold target. Cells outside those slopes cannot reach it in time. The blue column uses dark blue for black and pale blue for white.</figcaption>
+        <div id="target"></div>
+      </figure>
+      <aside>
+        <div>
+          <span class="label">Which cells should we calculate?</span>
+          <div class="flow" id="method">
+            <button value="all">Whole pyramid</button><button value="crop">Just the diamond</button>
+          </div>
+        </div>
+        <div id="cost" class="readout" aria-live="polite"></div>
+        <div>
+          <span class="label">Cell updates for the same answer</span>
+          <canvas id="comparison" class="plot" role="img" aria-label="Full pyramid and diamond update counts"></canvas>
+        </div>
+        <p class="note">The seed is free. We count one update per new square. Machine steps depend on how an algorithm represents and combines those squares.</p>
+      </aside>
+    </section>
+    <div class="explain">
+      <article>
+        <h3>How much can we skip?</h3>
+        <p>Look down from the seed. Beyond the growing triangle everything stays white. Look up from the target. Every tick back adds one possible parent on each side. The overlap is the diamond. We can omit the rest and still get exactly the same centre bit.</p>
+      </article>
+      <article>
+        <h3>Is that the best possible?</h3>
+        <p>Double the tick and both methods eventually do about four times as many updates. That tells us the cost of these two recipes. To rule out a shortcut, we need a <strong>lower bound</strong>, a cost every correct method must pay.</p>
+      </article>
+    </div>
+    <div class="sub">
+      <h2>Two inputs that look the same</h2>
+      <p>The prize machine gets the tick number in binary on one tape, smallest place first. It starts on the left and can move at most one square per step. Run the reader along these two inputs. When can it first tell which centre bit to return?</p>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>Reading the input tape</h3>
+          <div class="legend"><span class="chip" style="--c:#bedaff">Seen</span><span class="chip" style="--c:#ffcb46">Reader</span><span class="chip" style="--c:#eef1f1">Ahead</span></div>
+        </div>
+        <canvas id="tapes" class="plot" role="img" aria-label="Two binary tick numbers sharing their first digits, with one reader moving along both"></canvas>
+        <figcaption>Each square holds a digit or a blank (□). The first digit is worth 1, then 2, then 4, doubling at each step. The answers above the tapes come from running Rule 30. The reader shows the earliest any machine could see each digit.</figcaption>
+        <div id="reader"></div>
+      </figure>
+      <aside>
+        <div>
+          <div class="pair"><label for="digits">Matching digits, k</label><output for="digits" id="same"></output></div>
+          <input id="digits" type="range" min="2" max="13" value="8">
+        </div>
+        <div class="flow"><button id="last">Jump to first difference</button></div>
+        <div class="readout" id="bound" aria-live="polite"></div>
+        <p class="note">Adding 2ᵏ appends one digit on this tape. For each k shown, the browser finds two such ticks with opposite centre colours.</p>
+      </aside>
+    </section>
+    <section class="end">
+      <h2>The open question</h2>
+      <div>
+        <p>Even if we could force a full scan at every scale, doubling the tick number adds just one binary digit. That reading cost grows like log₂ n. The diamond’s update count grows like n². The two measurements leave a large gap.</p>
+        <p>Formal Problem 3 asks whether we can rule out <strong>every</strong> deterministic one-tape machine that always returns the right centre bit within C × (n + 1) steps for some fixed constant C. The seed stays the same for every input.</p>
+        <p class="note"><a href="../../WALLS.md#w5-lower-bounds-on-computation">Wall 5</a> · <a href="../../research/phase2/gemini/indexed-cost.md">What reading the index buys</a> · <a href="https://github.com/WolframInstitute/Rule30PrizeKit/blob/ea5d70e/lean/Ruliology/CellularAutomata/Rule30Problem3.lean">The machine model</a></p>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

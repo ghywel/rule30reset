@@ -1,5 +1,26 @@
 # Predictions written before each picture was drawn
 
+## The five walls, 14 December 2026
+
+These interactive pages illustrate existing results and examples in [WALLS.md](../WALLS.md).
+Before drawing, the checks I expect each picture to meet are as follows.
+
+- **White tail.** An even cut of the alternating reference first fails at width plus two or four.
+  An earlier arrival of the first omitted black cell than width plus one would contradict locality.
+- **One orbit.** The gap at tick 34,429 should give a black centre 22 ticks later. A white arrival
+  would contradict the recorded mark. The running proportion has no prescribed finite target.
+- **Doubling.** Four inverse pairs should coincide after a closed run of 1, 4 or 7 black cells
+  and one extra input. The period-five control should miss phases 1 and 9 in its first interval,
+  then catch them in the second. A missed phase on the corresponding small power-of-two clocks
+  would conflict with their finite certificates.
+- **Hearing.** The rightmost change advances every tick. A pause on that edge would contradict
+  the update rule. The leftmost change can retreat behind its historical record.
+- **Computation.** Restricting updates to the target's cone should preserve the centre bit. Pairs
+  of indices with the same low digits should sometimes give different answers, forcing a longer read.
+
+The browser computes the pictures from their inputs. Compare the [earlier plates](../research/phase2/inquisition2/walls-drawn.html)
+and [inverse schedule](../research/m29/every-k-chain.md).
+
 ## V1, V2: the stopping time of G (17 November 2026, written before `gen_survival.py` first ran)
 
 Object: σ(Y) = least s with G^s(Y) even, G = F∘F, F(Y) = (Y>>1) xor (Y or (Y<<1)) (kit `Rule30ZeroBoundary.IntegerForm`).

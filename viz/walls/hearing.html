@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hearing from below · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="hearing.js" defer></script>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 of 5 &nbsp; / &nbsp; Information flow</div>
+      <div class="lead">
+        <h1>Hearing from below</h1>
+        <p>Change one cell at the start. Which neighbours will ever notice? Run both versions forward and light up only the places where their colours differ.</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>Where the flip is heard</h3>
+          <div class="legend">
+            <span class="chip" id="layerKey" style="--c:#184bc6">Different</span>
+            <span class="chip" style="--c:#00725d">West record</span>
+            <span class="chip" style="--c:#c23e12">Current extremes</span>
+          </div>
+        </div>
+        <canvas id="damage" class="plot" role="img" aria-label="Progress of one changed cell to the west and east"></canvas>
+        <figcaption>Each row is one tick. The flip is at distance 0. Green follows the furthest west a difference has <b>ever</b> reached. The two orange dots locate the outermost differences <b>now</b>. Tap a row to inspect it.</figcaption>
+        <div id="age"></div>
+      </figure>
+      <aside>
+        <div>
+          <label for="start">Starting row</label>
+          <select id="start">
+            <option value="random">Mixed black and white</option>
+            <option value="white">All white</option>
+            <option value="alternating">Alternating black and white</option>
+            <option value="prize">Two black cells → three</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Show cells</span>
+          <div class="flow" id="layers">
+            <button value="A">Original</button><button value="B">Flipped</button><button value="D">Differences</button>
+          </div>
+        </div>
+        <div class="readout" id="reach" aria-live="polite"></div>
+        <div class="flow"><button id="sample">Another mixed row</button></div>
+      </aside>
+    </section>
+    <div class="explain">
+      <article>
+        <h3>Why does the right edge run straight?</h3>
+        <p>The next cell to the east sees the change in its left parent alone. Switching that parent always switches the child. To travel west the change has to pass through the right parent instead. A black middle parent blocks it. Try the combinations in the Rule guide.</p>
+      </article>
+      <article>
+        <h3>One flip reveals the centre’s changes</h3>
+        <p>Choose “Two black cells → three”. The first row has black cells at sites 0 and 1. We add one at −1. At site 0 these two runs differ exactly when the ordinary single seed’s centre changes from this tick to the next. A gap in the differences means the centre held its colour.</p>
+      </article>
+    </div>
+    <div class="sub">
+      <h2>How much can two neighbours hear?</h2>
+      <p>Now hold two columns fixed. Read them from the start for <i>n</i> rows and write down the pairs of colours in order. Try every possible starting row within reach. How much more can we learn from those pairs than from one column alone?</p>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>Information in the readings</h3>
+          <div class="legend">
+            <span class="chip" style="--c:#184bc6">All possible records</span>
+            <span class="chip" style="--c:#00725d">Fair starts</span>
+            <span class="chip" style="--c:#17232c">One column</span>
+          </div>
+        </div>
+        <canvas id="information" class="plot" role="img" aria-label="Possible and average information from two adjacent columns compared with one bit per reading"></canvas>
+        <figcaption>One bit distinguishes two choices. Blue measures how many bits it takes to distinguish all possible records, using log₂ of the count. Green measures average information (Shannon entropy) when every starting cell is a fair coin toss. Common records then count more.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <div class="pair"><label for="length">Rows read, n</label><output for="length" id="size"></output></div>
+          <input type="range" min="1" max="9" id="length" value="7">
+        </div>
+        <div class="readout" id="records" aria-live="polite"></div>
+        <p class="note">Only 2n starting cells can reach the two columns in time. The browser tries all their black and white fillings, including the first reading at tick 0.</p>
+      </aside>
+    </section>
+    <section class="end">
+      <h2>The open question</h2>
+      <div>
+        <p>For fair starts, does the average westward record grow at least proportionally to time? This is linked to whether two neighbours keep giving more than one bit per tick on average in the long run. For the blue curve, the question is whether the count keeps beating 2ⁿ by an exponentially growing factor. A short stretch above the black line settles neither limit.</p>
+        <p class="note"><a href="../../WALLS.md#w4-hearing-from-below">Wall 4</a> · <a href="../../research/phase2/wall4-front/README.md">The special flip</a> · <a href="../../research/phase2/pair-rate/intel/README.md">Information and reach</a></p>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

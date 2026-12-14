@@ -11,6 +11,11 @@ for a prize problem?* A pull names its wall, the first statement past the wall t
 would prove. Each wall's missing statement is believed true: a pull aims at it or at a step of it, never at a
 counterexample (the owner, 28 November; [METHOD §3](METHOD.md#3-the-instinct-method)).
 
+**Explore the walls in a browser.** Open [The white tail](viz/walls/index.html) in a local checkout.
+The five linked pages run offline. Start with the Rule guide to try the eight parent combinations.
+The other pages are [One orbit](viz/walls/one-orbit.html), [The doubling step](viz/walls/doubling.html),
+[Hearing from below](viz/walls/hearing.html) and [Lower bounds on computation](viz/walls/computation.html).
+
 | | Wall | The missing statement, in one line | What it stops |
 |---|---|---|---|
 | **W1** | The white tail | A finite row's own white cells must end a periodic centre, and an all-budget mortality proof beyond its support is missing. | Problem 1: period two, and every period by the same reduction |

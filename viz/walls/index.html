@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The white tail · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body data-wall="1">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 1 of 5 &nbsp; / &nbsp; Problem 1 · Alternation</div>
+      <div class="lead">
+        <h1>The white tail</h1>
+        <p>Could the centre alternate black and white forever? Its left neighbour would have to pass a test every other tick. Watch what happens when a stripe that passes forever is cut short.</p>
+      </div>
+    </div>
+    <section class="study" aria-label="Cut and uncut stripes">
+      <figure>
+        <div class="figuretop">
+          <h3>Two starts, the same white wall</h3>
+          <div class="legend"><span class="chip" style="--c:#17232c">Black</span><span class="chip" style="--c:#eef1f1">White</span><span class="chip" style="--c:#ffcb46">First difference</span><span class="chip" style="--c:#bedaff">Wall</span></div>
+        </div>
+        <canvas id="stripes" class="plot" role="img" aria-label="Time runs down two strips. The rightmost blue column is fixed white. A yellow diagonal tracks the first difference caused by cutting the stripe."></canvas>
+        <figcaption>Read down one tick at a time. The blue wall stays white. Its left neighbour must be black on <b>even ticks</b>. A tick mark means it passed. A cross is the first failure. Gold follows the first difference from the red cut.</figcaption>
+        <div id="time"></div>
+      </figure>
+      <aside>
+        <div>
+          <div class="pair"><label for="width">Cells kept beside the wall</label><output id="kept"></output></div>
+          <input type="range" id="width" min="2" max="32" step="2" value="14">
+          <p class="note">The left example continues forever. In the right example, every starting cell beyond this cut is white.</p>
+        </div>
+        <div class="readout" id="finding" aria-live="polite"></div>
+        <div class="flow"><button id="first">First difference at wall</button><button id="failure">First failure</button></div>
+        <p><b>Try 12 and 14 cells.</b> An odd tick can carry a difference that the next even check misses.</p>
+      </aside>
+    </section>
+    <div class="explain">
+      <div><h3>Why a white wall?</h3><p>Suppose the centre alternates black, white, black, white forever. Whenever it is black, its left neighbour must be black to turn the centre white next. Then the centre’s own colour has no effect on that neighbour’s update. At other ticks the centre is white already. So the left side evolves exactly as if the centre were held white.</p></div>
+      <div><h3>Where the tail begins</h3><p>Depth 1 touches the wall. A change at depth <i>d</i> first reaches depth 1 after <i>d</i> − 1 ticks. In a finite start, distant cells are all white. Once their influence arrives there are no more freely chosen starting cells to help pass a check.</p></div>
+    </div>
+    <div class="sub"><h2>Can you keep it alive?</h2><p>Flip any of the twelve starting cells. The wall is on the right. Every cell farther left starts white. The checks below run in time order until the first failure.</p></div>
+    <section class="study">
+      <figure>
+        <div class="inline">
+          <div class="pair note"><span>Depth 12</span><span>Depth 1 · next to the wall</span></div>
+          <div id="editor" class="editor" role="group" aria-label="Starting row, black is 1"></div>
+          <h3>Even tick → check</h3>
+          <div class="checks" id="checks"></div>
+        </div>
+      </figure>
+      <aside>
+        <div class="flow"><button id="long">Long survivor</button><button id="stripe">Short stripe</button><button id="clear">All white</button></div>
+        <div class="readout" id="answer" aria-live="polite"></div>
+      </aside>
+    </section>
+    <section class="end"><h2>The open question</h2><div><p>Must <strong>every finite starting row</strong> eventually fail an even check? This is called Q01. A proof would rule out eventual alternation at the centre. The infinite stripe passes forever, so the proof has to use the fact that the black cells end.</p>
+      <p class="note"><a href="../../WALLS.md#w1-the-white-tail">Wall 1</a> · <a href="../../research/phase2/borrowed/wall-cutoffs.md">Exact stripe cutoffs</a> · <a href="https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean">The white-wall reduction</a></p></div></section>
+  </main>
+  <footer></footer>
+</body>
+</html>

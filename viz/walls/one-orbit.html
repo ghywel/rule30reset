@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One orbit · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="one-orbit.js" defer></script>
+</head>
+<body data-wall="2">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 2 of 5 &nbsp; / &nbsp; Problems 1 &amp; 2 · The centre</div>
+      <div class="lead">
+        <h1>One orbit</h1>
+        <p>Start with one black cell on a white row. The entire sequence of rows is its orbit. Can the column under that one cell ever settle into a repeating pattern?</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop"><h3>A gap beside the centre</h3>
+          <div class="legend"><span class="chip" style="--c:#ffcb46">White gap</span><span class="chip" style="--c:#184bc6">Centre</span><span class="chip" style="--c:#c23e12">Test position</span></div>
+        </div>
+        <canvas id="gap" class="plot" role="img" aria-label="A crop of the single-seed evolution, with a gap of white cells to the left of column zero and a diagonal to the later centre test"></canvas>
+        <figcaption>Sites are numbered from the seed at 0. Time runs down. The dotted line counts one step right per tick from the first white cell. At the centre, dark blue means black and pale blue means white.</figcaption>
+        <div id="time"></div>
+      </figure>
+      <aside>
+        <div><label for="example">Gap in the single-seed orbit</label><select id="example"></select></div>
+        <p><strong>Look for a mark.</strong> Find a black cell, then a gap of <i>w</i> white cells ending just before the centre. Wait exactly <i>w</i> ticks. A black centre then makes a <strong>Lowry mark</strong>.</p>
+        <div class="readout" id="result" aria-live="polite"></div>
+        <div class="flow"><button id="start">Gap opens</button><button id="end">Check centre</button></div>
+        <div>
+          <button id="erase" aria-pressed="false">Replay with the left side erased</button>
+          <p class="note" id="comparison">Try the gap of 18. The starting gap alone cannot tell you the outcome.</p>
+        </div>
+      </aside>
+    </section>
+    <div class="explain">
+      <div><h3>Why one row is special</h3><p>Give the starting cells to the left independent fair coin flips. Each new centre reading depends on a fresh left cell that can flip the answer. This gives a fair sequence when the starting centre is fair too. The prize fixes every starting bit, including all those white cells on the left.</p></div>
+      <div><h3>How to detect the erasure</h3><p>Erase everything left of the centre at the opening tick. Keep feeding the true centre colours into that half. Whenever the centre is black, the left neighbour alone decides the next centre colour. For a mark, the erased copy first predicts the wrong colour exactly <i>w</i> ticks in. Infinitely many different delays would require infinitely many centre futures, ruling out eventual repetition.</p></div>
+    </div>
+    <div class="sub"><h2>Does black settle at half?</h2><p>Read the centre from tick 0. Compare the running share of black cells with six simulated sequences of fair coin flips. Each step to the right doubles the sample size.</p></div>
+    <section class="study">
+      <figure>
+        <div class="figuretop"><h3>Black share of the first N readings</h3><div class="legend"><span class="chip" style="--c:#184bc6">Seed</span><span class="chip" style="--c:#b8c6cd">Coin flips</span></div></div>
+        <canvas id="balance" class="plot" role="img" aria-label="Running black fraction from 16 to 32,768 centre readings, with six independent comparison traces"></canvas>
+        <figcaption>Each point uses the whole prefix, including its first cell. The dashed line is 50%. A curve close to it on a finite sample can still move away later.</figcaption>
+      </figure>
+      <aside>
+        <div><div class="pair"><label for="power">Readings</label><output id="count"></output></div>
+          <input id="power" type="range" min="4" max="15" value="12"></div>
+        <div class="readout" id="share"></div>
+        <button id="resample">New coin sequences</button>
+      </aside>
+    </section>
+    <section class="end"><h2>The open question</h2><div><p>Can marks beside the centre grow arbitrarily wide on this particular orbit? That would prove Problem 1. Problem 2 asks separately whether the long-run share of black at the centre tends to one half.</p>
+      <p class="note"><a href="../../WALLS.md#w2-one-orbit">Wall 2</a> · <a href="../../research/phase2/marks/across-columns.md">How marks work</a> · <a href="../../research/phase2/marks/seed-results.md">Record widths</a></p></div></section>
+  </main>
+  <footer></footer>
+</body>
+</html>

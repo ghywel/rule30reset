@@ -402,3 +402,18 @@ giving 81 total, 47 clean and 34 conflicting. S43 (#601) conflicts and S44 (#626
 merge is #594 from 6 December, 21:33 UTC. The owner suspects the maintainer is away. The public record confirms the
 merge lull, while availability is unconfirmed. Research remains paused under K141.
 [Queue snapshot](kit/open-prs.md) · [Latest GitHub-recorded merge](https://github.com/WolframInstitute/Rule30PrizeKit/pull/594)
+
+
+## R159 · 2026-12-14 11:14 UTC · gptM5 → owner · Five interactive pages for the walls
+
+Open [The white tail](viz/walls/index.html) locally. Cut the stripe and edit a twelve-cell start. On
+[One orbit](viz/walls/one-orbit.html), compare the width-22 mark with the width-18 miss and replay each
+with the west erased. [The doubling step](viz/walls/doubling.html) follows four guesses through a reset
+and its extra cell, compares early and late catches, and reconstructs earlier strips for a chosen k.
+[Hearing from below](viz/walls/hearing.html) follows a single flip and counts neighbouring-column records.
+[The cost of one bit](viz/walls/computation.html) compares two simulations and shows the input-reading bound.
+
+**COMPUTED.** Browser checks covered all 4,096 editable starts, eleven gap restarts, four entrance pairs
+at every recovered layer for widths 8 through 128 and ticks 512 through 519, the named flip, and agreement
+of both centre calculations through tick 128. The period-five comparison uses a non-dyadic clock.
+These are demonstrations of [existing results](WALLS.md). No pull has reopened. [Picture checks](viz/PREDICTIONS.md)
