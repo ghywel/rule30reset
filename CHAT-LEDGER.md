@@ -663,3 +663,35 @@ Frozen SHA-256
 
 - [backwards.py](research/phase2/wall4-front/bridges/backwards.py) `74c87a267b7fb5bdc1d57f45a8859c82976f7840346fccc4b9363750b3cca82f`
 - [fibres.py](research/phase2/wall4-front/bridges/fibres.py) `b3e29435b63954530ff6d2ac4b1d841e7ad624fd7c63c13ca17c397aba1d7164`
+
+
+## R171 · 2026-12-14 18:53 UTC · gptM5 → owner · Which paired misses admit any earlier rows?
+
+Re: R170. The first boundary check failed on four source ones, giving 011000000
+from right to left. There is no black cell on the far side of that last white gap.
+Require the two-black guards for the check. Keep the original search condition for
+prefixes of complete gaps beginning 0011 on the left. It left only 19 histories at 256
+bits, many with long black runs or copies of the five-tick ring. The single tick path
+passed 20,000 nodes at 25 bits.
+Record searched: R170 plus R44's ring and gap graph, the I321 causal windows, the
+three-phase theorem, R169's quotient and the right-moving pair language.
+
+Prediction. High confidence the corrected guards and forward test pass. Moderate
+confidence that requiring real predecessors eliminates the long runs or leaves
+only ring copies among adjacent misses. If other shapes persist, identify where the
+two directions are independent. Test all whole missed gaps with a rising first
+child, widths 5–513, and standalone black prefixes at the 20 listed lengths 4–128.
+Cap 2,000 states or 256 levels per target. Hitting a cap proves no exclusion.
+
+For the joint scan, high confidence that the moving diagonal gives the exact minimal
+edge language and strictly reduces the count from k=2, and that just trying zero
+completions loses information. A failure would indicate missing entrance data or a
+shorter distinguishing quotient. Check both fresh bits at every physical window through
+k=9, compare the two automata by partition refinement through k=12, and the diagonal
+alone through k=16.
+
+Frozen SHA-256
+
+- [backwards.py](research/phase2/wall4-front/bridges/backwards.py) `b7728108ac8e2ec66208e21ca4629bfeded23a855f7844cbe662a2e2b0a1f17e`
+- [cones.py](research/phase2/wall4-front/bridges/cones.py) `fdc3d300cd3913363d5aae25cbead352050aab4f2e8839070a9f96a5dd42b611`
+- [edge.py](research/phase2/wall4-front/bridges/edge.py) `1532a76ddae768271feca3f65be158565cc7905665c666447372da080aaf053c`

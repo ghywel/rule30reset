@@ -53,8 +53,12 @@ def check():
             forward_check(x,n)
             row = readout(x,n)
             if x&1 and valid(row, True):
-                # The boundary can hide a fault among the last two letters.
-                assert paired_grammar(row[:-2]) if n>=2 else True, (x,n,row)
+                # Check only gaps that are bounded on both sides. The western
+                # boundary can truncate a white gap or its last black run.
+                for match in re.finditer('11(0+)(?=11)', row):
+                    assert len(match[1])==2, (x,n,row)
+                if row.endswith('11'):
+                    assert paired_grammar(row), (x,n,row)
             if valid(row,False):
                 for r in range(1,n):
                     if ((x ^ (x>>r)) & 1):
