@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does parity forget? · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="parity.js" defer></script>
+  <style>
+    .ticks,.rowBits { display:grid; gap:4px; align-items:center; font:600 .9rem var(--mono); }
+    .ticks { grid-template-columns:1.7em repeat(11,minmax(0,1fr)); }
+    .rowBits { grid-template-columns:1.7em repeat(6,1fr) 3.7em; max-width:390px; }
+    .cell { display:grid; place-items:center; border:1px solid #a9b5bf; border-radius:4px; height:36px; }
+    .black { background:var(--ink); color:white; border-color:var(--ink); }
+    .failed { background:#fff1ea; color:var(--orange); border:2px solid var(--orange); }
+    .dim { opacity:.34; }
+    .ticks small { text-align:center; font-weight:400; color:var(--muted); }
+    .ticks small.even { color:var(--blue); font-weight:700; }
+    .settings { display:grid; grid-template-columns:auto repeat(3,1fr); gap:6px; align-items:center; }
+    .settings button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); }
+    .settings small { text-align:center; }
+    #clocks { display:grid; grid-template-columns:1.6em repeat(8,minmax(0,1fr)); gap:8px 6px; align-items:center; }
+    #clocks button { display:grid; padding:4px; gap:4px; min-width:0; }
+    #clocks small { font:600 .83rem var(--mono); }
+    #clocks span { border-radius:3px; font:600 .81rem var(--mono); padding:8px 0; background:#eef1f1; color:var(--ink); }
+    #clocks .odd { background:#234ea1; color:white; }
+    #clocks [aria-pressed=true] { outline:2px solid var(--blue); background:#e8efff; color:var(--blue); }
+    #clocks b { text-align:center; font:600 .9rem/36px var(--mono); }
+    #length { width:100%; padding:9px; border:1px solid #aebbc3; border-radius:6px; margin:6px 0; font:1rem var(--mono); }
+    #answer { overflow-wrap:anywhere; }
+    .diagonal { display:grid; grid-template-columns:1.3em repeat(var(--size),1fr) 3.8em; gap:4px; align-items:center; font:600 .85rem var(--mono); margin-top:9px; }
+    .diagonal .cell { height:29px; }
+    .diagonal .used { outline:2px solid var(--blue); background:#ddebff; }
+    .diagonal .black.used { background:#234ea1; }
+    .count { color:var(--blue); font-weight:700; }
+    @media(max-width:620px) {
+      #clocks { grid-template-columns:1.5em repeat(4,minmax(0,1fr)); }
+      .ticks,.rowBits { gap:2px; font-size:.81rem; }
+      .cell { height:29px; }
+    }
+  </style>
+</head>
+<body data-wall="1">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Walls 1 &amp; 4 &nbsp; / &nbsp; The white tail</div>
+      <div class="lead">
+        <h1>What does parity forget?</h1>
+        <p>We can tell whether an odd or even number of wider rows will pass a test, even with a million new choices. Can that tell us how long <strong>one particular row</strong> will survive?</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <h3>1 &nbsp; Start with six cells and a fixed white wall on the right</h3>
+        <div class="rowBits" id="startsHere"></div>
+        <figcaption>Each row continues in white to the left. Black is 1, white is 0. The cell touching the wall must be <b>black on every even tick</b>. Its odd ticks are free.</figcaption>
+        <h3>Watch that cell from left to right</h3>
+        <div class="ticks" id="runs"></div>
+        <figcaption>Blue tick numbers mark the tests. Orange marks the first failure. The first six readings at ticks 0 to 5 determine the six starting cells. Tick 6 is the first test that can feel the white tail.</figcaption>
+        <div class="inspector" id="lifetimes" aria-live="polite"></div>
+      </figure>
+      <aside>
+        <div>
+          <h3>Change the early history</h3>
+          <p class="note">Choose each odd reading. We work backwards to find the unique six cells that give it and the required black readings at ticks 0, 2 and 4.</p>
+        </div>
+        <div class="settings" id="settings" role="group" aria-label="Odd tick colours"></div>
+        <button id="restore">Restore the matching parities</button>
+        <p class="note">Try changing tick 5. Both the starting row and its future tests can change.</p>
+      </aside>
+    </section>
+    <div class="sub">
+      <h2>2 &nbsp; Give the row more room</h2>
+      <p>Keep those first six readings. For each extra odd tick, try both colours and keep the intervening even tick black. Each choice adds two starting cells on the left. Fill the rest with white again. Count how many of these <b>wider rows</b> pass their own first test beyond the new width.</p>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>How many pass? Keep only odd or even</h3>
+          <div class="legend"><span class="chip" style="--c:#234ea1">Odd</span><span class="chip" style="--c:#eef1f1">Even, including zero</span></div>
+        </div>
+        <div class="flow" id="variant" role="group" aria-label="Starting history">
+          <button value="base">Keep ticks 0–5</button>
+          <button value="child">Also fix tick 6 black and tick 7 white</button>
+        </div>
+        <div id="clocks" role="group" aria-label="Extra odd readings and parities for rows A and B"></div>
+        <figcaption id="clockGuide"></figcaption>
+        <div class="inspector" id="comparison"></div>
+        <details open>
+          <summary>See the diagonal used for this shortcut</summary>
+          <p class="note">Imagine we could add one more cell to make the first test pass. Begin at that required cell and move one place towards the wall each tick, ending on the wall. Count just the <b>white cells outlined in blue</b>. Their total has the same parity as the number of passing rows.</p>
+          <div id="rays"></div>
+          <p class="note">Number these positions from zero. The blue outlines select positions sharing no 1 bits in binary with the number of extra readings minus one.</p>
+        </details>
+      </figure>
+      <aside>
+        <div>
+          <label for="length">Extra free odd readings</label>
+          <input id="length" inputmode="numeric" value="1" maxlength="40" autocomplete="off">
+          <div class="flow"><button id="one">One choice</button><button id="million">One million</button></div>
+        </div>
+        <div class="readout" id="answer" aria-live="polite"></div>
+      </aside>
+    </section>
+    <div class="explain">
+      <article><h3>Why can we jump?</h3><p>Pair the rows that differ only in their final free reading. Two passes cancel when we count in pairs. Repeat for each earlier choice. What remains can be read from one diagonal of the starting history. Its length sets how often the odd and even answers repeat.</p></article>
+      <article><h3>Why add a white reading?</h3><p>It gives a second repeating pattern. Together the two patterns determine both ways of extending the history. Fixing tick 7 white is an experiment on eight starting cells. The original six cells with a white tail already have their own tick 7 colour.</p></article>
+    </div>
+    <section class="end">
+      <h2>3 &nbsp; Return to the white tail</h2>
+      <div>
+        <p id="choice"></p>
+        <p>Following the required choice lets us check one more pair of cells at a time. Whether every finite row eventually fails remains open.</p>
+        <p class="note"><a href="index.html">Try other white tails</a> · <a href="doubling.html#paired">A correction that predicts a reset</a> · <a href="../../research/phase2/wall4-front/bridges/README.md">Derivation and tests</a></p>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

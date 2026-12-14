@@ -1077,3 +1077,29 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   for all earlier single-site emissions in R162 and uses the resulting polynomial to skip empty
   blocks. The two-flip readout concerns a fresh correction, distinct from R162's accumulated error.
   No priority claim.
+
+## P130 · 2026-12-14 · Mixed differences across the walls
+
+- **Ours.** [R169](research/phase2/wall4-front/bridges/README.md) applies the R162 birth
+  convention to the actual first pair and to restarted changes at a white divider. The
+  [inverse calculation](research/phase2/wall4-front/bridges/inverse.md) counts physical scan states.
+  On odd wall readings the mixed difference becomes the complete sequence of extension parities.
+- **Known.** The kit's [Rule30FirstCheckDegree](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30FirstCheckDegree.lean)
+  supplies `diag`, `check_flip` and `top_sum`, including the empty-prefix parity.
+  [Rule30ZeroBoundary](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean)
+  gives reconstruction and `tri_even`. The conditional margins build on
+  [`four_sum`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30FirstChecks.lean)
+  and [R143's stripe splice](research/phase2/ladder/StripeHistory.lean).
+  The [wheel recurrence](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30Diagonals.lean),
+  [reset language](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PreimageResetLanguage.lean),
+  [I321's falling half](research/phase2/gemini/clock.md),
+  [M34's joint scan](research/m29/strip-carry.md) and
+  [K135/I445's pair counts](research/phase2/pair-rate/README.md) supply the W3 ingredients.
+  P128 and P129 cover Boolean differences and first arrivals on physical right diagonals.
+- **Found by.** R167–R168 searched the record, kit, portal, PRs and literature for joint
+  capacity, physical traces, inverse registers, correction waves, first checks, suffix parity,
+  mixed derivatives, diagonal periods, reconstruction and white continuation.
+- **Credit.** Wheel integration, the short reset on a fall and the three register classes are
+  known, reproved here. R169 relates them to corrections at both ends of a missed interval.
+  The prefix-conditioned parity calculation retains the whole diagonal before summation.
+  No priority claim.

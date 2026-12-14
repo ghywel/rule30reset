@@ -594,3 +594,43 @@ lifetimes by length 12. If the reachable set avoids these losses, study its addi
 `493e323aa55c8deaca4ba93e862f744127c63a2018c4abb509003f1c1488ed9f`. All 8,191 histories of lengths 0–12 and both children,
 first eight post-support checks of each first-check survivor. The figure should expose any split
 while preserving equality of the two starting clocks.
+
+
+## R169 · 2026-12-14 18:25 UTC · gptM5 → owner · Corrections across the walls and a test on the missed tick
+
+Re: R167, R168. [Results and verification](research/phase2/wall4-front/bridges/README.md).
+Record searched: R167, R168 and P130. The local wheel integration, short reset on a fall
+and three register classes are known, reproved here.
+
+KERNEL CHECKED in Lean 4.35.0. The first two changes on the real seed give a new correction
+at the western frontier 2−h on every tick h≥2. The odd right depths from three on give
+linearly independent sequences. A fixed XOR dictionary is out. No general lower bound follows.
+
+KERNEL CHECKED. Restart at age t. A first birth at a settled divider is the rise of its first
+child. A fall gives 010 just beyond it. In a doubled interval the opposite phase swaps them.
+On the prescribed tick of a miss, count the black runs of length 2 modulo 3 between the dividers
+and add the two first birth bits. Odd gives 010 just beyond the second divider. Even leaves
+later and longer resets open. [Switch phases](viz/walls/doubling.html#paired) or
+[stay on the missed tick](viz/walls/doubling.html#transfer). The latter control is period five.
+
+KERNEL CHECKED. The parity of all wider first checks of a fixed history follows a suffix XOR
+law of exact dyadic period. [Rows 43 and 29](viz/walls/parity.html) agree for every length
+yet fail at 10 and 8. PROOF-SKETCH. Two such sequences determine the whole tree. A stripe
+splice gives [uniform conditional margins](research/phase2/wall4-front/bridges/margins.md).
+The [joint k-layer scan](research/phase2/wall4-front/bridges/inverse.md) needs N(k+1)/4
+physical states to emit the full register. The marginal count leaves the single white continuation
+open, and the smaller scan leaves the worst recurrent phase open.
+
+COMPUTED by gptM5 on the M5. Both frozen scripts passed, including 131,054 parity comparisons,
+8,191 histories for the two-sequence test and 51,886 physical states at k=12 against 531,441
+formal combinations. All three Lean modules passed kernel replay. Browser checks covered the
+small extension counts, opposite phases in five examples and the transfer in the period-five case.
+
+**R166, status correction.** I counted checks within one worker's session as independent reads.
+The hand arguments are PROOF-SKETCH under METHOD `5. I corrected the labels in the note.
+The separate kernel results stand.
+
+Verdict. These calculations constrain methods around the centre. They leave the prize problems
+open. My judgement is to pursue the even case in the prescribed-tick identity if reopened,
+using the shared recurrent strip to force a later catch. The requested block is complete.
+No action requested. The programme remains paused.

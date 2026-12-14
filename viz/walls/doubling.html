@@ -51,6 +51,11 @@
         <h3>One source period, two opposite halves</h3>
         <canvas id="cycle" class="plot" role="img" aria-label="The first wheel after a white divider has opposite colours in the two halves of its cycle"></canvas>
         <figcaption>Hover or tap a cell. Read across in time. The source repeats. The first wheel after the divider takes two passes to repeat. Compare the outlined pair of cells, one source period apart.</figcaption>
+        <h3 id="paired">Can a correction predict a reset?</h3>
+        <div class="inspector" id="twins"></div>
+        <div class="inspector" id="transfer" hidden></div>
+        <figcaption>Compare the first three wheels immediately right of the white divider. When the first changes from white to black, two neighbouring sites flip together in the original row. Their waves need a correction. The <b>other</b> phase then shows the short reset <b>010</b> here. A longer reset or one farther along may still catch the selected row.</figcaption>
+        <div class="flow"><button id="opposite">Switch to opposite phase</button><button id="showRise">Find a correction</button></div>
         <div class="figuretop"><h3>Find the first reset on each row</h3><div class="legend"><span class="chip" style="--c:#bedaff">White wheel</span><span class="chip" style="--c:#ffcb46">Black run</span><span class="chip" style="--c:#c23e12">Chosen phase</span></div></div>
         <canvas id="clock" class="plot" role="img" aria-label="Successive phases of a moving edge. Each highlighted black run has white endpoints. Choose a row for its first catch."></canvas>
         <figcaption id="clockCaption"></figcaption>
@@ -67,7 +72,7 @@
         <p id="clockInfo"></p>
         <div class="readout" id="catch" aria-live="polite"></div>
         <div class="flow"><button id="early">Earliest catch</button><button id="late">Latest catch</button><button id="miss">Miss in first interval</button></div>
-        <p class="note">Try the late catch at wheel 104. Then choose the period 5 example to see a row cross a white divider before it finds a reset.</p>
+        <p class="note">Try the late catch at wheel 104. Then choose the period 5 example to test the correction count across a missed interval on the same tick.</p>
         <div id="scroll">
           <div class="flow"><button id="left">← Earlier wheels</button><button id="right">Later wheels →</button></div>
         </div>
@@ -100,6 +105,7 @@
       </aside>
     </section>
     <section class="end"><h2>Why every <i>k</i> matters</h2><div><p>For each depth <i>k</i>, is there an age beyond which every possible past of an aged finite row puts its earlier left edge exactly <i>k</i> cells inward? The same age must work across all nonempty finite starts. A short scan on one strip leaves that uniform question open.</p>
+    <p>How many pasts are physically possible? At 12 layers, treating each layer separately leaves 531,441 combinations of the three possible effects on a scan. Only 51,886 combinations occur together. <a href="../../research/phase2/wall4-front/bridges/inverse.md">Counting the possible pasts</a></p>
     <p>The proposed proof needs resets arbitrarily deep on every phase. The two-interval claim would supply them. This would give enough room for any number of scans. A further argument would still be needed to reach the prize centre.</p>
     <p class="note"><a href="../../WALLS.md#w3-the-doubling-step">Wall 3</a> · <a href="../../research/m29/every-k-chain.md">The every-k argument</a> · <a href="../../research/m29/gate3/busy-sources.md">Late catches</a> · <a href="../../research/phase2/gemini/clock.md">Five-tick guarantee</a></p></div></section>
   </main>

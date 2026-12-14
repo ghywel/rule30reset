@@ -275,6 +275,37 @@ function drawClock(canvas,w) {
 }
 let manualPan=false,pan=0,panJump;
 const paintClock=watch('clock',drawClock);
+// Pair the two halves within the same doubled cycle, including the period-five control.
+function oppositePhase(t) {
+  return t%(2*data.p)<data.p ? t+data.p : t-data.p;
+}
+function comparePhases(t) {
+  const {rows,period,origin,word,p}=data;
+  const other=oppositePhase(t);
+  const describe=i=>{
+    const before=rows[(i+period-1)%period][1];
+    const group=rows[i].slice(1,4).join('');
+    const rise=!before && rows[i][1];
+    return `Phase ${i} · ${before}→${group[0]}${rise?' <b>correction</b>':''} · ${group==='010'?'<b>010 reset</b>':group}`;
+  };
+  const active=word[(t+p-1)%p]==='1';
+  $('twins').innerHTML=`<b>Wheels ${origin+1}–${origin+3}</b><br>${describe(t)}<br>${describe(other)}<br>`+
+    (active?'The source was black one tick ago. Exactly one of these phases gets 010 here.':
+      'The source was white one tick ago. Neither phase gets 010 here.');
+  // The two-interval control also has misses. Stay on this very phase.
+  const {control,hits,end}=data;
+  $('transfer').hidden=!control || hits[t][1]<=end;
+  if($('transfer').hidden) return;
+  const before=rows[(t+period-1)%period];
+  const rise=j=>Number(!before[j] && rows[t][j]);
+  const runs=rows[t].slice(0,end+1).join('').split('0').map(s=>s.length).filter(n=>n%3===2);
+  const total=rise(1)+runs.length+rise(end+1);
+  $('transfer').innerHTML=`<b>Stay on phase ${t}. The first interval missed.</b><br>
+    Corrections just after the two dividers · ${rise(1)} and ${rise(end+1)}<br>
+    Runs of length 2, 5, 8, … in the missed interval · ${runs.length}<br>
+    Total ${total} is ${total%2?'odd, predicting 010':'even, excluding 010'} at wheels ${end+1}–${end+3}.
+    The row reads <b>${rows[t].slice(end+1,end+4).join('')}</b>. This tests just those three cells.`;
+}
 const setPhase=player('phases','Phase',t=>{
   phase=t;
   const {hits,origin,first,control,p,end}=data;
@@ -283,6 +314,7 @@ const setPhase=player('phases','Phase',t=>{
   paintDelays();
   paintCycle();
   paintClock();
+  comparePhases(t);
   const explain=control && b>end ?
     `The first stretch ends at wheel 23 without a reset on phase ${t%10}. The same tick is caught ${b-end} wheels into the next stretch.` :
     `On this tick the first reset spans wheels ${a+origin}–${b+origin}. It contains ${b-a-1} black ${b-a===2?'cell':'cells'}.`;
@@ -295,7 +327,22 @@ $('right').onclick=()=>{manualPan=true; pan+=panJump; paintClock();};
 $('early').onclick=()=>setPhase(data.hits.reduce((best,h,t)=>h[1]<data.hits[best][1]?t:best,0));
 $('source').onchange=loadExcursion;
 $('late').onclick=()=>setPhase(data.latest);
-$('miss').onclick=()=>setPhase(phase===1?9:1);
+$('miss').onclick=()=>{
+  const {hits,end,period}=data;
+  for(let j=1;j<=period;j++){
+    const i=(phase+j)%period;
+    if(hits[i][1]>end) return setPhase(i);
+  }
+};
+$('opposite').onclick=()=>setPhase(oppositePhase(phase));
+$('showRise').onclick=()=>{
+  const {period,rows}=data;
+  for(let j=1;j<=period;j++){
+    const i=(phase+j)%period;
+    if(!rows[(i+period-1)%period][1] && rows[i][1]) return setPhase(i);
+  }
+};
+if(location.hash==='#transfer') $('source').value='miss';
 loadExcursion();
 
 // The first 128 wheels are autonomous. Use actual earlier phases of the seed.

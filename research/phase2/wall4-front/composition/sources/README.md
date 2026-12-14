@@ -68,7 +68,7 @@ distinguishing case.
 
 ## Exact calculation by depth
 
-**PROVED by hand, independently read.** Let $X_j(t)$ be the unedited physical bit at depth $j$
+**PROOF-SKETCH, checked within this session.** Let $X_j(t)$ be the unedited physical bit at depth $j$
 and set negative depths to zero. In moving coordinates the rule becomes
 
 $$X_j(t+1)=X_j(t)\oplus (X_{j-1}(t)\lor X_{j-2}(t)).$$
@@ -137,7 +137,7 @@ $\log_2 P+1$ blocks suffice for period $P$, including a wrap to the next period.
 
 ### A bound before calculating the formula
 
-**PROVED by hand with kernel-checked summation step.** Let $L(n)=\lceil n/2\rceil+
+**PROOF-SKETCH with kernel-checked summation step.** Let $L(n)=\lceil n/2\rceil+
 Q_0(\lfloor n/2\rfloor)$ be the kit's [prefix bound](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30RecordCharge.lean#L226).
 For $j\ge 2$ put $P_j=2^{L(j-1)}$ and set $P_0=P_1=1$. Then
 
@@ -161,7 +161,7 @@ The period budget is $2^{j/2+O(\log^* j)}$, with no transient. The bound can be 
 
 ## Why a linear rule is possible, and what it costs
 
-**PROVED by hand, independently read.** On a prefix of $j$ positions retain a measurement
+**PROOF-SKETCH, checked within this session.** On a prefix of $j$ positions retain a measurement
 for each nonempty set $S$ of positions:
 
 $$M_S=\prod_{i\in S}D_i\oplus\bigoplus_w\prod_{i\in S} w_i.$$
@@ -186,7 +186,7 @@ no retained initial mask or additional state, even if the tick number is given.
 
 On the seed, erase site 0 and turn on site $-m$ for $m>0$. Let $r=\lfloor m/2\rfloor$.
 
-**PROVED by hand, independently read.** The first new correction occurs at tick $r+1$.
+**PROOF-SKETCH, checked within this session.** The first new correction occurs at tick $r+1$.
 This includes separations of any size, with no formula construction.
 
 | Separation | All sites at that first tick |

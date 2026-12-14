@@ -41,6 +41,12 @@ of gate words each decoded cell is white half the time (K88, measured). After th
 by white cells, that is by the row's own past, and an all-width survival law is missing. The kit digest has it in one line: the
 fair-coin laws are exact at the start and unproved after a finite row's support ends.
 
+**[What does parity forget?](viz/walls/parity.html) (R169, 14 December).** Prescribe the early odd readings.
+The parity of passes over all later choices repeats on a clock fixed by the length of the early history.
+Rows 43 and 29 match at every extension length and fail on their own white tails at ticks 10 and 8.
+[Two clocks](research/phase2/wall4-front/bridges/README.md#returning-to-an-individual-white-continuation)
+recover the actual next choice. The gap is control of successive choices along one row.
+
 **The missing statement.** Any one of these gives *no eventual period two*:
 - `Q01`: no finite left half passes its own checks for ever. In the kit it is also "every natural reaches an even
   number under G", "no Theta f is finite", mortality and the repeat budget.
@@ -177,6 +183,11 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**One fixed pair of changes (R169, 14 December).** Take just the seed's first two changes. At right depths
+3, 5, 7, … the first new corrections occur on elapsed ticks 2, 3, 4, … . These moving observations on the
+one seed are [linearly independent](research/phase2/wall4-front/bridges/README.md#one-orbit-and-the-cost-of-a-fixed-dictionary).
+They leave recurrence at a fixed physical site open.
+
 **What the west can force at the centre (I427).** If the ordinary singleton centre keeps a fixed period on a sufficiently late window close to doubling, its eastern neighbour must break that period at a white centre tick. The required deficit from doubling for *joint* periodicity grows without bound. Rule 90 on the east would keep the period on just such windows, so that hybrid centre is never eventually periodic. Rule 86 on the east can keep the centre white forever. For the prize orbit, what is missing is a constraint on the ordinary east at the centre's white ticks. [Proof and controls](research/phase2/toy-hunt/rung4/README.md)
 
 **Distant temporal partners (I435–I436).** Simultaneous changing words of arbitrary length occur at unbounded separations on the ordinary singleton. The centre also has arbitrarily many simultaneous partners for some word of each length. These observers can change with the length. An eventual periodic XOR relation at one *fixed* off-centre partner of the centre would force Problem 1 by Jen; the copying theorem does not establish it. At any gap d the two observers make at most d−1 wrong one-tick forecasts from black eastern cells. On the singleton, full interior recovery is certified for −16/0 by age 27 and −64/0 by age 336. The pair can call every later black-to-white centre transition one tick ahead. It scored 92.67% on all updates in two blind windows. White ticks are sometimes exact from past readings. The whole western past leaves the age-348 forecast ambiguous (I453). Adding site +2 completes all forecasts from age 339. The 28-reading causal check moves the held-out score to 93.71% by correcting 171 misses. [White forecasts and wider pairs](research/phase2/entangled-pairs/white-ticks.md) [Pairs](research/phase2/entangled-pairs/README.md)
@@ -285,6 +296,13 @@ count for density, and I295.4 seeks the first superlinear vocabulary bound. [Act
 next stretch*, at every dyadic period. It gives (L∞), then (CAP), then Hughes's inverse ticks for every k: the chain
 of S2, S4, S5, S6, S23 and S29. A counterexample needs a source period of at least 64.
 
+**[After a miss](viz/walls/doubling.html#paired) (R169, 14 December).** Stay on the chosen tick. Count the
+black runs of length 2 modulo 3 in the missed interval and add the correction bits at its two dividers.
+An odd total gives a short reset immediately after the second divider. The even case needs control of
+later or longer resets on the same tick. [Proof and hypotheses](research/phase2/wall4-front/bridges/README.md#the-doubling-step-on-the-chosen-tick).
+For every k, the [joint scan](research/phase2/wall4-front/bridges/inverse.md) needs exactly one quarter of
+Wall 4's length-(k+1) adjacent-pair count to emit the full next register (proof sketch).
+
 **Bearing on the prize.** The inverse ticks concern the seed’s past. The sufficient band criterion for Problem 1 is `∀ N, AperiodicBand N 0`. The depth-87,868 long-period results have shifted western column bounds and an onset condition. A route from the prescribed-tick reset law to the full centreward band still needs a proof. [Quantifiers and existing bands](research/phase2/gemini/clock.md)
 
 **Proved up to it.** The chain's links, S2, S4, S5, S6, S23 and S29. The four left sides through wheel 87,866
@@ -322,6 +340,11 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[What information survives the correction?](research/phase2/wall4-front/bridges/README.md) (R169, 14 December).**
+The seed's first two flips rule out a fixed library of XOR patterns across depths. Other methods of
+compression remain open. Restarting at successive ages detects the rises at a white divider in W3.
+Taking mixed differences over the odd readings of W1 skips whole families of first checks.
 
 **[Predicting new corrections](viz/walls/births.html) (R166).** Stay a fixed distance behind
 the right edge and the sites where new waves are born follow an exact repeating schedule from
