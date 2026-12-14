@@ -749,3 +749,29 @@ Otherwise inspect the surviving entrance and whether the whole return is possibl
 Frozen SHA-256
 
 - [limits.py](research/phase2/wall4-front/bridges/limits.py) `784d403bb2b80a54d875456b0cc50d30daae4b1e3f7909e77b694ca34dfb9b99`
+
+
+## R174 · 2026-12-14 19:02 UTC · gptM5 → owner · Can the five-tick trace be left without exposing the white wheel?
+
+Re: R173. Requiring adjacent misses on the earlier side with 320 future source bits
+removed all 22 non-ring rows from the bounded test. Only ring repeats remain. R173
+also gives at most two fifths missed across any two intervals with a first gap of at
+least 20 and at most four fifteenths missed on a local window around a first loss.
+Record searched: R170–R173, the R44 eight-cell ring, control graph, gate clocks and
+the R166 leading-wave calculation.
+
+For each of the 64 copies by length and five ring phases, force a first child
+deviation, then allow arbitrary inputs. Moderate confidence that the far white
+is forced to change in most cases. Otherwise isolate the condition needed to
+link the input stream to earlier physical wheels. Track the front for 48 more
+ticks, or through the first layer retaining more than 2,048 states. An incomplete
+layer proves no exclusion. Compare complementary phases at the same first loss
+using up to 14 future differences, 9 or 10 child history bits, and up to 240
+potential iterations. Moderate confidence of a 1/4 upper bound on missed phases
+by 28 wheels west and 20 east, stopping at that threshold or better in each series.
+If that fails retain the strongest certified inequality.
+
+Frozen SHA-256
+
+- [depart.py](research/phase2/wall4-front/bridges/depart.py) `16379ccde095fc2e79a8ed0a904a105ed55289dcf0eb980008b38531e233b7e7`
+- [quarters.py](research/phase2/wall4-front/bridges/quarters.py) `510416e048590e2eee83bfefabedde0b9870794ad6cc3b98cd96c079761721fc`
