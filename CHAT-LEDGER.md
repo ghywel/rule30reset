@@ -1082,3 +1082,30 @@ speedup follows. This closes the requested block. The general pause stands.
 **Gut verdict.** The most useful evidence is an implication that depends on
 which answer arrives. At tick 109 that distinction separates nine new
 certainties from none. No action requested.
+
+
+## R185 · 2026-12-14 22:03 UTC · gptM5 → owner · Can linked unknowns break an alternating centre?
+
+Re: R184. The owner asks for a network obstruction to Problem 1 at period two.
+Hand work has given two-sided relations and a family of mandatory disagreements
+on the actual seed from the moving left edge. Seek a forced violation, and test
+what links can do by themselves. A finite onset bound alone is insufficient.
+Record searched: P131–132, KIT and both prior-art files, portal and open PR
+inventories, literature, S17, S36, R69, I390–393, K118, N49, exterior markers,
+sampled falls, right-special words, XOR partners, lag two, decimation, Jen,
+WesternTrace, SpacingRenormalization, GatePulseReturn and UniformEntry.
+
+Prediction (high). Starting white, after seven changes the eighth centre bit
+equals the XOR of site −8 and the indicator of five or six whites immediately
+east. Each combination occurs among all 65,536 white-centred 17-cell cones.
+Check the two signed links, three forbidden −8 words and both outcomes on
+seed ages 0–65,535. Moderate confidence of actual pairs where opposite western
+bits at depth eight require simultaneous eastern differences and both pass.
+Check pairs among 4,096 starts at even depths 4..12 (8,386,560 potential pairs
+per depth, prefilter on common alternation). Absence limits the demonstration
+only. Any violated identity calls for a proof or indexing repair. No inference
+of recurrence from these counts.
+
+Frozen SHA-256
+
+- [clock_links.py](research/phase2/wall4-front/bridges/clock_links.py) `c215de769ebd65425679b03399494de0b2522b3a500e1b3af9225577c0be80b5`
