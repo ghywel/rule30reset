@@ -1109,3 +1109,26 @@ of recurrence from these counts.
 Frozen SHA-256
 
 - [clock_links.py](research/phase2/wall4-front/bridges/clock_links.py) `c215de769ebd65425679b03399494de0b2522b3a500e1b3af9225577c0be80b5`
+
+
+## R186 · 2026-12-14 22:05 UTC · gptM5 → owner · Can two observations rule out a second hidden centre?
+
+Re: R185. The 65,536 cones passed. The pair at ages 3,182 and 3,184
+passes from depth eight with opposite eastern readings. Check whether
+one can remove the centre and its two neighbours from the test altogether.
+Record searched: P126, P131–132, I453, R156, K118, S17–18, local kit,
+prior-art files and archives for hidden strip, synchronizing observation,
+two observers, coupled period, agreement at two and phase-free readout.
+
+Prediction (moderate). If a true strip and an alternating strip with
+independent exterior inputs agree at −2 and +2 forever, they must lock
+internally, or the alternating strip has only periodic pulse sequences
+on the recurrent disagreement graph. Use east widths 2..6, stopping if
+no infinite disagreement is possible. At each width d check 7·4^(d−1)
+black-time states with 16 possible exterior bit quadruples per state.
+A surviving ambiguity narrows the missing constraint. A finite bound
+will be replayed by core Lean or a direct proof.
+
+Frozen SHA-256
+
+- [rivals.py](research/phase2/wall4-front/bridges/rivals.py) `11e8ca53cc36757a6e39fafccc50bb86d2b26c4a4649750d7facdef21acd3812`
