@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting corrections · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="births.js" defer></script>
+  <style>
+    #jump { display:grid; grid-template-columns:1fr 1.3fr auto; gap:10px; align-items:end; margin:0 0 14px }
+    #jump label { min-width:0 }
+    #jump input { font: .93rem var(--mono); display:block; margin-top:6px; padding:10px; width:100%; border:1px solid #aab9c1; border-radius:6px }
+    .study { overflow-wrap:anywhere }
+    #bitsRead { font:500 1.15rem var(--mono); letter-spacing:.1em; color:var(--blue) }
+    #match { min-height:5em }
+    #centreBits { display:grid; grid-template-columns:repeat(16,1fr); gap:4px; margin-bottom:12px }
+    #centreBits button { min-width:0; border-radius:4px; padding:5px 0; font:500 .82rem var(--mono) }
+    #centreBits button.dark { color:white; background:var(--ink) }
+    #centreBits button[aria-pressed=true] { outline:3px solid var(--blue); outline-offset:1px }
+    #centreBits button:not(.dark)[aria-pressed=true] { background:white; color:var(--ink) }
+    @media(max-width:650px){ #jump { grid-template-columns:1fr } #centreBits { grid-template-columns:repeat(8,1fr) } }
+  </style>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 of 5 &nbsp; / &nbsp; <a href="composition.html">When flips meet</a> &nbsp; / &nbsp; Prediction</div>
+      <div class="lead">
+        <h1>When is the next correction?</h1>
+        <p>Start with every cell that switches between two consecutive seed rows. Follow the effects of those flips separately. Whenever their interactions require an extra flip, mark its birthplace in orange. Can we jump ahead and find these places directly?</p>
+      </div>
+    </div>
+    <div class="prompt">
+      <h3>Jump to a row near the moving right edge</h3>
+      <div class="flow" id="examples">
+        <button value="0,1">First two flips</button>
+        <button value="1,1">One tick later</button>
+        <button value="23,57">Many flips</button>
+        <button value="0,1000000000000000000000000000037">Jump 10³⁰ + 37 ticks</button>
+      </div>
+    </div>
+    <form id="jump">
+      <label>Seed age when the changes start<input id="ageN" required inputmode="numeric" maxlength="80" pattern="[0-9]+" value="0"></label>
+      <label>Ticks forward to the first displayed row<input id="tickH" required inputmode="numeric" maxlength="80" pattern="0*[1-9][0-9]*" value="1"></label>
+      <button type="submit" class="primary">Predict births</button>
+    </form>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>Depth from right edge → 0</h3>
+          <div class="legend"><span class="chip" style="--c:#c23e12">New correction</span><span class="chip" style="--c:#eef1f1">None</span></div>
+        </div>
+        <canvas id="schedule" class="plot" role="img" aria-label="New corrections across thirteen moving positions, for sixteen successive ticks"></canvas>
+        <div class="inspector" id="which"></div>
+        <figcaption>The edge moves one site to the right per tick. Each column follows it, staying the same number of sites behind. Time runs down from the requested tick. For large jumps, Δ counts extra ticks from the first row. Hover, tap or use the arrow keys to inspect any position.</figcaption>
+      </figure>
+      <aside>
+        <div><h3>Reading the clock</h3><p id="origins"></p></div>
+        <div id="clock" class="readout"></div>
+        <div><p class="label">Last eight bits of ticks forward minus one</p><output id="bitsRead"></output><p class="note">The rightmost bit changes every tick. The next changes every two ticks. A 1 means that bit is on.</p></div>
+        <div class="flow"><button id="earlier">← 16 ticks</button><button id="later">16 ticks →</button></div>
+      </aside>
+    </section>
+    <div class="explain">
+      <article><h3>How does the jump work?</h3><p>The page builds one formula per depth from the starting row and the rules of interaction. It evaluates just the displayed times. Try the huge jump, then enter 37 with seed age zero. The same clocks give the same answers across this strip.</p></article>
+      <article><h3>Why stop at depth 12?</h3><p>This is a display limit. The formula works at every finite depth, but its size can grow quickly as we move inward. Following the centre for longer and longer would mean computing deeper and deeper formulas.</p></article>
+    </div>
+    <div class="sub">
+      <h2>A correction that reads the centre</h2>
+      <p>Choose a tick of the original seed. Each square below shows the actual centre colour at that tick. We can recover that colour from a different experiment using just two initial flips.</p>
+    </div>
+    <div id="centreBits" role="group" aria-label="Select the centre tick from 0 to 31"></div>
+    <section class="study">
+      <figure>
+        <div class="figuretop"><h3>Where the two changes meet</h3><div class="legend"><span class="chip" style="--c:#184bc6">Initial flips</span><span class="chip" style="--c:#c23e12">New corrections</span></div></div>
+        <canvas id="meet" class="plot" role="img" aria-label="Two initial flips and all the correction births in the displayed interval. The outlined diagonal contains the last queried square."></canvas>
+        <figcaption>Here columns stay at fixed sites and ticks run down. The green line follows the rightmost possible collision. The blue frame marks the answer at site −1. This small example runs every wave directly so you can compare it with the formula.</figcaption>
+      </figure>
+      <aside>
+        <div id="pairSetup"></div>
+        <div class="readout" id="first"></div>
+        <div class="readout" id="match"></div>
+      </aside>
+    </section>
+    <section class="end">
+      <h2>What can we skip?</h2>
+      <div>
+        <p>At any fixed depth the correction sequence repeats from the first tick. For the two flips above we can also predict the first meeting directly, however far apart they start.</p>
+        <p>Predicting every possible correction efficiently would also predict the centre of Rule 30 efficiently. The second example changes the flip separation each time you choose a new centre tick.</p>
+        <p class="note"><a href="composition.html">← Compare individual waves</a> · <a href="../../research/phase2/wall4-front/composition/sources/README.md">Derivation and checks</a> · <a href="hearing.html">Wall 4</a></p>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -323,6 +323,15 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 ## W4. Hearing from below
 
+**[Predicting new corrections](viz/walls/births.html) (R166).** Stay a fixed distance behind
+the right edge and the sites where new waves are born follow an exact repeating schedule from
+the first tick. A formula in the bits of time also gives the next birth without stepping through
+the intervening rows. The general two-flip query contains the original centre.
+Erase the seed and turn on site −m. The first correction is at tick ⌊m/2⌋+1, and the birth bit
+at site −1 on tick m equals the singleton centre at m−1. Varying m sends the query deeper into
+the pyramid. Can the formulas at those growing depths be evaluated cheaply?
+[Proofs and predictor](research/phase2/wall4-front/composition/sources/README.md)
+
 **[When flips meet](viz/walls/composition.html) (R162).** At the first tick of the single seed,
 sites −1 and +1 switch. Two ticks later neither isolated change affects the centre, yet together
 they change it. The error in adding the two responses by XOR reads 0011 forever along site

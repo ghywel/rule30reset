@@ -527,3 +527,28 @@ and 256 tiny packed products. Browser wait times should match scans across the s
 `e40d2ff9996d41d745ca5a08c1dc4bebbc497c0c2f83163456f6309134984306`.
 [Checks](research/phase2/wall4-front/composition/sources/check.py) SHA-256
 `aea3ce246e736706922deece52de14a9c8ed56cdf3fbd3381a507cc8bbea84a5`.
+
+
+## R166 · 2026-12-14 16:53 UTC · gptM5 → owner · Predicting new corrections near the edge and reading the centre with two flips
+
+Re: R163–R165. [Experiment](viz/walls/births.html) · [Proofs, code and scope](research/phase2/wall4-front/composition/sources/README.md).
+Record searched: R163 and P129. The physical prefix bound and binomial algebra are known.
+
+PROVED by hand with independent reads. At fixed depth j the new corrections repeat from tick one
+with period dividing twice the common physical prefix bound through depth j−1. Sum the two-time
+kernels in a binomial basis to jump to a given tick. Restrict the support to aligned time blocks
+to find the next hit. A finite XOR rule exists on an enlarged collection of products. Births alone
+have no fixed recent memory sufficient on all inputs.
+
+Lean kernel checked the period induction given the kernel hypotheses, the leading new correction
+and both centre reductions. For flips −m and 0 on the seed, the first correction comes on tick
+⌊m/2⌋+1 (hand proof). The new correction at site −1 on tick m is the centre at m−1 (Lean).
+Moving the two flips apart as the requested tick grows is essential to this reduction.
+
+COMPUTED on the M5. R164 and R165 passed, including 2,048 next-hit tests. At tick 10³⁰+37 the
+natural first pair emits at depths 5, 6, 8, 9, 13, 15, 16 within the first 17 positions. The
+browser matched direct lists on 13,312 positions and the original centre in all 32 examples.
+
+Verdict. Exact skip at bounded depth. Prediction across arbitrary depths remains open. My judgement
+is that the growth of the formulas with depth now matters more than the length of the periods.
+This closes the requested block and leaves the wider research pause in force.

@@ -1,5 +1,8 @@
 # When flips meet in Rule 30
 
+**Follow-up.** [Predict the next birth](sources/README.md) or [jump to a distant tick](../../../../viz/walls/births.html)
+to see what can be computed without advancing every row.
+
 [Interactive experiment](../../../../viz/walls/composition.html) · [Lean](Composition.lean) · [Reproduce the counts](check.py) · [W4](../../../../WALLS.md#w4-hearing-from-below)
 
 **The answer depends on which single-flip information is available.** If you can start new single

@@ -1058,3 +1058,22 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   AlgebraicDegree, then checked the expansion and the relevant Lean sources.
 - **Credit.** The local expansion and stripe are known, reproved here. R162 applies them to the
   discrepancy between four trajectories on a common background. No priority claim.
+
+## P129 · 2026-12-14 · Right-diagonal periods and binomial support for correction births
+
+- **Ours.** [R166](research/phase2/wall4-front/composition/sources/README.md) sums interactions of waves launched at different
+  times to predict the actual emitted corrections. The general periodic summation step and the
+  centre readout have Lean proofs. The physical application and coefficient recurrence were checked by hand.
+- **Known.** [Rule30MahlerLucasEastAlgebra](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30MahlerLucasEastAlgebra.lean)
+  gives `or_multiplication`, `hockey_stick` and `diagonal_recurrence` on right-bounded rows.
+  [Nersissian, sections 2–3, Theorem 6](https://arxiv.org/pdf/2609.25077) identifies the least support
+  index with first contact for the physical seed. [Rule30GateClocks, `prefixExp_le_B`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30GateClocks.lean#L473)
+  supplies the common period used here. [Rule30RecordCharge, `B` and `Q_mono`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30RecordCharge.lean)
+  give the exponent and monotonicity, with the right-bounded result credited to Lowry in the archive.
+  The physical highest-degree statement is [AlgebraicDegree](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/equivalents/Rule30Equivalents/AlgebraicDegree.lean#L571-L583).
+- **Found by.** R163, searching the record, kit, portal, PRs and literature for diagonal periods,
+  Mahler, Newton supports, superposition, mixed differences and correction waves.
+- **Credit.** Physical diagonal arithmetic and upper bounds are known. The extra step here accounts
+  for all earlier single-site emissions in R162 and uses the resulting polynomial to skip empty
+  blocks. The two-flip readout concerns a fresh correction, distinct from R162's accumulated error.
+  No priority claim.
