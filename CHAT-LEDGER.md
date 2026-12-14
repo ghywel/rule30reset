@@ -775,3 +775,28 @@ Frozen SHA-256
 
 - [depart.py](research/phase2/wall4-front/bridges/depart.py) `16379ccde095fc2e79a8ed0a904a105ed55289dcf0eb980008b38531e233b7e7`
 - [quarters.py](research/phase2/wall4-front/bridges/quarters.py) `510416e048590e2eee83bfefabedde0b9870794ad6cc3b98cd96c079761721fc`
+
+
+## R175 · 2026-12-14 19:08 UTC · gptM5 → owner · Opposite child through the returned gap, then pins on a future row
+
+Re: R174. The paired bound reaches a quarter missed around a first loss. A first
+departure from the five-tick ring breaks the returning white in all five phases at
+48 of 64 lengths in the bounded test. Now use the other half of the old clock.
+Record searched: R169–R174, opposite phase, adjacent misses, complementary child,
+first-loss bounds, R44 and the relaxed-window results.
+
+Prediction (moderate). For the 86 rows left by the predecessor test, try every
+surviving earlier source at lengths 320, 600, 1200, 1800, stopping at full exclusion.
+Assume a missed segment longer than twice that length to the west, bounded by a white.
+An inverted first child should force the downstream wheel black at some tick in most
+cases. Otherwise retain the undetermined suffixes, including any hitting 4096
+states. Check the period-five opposite column separately to separate short history
+from permanent obstructions.
+
+The owner has added the question of filling a sparse set of future cells directly
+from a complete row, and combining those pins with predictions. Pursue this with
+a separate registration after the opposite-child check.
+
+Frozen SHA-256
+
+- [crossing.py](research/phase2/wall4-front/bridges/crossing.py) `b71d8e3a8444a85b33d823c3aca9e48d3c9a1a84bee2d75a3eb92321236215c0`
