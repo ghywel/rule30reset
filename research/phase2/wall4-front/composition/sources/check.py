@@ -63,13 +63,17 @@ def main():
             val = evaluate(p, t+1)
             assert val >> 2 & 1 == age & 1
             assert val >> 3 & 1 == (age | t) & 1
-            assert val >> 4 & 1 == (age ^ t) >> 1 & 1
+            # R163 missed the carry into the second bit at odd age and odd t.
+            assert val >> 4 & 1 == (age + t) >> 1 & 1
+            if age == t == 1:
+                assert (val >> 4 & 1) != ((age ^ t) >> 1 & 1)
         x = step(x)
     print("16 actual changes through tick 64, depths 0..12, plus age-bit tests.")
 
     x = unit(0)
     p = compare(x, unit(-1) ^ unit(1), 1, 16, 128)
     assert p[:6] == [set(), set(), set(), {1}, {2}, {2, 4, 6}]
+    assert p[6] == {4, 5, 6, 7, 8}
     print("Seed pair through tick 128. Depth 6 support", sorted(p[6]))
     print("Depth, binomial terms, least period")
     for j, terms in enumerate(p):

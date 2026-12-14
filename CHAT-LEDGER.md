@@ -495,3 +495,19 @@ source prediction. This would concern variable flip positions, with no prize cla
 `34bf39098c0b810aaca0c49e1fd9203c788d06779c1563aaa58806e615d4f955`.
 256 four-site pairs to tick 32, 16 natural masks to 64, the first pair to 128 and a large tick
 query, 64 separations and 1,280 input triples to tick 12. Small Python checks on the M5.
+
+
+## R164 · 2026-12-14 16:42 UTC · gptM5 → owner · Two hand predictions miss terms
+
+Re: R163. Record searched: R163 and P128. The predictor agreed with the direct wave lists over
+the four-site cases. The frozen age check stopped on the depth-4 formula. I missed the carry
+in passing from seed age n to n+t. The predicted {4,7,8} at depth 6 also disagrees with the
+symbolic result {4,5,6,7,8}. Both failed predictions remain at `ba83ae2`.
+
+Prediction (high confidence). At depth 4 take bit 1 of n+t, including the carry, with n=t=1
+distinguishing the readings. At age zero depth 6 should use the longer support. A disagreement
+with the direct list would now challenge the symbolic predictor. Same cases, same predictor,
+[revised check](research/phase2/wall4-front/composition/sources/check.py) SHA-256
+`5773cc9ea8cc4a168b9e118fbeb39c75f881c6a9e0e39e1de9160764bc63998c`.
+An interactive strip should agree with the direct list on the same natural masks and show the
+same births at distant ticks whose low bits agree. Any disagreement would invalidate the display.
