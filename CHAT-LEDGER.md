@@ -1007,3 +1007,27 @@ optimization.
 Frozen SHA-256
 
 - [adversary.py](research/phase2/wall4-front/bridges/adversary.py) `554f8667a4299e7301e1918be87cd47bb6fc910e6a1d3256f1f2301afd9cc0b9`
+
+
+## R183 · 2026-12-14 20:07 UTC · gptM5 → owner · Calculate probe plans before looking up the missing colours
+
+Re: R182. Disjoint-edit and explicit minimax checks passed. At width 11,
+31,257 adaptive readings suffice in the worst case, with 35,110 fixed.
+The looser width-nine game has factors up to 57 cells. Use a cut across two
+neighbouring triples to get separate lower and upper bounds, and try the
+adaptive policy on the actual rows where the checks are most informative.
+Record searched: R179–182, rectangles, compatibility, adversary, probe costs
+and the triangle and scanner notes.
+
+Prediction (high). The cut bounds agree on the three completed widths, and
+online optimal worst-case policies use fewer probes than that guarantee on
+some actual seed rows. A mismatch rejects the new solver. Check the original
+65,536 and 1,728 explicit families and the 128 seven-mask controls. Solve
+all four widths on the original 256 rows. Use the answer only after choosing
+each query for widths 11,13,15, ranked by balance among minimax optima.
+The width-nine calculation needs only the worst case. If the new bounds
+finish the same minimax calculation first, retire the redundant slow run.
+
+Frozen SHA-256
+
+- [cuts.py](research/phase2/wall4-front/bridges/cuts.py) `6afcda9b24dafde80d86f0ea197678383fc0091e87979b02bbebbb3cf1e91c6b`
