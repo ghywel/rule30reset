@@ -15,26 +15,33 @@
       <div class="eyebrow">Wall 2 of 5 &nbsp; / &nbsp; Problems 1 &amp; 2 · The centre</div>
       <div class="lead">
         <h1>One orbit</h1>
-        <p>Start with one black cell on a white row. The entire sequence of rows is its orbit. Can the column under that one cell ever settle into a repeating pattern?</p>
+        <p>Start with one black cell. Its sequence of rows is the orbit. A gap of 12 white cells can lead to a black centre or a white one 12 ticks later. Compare the first two cases below.</p>
       </div>
     </div>
+    <div class="gallery" id="marks" role="group" aria-label="Compare four gaps in the same orbit"></div>
     <section class="study">
       <figure>
         <div class="figuretop"><h3>A gap beside the centre</h3>
           <div class="legend"><span class="chip" style="--c:#ffcb46">White gap</span><span class="chip" style="--c:#184bc6">Centre</span><span class="chip" style="--c:#c23e12">Test position</span></div>
         </div>
         <canvas id="gap" class="plot" role="img" aria-label="A crop of the single-seed evolution, with a gap of white cells to the left of column zero and a diagonal to the later centre test"></canvas>
-        <figcaption>Sites are numbered from the seed at 0. Time runs down. The dotted line counts one step right per tick from the first white cell. At the centre, dark blue means black and pale blue means white.</figcaption>
+        <figcaption>Sites are numbered from the seed at 0. Time runs down. Follow the dotted line one step right per tick from the first white cell. Hover or tap along its rows to follow the count. At the centre, dark blue means black and pale blue means white.</figcaption>
         <div id="time"></div>
       </figure>
       <aside>
-        <div><label for="example">Gap in the single-seed orbit</label><select id="example"></select></div>
+        <div><label for="example">Starting tick in the single-seed orbit</label><select id="example"></select></div>
+        <div>
+          <label for="gapSize">Explore all gaps through tick 34,429</label>
+          <select id="gapSize"></select>
+          <p id="tally" class="note"></p>
+          <div class="flow"><button id="hit">Next mark</button><button id="miss">Next miss</button></div>
+        </div>
         <p><strong>Look for a mark.</strong> Find a black cell, then a gap of <i>w</i> white cells ending just before the centre. Wait exactly <i>w</i> ticks. A black centre then makes a <strong>Lowry mark</strong>.</p>
         <div class="readout" id="result" aria-live="polite"></div>
         <div class="flow"><button id="start">Gap opens</button><button id="end">Check centre</button></div>
         <div>
           <button id="erase" aria-pressed="false">Replay with the left side erased</button>
-          <p class="note" id="comparison">Try the gap of 18. The starting gap alone cannot tell you the outcome.</p>
+          <p class="note" id="comparison">Try erasing the left side. When the centre is black, its left neighbour alone determines the next centre colour.</p>
         </div>
       </aside>
     </section>
@@ -47,11 +54,11 @@
       <figure>
         <div class="figuretop"><h3>Black share of the first N readings</h3><div class="legend"><span class="chip" style="--c:#184bc6">Seed</span><span class="chip" style="--c:#b8c6cd">Coin flips</span></div></div>
         <canvas id="balance" class="plot" role="img" aria-label="Running black fraction from 16 to 32,768 centre readings, with six independent comparison traces"></canvas>
-        <figcaption>Each point uses the whole prefix, including its first cell. The dashed line is 50%. A curve close to it on a finite sample can still move away later.</figcaption>
+        <figcaption>Each point uses the whole prefix, including its first cell. The dashed line represents a 50/50 split. Hover or tap for the exact counts. A curve close to it on a finite sample can still move away later.</figcaption>
       </figure>
       <aside>
-        <div><div class="pair"><label for="power">Readings</label><output id="count"></output></div>
-          <input id="power" type="range" min="4" max="15" value="12"></div>
+        <div class="flow" id="scale"><button value="share">Percentage</button><button value="spread">Coin deviations</button></div>
+        <p class="note" id="axis"></p>
         <div class="readout" id="share"></div>
         <button id="resample">New coin sequences</button>
       </aside>

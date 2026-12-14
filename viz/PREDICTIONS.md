@@ -2,6 +2,21 @@
 
 ## The five walls, 14 December 2026
 
+### Comparing examples
+
+- The earlier plate’s odd-tick and paired-even test should reproduce a width-20 failure at tick 36,
+  and most short rows should fail before their far end reaches the wall. A mismatch with the earlier
+  census would suggest a different choice of starting phase or a missed pair check.
+- Some equal-width gaps in the single seed should give opposite outcomes. Only one outcome at every
+  width would make the later black test look redundant in this sample.
+- Changing the input to the backwards scan should sometimes leave two or more pairs. The catch at
+  wheel 104 should stand out among the earlier catches on the other phases.
+- Changing the background should change the western reach while leaving the eastern speed fixed.
+- Targets near the edge should cost fewer updates than the central target at the same tick.
+  A discrepancy in the bit after cropping would mean a relevant parent was left out.
+
+### Initial pages
+
 These interactive pages illustrate existing results and examples in [WALLS.md](../WALLS.md).
 Before drawing, the checks I expect each picture to meet are as follows.
 

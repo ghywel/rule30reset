@@ -24,13 +24,16 @@
           <span class="chip" style="--c:#ffcb46">Reset word</span><span class="chip" style="--c:#bedaff">Extra cell</span>
           <span class="chip" style="--c:#00725d">All agree</span></div></div>
         <canvas id="pairs" class="plot" role="img" aria-label="Four inverse paths, with the current pair printed at each step. The paths merge as their pairs become equal."></canvas>
-        <figcaption>Follow the paths left to right. Each step reads one cell of today’s row, <b>scanning that row from right to left</b>. The pairs list yesterday’s right parent first, then the middle parent. The four colours track the four possible pairs. Once paths meet, they stay together.</figcaption>
+        <figcaption>Hover or tap a column and follow the paths left to right. Each step reads one cell of today’s row, <b>scanning that row from right to left</b>. The pairs list yesterday’s right parent first, then the middle parent. The four colours track the four possible pairs. Once paths meet, they stay together.</figcaption>
         <div id="steps"></div>
       </figure>
       <aside>
         <div><label for="run">Black cells between two whites</label>
-          <select id="run"><option value="1">1 black · 010</option><option value="2">2 blacks · 0110 · comparison</option><option selected value="4">4 blacks · 011110</option><option value="7">7 blacks · 011111110</option></select></div>
+          <select id="run"><option value="1">1 black · 010</option><option value="2">2 blacks · 0110 · comparison</option><option value="3">3 blacks · 01110</option><option selected value="4">4 blacks · 011110</option><option value="5">5 blacks · 0111110</option><option value="6">6 blacks · 01111110</option><option value="7">7 blacks · 011111110</option><option value="edit" disabled>Edited pattern</option></select></div>
         <div><span class="label">Extra cell after the word</span><div id="extra" class="flow"><button value="0">White · 0</button><button value="1">Black · 1</button></div></div>
+        <div><h3>Change any input</h3><div class="editor" id="word"></div>
+          <p class="note">Try breaking the run into two shorter ones. Look for the first green pair.</p>
+        </div>
         <div class="readout" id="pairStatus" aria-live="polite"></div>
         <div class="flow"><button id="before">Before extra cell</button><button id="after">Finish scan</button></div>
       </aside>
@@ -39,12 +42,15 @@
       <div><h3>How to run Rule 30 backwards</h3><p>Guess the right and middle parents. If both are white, the left parent equals the child. Otherwise it is the opposite. Drop the right parent and keep the middle and newly found left parent. Repeat with the next child to the left. The four starting pairs cover all possibilities.</p></div>
       <div><h3>What counts as a reset?</h3><p>Two whites enclosing 1, 4, 7, 10, … black cells form a reset word. One more cell, of either colour, makes the stored pair identical for all four guesses. Their earlier differences can remain. Try two black cells to see why the run length matters.</p></div>
     </div>
-    <div class="sub" id="excursions"><h2>Doubling and late excursions</h2><p>Follow the leftmost black cell as it moves left one place per tick. Call it wheel 0. Wheel 1 is its neighbour to the right, and so on. In this moving view each settled wheel repeats. A column that stays white separates two stretches of wheels.</p></div>
+    <div class="sub" id="excursions"><h2>Doubling and late excursions</h2><p>Follow the leftmost black cell as it moves left one place per tick. Call it wheel 0. Wheel 1 is its neighbour to the right, and so on. In this moving view each settled wheel repeats. A column that stays white separates two stretches of wheels. Read each repeating row (a phase) from that divider to its first reset. The bar chart shows how far you have to go.</p></div>
     <section class="study">
       <figure>
+        <h3>How far until each phase finds a reset?</h3>
+        <canvas id="delays" class="plot" role="img" aria-label="Distance from the first white wheel to each phase’s first reset. Select a bar to inspect that phase."></canvas>
+        <figcaption id="delayGuide"></figcaption>
         <h3>One source period, two opposite halves</h3>
         <canvas id="cycle" class="plot" role="img" aria-label="The first wheel after a white divider has opposite colours in the two halves of its cycle"></canvas>
-        <figcaption>Read across in time. The source repeats. The first wheel after the divider takes two passes to repeat. Compare the outlined pair of cells, one source period apart.</figcaption>
+        <figcaption>Hover or tap a cell. Read across in time. The source repeats. The first wheel after the divider takes two passes to repeat. Compare the outlined pair of cells, one source period apart.</figcaption>
         <div class="figuretop"><h3>Find the first reset on each row</h3><div class="legend"><span class="chip" style="--c:#bedaff">White wheel</span><span class="chip" style="--c:#ffcb46">Black run</span><span class="chip" style="--c:#c23e12">Chosen phase</span></div></div>
         <canvas id="clock" class="plot" role="img" aria-label="Successive phases of a moving edge. Each highlighted black run has white endpoints. Choose a row for its first catch."></canvas>
         <figcaption id="clockCaption"></figcaption>
@@ -53,22 +59,23 @@
       <aside>
         <div><label for="source">Excursion</label><select id="source">
           <option value="small">Seed · wheels 2 to 7</option>
-          <option value="medium" selected>Seed · wheels 7 to 28</option>
+          <option value="medium">Seed · wheels 7 to 28</option>
           <option value="deep">Seed · wheels 28 to 399</option>
-          <option value="late">Late catch · wheel 104</option>
+          <option value="late" selected>Late catch · wheel 104</option>
           <option value="miss">Two intervals · period 5 control</option>
         </select></div>
         <p id="clockInfo"></p>
         <div class="readout" id="catch" aria-live="polite"></div>
-        <div class="flow"><button id="late">Latest catch</button><button id="miss">Miss in first interval</button></div>
+        <div class="flow"><button id="early">Earliest catch</button><button id="late">Latest catch</button><button id="miss">Miss in first interval</button></div>
         <p class="note">Try the late catch at wheel 104. Then choose the period 5 example to see a row cross a white divider before it finds a reset.</p>
-        <div id="scroll"><div class="pair"><label for="offset">First wheel shown</label><output id="where"></output></div>
-        <input id="offset" type="range" min="0" value="0"></div>
+        <div id="scroll">
+          <div class="flow"><button id="left">← Earlier wheels</button><button id="right">Later wheels →</button></div>
+        </div>
       </aside>
     </section>
     <div class="explain">
       <div><h3>Why does the clock double?</h3><p>The wheel before the white divider is the <b>source</b>. Each black tick there flips the wheel just after the divider. An odd number of flips over one source period leaves it inverted. It needs a second period to return. A phase is one tick’s position in that repeating cycle.</p></div>
-      <div><h3>Which row has to be caught?</h3><p>An excursion runs from one permanently white wheel to the next. A phase is caught when its row contains a reset word. Start with a clock of 1, 2, 4, 8, … ticks. At the first wheel that stops repeating on that clock, must <b>the chosen tick</b> be caught in this excursion or the next? A catch on a neighbouring tick is too late.</p></div>
+      <div><h3>Which row has to be caught?</h3><p>An excursion runs from one permanently white wheel to the next. A phase is caught when its row contains a reset word. Start with a clock of 1, 2, 4, 8, … ticks. At the first wheel that stops repeating on that clock, must <b>the chosen tick</b> be caught in this excursion or the next? A catch on another tick would leave this one unresolved.</p></div>
     </div>
     <div class="sub"><h2>How far back is <i>k</i> ticks?</h2><p>One reset recovers a strip near the edge one tick earlier. Try repeating that scan on the recovered strip. Each step spends some of the available width. The letter <i>k</i> counts the steps you want to take.</p></div>
     <section class="study">
@@ -84,9 +91,11 @@
         <div class="starts" id="starts" role="group" aria-label="Starting ticks and successful scans"></div>
       </figure>
       <aside>
-        <div><div class="pair"><label for="target">Ticks back · k</label><output id="k"></output></div><input id="target" type="range" min="1" max="12" value="6"></div>
-        <div><div class="pair"><label for="band">Starting width</label><output id="bandValue"></output></div><input id="band" type="range" min="8" max="128" value="64"></div>
-        <div><div class="pair"><label for="age">Starting tick</label><output id="ageValue"></output></div><input id="age" type="range" min="512" max="519" value="513"></div>
+        <div class="pair"><label for="target">Ticks back · k</label><input id="target" type="number" min="1" max="12" value="6"></div>
+        <div class="pair"><label for="band">Starting width</label><input id="band" type="number" min="8" max="128" value="64"></div>
+        <div class="pair"><b>Starting tick</b><output id="age">513</output></div>
+        <div class="flow" id="presets"><button value="8">Narrow · 8</button><button value="64">Medium · 64</button><button value="128">Wide · 128</button></div>
+        <button id="enough">Find a width for all eight ticks</button>
         <div class="readout" id="capacity" aria-live="polite"></div>
       </aside>
     </section>

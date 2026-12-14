@@ -130,12 +130,29 @@ function watch(id, draw) {
   return repaint;
 }
 
-function pickRows(canvas, top, step, count, select) {
+// Read from the diagram by mouse, touch or keyboard.
+// Assign handlers instead of stacking listeners when a canvas is repainted.
+function inspect(canvas, locate, select, current, min, max, vertical=false) {
   canvas.classList.add('pick');
-  canvas.onclick = event => {
-    const index = Math.floor((event.clientY - canvas.getBoundingClientRect().top - top) / step);
-    if (index >= 0 && index < count) select(index);
+  canvas.tabIndex=0;
+  canvas.setAttribute('aria-keyshortcuts',vertical?'ArrowUp ArrowDown':'ArrowLeft ArrowRight');
+  const read = event => {
+    const bounds=canvas.getBoundingClientRect();
+    const i=locate(event.clientX-bounds.left,event.clientY-bounds.top);
+    if(i>=min && i<=max && i!==current()) select(i);
   };
+  canvas.onpointermove = e=>{ if(e.pointerType==='mouse') read(e); };
+  canvas.onclick=read;
+  canvas.onkeydown = e=>{
+    const keys = vertical ? ['ArrowUp','ArrowDown'] : ['ArrowLeft','ArrowRight'];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    select(clamp(current()+(e.key===keys[0]?-1:1),min,max));
+  };
+}
+
+function pickRows(canvas, top, step, count, select, current) {
+  inspect(canvas,(_,y)=>Math.floor((y-top)/step),select,current,0,count-1,true);
 }
 
 function player(id, name, render, delay=360) {
@@ -143,43 +160,54 @@ function player(id, name, render, delay=360) {
   parent.classList.add('transport');
   parent.innerHTML = `<button class="play primary">▶ Play</button>
     <button aria-label="Previous ${name}">−</button><button aria-label="Next ${name}">+</button>
-    <input type="range" aria-label="${name}"><output></output>`;
+    <output></output>`;
   const [play, back, forward] = parent.querySelectorAll('button');
-  const slider = parent.querySelector('input');
   const status = parent.querySelector('output');
-  let timer;
+  let timer, value, lower, upper;
   function stop() {
     clearInterval(timer);
     timer = null;
     play.textContent = '▶ Play';
   }
-  function paint() {
-    const n = Number(slider.value);
-    back.disabled = n <= Number(slider.min);
-    forward.disabled = n >= Number(slider.max);
-    status.textContent = name + ' ' + fmt(n);
+  function paint(n) {
+    value=clamp(n,lower,upper);
+    back.disabled=value===lower;
+    forward.disabled=value===upper;
+    status.textContent=name+' '+fmt(value);
     if (forward.disabled) stop();
-    render(n);
+    render(value);
   }
-  function set(value, max=slider.max, min=slider.min) {
+  function set(n,max=upper,min=lower) {
     stop();
-    slider.min = min;
-    slider.max = max;
-    slider.value = value;
-    paint();
+    upper=max;
+    lower=min;
+    paint(n);
   }
   play.onclick = () => {
     if (timer) return stop();
-    if (forward.disabled) set(slider.min);
+    if (forward.disabled) paint(lower);
     play.textContent = 'Ⅱ Pause';
-    timer = setInterval(() => { slider.stepUp(); paint(); }, delay);
+    timer = setInterval(() => paint(value+1),delay);
   };
-  back.onclick = () => set(Number(slider.value) - 1);
-  forward.onclick = () => set(Number(slider.value) + 1);
-  slider.oninput = () => set(slider.value);
-  document.addEventListener('visibilitychange', stop);
-  $('openGuide').addEventListener('click', stop);
+  back.onclick = () => set(value-1);
+  forward.onclick = () => set(value+1);
+  document.addEventListener('visibilitychange',stop);
+  $('openGuide').addEventListener('click',stop);
   return set;
+}
+
+// One preview button per example. Keep separate text labels for small screens.
+function gallery(id,items,onSelect) {
+  const group=$(id);
+  group.replaceChildren();
+  items.forEach(({title,subtitle,preview},i)=>{
+    const b=document.createElement('button');
+    b.value=i;
+    b.innerHTML=`<strong>${title}</strong><canvas aria-hidden="true" width="320" height="100"></canvas><span>${subtitle}</span>`;
+    b.onclick=()=>onSelect(i);
+    group.append(b);
+    preview(b.querySelector('canvas').getContext('2d'));
+  });
 }
 
 const demo = pyramid(8);

@@ -15,9 +15,10 @@
       <div class="eyebrow">Wall 4 of 5 &nbsp; / &nbsp; Information flow</div>
       <div class="lead">
         <h1>Hearing from below</h1>
-        <p>Change one cell at the start. Which neighbours will ever notice? Run both versions forward and light up only the places where their colours differ.</p>
+        <p>One flip always travels 64 cells east in 64 ticks. To the west it can travel 64 cells, stop at zero or do something in between. Pick a starting row and compare the blue differences.</p>
       </div>
     </div>
+    <div class="gallery six" id="backgrounds" role="group" aria-label="Starting patterns and the westward record after 64 ticks"></div>
     <section class="study">
       <figure>
         <div class="figuretop">
@@ -29,7 +30,8 @@
           </div>
         </div>
         <canvas id="damage" class="plot" role="img" aria-label="Progress of one changed cell to the west and east"></canvas>
-        <figcaption>Each row is one tick. The flip is at distance 0. Green follows the furthest west a difference has <b>ever</b> reached. The two orange dots locate the outermost differences <b>now</b>. Tap a row to inspect it.</figcaption>
+        <figcaption>Each row is one tick. The flip is at distance 0. Green follows the furthest west a difference has <b>ever</b> reached. The two orange dots locate the outermost differences <b>now</b>. Hover or tap a cell to see the two runs there.</figcaption>
+        <div id="reading" class="inspector"></div>
         <div id="age"></div>
       </figure>
       <aside>
@@ -39,6 +41,8 @@
             <option value="random">Mixed black and white</option>
             <option value="white">All white</option>
             <option value="alternating">Alternating black and white</option>
+            <option value="black">All black</option>
+            <option value="blocks">Two white, two black</option>
             <option value="prize">Two black cells → three</option>
           </select>
         </div>
@@ -49,6 +53,12 @@
           </div>
         </div>
         <div class="readout" id="reach" aria-live="polite"></div>
+        <div>
+          <h3>Change the starting pattern</h3>
+          <p class="note">Edit the cells around the flip. Both runs use your edits. Only the middle cell differs between them.</p>
+          <div class="editor" id="neighbours"></div>
+          <p class="note" id="editCount"></p>
+        </div>
         <div class="flow"><button id="sample">Another mixed row</button></div>
       </aside>
     </section>
@@ -81,8 +91,9 @@
       </figure>
       <aside>
         <div>
-          <div class="pair"><label for="length">Rows read, n</label><output for="length" id="size"></output></div>
-          <input type="range" min="1" max="9" id="length" value="7">
+          <h3 id="size"></h3>
+          <p class="note">Hover or tap a point to count the records at that length. Try comparing total information with information per row.</p>
+          <div class="flow" id="units"><button value="all">Total bits</button><button value="rate">Bits per row</button></div>
         </div>
         <div class="readout" id="records" aria-live="polite"></div>
         <p class="note">Only 2n starting cells can reach the two columns in time. The browser tries all their black and white fillings, including the first reading at tick 0.</p>

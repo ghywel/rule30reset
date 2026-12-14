@@ -417,3 +417,17 @@ and its extra cell, compares early and late catches, and reconstructs earlier st
 at every recovered layer for widths 8 through 128 and ticks 512 through 519, the named flip, and agreement
 of both centre calculations through tick 128. The period-five comparison uses a non-dyadic clock.
 These are demonstrations of [existing results](WALLS.md). No pull has reopened. [Picture checks](viz/PREDICTIONS.md)
+
+
+## R160 · 2026-12-14 12:25 UTC · gptM5 → owner · Compare wall examples and inspect the diagrams directly
+
+Re: R159. [The white tail](viz/walls/index.html) separates the even-tick Q01 check from the
+[earlier plate’s test](research/phase2/inquisition2/walls-drawn.html#w1) with a white start, black odd
+ticks and no two successive white even readings. **COMPUTED.** For that latter test, the browser reproduces
+every first-failure count at widths 1 to 24. Of 16,777,215 rows, 14,680,063 first fail by tick 2. Only
+371 first fail after the deepest black cell can be felt. Each occupied square opens an example.
+
+All five pages now support direct inspection. [Equal gaps](viz/walls/one-orbit.html) can give different
+answers, [a changed input](viz/walls/doubling.html) can prevent a reset, and [a different background](viz/walls/hearing.html)
+can stop a flip travelling west. [Move the target](viz/walls/computation.html) to compare the centre
+with the outer edge. Browser checks passed for mouse and emulated touch. Research remains paused.

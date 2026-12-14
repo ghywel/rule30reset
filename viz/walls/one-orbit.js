@@ -1,6 +1,6 @@
 'use strict';
 
-const seeds = [3,17,20,46,242,1622,10483,13001,24448,31176,34429];
+const seeds = [3,17,20,46,242,1622,10483,13001,21057,24448,24689,31176,34429];
 const orbit = [], prefix = [0];
 const radius = 36;
 const mask = (1n << 73n) - 1n;
@@ -17,11 +17,58 @@ function gapWidth(t) {
   while(w<radius && !site(t,-w-1)) w++;
   return w;
 }
-for(const t of seeds) {
-  const w = gapWidth(t);
-  $('example').add(new Option(`${w} white ${w===1?'cell':'cells'} · tick ${fmt(t)}`, t));
+const events=new Map();
+for(let t=1;t<=34429;t++) {
+  const w=gapWidth(t);
+  if(w===0||w>=radius) continue;
+  if(!events.has(w)) events.set(w,[[],[]]);
+  events.get(w)[site(t+w,0)].push(t);
 }
-$('example').value=34429;
+for(const w of [...events.keys()].sort((a,b)=>a-b)) {
+  $('gapSize').add(new Option(`${w} white ${w===1?'cell':'cells'}`,w));
+}
+function addExample(t) {
+  const w=gapWidth(t);
+  $('example').add(new Option(`${fmt(t)} · gap ${w} · ${site(t+w,0)?'mark':'miss'}`,t));
+}
+for(const t of seeds) addExample(t);
+const featured=[13001,10483,31176,34429];
+gallery('marks',featured.map(t=>{
+  const w=gapWidth(t),hit=site(t+w,0);
+  return {
+    title:`Gap of ${w} · ${hit?'mark':'miss'}`,subtitle:`Ticks ${fmt(t)} → ${fmt(t+w)}`,
+    preview(ctx){
+      const dx=320/(w+9),dy=100/(w+1);
+      for(let i=0;i<=w;i++) for(let x=-w-4;x<=4;x++){
+        const v=site(t+i,x);
+        ctx.fillStyle=x===0?(v?blue:sky):!i && x>=-w && x<0?gold:v?ink:paper;
+        ctx.fillRect((x+w+4)*dx,i*dy,Math.ceil(dx),Math.ceil(dy));
+      }
+      ctx.strokeStyle=coral;
+      ctx.lineWidth=4;
+      ctx.strokeRect((w+4)*dx,100-Math.max(dy,10),dx,Math.max(dy,10)-2);
+    }
+  };
+}),i=>goTo(featured[i]));
+function goTo(t) {
+  if(!seeds.includes(t)){
+    if($('example').length>seeds.length) $('example').remove(seeds.length);
+    addExample(t);
+  }
+  $('example').value=t;
+  showExample();
+}
+function nextGap(hit){
+  const list=events.get(width)[hit];
+  goTo(list.find(t=>t>start)??list[0]);
+}
+$('gapSize').onchange=()=>{
+  const [misses,hits]=events.get(Number($('gapSize').value));
+  goTo(Math.min(misses[0]??Infinity,hits[0]??Infinity));
+};
+$('hit').onclick=()=>nextGap(1);
+$('miss').onclick=()=>nextGap(0);
+$('example').value=13001;
 let start, width, tick, erased, replay = false;
 // The western half is driven by the original centre readings. As in the first
 // wall, only black centre ticks prescribe what the western neighbour must be.
@@ -87,7 +134,7 @@ function drawGap(canvas,w) {
   s.outline(x(position)-1,y(tick)-1,unit+1,unit+1,'#fff',4);
   s.outline(x(position)-1,y(tick)-1,unit+1,unit+1,coral,2.4);
   s.path([[x0-6,y(tick)+unit/2],[x0,y(tick)+unit/2]],coral,2);
-  pickRows(canvas,top,unit,rows,i=>setTime(clamp(start-before+i,start,start+width)));
+  pickRows(canvas,top+before*unit,unit,width+1,i=>setTime(start+i),()=>tick-start);
 }
 const paintGap=watch('gap',drawGap);
 const setTime=player('time','Tick',t=>{
@@ -113,6 +160,12 @@ const setTime=player('time','Tick',t=>{
 function showExample() {
   start=Number($('example').value);
   width=gapWidth(start);
+  choose('marks',featured.indexOf(start));
+  const [misses,hits]=events.get(width);
+  $('gapSize').value=width;
+  $('tally').textContent=`${fmt(hits.length)} ${hits.length===1?'mark':'marks'} · ${fmt(misses.length)} ${misses.length===1?'miss':'misses'} with this width.`;
+  $('hit').disabled=hits.length===0 || (hits.length===1 && hits[0]===start);
+  $('miss').disabled=misses.length===0 || (misses.length===1 && misses[0]===start);
   erased=restartWest();
   setTime(start+width,start+width,start);
 }
@@ -123,36 +176,44 @@ $('erase').onclick=()=>{
   replay=!replay;
   $('erase').setAttribute('aria-pressed',String(replay));
   $('erase').textContent=replay?'Return to the original orbit':'Replay with the left side erased';
-  if(!replay) $('comparison').textContent='Try the gap of 18. The starting gap alone cannot tell you the outcome.';
+  if(!replay) $('comparison').textContent='Try erasing the left side. When the centre is black, its left neighbour alone determines the next centre colour.';
   setTime(tick);
 };
 showExample();
 
 const exponents=sequence(12,i=>4+i);
-let coins;
+let coins, power=12, scale='share';
 function drawBalance(canvas,w) {
   if (!coins) return;
   const s=surface(canvas,252);
   const l=45, r=w-25, top=14, bottom=213;
   const x=k=>l+(r-l)*(k-4)/11;
-  const y=p=>bottom-p*(bottom-top);
-  const k=Number($('power').value);
-  for(const p of [0,.25,.5,.75,1]){
-    s.label(100*p+'%',l-8,y(p),'right');
-    s.path([[l,y(p)],[r,y(p)]],p===.5?muted:'#d9e1e1',1,p===.5?[4,5]:[]);
+  const spread=scale==='spread';
+  const value=(p,a)=>spread?(p-.5)*2*Math.sqrt(2**a):p;
+  const extent=spread?Math.max(4, ...coins.flatMap(row=>row.map((v,i)=>Math.ceil(Math.abs(value(v,i+4)))))):1;
+  const lines=spread?[-extent,-extent/2,0,extent/2,extent]:[0,.25,.5,.75,1];
+  const y=p=>bottom-(spread?(p+extent)/(2*extent):p)*(bottom-top);
+  const k=power;
+  choose('scale',scale);
+  $('axis').textContent=spread?'Each unit is one standard deviation for fair coin tosses of this sample size. Positive values mean more black cells than white ones.':'Each point shows the percentage of black cells up to that sample size.';
+  for(const p of lines){
+    s.label(spread?p:100*p+'%',l-8,y(p),'right');
+    const centre=p===(spread?0:.5);
+    s.path([[l,y(p)],[r,y(p)]],centre?muted:'#d9e1e1',1,centre?[4,5]:[]);
   }
+  inspect(canvas,u=>Math.round(4+(u-l)*11/(r-l)),a=>{power=a; paintBalance();},()=>power,4,15);
   for(const a of w<480?[4,8,12,15]:[4,6,8,10,12,15]) s.label(fmt(2**a),x(a),bottom+21);
-  for(const series of coins) s.path(exponents.map((a,i)=>[x(a),y(series[i])]),'#b2bfc7',1.4);
-  const point=a=>[x(a),y(prefix[2**a]/2**a)];
+  for(const series of coins) s.path(exponents.map((a,i)=>[x(a),y(value(series[i],a))]),'#b2bfc7',1.4);
+  const point=a=>[x(a),y(value(prefix[2**a]/2**a,a))];
   s.path(exponents.map(point),blue,2.6);
   s.path([[x(k),top],[x(k),bottom]],blue,1,[3,4]);
   s.dot(...point(k),6,'white');
   s.dot(...point(k),4.5,blue);
   const n=2**k;
-  $('count').textContent=fmt(n);
+
   const delta=prefix[n]-n/2;
   const difference=delta ? `${fmt(Math.abs(delta))} ${delta>0?'above':'below'} half the sample` : 'exactly half the sample';
-  readout('share',(100*prefix[n]/n).toFixed(3)+'% black',
+  readout('share',fmt(n)+' readings · '+(spread?value(prefix[n]/n,k).toFixed(2)+'σ':(100*prefix[n]/n).toFixed(3)+'% black'),
     `The centre is black ${fmt(prefix[n])} times in ticks 0 to ${fmt(n-1)}. That is ${difference}.`);
 }
 const paintBalance=watch('balance',drawBalance);
@@ -170,6 +231,6 @@ function resample() {
   });
   paintBalance();
 }
-$('power').oninput=paintBalance;
+for(const b of $('scale').children) b.onclick=()=>{scale=b.value; paintBalance();};
 $('resample').onclick=resample;
 resample();

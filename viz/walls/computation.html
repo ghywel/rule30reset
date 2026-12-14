@@ -15,7 +15,7 @@
       <div class="eyebrow">Wall 5 of 5 &nbsp; / &nbsp; Problem 3 · Lower bounds on computation</div>
       <div class="lead">
         <h1>The cost of one bit</h1>
-        <p>Start with one black cell. You’re given just a number, <i>n</i>. What colour is the centre cell after <i>n</i> ticks? Try cutting away work, then see what any correct machine must read.</p>
+        <p>Which costs more to calculate, the outer edge or the centre? Move the gold target across the pyramid. The dark region shows every update kept by a direct simulation for that one bit.</p>
       </div>
     </div>
     <section class="study">
@@ -25,20 +25,25 @@
           <div class="legend"><span class="chip" style="--c:#17232c">Black</span><span class="chip" style="--c:#eef1f1">White</span><span class="chip" style="--c:#184bc6">Centre</span><span class="chip" style="--c:#ffcb46">Target</span></div>
         </div>
         <canvas id="cone" class="plot" role="img" aria-label="The diamond of cells that could influence a chosen centre cell"></canvas>
-        <figcaption>Time runs down. A change travels at most one column per tick. Follow both slopes up from the gold target. Cells outside those slopes cannot reach it in time. The blue column uses dark blue for black and pale blue for white.</figcaption>
-        <div id="target"></div>
+        <div id="targetReading" class="inspector"></div>
+        <figcaption><b>Hover to explore. Click or tap a square to hold it.</b> Use the arrow keys to move. Time runs down. The seed can spread only one place sideways per tick. A square outside the two orange slopes cannot reach the target in time. The blue column marks the centre.</figcaption>
+        <div class="flow" id="positions"><button value="west">Left edge</button><button value="middle">Centre</button><button value="half">Halfway out</button><button value="east">Right edge</button><button id="release">Follow pointer</button></div>
       </figure>
       <aside>
         <div>
+          <span class="label">Pyramid depth</span>
+          <div class="flow" id="depths"><button value="16">16</button><button value="64">64</button><button value="128">128</button></div>
+        </div>
+        <div>
           <span class="label">Which cells should we calculate?</span>
           <div class="flow" id="method">
-            <button value="all">Whole pyramid</button><button value="crop">Just the diamond</button>
+            <button value="all">Whole pyramid</button><button value="crop">Just the target’s region</button>
           </div>
         </div>
         <div id="cost" class="readout" aria-live="polite"></div>
         <div>
           <span class="label">Cell updates for the same answer</span>
-          <canvas id="comparison" class="plot" role="img" aria-label="Full pyramid and diamond update counts"></canvas>
+          <canvas id="comparison" class="plot" role="img" aria-label="Full pyramid and selected region update counts"></canvas>
         </div>
         <p class="note">The seed is free. We count one update per new square. Machine steps depend on how an algorithm represents and combines those squares.</p>
       </aside>
@@ -46,11 +51,11 @@
     <div class="explain">
       <article>
         <h3>How much can we skip?</h3>
-        <p>Look down from the seed. Beyond the growing triangle everything stays white. Look up from the target. Every tick back adds one possible parent on each side. The overlap is the diamond. We can omit the rest and still get exactly the same centre bit.</p>
+        <p>Look down from the seed. Beyond the growing triangle everything stays white. Look up from the target. Every tick back adds one possible parent on each side. For a central target the overlap is a diamond. On the outer edge it shrinks to a single diagonal. Omit everything else and the answer is unchanged.</p>
       </article>
       <article>
         <h3>Is that the best possible?</h3>
-        <p>Double the tick and both methods eventually do about four times as many updates. That tells us the cost of these two recipes. To rule out a shortcut, we need a <strong>lower bound</strong>, a cost every correct method must pay.</p>
+        <p>For the centre, doubling the tick eventually means about four times as many updates with either method. On the edge the cropped count just doubles. That tells us the cost of these two recipes. To rule out a shortcut, we need a <strong>lower bound</strong>, a cost every correct method must pay.</p>
       </article>
     </div>
     <div class="sub">
@@ -64,15 +69,16 @@
           <div class="legend"><span class="chip" style="--c:#bedaff">Seen</span><span class="chip" style="--c:#ffcb46">Reader</span><span class="chip" style="--c:#eef1f1">Ahead</span></div>
         </div>
         <canvas id="tapes" class="plot" role="img" aria-label="Two binary tick numbers sharing their first digits, with one reader moving along both"></canvas>
-        <figcaption>Each square holds a digit or a blank (□). The first digit is worth 1, then 2, then 4, doubling at each step. The answers above the tapes come from running Rule 30. The reader shows the earliest any machine could see each digit.</figcaption>
+        <figcaption>Hover or tap a digit to read up to it. Each square holds a digit or a blank (□). The first digit is worth 1, then 2, then 4, doubling at each step. The answers above the tapes come from running Rule 30. The reader shows the earliest any machine could see each digit.</figcaption>
         <div id="reader"></div>
       </figure>
       <aside>
         <div>
-          <div class="pair"><label for="digits">Matching digits, k</label><output for="digits" id="same"></output></div>
-          <input id="digits" type="range" min="2" max="13" value="8">
+          <label for="digits">Matching digits, k</label>
+          <select id="digits"></select>
+          <p class="note" id="tally"></p>
         </div>
-        <div class="flow"><button id="last">Jump to first difference</button></div>
+        <div class="flow"><button id="other">Another pair</button><button id="last">Jump to first difference</button></div>
         <div class="readout" id="bound" aria-live="polite"></div>
         <p class="note">Adding 2ᵏ appends one digit on this tape. For each k shown, the browser finds two such ticks with opposite centre colours.</p>
       </aside>

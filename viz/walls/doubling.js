@@ -17,13 +17,15 @@ function drawPairs(canvas,w) {
   const colours = [blue,'#9541b6',coral,'#286981'];
   const bitSize=Math.min(28,gap-4);
   s.label('Start',x(0),13,'center',muted,true);
-  s.box(x(1)-bitSize/2-3,28,x(word.length-1)-x(1)+bitSize+6,bitSize+6,gold);
+  const reset=resets(word.slice(0,-1))[0];
+  if(reset) s.box(x(reset[0]+1)-bitSize/2-2,28,(reset[1]-reset[0])*gap+bitSize+4,bitSize+6,gold);
   s.box(x(word.length)-bitSize/2-3,28,bitSize+6,bitSize+6,sky);
   s.label('Read →',x(1)+(word.length-2)*gap/2,13,'center',ink,true);
   s.label('+1',x(word.length),13,'center',blue,true);
   if(step>0) s.box(x(step)-nodeWidth/2-2,66,nodeWidth+4,s.height-70,'#edf3ff');
   word.forEach((bit,i)=>{
     const px=x(i+1);
+    if(!bit) s.outline(px-bitSize/2,31,bitSize,bitSize,'#9aaab5',1);
     s.box(px-bitSize/2,31,bitSize,bitSize,bit?ink:'white');
     s.label(bit,px,31+bitSize/2,'center',bit?'white':ink,true);
   });
@@ -52,7 +54,7 @@ function drawPairs(canvas,w) {
   });
   ctx.globalAlpha=1;
   canvas.classList.add('pick');
-  canvas.onclick=e=>setStep(clamp(Math.round((e.clientX-canvas.getBoundingClientRect().left-22)/gap),0,word.length));
+  inspect(canvas,u=>Math.round((u-22)/gap),setStep,()=>step,0,word.length);
 }
 const paintPairs=watch('pairs',drawPairs);
 const setStep=player('steps','Step',j=>{
@@ -61,20 +63,40 @@ const setStep=player('steps','Step',j=>{
   const states=paths[j], agree=states.length===1;
   let message='The scan starts with every possible right and middle parent.';
   if(j) message=`After reading <b>${word.slice(0,j).join('')}</b>, ${agree?'the pair is':'the possible pairs are'} ${states.map(pairName).join(', ')}.`;
-  if(j===word.length-1) message+=' Read the extra cell next.';
-  if(j===word.length) message+=agree?' All four histories now give the same pair. Every step farther left is fixed.':' Two black cells fail this reset test. Different pasts can still give different pairs.';
+  if (agree) message+=` All four guesses first agree at step ${paths.findIndex(states=>states.length===1)}. They stay together from then on.`;
+  else if(j===word.length-1) message+=' Read the extra cell next.';
+  else if(j===word.length) message+=' These inputs leave different possible pasts. Try flipping a bit.';
   readout('pairStatus',agree?'Four paths, one pair':states.length+' possible pairs',message);
 },650);
-function resetWord(z) {
+function resetWord(z,edit=false) {
   extra=z;
   choose('extra',z);
-  word=[0,...Array(Number($('run').value)).fill(1),0,z];
+  if(!edit) word=[0,...Array(Number($('run').value)).fill(1),0,z];
+  word[word.length-1]=z;
+  const group=$('word');
+  if(group.children.length!==word.length){
+    group.replaceChildren();
+    word.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.setAttribute('aria-label','Black at scan step '+(i+1));
+      b.onclick=()=>{
+        word[i]^=1;
+        if(i<word.length-1) $('run').value='edit';
+        resetWord(word.at(-1),true);
+      };
+      group.append(b);
+    });
+  }
+  word.forEach((v,i)=>{
+    group.children[i].textContent=v;
+    group.children[i].setAttribute('aria-pressed',!!v);
+  });
   paths=[[0,1,2,3]];
   for (const bit of word) paths.push([...new Set(paths.at(-1).map(p=>advance(p,bit)))]);
   setStep(word.length,word.length,0);
 }
 $('run').onchange=()=>resetWord(extra);
-for(const b of $('extra').children) b.onclick=()=>resetWord(Number(b.value));
+for(const b of $('extra').children) b.onclick=()=>resetWord(Number(b.value),true);
 $('before').onclick=()=>setStep(word.length-1);
 $('after').onclick=()=>setStep(word.length);
 resetWord(1);
@@ -152,6 +174,29 @@ function loadExcursion(){
     `Wheels increase to the right. The source is immediately left of wheel ${origin}. ${first.returned ? 'The next white wheel is '+(origin+end)+'.' : 'No white return through wheel '+end+'.'} Each highlighted run encloses 1, 4, 7, … black cells between whites.`;
   setPhase(control?1:latest,period-1,0);
 }
+const paintDelays=watch('delays',(canvas,w)=>{
+  if(!data) return;
+  const {period,hits,latest,control,end}=data;
+  const peak=hits[latest][1], dx=(w-52)/period;
+  const s=surface(canvas,188), y=b=>149-b/peak*117;
+  s.label('Wheels from divider',0,11,'left');
+  for(const b of [0,Math.floor(peak/2),peak]){
+    s.label(b,31,y(b),'right');
+    s.path([[39,y(b)],[w-12,y(b)]],'#d5dfe3',1);
+  }
+  hits.forEach(([,b],i)=>{
+    const x=39+i*dx, h=149-y(b);
+    s.box(x,y(b),dx-(dx>4?1:0),h,i===phase?coral:blue);
+    if((i===0 || i===period-1 || i===phase) && (i===phase || Math.abs(i-phase)*dx>24))
+      s.label(i,x+dx/2,163,'center',i===phase?coral:ink,true);
+  });
+  if(control) s.path([[39,y(end)],[w-12,y(end)]],mint,2,[4,3]);
+  s.label('Phase',w/2,181);
+  inspect(canvas,x=>Math.floor((x-39)/dx),setPhase,()=>phase,0,period-1);
+  $('delayGuide').textContent=`Hover or tap any bar. Phase ${phase} (orange) needs ${hits[phase][1]} wheels. `+
+    (control ? 'Bars above the green line cross the next white divider before a reset.' :
+    `${hits.filter(([,b])=>b<=7).length} of ${period} phases find a reset within seven wheels. The longest wait is ${peak}.`);
+});
 const paintCycle=watch('cycle',(canvas,w)=>{
   if(!data) return;
   const {p,word,first}=data;
@@ -160,6 +205,12 @@ const paintCycle=watch('cycle',(canvas,w)=>{
   const dx=Math.min(46,(w-95)/p);
   const start=91+(w-95-p*dx)/2;
   const offset=phase%p;
+  const base=Math.floor(phase/(2*p))*2*p;
+  inspect(canvas,(u,v)=>{
+    const column=Math.floor((u-start)/dx);
+    if(column<0||column>=p) return -1;
+    return base+column+(v>=76?p:0);
+  },setPhase,()=>phase,0,data.period-1);
   const rows=[[...word].map(Number),bits.slice(0,p),bits.slice(p)];
   rows.forEach((row,i)=>{
     const y=4+i*38;
@@ -184,14 +235,15 @@ function drawClock(canvas,w) {
   const windowWidth=Math.min(count,maxCols);
   const maxStart=count-windowWidth;
   $('scroll').hidden=maxStart===0;
-  $('offset').max=maxStart;
+  panJump=Math.max(1,windowWidth-3);
   const [open,close]=hits[phase];
-  if (!manualPan) $('offset').value=clamp(close-Math.floor(windowWidth*.76),0,maxStart);
-  const offset=Number($('offset').value);
-  $('where').textContent=offset+origin;
-  const nRows=Math.min(16,period);
-  const start=clamp(phase-7,0,period-nRows);
-  const dx=Math.min(34,(w-axis-14)/windowWidth),dy=Math.min(36,Math.max(17,320/nRows));
+  if(!manualPan) pan=close-Math.floor(windowWidth*.76);
+  const offset=pan=clamp(pan,0,maxStart);
+  $('left').disabled=offset===0;
+  $('right').disabled=offset===maxStart;
+  const nRows=period===20?20:Math.min(16,period);
+  const start=Math.floor(phase/nRows)*nRows;
+  const dx=Math.min(34,(w-axis-14)/windowWidth),dy=Math.min(36,Math.max(16,320/nRows));
   const left=axis+(w-axis-14-windowWidth*dx)/2, top=46;
   const s=surface(canvas,top+dy*nRows+30);
   const x=j=>left+(j-offset)*dx;
@@ -219,15 +271,16 @@ function drawClock(canvas,w) {
   if(open>=offset && close<=last) s.outline(x(open),y(phase),(close-open+1)*dx,dy-1,coral,2.5);
   const location = close>last ? 'Reset →' : open<offset ? '← Reset' : period+' phases';
   s.label(`Wheels ${origin+offset}–${origin+last} · ${location}`,left+windowWidth*dx/2,s.height-12);
-  pickRows(canvas,top,dy,nRows,i=>setPhase(start+i));
+  pickRows(canvas,top,dy,nRows,i=>setPhase(start+i),()=>phase-start);
 }
-let manualPan=false;
+let manualPan=false,pan=0,panJump;
 const paintClock=watch('clock',drawClock);
 const setPhase=player('phases','Phase',t=>{
   phase=t;
   const {hits,origin,first,control,p,end}=data;
   const [a,b]=hits[phase];
   manualPan=false;
+  paintDelays();
   paintCycle();
   paintClock();
   const explain=control && b>end ?
@@ -237,7 +290,9 @@ const setPhase=player('phases','Phase',t=>{
   readout('catch',`Caught at wheel ${b+origin}`,explain,
     `The first wheel after the divider reads <b>${v}</b> now (orange) and <b>${1-v}</b> after ${p} ${p===1?'tick':'ticks'} (blue).`);
 },550);
-$('offset').oninput=()=>{manualPan=true; paintClock();};
+$('left').onclick=()=>{manualPan=true; pan-=panJump; paintClock();};
+$('right').onclick=()=>{manualPan=true; pan+=panJump; paintClock();};
+$('early').onclick=()=>setPhase(data.hits.reduce((best,h,t)=>h[1]<data.hits[best][1]?t:best,0));
 $('source').onchange=loadExcursion;
 $('late').onclick=()=>setPhase(data.latest);
 $('miss').onclick=()=>setPhase(phase===1?9:1);
@@ -279,9 +334,8 @@ const startingTicks=sequence(8,i=>{
 function drawLayers(canvas,w){
   const k=Number($('target').value);
   const width=Number($('band').value),age=Number($('age').value);
-  $('ageValue').textContent=age;
-  $('k').textContent=k;
-  $('bandValue').textContent=width;
+  choose('presets',width);
+  $('enough').textContent='Find a width for all eight ticks';
   const scans=startingTicks.map((b,i)=>{
     const t=512+i, layers=schedule(width,t,k);
     const done=layers.filter(row=>row.hit).length;
@@ -323,4 +377,23 @@ function drawLayers(canvas,w){
     `This width works for ${scans.filter(v=>v.done===k).length} of the 8 starting ticks shown.`);
 }
 const paintLayers=watch('layers',drawLayers);
-for(const id of ['target','band','age']) $(id).oninput=paintLayers;
+for(const id of ['target','band']) $(id).onchange=()=>{
+  const field=$(id);
+  field.value=clamp(Math.round(Number(field.value)),Number(field.min),Number(field.max));
+  paintLayers();
+};
+for(const button of $('presets').children) button.onclick=()=>{$('band').value=button.value;paintLayers();};
+$('enough').onclick=()=>{
+  const k=Number($('target').value);
+  for(let w=8;w<=128;w++){
+    if(startingTicks.every((_,i)=>schedule(w,512+i,k).every(v=>v.hit))){
+      $('band').value=w;
+      paintLayers();
+      $('enough').textContent=`All eight work at width ${w}`;
+      return;
+    }
+  }
+  $('band').value=128;
+  paintLayers();
+  $('enough').textContent='No common width up to 128';
+};

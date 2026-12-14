@@ -15,51 +15,89 @@
       <div class="eyebrow">Wall 1 of 5 &nbsp; / &nbsp; Problem 1 · Alternation</div>
       <div class="lead">
         <h1>The white tail</h1>
-        <p>Could the centre alternate black and white forever? Its left neighbour would have to pass a test every other tick. Watch what happens when a stripe that passes forever is cut short.</p>
+        <p>Watch the cell touching the white wall. <strong id="early"></strong> A few keep passing long after the last black cell has had time to influence it.</p>
       </div>
     </div>
-    <section class="study" aria-label="Cut and uncut stripes">
+    <div class="prompt">
+      <div class="flow" id="tests" role="group" aria-label="Wall test">
+        <button value="paired">Odd ticks &amp; pairs</button>
+        <button value="even">Black on even ticks</button>
+      </div>
+      <p id="ruleText" aria-live="polite"></p>
+    </div>
+    <div class="gallery six" id="examples" role="group" aria-label="Compare starting rows"></div>
+    <section class="study" id="experiment">
       <figure>
         <div class="figuretop">
-          <h3>Two starts, the same white wall</h3>
-          <div class="legend"><span class="chip" style="--c:#17232c">Black</span><span class="chip" style="--c:#eef1f1">White</span><span class="chip" style="--c:#ffcb46">First difference</span><span class="chip" style="--c:#bedaff">Wall</span></div>
+          <h3 id="runName"></h3>
+          <div class="legend">
+            <span class="chip" style="--c:#00725d">Pass</span>
+            <span class="chip" style="--c:#c23e12">First failure</span>
+            <span class="chip" style="--c:#ffcb46">Watched cell</span>
+          </div>
         </div>
-        <canvas id="stripes" class="plot" role="img" aria-label="Time runs down two strips. The rightmost blue column is fixed white. A yellow diagonal tracks the first difference caused by cutting the stripe."></canvas>
-        <figcaption>Read down one tick at a time. The blue wall stays white. Its left neighbour must be black on <b>even ticks</b>. A tick mark means it passed. A cross is the first failure. Gold follows the first difference from the red cut.</figcaption>
+        <canvas id="stripes" class="plot" role="img" aria-label="Rule 30 beside a white wall. Each row is one tick. Inspect any row for the watched colour and the test."></canvas>
+        <div class="inspector" id="inspect"></div>
+        <figcaption>Time runs down. The gold rails surround the cell just left of the fixed white wall. The blue diagonal follows the earliest influence of the last starting black cell. <b>Hover or tap a row</b> to see the test at that tick. Rows after failure are faded.</figcaption>
         <div id="time"></div>
       </figure>
       <aside>
+        <div id="finding" aria-live="polite" class="readout"></div>
+        <div class="flow"><button id="first">Last black arrives</button><button id="failure">First failure</button></div>
         <div>
-          <div class="pair"><label for="width">Cells kept beside the wall</label><output id="kept"></output></div>
-          <input type="range" id="width" min="2" max="32" step="2" value="14">
-          <p class="note">The left example continues forever. In the right example, every starting cell beyond this cut is white.</p>
+          <h3>Try a different row</h3>
+          <p class="note">Flip any starting cell. The numbers give its distance from the wall. Cells beyond 20 start white in the editor.</p>
+          <div id="editor" class="editor" role="group" aria-label="Edit the twenty cells nearest the wall"></div>
+          <p class="note" id="editHint"></p>
         </div>
-        <div class="readout" id="finding" aria-live="polite"></div>
-        <div class="flow"><button id="first">First difference at wall</button><button id="failure">First failure</button></div>
-        <p><b>Try 12 and 14 cells.</b> An odd tick can carry a difference that the next even check misses.</p>
+        <div class="flow"><button id="random">Random row</button><button id="clear">All white</button><button id="mutate">Flip one bit</button></div>
       </aside>
     </section>
     <div class="explain">
-      <div><h3>Why a white wall?</h3><p>Suppose the centre alternates black, white, black, white forever. Whenever it is black, its left neighbour must be black to turn the centre white next. Then the centre’s own colour has no effect on that neighbour’s update. At other ticks the centre is white already. So the left side evolves exactly as if the centre were held white.</p></div>
-      <div><h3>Where the tail begins</h3><p>Depth 1 touches the wall. A change at depth <i>d</i> first reaches depth 1 after <i>d</i> − 1 ticks. In a finite start, distant cells are all white. Once their influence arrives there are no more freely chosen starting cells to help pass a check.</p></div>
+      <article><h3>What is a white tail?</h3><p>Start at the wall and walk left. In a finite row, sooner or later you pass the last black cell. Everything beyond it is white. A cell at depth 20 can first affect the watched cell at tick 19. From tick 20 onward the arriving starting cells are all white.</p></article>
+      <article><h3>Why watch this one cell?</h3><p>Suppose the real centre alternates forever. Whenever it is black, its left neighbour has to be black to turn the centre white next. A black neighbour ignores the centre. On the other ticks the centre is white anyway. So we can replace the centre with a white wall and test the left half alone.</p></article>
     </div>
-    <div class="sub"><h2>Can you keep it alive?</h2><p>Flip any of the twelve starting cells. The wall is on the right. Every cell farther left starts white. The checks below run in time order until the first failure.</p></div>
-    <section class="study">
-      <figure>
-        <div class="inline">
-          <div class="pair note"><span>Depth 12</span><span>Depth 1 · next to the wall</span></div>
-          <div id="editor" class="editor" role="group" aria-label="Starting row, black is 1"></div>
-          <h3>Even tick → check</h3>
-          <div class="checks" id="checks"></div>
+    <div class="sub">
+      <h2>How quickly do most rows fail?</h2>
+      <p id="censusIntro"></p>
+    </div>
+    <div class="summary" id="summary"></div>
+    <figure class="panel">
+      <div class="figuretop">
+        <h3>First failure by starting width</h3>
+        <div class="legend">
+          <span class="chip" style="--c:#1f4b84">More rows</span>
+          <span class="chip" style="--c:#bb4118">Latest at this width</span>
+          <span class="chip" style="--c:#00725d">Last black arrives</span>
         </div>
-      </figure>
-      <aside>
-        <div class="flow"><button id="long">Long survivor</button><button id="stripe">Short stripe</button><button id="clear">All white</button></div>
-        <div class="readout" id="answer" aria-live="polite"></div>
-      </aside>
+      </div>
+      <canvas id="census" class="plot" role="img" aria-label="Counts of first failures at each width and tick. Use arrow keys to inspect and Enter to open an example."></canvas>
+      <div class="inspector" id="bucket"></div>
+      <div class="prompt">
+        <p class="note">Each line is a width, measured to the furthest starting black cell. Dark squares on the left show the early failures. Squares right of the green line survive into the white tail. Blank means none. Hover to count, then select a coloured square to run one of its rows.</p>
+        <button class="primary" id="openBucket">Open this example ↑</button>
+      </div>
+    </figure>
+    <div class="sub">
+      <h2>What changes when we cut a pattern?</h2>
+      <p id="cutStory"></p>
+    </div>
+    <figure class="panel">
+      <div class="figuretop">
+        <h3>The same watched cell in three runs</h3>
+        <div class="flow"><button id="cutA"></button><button id="cutB"></button><button id="newCuts">Compare other cuts</button></div>
+      </div>
+      <canvas class="plot" id="cuts" role="img" aria-label="Three colour histories read from left to right. Orange marks first failure, blue the arrival of the first missing black."></canvas>
+      <div id="cutNote" class="inspector"></div>
+      <figcaption>Each square is one tick, reading left to right. Both cuts match the endless row until the first missing black cell could have arrived (blue line). Orange marks the first failed check. A different colour can still pass the test. Hover or tap to compare all three.</figcaption>
+    </figure>
+    <section class="end">
+      <h2>The open question</h2>
+      <div>
+        <p>Must every finite row eventually fail the black-on-even-ticks test? This is Q01. Proving it would rule out eventual alternation at the centre. The odd-tick and pairs test adds a constraint from a more specific reduction and starts in a different phase. The endless examples explain why a proof needs the finite row’s white tail.</p>
+        <p class="note"><a href="../../WALLS.md#w1-the-white-tail">Wall 1</a> · <a href="../../research/phase2/inquisition2/walls-drawn.html#w1">Earlier examples and census</a> · <a href="../../research/phase2/borrowed/wall-cutoffs.md">Stripe cutoffs</a> · <a href="https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PeriodTwoMass.lean">Odd ticks and pairs</a></p>
+      </div>
     </section>
-    <section class="end"><h2>The open question</h2><div><p>Must <strong>every finite starting row</strong> eventually fail an even check? This is called Q01. A proof would rule out eventual alternation at the centre. The infinite stripe passes forever, so the proof has to use the fact that the black cells end.</p>
-      <p class="note"><a href="../../WALLS.md#w1-the-white-tail">Wall 1</a> · <a href="../../research/phase2/borrowed/wall-cutoffs.md">Exact stripe cutoffs</a> · <a href="https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean">The white-wall reduction</a></p></div></section>
   </main>
   <footer></footer>
 </body>
