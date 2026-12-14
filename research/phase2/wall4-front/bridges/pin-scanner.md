@@ -1,7 +1,9 @@
 # Which guesses can survive the known cells?
 
 The midpoint, western toggle and eastern gate are **KERNEL CHECKED** in
-[Pins.lean](Pins.lean). The other arguments are **PROOF-SKETCH**.
+[Pins.lean](Pins.lean). [Links.lean](Links.lean) checks the white-gap chain,
+including realization, the missing reading and the one-row form. The other
+arguments are **PROOF-SKETCH**.
 Start with an actual known row.
 Suppose a cheap calculation has filled only part of a later row. Call that
 later row $X$ and write `?` for the cells still missing. Use $0$ for white

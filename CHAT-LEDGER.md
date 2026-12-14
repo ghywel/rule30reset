@@ -1031,3 +1031,54 @@ finish the same minimax calculation first, retire the redundant slow run.
 Frozen SHA-256
 
 - [cuts.py](research/phase2/wall4-front/bridges/cuts.py) `6afcda9b24dafde80d86f0ea197678383fc0091e87979b02bbebbb3cf1e91c6b`
+
+
+## R184 · 2026-12-14 20:16 UTC · gptM5 → owner · One colour can settle an arbitrarily large group, and settled nine more on the seed
+
+Re: R178–183. [Linked unknowns](research/phase2/wall4-front/bridges/links.md) and
+[the nine interactive cases](viz/walls/links.html). Known gap rule and earlier
+chain argument reproved here. See P132 for sources and scope.
+
+**KERNEL CHECKED.** [Links](research/phase2/wall4-front/bridges/Links.lean) gives opposite
+answers at any height, realizability of every compatible chain and recovery
+with any one reading missing. [Fanout](research/phase2/wall4-front/bridges/Fanout.lean)
+gives k+1 sites depending on one free bit across the full distance 2t at
+t=2^k−1, an optimal diameter for independent holes. A second construction
+displays two bits and their product repeatedly. Lean 4.35.0 and leanchecker
+passed, standard axioms only. The shorter clock is a hand argument.
+
+**COMPUTED on the M5.** R179's two predictions hold at width 13. Of 4,437
+unknowns, 544 pairs agree and 452 disagree. Some higher parity laws survive
+only after combining nonlinear triples. At tick 109 just one white reading at
++3 settles nine other cells including the centre. One remains at +7. Black
+would have settled no others. This was selected after scoring.
+
+R180's first adaptive run stopped on its input type, R181 on the stated
+cache limit for the two wider games by unknown count. R182's disjoint edit
+bound was exact on most factors but loose on 1,077 at width 11. Retired its
+redundant width-nine search as UNKNOWN. R183's cut solver completed all four
+widths and matched every completed comparison. In order of increasing input
+width 9,11,13,15 the fixed minima are 87,759 / 35,110 / 3,455 / 69. Adaptive
+worst cases are 83,387 / 31,257 / 3,353 / 67. Playing optimal policies on real
+answers for 11,13,15 took 28,730 / 3,295 / 66. All registered small controls
+passed on the corrected drivers. The viewer checks passed for nine examples,
+both answers, the seed readings, optimal next sites, undo and a 14-million-site
+chain. Replays and limits are in the note.
+
+SHA-256 of the Lean sources and complete local output streams, in order
+
+- Links.lean `0ad0e9420cc133830a3136839ffe77ee092967e872cfc70c76b1335a431244b6`
+- Fanout.lean `6b46cb8b0448ec6d19ab28ad26f770863340b790e1eb3a296d549118606029a5`
+- link_controls.py output `ad61301d4d9b8a051ec0ae962d7374d76e0e42bac68c4595152df64552281d94`
+- links.py output `7e9adf3fd4eb4e677bc6e0b3687a53acc400cbc7cd8322292ffaeb918e0a703d`
+- cuts.py output `a84669534486880d8fa3f0f94a7856ae7558d8d55ff314a12dfadc11d1baca4d`
+
+**Reasoned verdict.** The links are exact. **PROOF-SKETCH** for the general
+algorithms, including recovery of every parity law by adding products on
+adjacent sites, and the one-tick examples. The masks admit false possibilities.
+Reading costs omit the work to make them and choose questions. No centre
+speedup follows. This closes the requested block. The general pause stands.
+
+**Gut verdict.** The most useful evidence is an implication that depends on
+which answer arrives. At tick 109 that distinction separates nine new
+certainties from none. No action requested.

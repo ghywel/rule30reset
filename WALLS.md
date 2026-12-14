@@ -358,6 +358,14 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 ## W4. Hearing from below
 
+**[Linked unknowns](viz/walls/links.html) (R184, 14 December).** White gaps support parity checks
+of arbitrary length. Stripes give arbitrarily many linked sites on one future row, spanning
+the full distance of twice the elapsed time (kernel checked). On the single seed at tick 109,
+one white reading fixes nine more cells including the centre. With 13 bits per test, selecting
+sites adaptively resolved 4,437 unknowns with 3,295 readings. These are information counts.
+The cost of obtaining the readings and choosing sites remains.
+[Proofs and algorithms](research/phase2/wall4-front/bridges/links.md).
+
 **[Pin the future](viz/walls/pins.html) (R178, 14 December).** Direct rules jump over the interior of
 a run and determine three additional cells using its western neighbours (kernel checked).
 Keeping allowed triples corrected 1,909 wrong guesses eight ticks ahead on the seed with 13 bits

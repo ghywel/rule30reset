@@ -1078,6 +1078,28 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   blocks. The two-flip readout concerns a fresh correction, distinct from R162's accumulated error.
   No priority claim.
 
+## P132 · 2026-12-14 · Linked unknowns and adaptive observations
+
+- **Our work.** [R179–R184](research/phase2/wall4-front/bridges/links.md) check both signs of a link,
+  chains of any length and [two stripe constructions](research/phase2/wall4-front/bridges/fanout.md).
+  On R178's masks we calculate all single-reading implications, all parity checks and optimal
+  fixed and adaptive reading counts.
+- **Known, reproved or used here.** P131 covers the local pin calculations.
+  [The earlier chain](research/phase2/wall4-front/bridges/pin-scanner.md) already gave the white-gap
+  parity and its converse. [Links.lean](research/phase2/wall4-front/bridges/Links.lean) checks both,
+  including the construction for any compatible readings. The stripe argument builds on
+  [finite stripes](research/phase2/wall4-front/bridges/patches.md). Its shorter clock uses the kit's
+  [third doubling veto](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30RightEdgeDoublingParity.lean#L149-L157).
+  Computing affine relations by propagating spans has a long history. See Müller-Olm and
+  Seidl, [A Note on Karr’s Algorithm](https://www.uni-muenster.de/imperia/md/content/informatik/agmueller-olm/publications/icalp04.pdf),
+  introduction, for the affine program setting. The four-state path argument and adjacent
+  product calculation are given directly here.
+- **Found by.** R179–R183 searched the record for parity checks, affine hull, conditional
+  dependence, pinning, trellis, minimum observations, adaptive queries and test cover.
+  Searches for probe costs alone miss the white-gap argument and right-edge clock.
+  Path consistency, affine spans, distinguishing sets and minimax are general tools.
+  No priority claim.
+
 ## P130 · 2026-12-14 · Mixed differences across the walls
 
 - **Ours.** [R169](research/phase2/wall4-front/bridges/README.md) applies the R162 birth

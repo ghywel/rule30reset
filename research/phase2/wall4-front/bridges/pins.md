@@ -10,6 +10,9 @@ one test. The links were still useful after a second eight-tick jump.
 A pin is a certainty conditional only on the stated input. A guess can be scored
 or rejected. It never becomes a pin merely by passing the checks.
 
+**[Linked unknowns](links.md)** follows the remaining question marks.
+[Choose a cell](../../../../viz/walls/links.html) to see what either answer would settle.
+
 ## Start with one row
 
 Use 0 for white, 1 for black. The new colour is the left parent XOR the OR of the

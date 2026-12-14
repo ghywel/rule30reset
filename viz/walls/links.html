@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linked unknowns · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <link rel="stylesheet" href="links.css">
+  <script src="common.js" defer></script>
+  <script src="links.js" defer></script>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 &nbsp; / &nbsp; Reasoning with partial rows</div>
+      <div class="lead">
+        <h1>Linked unknowns</h1>
+        <p>A question mark can still carry information. Two cells may have to match, disagree or satisfy a rule with other cells. <strong>Choose one unknown</strong> to see what each possible colour would settle.</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop"><h3 id="which"></h3><span id="remain"></span></div>
+        <div id="live" class="band"></div>
+        <div class="legend"><span class="chip" style="--c:#c2cdcf">Already known</span><span class="chip" style="--c:#184bc6">Selected or supplied</span><span class="chip" style="--c:#80dcb9">Deduced</span></div>
+        <div id="forks">
+          <div id="fork0"></div>
+          <div id="fork1"></div>
+        </div>
+        <div class="inspector" id="verdict" aria-live="polite"></div>
+        <div class="flow"><button class="primary" id="take">Read this cell from the seed</button><button id="undo">Undo</button><button id="reset">Start again</button></div>
+        <figcaption>A white square is 0 and a black square is 1. Trying a colour assumes it. Undo any assumptions to read the real seed. Each real reading uses only the chosen cell’s 17 ancestors.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <label for="case">Explore a different dependency</label>
+          <select id="case">
+            <optgroup label="Single seed · eight ticks ahead">
+              <option value="nine">One reading settles nine more</option>
+              <option value="seven">A second cascade</option>
+              <option value="four">Four cells, one parity rule</option>
+              <option value="choice">Which cell to ask next?</option>
+            </optgroup>
+            <optgroup label="Constructed Rule 30 rows">
+              <option value="opposite">Two opposite cells</option>
+              <option value="same">Two matching cells</option>
+              <option value="stripe">Linked across 30 sites</option>
+              <option value="both">Two hidden bits interact</option>
+              <option value="marker">Exactly one white cell</option>
+            </optgroup>
+          </select>
+        </div>
+        <div id="description" class="readout"></div>
+        <div id="costs"></div>
+        <button id="suggest"></button>
+        <details><summary>Where are the possibilities from?</summary><p id="source" class="note"></p></details>
+      </aside>
+    </section>
+    <div class="panel options">
+      <div class="figuretop"><h3>Patterns still allowed</h3><span class="note">Each strip is one possible answer under the tests.</span></div>
+      <div id="words"></div>
+    </div>
+    <div class="sub">
+      <h2>How far can a link reach?</h2>
+      <p>Give the starting row eight unknown cells separated by white gaps. At the tick when the two ends of each gap first meet, a white midpoint says its endpoints match. A black midpoint says they differ. <strong>Supply just one endpoint</strong> to solve the chain in both directions.</p>
+    </div>
+    <section class="study">
+      <figure>
+        <h3>Starting endpoints</h3>
+        <div id="ends" class="band"></div>
+        <div id="bridges" class="band"></div>
+        <div class="figuretop"><h3 id="midtime"></h3><span class="note">Select a midpoint to change its colour.</span></div>
+        <p id="reach" class="inspector" aria-live="polite"></p>
+        <figcaption>The white cells in each gap are omitted. Spacing in this diagram is schematic. The same relation holds at all three scales, without computing any intervening row.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <span class="label">Height of each gap triangle</span>
+          <div class="flow" id="height"><button value="2">2 ticks</button><button value="15">15 ticks</button><button value="1000000">1 million</button></div>
+        </div>
+        <div>
+          <span class="label" id="ask"></span>
+          <div class="flow" id="supply"><button value="0">White</button><button value="1">Black</button><button value="-1">Forget</button></div>
+        </div>
+        <p class="note">The observation changes what we know. No signal jumps from cell to cell. All the midpoint colours were already consequences of one starting row.</p>
+      </aside>
+    </section>
+    <div class="end">
+      <h3>What the test counts</h3>
+      <div>
+        <p>On the single seed, using 13 starting bits per test left 4,437 question marks across 256 rows. An optimal fixed set of 3,455 readings answers all of them under these tests. Choosing the next site in response to earlier answers reduces the worst-case total to 3,353. Playing a strategy with that guarantee on the real rows used 3,295 readings.</p>
+        <p>The counts measure how many colours must be supplied. Finding the best questions and computing their answers also cost work. These counts alone give no bound on the time needed for the centre.</p>
+        <p><a href="pins.html">How the first pins work</a> · <a href="../../research/phase2/wall4-front/bridges/links.md">Proofs, algorithms and exact counts</a></p>
+      </div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

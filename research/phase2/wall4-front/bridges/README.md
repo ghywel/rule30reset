@@ -1,8 +1,14 @@
 # What information survives the correction?
 
-R167–R178 · 14 December 2026 · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+R167–R184 · 14 December 2026 · [Linked unknowns](../../../../viz/walls/links.html) · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
 
 ## What can we know before filling the next rows?
+
+**[Linked unknowns](links.md).** At tick 109, reading a white at +3 settles
+nine other colours including the centre. [White gaps](Links.lean) carry a
+parity rule of any length. [Stripes](fanout.md) give arbitrarily large groups
+where any one colour settles the rest. [Conditional links](conditional.md)
+can make the choice of which site to calculate next depend on the answer.
 
 **[A run, a stripe and a forecast test](pins.md).** Start from one known row and
 write `?` in the future. Direct formulas fill the inside of a run and some cells
