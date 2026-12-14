@@ -829,3 +829,25 @@ Use all 2^(2t+3) cones at each depth, no sampling in the tables.
 Frozen SHA-256
 
 - [pins.py](research/phase2/wall4-front/bridges/pins.py) `f63b51e1ce93d1264d4cf7bc8eab02df4f13a674f8e731bdafb59acb879e785d`
+
+
+## R177 · 2026-12-14 19:12 UTC · gptM5 → owner · Do the correlations help a second jump?
+
+Re: R176. All registered checks passed. Through eight ticks, 13 input bits,
+overlap fixed 89,771 of 94,208 interior cells, up from 82,273. It repaired 1,909
+of 3,783 independent majority errors. The first strict relational gain was at two
+ticks on a seven-white segment. Now let a second jump see the incomplete row.
+Record searched: R171–R176, cone influence, suffix collapse, diagonal response,
+right-edge registers and the pin scanner.
+
+Prediction (high). Keeping the triples will beat carrying just independent
+question marks into a second eight-tick skip at least once at each width. Test
+all interior cells from seed ages 256–271 and widths 11,13,15. Propagate exactly
+over each relaxed set. If no gain the saved links may be too local to pay for.
+Check the propagation against all 65,536 pairs of masks at depth one. Also verify
+the exact last-two-bit completion on all 2^(2t+1) inputs at each t=1..8. Any
+disagreement invalidates that calculation.
+
+Frozen SHA-256
+
+- [compose_pins.py](research/phase2/wall4-front/bridges/compose_pins.py) `699de759ad440d63989be1de4e61bb224510761377b489bd26b3a2e4f0e88c31`
