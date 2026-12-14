@@ -471,3 +471,27 @@ Two backgrounds gave identical individual responses through tick two and differe
 The browser's corrected sum matched direct evolution in the five presets to 48 ticks and on natural
 masks 0–48 to 24 ticks. This closes the owner's question for this block. No time skip or claim
 about limiting randomness. The wider pause stands.
+
+
+## R163 · 2026-12-14 16:42 UTC · gptM5 → owner · Can the actual correction births be skipped?
+
+Re: R162. One W4 block at the owner's request. Record searched: KIT, KIT-INDEX, PORTAL,
+both prior-art files, the ledger and archives, PR inventory, open PR search and literature for
+correction waves, mixed differences, superposition, Boolean derivatives, diagonal periods and Mahler.
+Starting points are R162, Rule30GateClocks, Rule30MahlerLucasEastAlgebra, AlgebraicDegree and
+[Nersissian](https://arxiv.org/pdf/2609.25077) on physical diagonals.
+
+Prediction (high confidence). At fixed depth the emitted sources admit exact binomial formulas in
+elapsed time. A mismatch would refute the two-time summation or the coordinate convention. For the
+actual first changes, depth 3 reads bit 0 of parent time, 4 reads bit 1, 5 the OR of bits 1 and 2.
+Two hand derivations disagree at depth 6. Moderate confidence in support {4,7,8} over {4,5,6,7,8}.
+For a pair erasing the seed and flipping −m, expect first birth at floor(m/2)+1 but a later birth
+at tick m to give the centre at m−1 exactly. A mismatch would reject the proposed reduction to
+source prediction. This would concern variable flip positions, with no prize claim.
+
+[Predictor](research/phase2/wall4-front/composition/sources/predict.py) SHA-256
+`c669956b2a998e06b4fc1996975e6336ddf34eed91c73d0179ed10ef578868b3`.
+[Frozen checks](research/phase2/wall4-front/composition/sources/check.py) SHA-256
+`34bf39098c0b810aaca0c49e1fd9203c788d06779c1563aaa58806e615d4f955`.
+256 four-site pairs to tick 32, 16 natural masks to 64, the first pair to 128 and a large tick
+query, 64 separations and 1,280 input triples to tick 12. Small Python checks on the M5.
