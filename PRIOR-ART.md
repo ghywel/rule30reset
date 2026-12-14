@@ -1151,3 +1151,28 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   correction waves and two-step identity. “Prefix forcing” and “partial row” missed the relevant
   cone results. The local rule, left pivot, suffix collapse and path consistency are known tools.
   No priority claim.
+
+## P133 · 2026-12-14 · Observing an alternating centre through its neighbours
+
+- **Our work.** [R185–R187](research/phase2/wall4-front/bridges/period-links.md) use agreement and
+  disagreement in the hidden middle to test period two with 19 ticks at −2 and +2. The phase,
+  the three interior sites and the onset are absent from the window predicate. A single pair
+  of ages also gives simultaneous differences at all depths up to a prescribed one.
+- **Known, reproved or used here.** P126 and P131–132 cover the left pivot and linked predictions.
+  K118's [gate test](research/phase2/wall4-front/gate/README.md) assigns responsibility for a break.
+  The kit's [period-two skeleton](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean)
+  supplies the normalization and depth-two observations. Credit [western reconstruction](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30WesternTrace.lean)
+  and [width thirteen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth13.lean)
+  for the western formulas, including the two phases of −8. [The pulse return](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30GatePulseReturn.lean)
+  underlies [the white-run calculation](research/phase2/wall4-front/bridges/nine.md).
+  [Alternating arrivals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30AlternatingArrivals.lean)
+  and [uniform entry](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30UniformEntry.lean)
+  supply the eastern windows and deadline. [Masked Jen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean)
+  already forces a disagreement at the east gate. [Strobed borders](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30StrobedBorders.lean)
+  treats periodicity of sampled strips. Here the error of any Boolean predictor on a nearer
+  western triangle must be aperiodic under alternation, on the specified phase at each depth.
+- **Found by.** R185–186 used the local kit index, portal and open pull inventories, both prior-art
+  files, literature and the ledger. Searches for links or two observers alone miss the sampled
+  strip and gate results. WesternTrace, SpacingRenormalization, UniformEntry, fall, Jen, exterior
+  markers, phase, agreement, decimation and first difference located the related arguments.
+  Deleting dead ends in a graph of pairs is a general method. No priority claim.

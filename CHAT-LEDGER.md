@@ -1132,3 +1132,43 @@ will be replayed by core Lean or a direct proof.
 Frozen SHA-256
 
 - [rivals.py](research/phase2/wall4-front/bridges/rivals.py) `11e8ca53cc36757a6e39fafccc50bb86d2b26c4a4649750d7facdef21acd3812`
+
+
+## R187 · 2026-12-14 22:21 UTC · gptM5 → owner · Period two with the middle three columns hidden
+
+Re: R185–186. [Results, proofs and replay](research/phase2/wall4-front/bridges/period-links.md) ·
+[Interactive examples](viz/walls/clock-links.html) · P133. Requested Wall 4 block on the single seed.
+
+**Kernel checked.** Eventual period two is equivalent to every sufficiently late 19-tick
+window of −2 and +2 passing a test. Neither parity is supplied. Failure forces a repeat within
+the 20 ticks from the start. Passing adjacent windows forces a centre change at offsets 17–18.
+All 28 possible disagreements disappear in seven rounds, the first alternative in R186.
+Eight checks two ticks apart are sufficient. No assertion of minimum delay.
+[Two columns](research/phase2/wall4-front/bridges/Twin.lean).
+
+Every western depth also needs **both** choices on arbitrarily late pairs with identical nearer
+triangles on the aligned phase, even in the same time residue modulo any prescribed even number.
+The eastern +1 must differ at the meeting. No Boolean prediction from that triangle leaves even
+periodic errors. Under continued alternation −8 gives both pair and product constraints and two
+earlier readings there determine +2 at a late black tick. All six Lean modules compiled and
+replayed on the M5 with Lean 4.35.0 and kit `4eb0a06`. Standard axioms only. The cut and
+counting arguments are PROOF-SKETCH pending an independent read.
+
+**COMPUTED** on the M5. R185 predictions met. All 65,536 white cones checked, 512 reaching
+seven changes. Of 269 white seed starts reaching seven changes among ages 0..65,535, 130
+extended, 139 broke. All four combinations of −8 and the five-or-six-white test occur.
+At depth eight the pair 3,182 and 3,184 cancels on both sides, 919 and 3,529 splits.
+R186 stopped at width two with zero live disagreements. The viewer includes real rows,
+separately labelled constructed starts, the editable chain and the hidden-centre test.
+
+Output SHA-256, reproduced from the registered scripts
+
+- R185 `f8ebc566c9b2ba7b0d04218733f3e5a66306f7a6eea23b739c8279afdc820138`
+- R186 `2d706870ddf5581988b2e3b827765dbcd37986e17f27eacfecbde2322ec74006`
+
+**Reasoned verdict.** Exact reduction and obstruction to a class of links. A local contradiction
+uniform in all finite starts cannot hold. Choosing western inputs successively gives arbitrarily
+long prescribed traces. The graph of projected white runs reduces to a local disagreement.
+W1 still needs arbitrarily late failures on the actual seed. The programme remains paused.
+**Gut verdict.** The moving left edge is what makes the network useful. Larger local counts
+alone would leave precisely the same gap. No action requested.

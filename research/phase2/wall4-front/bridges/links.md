@@ -2,6 +2,9 @@
 
 R179–R184 · 14 December 2026 · [Try nine examples](../../../../viz/walls/links.html) · [Pin the future](pins.md) · [Wall 4](README.md)
 
+**[Could the links prohibit period two?](period-links.md)** Two columns
+can detect a break even when the three cells between them stay hidden.
+
 **Keep the relationship even when neither colour is known.** Here is a
 single-seed example. Start at tick 101 and use the partial tests below
 to look eight ticks ahead. All eleven sites from −3 through +7 are still

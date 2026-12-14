@@ -41,6 +41,13 @@ of gate words each decoded cell is white half the time (K88, measured). After th
 by white cells, that is by the row's own past, and an all-width survival law is missing. The kit digest has it in one line: the
 fair-coin laws are exact at the start and unproved after a finite row's support ends.
 
+**[A test with the centre covered](research/phase2/wall4-front/bridges/period-links.md) (R187, 14 December).**
+On the single seed, period two is equivalent to passing every sufficiently late 19-tick window
+at sites −2 and +2. Both phases are tested. A failure forces a repeated centre colour in the
+20 ticks from that start (kernel checked). A separate western test excludes `0110`, `1001` and
+`1111` down −8 during a long alternation. [Try the checks](viz/walls/clock-links.html#hidden).
+What remains is to force failed windows arbitrarily late on this orbit.
+
 **[What does parity forget?](viz/walls/parity.html) (R169, 14 December).** Prescribe the early odd readings.
 The parity of passes over all later choices repeats on a clock fixed by the length of the early history.
 Rows 43 and 29 match at every extension length and fail on their own white tails at ticks 10 and 8.
@@ -357,6 +364,15 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[A network across the centre](viz/walls/clock-links.html#network) (R187, 14 December).** Under
+alternation, readings at −8 give XOR and AND constraints on +1. Two earlier bits at −8 determine
++2 on a late black tick. Conversely, at every depth there must be arbitrarily late pairs of
+actual rows that agree on the whole nearer western triangle and differ at that depth and at
+the eastern meeting. No function of the triangle leaves even periodic errors on the aligned
+phase (kernel checked). [Proofs and examples](research/phase2/wall4-front/bridges/period-links.md).
+One persistent rule of that kind for each phase would exclude period two. Finding it on the
+single seed, or forcing arbitrarily late failures of the two-column test in W1, remains open.
 
 **[Linked unknowns](viz/walls/links.html) (R184, 14 December).** White gaps support parity checks
 of arbitrary length. Stripes give arbitrarily many linked sites on one future row, spanning

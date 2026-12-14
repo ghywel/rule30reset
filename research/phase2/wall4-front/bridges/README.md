@@ -1,6 +1,15 @@
 # What information survives the correction?
 
-R167–R184 · 14 December 2026 · [Linked unknowns](../../../../viz/walls/links.html) · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+R167–R187 · 14 December 2026 · [Linked unknowns](../../../../viz/walls/links.html) · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+
+## Can the relationships rule out period two?
+
+**[The hidden centre](period-links.md).** Read only columns −2 and +2.
+An alternating tail exists exactly when every sufficiently late window
+of 19 ticks passes a local test. A sustained alternation would require
+both choices to survive at every western depth, even with the entire
+nearer triangle fixed. [Try the four examples](../../../../viz/walls/clock-links.html).
+The missing step is to force failed windows arbitrarily late on the seed.
 
 ## What can we know before filling the next rows?
 

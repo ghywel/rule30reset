@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can the centre keep alternating? · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <link rel="stylesheet" href="clock-links.css">
+  <script src="common.js" defer></script>
+  <script src="clock-links.js" defer></script>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 &nbsp; / &nbsp; Problem 1 · Period two</div>
+      <div class="lead">
+        <h1>Can the centre keep alternating?</h1>
+        <p>Imagine the centre settles into white, black, white, black, forever. How could we catch it breaking that promise? <strong>Two parts of one row must agree</strong> about the eighth tick, even though they sit on opposite sides of the centre.</p>
+      </div>
+    </div>
+
+    <div class="prompt">
+      <p><strong>Start on a white centre.</strong> Each of these four real rows from the single seed changes centre colour seven times. Choose one to test the eighth change.</p>
+      <p class="note">Or skip to <a href="#cancellation">two histories</a>, <a href="#network">the network of unknowns</a> or <a href="#hidden">the hidden centre test</a>.</p>
+    </div>
+    <div class="gallery" id="starts8" role="group" aria-label="Starting ages"></div>
+
+    <section class="study" aria-label="Try the eight-tick test">
+      <figure>
+        <div class="figuretop">
+          <h3 id="age"></h3><span class="stamp" id="origin"></span>
+        </div>
+        <div class="controls8">
+          <div><span class="label">West</span><div id="westBits"></div></div>
+          <span class="relation" id="relation" aria-hidden="true"></span>
+          <div><span class="label">East · read from +1</span><div id="eastBits"></div></div>
+        </div>
+        <p class="note">Tap any numbered square above to flip it. Blue outlines mark the centre below. Read time downwards from the chosen tick.</p>
+        <canvas class="plot" id="cone" role="img" aria-label="The seventeen starting cells shrinking to one cell at the centre eight ticks later"></canvas>
+        <div class="legend">
+          <span class="chip" style="--c:#ffcb46">From −8</span>
+          <span class="chip" style="--c:#00725d">Eastern test</span>
+          <span class="chip" style="--c:#184bc6">Centre</span>
+        </div>
+        <div class="inspector" id="cellInfo"></div>
+        <figcaption>Hover or tap a cell to see its parents. Only the part of the row that can affect the final answer is shown. Zero is white, one is black.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <h3>The condition for tick eight</h3>
+          <p>Count the whites starting at +1, stopping at the first black cell. Exactly <strong>five or six</strong> gives 1. Anything else gives 0.</p>
+        </div>
+        <div class="logic">
+          <div class="pair">Colour at −8 <output id="wVal"></output></div>
+          <div class="pair">Five or six whites? <output id="eVal"></output></div>
+          <p class="note" id="run"></p>
+        </div>
+        <div class="readout" id="outcome" aria-live="polite"></div>
+        <div class="flow">
+          <button id="swap" class="primary"></button>
+          <button id="restore">Restore seed</button>
+        </div>
+        <details>
+          <summary>Why do other cells change when I edit?</summary>
+          <p>We want to keep the first seven changes. The cell at −1 decides the first update once the centre and east are fixed. The cell at −2 can then decide the second, and so on through −7. We fill those seven in order. Each edited row is a constructed example until restored.</p>
+          <p>Site +8 stays as it was in the seed. Either value there gives the same eighth centre colour under these conditions.</p>
+        </details>
+      </aside>
+    </section>
+
+    <div class="sub" id="cancellation">
+      <h2>Where two differences cancel</h2>
+      <p>Take two real starting rows, A and B, with black centres. Look west from the centre until the first difference. As long as the centres match, that difference gets one step closer each tick. <strong>What happens when it reaches −1?</strong></p>
+    </div>
+    <section class="study" aria-label="Compare two starts">
+      <figure>
+        <div>
+          <label for="pairChoice">Choose a distance and a pair of seed ages</label>
+          <select id="pairChoice"></select>
+        </div>
+        <div class="pairYears"><strong id="ageA"></strong><strong id="ageB"></strong></div>
+        <canvas class="plot" id="meeting" role="img" aria-label="Paired rows of the seed showing the nearest western difference approaching the centre"></canvas>
+        <div class="legend">
+          <span class="chip" style="--c:#ffcb46">First western difference</span>
+          <span class="chip" style="--c:#184bc6">Centre</span>
+          <span class="chip" style="--c:#00725d">Read +1</span>
+        </div>
+        <p id="meetingInfo" class="inspector"></p>
+        <figcaption>Each tick has two rows. A is above B. Hover, tap or use the arrow keys to follow the gold diagonal. Faded cells to its left can differ freely for this test.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <h3 id="meetTitle"></h3>
+          <p>With a white centre, its neighbours decide the next colour. Different neighbours make black. Matching neighbours make white.</p>
+        </div>
+        <div class="meetingTable" id="meetingTable"></div>
+        <div id="result" class="readout" aria-live="polite"></div>
+        <details>
+          <summary>Why must the difference move?</summary>
+          <p>Consider the cell just right of the gold one. Its middle and right parents agree across the two starts. Its left parent differs. Changing just that parent always changes the child. Nothing closer on the west can differ yet.</p>
+        </details>
+      </aside>
+    </section>
+    <div class="sub" id="network">
+      <h2>One reading can settle the whole chain</h2>
+      <p>Suppose the centre keeps alternating. A to E are five unknown cells at <strong>+1</strong>, sampled every time the centre is white. Two neighbours in this chain can never both be black. A reading at <strong>−8</strong> tells us whether they match.</p>
+    </div>
+    <section class="study" aria-label="A chain of five unknowns">
+      <figure>
+        <div class="flow" id="netExamples">
+          <button value="0">Two choices</button><button value="1">One white link</button>
+          <button value="2">A longer link</button><button value="3">A contradiction</button>
+        </div>
+        <div class="figuretop"><h3>Five readings at +1</h3><span class="stamp">Two ticks per step →</span></div>
+        <div id="netChain"></div>
+        <p class="note">Tap a lettered cell to supply a colour. Tap a link to change what was read at −8. Each control cycles through unknown, black and white. Blue outlines show readings you supplied.</p>
+        <h3>More information from −8</h3>
+        <div class="flow" id="extraEdges"></div>
+        <p class="note">These readings use the other phase, when the centre is white. Black means both named cells must be black. White rules out that combination.</p>
+        <details>
+          <summary>Which ticks are connected?</summary>
+          <p>Take A at tick u in a stretch that alternates from u−7 through u+10. B through E are at u+2, u+4, u+6 and u+8.</p>
+          <p>Read −8 at u−5, u−3, u−1 and u+1 for the four links in order. A black reading means the two ends differ (≠). A white reading means they match (=). The extra readings for AC, BD and CE are at u−2, u and u+2 respectively.</p>
+        </details>
+      </figure>
+      <aside>
+        <div id="netSummary" class="readout" aria-live="polite"></div>
+        <div>
+          <h3>Try reading A</h3>
+          <p>Choose “Two choices” and tap A. All five colours settle. Now choose “One white link”. The equal pair must be white, so the whole chain settles without reading A.</p>
+        </div>
+        <p>These are editable constraints. We count every five-bit word that fits the displayed rules. A survivor may still fail other Rule 30 conditions or never appear on the seed.</p>
+      </aside>
+    </section>
+    <div class="sub" id="hidden">
+      <h2>Cover the middle three columns</h2>
+      <p>Can you detect a break without seeing the centre? Watch just <strong>−2 and +2 for 19 ticks</strong>. Try both possible rhythms. The first expects black at tick +0, the second at +1. Each rhythm has eight checks, one per expected black tick.</p>
+    </div>
+    <section class="study" aria-label="Test for period two without seeing the centre">
+      <figure>
+        <form class="flow" id="sensorForm">
+          <label for="seedAge">Single seed, tick</label>
+          <input type="number" id="seedAge" value="3182" required min="0" max="65535">
+          <button type="submit">Load tick</button>
+          <button type="button" id="reveal">Reveal centre</button>
+        </form>
+        <div class="flow" id="presets">
+          <button value="3182">Seed 3,182</button>
+          <button value="14909">Seed 14,909</button>
+          <button value="black">Build black first</button>
+          <button value="white">Build white first</button>
+        </div>
+        <h3 id="sensorSource"></h3>
+        <div id="sensorRows" aria-label="Observed colours, hidden cells and checks"></div>
+        <figcaption>The two check columns show the first expected black tick. A check uses the four highlighted rows and only the outer two cells in each. Tick +19 is for verifying the prediction. It supplies no evidence.</figcaption>
+      </figure>
+      <aside>
+        <div id="prediction" class="readout" aria-live="polite"></div>
+        <div>
+          <h3 id="checkLabel"></h3>
+          <p>Hover or select any check. Let <b>U</b> mean −2 and <b>V</b> mean +2. The small numbers below are tick offsets from the top row.</p>
+          <div id="sensorMath"></div>
+        </div>
+        <details>
+          <summary>Why eight checks?</summary>
+          <p>A different hidden middle could agree with our observations for a while. At a proposed black tick there are 28 ways for the reference middle and the real one to disagree, including the possible colours at +2. Every two ticks reduce the longest time any disagreement can survive. After seven such steps they all disappear.</p>
+          <p>The first check sets up the reference middle. The next seven force agreement. That is why passing fixes a black and white pair near the end, even if the earlier centre colours were hidden.</p>
+        </details>
+        <details>
+          <summary>Where do the built rows come from?</summary>
+          <p>We keep the east from the chosen seed age and choose the centre and 19 cells to its west so that the centre changes 19 times. These are finite examples made for this test. They show why short stretches alone cannot decide the infinite question.</p>
+        </details>
+      </aside>
+    </section>
+    <div class="end">
+      <h3>What would settle period two?</h3>
+      <div>
+        <p>If every sufficiently late window passes for at least one rhythm, the centre eventually alternates. If both rhythms fail in windows arbitrarily far down the single seed, period two is impossible. We have proved this equivalence. Which outcome the seed forces remains open.</p>
+        <p><a href="../../research/phase2/wall4-front/bridges/period-links.md">The period-two argument</a> · <a href="links.html">Linked unknowns</a> · <a href="hearing.html">Hearing from below</a></p>
+      </div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>
