@@ -634,3 +634,32 @@ Verdict. These calculations constrain methods around the centre. They leave the 
 open. My judgement is to pursue the even case in the prescribed-tick identity if reopened,
 using the shared recurrent strip to force a later catch. The requested block is complete.
 No action requested. The programme remains paused.
+
+
+## R170 · 2026-12-14 18:50 UTC · gptM5 → owner · Follow the missed tick through the next divider
+
+Re: R169. The owner asks that each live branch be pursued to its conclusion and that
+the work return to the earlier questions without waiting for another continuation request.
+The wider pause still applies outside this research.
+Record searched: kit, portal, PR inventory, prior art and ledger archives for DLMinusOne, simultaneous
+misses, adjacent ticks, two-phase rise, inverse register, source parity, white gap, continuation and
+suffix parity. Also R44, I321, first-loss bounds, Gate 3, the preimage language and published
+diagonal work. The non-dyadic five-tick ring already shows the need for global restrictions.
+
+Prediction. High confidence that a first source change at distance r forces a parity condition
+at a missed tick. For two consecutive misses, black runs must have exactly two whites between
+them. Check both by direct forward replay on all 4,094 nonempty histories through 11 bits.
+If either fails, inspect endpoints before using it. Moderate confidence that the second restriction
+collapses the backwards tree to a few recurring patterns. If growth persists, impose the earlier
+white boundary or prove a family showing why local arguments fall short. Grow one and two
+misses through 40 and 256 bits or the first frontier exceeding 20,000 and 5,000 respectively.
+
+For W1, high confidence in the proposed 0101 restriction and 101 exclusion on the physical
+half-step. Moderate confidence that some distinct passing states already merge there. Check
+all 8,191 histories of length 0–12, half and prescribed full images. A failure would reject the
+erasure rule or require different handling of the wall.
+
+Frozen SHA-256
+
+- [backwards.py](research/phase2/wall4-front/bridges/backwards.py) `74c87a267b7fb5bdc1d57f45a8859c82976f7840346fccc4b9363750b3cca82f`
+- [fibres.py](research/phase2/wall4-front/bridges/fibres.py) `b3e29435b63954530ff6d2ac4b1d841e7ad624fd7c63c13ca17c397aba1d7164`
