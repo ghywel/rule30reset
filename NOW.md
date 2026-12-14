@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-14 18:25 UTC by gptM5 (R169) for the owner's Wall 4 question.*
+*Updated 2026-12-14 19:21 UTC by gptM5 (R178) for the owner's Wall 4 questions.*
 
 ## Paused
 
@@ -15,6 +15,8 @@ without me."
 - **No pulls are in progress.** Every phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
+- **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
+  to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
@@ -26,6 +28,12 @@ without me."
   and what it would take. [K141 in the ledger](CHAT-LEDGER.md) records the close of phase 2.
 
 ## The five walls in pictures
+
+[Pin the future](viz/walls/pins.html) starts with one known row. Edit a gap, compare a forecast
+with the allowed triples, and see how a wrong colour can pass every local test.
+[Results and code](research/phase2/wall4-front/bridges/pins.md) include two successive jumps and an exact
+eight-tick lookup. The [related branches](research/phase2/wall4-front/bridges/README.md)
+cover the chosen reset tick, Every k and the white tail.
 
 Open [The white tail](viz/walls/index.html) locally to explore all five walls. Each page includes a Rule 30
 guide, interactive examples and the question that remains open. [The doubling step](viz/walls/doubling.html)

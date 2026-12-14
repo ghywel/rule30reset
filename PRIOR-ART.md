@@ -1103,3 +1103,29 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   known, reproved here. R169 relates them to corrections at both ends of a missed interval.
   The prefix-conditioned parity calculation retains the whole diagonal before summation.
   No priority claim.
+
+## P131 · 2026-12-14 · White dividers, diagonal scans and future pins
+
+- **Our work.** [R170–R178](research/phase2/wall4-front/bridges/README.md) add a closing-source test,
+  phase counts, a smaller physical scanner for one edge decision, a white continuation merger test
+  and [prediction by pins](research/phase2/wall4-front/bridges/pins.md).
+- **Known.** [R44's ring](research/m29/white-return-block.md), [I321](research/phase2/gemini/clock.md),
+  the kit's [relaxed windows](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30RelaxedWindows.lean)
+  and [first-loss bounds](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30FirstLossBounds.lean)
+  supply the control, clock geometry and causal tests. For inverse scans, credit Lowry's
+  [controlled response](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ControlledResponse.lean),
+  Cappallo's [checkerboard lock](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30CheckerboardLock.lean)
+  and [light-speed pair count](https://github.com/WolframInstitute/Rule30PrizeKit/pull/589).
+- **Known, reproved or used here.** P126 records the free western inputs and P128–P130 cover
+  differences and diagonal clocks. The archive already records the full
+  [two-tick identity](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30FirstChecks.lean#L154).
+  Quint's [eastern OR and sensitivity counts](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ConeNoiseStability.lean#L963)
+  give the two-bit completion and exception count. [Finite stripes](research/phase2/wall4-front/bridges/patches.md)
+  applies the kit's `Rule30MultiStrainHealing` and `Rule30MahlerDegreeDynamics`. Cappallo's
+  `Rule30ForcingSets` uses observations to constrain an earlier row. Here each local test reads
+  only a prefix of an earlier row and constrains several later cells at once.
+- **Found by.** R170–R177 searched the record and kit under opposite phase, adjacent misses,
+  sensor, reset frequency, forcing sets, triangle, shield, skip, ternary, diagonal response,
+  correction waves and two-step identity. “Prefix forcing” and “partial row” missed the relevant
+  cone results. The local rule, left pivot, suffix collapse and path consistency are known tools.
+  No priority claim.

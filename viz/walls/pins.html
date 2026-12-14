@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pin the future · Rule 30</title>
+  <link rel="stylesheet" href="walls.css">
+  <script src="common.js" defer></script>
+  <script src="pins.js" defer></script>
+  <style>
+    #strip { cursor:pointer; touch-action:pan-y; }
+    #summary { font-size:1.16rem; font-weight:650; color:var(--mint); }
+    .inspector { font-size:.94rem; border-radius:8px; background:#f0f4f6; padding:14px; }
+    #example { font:600 1.1rem var(--mono); color:var(--blue); letter-spacing:.11em; overflow-wrap:anywhere; }
+    #decision b { color:var(--orange); }
+    .score { display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:7px 0; border-bottom:1px solid var(--line); }
+    .score b { font:600 1.06rem var(--mono); color:var(--mint); }
+    .big { font-size:1.08rem; font-weight:650; }
+    .results { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:22px; }
+    .results article { background:white; padding:20px; border:1px solid var(--line); border-radius:12px; }
+    .results p { margin-top:12px; }
+    .meter { display:flex; height:18px; margin-top:12px; background:#edf1f1; border-radius:3px; overflow:hidden; }
+    .meter span { background:var(--blue); }
+    .meter span+span { background:var(--mint); }
+    .trial { margin-top:22px; padding:20px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .trial p { max-width:83ch; margin:10px 0; }
+    #twins { display:grid; grid-template-columns:minmax(5rem,11rem) repeat(3,minmax(29px,44px)); gap:4px; align-items:center; margin:16px 0; }
+    #twins span { text-align:center; background:#fff; border:1px solid #bbc5c9; border-radius:4px; font:600 .95rem/34px var(--mono); }
+    #twins span.dark { background:var(--ink); color:white; border-color:var(--ink); }
+    #twins span.changed { outline:2px solid var(--orange); }
+    #twins small { text-align:center; }
+    @media(max-width:650px) { .results { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body data-wall="4">
+  <header></header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Wall 4 &nbsp; / &nbsp; Skipping ahead</div>
+      <div class="lead">
+        <h1>Pin the future</h1>
+        <p>Start with one known row. Leave the future blank. How many cells can we fill without building each row in between? A <strong>pin</strong> is a cell whose colour is certain. A <strong>?</strong> means our shortcut cannot decide yet.</p>
+      </div>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop">
+          <h3>1 &nbsp; Edit the starting row</h3>
+          <div class="legend"><span class="chip" style="--c:#d9e6ff">Inside a patch</span><span class="chip" style="--c:#a1e7cc">Beyond it</span><span class="chip" style="--c:#eee">Unknown</span></div>
+        </div>
+        <canvas class="plot" id="strip" tabindex="0" aria-label="Known row above eight future ticks. Select a starting cell with left and right arrows, then press space to flip it."></canvas>
+        <div class="pair"><output id="summary" aria-live="polite"></output><button id="reveal">Reveal all</button></div>
+        <figcaption>Time runs down. Black squares are 1. Empty squares are 0. Tinted frames show where a rule fixed the answer. We show only sites whose entire ancestry fits in the top row. Select a top cell to flip it.</figcaption>
+      </figure>
+      <aside>
+        <div>
+          <label for="patch">Choose a starting pattern</label>
+          <select id="patch">
+            <option value="white">A wide white gap</option>
+            <option value="black">A long black run</option>
+            <option value="stripe">Alternating colours</option>
+            <option value="seed">Single seed at tick 64</option>
+            <option value="mixed">Several small patches</option>
+          </select>
+        </div>
+        <div><div class="label">Which shortcuts can we use?</div><div class="flow" id="rules">
+          <button value="0">Runs only</button><button value="1">+ Stripes</button><button value="2">+ Outside cells</button>
+        </div></div>
+        <div id="why" class="readout"></div>
+        <button id="restore">Undo all edits</button>
+      </aside>
+    </section>
+    <div class="sub" id="filter">
+      <h2>2 &nbsp; Can three good guesses disagree?</h2>
+      <p>Take a real row of the single seed. Jump eight ticks. Each future cell has 17 possible ancestors. Our predictor reads only the leftmost few, tries every filling of the rest and chooses the more frequent colour. A tie uses a white ending. Now ask which <strong>three neighbours can actually occur together</strong>.</p>
+    </div>
+    <section class="study">
+      <figure>
+        <div class="figuretop"><h3 id="site"></h3><div class="legend"><span class="chip" style="--c:#d9e6ff">Read</span><span class="chip" style="--c:#a1e7cc">New pin</span><span class="chip" style="--c:#ffdacc">Wrong guess</span></div></div>
+        <canvas class="plot" id="forecast" role="img" aria-label="Input prefix and 19 ancestors, and an inspectable strip of forecast, single pins, joint pins and real answer."></canvas>
+        <figcaption>Inspect any triple with the pointer, touch or arrow keys. The top strip shows its 19 possible ancestors. Each guess reads a prefix starting one cell farther right. The triple test uses only the blue prefix shown, starting at the first cell.</figcaption>
+        <div class="inspector">
+          <div class="pair"><h3>Allowed by that prefix</h3><span class="note">Left to right</span></div>
+          <p id="example"></p>
+          <p id="decision" aria-live="polite"></p>
+        </div>
+        <div class="flow"><button id="prev">← Earlier sites</button><button id="nextError" class="primary">Next rejected triple</button><button id="next">Later sites →</button></div>
+      </figure>
+      <aside>
+        <div><label for="age">Known seed row</label><select id="age">
+          <option>64</option><option>95</option><option>127</option><option>188</option><option>256</option><option>319</option>
+        </select></div>
+        <div><div class="label">Ancestors read per test</div><div class="flow" id="prefix">
+          <button value="9">9</button><button value="11">11</button><button value="13">13</button><button value="15">15</button>
+        </div></div>
+        <div class="readout"><h3 id="span"></h3><div id="counts"></div>
+          <p class="note">Single pins require one colour for every completion. Joint pins also use all overlapping triple tests across the row. The real answer is calculated separately to grade them.</p>
+        </div>
+        <button id="firstCase">Return to the first rejection</button>
+      </aside>
+    </section>
+    <section class="trial">
+      <h3>Can a wrong guess pass every triple test?</h3>
+      <p>Yes. Give each test all but the last of its first cell’s ancestors. Change only that last input for site 0. Every triple containing site 0 can still use the second history. Every other triple can use the first.</p>
+      <div class="flow" id="height" role="group" aria-label="Jump for the two histories">
+        <button value="2">2 ticks</button><button value="5">5 ticks</button><button value="8">8 ticks</button><button value="31">31 ticks</button><button value="1000000">1 million ticks</button>
+      </div>
+      <p id="inputs"></p>
+      <div id="twins" aria-live="polite"></div>
+      <p class="note">All sites to the left of 0 agree too. Take the real future and change just the outlined bit. Each test accepts it, using inconsistent versions of the hidden input. A direct read of that input settles the difference. These three answers come from a formula at every height.</p>
+    </section>
+    <div class="sub">
+      <h2>3 &nbsp; Keep the links for another jump</h2>
+      <p>Carry an incomplete row eight more ticks. One version lets every question mark vary independently. The other keeps the allowed groups of three. Both give certainties, and both can leave holes.</p>
+    </div>
+    <div class="results">
+      <article>
+        <h3>Eight ticks ahead</h3>
+        <div class="meter"><span style="width:87.33%"></span><span style="width:7.96%"></span></div>
+        <p><strong>82,273</strong> pinned separately, plus <strong>7,498</strong> from overlap, out of 94,208. The extra information corrects 1,909 of 3,783 wrong guesses.</p>
+        <p class="note">13 input bits per test. All interior target cells from seed ticks 64 through 319.</p>
+      </article>
+      <article>
+        <h3>Sixteen ticks ahead</h3>
+        <div class="meter"><span style="width:82.535%"></span><span style="width:2.369%"></span></div>
+        <p><strong>6,550</strong> pinned after keeping only colours, plus <strong>188</strong> by retaining triples, out of 7,936.</p>
+        <p class="note">Same input width. Separate test from seed ticks 256 through 271. No new observations between jumps.</p>
+      </article>
+    </div>
+    <div class="end">
+      <h3>What can still go wrong?</h3>
+      <div><p>One contradiction rules a proposal out. Passing every local test can still leave several possible rows. Only one is the actual future. Larger jumps also require more work to build the tables.</p>
+      <p><a href="composition.html">Compare correction waves</a> · <a href="../../research/phase2/wall4-front/bridges/pins.md">Derivations and reproducible checks</a></p></div>
+    </div>
+  </main>
+  <footer></footer>
+</body>
+</html>

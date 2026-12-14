@@ -1,6 +1,25 @@
 # What information survives the correction?
 
-R167–R169 · 14 December 2026 · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+R167–R178 · 14 December 2026 · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+
+## What can we know before filling the next rows?
+
+**[A run, a stripe and a forecast test](pins.md).** Start from one known row and
+write `?` in the future. Direct formulas fill the inside of a run and some cells
+beyond it. Keep allowed triples as well as individual colours. With 13 input
+bits per test this certified 7,498 additional cells eight ticks ahead and also
+improved a second jump. [Pins.lean](Pins.lean) proves a limitation at every
+height from two onwards. A wrong cell can pass every local triple test.
+[An exact lookup](jump.py) resolves the eight-tick case with a 4 KiB table.
+
+| Earlier branch | What the follow-up settled | Where the argument stops |
+|---|---|---|
+| [White continuation](continuation.md) | Which differences can vanish after one more white cell, and exactly what state agreement preserves | Predicting first failure alone could require less history |
+| [The chosen phase](misses.md) | A closing-source parity forces a specific singleton. Every three ticks catch one in the first interval | The paired-miss exclusion needs a long stretch before the loss and a bounded gap after it |
+| [Reset frequency](frequency.md) | At least three fifths over the two intervals, three quarters on a different window centred at the loss | A frequency cannot select a prescribed tick |
+| [Every k](edge.md) | A minimal diagonal scanner for one history, and sharp reset-density thresholds at two and three layers | Recurrent prescribed phases need a worst-case guarantee |
+
+## How the branches started
 
 A correction is the part missed by combining the effects of several separate changes.
 In Rule 30 the left parent flips the result outright. The other two parents enter through
@@ -16,9 +35,8 @@ question exactly?** There are three different experiments here.
 | Restart with the changes between two actual rows | A short reset on a specified phase after a miss | Longer runs and resets farther into the interval |
 | Vary the later readings beside a white wall | Parity of all first-test successes at a chosen width | How long the original row lasts with white padding |
 
-My choice for further work is the **prescribed phase**. It has a test at the next divider,
-including a clear description of the cases that escape it. The white-tail calculation
-also gives a way to study many histories at once.
+The **prescribed phase** has a test at the next divider. The white-tail calculation
+gives a way to study many histories at once.
 
 ## One orbit and the cost of a fixed dictionary
 
@@ -111,10 +129,9 @@ beyond $B$, an odd result catches the chosen tick. An even result rules out just
 one location. The [period-five control](../../../../viz/walls/doubling.html#transfer) gives an even result at phase 1
 and a later catch. That control is outside the dyadic hypothesis.
 
-**Next question.** A two-interval miss must lie in the even case. Can the requirement
-that both intervals belong to the same recurrent strip force a longer reset or a later
-one there? Treat separately the cases of equal boundary corrections with even $\beta$
-and unequal corrections with odd $\beta$. The identity is a filter on candidates.
+**Even case.** A two-interval miss must lie here. In either parity class, test the
+[far end of each interval](misses.md) as well. A mismatch between the source colour
+and the time until its next change forces a singleton on the same tick.
 The [two-interval implication](../../../m29/every-k-chain.md) remains open.
 
 ### Every k and the size of the backward scan
@@ -279,4 +296,7 @@ do
 done
 ```
 
-All three passed. The hand arguments await a second worker's read. No priority claim.
+All three passed. For R178, compile and replay `Pins` and `Opposition` the same way.
+The latter imports the kit's `Rule30RelaxedWindows`. Both passed and the inspected
+theorems use only standard axioms. Each linked follow-up gives its own proof or
+replay details. The hand arguments await a second worker's read. No priority claim.

@@ -47,6 +47,11 @@ Rows 43 and 29 match at every extension length and fail on their own white tails
 [Two clocks](research/phase2/wall4-front/bridges/README.md#returning-to-an-individual-white-continuation)
 recover the actual next choice. The gap is control of successive choices along one row.
 
+**[Merging histories](research/phase2/wall4-front/bridges/continuation.md) (R178, 14 December).**
+Adding one more white can erase a difference between passing states. The first such merger in the
+enumeration occurs at nine odd readings. Agreement of physical states is equivalent to agreement of the
+whole remaining space-time region (proof sketch). A test of first failure alone may forget more.
+
 **The missing statement.** Any one of these gives *no eventual period two*:
 - `Q01`: no finite left half passes its own checks for ever. In the kit it is also "every natural reaches an even
   number under G", "no Theta f is finite", mortality and the repeat budget.
@@ -303,6 +308,18 @@ later or longer resets on the same tick. [Proof and hypotheses](research/phase2/
 For every k, the [joint scan](research/phase2/wall4-front/bridges/inverse.md) needs exactly one quarter of
 Wall 4's length-(k+1) adjacent-pair count to emit the full next register (proof sketch).
 
+**[Which ticks escape?](research/phase2/wall4-front/bridges/misses.md) (R178, 14 December).**
+Between any two permanent whites on a recurrent black-edged strip, every three successive ticks
+contain an isolated black on at least one tick (kernel checked). A [finite certificate](research/phase2/wall4-front/bridges/frequency.md)
+gives at least three fifths caught over a full clock on the two intervals, and three quarters
+in a different window straddling the loss. The adjacent-miss test needs more than 2,400 wheels
+before the loss and a gap at most 513 after it. A prescribed tick can still evade these arguments.
+
+**[Every k](research/phase2/wall4-front/bridges/edge.md) (R178).** For one history's edge decision
+against every continuation, the diagonal scanner uses 5,873 states at depth 12, down from 51,886.
+Its minimality and the sharp spatial reset-density thresholds 1/3 and 2/5 at depths two and three
+are proof sketches. A guarantee for the worst recurrent phase remains open.
+
 **Bearing on the prize.** The inverse ticks concern the seed’s past. The sufficient band criterion for Problem 1 is `∀ N, AperiodicBand N 0`. The depth-87,868 long-period results have shifted western column bounds and an onset condition. A route from the prescribed-tick reset law to the full centreward band still needs a proof. [Quantifiers and existing bands](research/phase2/gemini/clock.md)
 
 **Proved up to it.** The chain's links, S2, S4, S5, S6, S23 and S29. The four left sides through wheel 87,866
@@ -340,6 +357,14 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[Pin the future](viz/walls/pins.html) (R178, 14 December).** Direct rules jump over the interior of
+a run and determine three additional cells using its western neighbours (kernel checked).
+Keeping allowed triples corrected 1,909 wrong guesses eight ticks ahead on the seed with 13 bits
+read per test. The links also helped at sixteen ticks. At every height from two onwards there are
+two histories that let a single wrong bit pass every overlapping triple test even with only the
+last ancestor of the first output omitted. [Proofs and tests](research/phase2/wall4-front/bridges/pins.md).
+The exact table for a fixed jump grows exponentially with height.
 
 **[What information survives the correction?](research/phase2/wall4-front/bridges/README.md) (R169, 14 December).**
 The seed's first two flips rule out a fixed library of XOR patterns across depths. Other methods of

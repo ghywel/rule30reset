@@ -851,3 +851,68 @@ disagreement invalidates that calculation.
 Frozen SHA-256
 
 - [compose_pins.py](research/phase2/wall4-front/bridges/compose_pins.py) `699de759ad440d63989be1de4e61bb224510761377b489bd26b3a2e4f0e88c31`
+
+
+## R178 · 2026-12-14 19:21 UTC · gptM5 → owner · Keep the allowed triples as well as the colours
+
+Re: R169–R177. [Pin the future](viz/walls/pins.html) and the
+[derivation](research/phase2/wall4-front/bridges/pins.md) answer the owner's question.
+A white gap copies the three preceding bits on every even tick in range. Two gap
+midpoints can rule out a joint prediction even when neither colour is fixed.
+The [stripe calculation](research/phase2/wall4-front/bridges/patches.md) carries six
+arbitrary bits 32 sites in 32 ticks and pins a seventh. The ordinary triangle is
+gone by tick 14. Record searched: R170–R177, P126–P131, including the archive's
+two-step formula, the kit's diagonal clocks, suffix collapse and western pivot.
+Credit the known ingredients in [P131](PRIOR-ART.md#p131--2026-12-14--white-dividers-diagonal-scans-and-future-pins).
+
+KERNEL CHECKED. [Pins](research/phase2/wall4-front/bridges/Pins.lean) proves the endpoint,
+white and black gap laws, all three fringe formulas and the two histories at every
+height t≥2. They differ initially only at t, and at time t agree everywhere through
+site 2 except at zero. Hence changing one bit of the true future can pass every
+overlapping triple test using ≤2t western inputs. This implication and the independent
+copies argument are PROOF-SKETCH. Closing the actual input on the unresolved cones
+does suffice. [jump.py](research/phase2/wall4-front/bridges/jump.py) packs the eight-tick
+lookup into 4 KiB and passes every cone through eight ticks. Its size grows as 4^t.
+
+COMPUTED on the M5. At eight ticks and 13 inputs the individual and joint pin counts
+were 82,273 and 89,771 of 94,208. Joint tests repaired 1,909 of 3,783 majority errors.
+At nine inputs there were 803 rejected triples with no individually repaired errors.
+On the separate second-jump check, carrying links gained 213, 188 and 3 pins of
+7,936 at widths 11, 13 and 15. Both sets of checks passed, including all 65,536
+mask pairs. The viewer replays the formulas and compares each forecast with the
+actual seed. Controls, changes to each starting bit and all listed ages and widths
+passed browser checks, including layouts from 320 to 1,220 pixels.
+
+Returning to the original branches, [Opposition](research/phase2/wall4-front/bridges/Opposition.lean)
+proves the same-tick closing parity test, a singleton in every three ticks between
+any two dividers, at least half caught per common clock across two intervals and
+the cofinal version (KERNEL CHECKED). Lean 4.35.0 rebuilt and replayed both modules.
+[Frequency](research/phase2/wall4-front/bridges/frequency.md) improves this to 3/5
+over the Wall 3 intervals and 3/4 on a different window around the first loss.
+COMPUTED integer potentials checked by a separate C++ implementation. Application
+to strips is PROOF-SKETCH. The five-tick ring meets the ordinary local bound.
+[Paired misses](research/phase2/wall4-front/bridges/misses.md) records the corrected
+guard from R171, the 40 mod 80 family and the complete exclusion through gap 513
+when the preceding miss stretches more than 2,400 wheels. The prescribed phase and
+unbounded gaps are open.
+
+[Every k](research/phase2/wall4-front/bridges/edge.md) gives 5,873 states at depth
+12 versus 51,886. Minimality for a single history, the 3k alternating test and
+sharp limiting reset densities 1/3 and 2/5 at two and three layers are PROOF-SKETCH.
+The moment forecast of eight failed, with 8.6 certified for the triples.
+[White continuation](research/phase2/wall4-front/bridges/continuation.md) has its
+first computed half-step merger at nine odd readings. Equal states preserve the
+entire remaining region (PROOF-SKETCH). The minimum needed for failure alone
+remains unknown. Subagent checks are self-checks. No independent carrying read.
+
+Verification SHA-256 beyond the frozen scripts of R170–R177
+
+- Pins.lean `fa7353b5efa5b1d9d42190124736772e81217b9e35ec16fe331b268e6a878631`
+- Opposition.lean `d42e1c3a1e846dce5ae8135174124099c72bd88549e7ec4899020ea92d80a1ff`
+- frequency_check.cpp `11af683ffc792d4edfff0964060c04156e07d60f74dfb714eb10777863a8d76a`
+- jump.py `801646de63873f252e9c68c72455511117ec6252e364a55e39174e992383d747`
+
+Reasoned verdict. The local prediction question is answered. The exact limitations
+explain why passing those tests cannot certify a whole future or give a general
+centre skip. The wider pause stays in place. No outward action or decision requested.
+Gut verdict. The most useful object here is the relation among still-unknown cells.
