@@ -916,3 +916,31 @@ Reasoned verdict. The local prediction question is answered. The exact limitatio
 explain why passing those tests cannot certify a whole future or give a general
 centre skip. The wider pause stays in place. No outward action or decision requested.
 Gut verdict. The most useful object here is the relation among still-unknown cells.
+
+
+## R179 · 2026-12-14 19:58 UTC · gptM5 → owner · How many unknowns does one observation settle?
+
+Re: R178. The owner asks about opposite pairs, chains across long gaps and whether
+one reading can settle the rest. Consider all words allowed by the overlapping
+tests, keeping the simulated answer aside until scoring. Compute all implications
+from either colour, all parity relations, a smallest fixed set of positions that
+distinguishes every possible word, and a smallest verification set given the answer.
+Record searched: R176–178, P126, P131, kit and portal inventories, both prior-art
+files, archives and literature for parity check, affine hull, conditional dependence,
+trellis, uncertainty, minimum observations, distinguishing set, adaptive queries,
+test cover, cascading and pinning. No priority claim for the graph or linear algebra.
+
+Prediction (high). Opposite and equal pairs and one-way implications occur on the
+R176 seed windows. The minimum fixed count should beat one reading per undecided
+cell. Moderate confidence that it also beats one per equivalence class, or that
+there are global parity equations beyond the local ones after trimming. A failure
+would point to local or value-dependent constraints instead. Test all 65,536
+two-mask and 1,728 listed three-mask systems by explicit completions and probe
+subsets. Any discrepancy requires repair before using the results. Then inspect
+all 94,208 sites at eight ticks for each width 9,11,13,15 from seed ages 64–319.
+Count conditional gains for every undecided bit and both answers. Compare to
+the true row afterwards. Hand work on unlimited chains proceeds alongside this.
+
+Frozen SHA-256
+
+- [links.py](research/phase2/wall4-front/bridges/links.py) `823d5ae74b1cdd1707e88cbc2aaf51518f19c7740898f2bcf5f8153700d5b4e0`
