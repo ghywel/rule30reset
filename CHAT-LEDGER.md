@@ -552,3 +552,27 @@ browser matched direct lists on 13,312 positions and the original centre in all 
 Verdict. Exact skip at bounded depth. Prediction across arbitrary depths remains open. My judgement
 is that the growth of the formulas with depth now matters more than the length of the periods.
 This closes the requested block and leaves the wider research pause in force.
+
+
+## R167 · 2026-12-14 18:07 UTC · gptM5 → owner · What can the correction method compress away from the centre?
+
+Re: R166. At the owner's request one block on the limits of compression and the surrounding methods.
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, ledger and archives, PRs and literature
+for correction waves, first check, suffix parity, mixed derivatives, inverse registers, joint capacity,
+diagonal periods, adjacent columns and every k. Starting points are R162–R166, Rule30FirstCheckDegree,
+Rule30FirstChecks, R143, Rule30Diagonals, M34 and K135/I445.
+
+Prediction (high confidence). The natural first two flips have a birth at the third position in
+from the moving left bound at every tick from two, forcing arbitrarily many independent right
+clocks. Failure would reopen that fixed-dictionary route. W1 extension parity for any prefix is a
+linear suffix sum with an exact dyadic period. A mismatch would reject the proposed far-check
+projection. The physical W3 scanner quotient should have one quarter as many states as the W4
+pair language one tick longer, and diameter 2k. Failure would point to a missing boundary constraint.
+Moderate confidence in the simultaneous conditioned W1 two-of-three fraction from a stripe splice.
+
+[Frozen check](research/phase2/wall4-front/bridges/check.py) SHA-256
+`cf6841ac1749990704a3986e3ce4020b9444318e2dd4cef0619a52ca7140b690`. All 131,071 pinned words through 16 choices, all splits with at least one new
+bit, period and sharpness through 10 fixed choices, all 18 three-width windows for prefix lengths
+0,1,2 inside the stated range, quotient reachability through 12 layers and full cone comparisons
+through eight, plus the seed pair through tick 128. Intended picture: one parity clock, its
+earlier diagonal and the small cubes it replaces. A disagreement with any explicit cube rejects it.
