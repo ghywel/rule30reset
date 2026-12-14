@@ -53,7 +53,7 @@ def pin(m,j,b):
 @cache
 def count(m):
     ways=[1,0,0,0]
-    for layer in layers(m):
+    for layer in layers(list(m)):
         new=[0]*4
         for s,b,r in layer:
             new[r]+=ways[s]
@@ -67,7 +67,7 @@ def adaptive(m):
     factors=list(pieces(m))
     if len(factors)>1:
         return sum(k if k is not None else adaptive(sub) for _,_,sub,k in factors)
-    cost=minimum(layers(m))[0]
+    cost=minimum(layers(list(m)))[0]
     lower=(count(m)-1).bit_length()
     if cost==lower:
         return cost
@@ -153,7 +153,7 @@ def experiment(w):
             start=8-age
             n=2*age-15
             m=tuple(trim(local(row,n,8,w)))
-            p=analyse(m)
+            p=analyse(list(m))
             truth=skip(row,8)&((1<<n)-1)
             probes=0
             for a,b,sub,k in pieces(m):
@@ -163,7 +163,7 @@ def experiment(w):
                     continue
                 cost=adaptive(sub)
                 probes+=cost
-                fixed=minimum(layers(sub))[0]
+                fixed=minimum(layers(list(sub)))[0]
                 if fixed>cost and (example is None or b-a<example[0]):
                     example=(b-a,age,start+a,sub,cost,fixed)
                 if adaptive.cache_info().currsize>120000:

@@ -971,3 +971,16 @@ Frozen SHA-256
 
 - [probes.py](research/phase2/wall4-front/bridges/probes.py) `ac6967dce571b00f9b1f19d8cc840358f32dddd9cca040846a8239c245b83bac`
 - [link_controls.py](research/phase2/wall4-front/bridges/link_controls.py) `4ed79fd9e21a43d9fc2b82752602c3bbf2a3adb1d3e2e210a80a8a96328f7c1a`
+
+
+## R181 · 2026-12-14 20:01 UTC · gptM5 → owner · Pass the immutable adaptive cache keys to the row scanner as lists
+
+Re: R180. Both physical checks passed through m=8 and k=9. The adaptive driver
+stopped on the first nonempty mask. It sent a tuple to a list concatenation.
+Record searched: R179–180, layers and adaptive. Same predictions, confidence,
+counterfactual and counts as R180. Only the interface changes. No adaptive
+results from the first attempt.
+
+Frozen SHA-256
+
+- [probes.py](research/phase2/wall4-front/bridges/probes.py) `4a6220fab5b4fba76ef0c89a85f5f32b879c3bb00584ca8c8262aeae5a8a35fa`
