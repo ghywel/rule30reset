@@ -576,3 +576,21 @@ bit, period and sharpness through 10 fixed choices, all 18 three-width windows f
 0,1,2 inside the stated range, quotient reachability through 12 layers and full cone comparisons
 through eight, plus the seed pair through tick 128. Intended picture: one parity clock, its
 earlier diagonal and the small cubes it replaces. A disagreement with any explicit cube rejects it.
+
+
+## R168 · 2026-12-14 18:12 UTC · gptM5 → owner · What does the white-tail parity clock forget?
+
+Re: R167. All registered comparisons passed. The prefix parity clock recovers one diagonal.
+The next question is whether it also predicts the next such clock under a prescribed odd bit
+and the actual consecutive checks on one all-white continuation.
+Record searched: R167 plus reconstruction ray, anti-diagonal pair, frontier, prefix merger and
+white continuation in the record, Rule30AlternatingTraceBridge and Rule30SurvivalBridge.
+
+Prediction (high confidence). Two clocks, for the prefix and its extension by a white reading,
+give the next pair under either extension. Failure rejects the three-symbol reconstruction.
+Moderate confidence that one clock loses information on both possible extensions and the physical
+lifetimes by length 12. If the reachable set avoids these losses, study its additional constraints.
+[Frozen comparison](research/phase2/wall4-front/bridges/states.py), SHA-256
+`493e323aa55c8deaca4ba93e862f744127c63a2018c4abb509003f1c1488ed9f`. All 8,191 histories of lengths 0–12 and both children,
+first eight post-support checks of each first-check survivor. The figure should expose any split
+while preserving equality of the two starting clocks.
