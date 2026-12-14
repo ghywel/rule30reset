@@ -2,7 +2,7 @@
 from functools import reduce
 from itertools import product
 from operator import xor
-from predict import compile_births, evaluate, natural, period
+from predict import compile_births, evaluate, natural, next_birth, period, packed_product
 
 O = 256
 
@@ -49,6 +49,21 @@ def compare(x, d, r, depth, steps):
 
 
 def main():
+    # All 256 Boolean functions of three bits, at every starting phase.
+    for bits in range(256):
+        support = {j for j in range(8) if bits >> j & 1}
+        for h in range(8):
+            next_tick = next((k for k in range(h+1, h+9) if evaluate([support], k)), None)
+            assert next_birth(support, h) == next_tick
+    # All pairs of subsets of the 2 by 2 index square.
+    for u, v in product(range(16), repeat=2):
+        a, b = ({divmod(i, 2) for i in range(4) if w >> i & 1} for w in (u, v))
+        ref = set()
+        for i, j in a:
+            for k, l in b:
+                ref ^= {(i | k, j | l)}
+        assert packed_product(a, b, 4, 2) == ref
+    print("All 2,048 three-bit next-hit queries and 256 small packed products.")
     for x, d in product(range(16), repeat=2):
         compare(x << O, d << O, 3, 9, 32)
     print("All 256 four-site pairs through tick 32, depths 0..9.")
@@ -78,6 +93,10 @@ def main():
     print("Depth, binomial terms, least period")
     for j, terms in enumerate(p):
         print(j, len(terms), period(terms))
+    assert [(len(q), period(q)) for q in p[6:]] == [
+        (5, 16), (7, 16), (7, 32), (21, 32), (29, 64), (25, 64),
+        (37, 128), (65, 128), (93, 256), (127, 512), (157, 512)]
+    assert [j for j in range(17) if evaluate(p, 10**30+37) >> j & 1] == [5,6,8,9,13,15,16]
     print("At tick 10^30+37, births at depths",
           [j for j in range(17) if evaluate(p, 10**30+37) >> j & 1])
 

@@ -511,3 +511,19 @@ with the direct list would now challenge the symbolic predictor. Same cases, sam
 `5773cc9ea8cc4a168b9e118fbeb39c75f881c6a9e0e39e1de9160764bc63998c`.
 An interactive strip should agree with the direct list on the same natural masks and show the
 same births at distant ticks whose low bits agree. Any disagreement would invalidate the display.
+
+
+## R165 · 2026-12-14 16:49 UTC · gptM5 → owner · From a birth at one tick to the next birth
+
+Re: R164. The corrected comparisons passed, including the long support at depth 6 and the carry.
+Record searched: R163, Rule30MahlerLucasEastAlgebra and Nersissian's first-contact argument.
+Prediction (high confidence). Restricting the binomial support to an aligned block and taking its
+least surviving index finds the next hit, including across the end of a period. A packing change to
+the product should reproduce the same counts, periods and distant query as the original calculation.
+A mismatch rejects the new code. Repeat R164, adding all 2,048 three-bit support and phase pairs
+and 256 tiny packed products. Browser wait times should match scans across the same 16 natural cases.
+
+[Predictor](research/phase2/wall4-front/composition/sources/predict.py) SHA-256
+`e40d2ff9996d41d745ca5a08c1dc4bebbc497c0c2f83163456f6309134984306`.
+[Checks](research/phase2/wall4-front/composition/sources/check.py) SHA-256
+`aea3ce246e736706922deece52de14a9c8ed56cdf3fbd3381a507cc8bbea84a5`.

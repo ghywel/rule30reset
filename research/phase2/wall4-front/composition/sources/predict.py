@@ -6,6 +6,7 @@ Polynomials are sets of pairs (a,b) for C(r,a) C(t,b) mod 2.
 r+1 is emission time, t is observation time, h=t+1.
 """
 import argparse
+from functools import lru_cache
 
 ONE = {(0, 0)}
 
@@ -19,10 +20,54 @@ def toggle(p, term):
 
 def mul(p, q):
     """Lucas multiplication, with parity cancellation."""
+    if len(p) * len(q) > 100_000:
+        cols = 1 << max(b for terms in (p, q) for _, b in terms).bit_length()
+        rows = 1 << max(a for terms in (p, q) for a, _ in terms).bit_length()
+        if rows * cols <= min(1 << 24, len(p) * len(q)):
+            return packed_product(p, q, rows * cols, cols)
     out = set()
     for a, b in p:
         for c, d in q:
             toggle(out, (a | c, b | d))
+    return out
+
+
+@lru_cache(maxsize=32)
+def stages(n):
+    """Lower half of each aligned block, for parallel subset XOR."""
+    masks = []
+    step = 1
+    while step < n:
+        mask = (1 << step) - 1
+        span = step * 2
+        while span < n:
+            mask |= mask << span
+            span *= 2
+        masks.append((step, mask))
+        step *= 2
+    return masks
+
+
+def packed_product(p, q, n, cols):
+    """OR convolution by the self-inverse subset transform over GF(2)."""
+    def pack(terms):
+        buf = bytearray((n + 7) // 8)
+        for a, b in terms:
+            k = a * cols + b
+            buf[k // 8] |= 1 << (k % 8)
+        return int.from_bytes(buf, 'little')
+
+    def transform(w):
+        for step, mask in stages(n):
+            w ^= (w & mask) << step
+        return w
+
+    product = transform(transform(pack(p)) & transform(pack(q)))
+    out = set()
+    for i, byte in enumerate(product.to_bytes((n + 7) // 8, 'little')):
+        while byte:
+            out.add(divmod(i * 8 + byte.bit_length() - 1, cols))
+            byte ^= 1 << (byte.bit_length() - 1)
     return out
 
 
@@ -106,12 +151,36 @@ def period(p):
     return 1 << max(p, default=0).bit_length()
 
 
+def next_birth(p, h):
+    """First positive emission tick strictly after h. None if never."""
+    if h < 0:
+        raise ValueError("negative tick")
+    if not p:
+        return None
+    length = period(p)
+    offset = h % length  # first eligible parent time is h
+    cycle = h - offset
+    if not offset:
+        return h + min(p) + 1
+    while offset < length:
+        block = offset & -offset
+        low = block - 1
+        residual = set()
+        for b in p:
+            if b & ~low & ~offset == 0:
+                toggle(residual, b & low)
+        if residual:
+            return cycle + offset + min(residual) + 1
+        offset += block
+    return cycle + length + min(p) + 1
+
+
 def natural(age, depth):
     """Initial single-seed row and its true changes with R=age+1."""
     if age < 0:
         raise ValueError("age must be nonnegative")
     table = [{b for _, b in p} for p in trace(1, depth + 1)]
-    x = evaluate(table, age + 1) << 1
+    x = (evaluate(table, age + 1) << 1) & ((1 << (depth + 1)) - 1)
     return x, x ^ evaluate(table, age + 2)
 
 
@@ -133,10 +202,10 @@ def main():
         right = 0
     support = compile_births(x, flips, args.depth)
     mask = evaluate(support, args.tick)
-    print("depth  period  birth  site  binomial indices at tick-1")
+    print("depth  period  birth  site  next_tick  binomial indices at tick-1")
     for j, terms in enumerate(support):
         print(f"{j:5} {period(terms):7} {mask >> j & 1:6} {right + args.tick - j:5}",
-              sorted(terms))
+              next_birth(terms, args.tick) or "never", sorted(terms))
 
 
 if __name__ == "__main__":
