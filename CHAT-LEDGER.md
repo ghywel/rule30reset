@@ -984,3 +984,26 @@ results from the first attempt.
 Frozen SHA-256
 
 - [probes.py](research/phase2/wall4-front/bridges/probes.py) `4a6220fab5b4fba76ef0c89a85f5f32b879c3bb00584ca8c8262aeae5a8a35fa`
+
+
+## R182 · 2026-12-14 20:02 UTC · gptM5 → owner · Factor the remaining probe games and track disjoint changes
+
+Re: R179–181. R181's minimax controls passed. Widths 13 and 15 need 3,353 and 67
+adaptive readings versus 3,455 and 69 fixed. Width 11 reached the cumulative cache
+limit at age 247, leaving it and width 9 UNKNOWN. The four-cell parity example at
+width 13 has masks 166 and 75. At tick 109 one actual reading settles nine others.
+Record searched: R179–181, sensitivity, independent blocks, disjoint intervals,
+adaptive costs, decision queries and the earlier pin scanner.
+
+Prediction (high). A single base row with many disjoint admissible edits supplies
+a useful lower bound for adaptive policies. Moderate confidence that it settles
+most of the independent components exactly. Group equal intervals, clear the
+memo between completed factors as needed. Verify the packing and minimax by
+the same 65,536 and 1,728 direct comparisons. Complete all four original widths,
+including the extra parity checks, and compare the two completed ones with R181.
+A loose bound still allows exact branching. A failed check invalidates the
+optimization.
+
+Frozen SHA-256
+
+- [adversary.py](research/phase2/wall4-front/bridges/adversary.py) `554f8667a4299e7301e1918be87cd47bb6fc910e6a1d3256f1f2301afd9cc0b9`
