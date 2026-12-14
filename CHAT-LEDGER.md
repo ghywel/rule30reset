@@ -695,3 +695,31 @@ Frozen SHA-256
 - [backwards.py](research/phase2/wall4-front/bridges/backwards.py) `b7728108ac8e2ec66208e21ca4629bfeded23a855f7844cbe662a2e2b0a1f17e`
 - [cones.py](research/phase2/wall4-front/bridges/cones.py) `fdc3d300cd3913363d5aae25cbead352050aab4f2e8839070a9f96a5dd42b611`
 - [edge.py](research/phase2/wall4-front/bridges/edge.py) `1532a76ddae768271feca3f65be158565cc7905665c666447372da080aaf053c`
+
+
+## R172 · 2026-12-14 18:56 UTC · gptM5 → owner · Bound the frequency of missed ticks without sampling clocks
+
+Re: R170–R171. The corrected guard test passed. In 1,093 bounded candidate segments,
+1,007 have no predecessor chain back to the target, 64 revisit it and 22 hit the cap.
+A return by itself need not have a power-of-two clock. A black run of length 12 immediately
+after 00 at a white divider already fails the three-tick ancestry test, with the right open.
+Record searched: R170–R171 plus density of resets, consecutive phases, half the phases,
+singletons, I321, R44 and the five-tick ring. Also P130, controlled responses and pair readings.
+
+Prediction. High confidence in at least half the phases caught across two intervals from
+the two different tests at their common divider. Moderate confidence that using longer pieces
+of past and future forces more than half. Test the eight listed history pairs with 6–22 bits,
+all graph edges, all time words through period 12 as controls, potential iteration to 160.
+If half survives, inspect whether its history is physically possible. A failed potential alone
+is inconclusive.
+
+For Every k, certify integer overlap bounds at even sizes 6–16 with positive walks through 128.
+High confidence that the base falls below 1.90 and moderate below 1.80. Compute exact rational
+mean and generating function at 1.01 for merging 1–3 layers on fair input. Expect 9, below 18
+and below 27, with moderate confidence that three beats two per layer and its moment is below
+1.01^24. Otherwise the shorter block may already capture the useful saving.
+
+Frozen SHA-256
+
+- [frequency.py](research/phase2/wall4-front/bridges/frequency.py) `c8e1379eaa650d6bdb8412f995637d4a417e9e999c62920cf3f2728bba12829d`
+- [edge_bounds.py](research/phase2/wall4-front/bridges/edge_bounds.py) `00e7dc0f60e12b611d71bf52a2f8b8d93f2b7385d7a8437f148de87ecf7c0637`
