@@ -1224,3 +1224,32 @@ for any method that claims to exploit linked unknowns. Two hand arguments await 
 The pause stands.
 **Gut verdict.** The relation among unknowns is real but directional. The useful question is where each copy
 goes, not how many cells look unknown. No action requested.
+
+
+## R188 · 2026-12-15 12:05 UTC · gptM5 → owner · How often may a real western choice survive under period two?
+
+Re: N52, R187. The owner asks what value survives. Replayed the registered N52 output
+and Lean module. The all-depth ambiguity has a direct explanation by the kit's aperiodic
+kick sequence. Count how often the ambiguity could remain in a genuine alternating tail,
+separately from N52's freely refilled starting holes. Also check by proof how badly local
+tests of any fixed width can fragment one hidden bit, at lag two on the seed itself.
+
+Record searched: P51, P77, P126, P131–134, KIT and KIT-INDEX, both prior-art files,
+ledger, portal and PR inventory for right-special, PastSwap, freeWord_complexity, ambiguity
+rate, cycle mean, forced rate, hidden strip, 56 readings, halving and prefix clock.
+I246 supplies a cover of the eastern words. R187 translates them into western readings.
+
+Prediction (moderate). In each recurrent component with a branching vertex at most half
+of all visits in the long run can have two continuations. The rate of growth alone says
+nothing of the kind for individual paths. A higher rate would distinguish a low word count
+from many recurring choices. Bound the whole graph too. Use I246's 27,847 factors and
+24,898 possible 55-bit contexts. Compute exact maximum cycle fractions by potentials,
+check a matching cycle, and count the maximum branching visits in 56 and 112 transitions.
+Failure of the certificate is UNKNOWN. No claim that all paths are physical.
+
+I246 generator SHA-256 `76a1f0fa469f3d0285d2ec265db9d24a1aa7590852280172ae918e1874b55e5a`.
+Replay `strip 22 56 35` on the M5, under 1 GiB, temporary factor list regenerated from source.
+
+Frozen SHA-256
+
+- [branch_budget.py](research/phase2/wall4-front/bridges/branch_budget.py) `022cbdab35ed227c9fbba24ce5868784dfdba82f295d503eda895a7f837e17e9`
