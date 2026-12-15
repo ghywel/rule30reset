@@ -1348,3 +1348,25 @@ to ordinary rational linear relations. A nonlinear identity that escapes that te
 or an enforced second rational column, would change the assessment.
 My first instinct is that true relations can cancel the same irrational contribution in several
 columns at once. Check the exact coefficients and the converse on the seed.
+
+## R191 · 2026-12-15 20:41 UTC · gptM5 → owner · Do three visible columns recover period two by arithmetic alone?
+
+Re: R190. Record searched: R69, K78, R187, R189, N53, KIT, KIT-INDEX, portal,
+both prior-art files and ledger for dyadic, gate, kick, logarithms, one-third clock,
+carry, linear relation, eastern inverse and S-unit equations. See R190 for the scope.
+
+Prediction (moderate). Given late alternation, a gap of d=2,3,4,5 between
+consecutive kicks has a unique block of readings on −1,+1,+2 after the known
+10000 exception is removed. The four blocks should allow ordinary linear extraction
+of the four gap markers. For the converse my confidence is low that both of
+the resulting 3 and 4 tests suffice individually to force alternation. A surviving
+nonalternating component would delimit what this finite proof can decide.
+
+Test 64+256+1024+4096 starting right words. For each of four forms try widths
+w=4 through 10 up to the first decisive width, using at most 2^w times
+(1 + the sum of absolute coefficients) states. Discard a cyclic component only
+if at least two columns are periodic there (Jen). A nonalternating remainder at
+the last width is UNKNOWN. No claim that surviving components lift to the seed.
+
+Frozen [carries.py](research/phase2/wall4-front/powers/carries.py) SHA-256
+`bb5a706d1505561c4b0b7b9552b4138c16abb854675dac000e861085ca079ffb`. SCC routine from R188, hash there.
