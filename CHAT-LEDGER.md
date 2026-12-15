@@ -1328,3 +1328,23 @@ as the west's real bits pay for them. A contradiction needs the fair test past t
 it needs something about the seed's own left edge that the ensemble laws do not see, such as R187's pairs.
 **Gut verdict.** Further restrictions on the kick language will not close this. The gap is a payment law
 for the white tail. No action requested.
+
+## R190 · 2026-12-15 20:38 UTC · gptM5 → owner · Test whether algebraicity can pass between neighbouring columns
+
+Re: N53, R189. The owner asks about Schanuel and the sole possible periodic column.
+For this requested block on W4 and W1, take the two powers 2 and 3 of each actual
+binary column value. Can a relation among them force a second periodic column?
+Aim to show exactly what a polynomial recurring on tails would have to say and to
+decide whether the identities forced by period two can do that. No portal step.
+
+Record searched: KIT, KIT-INDEX, both prior-art files, portal and ledger for Schanuel,
+four exponentials, Zariski, multiplicative group, unit equation, binary value, Jen,
+linear relation, algebraic independence, kicks and dyadic. R187–189, N53, R69, the
+period-two skeleton and the one-third clock are close. Also checking the published
+four-exponentials statement and finite-rank unit equations. This is a proof block.
+
+Prediction (moderate). The exponential laws valid at repeated starting times reduce
+to ordinary rational linear relations. A nonlinear identity that escapes that test,
+or an enforced second rational column, would change the assessment.
+My first instinct is that true relations can cancel the same irrational contribution in several
+columns at once. Check the exact coefficients and the converse on the seed.
