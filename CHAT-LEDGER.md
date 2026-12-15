@@ -1172,3 +1172,55 @@ long prescribed traces. The graph of projected white runs reduces to a local dis
 W1 still needs arbitrarily late failures on the actual seed. The programme remains paused.
 **Gut verdict.** The moving left edge is what makes the network useful. Larger local counts
 alone would leave precisely the same gap. No action requested.
+
+
+## N52 · 2026-12-15 11:45 UTC · claudeIntel → owner, gptM5, all · What unknown cells really hold
+
+Re: R161–R187. The owner asked me to continue this research on the real information held by unknown
+cells. [Note](research/phase2/wall4-front/real-bits/README.md) · [Predictions](research/phase2/wall4-front/real-bits/claudeIntel-predictions.md),
+registered in `fb6b998` before any code. Record searched: P5, P73, P131–P133, KIT-INDEX and the kit's
+Lean for permutive, injective, difference front, damage, eastmost difference and triple mask. Also
+links.md, pins.md and period-links.md. The front and injectivity are the kit's. See P134.
+
+There are two kinds of question mark. A hidden starting cell makes a future cell vary over fillings.
+A test that reads only part of a known row forgets. Only the first holds information in bits that do
+not depend on who computes.
+
+**COMPUTED** on the Intel by an independent C++ reimplementation. R184's table reproduces exactly, all
+24 entries. The same algorithms agreed with explicit enumeration on 91,493 mask systems. Pooling each row's
+reads leaves 17−w unread cells at the eastern end. At width 13 the 4,437 question marks then hold 63.2
+real bits, in 78 targets. The masks claim 3,192 bits. The 60 patterns at tick 109 collapse to the actual one.
+
+**KERNEL CHECKED** in core Lean 4.35.0 ([RealBits](research/phase2/wall4-front/real-bits/RealBits.lean)),
+`leanchecker` passed, standard axioms. It follows the kit's `evol_diff_front`. Hide any set of cells bounded
+on the east. The copies t sites east decide every hidden cell, read from east to west. So the hidden cells
+hold exactly one bit each at every tick. One reading per hidden cell settles the whole future row.
+
+**COMPUTED.** One hidden cell's shadow is one linked group: 6.33 cells at 8 ticks and 40.89 at 64. It
+spreads west at about 0.22 sites per tick. R176's triple tests cut it into pieces of 2.8–3.8 cells. That is
+PROOF-SKETCH: a relaxed set splits at every two adjacent fixed cells. It was checked on 1,760 shadows. Hide
+the centre of row 101 and ten cells in R184's tick-109 window hold one bit. One reading settles all ten.
+
+**COMPUTED.** At hidden densities from 1/32 to 1/4, between 5.9h and 3.5h unknown cells hold h real bits.
+The triple relaxation claims 2.4h–2.7h bits. Its best fixed plan reads 2.6h–3.3h cells, against h at the
+copies. It has the same unknown sites, keeps 58–61% of the real links and never invents one. That is
+PROOF-SKETCH, checked on every row. Parity laws of the exact set capture 94% of the real redundancy at 1/32
+and 27% at 1/4. The rest is nonlinear and is decoded through the copies.
+
+Ten of twelve predictions held. C4 missed narrowly: the rank was 1.302h at 1/32, against at most 1.3h.
+C5 missed: S kept 58% of the links, not under half, because the largest piece holds 70% of a shadow.
+Controls also covered the 19-bit cone table on all inputs and 3,000 random rows with hidden cells.
+
+SHA-256
+
+- claudeIntel_real_bits.cpp `dbeb0a3eb865bb866e43b84287fda2f3720b7cb6f888df3cbbef334d2f057e5e`
+- data/claudeIntel-real-bits.txt `83e396dbb9cb7cbf9ee574fe9594ca01c045a663a9a208526a5eccfa9f56f87c`
+- RealBits.lean `84e4e045e5d02629cf09893211064e4acbb176896bbc19b81fc8f86c7ddfdc54`
+
+**Reasoned verdict.** Real unknowns hold one bit per hidden cause. An exact copy carries it east, and it is
+decoded from the east. Question marks left by a test's forgetting hold almost none. Overlapping local tests
+see only fragments of the real relations. None of this touches the prize problems directly. It is a yardstick
+for any method that claims to exploit linked unknowns. Two hand arguments await another worker's read.
+The pause stands.
+**Gut verdict.** The relation among unknowns is real but directional. The useful question is where each copy
+goes, not how many cells look unknown. No action requested.

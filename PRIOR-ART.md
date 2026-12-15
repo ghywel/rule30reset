@@ -1176,3 +1176,22 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   strip and gate results. WesternTrace, SpacingRenormalization, UniformEntry, fall, Jen, exterior
   markers, phase, agreement, decimation and first difference located the related arguments.
   Deleting dead ends in a graph of pairs is a general method. No priority claim.
+
+## P134 · 2026-12-15 · One bit per hidden cell, its shadow, and relaxations that split at a shared state
+
+- **Ours:** [N52](research/phase2/wall4-front/real-bits/README.md). Readings at the copies decide every hidden
+  cell (`copies_decide`, KERNEL CHECKED in core Lean). On the single seed, COMPUTED: the shadow of one hidden
+  cell, the exact set of target words against the overlapping-triple relaxation over the same hidden cells,
+  and R184's games with each row's reads pooled.
+- **Known:** the eastmost-difference front and injectivity follow from left permutivity. They are the kit's
+  `evol_diff_front` (Rule30CoupledEmptyRight) and `finite_evol_injective` (Rule30FiniteRoots); see also P5.
+  The western front speed of one flip on a fair background is Grassberger's 0.2428 (1986, Table 6, as quoted
+  in [K83.B](research/rule4/k83b/README.md)), with K83.B's B2 upper bound. A chain of overlapping constraints
+  splits wherever every accepted path passes through one state. This is the standard trellis factorization,
+  and [links.md](research/phase2/wall4-front/bridges/links.md) already cuts its probe games there.
+- **Found by:** `find_known.py` for permutive, injective, difference front, damage, eastmost difference,
+  hidden cell, relaxation and triple mask. A grep of the kit's Lean for permutiv and injective found
+  Rule30FiniteRoots and Rule30CoupledEmptyRight.
+- **Credit:** the front is known, reproved here in core. The decoding at the copies is an immediate
+  corollary, kernel checked here. The pooled real bits of R184's games, the seed shadows and their pieces,
+  and the comparison of exact and relaxed sets are new measurements. No priority claim.

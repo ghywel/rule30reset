@@ -1,0 +1,31 @@
+claudeIntel_real_bits.cpp SHA-256 dbeb0a3eb865bb866e43b84287fda2f3720b7cb6f888df3cbbef334d2f057e5e
+built with g++ 16.2 (w64devkit) -O2 -std=c++17 -pthread; run: real_bits all; Intel, 16 threads, 2026-12-15 11:34 UTC
+control tables: T19 and C17 agree with cell-by-cell evolution on all inputs
+control masks: 91493 systems agree with explicit enumeration (count, unknowns, rank, classes, pairs, fixed minimum)
+control hidden: 3000 random rows; fillings distinct, copies decode, P and S agree with explicit enumeration, same unknowns, S links inside P
+
+Part A. R184's masks, independent reimplementation, ages 64-319, eight ticks
+width unknown equal opposite groups rank fixedmin relaxed_bits | pooled_unread_inputs pooled_unknown_targets pooled_real_bits
+9 89134 156 266 88712 88712 87759 72713.851 | 2048 750 491.868
+11 42177 2913 2524 36995 36428 35110 27187.708 | 1536 311 222.097
+13 4437 544 452 3542 3521 3455 3192.271 | 1024 78 63.172
+15 77 0 0 77 77 69 61.645 | 512 12 11.585
+
+Part B. One hidden input b, 2t <= b <= n_t-3, ages 64-319
+t cases mean_size mean_span full_span mean_pieces mean_piece_size mean_largest_piece max_size
+8 89600 6.3336 9.9783 492 2.2349 2.8339 4.4724 15
+16 81408 11.3132 19.7127 6 3.3508 3.3763 6.3260 24
+32 65025 20.9735 38.8905 0 5.7153 3.6697 8.3427 40
+64 36481 40.8881 78.4434 0 10.6381 3.8436 10.6607 72
+control shadows: 1760 cases at t=8, exact class = shadow, relaxed classes = pieces
+
+Part C. Hidden inputs drawn with probability 1/D on bits 0..n-1, ages 64-319, eight ticks
+D sites h unknown | P: rank equal opposite groups largest maxdist | S: relaxed_bits rank equal opposite groups largest maxdist fixedmin
+32 94208 2946 17396 | 3835 18800 18881 5166 13 16 | 7002.521 8159 10901 10992 8448 13 16 7653
+16 94208 5847 32232 | 9687 24622 24616 14002 13 16 | 14708.618 18558 14264 14245 19362 13 14 16984
+8 94208 11731 55647 | 27187 21573 21658 36273 13 16 | 31791.804 41230 12442 12689 42584 13 14 38144
+4 94208 23484 81964 | 66166 7247 7396 73264 10 14 | 63570.089 75437 4392 4484 76286 10 12 72779
+
+Examples (= equal to the hidden colour, ~ opposite)
+age 101, hidden site 0 (colour 1), tick 109: 10 cells change, sites -3= -2= -1= 0~ 2= 4= 5~ 6~ 7= 8~; triple tests see 1 pieces
+age 256, hidden site 46 (colour 1), tick 264: 15 cells change, sites 38~ 40= 41= 42= 44~ 45= 46~ 47~ 48= 49~ 50= 51~ 52= 53~ 54=; triple tests see 1 pieces
