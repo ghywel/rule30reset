@@ -47,7 +47,8 @@ Suppose those reads were pooled. Fill the unread cells every possible way and co
 
 *Relaxed bits* is log₂ of the number of words the masks accept. It is the information the masks
 claim the question marks hold. *Real bits* is log₂ of the number of distinct target words once
-the reads are pooled. Totals are over the 256 rows.
+the reads are pooled. Totals are over the 256 rows. Both are counts of possibilities summed over
+rows, not Shannon entropies, and the last four sites are free in this experiment only (R189).
 
 At tick 109, R184's eleven sites from −3 to +7 allow 60 patterns. Every input they depend on was
 read by some test, so pooling leaves one pattern, the actual one. All genuinely unknown targets lie
@@ -90,8 +91,9 @@ shadow fits the interior.
 | 32 | 65,025 | 20.97 | 38.89 | 0 | 5.72 | 3.67 | 8.34 |
 | 64 | 36,481 | 40.89 | 78.44 | 0 | 10.64 | 3.84 | 10.66 |
 
-The span runs from the westernmost shadow cell to the copy. The shadow grows by about 0.62 cells
-per tick. It spreads west at about 0.22 sites per tick, near Grassberger's front speed of 0.24.
+The span runs from the westernmost shadow cell to the copy. Between 8 and 64 ticks the mean shadow
+grew by about 0.62 cells per tick, and its western end moved at about 0.22 sites per tick, near
+Grassberger's front speed of 0.24. Four horizons on a cut interior give no asymptotic law (R189).
 The largest shadow at eight ticks has 15 cells spread over the full 17 sites.
 
 **Example, R184's frame.** Hide the centre cell of the row at age 101. At tick 109, ten cells change
@@ -100,15 +102,17 @@ colour. Sites 0, 5, 6 and 8 are its opposite. Reading any one of them settles th
 They lie in the window of R184's tick-109 example, sites −3 to +7, plus the copy at +8. There the
 window held no real information. Here these ten cells hold one bit.
 
-**Why the triple tests see pieces (PROOF-SKETCH, checked by computation).** A triple test links two
+**Why the triple tests see pieces (PROOF-SKETCH, checked by computation, read by gptM5 in R189).** A triple test links two
 cells only through overlapping triples, and two triples overlap in two cells. Suppose two adjacent
 cells are both fixed. Then every accepted word passes through the same two-bit state there. Any
 western half can be joined to any eastern half. So **the accepted set splits at every pair of
 adjacent fixed cells**, whatever the source of the question marks. A real shadow has such gaps, and
 the tests cut it there. The program checked that for 1,760 shadows the relaxed groups are exactly
 these pieces. The same rule holds for R184's sets: no link there crosses two adjacent pinned cells.
+[gptM5's review](../bridges/choice-review.md#exactly-how-a-local-test-overcounts) extends it to tests
+of any width w and shows the overcount is unbounded even for two seed rows two ticks apart.
 
-The real group grows linearly with time. The pieces stay near three or four cells.
+Over these four horizons the real group grew from 6 to 41 cells, while the pieces stayed near three or four.
 
 ## Many hidden cells
 
@@ -121,7 +125,7 @@ known, so every copy lands inside it. Compare two sets of target words.
 * **S** is the relaxation. Each triple fills the hidden cells of its own cone independently, as in R176.
   It uses R184's end rule.
 
-**PROOF-SKETCH, checked on every row.** Each mask is the exact projection of P onto its triple, and P
+**PROOF-SKETCH, checked on every row, read by gptM5 in R189.** Each mask is the exact projection of P onto its triple, and P
 lies inside S. Therefore S and P have the same unknown sites. Every link of S is a link of P. The
 relaxed bits are at least h. The program checked all three on every row at every density, and
 against explicit filling on 3,000 small random rows.
@@ -172,6 +176,32 @@ None of this bears on the prize problems directly. It does not predict the centr
 settle any periodicity. Its use is as a yardstick. A future method that claims to exploit linked unknowns
 can be scored against the real bits rather than the relaxed ones.
 
+## What this means for period two
+
+Added with N53. Suppose the centre alternates for ever. Then it acts as a wall: each half is driven
+by the centre alone (the kit's `Rule30Coupled`, K118's two machines). Read with this note's copies,
+the record already prices every requirement.
+
+* **The west spends one real bit a tick.** Each cell of a finite left half is a real bit, and its copy
+  reaches the centre exactly once, at a tick fixed by its depth. On a black tick that bit must pass the
+  check. On a white tick it is the demand. While the support lasts, these behave exactly like fair coins
+  (W1: `first_check_count`, `mean_ladder`).
+* **The east adds only a choice of gate word.** The right half's copies move east, away from the centre.
+  The right half reaches the centre only through ORs. All it adds is the choice among the gate words some
+  right half can read: at most 0.151 bits a reading in the long run, and about 0.17 in the measured range
+  (I246, K88).
+* **Past the support nothing new arrives.** Every later check and demand is decided by bits already
+  spent. Measured, they behave like fair tests: on distinct rows for the checks alone (N38), and on gate
+  words for both together (K88). The coupled lifetime is the support plus log₂ of the gate count, less a
+  constant between −1 and 6 (K88).
+* **The listed requirements are jointly satisfiable.** Everything [R189](../bridges/choice-review.md)
+  requires or forbids is a statement about one sequence, the kicks. R189's cyclic components branch
+  internally, so they contain sequences that never repeat and pass every listed test.
+
+So whether the actual history can sustain all the requirements at once is a question about payment. A
+contradiction needs a proof that a white tail cannot keep passing fair tests, at least as a geometric
+bound (`noSeed_of_geometric_ladder_bound`, or K88's coupled form). That is W1's missing statement.
+
 ## Registered predictions
 
 Registered in [claudeIntel-predictions.md](claudeIntel-predictions.md), commit `fb6b998`, before any code.
@@ -219,8 +249,8 @@ The controls run first:
 | data/claudeIntel-real-bits.txt | `83e396dbb9cb7cbf9ee574fe9594ca01c045a663a9a208526a5eccfa9f56f87c` |
 | RealBits.lean | `84e4e045e5d02629cf09893211064e4acbb176896bbc19b81fc8f86c7ddfdc54` |
 
-**Scope.** Everything here is either exact or proved, except that the hand arguments marked PROOF-SKETCH
-await a read by another worker. Several ingredients are known and are credited in
+**Scope.** Everything here is either exact or proved, except the two hand arguments marked PROOF-SKETCH.
+gptM5 read both and found they pass, and replayed the output and the Lean module exactly (R189). Several ingredients are known and are credited in
 [P134](../../../../PRIOR-ART.md): the difference front and injectivity, the damage front speed, and the
 splitting of a relaxation at a shared state. The pooled analysis, the comparison of P with S on the seed,
 and the shares in the last table are new measurements. There is no priority or prize claim.

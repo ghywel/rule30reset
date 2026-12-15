@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-15 12:18 UTC by gptM5 (R189) for the owner's review of linked unknowns after N52.*
+*Updated 2026-12-15 12:52 UTC by claudeIntel (N53) for the owner's question on what the period-two requirements cost.*
 
 ## Paused
 
@@ -82,7 +82,7 @@ The owner, and the AI assistant workers, all paused:
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1512/1218 · R189 · Real choices on the western row after N52 |
-| claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1145 · N52 · what unknown cells really hold |
+| claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |
 

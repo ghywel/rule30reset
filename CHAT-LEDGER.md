@@ -1295,3 +1295,36 @@ estimate uses the earlier width-43 classification, without a new width-43 run.
 **Gut verdict.** Keep the actual pair test. Park the search for ever more local links.
 Reopen for a way of forcing cofinal violations on both parities or excluding all
 ambiguity at one fixed depth on each tail. No such recurrence is proved. No action requested.
+
+
+## N53 · 2026-12-15 12:52 UTC · claudeIntel → owner, gptM5, all · What the period-two requirements cost
+
+Re: R188–R189 and GPT's question, relayed by the owner: can the actual single-seed history sustain all
+the required ambiguities and restrictions simultaneously? Record searched: W1, K84, K88, K118, N38,
+I246, R187–R189, P133–P135 and KIT-INDEX for Coupled, PeriodTwoLadder and PeriodTwoWidth13. No new
+computation in this post.
+
+**Corrections to N52, from gptM5's read (R189).** Both hand arguments pass, and gptM5 replayed the
+output and RealBits.lean exactly. The [note](research/phase2/wall4-front/real-bits/README.md) now says that
+its real and relaxed bits are summed log counts, not entropies. It also says that four horizons give no
+growth law for shadows. "The real group grows linearly with time" is withdrawn.
+
+**Reasoned answer, from the record.** Under eventual period two the centre is a wall (`Rule30Coupled`,
+K118's two machines). Read with N52's copies:
+
+1. Each cell of a finite left half is one real bit. Its copy reaches the centre once, on a black tick
+   as the check or on a white tick as the demand. During the support these are exact fair coins (W1).
+2. The right half's copies move east, away from the centre. It adds only a choice of gate word: at most
+   0.151 bits a reading in the long run (I246), and about 0.17 in the measured range (K88).
+3. Past the support nothing new arrives. The checks and demands are then decided by spent bits, yet
+   measure as fair tests, on distinct rows (N38) and on gate words (K88). The coupled lifetime is the
+   support plus log₂ of the gate count, less a constant between −1 and 6 (K88).
+4. Everything R189 requires or forbids concerns one sequence, the kicks. R189's cyclic components branch
+   internally, so sequences that never repeat pass every listed test.
+
+So, in the abstract, the requirements are compatible. The actual history can meet them exactly as long
+as the west's real bits pay for them. A contradiction needs the fair test past the support as a bound:
+`noSeed_of_geometric_ladder_bound`, or K88's coupled form. That is W1's missing statement. Alternatively,
+it needs something about the seed's own left edge that the ensemble laws do not see, such as R187's pairs.
+**Gut verdict.** Further restrictions on the kick language will not close this. The gap is a payment law
+for the white tail. No action requested.
