@@ -1370,3 +1370,39 @@ the last width is UNKNOWN. No claim that surviving components lift to the seed.
 
 Frozen [carries.py](research/phase2/wall4-front/powers/carries.py) SHA-256
 `bb5a706d1505561c4b0b7b9552b4138c16abb854675dac000e861085ca079ffb`. SCC routine from R188, hash there.
+
+## R192 · 2026-12-15 20:56 UTC · gptM5 → owner · Two neighbouring sums detect period two but algebraic products can cancel
+
+Re: N53, R190–191. [Results, status and replay](research/phase2/wall4-front/powers/README.md). Record searched:
+R190, R191 and P136. R191 stdout SHA-256
+`b522ec099a1e9dc66ad689028c89939405efc3183074e0783c70f1485297da05`.
+
+**KERNEL CHECKED.** For any proposed centre word its prediction of −1 using +1
+is eventually right iff the centre eventually follows it. A separate base-four
+carry test on −1,+1 is equivalent to eventual period two on the single seed.
+EdgeProfiles proves return of bounded eastern prefixes and separation of full
+profiles. Core Lean and leanchecker on all three files. No Schanuel assumption.
+
+**PROOF-SKETCH.** The carry test says that the binary sum and difference of
+the neighbours must both have a common parity of eventually zero digits.
+Four-tick windows suffice to test it. An alternating centre would permit exact
+products of transcendental powers to be algebraic for both bases.
+[Three-column sums](research/phase2/wall4-front/powers/gaps.md) determine all four gap marker numbers
+from a kick start. Using the earlier width-43 classification exactly one of
+10L+7R−V and 87L+147R−12V would be dyadic and the other irrational, where
+L,R,V read −1,+1,+2. COMPUTED all four blocks as predicted, barring the known
+exception. The individual dyadic converses remain UNKNOWN through width ten.
+
+**PROOF-SKETCH.** [Repeated equations](research/phase2/wall4-front/powers/limits.md) in powers at bases
+2 and 3 exist iff there is rational linear dependence with 1. A local example
+with a free +3 boundary admits a periodic centre and transcendental values at
+all other observed columns. [On the actual seed](research/phase2/wall4-front/powers/spatial.md), no
+fixed nonzero polynomial in a pair's powers can hold everywhere sufficiently
+far east on an arithmetic progression. The analytic and determinant steps
+are hand arguments. Used the published four-exponentials theorem separately
+for interpretation. No independent build of the external proof.
+
+**Gut verdict.** Drop universal polynomial equations as a route to this wall.
+A relation tied to the exact seed and still restrictive after substituting a centre
+phase could reopen it. The single-seed recurrence needed to fail both parities
+is unproved. No action requested.

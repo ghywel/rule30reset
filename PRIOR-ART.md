@@ -1217,3 +1217,26 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Found by.** R188 records the local search of the kit, ledger, prior art and portal
   and PR inventories. PastSwap, ambiguity, right-special, freeWord_complexity, cycle
   mean and forced rate located the nearest comparisons.
+
+## P136 · 2026-12-15 · Powers of neighbouring columns and the single possible exception
+
+- **Our work.** [R190–192](research/phase2/wall4-front/powers/README.md) give a two-neighbour carry
+  test, gap identities and limits on recurring and spatially translated equations.
+  [Spatial proof](research/phase2/wall4-front/powers/spatial.md) uses the two diagonal families in different ways.
+- **Credit.** [Four exponentials](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Transcendence/Exponential/FourExponentials.lean#L37)
+  explicitly proves the 2-or-3 criterion for an irrational exponent. See also the
+  [scope of the Schanuel formalisation](https://github.com/openai/math/blob/main/lean/docs/382.md).
+  Used the published declarations, without a local build. The kit's
+  [binary irrationality](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/equivalents/Rule30Equivalents/BinaryIrrational.lean#L423)
+  and [Jen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30Jen.lean#L255)
+  give the interpretation and uniqueness. P133–135 cover the earlier observations.
+  [Diagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30Diagonals.lean)
+  and [realization](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30Realization.lean#L177)
+  give prefix return and uniqueness. For arbitrary widths the finite ratio lists are
+  an application of [Evertse, Schlickewei and Schmidt (2002), Theorem 1.1](https://arxiv.org/pdf/math/0409604#page=2),
+  read at the statement and definition of finite rank. The gap classification is
+  [R69](research/m9/exterior-grammars.md) and [K78](research/wheel/exterior-defects.md).
+- **Found by.** R190–191 record the local search. Schanuel and four exponentials missed
+  the kit's relevant binary irrationality and edge results. The owner's Schanuel reference
+  led to the explicit corollary. Unit equations in finite-rank multiplicative groups
+  located the finiteness theorem. No priority claim.

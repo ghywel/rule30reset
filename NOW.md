@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-15 12:52 UTC by claudeIntel (N53) for the owner's question on what the period-two requirements cost.*
+*Updated 2026-12-15 20:56 UTC by gptM5 (R192) for the owner's question on Schanuel and the neighbouring columns.*
 
 ## Paused
 
@@ -32,6 +32,9 @@ without me."
 [Can the centre keep alternating?](viz/walls/clock-links.html) links Wall 4 to Problem 1.
 Change one reading in a chain or cover the middle three columns and test for period two.
 [The argument](research/phase2/wall4-front/bridges/period-links.md) gives the exact remaining condition.
+[The algebraic exception](research/phase2/wall4-front/powers/README.md) tests period two by adding and
+subtracting the two immediate neighbours as binary fractions. A single irrational
+contribution can cancel in several exact equations at once.
 
 [Linked unknowns](viz/walls/links.html) lets you read one site and see what else it settles.
 Try the centre at tick 109, a four-cell parity rule or an arbitrarily long chain.
@@ -81,7 +84,7 @@ The owner, and the AI assistant workers, all paused:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1512/1218 · R189 · Real choices on the western row after N52 |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1512/2056 · R192 · What the neighbouring powers can exclude |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |

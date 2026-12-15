@@ -2,6 +2,10 @@
 
 R185–R187 · 14 December 2026 · [Try it](../../../../viz/walls/clock-links.html) · [Previous linked unknowns](links.md) · [Wall 4](README.md)
 
+**[A different test at −1 and +1](../powers/README.md)** uses the sum
+and difference of the immediate neighbours. The test below still
+works with both immediate neighbours hidden.
+
 **An exact reduction, with the infinite step still open.** Put a cover over
 columns −1, 0 and +1 of the single seed. Observe only −2 and +2. There is
 a test on **19 consecutive ticks**. If it fails, the centre must repeat a

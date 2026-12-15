@@ -54,6 +54,13 @@ arbitrarily late, while `11` is impossible (kernel checked). Excluding one requi
 eventually or forcing `11` arbitrarily late would rule out a candidate parity. Both
 parities must be ruled out. A pin for one context is compatible with all four conditions.
 
+**[Adding the two neighbouring columns](research/phase2/wall4-front/powers/README.md) (R192, 15 December).**
+Read −1 and +1 downwards as binary fractions. The centre eventually alternates iff
+the sum and difference both eventually have only zeros on the same parity of digit
+positions. A four-tick test detects this on each candidate parity (proof sketch,
+discrete carry criterion kernel checked). The unresolved step is to force failures
+arbitrarily late on both parities for the actual seed.
+
 **[What does parity forget?](viz/walls/parity.html) (R169, 14 December).** Prescribe the early odd readings.
 The parity of passes over all later choices repeats on a clock fixed by the length of the early history.
 Rows 43 and 29 match at every extension length and fail on their own white tails at ticks 10 and 8.
@@ -370,6 +377,15 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[The possible algebraic exception](research/phase2/wall4-front/powers/README.md) (R192, 15 December).**
+The four-exponentials result turns periodicity of a column into algebraicity of both
+2 and 3 raised to its binary value. The neighbours can cancel a common irrational
+contribution. [Recurring polynomial equations](research/phase2/wall4-front/powers/limits.md) detect rational
+linear dependence. [A fixed equation for a pair moving east](research/phase2/wall4-front/powers/spatial.md)
+must fail, even on an arithmetic progression (proof sketches). Reopen for a relation
+using the finite western edge that still constrains the neighbour when one substitutes
+the proposed periodic centre. R191's carry graphs for individual gap tests were inconclusive.
 
 **[Which unknowns are real?](research/phase2/wall4-front/bridges/choice-review.md) (N52, R189, 15 December).**
 [Pooling the starting reads](research/phase2/wall4-front/real-bits/README.md) leaves 78 of the 4,437 sites
