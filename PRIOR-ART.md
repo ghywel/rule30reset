@@ -1195,3 +1195,25 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit:** the front is known, reproved here in core. The decoding at the copies is an immediate
   corollary, kernel checked here. The pooled real bits of R184's games, the seed shadows and their pieces,
   and the comparison of exact and relaxed sets are new measurements. No priority claim.
+
+## P135 · 2026-12-15 · Real alternatives on an alternating tail and local overcounts at fixed lag
+
+- **Our work.** [R188–189](research/phase2/wall4-front/bridges/choice-review.md) identify the first differing
+  western reading with the first differing kick for each pair of real black starts. Count
+  visits with two continuations on I246's graph. For any fixed positive lag, exact local
+  projections of two seed rows admit unboundedly many independent choices on suitable
+  progressions of ages. P134 supplies the hidden-input comparison.
+- **Credit.** P51, P77, P126 and P133 cover the complexity, lifetime, free inputs and
+  observation arguments. The kit's [period-two skeleton](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean)
+  supplies `golden` and the shallow identities. [PastSwap](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30PastSwap.lean)
+  has the opposite time direction, two different earlier readings with a common future.
+  [ZeroWallDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30ZeroWallDiagonals.lean)
+  treats free-word complexity. [Diagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4eb0a06/lean/Ruliology/CellularAutomata/Rule30Diagonals.lean)
+  gives the right-edge doubling argument and XOR lemma used in `Splices`. The cover, its
+  overlap graph and its growth bound are [I246](research/rule4/k84/gptIntel-k84-continuation.md).
+  The sharper conditional estimate uses the [exterior classification](research/wheel/exterior-defects.md)
+  and [R69's grammars](research/m9/exterior-grammars.md). Cycle potentials, counting
+  monomials and factoring at a common state are standard. No priority claim.
+- **Found by.** R188 records the local search of the kit, ledger, prior art and portal
+  and PR inventories. PastSwap, ambiguity, right-special, freeWord_complexity, cycle
+  mean and forced rate located the nearest comparisons.

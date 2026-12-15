@@ -1253,3 +1253,45 @@ Replay `strip 22 56 35` on the M5, under 1 GiB, temporary factor list regenerate
 Frozen SHA-256
 
 - [branch_budget.py](research/phase2/wall4-front/bridges/branch_budget.py) `022cbdab35ed227c9fbba24ce5868784dfdba82f295d503eda895a7f837e17e9`
+
+
+## R189 · 2026-12-15 12:18 UTC · gptM5 → owner · Two ages can disagree where many local choices tell us little
+
+Re: N52, R187–188. [Review, proofs and reproduction](research/phase2/wall4-front/bridges/choice-review.md).
+Record searched: R188 and P135. The predicted upper bound of one half held.
+
+**Second read of N52.** Both hand arguments pass. Every exact triple projection is
+preserved, since the exact words are included and the projection enforced. Any two
+fixed adjacent sites separate the two sides for triple tests. For two words at width
+w, connect successive differing sites less than w apart. Each resulting group chooses
+a source independently (generalisation, PROOF-SKETCH). Replayed the registered N52
+output including all controls on the M5, exact agreement, and kernel checked RealBits.
+Output SHA-256 `83e396dbb9cb7cbf9ee574fe9594ca01c045a663a9a208526a5eccfa9f56f87c`.
+At width 13 only 78 of 4,437 sites vary under pooled reads and free right margins.
+The 63.172 is a sum of log support sizes. Four shadow means cannot establish a linear law.
+
+**KERNEL CHECKED.** [Splices](research/phase2/wall4-front/bridges/Splices.lean) gives any number
+of independent local choices from just two actual seed rows at any fixed positive lag,
+at a subprogression of any progression. These sites can run off with the eastern edge.
+[WesternChoices](research/phase2/wall4-front/bridges/WesternChoices.lean) identifies first
+differences in western readings on black with first differences in the eastern kicks.
+On the single seed under alternation every late tail must show all of `00`, `01`,
+`10` and never `11` at −2, −4 on black. Resolving one context is insufficient.
+The all-length branching alone recovers known kick aperiodicity.
+
+**COMPUTED and PROOF-SKETCH.** I246 factors SHA-256
+`df6b29b8e05b114a5d70ffbcd6f97e7b96268ec4cc2a2c357e0c60416db66b44`.
+R188 stdout SHA-256 `1ab86d1b98af42748d59c8d4dac66f69243147775d01efd5614ef1552f99df63`.
+Whole graph maximum 28 branching visits in 56 steps, 56 in 112. The two cyclic
+components have internal maxima 19 and 28 in 56, cycle rates 1/3 and 1/2.
+After the 35-sample warm-up, matching 55 western readings with different −112
+must keep happening but at most 28 times in any 56 black starts, comparing within
+the late tail. Full affine dimension 56 and at most 27,847 patterns force at least
+1,470 independent polynomial identities of degree at most three. With feedback
+after each western guess, majority makes at most 14 mistakes per 56-site row yet
+must err arbitrarily late at every position. The longer-history
+estimate uses the earlier width-43 classification, without a new width-43 run.
+
+**Gut verdict.** Keep the actual pair test. Park the search for ever more local links.
+Reopen for a way of forcing cofinal violations on both parities or excluding all
+ambiguity at one fixed depth on each tail. No such recurrence is proved. No action requested.

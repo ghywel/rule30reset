@@ -48,6 +48,12 @@ at sites −2 and +2. Both phases are tested. A failure forces a repeated centre
 `1111` down −8 during a long alternation. [Try the checks](viz/walls/clock-links.html#hidden).
 What remains is to force failed windows arbitrarily late on this orbit.
 
+**[Two sites on one row](research/phase2/wall4-front/bridges/choice-review.md) (R189, 15 December).**
+On the black phase of an alternating tail, sites −2 and −4 must show `00`, `01` and `10`
+arbitrarily late, while `11` is impossible (kernel checked). Excluding one required pair
+eventually or forcing `11` arbitrarily late would rule out a candidate parity. Both
+parities must be ruled out. A pin for one context is compatible with all four conditions.
+
 **[What does parity forget?](viz/walls/parity.html) (R169, 14 December).** Prescribe the early odd readings.
 The parity of passes over all later choices repeats on a clock fixed by the length of the early history.
 Rows 43 and 29 match at every extension length and fail on their own white tails at ticks 10 and 8.
@@ -365,6 +371,15 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 ## W4. Hearing from below
 
+**[Which unknowns are real?](research/phase2/wall4-front/bridges/choice-review.md) (N52, R189, 15 December).**
+[Pooling the starting reads](research/phase2/wall4-front/real-bits/README.md) leaves 78 of the 4,437 sites
+variable when the unread right edges are refilled. Even comparing just two actual seed rows
+two ticks apart, tests of any fixed width can admit arbitrarily many independent choices near
+the moving edge (kernel checked). For period two, compare actual black-phase ages instead.
+Agreement on −2, −4, …, −110 with disagreement at −112 must keep occurring, yet at most
+28 of any 56 successive late black ticks can have such a partner in the same late tail
+(computed cover and proof sketch). Forcing violations arbitrarily late remains open.
+
 **[A network across the centre](viz/walls/clock-links.html#network) (R187, 14 December).** Under
 alternation, readings at −8 give XOR and AND constraints on +1. Two earlier bits at −8 determine
 +2 on a late black tick. Conversely, at every depth there must be arbitrarily late pairs of
@@ -376,7 +391,7 @@ single seed, or forcing arbitrarily late failures of the two-column test in W1, 
 
 **[Linked unknowns](viz/walls/links.html) (R184, 14 December).** White gaps support parity checks
 of arbitrary length. Stripes give arbitrarily many linked sites on one future row, spanning
-the full distance of twice the elapsed time (kernel checked). On the single seed at tick 109,
+the full distance of twice the elapsed time (kernel checked). In the tick-109 game,
 one white reading fixes nine more cells including the centre. With 13 bits per test, selecting
 sites adaptively resolved 4,437 unknowns with 3,295 readings. These are information counts.
 The cost of obtaining the readings and choosing sites remains.

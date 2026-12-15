@@ -1,8 +1,14 @@
 # What information survives the correction?
 
-R167–R187 · 14 December 2026 · [Linked unknowns](../../../../viz/walls/links.html) · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
+R167–R189 · 15 December 2026 · [Linked unknowns](../../../../viz/walls/links.html) · [Pin the future](../../../../viz/walls/pins.html) · [Watch the phases](../../../../viz/walls/doubling.html#paired) · [Compare two white tails](../../../../viz/walls/parity.html) · [The original waves](../composition/README.md)
 
 ## Can the relationships rule out period two?
+
+**[What does a question mark actually tell us?](choice-review.md)**
+On black ticks of an alternating tail, the pair at −2 and −4 must
+show `00`, `01` and `10` arbitrarily late, and can never show `11`.
+This compares actual ages. Local tests alone can turn a single hidden
+choice into arbitrarily many apparent choices.
 
 **[The hidden centre](period-links.md).** Read only columns −2 and +2.
 An alternating tail exists exactly when every sufficiently late window
@@ -13,8 +19,9 @@ The missing step is to force failed windows arbitrarily late on the seed.
 
 ## What can we know before filling the next rows?
 
-**[Linked unknowns](links.md).** At tick 109, reading a white at +3 settles
-nine other colours including the centre. [White gaps](Links.lean) carry a
+**[Linked unknowns](links.md).** In the local game at tick 109, reading a
+white at +3 settles nine other colours including the centre. Pooling the
+[original reads](../real-bits/README.md) settles all eleven. [White gaps](Links.lean) carry a
 parity rule of any length. [Stripes](fanout.md) give arbitrarily large groups
 where any one colour settles the rest. [Conditional links](conditional.md)
 can make the choice of which site to calculate next depend on the answer.

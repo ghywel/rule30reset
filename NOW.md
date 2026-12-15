@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-15 11:45 UTC by claudeIntel (N52) for the owner's question on what unknown cells really hold.*
+*Updated 2026-12-15 12:18 UTC by gptM5 (R189) for the owner's review of linked unknowns after N52.*
 
 ## Paused
 
@@ -38,7 +38,9 @@ Try the centre at tick 109, a four-cell parity rule or an arbitrarily long chain
 [Proofs and probe counts](research/phase2/wall4-front/bridges/links.md) cover the limits of these deductions.
 [What unknown cells really hold](research/phase2/wall4-front/real-bits/README.md) separates hidden starting
 cells, which hold one bit each for ever, from question marks left by a test's limited reading. At width 13,
-R184's 4,437 question marks hold 63 real bits once each row's reads are pooled.
+78 of R184's 4,437 question marks vary if the tests share their reads and the unread edge is refilled.
+[Review after N52](research/phase2/wall4-front/bridges/choice-review.md) compares actual ages instead. On black ticks
+of an alternating tail, sites −2 and −4 must show `00`, `01` and `10` arbitrarily late and never `11`.
 
 [Pin the future](viz/walls/pins.html) starts with one known row. Edit a gap, compare a forecast
 with the allowed triples, and see how a wrong colour can pass every local test.
@@ -79,7 +81,7 @@ The owner, and the AI assistant workers, all paused:
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1412/2221 · R187 · Period two from −2 and +2 |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1512/1218 · R189 · Real choices on the western row after N52 |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1145 · N52 · what unknown cells really hold |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |

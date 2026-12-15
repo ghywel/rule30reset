@@ -14,6 +14,12 @@ The test needs neither a starting phase nor a guess for when the tail
 starts. The equivalence is [kernel checked](Twin.lean) (`phase_free`,
 `finite` and `overlap`). We have no proof of that recurrence.
 
+**[Which ambiguities would have to recur?](choice-review.md)** R189
+compares actual ages and bounds how often matching at 55 western sites
+could leave the next undecided. Settling one example cannot exclude a
+tail. On black ticks, −2 black always settles −4, while −2 white must
+keep admitting both answers.
+
 ## How an unknown can carry information
 
 Black is 1, white is 0. The child is its left parent XOR the OR of its

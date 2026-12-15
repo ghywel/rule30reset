@@ -5,6 +5,12 @@ R179–R184 · 14 December 2026 · [Try nine examples](../../../../viz/walls/lin
 **[Could the links prohibit period two?](period-links.md)** Two columns
 can detect a break even when the three cells between them stay hidden.
 
+**[Review after N52](choice-review.md), 15 December.** The 60 patterns
+below measure what is left after keeping only the triple tests. When
+the same tests share their input readings, just **one** pattern remains.
+If instead we hide only the centre at tick 101, ten cells vary at tick
+109, including +8. Any one of those ten decides the other nine.
+
 **Keep the relationship even when neither colour is known.** Here is a
 single-seed example. Start at tick 101 and use the partial tests below
 to look eight ticks ahead. All eleven sites from −3 through +7 are still
