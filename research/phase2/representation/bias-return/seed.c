@@ -31,6 +31,8 @@ int main(void) {
     uint64_t *a=A, *b=B;
     a[MID]=1;
     for (int t=0;t<=MAX+1;++t) {
+        assert(a[MID - (t+63)/64] >> ((64-t%64)%64) & 1);
+        assert(a[MID + t/64] >> (t%64) & 1);
         east[t]=(unsigned char)((a[MID]>>1)&3);
         if (t>0 && t<MAX) {
             uint64_t v=a[MID]>>1;
@@ -52,9 +54,35 @@ int main(void) {
             exact[t]=1;
             assert(direct(a,t)==1);
         }
-        step(b,a,(t+1)/64);
+        /* x=0 is bit zero, so the west end needs the ceiling. */
+        step(b,a,(t+1+63)/64);
         uint64_t *tmp=b; b=a; a=tmp;
     }
+#ifdef VERIFY_WHOLE
+    /* Independent coordinates: bit 0 is the moving eastern edge and bit t
+       the centre. Evolve words from high to low, in place. */
+    static uint64_t d[WORDS];
+    d[0]=1;
+    for (int t=0; t<=MAX+1; ++t) {
+        for (int i=1; i<=2; ++i) {
+            int x=t-i;
+            int v=x<0 ? 0 : (int)((d[x/64]>>(x%64))&1);
+            assert(v==((east[t]>>(i-1))&1));
+        }
+        if(t>0 && t<MAX) {
+            int j=(t-1)/64;
+            uint64_t mask=d[j] & (UINT64_MAX >> (63-(t-1)%64));
+            while(!mask && j>0) mask=d[--j];
+            assert(mask);
+            int k=64*j+63-__builtin_clzll(mask);
+            assert((((d[t/64]>>(t%64))&1) ^ (k&1))==exact[t]);
+        }
+        for (int j=2*(t+1)/64; j>=0; --j) {
+            uint64_t prev=j ? d[j-1] : 0;
+            d[j]^=(d[j]<<1)|(d[j]<<2)|(prev>>63)|(prev>>62);
+        }
+    }
+#endif
     /* Tick 0 is known. All remaining bounds use only east[]. */
     int lo=1,hi=1,lo3=1,hi3=1,S=1,four=0,odd=0,charge=0,alt11=0;
     int minL=START,minU=START,minL3=START,minU3=START,atL=0,atU=0,atL3=0,atU3=0;
