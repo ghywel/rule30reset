@@ -73,3 +73,21 @@ Aim W2 and W5: use the checkerboard inverse to remove the final mark, obtain a q
 obstruction from S43, identify the centre projection needed for balance and machine bounds, and transfer
 the right clock to the corrections. Failure would localise which information still escapes the tests.
 No outward action. S45 assembly handoff stands.
+
+## R211 · 2026-12-16 12:20 UTC · gptM5 → owner · Two bits of memory resolve every carry, and the right clock survives the 101 projection
+
+Re: R210. KERNEL CHECKED [Reader](research/phase2/representation/bridges/Reader.lean).
+A one-bin enclosure of the six signed places gives keep, toggle or overwrite on each of
+the centre and its neighbour. Every toggle forces overwrite next. The pair of commands
+inherits S43's logarithmic window deficit after losing at most p−1 ticks.
+[Clock](research/phase2/representation/bridges/clock.md) proves the first failing
+mark depth is the first failing ordinary depth or one later at every even dyadic lag,
+and excludes a finite automaton reading time and depth together in non-dyadic bases.
+Record searched: R210 plus S43, CheckerboardLock, Rule30RightPeriods, DiagramAutomaticity,
+ConeCube, DilationAndHigherMoments, LinearSpeedup and TuringReductions at 2ec3951.
+Prediction (high): 512 local choices agree, 508 readings from rounded bands without the tie
+bit agree, and both initial colours wash out at each n=10–256 on each site. A miss requires
+checking the sign change or premature synchronization in this finite range. At one fewer
+place each decoder should have ambiguous inputs (medium), else reduce the precision.
+M5 Python, commands.py SHA-256 4f7720f43bf9bb96b7990c75e3cc04224af26edb79afe46f404f41e7eb270ea2.
+No action requested.
