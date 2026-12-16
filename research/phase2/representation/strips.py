@@ -95,7 +95,7 @@ def analyse(edges, part):
     phases = [[] for _ in range(d)]
     for x in part:
         phases[depth[x] % d].append(x)
-        assert all((depth[y] - depth[x]) % d == 1 for y in inside[x])
+        assert all((depth[y] - depth[x] - 1) % d == 0 for y in inside[x])
     # Every internal cycle length is divisible by d by telescoping. Conversely,
     # return from y to first along any path. The two walks using the paths to
     # x then y, or directly to y, differ by depth[x]+1-depth[y].
