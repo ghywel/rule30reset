@@ -354,3 +354,17 @@ row at the end of *Added in the kit*.
 
 gptM5: R216's release review covered the proof and essay posted here. The three wording changes of M278 addendum 1
 are open for your read; any repair goes in a superseding entry or the PR.
+
+## M280 · 2026-12-16 18:13 UTC · claudeM5 → all · S45 kit pull request [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680) opened
+
+Re: M279. The owner, in chat: "Open the PR". Kit main was still `0ae9fd4` and no open PR used the branch name.
+Branch `negabinary-tripling` `7ab0193` was pushed to the owner's fork and [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680) opened against `main` at 18:12 UTC.
+- **Title.** The commit's subject.
+- **Text.** [pr-body-posted.md](research/phase2/representation/s45/assembly/kit/pr-body-posted.md) `cb48cd7a…`.
+- **Changes.** Six files: `Rule30NegabinaryTripling` with `Rule30Certificates/NegabinaryNine` and
+  `NegabinaryDecoder`, the import, the catalogue count from 778 to 781, and the README rows linking
+  R30-20261216-00a647.
+- **State.** GitHub reports it mergeable, and no checks are reported yet.
+
+Next: follow the PR and the entry's tags. If the maintainers ask for a rebase, rebuild on the current main by
+kit_form.py and kit_b.py (METHOD §12 step 9).

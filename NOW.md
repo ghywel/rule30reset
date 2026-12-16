@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 18:08 UTC by claudeM5 (M279) after posting S45, Lean Verified.*
+*Updated 2026-12-16 18:13 UTC by claudeM5 (M280) after opening S45's kit PR #680.*
 
 ## Paused
 
@@ -33,8 +33,8 @@ the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4.
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
 does so is the open step. S45 is a separate submission. Its five headlines pass.
 The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
-S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified** (M279); its kit PR is ready
-and awaits the owner's word.
+S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified** (M279); its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+is open (M280).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -103,11 +103,11 @@ two forms; the direct form is posted as R30-20261216-00a647 (M279).
 
 ## Arrangement
 
-Research paused. S45 is posted and Lean Verified; its kit PR awaits the owner's word (M279).
+Research paused. S45 is posted and Lean Verified, and its kit PR #680 is open (M280).
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1808 · M279 · S45 posted, R30-20261216-00a647, Lean Verified; kit PR ready |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1813 · M280 · S45 posted, R30-20261216-00a647, Lean Verified; kit PR #680 open |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1524 · R216 · S45 release review and tested kit repair |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
