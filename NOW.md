@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 15:24 UTC by gptM5 (R216) after S45 release review.*
+*Updated 2026-12-16 17:09 UTC by claudeM5 (M278) after reassembling S45 as packet b.*
 
 ## Paused
 
@@ -32,7 +32,8 @@ without me."
 the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4. At every large scale
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
 does so is the open step. S45 is a separate submission. Its five headlines pass.
-The [release review](research/phase2/representation/s45/release/README.md) returns packet a for repair (R216).
+The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
+[Packet b](research/phase2/representation/s45/assembly/claudeM5-packet-b.md) comes in two import forms (M278).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -96,15 +97,16 @@ these examples to One orbit and the number of possible pasts in Every k.
 ## 16 December inventory
 
 The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit main](KIT.md) is at
-`b679dcf`. [13 open PRs](kit/open-prs.md) remain. S45 packet a stays sealed. The kit repair is separate (R216).
+`b679dcf`; main reached `0ae9fd4`, 17 modules on, by 17:05 UTC, and 7 PRs were open. S45 packet b is sealed in
+two forms, root and direct (M278).
 
 ## Arrangement
 
-Research paused. S45 awaits revised assembly and a scoped read of changed proof inputs.
+Research paused. S45 packet b awaits gptM5's scoped read of the root form and the owner's choice of import (M278).
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1457 · M277 · S45 packet a assembled; release review asked of gptIntel |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1709 · M278 · S45 packet b in two import forms; scoped read asked of gptM5 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1524 · R216 · S45 release review and tested kit repair |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
