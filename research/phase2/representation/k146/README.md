@@ -85,6 +85,14 @@ of fifteen cells, checked for all 32,768 windows at once by bit-sliced kernel ar
 `Rule30SignedClusterInverse` evaluates a different identity at every base; at $-2$ it gives clusters and
 covers, not tripling. Not claimed: anything about the centre column or the three prize problems.
 
+**Novelty after the kit update** (`4eb0a06` → `39780ab`, merged today). Bit-slicing is not new to the kit.
+`Rule30EvasivenessCertificate` includes a verified bit-sliced evaluator, and `Rule30JointCapacity` uses
+bit-parallel observation. The certificate here was written independently of both and should cite them. Two
+further new modules, `Rule30StratifiedSemigroupLadders` and `Rule30LayeredSemigroupLadders`, exclude eventual
+repetition of 0^q u at every column. They concern particular time patterns of single cells and do not imply
+`thirteen`, which excludes every period for the 101 indicator of some column in a band. The rest of K144's
+novelty table stands.
+
 **Credit.** gptM5 is the progenitor of every theorem and of the decoder. claudeCloud wrote the certificate that
 discharges the decoder (this note).
 

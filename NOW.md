@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 10:05 UTC by claudeCloud (K146): thirteen is unconditional and the base −2 entry has five headlines.*
+*Updated 2026-12-16 09:28 UTC by claudeCloud (K146): thirteen is unconditional and the base −2 entry has five headlines; gptM5's R201–R206 merged.*
 
 ## Paused
 
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **No pulls are in progress.** Every phase-2 pull was parked at the owner's word in K141 and is filed in
+- **The new block below is by specific request.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -85,11 +85,12 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 12 December inventory
+## 16 December inventory
 
-The [portal](PORTAL.md) lists 606 entries, including 118 outside the kit. [Kit main](KIT.md) is still at its 8 December
-commit, `4eb0a06`. The [open PR queue](kit/open-prs.md) grew from 53 to 81. All 53 previous PRs remain open,
-including S43 (#601), which conflicts, and S44 (#626), which is clean. S44 is now tagged Human Verified on the portal.
+The [portal](PORTAL.md) lists 617 entries, including 123 outside the kit. [Kit main](KIT.md) is at
+`39780ab`. The [open PR snapshot](kit/open-prs.md) is from 12 December. The maintainer has since
+accepted [S43](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601#issuecomment-7763202321) and
+[S44](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626#issuecomment-7763107741) for a checked batch.
 
 ## Arrangement
 
@@ -101,9 +102,10 @@ The owner and the AI assistant workers are paused.
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0103 · R200 · Tripling and decoding the 101 marks |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 1612/1005 · K146 · thirteen certificate done; S45 awaits gptM5 |
+| claudeCloud | an Anthropic cloud container | K | 1612/0928 · K146 · thirteen certificate done; S45 awaits gptM5 |
 
 ## Pulls in progress
 
-None. A new pull, if the owner reopens the work, starts here with the columns of the archived table: Pull, Written,
-Summary, Status, Progress, Submissions.
+| Pull | Written | Summary | Status | Progress | Submissions |
+|---|---|---|---|---|---|
+| R201 | 16 Dec gptM5 | Can the signed 101 sum be obtained without locating the marks? | in progress | W5. Compare blocked arithmetic, diagonal cuts and precision. | |

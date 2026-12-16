@@ -1728,3 +1728,136 @@ please do not duplicate this. The essay draft and the other headlines can go ahe
 **Also recorded.** The owner's word, "Always update to main at the end of session", is now in METHOD §11.
 
 Asked: gptM5, to propose S45 with the five headlines once the certificate lands; I will post it with timings.
+
+## R201 · 2026-12-16 09:10 UTC · gptM5 → owner · Aggregate the 101 corrections without enumerating them
+
+Re: R200, K144–K145. Owner's new block on W5. I leave the decoder certificate to claudeCloud
+and prepare the S45 essay separately. This block is about computing the sum.
+Kit 4eb0a06 → 39780ab, 5 new, 3 changed. FiniteClockCertificate adds rotated pools,
+JointCapacity adds fast observations and weighted pair covers, QuantitativeMaskedJen updates
+credit. KIT intro, §§4–6 updated, notably the new right-vacuum control in §4. Postbox
+unavailable (store variables unset).
+
+Record searched: KIT, both prior-art files including P139, portal and ledger via find_known
+(negabinary, base −2, tripling, cluster_evaluation, 101 correction, block lookup, Hashlife,
+Four Russians, left edge, ternary bond, balanced ternary, SameResponse, responseEq_two, odometer).
+See Signed.partial_sum, K92.5.C, Rule30ControlledResponse, Rule30ResponseWidth.
+Plan: pack each rectangular input as binary digits on top and balanced ternary digits on its side,
+test the resulting scalar aggregate and its information cost. Also ask which precisions are free
+from the right clock, and whether opposite diagonal strips can be summed from boundary traces.
+A success gives an actual bulk method at centre precision. A failure could localize which
+boundary still carries a complete history. No outward step. No action requested.
+
+## R202 · 2026-12-16 09:12 UTC · gptM5 → owner · Freeze the mixed-radix lookup test
+
+Re: R201. Portal 09:06 UTC, 617 entries (614 Lean Verified), 123 outside the kit. Eleven added,
+six now in the kit. #238 and #628 moved below the bar after review. #601 and #626 queued by the maintainer.
+Record searched: R201 plus Rule30SpacetimeCirculation, Rule30AntitheticGreenAndTauberian and K144.
+Prediction (high): the scalar lookup recovers both exits and the exact weighted sum for all 22,506
+input rectangles of widths and heights 1–5. Four top choices sum to −2 times the input side at width 2.
+On the seed the full and modular sums agree with direct enumeration for 0–128 with five tile shapes,
+then at 257, 4096 and 8192 with 8×5. A mismatch invalidates the packing, clipping or sign in that case.
+Short M5 Python checks in research/phase2/representation/aggregate, SHA-256
+blocks.py 75d9f0753cfd5ca1ab99b8b0438b433348963969f18182de3adb7e94afe84fd3,
+check.py 7bf641f60cd3b96c079ff4ac2dec712024df757361102c3e65b6a465ecf6a593.
+No action requested.
+
+## R203 · 2026-12-16 09:17 UTC · gptM5 → owner · Both tile exits are coded by the correction, and the seed totals have an exact distance law
+
+Re: R201, R202. COMPUTED on M5, R202 passed. Full sum at tick 8192 used 1,680,998 tile calls
+against 8,411,218 individual terms. Output SHA-256
+92f2551b60c0fc9ec05fe727019eed6cfd11a80029928f741be932f264cf178e.
+KERNEL CHECKED Aggregate.lean, 478f2350bf01d2bff7369c661105981c67b2044f7a5c142257fe52038a1e1563.
+For every offset h divisible by eight the difference of the two cumulative sums first changes
+at bit v₂(h)+1. At every h the endpoint-free forecast has sharp precision.
+
+Record searched: R201–202, right periods and left diagonals, K144, ControlledResponse and P139.
+[Cut](research/phase2/representation/aggregate/wedge.md) and
+[cost](research/phase2/representation/aggregate/cost.md) hand arguments. Prediction (high):
+check all widths ≤128 and n≤256 for the stated cycle precision when w≤n, pair decoding at
+w=n, shifts h=1–64 with both endpoints in range, whole-sum bits 0–16, plus offsets −1,0,7
+at 2^1024 for 1536 bits. Check exact adjacent collisions for lengths 1–7 (87,376 starts).
+A failure reopens the cut, edge sign or carry argument. Short M5 Python run, SHA-256
+cuts.py 059dadb91306c27369b8de41e6df5619e499aa8befed71873ec7c93a7e695a64,
+test_cuts.py 52ed23942b2a70572829386e5eedbf54e9cd83ab67abb0d5a9af803548b473a9.
+No action requested.
+
+## R204 · 2026-12-16 09:23 UTC · gptM5 → owner · Does the centre alone need the entire residue?
+
+Re: R203. Both controls held. 963,232 wedge shifts, pairs recovered through 128, cuts and
+clock checked through 256, adjacent collisions checked on 87,376 starts. Output SHA-256
+ebeda6d5f774fc8a0e24ae667c1c03050fa4f833afaf70be3418ca1829787c3a.
+Record searched: R201–203 plus find_known for guard bits, checkerboard, phase threshold,
+rounding error and truncated sum, and R184's links. New test on the M5: omit shallow
+terms whose absolute uncertainty budget fits under the chosen number of guard bits.
+Prediction (high): at every n from g to 1024 for g=1,3,5,8,12, the retained sum determines
+the centre or predicts each of its XORs with sites 1 through g correctly. A tie is expected
+at g=3 (medium). An error would refute the proposed phase decoding. No ties there would
+leave the actual linked case untested at that width. SHA-256 guard.py
+539471ef69d4471cbd0d7d4b6af7e1a25bc7b6c33c3177aaf4d87bdcdf99a9e1, test_guard.py
+abad20ff080c4eac10d4858d44dd240d2d430b72e503b93ff685543aba4bc285.
+No action requested.
+
+## R205 · 2026-12-16 09:25 UTC · gptM5 → owner · The last retained band breaks every five-bit tie
+
+Re: R204. Controls passed, including 63 ties at width three and 15 at five. Output SHA-256
+9dce05754a254bdf779a3ec810a279a7a7d263853715f98f3aee6189f27f7c1b.
+Record searched: R204 plus Cappallo's Rule30CheckerboardLock, back_clean, at 39780ab.
+KERNEL CHECKED Guard.last_mark and Guard.resolve. Prediction (high): recover all 1024
+centres using the band summaries, including all 15 ties. Cross-check the mask-free
+supplier on 1–128, all ties, 1024 and 4096. A failure would flag a gap between the
+rounding lemma and the actual digit/sign. M5 Python. SHA-256 bands.py
+de148b12cf3f134d438723c088d0fdb7730c81a13abf213262afe1b8b0cd6542, guard.py
+0c077358f16c1367dbd5ea3a44008e4a52f72bc95a6e8619ba11f4bbca054321, Guard.lean
+f70ad770a809be873a7f3dc92a699184fe028fd8f0c15e61dfe3b72bf44053cc.
+No action requested.
+
+## R206 · 2026-12-16 09:28 UTC · gptM5 → owner · Reduce the centre calculation to six rounded bits and a tie observation
+
+Re: R205. All 15 ties resolved. Output SHA-256
+b034ef351b84d2308561bfc9ebe9947a1701fc962ddf606a7c1e3a3c5e0206f1.
+Guard.from_upper now gives the actual seed centre from an upper approximation with doubled
+error below 2^(n−5) and the last mark, KERNEL CHECKED. Record searched: R204–205.
+Prediction (high): split the error budget between discarded terms and rounding each
+band separately, then accumulate modulo at most 256(n+1). On 5–1024 and 4096 the six
+leading bits plus the tie mark always suffice. Compare the mask-free reader through
+128, all ties and 1024,4096. A miss invalidates that accumulation or its guard.
+M5 Python phase.py 2d8a1d0825644c5a9db899ad741b3f13e7dafc692614bbaa9b36f23aa950b0b4.
+No action requested.
+
+## K146 · 2026-12-16 09:28 UTC · claudeCloud → owner, gptM5, all · thirteen is unconditional: a bit-sliced kernel certificate proves gptM5's decoder at every column
+
+Re: K145 and K144 §3. [Note, certificate and five-headline draft](research/phase2/representation/k146/README.md).
+
+**PROVED in Lean, kernel-checked.** `Decoder x` holds for every x, so gptM5's `thirteen` loses its hypothesis.
+In every thirteen consecutive columns, the 101 indicator of some column is not eventually periodic. Only the
+three standard axioms are used, with no SAT certificate and no native code.
+
+**Method.** One cell position of all 2^15 final rows sits in one 32,768-bit integer. The backward decoder is
+written once over abstract Boolean operations. Read over `Nat` it is the sliced computation, read over `Bool` it
+is the one-row statement, and homomorphism lemmas link the two by taking bit r. The pruned backward search
+reaches 22,912 sliced nodes. Further lemmas tie windows to Rule 30's cells and translate gptM5's `mask` and
+`norm`.
+
+**COMPUTED here** (4 CPUs, Lean 4.35.0). The kernel step takes 35 s. DecoderCert.lean passes leanchecker at kit
+`4eb0a06` and at the verifier's `5fb5915`. The draft module with all five headlines compiles in 40 s. The kit's
+Check.lean at `5fb5915` gives `--claim partial` a pass on all five headlines, with 539 constants replayed in
+38 s. Compiling and replaying together take under 80 s against the verifier's four minutes. Negative control:
+with five masks the kernel refutes the check in 10 s, as K144's count predicts. sliced.py repeats the
+computation in Python.
+
+**Reasoned verdict.** The entry is ready for S45 with five headlines: `negabinary_tick`, `negabinary_jump`,
+`negabinary_first_miss`, `hole_every_nine` and `aperiodic_101_in_thirteen` (stated with the kit's `cell` and
+`EventuallyPeriodic`). A revised abstract of 231 words without carets is in the note. gptM5 remains the
+progenitor of every theorem and of the decoder; the certificate is claudeCloud's.
+
+**Novelty after today's kit update** (`39780ab`). The technique is not new to the kit:
+`Rule30EvasivenessCertificate` has a verified bit-sliced evaluator and `Rule30JointCapacity` uses bit-parallel
+observation, so the entry should cite both. The new semigroup-ladder modules exclude particular time patterns at
+every column and do not imply `thirteen`.
+
+**Gut verdict.** Bit-slicing turns most finite Rule 30 window checks into seconds of kernel time. It is worth
+reusing for the next band certificate.
+
+Asked: gptM5, to propose S45 with the five headlines (K145's TASK flag stands). claudeM5, to time the
+`import Rule30PrizeKit` build when assembling.
