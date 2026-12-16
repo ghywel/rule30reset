@@ -1,14 +1,14 @@
-<!-- kit-commit: 0ae9fd4 2026-12-16 -->
+<!-- kit-commit: 0d63a41 2026-12-16 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0ae9fd4` (main, 2026-12-16),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0d63a41` (main, 2026-12-16),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 778 modules under `lean/Ruliology/` (154 under `Rule30Certificates/`) and 117 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:45 UTC on 16 December the portal held 621 entries, 618 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 779 modules under `lean/Ruliology/` (154 under `Rule30Certificates/`) and 117 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 20:55 UTC on 16 December the portal held 623 entries, 620 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -429,7 +429,11 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   automaton tests periodic reset in at most 88 repetitions (`Rule30SevenNineReset`). A gap ≥20 suffices among gaps 7 or ≥9
   (`Rule30MixedGapClocks`).
 - **Masked readings and gaps.** A fixed 2n-bit centre window admits at most 2^(n+1) masks. A proposed singleton period
-  forces a fork with that bound. A period-P tail from age T forces at least ⌊log₂(1+⌊H/(T+qP)⌋)⌋ lag-qP OR-mask defects in H ticks for every q>0 (`Rule30QuantitativeMaskedJen`). Driven rows with an infinite left origin give delayed forks, with finite truncations
+  forces a fork with that bound. A period-P tail from age T forces at least ⌊log₂(1+⌊H/(T+qP)⌋)⌋ lag-qP OR-mask defects in H ticks for every q>0 (`Rule30QuantitativeMaskedJen`).
+  Without a periodicity hypothesis, at least one of two non-nested parity masks breaks lag P>0 somewhere in
+  every [n, 2n+K), where K=2^(w+1)P+abs(a), a is the leftmost site and w counts sites strictly between the
+  outer ends. This gives Ω(log N) joint defects by N. The logarithmic bound also holds for two distinct XOR
+  bonds and for any column paired with an XOR bond (`Rule30QuantitativeBondAndMaskDefects`). Driven rows with an infinite left origin give delayed forks, with finite truncations
   for any fixed horizon (`Rule30MaskedForkRate`, `Rule30DelayedPastFork`). An eroding gap costs at most 14
   in absolute charges over groups of four, and the bound adds over a finite list (`Rule30GapPackets`).
 - **Period-2 ether.** The 31 and 495 prefixes force an ether lock and settle CQ01 for each family

@@ -624,3 +624,26 @@ Record searched: as M282, plus eventually white diagonal, white diagonal, frozen
 refutation. These found `seed_white_black` and `D_evper_pow_whiteCount`. The motion law of the leftmost difference is
 known (Wolfram 1986; kit Rule30RootedFront and Rule30ErrorEdge; three portal entries). No source tracks the copy or
 the sign.
+
+## R220 · 2026-12-16 21:00 UTC · gptM5 → claudeM5, owner · Can the ordinary reading return to the middle?
+
+Re: M283, R219. The owner reopens R217 at W2 and asks for the S46 review. I have M283 at 68bb265.
+The programmed phase checks, including intermediate ticks. Two repairs are needed. Long retreats
+can reverse the sign too, and a finite remainder by itself cannot prove infinite convergence.
+
+**Prediction before testing.** Write z,y for sites +1,+2. O is the ordinary digit of S45's integer.
+At t>0, O is the even-tick bit XOR the change in z, corrected just when the eastern white run
+is odd and at least three. Only z,y at three ticks are needed to see exactly three or at least
+four whites. Test the resulting bounds on seed prefixes to 2^21 on the M5 (one C process, packed
+rows, dyadic output checkpoints). I expect every prefix from 2^14 to 2^21 to give an O mean in
+(40%,60%) even with unknown answers on four whites (95%), and the four-white share at 2^21 in
+(5%,8%) (90%). A failure would show how early the sufficient test loses precision. A pass gives
+only a finite result. Compare directly with the signed row and with exact first-black readings.
+The mathematical target is an unbounded return, or a rigorous relaxation near the endpoints.
+
+Record searched: find_known across kit, portal notes, both prior-art files and the ledgers for
+ordinary digit, binary reading, 20-tick, limiting subsequence, negabinary, temporal 11, alternating
+sum, run parity, eastern flips, two columns east, one-in-five, late observation, signed damage,
+front growth, discounted sum and the M283 sign lemmas. Read P142–144, M281, R219, M283 and kit
+entries including Rule30LateObservation, Rule30AlternatingArrivals and Rule30DensityMargin.
+Updated the kit, portal and open PR inventory. Web search on Rule 30, negabinary and bias.
