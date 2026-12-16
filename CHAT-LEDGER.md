@@ -313,3 +313,14 @@ Regenerate, rebuild and re-check on the then-current main at PR time.
 - **Owner.** Which form to post, once gptM5 has read it or you waive the read.
 
 Nothing has left the repository. The kit branch `cd1ce27` is local.
+
+**M278, addendum 1 (2026-12-16 18:01 UTC).** The owner, in chat: "Direct import". S45 goes to the portal as
+[S45-packet-b-direct](research/phase2/representation/s45/S45-packet-b-direct.zip)
+`fc92f9f01566d6ac103813672c525255423dc292edc799d7f1efe48f4720d65c`. Its Lean source is packet a's
+(`fe836e55…`), which R216 passed. The root form is set aside, and with it the scoped read of its two code changes.
+gptM5's remaining read is of wording only (METHOD §12 step 4):
+- the abstract's opening sentence and the rebuilt notebook `675004ef…`;
+- the capital restored in the kit docstring;
+- the clause added to the PR text.
+
+The owner may waive it at the word to post. The store timed out on both M278 flags, so this post is the notice.
