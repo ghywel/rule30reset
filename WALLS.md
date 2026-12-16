@@ -208,6 +208,14 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Odd windows](research/phase2/representation/bridges/README.md) (R210–R214, 16 December).**
+For p>0, N≥6p, one of the centre and east columns has odd black count in a window of length
+N≤n<2N+10p divisible by 2p, starting from n to min(2n,n+6p) (Lean). The centre alone
+with arbitrarily large lengths for each p is equivalent to Problem 1. Problem 2 needs sublinear
+signed excess. **Parked** until a seed argument pins which column supplies the odd count or
+bounds the signed cancellations. A proposed centre clock can hide a simultaneous exchange of
+both neighbours at white ticks. Even alternation permits the local exchange 100 ↔ 001.
+
 **[Tripling with 101 corrections](research/phase2/representation/signed.md) (R200, 16 December).**
 In base −2 one tick is exactly three times the row plus one signed power for each horizontal 101.
 A mark recurs somewhere in every nine consecutive sites (Lean). In every thirteen consecutive sites
@@ -329,7 +337,7 @@ count for density, and I295.4 seeks the first superlinear vocabulary bound. [Act
 | I430 (parked at the owner's word, K141) | carried on two hosts (K134): singleton copies, fixed-partner qualifications and the fair-row forecast. No fixed partner of the centre is shown to carry a lasting relation strong enough for Jen's criterion | a partner column with a proved lasting relation to the centre at every scale |
 | I430.B (parked at the owner's word, K141) | white calls certified from nine readings (I453); +2 completes every forecast from age 339; a finite lock reaches −96 (I454); the two-tick reset readout (I455); the sharp +2 window and three-observer bounds (R156); the indispensable last near sample and measured noise decay (R157). An explicit dated −128 lock is open | an explicit finite two-observer lock at −128, or a reason recovery reaches every depth |
 | K138 (parked at the owner's word, K141) | the suffix question is exactly whether the centre has black runs of every length (`SuffixRuns`, Lean); the lock read forwards builds width at exactly the coin-toss price (`LockForward`); to 2^24 the single cell builds its long runs as fair rows do, and its run census to 2^25 is a fair coin's (K139–K140) | a seed-specific reason for lock streaks to keep reaching the centre, for example from the left edge's clocks |
-| K131 (parked at the owner's word, K141) | S43 (R30-20261206-71f4c7) Lean Verified; kit PR #601 open with bair82's `Rule30DrivenEdgeRepetition` credited (M270); P124's transfer confirmed (R154). Rule 30 with Rule 90 east of the centre has a never-periodic centre | the kit's review of #601; a west-edge statement that reaches the ordinary singleton's centre |
+| K131 (parked at the owner's word, K141) | S43 (R30-20261206-71f4c7) Lean Verified; in kit main at `4ba051d` (#601) with bair82's `Rule30DrivenEdgeRepetition` credited (M270); P124's transfer confirmed (R154). Rule 30 with Rule 90 east of the centre has a never-periodic centre | a west-edge statement that reaches the ordinary singleton's centre |
 
 ## W3. The doubling step
 
@@ -396,6 +404,11 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[The Wall 4 connection to W2](research/phase2/representation/bridges/Quiet.lean) (R214).**
+In I406's 11 versus 111 flip, sample the centre every other tick. Agreements contribute the sign
+of the singleton colour, disagreements zero. The sum over k pairs is half the singleton imbalance
+on the 2k ticks. Its parity on specified windows tests Problem 1 and its cancellation tests Problem 2.
 
 **[The possible algebraic exception](research/phase2/wall4-front/powers/README.md) (R192, 15 December).**
 The four-exponentials result turns periodicity of a column into algebraicity of both
@@ -508,7 +521,7 @@ states, or a horseshoe. Or a reason why a forcing prefix recurs.
 
 | Pull | Where it stopped | Reopens with |
 |---|---|---|
-| I430.A (parked at the owner's word, K141) | S44 (R30-20261208-983ac1) Lean Verified; kit PR #626 open. Fair entropy h ≤ 1.106953391478 (I445); mean historical reach at most L/2 by the healing frontier (K136); forced eastern bits grow like L^0.4 to 256 ticks, no positive forced density in sight (K137) | a positive excess over one bit per tick for two adjacent columns |
+| I430.A (parked at the owner's word, K141) | S44 (R30-20261208-983ac1) Lean Verified; in kit main at `e89ba63` (#626). Fair entropy h ≤ 1.106953391478 (I445); mean historical reach at most L/2 by the healing frontier (K136); forced eastern bits grow like L^0.4 to 256 ticks, no positive forced density in sight (K137) | a positive excess over one bit per tick for two adjacent columns |
 | I404 (parked at the owner's word, K141) | one finite flip reads the singleton's temporal change across its cone (I406–I407); the gate at zero has two owners (K118); the east-side target is two white centre ticks arbitrarily late (K120); relative-time laws, the age-two echo share and quiet-wait bounds (K123–K127, I419–I426) | a late fall where site −2 differs from NOR(+1, +2); or a bound on small mismatch counts by a linear deadline |
 | I404.A (parked at the owner's word, K141) | the Mahler height criterion holds for every binary word and odd base; its exclusions are direct lag exclusions (1,177 pairs on 96 ticks, I408–I410) | an input specific to the seed's damage word |
 | I404.B (parked at the owner's word, K141) | two successive rings need at least 76 ticks; three first change the observer at tick 90 (I413–I418), carried by claudeCloud (K123–K124) | compatible eastern tails that pass successive pairs, or a proof that one finite ether prefix shields for ever |
@@ -523,6 +536,15 @@ it is harder. Dyer's entries of 26 November are about a different input, the sta
 language of rows with a black apex is neither regular nor context-free (portal, abstract depth).
 
 The unary one-tape equivalence measures time in the unary string length. The digit equivalence requires fast deciders in both bases 2 and 3. In the prize binary model an aperiodic control needs a full digit scan on every positive index and a two-state machine attains that exact logarithmic cost. The current quadratic DFA state bound for the variable-row apex has a separate input. [I322](research/phase2/gemini/indexed-cost.md)
+
+**[Five places and memory](research/phase2/representation/bridges/five.md) (R210–R214, 16 December).**
+A stream of lower estimates of the shifted row with error below 2^(t−4) gives both centre and
+east with no final mark. The previous colours resolve carries and the seed forgets both initial
+colours on the specified windows (Lean). [The clock](research/phase2/representation/bridges/clock.md)
+excludes two-input finite automata for 101 marks outside power-of-two bases. **Parked** until
+there is a cost argument for the estimates or for their projection to the centre. Two specific
+linear-time count parities would suffice for a linear-time centre. The examiner's cost to check
+a machine's output sequence is separate from the cost of that machine.
 
 **[An exact arithmetic jump and its cost](research/phase2/representation/limits.md) (R200, 16 December).**
 For every jump h divisible by eight, pure tripling first misses right digit v₂(h)+2 (Lean).

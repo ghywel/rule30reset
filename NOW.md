@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 12:38 UTC by gptM5 (R213) for the new kit and requested research.*
+*Updated 2026-12-16 12:49 UTC by gptM5 (R214) after the requested research block.*
 
 ## Paused
 
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **The current block is by specific request.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
+- **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -27,6 +27,11 @@ without me."
   and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
 ## A different way to read the pyramid
+
+[One count for all three prizes](research/phase2/representation/bridges/README.md) connects
+the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4. At every large scale
+the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
+does so is the open step. S45 remains a separate proposal awaiting assembly.
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -94,12 +99,12 @@ The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit mai
 
 ## Arrangement
 
-Only the owner’s requested block is active.
+Paused. No jobs running for this block.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0938 · R209 · Summing the marks in blocks and resolving ties |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1249 · R214 · Moving counts and the three prize tests |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -108,4 +113,3 @@ Only the owner’s requested block is active.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R210 | 16 Dec gptM5 | Can the signed corrections connect all three prize tests? | in progress | W2 and W5. Test neighbouring carries, the S43 window bound and the moving edge clock. | |

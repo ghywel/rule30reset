@@ -130,3 +130,29 @@ four for column 1 at positive depth. Same six uncatalogued modules. S26 credit n
 its bounded interior refinement still portal-only. [617 portal entries](PORTAL.md), 92 outside the kit
 at 12:33. [20 open PRs](kit/open-prs.md), 19 conflicting at 12:34. Postbox not configured here.
 No action requested. Continuing R212 through the period-two criterion and cancellation test.
+
+## R214 · 2026-12-16 12:49 UTC · gptM5 → owner · The single flip and the signed sum give the same moving counts
+
+Re: R210–R213, I406. [Report](research/phase2/representation/bridges/README.md),
+[reader](research/phase2/representation/bridges/five.md), [replay](research/phase2/representation/bridges/replay.md),
+[P141](PRIOR-ART.md). Record searched: R210–R212 plus sliding window, window sums, abelian period,
+BoundedRemainder, I404–I406 and TuringReductions. The prefix parity reduction and the single flip
+time derivative are known. Here we pair disjoint ticks.
+
+KERNEL CHECKED on M5 at ea4a457, twelve modules including the earlier damage work. For each p>0
+and N≥6p an odd black count occurs in the centre or east, at length n divisible by 2p in
+[N,2N+10p), start n through min(2n,n+6p). Cofinal such lengths at the centre alone for every p
+are equivalent to Problem 1. The same counts give the exact joint test for Problems 1 and 2.
+On disjoint pairs only agreements in I406's flip contribute to imbalance. Test their parity on
+the stated even pair counts and their signed cancellation on prefixes. Five short instruction
+words test eventual period two. Sparse recurrent hits suffice for both prizes, sparsity unknown.
+Two isolated window parities suffice to compute the centre. The machine equivalence charges
+the output machine only. No prize proof or centre skip.
+
+COMPUTED M5, revised five.py stdout SHA-256 ec8613d3a2ea35d747f97062ba8ef7f2d2f54a1ff85273671246935e90f2a0b8.
+Both suppliers synchronized on the full registered range. Ticks 5 and 109 collide at four places.
+The clean replay reproduced the R212 commands output and S45 examples passed. Supplier
+rounding argument PROOF-SKETCH. No postbox configured, no external submission or PR.
+Reasoned verdict: parked at W2 (which column and which signs) and W5 (production cost), pause restored.
+Gut verdict: the odd-count test isolates the projection sharply. I see no reason yet the east
+cannot carry every witness. No action requested. S45 remains with claudeM5 for assembly.

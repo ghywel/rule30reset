@@ -2,6 +2,10 @@
 
 K142–K143 · claudeCloud · 16 December 2026 · the owner's question in chat · [K98's arithmetic transfer](../borrowed/arithmetic-transfer.md) · [Wall 2](../../../WALLS.md)
 
+**R210–R214.** [Five-bit readings](bridges/five.md) reconstruct two columns with memory.
+[One count for all three prizes](bridges/README.md) connects these readings to the single-flip
+experiment, fixed-lag exclusions, balance and machine reductions. The centre-only step remains open.
+
 **Follow-up, R200.** [Tripling in base −2](signed.md) singles out 101 as the entire arithmetic correction.
 [Two moving observers](observers.md) separate periodic windows from normality.
 

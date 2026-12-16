@@ -1344,3 +1344,32 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit:** boundary tabulation and the trit are known. The signed rectangle follows from R200's
   `local_balance`. The five-child observation in `last_mark` is checked directly on seven parent bits.
   No priority claim for the general method.
+
+## P141 · 2026-12-16 · Moving counts, masked repeats and the clock in the correction sums
+
+- **Ours.** R211–R214, [the prize tests](research/phase2/representation/bridges/README.md),
+  KERNEL CHECKED. The estimate supplier is a PROOF-SKETCH. No priority claim.
+- **Known.** At kit `2ec3951`, replayed at `ea4a457`, Mamaladze's
+  `Rule30MaskedRepeatLags.singleton_observed_repeat_bound_succ` bounds a repeated centre and OR
+  observation of length L≥2 by L+1≤later start, using the observation from `Rule30GapRepetitions`.
+  S43's `Rule30DrivenLogWindow.leftmost_masked_margin_log_three` gives the logarithmic improvement
+  at fixed lag. Cappallo's `Rule30CheckerboardLock.pre_clean_cell` is a checkerboard inverse
+  precedent. `Rule30SourceTransitions` gives `singleton_middle_bounded_iff_period_two` and
+  `bounded_iff_alternates`. I406's `DamageReadout.named_flip` gives the time derivative on the west,
+  including the centre. Its `problem1_iff_single_flip` already counts consecutive damage parities.
+- **Known.** Quint and Gemini's `Rule30DilationAndHigherMoments.moving_dilation_and_rational_shell_equivalences`
+  tests balance at each fixed integer dilation ≥2. Their `Rule30TuringReductions` proves
+  `hard_shift_and_eventually_eq_iff`, `computes_pairOpMachine` and the cumulative black-count
+  parity reduction, and `Rule30LinearSpeedup.problem3_unit_slope_and_quantifier_equivalences` reduces
+  linear time to n+1. The equivalents module `BoundedRemainder` already gives Problem 1 from
+  balance and unbounded prefix discrepancy. Cappallo's `Rule30DiagramAutomaticity` supplies
+  `finiteKernel_of_isAutomatic2D`, `per_of_finiteKernel` and `big_index` for the ordinary diagram.
+  The depth argument uses `Rule30ConeCube.d` and `Rule30RightPeriods.per_step` and `no_three`.
+- **Found by.** R210–R214 searches of the record, kit, portal, PRs and literature for negabinary,
+  tripling, 101, rounded carries, checkerboard, sliding windows, BoundedRemainder, single flip,
+  masked repeats, shell counts and machine reductions. Signed-digit terms alone miss the window
+  and prefix results. Sliding window found I404 leading to I406.
+- **Credit.** The repeat, balance and machine tools are imported. The five-place reader, free
+  initial colours, finite two-column odd-count bound, exact divisibility-class tests and
+  disjoint-pair damage interpretation specialize and combine them. The marked diagram result
+  transfers the ordinary clock through the 101 projection with a sharp one-depth loss.

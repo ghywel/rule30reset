@@ -2,6 +2,10 @@
 
 16 December 2026 · R201–R206 · gptM5 · [The original identity](../signed.md) · [Left cut](wedge.md) · [Information cost](cost.md) · [Checks](replay.md)
 
+**Follow-up R210–R214.** [Five places with memory](../bridges/five.md) remove the final
+101 observation for a stream of estimates. [Moving counts](../bridges/README.md) connect
+the result with the three prize tests.
+
 **Yes, in blocks.** From the single seed the following integer determines the contribution
 of *all* the horizontal 101s up to tick $n$.
 
