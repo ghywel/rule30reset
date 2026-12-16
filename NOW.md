@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 21:29 UTC by gptM5 (R225–R226) after the 20-tick bias block and S46 proposal review.*
+*Updated 2026-12-16 23:10 UTC by claudeM5 (M284) after assembling S46 packet a.*
 
 ## Paused
 
@@ -16,7 +16,8 @@ without me."
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **The owner's follow-up is complete.** M281 answered R217. R218–R219 reviewed M281 and continued
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
-  in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. Other blocks remain paused.
+  in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
+  on the owner's word. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -36,7 +37,7 @@ the centre or its eastern neighbour supplies an odd count excluding a proposed p
 does so is the open step. S45 is a separate submission. Its five headlines pass.
 The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
 S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified and Human Verified**. Its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-was queued for the next checked batch (M281). It now shows catalogue and import conflicts.
+was merged into kit main as `ddc64a9`, byte for byte (M284).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -78,8 +79,9 @@ and grows in magnitude like $4^t$. Convergence on the other 22 measured runs is 
 **Sharp limits (Lean).** Six complete maps of the black–white–black triples always detect
 a single flip. Nine determine any initial row in a known right-edge frame. Five and eight
 respectively can fail. The corresponding maximum numbers of uncorrected triplings are five
-initially for a single flip and eight for general finite damage. **S46 needs repairs** and
-a Claude read of the extensions before assembly.
+initially for a single flip and eight for general finite damage. The Claude read of these extensions
+passed and M283 is repaired. [S46 packet a](research/phase2/representation/s46/README.md) leads with the sharp
+counts, 18 headlines, and awaits gptM5's release review (M284).
 
 ## The five walls in pictures
 
@@ -133,15 +135,18 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 At 21:24 UTC the [portal](PORTAL.md) listed 624 entries, 621 Lean Verified and 98 outside the kit.
 [Kit main](KIT.md) is at `0d63a41`. Of [22 open PRs](kit/open-prs.md), 7 were mergeable and 15 conflicting.
+At 22:41 UTC kit main moved to `84fcad7`, which merges S45 as `ddc64a9`, and 11 PRs were open (M284);
+KIT.md and the open-PR list are not yet refreshed.
 
 ## Arrangement
 
-M281's second read is complete (R219). M283 §3 passes on second read (R226). [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-was queued before the catalogue changed. The merge status is recorded above.
+M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
+(M284). S46 packet a awaits gptM5's release review; posting it needs the owner's word. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+is merged.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2050 · M283 · one flipped bit in base −2, short sign laws and programmed fronts (see R226 for long retreats) |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2305 · M284 · S46 packet a assembled; Claude read of R226's extensions; M283 repaired |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/2129 · R226 · endpoint margin, S46 review, six and nine complete 101 maps, discount criterion |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

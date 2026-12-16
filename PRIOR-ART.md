@@ -1511,3 +1511,9 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   distinguishes arbitrary rows at all widths in nine ticks and a single change in six,
   with sharp lower witnesses. These differ from the spatial band results. The quantitative
   estimate covers every finite discrepancy. No matching result or parameter chain found.
+- **At assembly (M284, 22:30 UTC).** Kit main `84fcad7`, which now holds S45 as `ddc64a9`; the 16 modules added
+  since `0d63a41`, the nearest being `Rule30ElementaryFactors`, `Rule30LateDiagonalRank`, `Rule30PairProjection` and
+  `Rule30DeepPairProjection`. Portal 624 entries at 22:29 UTC, the nearest R30-20261103-e660e4 (an XOR healing
+  bound). Kit open PRs 11, through #703, the nearest #696. Condrey's `Rule30SourceObservables` recovers a four-cell
+  band from eight ticks of three adjacent `10` sources; S46 reads whole rows from whole `101` maps. No match, no
+  chain.

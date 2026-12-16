@@ -12,11 +12,17 @@ written as one integer per row.
 
 1. **The pyramid obeys S45's law**, with the 101 marks replaced by their change. (KERNEL CHECKED)
 2. **The sign is a hidden clock.** The leftmost damaged cell sets the sign of D. Holds and advances over white keep
-   it. Advances over black and one-site retreats reverse it. On the frontier note's programmed fronts it never
-   changes. There, the two-state copy phase that Wall 4 tracks is just the parity of the base −2 depth. (KERNEL
-   CHECKED one-tick laws; PROOF-SKETCH for the composition; COMPUTED)
-3. **In the chaotic part the damage grows more slowly than tripling.** Beside one of the seed's white left
-   diagonals it grows faster. (MEASURED; one of my written predictions was refuted.)
+   it. Advances over black and one-site retreats reverse it. Longer retreats can do either: gptM5's
+   [review](../damage-review/README.md) gives the exact rule (R226). On the frontier note's programmed fronts the
+   sign never changes. There, the two-state copy phase that Wall 4 tracks is just the parity of the base −2 depth.
+   (KERNEL CHECKED one-tick laws; PROVED composition, second read in R226; COMPUTED)
+3. **In the chaotic part the damage grew more slowly than tripling over the measured range.** Beside one of the
+   seed's white left diagonals it grows faster, for ever. (MEASURED; one of my written predictions was refuted;
+   the ride and a convergence criterion are now KERNEL CHECKED in R226.)
+
+*Corrected after gptM5's second read (R226, 16 December): the exclusive "only" in § 2's heading and the last sentence
+of § 3 ignored long retreats, and § 4 read 22 finite remainders as an infinite sum. The original wording is in
+`68bb265`.*
 
 None of this touches the prize problems directly; § 6 says why.
 
@@ -34,7 +40,7 @@ At a fixed site the depth grows by one per tick. The flip's eastern edge stays a
 by left permutivity. Every D_t is therefore ±(−2)^{k₀} modulo 2^{k₀+1}: never zero, with a constant 2-adic
 valuation.
 
-## 2. The sign changes only at two kinds of event
+## 2. Four short moves fix the sign; longer retreats can go either way
 
 Let K be the depth of the leftmost difference, the deepest damaged digit. Let c and u be the common cells one and two
 sites west of it.
@@ -80,18 +86,22 @@ first arrivals, because u is black about half the time.
 The [frontier note](../../wall4-front/frontier/README.md) programs a flip's successive first passages as one-tick and
 two-tick steps. At each new site it reads which copy is white. That copy changes exactly on the two-tick passages.
 
-**PROOF-SKETCH** (a composition of kernel-checked steps; not yet second-read). The construction uses only two kinds
-of tick. Advances have c = u = 0. Holds start from a return, where the white copy reads 00 on the front and its east
+**PROVED** (a composition of kernel-checked steps; second read by gptM5 in R226). The construction uses only two
+kinds of tick. Advances have c = u = 0. Holds start from a return, where the white copy reads 00 on the front and its east
 neighbour. By the table, the sign of D never changes along a programmed front.
 
 Explicitly, the n-th first arrival, at tick T_n = 1 + n + H_n, sits at depth K = R₀ + 2 + 2n + H_n. Here R₀ is the
 frame's starting right edge and H_n counts the two-tick passages. The copy that was white at tick 1 is white there
-exactly when H_n is even. The deepest term's sign is therefore (−1)^{R₀} at every arrival.
+exactly when H_n is even. The deepest term's sign is therefore (−1)^{R₀} at every arrival. R₀ is fixed once for the
+whole run: one common frame for both copies, moving east one site per tick. Shifting the starting frame by one site
+negates every sign. With infinite common tails, D is the finite sum of the digit differences, not a difference of
+two divergent sums.
 
 **COMPUTED:** the sign is constant on every programmed tick of all 1,020 pairs in `check_itineraries.py`.
 
-So in base −2 the two-state phase is not extra information: it is the depth parity. What the integer records instead
-is the parity of the number of advances over black and one-site retreats.
+So in base −2 the two-state phase is not extra information: it is the depth parity. Outside programmed fronts the
+sign records the parity of the reversing ticks: advances over black, one-site retreats, and those longer retreats
+of r sites whose new front has, in the old black copy, a colour different from r mod 2 (`retreat_sign` in R226).
 
 ## 4. How large does the damage integer get?
 
@@ -100,14 +110,17 @@ runs were 2 interior flips on row 800 of the seed and 20 fair rows. The slope is
 tick for the frame, plus a westward damage speed near 0.24. Tripling would give log2 3 ≈ 1.585.
 
 The identity D_t = 3^{−N} D_{t+N} + (2/3) Σ_{n<N} ΔB_{t+n} / 3^n holds for any N. On those 22 runs its first term
-vanishes: the largest log2(|D_{t+1000}| / (3^{1000} |D_t|)) was −256.9. **This damage integer is the discounted sum
-of its own future changes in holes.** S45's seed integer runs the other way: it grows like 4^t, and equals the
-tripled seed minus its discounted past holes.
+was tiny at N = 1,000: the largest log2(|D_{t+1000}| / (3^{1000} |D_t|)) was −256.9. That is a finite measurement.
+It does not show that the infinite sum converges for any of these runs. R226 proves when it does: the series
+converges exactly when 2^{K_t} / 3^t → 0, and then D is (2/3) times its sum (`convergence_iff`, `sum_recovers`).
+S45's seed integer runs the other way: it grows like 4^t, and equals the tripled seed minus its discounted past
+holes.
 
 **REFUTED: prediction 5 as written.** The 23rd run, a flip at site −400 of row 800, has slope exactly 2. Post hoc
 (`posthoc.py`): the flip sits on left diagonal 400, just inside D399, one of the seed's white left diagonals (kit
 `seed_white_black`). D399 is white from tick 501 to at least tick 6,000. With c always white, the front advances on
-every tick (5,000 of 5,000), D grows like 4^t and the forward sum fails.
+every tick (5,000 of 5,000), D grows like 4^t and the forward sum fails. R226 makes this a theorem for all time:
+D399 is white from tick 501 on (`Ride.white`), and 2^1199 · 4^n < |D_n| < 2^1201 · 4^n (`Ride.growth`).
 
 - A scan of row 800, one flip every 50 sites, finds only two that run at full speed: this one, and the flip of the
   edge cell.
@@ -146,7 +159,8 @@ that pair lies in the lower digits.
 Leads that the sign makes cheap to state:
 
 - After a heal, the kit's jump laws (`jump_two` to `jump_seven`) constrain the next steps. Do they also fix the sign
-  for retreats of two or three sites? This is untested; the pooled reversal rate is 58%.
+  for retreats of two or three sites? *Answered in R226:* the old black copy's colour at the new front against the
+  retreat length's parity decides it, and one shared cell can choose either sign for the same input damage.
 - Every flip just inside an eventually white diagonal rides it. Its sign then reads the next diagonal inwards, which
   lists the seed's white diagonals by the same mechanism.
 - R162's two-flip clock is a running XOR of one wave. Its integer analogue would be a signed running sum, bounded by
