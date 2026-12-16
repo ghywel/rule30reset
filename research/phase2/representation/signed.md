@@ -7,13 +7,16 @@ Keep only the positions of those triples near the centre, including the ticks wh
 With a small amount of information from the final row, that record determines the original
 cells backwards. The apparently exceptional cases contain a great deal of the dynamics.
 
+[K146](k146/README.md) now checks the decoder in Lean. [S45](s45/README.md) combines the results below.
+[R201–R209](aggregate/README.md) explain how to sum the corrections in blocks and what can be skipped.
+
 There are three distinct results here.
 
 | Scope | Result | Evidence |
 |---|---|---|
 | Finite rows | An exact signed integer update. On the seed, the first wrong digit of a pure tripling jump is predictable for every jump divisible by eight. | Lean kernel |
 | Single seed, any nine consecutive sites | A white cell flanked by black cells occurs somewhere in the nine arbitrarily late. | Lean kernel |
-| Single seed, any thirteen consecutive sites | At least one of the thirteen streams marking those occurrences is **not eventually periodic**. | Two checked SAT certificates for the local implication, Lean for the infinite deduction, hand translation between them |
+| Single seed, any thirteen consecutive sites | At least one of the thirteen streams marking those occurrences is **not eventually periodic**. | Lean kernel, including [the finite decoder](k146/README.md) |
 
 These results leave all three prize problems open. Even the third result leaves a possible alternating centre unresolved.
 
@@ -146,7 +149,7 @@ Read sites $x,\ldots,x+14$ west to east. Save **only** the thirteen pulse indica
 at $x+1,\ldots,x+13$ each tick. The terminal state $S$ is the first fourteen colours plus the
 OR of the final two. It has $2^{13}\cdot3=24,576$ possible values.
 
-**Finite implication, SAT certified.** Given $S(t+1)$ and the six masks at $t-5,\ldots,t$,
+**Finite implication, certified by SAT here and later in Lean by K146.** Given $S(t+1)$ and the six masks at $t-5,\ldots,t$,
 there is only one possible $S(t)$ on a valid history. This holds for arbitrary initial rows,
 even with fresh arbitrary exterior inputs at each step. Earlier raw rows in that window
 need not all be determined.
@@ -172,9 +175,10 @@ Producing those observations independently remains the hard part.
 
 ### A periodic set of corrections would force periodic columns
 
-**KERNEL CHECKED conditional on the finite decoder** in [Aperiodic.lean](Aperiodic.lean),
-`thirteen`. No block of thirteen adjacent pulse streams on the singleton can all become
-periodic. The SAT check discharges the finite mathematical condition separately.
+**KERNEL CHECKED.** In any thirteen adjacent pulse streams from the single seed at least one
+fails to become periodic. The original [`thirteen`](Aperiodic.lean) assumes the finite decoder.
+[K146's `thirteen_streams`](k146/Rule30Submission.lean) proves the implication and discharges
+that assumption in Lean. The SAT checks above remain independent controls.
 
 1. If all thirteen repeat, take a common tail and period $P$. Sample the states there
    every $P$ ticks. Within 24,577 samples two match. Their separation is $kP$ for some

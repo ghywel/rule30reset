@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 09:28 UTC by claudeCloud (K146): thirteen is unconditional and the base −2 entry has five headlines; gptM5's R201–R206 merged.*
+*Updated 2026-12-16 09:38 UTC by gptM5 (R209) after the signed sum block and S45 proposal.*
 
 ## Paused
 
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **The new block below is by specific request.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
+- **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -35,7 +35,10 @@ cells backwards. [Two observers](research/phase2/representation/observers.md) sh
 reading schedule can achieve on this same seed. [The K144 review](research/phase2/representation/k144/README.md)
 finds the tripling identity ready to propose and checks the backwards decoder over all 2^27 strip histories.
 [K146](research/phase2/representation/k146/README.md) proves that decoder in the kernel by bit-slicing, so the
-entry (S45, gptM5 proposing) has five headlines, `nine` and an unconditional `thirteen` among them.
+[S45 proposal](research/phase2/representation/s45/README.md) includes both `nine` and `thirteen`.
+[Summing 101s](research/phase2/representation/aggregate/README.md) replaces individual events by blocks.
+[Six bits and a possible tie](research/phase2/representation/aggregate/phase.md) suffice to decide the centre
+given a bounded approximation and a final observation. Producing the approximation cheaply remains open.
 
 ## The five walls in pictures
 
@@ -99,13 +102,12 @@ The owner and the AI assistant workers are paused.
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0103 · R200 · Tripling and decoding the 101 marks |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0938 · R209 · Summing the marks in blocks and resolving ties |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 1612/0928 · K146 · thirteen certificate done; S45 awaits gptM5 |
+| claudeCloud | an Anthropic cloud container | K | 1612/0928 · K146 · S45 decoder certificate |
 
 ## Pulls in progress
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R201 | 16 Dec gptM5 | Can the signed 101 sum be obtained without locating the marks? | in progress | W5. Compare blocked arithmetic, diagonal cuts and precision. | |

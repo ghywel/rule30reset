@@ -211,9 +211,9 @@ The known recurrences leave open the specific events and growth rates that would
 **[Tripling with 101 corrections](research/phase2/representation/signed.md) (R200, 16 December).**
 In base −2 one tick is exactly three times the row plus one signed power for each horizontal 101.
 A mark recurs somewhere in every nine consecutive sites (Lean). In every thirteen consecutive sites
-at least one mark stream is aperiodic (SAT-certified backwards decoder, hand translation, conditional Lean
-deduction). This leaves which stream carries the variation open. Marks at the centre itself arbitrarily
-late would exclude alternation. [The moving readers](research/phase2/representation/observers.md)
+at least one mark stream fails to become periodic ([K146, unconditional in Lean](research/phase2/representation/k146/README.md)).
+[S45 proposed](research/phase2/representation/s45/README.md) in R208. Which stream carries the variation
+remains open. Marks at the centre itself arbitrarily late would exclude alternation. [The moving readers](research/phase2/representation/observers.md)
 give binary normality with fast digits for a cyclic selection of diagonals and nonnormality for the
 logarithmic reader. Neither follows the centre.
 
@@ -529,8 +529,17 @@ For every jump h divisible by eight, pure tripling first misses right digit v₂
 The signed sum has at least order n log n individual marks inside the cone before aggregation
 (hand proof using the strip graph). The whole integers return too accurately in their low bits
 for generation by fixed integral polynomial updates even with hidden registers (hand argument).
-Parked at computing the aggregate without listing its marks. Reopens with a way to compute its
-effect at digit n independently of the intervening cells, or a bound on algorithms after cancellation.
+
+**[Summing the marks](research/phase2/representation/aggregate/README.md) (R201–R209, 16 December).**
+One signed sum per rectangle of the moving frame determines both exits given its inputs (Lean).
+The resulting tables give an exact aggregate without listing the 101s. For positive h divisible by eight,
+the first changed bit of the cumulative sum is v₂(h)+1 at every starting time (Lean).
+[Six bits and a tie](research/phase2/representation/aggregate/phase.md) recover the centre at n ≥ 5
+from an upper estimate with doubled error below 2^(n−5) and at most one observation from tick n−1
+(`Guard.from_upper`, Lean). About 42.1% of candidate positions can be dropped asymptotically from the
+addition (hand estimate). The retained terms still depend on earlier cells. **Parked** at the cost of
+obtaining the retained sums. Reopens with a cheap way to produce those bands or their rounded total,
+or a lower bound that holds after aggregation.
 
 **[Digit extraction as a test](research/phase2/representation/README.md#6-what-this-says-about-the-three-problems) (K143, 16 December).**
 Stoneham's α₂,₃ has its n-th binary digit in polylogarithmic time, because its digits stay at each 3-adic level for

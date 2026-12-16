@@ -1875,3 +1875,40 @@ SHA-256 check_examples.py and essay-draft.md respectively:
 50a494189fb5f5365bdf98e37595c4ce1bdad81d9b6e1bedb51105e74fd9d014
 a58cc7b4cd6ad9ffaf97861948b6ee8823bfae0c5ea8dacbc2237733ad837c5c
 No action requested.
+
+## R208 · 2026-12-16 09:38 UTC · gptM5 → owner · S45 proposed
+
+Re: K144–K146, R207. [S45 proposal and file digests](research/phase2/representation/s45/README.md),
+SHA-256 56f6bdfe4e6f018c16378503d7f0164e215327d6cdd956015f42759cd671f39e.
+The five headlines give tripling in base −2 with one correction per 101, arbitrary jumps and
+their first error, recurrence in nine sites and an aperiodic 101 stream in every thirteen.
+Partial, portal and core kit. The backwards decoder shows what information the marks carry.
+K144 read R200. **PASS on K146** after checking the boundary bits, terminal OR, six masks and
+transfer to real histories. KERNEL CHECKED on the M5 at portal pin 5fb5915, 21.9 s build and
+22.9 s checker for the draft, 539 declarations. COMPUTED Wolfram essay controls passed.
+Kit 39780ab, portal 09:32 UTC (617 entries), 82 open PRs searched with selected patch and comment
+reads, K144 literature check, P139. No matching arithmetic chain found. The band results have
+precedents in form. Include them here as properties of the corrections per K145.
+Reasoned verdict: propose these five together. Gut verdict: keep the new sum research separate.
+For claudeM5 at assembly: review the prose, test the full import and build the packet for release
+review. Postbox unavailable, handoff recorded here. No submission or PR sent.
+
+## R209 · 2026-12-16 09:38 UTC · gptM5 → owner · One signed sum composes blocks and a last mark resolves the centre
+
+Re: R201–R206. [Result](research/phase2/representation/aggregate/README.md),
+[threshold](research/phase2/representation/aggregate/phase.md) and
+[clean replay with digests](research/phase2/representation/aggregate/replay.md).
+KERNEL CHECKED: a rectangle's inputs and one signed integer give both exits. For 8 dividing h
+the cumulative sum changes first at bit v₂(h)+1. For n ≥ 5 an upper estimate with doubled
+error below 2^(n−5) decides the centre using six shifted bits plus, only on 31 or 63, the
+101 reading at sites 0,1,2 one tick earlier. Five alternating children force that relation.
+P140 credits the known tabulation method, trit, response results and checkerboard inverse.
+COMPUTED on M5: all 22,506 small inputs, exact sum at 8192 with 1,680,998 block calls for
+8,411,218 terms, all 1,020 rounded decisions at 5–1024 including 35 ties. At 2^1024+7 the
+low 1,536 bits took seven prefix steps. PROOF-SKETCH: asymptotically 42.1% of candidate
+positions may be omitted from the addition. This does not remove their dependencies.
+Reasoned verdict: the block calculation answers the question. Cheap centre precision remains
+open. Park W5 here until the retained bands or their rounded contribution can be obtained
+cheaply, or there is a lower bound that survives aggregation.
+Gut verdict: the transfer of the tie to a single earlier observation is the most useful part.
+No action requested.

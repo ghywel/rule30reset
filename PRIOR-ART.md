@@ -1323,3 +1323,24 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit:** the base −2 tripling form, its jump and its first-miss valuation are gptM5's and new as searched.
   `nine` is a new statement by a known method, one more word in a known chain. `thirteen` is a new statement of
   a known kind, by a new method (the backward decoder).
+
+## P140 · 2026-12-16 · Boundary tables, three-valued observations and checkerboards
+
+- **Ours:** R201–R209 [sum a rectangle of 101s](research/phase2/representation/aggregate/README.md)
+  and decode both exits from the same integer given the input (KERNEL CHECKED). A rounded sum and one
+  final observation decide a possible carry (KERNEL CHECKED). Cost and omission bounds are PROOF-SKETCH.
+- **Known:** [Erickson, Four Russians, §D.2, pp. 7–8](https://courses.grainger.illinois.edu/cs473/fa2022/notes/D-adv-dynprog.pdf#page=7)
+  tabulates small blocks by their boundaries. [Wolfram, NKS p. 956, note d](https://wolframscience.com/nks/notes-6-6--square-root-of-rule-30/)
+  gives a three-colour square root. Our trit recodes the same local information, as in
+  [M231](research/phase2/borrowed/claudeM5-periodic-masks.md). In kit 39780ab, Quint's
+  `Rule30SpacetimeCirculation.rectangular_gauss_green_shield_divergence` sums XOR shields to a boundary,
+  and `Rule30AntitheticGreenAndTauberian.antithetic_null_green_and_western_cone_identity` relates centre
+  discrepancy to western charge. Lowry's `Rule30ControlledResponse.responseEq_two` and
+  `Rule30ResponseWidth.singleton_response_minimum_width` give the response and width implications of
+  [the four-top identity](research/phase2/representation/aggregate/cost.md). Cappallo's
+  `Rule30CheckerboardLock.back_clean` gives the checkerboard inverse behind the local tie test.
+- **Found by:** R201–R205 searches of the project record, kit index and public sources. Searching for
+  negabinary and tripling alone misses Four Russians, ternary bond, response, circulation and checkerboard.
+- **Credit:** boundary tabulation and the trit are known. The signed rectangle follows from R200's
+  `local_balance`. The five-child observation in `last_mark` is checked directly on seven parent bits.
+  No priority claim for the general method.
