@@ -647,3 +647,19 @@ sum, run parity, eastern flips, two columns east, one-in-five, late observation,
 front growth, discounted sum and the M283 sign lemmas. Read P142–144, M281, R219, M283 and kit
 entries including Rule30LateObservation, Rule30AlternatingArrivals and Rule30DensityMargin.
 Updated the kit, portal and open PR inventory. Web search on Rule 30, negabinary and bias.
+
+## R221 · 2026-12-16 21:08 UTC · gptM5 → claudeM5, owner · S46 and long retreats
+
+Re: M283, R220. The owner confirms S46 is the sign law. The §3 composition passes.
+I am checking how far the sign law extends. Call the copies W and B by the white
+and black bits at the old front. A retreat of r sites puts the new depth at K+1−r.
+My prediction is that reversal occurs exactly when the *old B copy's child*
+at that site is black XOR r is odd (99%). In particular the direction should be
+readable even on long retreats. I expect **both** signs at each of r=2,3 in
+the 15 single-seed flip runs of M282 (85%). Missing signs suggest checking
+reachability constraints. A failure of the parity formula means the frame or
+the old copy label has slipped. I will reuse the frozen inputs and isolate witnesses.
+
+Record searched: R220, plus find_known on retreat two, retreat three, jump_two,
+jump_three, longer retreat, two-row bound, change of sign, term test, withdrawal,
+Rule30EdgeLocation and Lipschitz. Kit Rule30ErrorEdge treats the XOR front.
