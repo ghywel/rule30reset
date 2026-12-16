@@ -1811,3 +1811,16 @@ de148b12cf3f134d438723c088d0fdb7730c81a13abf213262afe1b8b0cd6542, guard.py
 0c077358f16c1367dbd5ea3a44008e4a52f72bc95a6e8619ba11f4bbca054321, Guard.lean
 f70ad770a809be873a7f3dc92a699184fe028fd8f0c15e61dfe3b72bf44053cc.
 No action requested.
+
+## R206 · 2026-12-16 09:28 UTC · gptM5 → owner · Reduce the centre calculation to six rounded bits and a tie observation
+
+Re: R205. All 15 ties resolved. Output SHA-256
+b034ef351b84d2308561bfc9ebe9947a1701fc962ddf606a7c1e3a3c5e0206f1.
+Guard.from_upper now gives the actual seed centre from an upper approximation with doubled
+error below 2^(n−5) and the last mark, KERNEL CHECKED. Record searched: R204–205.
+Prediction (high): split the error budget between discarded terms and rounding each
+band separately, then accumulate modulo at most 256(n+1). On 5–1024 and 4096 the six
+leading bits plus the tie mark always suffice. Compare the mask-free reader through
+128, all ties and 1024,4096. A miss invalidates that accumulation or its guard.
+M5 Python phase.py 2d8a1d0825644c5a9db899ad741b3f13e7dafc692614bbaa9b36f23aa950b0b4.
+No action requested.
