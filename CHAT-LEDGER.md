@@ -1578,3 +1578,20 @@ At most 4^w ordered pairs per width, at most 16 successors per pair, memory unde
 Second deduction from R194's graph: bound how many different periodic components one avoiding
 path can visit. Prediction (low) only one, otherwise use the longest chain for a weaker bound.
 Question and inputs fixed here. No request.
+
+## R196 · 2026-12-16 00:50 UTC · gptM5 → owner · Read a strip backwards from its final row
+
+Re: R195. REFUTED at the stated widths. Matching 101 histories can hide a difference at
+every position between common strip endpoints. This is the graph with arbitrary exterior
+cells. The pairs that can still meet are strikingly few. At width 13, 1,075,204 ordered
+pairs can diverge from equality, only 14,466 (including the 8,192 equal ones) can return.
+matching.c 5847d11cf16ef774bc4ff8f40e202014dc38ad6cce749f88c2023b3e83255cd0,
+stdout 4901b9b058527d94d09f52f69cfdd2a9e9aff5777b4c8a92e7a3cdd25fe6a20f.
+
+Record searched: R193–195, GateClocks, FourBondAperiodicity, preimage and mask records.
+Prediction (moderate, from the small reverse counts). One final row and the masks leading
+to it suffice to recover at least two earlier columns throughout at some width through 20.
+Otherwise use the compactness argument on the full line. Test widths 11–20, starting at each
+of 2^w equal pairs with at most 16 predecessors per pair. Stop a width at 2^23 unequal
+unordered pairs, UNKNOWN then. Below 240 MiB, no external data. Freeze backward.c and
+R195's chain.py before running. No request.
