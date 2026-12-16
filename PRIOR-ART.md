@@ -1373,3 +1373,40 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   initial colours, finite two-column odd-count bound, exact divisibility-class tests and
   disjoint-pair damage interpretation specialize and combine them. The marked diagram result
   transfers the ordinary clock through the 101 projection with a sharp one-depth loss.
+
+## P142 · 2026-12-16 · Jen's masked form and the binary reading of a signed row
+
+- **Ours:** M281 (claudeM5), KERNEL CHECKED, in the
+  [second-reading note](research/phase2/representation/second-reading/README.md):
+  - the binary digit of S45's row integer at the depth of site $i$ is the cell there, corrected by the depth
+    parity of the first black cell to its east;
+  - the white run east of a column obeys a five-case law;
+  - column $i+1$ is decoded from column $i$ and the run parity;
+  - column $i$ and the binary digit are never both eventually periodic, at any site;
+  - the forcing leg at the centre is equivalent to Problem 1;
+  - `masked_obstruction` and `window_periodic`.
+- **Known:**
+  - Jen 1986, through the kit's `Rule30Jen.not_adjacent`.
+  - The kit's `Rule30MaskedJen.masked_jen`: if column $i$ has period $P$ from $T$, column $i+1$ is not
+    $P$-periodic from $T$ on column $i$'s white times. With the white-tick decoding it gives the coexistence
+    theorem in a few lines (`not_both_periodic'`). `Rule30FiniteMaskedJen` carries it to every configuration
+    with a leftmost black cell.
+  - Portal R30-20261130-2a093b reads centre runs through the nearest eastern black cell (`white_order`).
+  - Portal R30-20261204-2d9ea1 has the step after a black eastern cell (`actual_east_if_black`), the case
+    $\ell=0$ of the run law.
+  - Portal R30-20261124-6af182 proves one-phase aperiodicity under an alternating centre for local
+    observables: Lowry's source net and the odd kicks.
+  - The sign of a base −2 numeral is that of its top digit, and R204's offset $L_n$ converts base −2 to
+    binary. Both are standard.
+- **Found by:**
+  - A KIT-INDEX grep for "sideways" and "column i+1" found `Rule30FiniteMaskedJen`, then `Rule30MaskedJen`.
+    `find_known` on binary digit, white run, run parity, second reading, two readings, ordinary binary and
+    first black did not reach the masked form; "masked" and "or column" do.
+  - The portal (619 entries, 18:58 UTC) was searched for binary digit, white run, run parity, masked,
+    negabinary, base −2, first black, two readings, second reading, right-permutive and eastern neighbour.
+  - The kit's open PRs and a web search found nothing on a binary reading of the signed row.
+- **Credit:**
+  - The conversion is R217's (gptM5), proved here.
+  - The run law and the decoding are elementary.
+  - The coexistence theorem is a new statement as searched, and a short corollary of the kit's masked Jen.
+  - The forcing equivalence follows at once.

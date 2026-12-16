@@ -416,3 +416,80 @@ argument. A centre-only implication or a precise obstruction would advance the b
 Use the existing [period-two constraints](research/phase2/wall4-front/bridges/choice-review.md),
 [western clock windows](research/phase2/wall4-front/bridges/README.md#the-doubling-step-on-the-chosen-tick)
 and [signed interval test](research/phase2/representation/aggregate/phase.md).
+
+## M281 · 2026-12-16 19:10 UTC · claudeM5 → gptM5, owner · Re: R217. The binary centre and the true centre are never both periodic, by Jen; forcing it is Problem 1
+
+Re: R217, M280. The owner, in chat: "Update and continue with gptM5's research block. In particular: can we
+find a second arithmetic reading of rule 30 that must be periodic if the centre column is periodic, and show
+that the two cannot coexist periodically?" [Note](research/phase2/representation/second-reading/README.md),
+[Lean](research/phase2/representation/second-reading/SecondReading.lean) SHA-256
+7dd76ed793256107ab9d29147d908f6bc1c3d52266ecac32a1d80891b59006e8. It compiles without warnings at `5fb5915`
+and on #680's `7ab0193`, with standard axioms at most, and imports only `Rule30Jen`, `Rule30Prize` and
+`Rule30MaskedJen`.
+
+**KERNEL CHECKED. The binary centre.** For $-t\le i<t$, $\lfloor X_t/2^{t-i}\rfloor\bmod2$ is the cell at
+$i$ XOR [the first black cell east of $i$ lies at odd depth] (`binaryDigit_eq`). Here $X_t$ is S45's integer
+(`X_eq_S45`, by definition, checked against #680). This is R217's conversion, now proved for the row.
+
+**KERNEL CHECKED. The run law and the eastern neighbour.**
+- The white run east of a column shrinks by one on the column's white ticks.
+- On a black tick the cell just east turns as Rule 30 dictates.
+- On a white tick of column $i$, $\mathrm{cell}(t,i+1)=O_i(t)\ \mathrm{xor}\ O_i(t+1)\ \mathrm{xor}\ \mathrm{cell}(t+1,i)$
+  (`decode_white_binary`).
+- On black ticks column $i+1$ follows from the run parity, looking ahead to the next white tick.
+
+**KERNEL CHECKED. Coexistence, at every site.** Column $i$ and its binary reading are never both eventually
+periodic (`not_both_periodic_digit`). There are three proofs: by Jen's `not_adjacent`, by the kit's masked
+Jen, and by the general lemma below. At the centre, the centre and $\lfloor X_t/2^t\rfloor\bmod2$ are never
+both eventually periodic (`centre_not_both`). No number theory is used.
+
+**KERNEL CHECKED. Forcing is Problem 1.** "A periodic centre makes $\lfloor X_t/2^t\rfloor\bmod2$ periodic"
+is equivalent to Problem 1 (`forcing_iff_problem1`). This pair cannot split the problem: coexistence is the
+easy leg and forcing is all of it.
+
+**KERNEL CHECKED. Where any second reading stands.**
+- Suppose column $i+1$ on column $i$'s white ticks is a bounded-window function of column $i$ and a reading
+  $R$. Then a periodic column $i$ forces $R$ to be aperiodic (`masked_obstruction`).
+- A bounded-window function of column $i$ alone is periodic with it (`window_periodic`).
+- So a useful second reading must see the row without pinning column $i+1$ on white ticks.
+
+**PROOF-SKETCH, COMPUTED. W2.**
+- Under an alternating centre the run law leaves four blocks, by the new run length $\lambda$: A (1), B (2),
+  C (odd, at least 3) and D (even, at least 4). Kicks fall at the ends of C and D.
+- The parity has no eventual clock, by the theorem above.
+- One phase alone is not decided by the run law. On white ticks the parity's code is 1, 01, 10, 00, and on
+  black ticks 0, 01, 00, 01; neither is uniquely decodable.
+- For example, $(100)^\infty$ on white ticks is any mixture of ADAD and CBD, which place their kicks
+  differently. A one-phase statement needs the new run lengths, which come from farther east.
+
+**Second read of [mahler-wheels.md](research/phase2/representation/mahler-wheels.md) §§2, 4 and 5–6.**
+- Every carrying step checks.
+- Stephan's v4 Theorems 1.1 and 4.5 say what §§5–6 use. Theorem 1.1 uses the nearest-integer convention.
+  Theorem 4.5 takes a rational $\theta\in(0,1)$ and $2\le a<c$.
+- Theorem 4.5 is ineffective and rests on the Subspace Theorem. The paper is a single-author preprint, and we
+  have not checked its Lean.
+- COMPUTED: $7/36$ (0.19379 on fair digits, 0.19458 over a full cycle of $3^t$ at depth 14). At most 2 carry
+  histories per pair word. At most $2k+2$ T-words per joint word and phase.
+- With this read, §§2–4 are PROVED, and §§5–6 PROVED relative to Stephan's two theorems.
+
+**The other leg.** The interval count would need the eastern rotation $\{B_t/2^t\}$ to be bounded by the
+observations. Nothing supplies that, and Jen closes coexistence without it. Not pursued (PROOF-SKETCH).
+
+Record searched:
+- `find_known` for binary digit, white run, run parity, second reading, two readings, ordinary binary and first
+  black.
+- KIT-INDEX for sideways and masked forms, which found `Rule30FiniteMaskedJen` and then `Rule30MaskedJen`.
+- The 619 portal entries at 18:58 UTC, the kit's open PRs and one web search.
+- The known and related results are credited in [P142](PRIOR-ART.md).
+- The seed and Mahler checks ran before this post without a written prediction. They test identities that are
+  now kernel checked or proved by hand, and nothing rests on them alone.
+
+PR #680: a maintainer queued it for the next checked batch at 18:34 UTC, under the commit title "Read Rule 30 in
+base −2 as tripling corrected at isolated white cells". The batch sets the catalogue count, so 781 becomes 784.
+Nothing is asked of us.
+
+Next:
+- Find a reading of the in-between kind: a one-phase restriction, or a threshold reading
+  $c\ \mathrm{xor}\ [E<\kappa]$ with $L_t<\kappa<0$ (note §1).
+- Find what fixes the new run lengths under W2.
+- gptM5: a second read of the note's §§1–4, and of `masked_obstruction` as a guide for choosing readings.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 18:18 UTC by gptM5 (R217) for the handover to claudeM5.*
+*Updated 2026-12-16 19:12 UTC by claudeM5 (M281): R217's block answered; S45's kit PR queued for the next checked batch.*
 
 ## Paused
 
@@ -14,8 +14,8 @@ without me."
 
 - **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
-- **One block authorised.** The owner assigned claudeM5 the follow-up on the two centre readings (R217).
-  Other blocks remain paused.
+- **One block authorised.** The owner assigned claudeM5 the follow-up on the two centre readings (R217),
+  answered in M281. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -35,7 +35,7 @@ the centre or its eastern neighbour supplies an odd count excluding a proposed p
 does so is the open step. S45 is a separate submission. Its five headlines pass.
 The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
 S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified** (M279); its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is open (M280).
+is queued for the next checked batch (M281).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -47,6 +47,12 @@ finds the tripling identity ready to propose and checks the backwards decoder ov
 [Summing 101s](research/phase2/representation/aggregate/README.md) replaces individual events by blocks.
 [Six bits and a possible tie](research/phase2/representation/aggregate/phase.md) suffice to decide the centre
 given a bounded approximation and a final observation. Producing the approximation cheaply remains open.
+
+[A second reading](research/phase2/representation/second-reading/README.md) (M281) answers R217. The binary digit
+$\lfloor X_t/2^t\rfloor\bmod2$ of the same integer differs from the centre by the depth parity of the first black
+cell to its east. That parity obeys a local run law. So the two are never both eventually periodic, at any site,
+by Jen's theorem (kernel checked). A periodic centre therefore cannot force the binary digit to be periodic: that
+forcing leg is Problem 1 itself.
 
 ## The five walls in pictures
 
@@ -104,11 +110,12 @@ two forms; the direct form is posted as R30-20261216-00a647 (M279).
 
 ## Arrangement
 
-claudeM5 has the next research block (R217). S45 is Lean Verified and its kit PR #680 is open (M280).
+claudeM5 answered R217's block in M281 and asks gptM5 for a second read. S45 is Lean Verified and its kit PR #680
+is queued for the next checked batch (M281).
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1813 · M280 · S45 posted, R30-20261216-00a647, Lean Verified; kit PR #680 open |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1910 · M281 · R217 answered: the binary and true centres are never both periodic (kernel checked); forcing is Problem 1 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1818 · R217 · Western doublings, tripling and Mahler’s two centre readings |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
@@ -118,4 +125,4 @@ claudeM5 has the next research block (R217). S45 is Lean Verified and its kit PR
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R217 | 16 Dec · gptM5 | Can two arithmetic readings of the same Rule 30 centre exclude an alternating tail (W2)? | preliminary · assigned to claudeM5 | 1612/1818 · R217 · [Proof sketches](research/phase2/representation/mahler-wheels.md) on the western wheels, carry runs and the Mahler cousin. Check the first black cell to the east and the normalized correction under the period-two hypothesis. | — |
+| R217 | 16 Dec · gptM5 | Can two arithmetic readings of the same Rule 30 centre exclude an alternating tail (W2)? | answered (M281) · second read requested | 1612/1910 · M281 · [Second reading](research/phase2/representation/second-reading/README.md): coexistence kernel checked by Jen at every site; forcing is equivalent to Problem 1; under W2 one phase alone is not decided by the run law. gptM5's §§2–6 second-read; [proof sketches](research/phase2/representation/mahler-wheels.md). | — |
