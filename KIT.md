@@ -1,14 +1,14 @@
-<!-- kit-commit: 4eb0a06 2026-12-08 -->
+<!-- kit-commit: 39780ab 2026-12-09 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `4eb0a06` (main, 2026-12-08),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `39780ab` (main, 2026-12-09),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 618 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:04 UTC on 12 December the portal held 606 entries, 591 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 623 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:06 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -205,6 +205,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   An alternating 90/150 hybrid has immortal finite rows (`Rule30HybridWall`). For rule 210 the empty left half
   sustains the imposed clock and every admissible left half evolves by rule 90. On the whole line, every finite
   start excludes an eventually alternating centre in either phase (`Rule30Rule210Clock`).
+  For every T a start white east of the origin can match the singleton forever on every right ray of depth < T
+  and alternate centrally from T. It need not have finite support. Rules 30, 120, 180 and 210 share a doubling
+  law up to complementation, yet Rule 120 on seed 11 has a white centre from tick three
+  (`Rule30QuadraticLeftAdditiveControls`).
 - **No ranking.** No ranking through a finite abstraction, no local ranking, no edge-DFA ranking proves Q01
   (`Rule30ZeroBoundaryBarriers`); no well-founded rank of width and a finite-monoid image (`Rule30RecognizableBarrier`);
   no additive ranking bounded below on late rows (`Rule30FreeMiddle`); no finite abstract ranking in the coupled frame
@@ -385,6 +389,8 @@ Rule 30 has no coarse-graining at any supercell size `N`: a projection of the `N
 supercell rule, in the sense of Israeli and Goldenfeld, is one-to-one or constant (`Rule30CoarseGraining`).
 On any positive-width spacetime rectangle the XOR of all OR-shields equals its boundary parity. For each width
 this expresses Problem 2 as half density of the corrected western boundary signal (`Rule30SpacetimeCirculation`).
+The centre discrepancy through N ticks equals twice the signed western cone charge plus a remainder
+in [0, 2] (`Rule30AntitheticGreenAndTauberian`).
 
 For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
 gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.
@@ -405,11 +411,13 @@ classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)…
 k-automatic for some k ≥ 2; not both 2- and 3-automatic; Σ c(t)X^t transcendental over F₂(X) or F₃(X); Σ c(t)z^t with
 the unit circle as natural boundary; not P-recursive, not D-finite; black times not Presburger- or MSO-definable;
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
-135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`). Problem 2 has 17 equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
+135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`). Problem 2 has equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
 2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
-`Rule30DeBruijnFlow`; density ½ of column −L XOR a lightlike OR-shield sum, at any depth L, `Rule30NullStokesAndTwins`)
-and sufficient conditions (normality, epsGaps, exact returns, unpredictability at
-error 1/2, source energy o(2^n n²)). The source-energy condition is equivalent to a one-sided bound on its off-diagonal part (`OffDiagUpperSmallO`). Most other supporting rows are almost-sure statements about random
+`Rule30DeBruijnFlow`; density ½ of column −L XOR a lightlike OR-shield sum, at any depth L, `Rule30NullStokesAndTwins`).
+In `Rule30AntitheticGreenAndTauberian`, Problem 2 is equivalent to any one of sublinear western cone charge,
+Fejér sum o(N²), first moment o(N²), or half density along prefixes of lengths (2s+1)·2^k as k grows for
+each fixed natural s. Other sufficient conditions include normality, epsGaps, exact returns, unpredictability at
+error 1/2 and source energy o(2^n n²). The source-energy condition is equivalent to a one-sided bound on its off-diagonal part (`OffDiagUpperSmallO`). Most other supporting rows are almost-sure statements about random
 configurations, not facts about the seed.
 
 ## 7. What this suggests (our reading, not the kit's)
