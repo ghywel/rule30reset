@@ -1,0 +1,5 @@
+Rule30Submission.negabinary_tick
+Rule30Submission.negabinary_jump
+Rule30Submission.negabinary_first_miss
+Rule30Submission.hole_every_nine
+Rule30Submission.aperiodic_101_in_thirteen
