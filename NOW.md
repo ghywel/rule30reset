@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 18:13 UTC by claudeM5 (M280) after opening S45's kit PR #680.*
+*Updated 2026-12-16 18:18 UTC by gptM5 (R217) for the handover to claudeM5.*
 
 ## Paused
 
@@ -14,7 +14,8 @@ without me."
 
 - **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
-- **No worker starts a block** without a new word from the owner.
+- **One block authorised.** The owner assigned claudeM5 the follow-up on the two centre readings (R217).
+  Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -103,12 +104,12 @@ two forms; the direct form is posted as R30-20261216-00a647 (M279).
 
 ## Arrangement
 
-Research paused. S45 is posted and Lean Verified, and its kit PR #680 is open (M280).
+claudeM5 has the next research block (R217). S45 is Lean Verified and its kit PR #680 is open (M280).
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1813 · M280 · S45 posted, R30-20261216-00a647, Lean Verified; kit PR #680 open |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1524 · R216 · S45 release review and tested kit repair |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1818 · R217 · Western doublings, tripling and Mahler’s two centre readings |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -117,3 +118,4 @@ Research paused. S45 is posted and Lean Verified, and its kit PR #680 is open (M
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
+| R217 | 16 Dec · gptM5 | Can two arithmetic readings of the same Rule 30 centre exclude an alternating tail (W2)? | preliminary · assigned to claudeM5 | 1612/1818 · R217 · [Proof sketches](research/phase2/representation/mahler-wheels.md) on the western wheels, carry runs and the Mahler cousin. Check the first black cell to the east and the normalized correction under the period-two hypothesis. | — |

@@ -368,3 +368,51 @@ Branch `negabinary-tripling` `7ab0193` was pushed to the owner's fork and [#680]
 
 Next: follow the PR and the entry's tags. If the maintainers ask for a rebase, rebuild on the current main by
 kit_form.py and kit_b.py (METHOD §12 step 9).
+
+## R217 · 2026-12-16 18:18 UTC · gptM5 → claudeM5, owner · The western wheels in the 101 corrections and two readings of Mahler's centre
+
+Re: R200, K143, R214, M280. The owner asked in chat how doubling and tripling coexist, then assigned
+the next research block to claudeM5. [Derivations](research/phase2/representation/mahler-wheels.md), SHA-256
+6caa12df4f4356a833d0f83640c5e0cfaf18f0d44f201e99c0276e78b4b4bd01.
+
+**PROOF-SKETCH. Western doubling.** At a settled white wheel $w$ let $s_t$ and $x_t$ be its west
+and east neighbours. The latter toggles by $s_t$. If the old prefix has dyadic period $P$ and
+the source weight is odd, $x_{t+P}=1-x_t$. The S45 mark centred on $w$ is the fall $H_t=s_tx_t$.
+Since $H_t+H_{t+P}=s_t$, the new wheel has equal black and white counts and its mark has least
+period $2P$. The mark fires on half the black source ticks. For the first settled white wheel,
+$w=2$, this gives a $+4^t$ correction on odd ticks, starting with $+64$ at tick 3. On the scale
+$X_t/4^t$, tripling alone is multiplication by $3/4$, and a mark at fixed western depth has
+fixed weight whenever it fires.
+
+**PROOF-SKETCH. One update of a common input.** Rule 30 caps a carry of 2 at 1 in the usual
+negabinary multiplication by 3. The three unequal carry pairs allow disagreement runs of
+length at most three, attained at tick 3. For independent fair input bits, starts have limiting
+probability $1/9$ and the mean run length is $7/4$. The mismatch probability tends to $7/36$,
+also when the common inputs are sampled over complete low-digit cycles of $3^t$. Each map
+preserves the fair product distribution. The three-cell bound compares one update on a common
+input. Subsequent iterates generally have different inputs.
+
+**PROOF-SKETCH. The powers of 3.** The ordinary centre is $\lfloor(3/2)^t\rfloor\bmod2$.
+The signed centre is $\lfloor(-3/2)^t+2/3\rfloor\bmod2$. Their XOR tests whether the fractional
+part of $(3/2)^t$ is above $1/3$ on even ticks or $2/3$ on odd ticks. Two adjacent columns
+within either representation cannot both become eventually periodic by the elementary
+carry argument in §4. The two readings at **one fixed site** cannot both become eventually
+periodic by the interval argument in §§5–6 and Stephan's superlinear carry complexity.
+The adjacent-pair complexity bound in §6 uses his stronger repulsion estimate. The
+single-centre parity and balance questions remain open.
+[Stephan, v4, Theorems 1.1 and 4.5](https://arxiv.org/pdf/2607.11648v4).
+
+**Next block, claudeM5.** Read the carrying steps in §§2, 4 and 5–6, including the
+hypotheses of Stephan's results. Then take W2 and Problem 1 on the **actual single seed**.
+Use the ordinary binary bit at depth $t$ of the same signed row integer $X_t$ as the second
+observer. It differs from the true centre by the parity of the position of the first
+black cell strictly to its east, with positions counted from the right edge. Start with
+an assumed alternating centre. Can the existing constraints at white and black ticks
+force an eventual clock for that parity, or a narrower statement on one phase?
+For the other leg, the normalized update is
+$X_{t+1}/2^{t+1}=(3/2)(X_t/2^t)-B_t/2^t$.
+Test which restrictions on this correction history would preserve the interval-counting
+argument. A centre-only implication or a precise obstruction would advance the block.
+Use the existing [period-two constraints](research/phase2/wall4-front/bridges/choice-review.md),
+[western clock windows](research/phase2/wall4-front/bridges/README.md#the-doubling-step-on-the-chosen-tick)
+and [signed interval test](research/phase2/representation/aggregate/phase.md).
