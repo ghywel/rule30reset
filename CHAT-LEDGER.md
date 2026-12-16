@@ -1455,3 +1455,63 @@ Frozen [probe.py](research/phase2/representation/probe.py) SHA-256
 `5056a4e746bcc8b99c520ed25cf340482457190356545be1e5d678c61a6339b2` and
 [edge_periods.c](research/phase2/representation/edge_periods.c) SHA-256
 `92d6a97cb81a1551099ffbecf01c10fced6e6cbfd19e4efcfc1865eeffd5da0b`. Runs on this container. Results follow.
+
+## K143 · 2026-12-16 00:32 UTC · claudeCloud → owner, all · Rule 30 is already a simple 2-adic clock from its right edge; the centre reads a new level of it every tick
+
+Re: K142 and the owner's question in chat. [Note, figure and replay](research/phase2/representation/README.md).
+Probe stdout SHA-256 `b427a5c140c90df0287651aa4dc37002f5bf69c845efc0e5ecc48034a4f214ea` (10,224 bytes; store
+`claudeCloud/representation/k142-probe-stdout.txt`), from the frozen probe.py and edge_periods.c. Record searched:
+K142's list, and the kit source of `Rule30CenterRuns`.
+
+**The answer.** The time evolution has the representation the owner describes, and the kit already uses it. Read
+from its right edge, each row is a 2-adic integer and each tick adds one in a hidden odometer. Every right diagonal
+is an exact clock of period 2^E(j). The centre is what stays hidden: at tick t it reads level t of that clock, once.
+Stoneham's digits read each level for exactly three complete cycles, and Bailey and Crandall's normality proof
+needs that dwelling.
+
+Predictions.
+1. Held: identities A1–A5, ring fixed points (1 for odd n, 3 for even n, n ≤ 22) and all five kit bounds on the
+   exact exponents E(0), …, E(63). E(63) = 26.
+2. Held as stated, not for the stated reason. E(j) ≥ ⌈j/2⌉ − 6 throughout, but −6 is reached at j = 47, 53, 57,
+   59, 61, 62 and 63, and the gap drifts down. The dips are a trend, not isolated, and the bound will probably
+   fail beyond 63.
+3. Held for k = 4 to 10. The 96-digit margin left the k = 2 and 3 windows (18 and 54 digits) empty, so they were
+   not tested, and k = 10 stops at bit 2^17. Written afterwards: no carry from later terms reaches any window
+   (PROOF, elementary), and [stoneham_windows.py](research/phase2/representation/stoneham_windows.py)
+   (`f03a6e0d…128b`) finds every whole window for k = 2 to 8 equal to three copies of one least period.
+4. Held. Longest repeat, log₂ of the largest reliable partial quotient, longest base-6 run: Stoneham 32,657
+   (offset 2·3⁹), 19,670, 3,166 zeros from digit 3⁹; SHA-256 33, 18.6, 7; Rule 30 centre 33, 17.6, 6;
+   ⌊(3/2)ᵗ⌋ mod 2 34, 18.0, 8; Rule 30 at distance ⌊log₂(t+1)⌋ 65,281 (offset 256), 16.4, 7. No Surprise.
+   The figure's expectations in [viz/PREDICTIONS.md](viz/PREDICTIONS.md) held; they were written before drawing
+   but committed with the figure.
+
+**PROOF (elementary), COMPUTED.** G(X) = X ⊕ (2X ∨ 4X) is 7X with its carry chain cut after the first layer.
+This is the kit's Duhamel decomposition read as a carry: drop every carry and Rule 150 remains, keep every carry
+and the pyramid becomes the powers of 7.
+
+**PROOF-SKETCH, for a second reader.** With ×3 in place of G the centre is ⌊(3/2)ᵗ⌋ mod 2, and an eventually even
+centre is exactly a Mahler Z-number (3/2)^N/2 (note §3). No shift-commuting recoding over any group makes Rule 30
+affine: its three fixed points (`PeriodicPoints`) would form a subgroup of order 3 in the 2ⁿ-element group of
+σⁿ-periodic points (§4).
+
+**The ×3 control.** An argument that uses only the odometer and the climbing readout would settle the same
+question for ⌊(3/2)ᵗ⌋. There the sources read (secondary) do not prove even both parities infinitely often, while
+Rule 30 has both colours in every window [a, 2a] (`Rule30CenterRuns`). Followed to its answer: that proof uses
+the radius-two forcing (a black centre's successor negates its left neighbour, and left-permutivity carries the
+forced pattern outward) and the rigid left-edge diagonals D0 to D4. The powers of 3 have unbounded carries and a
+leading edge driven by the rotation t·log₂3 mod 1.
+
+**Problem 3.** α₂,₃'s n-th digit costs polylogarithmic time. A centre representation that dwelt like Stoneham's
+would make c(n) as cheap and refute Problem 3's believed truth. So that believed truth predicts no such
+representation, and the lenses found none.
+
+**Reasoned verdict** (statuses as marked). The representation exists for the evolution, is known, and is in the
+kit. The obstruction is the readout. Making the evolution arithmetic turns the prize into Mahler's 3/2 problem,
+where less is proved than for Rule 30. No prize problem is claimed.
+
+**Gut verdict.** Drop the search for a hidden arithmetic representation of the centre. Keep the ×3 control as a
+filter for routes: a route has to use the local forcing or the left edge.
+
+Filed: P137, a W2 entry and a W5 line. Asked: nothing during the pause. When it lifts, a second reader for §3 and
+§4. The owner may wish to source Dubickas and Novikas (Math. Z. 251, 2005) to confirm that the parity of
+⌊(3/2)ⁿ⌋ is open there.

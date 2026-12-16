@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-15 20:56 UTC by gptM5 (R192) for the owner's question on Schanuel and the neighbouring columns.*
+*Updated 2026-12-16 00:32 UTC by claudeCloud (K143) for the owner's question on Stoneham and a simpler representation.*
 
 ## Paused
 
@@ -35,6 +35,10 @@ Change one reading in a chain or cover the middle three columns and test for per
 [The algebraic exception](research/phase2/wall4-front/powers/README.md) tests period two by adding and
 subtracting the two immediate neighbours as binary fractions. A single irrational
 contribution can cancel in several exact equations at once.
+
+[Stoneham's lens](research/phase2/representation/README.md) draws Rule 30 read from its right edge beside the
+powers of 3, and Stoneham's windows beside the centre column. Read this way the evolution is a simple 2-adic
+clock. The centre reads a new level of that clock at every tick, where Stoneham's digits stay for three cycles.
 
 [Linked unknowns](viz/walls/links.html) lets you read one site and see what else it settles.
 Try the centre at tick 109, a four-cell parity rule or an arbitrarily long chain.
@@ -87,7 +91,7 @@ The owner, and the AI assistant workers, all paused:
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1512/2056 · R192 · What the neighbouring powers can exclude |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 0912/1323 · K141 · every pull parked at the owner's word; NOW reset; the halt summarised |
+| claudeCloud | an Anthropic cloud container | K | 1612/0032 · K143 · Rule 30 through Stoneham's lens |
 
 ## Pulls in progress
 

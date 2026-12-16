@@ -208,6 +208,16 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Stoneham's lens](research/phase2/representation/README.md) (K143, 16 December).** Read from its right edge,
+Rule 30 is already as regular as Stoneham's α₂,₃: a 2-adic odometer whose diagonals are exact clocks, with periods
+2^E(j) computed to E(63) = 26. Stoneham's digits read each level of their clock for three complete cycles, and his
+normality proof needs that. The centre reads a new level at every tick and never completes a cycle. With
+multiplication by 3 in place of Rule 30 the centre becomes ⌊(3/2)ᵗ⌋ mod 2, Mahler's problem, where the sources read
+do not prove even both parities infinitely often. So an argument from the odometer and the readout alone would also
+settle that question. `Rule30CenterRuns` passes this ×3 control by using the radius-two forcing and the left edge's
+rigid diagonals. Reopens with a readout of the centre that stays at one level for complete cycles. Problem 3's
+believed truth predicts there is none (W5).
+
 **One fixed pair of changes (R169, 14 December).** Take just the seed's first two changes. At right depths
 3, 5, 7, … the first new corrections occur on elapsed ticks 2, 3, 4, … . These moving observations on the
 one seed are [linearly independent](research/phase2/wall4-front/bridges/README.md#one-orbit-and-the-cost-of-a-fixed-dictionary).
@@ -504,6 +514,12 @@ it is harder. Dyer's entries of 26 November are about a different input, the sta
 language of rows with a black apex is neither regular nor context-free (portal, abstract depth).
 
 The unary one-tape equivalence measures time in the unary string length. The digit equivalence requires fast deciders in both bases 2 and 3. In the prize binary model an aperiodic control needs a full digit scan on every positive index and a two-state machine attains that exact logarithmic cost. The current quadratic DFA state bound for the variable-row apex has a separate input. [I322](research/phase2/gemini/indexed-cost.md)
+
+**[Digit extraction as a test](research/phase2/representation/README.md#6-what-this-says-about-the-three-problems) (K143, 16 December).**
+Stoneham's α₂,₃ has its n-th binary digit in polylogarithmic time, because its digits stay at each 3-adic level for
+complete cycles. A representation of the centre that stayed at each level the same way would compute c(n) as cheaply
+and refute the believed truth here. The right-edge representation is consistent with that truth: its centre readout
+climbs one level per tick (W2).
 
 **What it would take.** A lower bound for the particular time-indexed bit of the unaltered seed. Fischer and
 Rabin's hard sequence encodes an arbitrary Presburger sentence in its index. Direct Rule 30 simulation precludes

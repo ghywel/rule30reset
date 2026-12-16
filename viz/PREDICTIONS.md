@@ -1,5 +1,30 @@
 # Predictions written before each picture was drawn
 
+## Stoneham's lens, 16 December 2026
+
+Four panels of exact cells (K142–K143). (a) Rule 30 from the single seed in the right-edge frame, the edge
+on the right and one row per tick. (b) The powers of 3 in binary, least significant bit on the right.
+(c) Stoneham's α₂,₃ windows (3^k, 3^(k+1)] for k = 4, 5, 6, each wrapped at its period 2·3^(k−1).
+(d) The Rule 30 centre column wrapped at the same three lengths.
+
+- In (a) and (b) the columns next to the edge should be visibly periodic, with periods doubling inward,
+  and the marked diagonal (the centre, or ⌊(3/2)ᵗ⌋ mod 2) should run into irregular cells. The left
+  edge of (b) should lean less than that of (a): slope log₂3 against 2.
+- In (c) the three rows of each window should be identical, apart from the last few cells where the
+  next term of the series arrives.
+- In (d) no two rows should agree. A repeated row in (d), or a mismatch inside a window of (c), would
+  contradict the K143 lens results and would mean a bug in the figure.
+
+### What the figure showed (COMPUTED, 16 December 2026)
+
+Written before drawing and committed with the figure (K143), not before it.
+
+- (a) and (b) held. The left edges lean at 2 and log₂3 cells per tick, and both marked diagonals run through
+  irregular cells. The edge columns are the exact clocks of the K143 table.
+- (c) held, more sharply than predicted: the three rows agree in every cell, the last ones included. No carry from
+  the next term reaches a window ([README §2](../research/phase2/representation/README.md#2-what-stonehams-proof-needs-besides-a-simple-representation)).
+- (d) held: figure.py finds no two equal rows at k = 4, 5 or 6.
+
 ## W4 · Simultaneous changes, 14 December 2026
 
 The three aligned diagrams should show the independent sum, the actual spread and their difference.

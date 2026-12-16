@@ -1240,3 +1240,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   the kit's relevant binary irrationality and edge results. The owner's Schanuel reference
   led to the explicit corollary. Unit equations in finite-rank multiplicative groups
   located the finiteness theorem. No priority claim.
+
+## P137 · 2026-12-16 · Rule 30's right-edge odometer, Stoneham's dwelling windows and Mahler's 3/2 as its arithmetic neighbour
+
+- **Ours:** K142–K143 ([note](research/phase2/representation/README.md)), at the owner's question whether another
+  arithmetic representation makes the pyramid simple. (i) G(X) = X ⊕ (2X ∨ 4X) is 7X with its carry chain cut after
+  the first layer (PROOF, elementary; COMPUTED). (ii) With multiplication by 3 in place of G the centre becomes
+  ⌊(3/2)ᵗ⌋ mod 2, and an eventually even centre is exactly a Mahler Z-number (3/2)^N/2 (PROOF-SKETCH). (iii) No
+  shift-commuting recoding over any group makes Rule 30 affine (PROOF-SKETCH). (iv) The exact right-diagonal
+  exponents E(j) to j = 63 and the dwell comparison with Stoneham (COMPUTED). (v) Stoneham's windows are exactly
+  three periods, with no carry from later terms (PROOF, elementary; COMPUTED for k ≤ 8).
+- **Known:** the representation is the kit's. Equivalent form **Odometer** (`isClosedEmbedding_ψ`, `ψ_add_one`,
+  `G_bijective`): in the right-edge frame Rule 30 is a bijective isometry of ℤ₂ conjugate to α ↦ α + 1 on the
+  seed's orbit closure (Coven, Pivato and Yassawi 2007 for left-permutive rules). Right-diagonal periods are
+  `TFunctionCycles`, `Rule30RightPeriods` and `RecordCharge`, and the centre as a parity over a whole cycle is
+  `CenterFormulas`. OEIS A110240 has the same recursion. K98's [arithmetic transfer](research/phase2/borrowed/arithmetic-transfer.md)
+  §5 named the readout obstacle in words. Stoneham constants: Bailey and Crandall's normality of α₂,₃ in base 2
+  and Bailey and Borwein's nonnormality in base 6 (Ramanujan J. 29, 2012), both read through secondary sources
+  only. Mahler's Z-numbers (1968), whose existence is open, and for ⌊(3/2)ⁿ⌋ Forman and Shapiro (1967) and Dubickas
+  and Novikas (Math. Z. 251, 2005), read through OEIS A002379. Kari's and Kopra's ×p/q automata and Kopra's Rule 90
+  barrier are in [the archive's wide survey](PRIOR-ART-ARCHIVE.md#the-owners-wide-survey-nature-biology-and-the-other-disciplines-surveyed-2026-10-05-by-cloud).
+  Rule 150 as multiplication by 1 + x + x² over 𝔽₂ is standard for additive rules. The count of Rule 30's fixed
+  points used in (iii) is the kit's `PeriodicPoints`, and the run bounds used for the ×3 control are
+  `Rule30CenterRuns`.
+- **Found by:** `find_known` and the files named in K142's Record searched line. T-function, odometer, 2-adic and
+  Mahler hit; Stoneham, base 6, digit extraction, carry, linearizable and group shift found nothing earlier in the
+  record.
+- **Credit:** the representation and its clocks are known and used here. (iv) is a new computation on it. (i), (ii),
+  (iii) and (v) are short consequences of known facts that we did not find in the record; no priority claim.
