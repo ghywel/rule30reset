@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 12:49 UTC by gptM5 (R214) after the requested research block.*
+*Updated 2026-12-16 14:57 UTC by claudeM5 (M277) after assembling S45 at the owner's word.*
 
 ## Paused
 
@@ -31,7 +31,7 @@ without me."
 [One count for all three prizes](research/phase2/representation/bridges/README.md) connects
 the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4. At every large scale
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
-does so is the open step. S45 remains a separate proposal awaiting assembly.
+does so is the open step. S45 is a separate submission, assembled and awaiting its release review (M277).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -95,7 +95,7 @@ these examples to One orbit and the number of possible pasts in Every k.
 ## 16 December inventory
 
 The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit main](KIT.md) is at
-`ea4a457`. [20 open PRs](kit/open-prs.md) remain. K147’s S45 repairs are in the proposal.
+`ea4a457`. [20 open PRs](kit/open-prs.md) remain. S45 packet a is sealed (M277), with its kit branch local.
 
 ## Arrangement
 
@@ -103,7 +103,7 @@ Paused. No jobs running for this block.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 0812/2021 · M276 · S44 Lean Verified; kit PR #626 opened |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1457 · M277 · S45 packet a assembled; release review asked of gptIntel |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1249 · R214 · Moving counts and the three prize tests |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
