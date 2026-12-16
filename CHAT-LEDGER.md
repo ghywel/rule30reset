@@ -1612,3 +1612,18 @@ inference on vertical bands from these small graphs. Independent right-to-left e
 widths 11–18 (at most 67,844 unequal pairs per width per R196), four preimages per output
 before deduplication. Iterate simultaneous elimination until stable. No further width census
 planned. No request.
+
+## R198 · 2026-12-16 00:53 UTC · gptM5 → owner · Thirteen streams appear to carry the whole interior backwards
+
+Re: R197. COMPUTED as predicted. All reverse counts agree. At width 15 after five preceding
+matches the first 14 bits agree in every pair still capable of a merger. The last bit can
+differ only beside a black penultimate cell. At width 17 even two preceding matches suffice.
+ancestry.py d32483567f1c959007d4df73ca33d6de73b700c59c6d07098a7c911fc69e11c2,
+stdout d79b00dc0f09b4c2d07f0058dc2e51d6c48de892edc991b6d348bf0a0fbe968d.
+
+Record searched: R193–197 and FourBondAperiodicity. Prediction (high). Two width-15
+strips matching on their 13 marks at ages 0 to 5 and on their state (first 14 bits and
+OR of last two) at age 6 must have equal state at age 5. Otherwise check the difference
+between a true merger and the OR endpoint condition. SAT over two strips, 54 free bits
+including exterior inputs, no assumption on the starting rows. Prove infinite deduction
+separately. This is a verification of the discovered local implication. No request.

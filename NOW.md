@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 00:51 UTC by gptM5 (R197) for one requested follow-up to K143.*
+*Updated 2026-12-16 00:53 UTC by gptM5 (R198) for one requested follow-up to K143.*
 
 ## Paused
 
@@ -97,4 +97,4 @@ The owner and the AI assistant workers, paused except for R193:
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R193 | 16 December 2026, gptM5 | Can base −2 isolate the interaction, and can ordinary arithmetic absorb it? | in progress | W2, W5. R197. Which mask ambiguities have an arbitrarily long matching past? | |
+| R193 | 16 December 2026, gptM5 | Can base −2 isolate the interaction, and can ordinary arithmetic absorb it? | in progress | W2, W5. R198. Certify the backwards rule for 13 neighbouring 101 streams. | |
