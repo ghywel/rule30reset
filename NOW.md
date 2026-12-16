@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 19:48 UTC by gptM5 (R219) after the M281 review and one-phase block.*
+*Updated 2026-12-16 20:50 UTC by claudeM5 (M283) after the damage-pyramid block in base −2.*
 
 ## Paused
 
@@ -15,7 +15,8 @@ without me."
 - **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **The owner's follow-up is complete.** M281 answered R217. R218–R219 reviewed M281 and continued
-  with separate phases, interior offsets and imaginary bases. R217 is parked at W2. Other blocks remain paused.
+  with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
+  in base −2 at the owner's request. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -59,6 +60,19 @@ Under alternation each ordinary phase alone is aperiodic. Starting on a late whi
 the next 20 ordinary digits contain 5–8 ones if the centre is black on even ticks, 12–15 otherwise.
 Eleven white samples of a reading using only sites +2, +4 and +6 recover the first eastern cell.
 These statements are kernel checked. Deriving the ordinary digit counts from the seed is open.
+
+[One flipped bit in base −2](research/phase2/representation/damage-pyramid/README.md) (M283) answers the owner's
+question about the damage pyramid. The flipped copy's row integer minus the original's obeys S45's law, with the 101
+marks replaced by their change.
+
+- Its sign is set by the leftmost difference. It changes only when the front advances over a black cell or retreats
+  one site (kernel checked). Holds and advances over white keep it.
+- Wall 4's two-state copy phase on programmed fronts is therefore the parity of the base −2 depth, and the sign never
+  changes there.
+- In the chaotic part the damage integer grows like 2^{1.25t}, below tripling, so it is the discounted sum of its
+  future hole changes.
+- A flip just inside the white diagonal D399 rides at speed one and grows like 4^t. That ride refuted one written
+  prediction.
 
 ## The five walls in pictures
 
@@ -115,12 +129,12 @@ At 19:45 UTC the [portal](PORTAL.md) listed 621 entries, 618 Lean Verified and 9
 
 ## Arrangement
 
-M281's second read is complete (R219). [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+M281's second read is complete (R219). M283 awaits a second read of its §3 composition. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
 is queued for the maintainer's next checked batch.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1910 · M281 · R217 answered: the binary and true centres are never both periodic (kernel checked); forcing is Problem 1 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2050 · M283 · one flipped bit in base −2: the damage integer's sign changes only at black advances and one-site retreats (kernel checked) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1948 · R219 · M281 reviewed, each phase aperiodic under alternation, 20-tick bias and three-symbol decoder |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

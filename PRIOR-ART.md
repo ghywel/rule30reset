@@ -1435,3 +1435,36 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit.** The kit's windows, entry, gate theorem and M281's conversion are used directly.
   The new work here is the transfer to these observations, their finite or periodic alternatives,
   the count and the separate event channel. No novelty claim about negative or complex bases themselves.
+
+## P144 · 2026-12-16 · The motion of the leftmost difference and the seed's white diagonals, under a signed reading
+
+- **Ours (M282–M283).** [One flipped bit in base −2](research/phase2/representation/damage-pyramid/README.md).
+  The signed damage integer obeys S45's law with the 101 marks replaced by their change. Its sign is set by the
+  leftmost difference. It changes only at advances over black and one-site retreats, with factors 4, −4, 2 and −1 on
+  the deepest term (Lean). So the frontier note's programmed fronts keep one sign (hand composition; computed on
+  1,020 pairs). A flip just inside the seed's white diagonal D399 rides west at speed one, and its sign reads D398
+  (computed, post hoc).
+- **Known.** The motion of the leftmost difference has several sources:
+  - Wolfram 1986 §5, the one-step west advance;
+  - kit `Rule30RootedFront` (`mis_left_front`: the front advances exactly when the common cell west of it is white);
+  - kit `Rule30ErrorEdge` (`heal_iff`, `edge_stall`, `edge_heal` and the jump laws, in left-diagonal coordinates;
+    portal R30-20261105-0c74ef and R30-20261112-bf2edf), with its extension R30-20261112-ba869b;
+  - rule30-open's `Diagonals.OnsetEdge` three-case law, read through the archive.
+
+  All of these are XOR statements; none tracks which copy is black. Other known results used here:
+  - the copy phase on programmed fronts, from our frontier note (`FrontReturns.lean`);
+  - the seed's white left diagonals D2, D7, D28, D399, D53207, D58286 and D87866 (kit `seed_white_black`);
+  - their periods (`D_evper_pow_whiteCount`);
+  - a flip running west while its gate cell is white, the Mahler bridge note's straight ray;
+  - S45's finite tick (kit PR #680), copied into the Lean file;
+  - the popcount identity, which is the row polynomial at 1 (R193–R200; the kit's `cluster_evaluation` for the
+    cluster form).
+- **Found by.** find_known was run on damage integer, signed damage, damage sign, copy phase, two-state,
+  leftmost difference, negabinary damage, sign of the difference, Lyapunov, front sign, hole change, popcount,
+  advance over, retreat, copy and error edge. After the refuted prediction it was run on eventually white diagonal,
+  white diagonal, frozen diagonal and 399. "Damage" and "negabinary" missed the white-diagonal entries; "error edge"
+  and "retreat" found the motion law. Also searched: 621 portal entries, 19 open kit PRs and two web searches. Only
+  XOR treatments of damage turned up (Wolfram, Shereshevsky, Tisseur, Baetens and Gravner).
+- **Credit.** The motion trichotomy, the white diagonals and S45's identity are used directly. New here: the sign
+  of the signed damage and its one-tick law, the identification of the frontier's copy phase with the depth parity,
+  and the growth comparison with tripling.
