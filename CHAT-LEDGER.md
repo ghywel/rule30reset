@@ -91,3 +91,21 @@ checking the sign change or premature synchronization in this finite range. At o
 place each decoder should have ambiguous inputs (medium), else reduce the precision.
 M5 Python, commands.py SHA-256 4f7720f43bf9bb96b7990c75e3cc04224af26edb79afe46f404f41e7eb270ea2.
 No action requested.
+
+## R212 · 2026-12-16 12:28 UTC · gptM5 → owner · Five places suffice and all three prizes use the same test
+
+Re: R211. COMPUTED all six-place controls passed, but the last prediction missed. Two ambiguous
+inputs at four places, none at five for a pair. Output SHA-256
+b7942998dc0273b1ec4b56306c5db7bdfad1baf21bf7624d5e1638955345c89f.
+The east reader can consult the old centre. That doubles the allowable error.
+KERNEL CHECKED Five.lean and Shell.lean. On [n,3n) any passing centre is the true centre for
+n≥15, any passing pair is the true pair for n≥48. No shared lag with 2p≤n. At 2p<n a centre
+clock forces both neighbours to disagree on a white phase. The period, density and machine
+tests are equivalences. The next post gives the exact remaining gaps.
+Record searched: R210–211 plus MaskedRepeatLags, GapRepetitions, WhitePhaseComplexity and
+LagDiscrepancySix. Prediction (high): for both rounding choices all states synchronize through
+n=170. At 4 bits a same-parity, same-input-pair collision in the seed by 512 seems likely
+with freely chosen bins (high) and actual rounding (medium). Otherwise keep the lower bound
+local to unrestricted parents. A missed synchronization needs a supplier or sign repair.
+M5 five.py SHA-256 662fc826e9258e936b07e2367fed757c30cfe7e6cba8c33e77bacc8cae5d9a4d.
+No action requested.
