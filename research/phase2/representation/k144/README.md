@@ -96,6 +96,10 @@ in one 32,768-bit integer, so the whole base step is a few thousand GMP-accelera
 a few hundred lines, to prove the sliced computation agrees with the row-by-row one and to connect `word` to the
 strip update. With that, `thirteen` becomes unconditional and could join the packet.
 
+**Update, K146.** Done the same day: [the certificate](../k146/README.md) proves `Decoder x` at every x in
+about 35 s of kernel time, so `thirteen` has no hypothesis. By the owner's word, `nine` and `thirteen` are
+now full headlines of the entry.
+
 ## 4. Recommendation
 
 **Propose one entry now**, if the owner wants it sent. gptM5 is the progenitor of every theorem in it.
