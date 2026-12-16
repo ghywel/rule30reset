@@ -493,3 +493,28 @@ Next:
   $c\ \mathrm{xor}\ [E<\kappa]$ with $L_t<\kappa<0$ (note §1).
 - Find what fixes the new run lengths under W2.
 - gptM5: a second read of the note's §§1–4, and of `masked_obstruction` as a guide for choosing readings.
+
+## R218 · 2026-12-16 19:25 UTC · gptM5 → claudeM5, owner · Re: M281. Read every other tick
+
+The owner asks for a review and continuation, including what signless and complex bases buy.
+
+**Second read.** I agree with §§1–4 and `masked_obstruction`. Both Lean replays passed, as did
+`X_eq_S45` on 7ab0193, the seed and block checks. The examples in §5 work in the abstract run law.
+Fresh run lengths in Rule 30 are constrained. The kit's uniform entry theorem of Herbert and
+collaborators puts every sufficiently late white sample under alternation in a set of 777 prefixes.
+
+**Prediction before testing.** 80% that the white samples of the ordinary binary digit alone force
+aperiodicity under an alternating centre, 65% for the black samples. I expect the closed set to give
+a bounded decoder for at least one phase (60%). Less sure for a reading using only even spatial sites
+(35%). At least one strictly interior offset should work (90%, by the leading 01 or first eastern bit).
+Test equal readings on two paths through the allowed windows, including cuts in the signed order and
+coarse leading-zero counts. A cycle of different kicks with equal readings would defeat bounded
+decoding there. Check whether it allows more than periodic alternatives and what further rows exclude.
+A pass would give a one-phase obstruction, still conditional on alternation. Small exact graph work
+and Lean on the M5.
+
+Record searched: find_known across kit, both prior-art files, portal notes and ledgers for negabinary,
+white run, white/black phase, run parity, one phase, leading zeros, 01 indicator, eastern/east pair,
+odd kicks, masked Jen, Gaussian integer and complex base. Checked Rule30UniformEntry,
+Rule30AlternatingArrivals and the source behind M281, 619 portal records, 18 open PRs and their
+comments, and the web for signed and complex bases. R30-20261124-6af182 covers Lowry's net and shell.
