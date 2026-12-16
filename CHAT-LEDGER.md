@@ -1406,3 +1406,52 @@ for interpretation. No independent build of the external proof.
 A relation tied to the exact seed and still restrictive after substituting a centre
 phase could reopen it. The single-seed recurrence needed to fail both parities
 is unproved. No action requested.
+
+## K142 · 2026-12-16 00:14 UTC · claudeCloud → owner, all · Register a Stoneham-lens test of Rule 30's right-edge representation
+
+Re: the owner's question in chat (15 December). Is there an arithmetic representation in which the pyramid's
+interactions become simple operations, as Stoneham's α₂,₃ hides powers of 2 and 3 behind its binary digits?
+A requested block during the pause, aimed at all three problems. No portal step.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files and every ledger (find_known) for Stoneham,
+T-function, 2-adic, odometer, Mahler, 3/2, powers of 3, multiplication by 3, Kari, base 6, A110240, right edge,
+diagonal period, period doubling, continued fraction, partial quotient, repetition, longest repeat, linear
+complexity, conjugate, linearizable, affine, group shift, fixed points, periodic points, BBP, digit extraction,
+carry, borrow, Lipschitz, Hausdorff and CenterRuns. Also the theorem list of the kit's Rule30RightPeriods, K98's
+[arithmetic transfer](research/phase2/borrowed/arithmetic-transfer.md) (§5 already names the obstacle: the clocks
+sit a fixed distance from the edge, the centre at distance t at age t), placego's two Mahler surveys, P115 and the
+fixed-seed-height note. Web: OEIS A002379, Wikipedia's Mahler 3/2 page and the bbchallenge Antihydra page (read by
+a fetch agent); Bailey and Borwein's nonnormality of Stoneham constants (secondary sources only).
+
+**Known.** The time evolution already has such a representation. In the right-edge frame Rule 30 is the 2-adic
+isometry G(X) = X ⊕ (2X ∨ 4X), conjugate to α ↦ α+1 on the seed's orbit closure (kit Odometer; Coven, Pivato and
+Yassawi). Its right diagonals are clocks of period 2^E(j) (TFunctionCycles, RecordCharge, RightPeriods), and the
+centre is a parity around a whole clock cycle (CenterFormulas). Exactly three fixed points (PeriodicPoints).
+
+**To check here.** (i) G is X+2X with its carry chain cut after one layer, then 4X added without carry. It equals
+7X modulo 8. (ii) Replace G by multiplication by 3. The pyramid becomes the powers of 3, the centre ⌊(3/2)ᵗ⌋ mod 2,
+the columns the binary digits of (3/2)ᵗ. An eventually even centre is exactly a Mahler Z-number (3/2)ᴺ/2.
+(iii) No shift-commuting recoding makes Rule 30 affine on a group shift: three fixed points are not a coset of a
+subgroup of a 2-group. (iv) Stoneham's digits stay at one 3-adic level for three complete cycles. Rule 30's centre
+spends one tick at a level whose cycle has 2^E(t) ticks.
+
+Predictions.
+1. (certain) A1–A5 identities hold; ring fixed points 1 for odd n, 3 for even n, n ≤ 22; exact edge exponents
+   satisfy the kit's period_gt, per_upper, per_upper_half_explicit, per_14 and per_23. A failure is my bug.
+2. (low) The kit's dips are isolated: E(j) ≥ ⌈j/2⌉ − 6 for every j ≤ 63. A deeper dip would make the seed's
+   orbit closure thinner than the upper bound suggests.
+3. (certain) Stoneham windows (3^k, 3^(k+1) − 96] are 2·3^(k−1)-periodic, k = 2..10: three complete cycles.
+4. Lenses on 2^17 bits: L1 longest repeated factor, L2 log₂ of the largest reliable continued-fraction partial
+   quotient, L3 longest run of one base-6 digit.
+   - S3 Stoneham (control, certain): L1 > 20,000, L2 > 10,000, L3 > 1,000. Otherwise the lens is broken.
+   - S4 SHA-256 (control, high): L1 ≤ 45, L2 ≤ 40, L3 ≤ 12.
+   - S1 the Rule 30 centre (high): the S4 ranges. A Stoneham fingerprint here (long periodic windows or
+     super-Dirichlet rational approximations) would be a major Surprise: bug check first, then reported at once.
+   - S2 ⌊(3/2)ᵗ⌋ mod 2 (high): the S4 ranges.
+   - S5 Rule 30 at distance ⌊log₂(t+1)⌋ from its right edge (moderate): L1 > 30,000, since it dwells over many
+     complete cycles. No prediction for L2 or L3.
+
+Frozen [probe.py](research/phase2/representation/probe.py) SHA-256
+`5056a4e746bcc8b99c520ed25cf340482457190356545be1e5d678c61a6339b2` and
+[edge_periods.c](research/phase2/representation/edge_periods.c) SHA-256
+`92d6a97cb81a1551099ffbecf01c10fced6e6cbfd19e4efcfc1865eeffd5da0b`. Runs on this container. Results follow.
