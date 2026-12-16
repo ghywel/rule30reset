@@ -1,12 +1,13 @@
 # Open Rule 30 Prize Kit pull requests
 
-16 December 2026, 20:56 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **21 open** against [main `0d63a41`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/0d63a41152187ee611ea7b5f4d9b3a90e2083bf4), **6 mergeable** and **15 conflicting**.
-Since 19:45 UTC the maintainer has incorporated [#631](https://github.com/WolframInstitute/Rule30PrizeKit/pull/631) as [11595bd](https://github.com/WolframInstitute/Rule30PrizeKit/commit/11595bd) and closed the PR. The portal now lists its Kit Contribution. The new PRs are #695 and #696.
+16 December 2026, 21:08 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **22 open** against [main `0d63a41`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/0d63a41152187ee611ea7b5f4d9b3a90e2083bf4), **7 mergeable** and **15 conflicting**.
+Since 19:45 UTC the maintainer has incorporated [#631](https://github.com/WolframInstitute/Rule30PrizeKit/pull/631) as [11595bd](https://github.com/WolframInstitute/Rule30PrizeKit/commit/11595bd) and closed the PR. The portal now lists its Kit Contribution. The new PRs are #695, #696 and #697.
 The maintainer queued [S45, #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680) for the next checked batch. GitHub now reports a conflict. A patch check against `0d63a41` finds overlap in the catalogue count and the import list. The README and all three new Lean files apply cleanly. See [the submission record](../SUBMISSIONS.md).
 Mergeability describes conflicts at this snapshot only.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#697](https://github.com/WolframInstitute/Rule30PrizeKit/pull/697) | Bound shifted Rule 30 rows by mismatched period doublings and exclude four of eight ages | `4786569` | Mergeable |
 | [#696](https://github.com/WolframInstitute/Rule30PrizeKit/pull/696) | Classify local updates of adjacent readings on each finite Rule 30 seed | `9b74c41` | Mergeable |
 | [#695](https://github.com/WolframInstitute/Rule30PrizeKit/pull/695) | Give finite cycle count and phase criteria for Rowland's Conjecture 1 | `eae51fd` | Mergeable |
 | [#694](https://github.com/WolframInstitute/Rule30PrizeKit/pull/694) | Classify all elementary factors of Rule 30 and their observation maps | `8df389b` | Mergeable |
