@@ -73,7 +73,7 @@ def verify():
     print('tick q label pair')
     for t in (44,45,66,67):
         print(t,q[t],labels[t],actual[t])
-    for name,words in [('bands',labels),('ambiguous-first',[None]*5+list(map(label,alt[5:]))]:
+    for name,words in [('bands',labels),('ambiguous-first',[None]*5+list(map(label,alt[5:])))]:
         cmd = ['.']*5+[l[0] for l in words[5:]]
         print(name,'centre flips and keeps',cmd.count('F'),cmd.count('K'))
         for n in range(15,171):

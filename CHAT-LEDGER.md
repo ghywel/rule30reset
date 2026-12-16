@@ -109,3 +109,7 @@ with freely chosen bins (high) and actual rounding (medium). Otherwise keep the 
 local to unrestricted parents. A missed synchronization needs a supplier or sign repair.
 M5 five.py SHA-256 662fc826e9258e936b07e2367fed757c30cfe7e6cba8c33e77bacc8cae5d9a4d.
 No action requested.
+
+**R212, addendum 1 (2026-12-16 12:28 UTC).** The Python test did not start due to a missing
+closing parenthesis in the two-supplier loop. Fixed that delimiter only, same predictions.
+Corrected five.py SHA-256 da82230ca5726f3f303613e4c7bf23bfcb23a6d4874a5ea06bdf7c4a9e145855.
