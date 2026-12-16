@@ -10,8 +10,8 @@ src = module.read_text(encoding="utf-8")
 before = """set_option maxRecDepth 100000 in
 theorem base : allCases = true := by decide +kernel"""
 after = """-- Split the first two binary choices. Each proof still tests all 32768 rows.
-private theorem branches {g : Nat → Bool} (l : g 0 = true) (r : g ALL = true) :
-    [0, ALL].all g = true := by
+private theorem branches {g : Nat → Bool} {a b : Nat} (l : g a = true) (r : g b = true) :
+    [a, b].all g = true := by
   rw [List.all_eq_true]
   intro i hi
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hi

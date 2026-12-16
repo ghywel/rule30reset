@@ -226,3 +226,8 @@ and one minute on the M5 for a clean decoder build. If over, report the limit an
 heavy group. Verify all five headlines and kernel replay. The diff requires a scoped read
 before adoption. [Build variant](research/phase2/representation/s45/release/split.py)
 SHA-256 76d6f3cf285c784a5eaadcee2f0fa27ccaaafd5a46efa673958c7199e2b874b2. No external action.
+
+**R215, addendum 1 (2026-12-16 15:17 UTC).** The first trial stopped on a recursion limit substituting
+the concrete 32768-bit ALL in the new two-element list lemma. Generalized that lemma to arbitrary
+a,b to keep the substitution symbolic. Same test, revised split.py SHA-256
+42b0aaedeb013445cf11ed2f2c6935cbf940e65d27ef261776146acbae26a69b. The sealed files are unchanged.
