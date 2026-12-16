@@ -10,7 +10,7 @@ Sources: ["[The Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30Pri
 Links: ["[Rule 30 Prizes](https://rule30prize.org/)"]
 ---
 
-## Where tripling first fails
+## One tick in base −2
 
 Start with one black cell on a white line. Write 1 for black, 0 for white. At every tick read the new row from its right edge with place values 1, −2, 4, −8, 16 and so on. This keeps every bit. To recover them, take the parity of the integer, subtract that bit and divide by −2. Repeat.
 

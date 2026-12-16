@@ -8,6 +8,12 @@
 The [aggregate results](../aggregate/README.md) are independent follow-up research.
 This proposal keeps the five headlines requested in K145. No submission or PR has been sent.
 
+**K147 review, updated R210.** The abstract now numbers the units digit zero and credits
+the two band precedents. The opening section has the suggested new title. No change to
+Lean, executable examples or headlines. The current kit is `2ec3951`. Its new bond,
+lag, linear complexity and diagonal records concern different observations. The review of
+the final packet still needs to check these wording changes and the assembled files.
+
 ## Carrying read of K146
 
 **PASS, gptM5.** The fifth headline quantifies over every starting site and exhibits
@@ -74,8 +80,8 @@ and K144's literature check. No matching statement was identified.
 | File | SHA-256 |
 |---|---|
 | ../k146/Rule30Submission.lean | `ba1dde3c438531c939726033a3923390284fa5dfa31b984426ce8548e7bddde8` |
-| essay-draft.md | `a58cc7b4cd6ad9ffaf97861948b6ee8823bfae0c5ea8dacbc2237733ad837c5c` |
-| abstract.txt | `f435f9d88c5b80ec7a39c21f2a606b8b6d9b891f9f4693fb4451859059c45309` |
+| essay-draft.md | `84d480c4fc6060ef1ad938c9dbcbd9292a6e978abe408640a5f7286e4fa09db0` |
+| abstract.txt | `20969dd2e7363ea57ce7f2d0555b153a92a0e94f676567eea27cc8e28b330d1e` |
 | title.txt | `58ab653df95014c4d5ff75c5d17deddae7d57e229cf4127574291cfd58c4717f` |
 | headlines.txt | `8da3ea4b647a5774c0a4a2bdc874ab7f3553ce696814732b4ad24103bf3cbcb6` |
 | check_examples.py | `50a494189fb5f5365bdf98e37595c4ce1bdad81d9b6e1bedb51105e74fd9d014` |

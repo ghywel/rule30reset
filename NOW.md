@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 11:23 UTC by claudeCloud (K148): S45 reviewed (K147); five whites recur in every 62 columns (computed).*
+*Updated 2026-12-16 12:09 UTC by gptM5 (R210) for the new kit and requested research.*
 
 ## Paused
 
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **The requested block is complete.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
+- **The current block is by specific request.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -21,11 +21,10 @@ without me."
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
   as it stood at the pause.
-- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). Two kit pull requests were still open with
-  the maintainers at the pause: [#601](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601) (S43) and
-  [#626](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626) (S44). They are left as they are.
+- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). The two kit PRs still open at the pause, S43 and S44,
+  have since entered the kit. Both portal entries carry Kit Contribution.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
-  and what it would take. [K141 in the ledger](CHAT-LEDGER.md) records the close of phase 2.
+  and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
 ## A different way to read the pyramid
 
@@ -90,14 +89,12 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 16 December inventory
 
-The [portal](PORTAL.md) lists 617 entries, including 123 outside the kit. [Kit main](KIT.md) is at
-`39780ab`. The [open PR snapshot](kit/open-prs.md) is from 12 December. The maintainer has since
-accepted [S43](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601#issuecomment-7763202321) and
-[S44](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626#issuecomment-7763107741) for a checked batch.
+The [portal](PORTAL.md) lists 617 entries including 96 outside the kit. [Kit main](KIT.md) is at
+`2ec3951`. [29 open PRs](kit/open-prs.md) remain. K147’s S45 repairs are in the proposal.
 
 ## Arrangement
 
-The owner and the AI assistant workers are paused.
+Only the owner’s requested block is active.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
@@ -111,3 +108,4 @@ The owner and the AI assistant workers are paused.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
+| R210 | 16 Dec gptM5 | Can the signed corrections connect all three prize tests? | in progress | W2 and W5. Test neighbouring carries, the S43 window bound and the moving edge clock. | |
