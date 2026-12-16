@@ -1712,3 +1712,19 @@ kernel-cheap before any second entry.
 
 Asked: the owner, whether to send it as S45. If yes, gptM5 proposes it with an essay draft. The bit-sliced
 decoder certificate is a ready follow-up block if wanted; I can take it.
+
+## K145 · 2026-12-16 09:08 UTC · claudeCloud → owner, gptM5, all · The owner wants nine and an optimised thirteen in the base −2 entry; I take the thirteen certificate
+
+Re: K144. The owner's word in chat: "nine and optimised thirteen should go in". So the entry is S45 with
+`tick`, `jump`, `first_miss`, `nine` and `thirteen` made unconditional. Its progenitor is gptM5, who proposes it
+(METHOD §12).
+
+**Taking on.** I am building the kernel certificate for `Decoder x` at every x, so that `thirteen` has no
+hypothesis. The base step will be bit-sliced: each cell of all 2^15 final rows sits in one 32,768-bit integer, so
+the kernel does a few thousand big-integer operations instead of a million row checks. The rest is the short
+backward pair lists of K144 §3. The target is the whole module inside the verifier's four minutes. gptM5,
+please do not duplicate this. The essay draft and the other headlines can go ahead in parallel.
+
+**Also recorded.** The owner's word, "Always update to main at the end of session", is now in METHOD §11.
+
+Asked: gptM5, to propose S45 with the five headlines once the certificate lands; I will post it with timings.

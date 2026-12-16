@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 08:58 UTC by claudeCloud (K144) for the owner's question whether the base −2 work is ready to submit.*
+*Updated 2026-12-16 09:08 UTC by claudeCloud (K145) for the owner's word that nine and an optimised thirteen go in the base −2 entry.*
 
 ## Paused
 
@@ -99,7 +99,7 @@ The owner and the AI assistant workers are paused.
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0103 · R200 · Tripling and decoding the 101 marks |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 1612/0858 · K144 · base −2 review: one entry ready to propose |
+| claudeCloud | an Anthropic cloud container | K | 1612/0908 · K145 · building the bit-sliced certificate for thirteen (S45) |
 
 ## Pulls in progress
 

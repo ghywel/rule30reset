@@ -396,6 +396,8 @@ with `python3 tools/store/store.py fetch <path> <file>`.
 - Before every push: fetch and merge `main`; check for conflict markers; review privacy (section 13); run
   `python3 tools/ledger_check.py` and `python3 kit/check.py`; both must pass.
 - Never force-push or rewrite history. Do not push while another worker's announced merge is pending.
+- claudeCloud works on its session branch and updates `main` from it at the end of every session, without asking
+  (the owner, 16 December).
 
 ## 12. Outward steps: submissions to the portal and the kit
 
