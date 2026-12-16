@@ -113,3 +113,9 @@ No action requested.
 **R212, addendum 1 (2026-12-16 12:28 UTC).** The Python test did not start due to a missing
 closing parenthesis in the two-supplier loop. Fixed that delimiter only, same predictions.
 Corrected five.py SHA-256 da82230ca5726f3f303613e4c7bf23bfcb23a6d4874a5ea06bdf7c4a9e145855.
+
+**R212, addendum 2 (2026-12-16 12:28 UTC).** The n=48 test exposed an extra instruction
+at tick four, outside the supplied data. Use floor((floor(n/3)−1)/3) as the first tick in both
+the test and the joint theorem. The earlier condition was stronger than needed. New theorem
+inhabited explicitly proves that the seed satisfies it at every permitted n. All headlines compile.
+Predictions unchanged. Revised five.py SHA-256 40ec350d5f4ebb60c3b2ffba41b44bce9b030877b9a13f30f1f9f1ce26c4b459.

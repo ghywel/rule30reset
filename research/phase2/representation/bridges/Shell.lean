@@ -146,7 +146,7 @@ theorem transfer (h : Reads r x) {n p : Nat} (hn : start ≤ n) (py : Pass r y n
 /-- The east instruction consults the preceding candidate centre.
 Allow enough history to synchronize the centre before the eastern test starts. -/
 def Joint (q : Nat → Int) (x y : Trace) (n : Nat) : Prop :=
-  (∀ t, n/9-1 ≤ t → t < 3*n → x t = run (mid (q t)) (x (t-1))) ∧
+  (∀ t, (n/3-1)/3 ≤ t → t < 3*n → x t = run (mid (q t)) (x (t-1))) ∧
   Pass (near q x) y n
 
 theorem joint_sync (ok : FiveFits q) {n : Nat} (hn : 3*start+3 ≤ n)
@@ -355,3 +355,11 @@ theorem white_split (ok : FiveFits q) {n p : Nat} (hn : 48 ≤ n) (hp : 0 < p)
 
 #print axioms label_bound
 #print axioms white_split
+
+/-- The tests always admit the seed. The first joint instruction is at least tick five. -/
+theorem inhabited (ok : FiveFits q) {n : Nat} (hn : 48 ≤ n) :
+    Joint q center (fun t => cell t 1) n := by
+  obtain ⟨c,e⟩ := tracks ok
+  exact ⟨fun t l _ => c.step t (by omega),actual e n (by omega)⟩
+
+#print axioms inhabited

@@ -36,7 +36,7 @@ def shell(n, labels, c_in=0, e_in=0):
     assert 48 <= n and len(labels) >= 3*n
     c, e = c_in, e_in
     ans = []
-    for t in range(n//9-1, 3*n):
+    for t in range((n//3-1)//3, 3*n):
         op = labels[t]
         if t >= n//3:
             e = step(op[1+c], e)
