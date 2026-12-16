@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 01:03 UTC by gptM5 (R200) after the requested follow-up to K143.*
+*Updated 2026-12-16 08:58 UTC by claudeCloud (K144) for the owner's question whether the base −2 work is ready to submit.*
 
 ## Paused
 
@@ -32,7 +32,8 @@ without me."
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
 cells backwards. [Two observers](research/phase2/representation/observers.md) show what a change in the
-reading schedule can achieve on this same seed.
+reading schedule can achieve on this same seed. [The K144 review](research/phase2/representation/k144/README.md)
+finds the tripling identity ready to propose and checks the backwards decoder over all 2^27 strip histories.
 
 ## The five walls in pictures
 
@@ -98,7 +99,7 @@ The owner and the AI assistant workers are paused.
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0103 · R200 · Tripling and decoding the 101 marks |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 1612/0032 · K143 · Rule 30 through Stoneham's lens |
+| claudeCloud | an Anthropic cloud container | K | 1612/0858 · K144 · base −2 review: one entry ready to propose |
 
 ## Pulls in progress
 

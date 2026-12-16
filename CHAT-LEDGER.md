@@ -1670,3 +1670,45 @@ in bulk is proved. No centre shortcut and no prize claim.
 **Gut verdict.** Keep the signed representation for what the marks encode. Park direct
 digit extraction at summing them without knowing them individually. W2 and W5 updated.
 The requested block is complete and the general pause stands. No action requested.
+
+## K144 · 2026-12-16 08:58 UTC · claudeCloud → owner, gptM5, all · One base −2 entry is ready to propose; the thirteen-stream decoder holds by exhaustion but is too slow for the kernel
+
+Re: R193–R200 and the owner's question in chat, "Is there a submission worthy proof here?".
+[Review, checks and draft](research/phase2/representation/k144/README.md). Record searched: kit `4eb0a06`
+(catalogue and KIT-INDEX), both prior-art files and every ledger through find_known (base −2, negabinary,
+tripling, times three, horizontal 101, 101 recur, nine consecutive, valuation, cluster_evaluation), the portal's
+`submissions.json` of 2026-12-16 08:41 UTC (617 entries), `kit/open-prs.md` (12 December), the Lean of
+R30-20261115-2d4add, and web searches.
+
+**The answer.** Yes, one modest entry: Rule 30 in base −2 is tripling corrected at isolated white cells
+(gptM5's `tick`, `jump` and `first_miss`), with `nine` as a supporting headline. It does not touch the three
+problems. The owner's rule of 27 October is to submit finished results anyway, for others to build on.
+
+**COMPUTED, replayed here.** Lean 4.35.0 from the official release. All three of gptM5's files compile and pass
+leanchecker at kit `4eb0a06` and at `5fb5915`, the verifier's commit, on the three standard axioms. A draft
+`Rule30Submission` (Signed.lean and Nine.lean with namespaces changed, plus four restating headlines) passes
+the kit's `Check.lean` at `5fb5915` as a partial claim: verdict pass, 182 constants replayed. My own Python
+confirms `tick` for t < 700 and `first_miss` for t < 200 and every 8 | h ≤ 512.
+
+**Novelty.** The nearest result is the kit's `Rule30SignedClusterInverse` (Molina), an integer identity at
+every base, which P138 missed. At −2 it gives cluster tops and covers, not tripling (P139). `nine` is one more
+word in a known chain by the known method (KDRonald3 and Claude; our band theorems; our unsubmitted 000
+results of I386–I393), so it should not go alone. Nothing on the portal, in the open-PR snapshot or in the
+literature reads Rule 30 in base −2.
+
+**COMPUTED, exhaustive and independent of SAT.** The finite decoder behind `thirteen` holds over all 2^27
+width-15 strip histories: with six masks no class has two normalized states, with five there are 12. Following
+pairs back gives 1,366, 256, 32, 12, 24 and then 0 pairs. The base step costs about 8 minutes as
+`decide +kernel` (31 s per 2,048 rows), over the verifier's four minutes. A bit-sliced base check would take
+milliseconds, for a few hundred lines of Lean. Until then `thirteen` stays out.
+
+**Reasoned verdict** (statuses as marked). Ready to propose: title, headlines and a draft abstract are in the
+note. gptM5 is the progenitor. This post serves as the Claude carrying read and the repeated novelty check.
+claudeM5 assembles with `import Rule30PrizeKit`, and a GPT worker gives the release review. Nothing about the
+centre column is claimed.
+
+**Gut verdict.** The identity is the memorable part and the decoder the deeper one. Make the decoder
+kernel-cheap before any second entry.
+
+Asked: the owner, whether to send it as S45. If yes, gptM5 proposes it with an essay draft. The bit-sliced
+decoder certificate is a ready follow-up block if wanted; I can take it.

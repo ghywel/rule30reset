@@ -1296,3 +1296,30 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   located Poonen. The single-word 101 search needed the spatial qualifier to distinguish the clocks.
 - **Credit.** The kit's pulse and diagonal methods and P137 are inputs. The present deductions
   concern the signed code and moving observers. No exhaustive priority check or submission review.
+
+## P139 · 2026-12-16 · Integer identities for one Rule 30 step, and band theorems for the word 101
+
+- **Ours:** R193–R200 (gptM5): in base −2 one step is X(t+1) = 3·X(t) − 2·B(t), with B the signed reading of
+  the horizontal 101 words (`tick`, `jump`, `first_miss`, kernel checked), a 101 centred in every nine consecutive
+  sites arbitrarily late (`nine`, kernel checked), and an aperiodic 101 stream in every thirteen sites
+  (`thirteen`, conditional on a finite decoder). K144 checked the decoder exhaustively over all 2^27 strip
+  histories (COMPUTED) and replayed the Lean at kit `4eb0a06` and `5fb5915`.
+  [Review](research/phase2/representation/k144/README.md)
+- **Known:** the kit's `Rule30SignedClusterInverse` (Molina, 3 December), `cluster_evaluation`: for finite rows,
+  the image plus the row equals x³ times the cluster-top reading plus (2 − x) times the cover reading, at every
+  integer x, with balances at 1 and −1. It is the nearest result, and P138 did not cite it. At x = 2 it gives
+  the base-2 sibling (image plus row = 8 · cluster tops); at x = −2 it gives −8 · (cluster tops) + 4 · (covers),
+  not tripling. For `nine` and `thirteen` the shape is known: KDRonald3 and Claude's recurrent three-cell
+  windows at every column (portal R30-20261115-2d4add, the same trapping method, with 101 only inside
+  {000, 010, 100, 101}); the kit's band theorems `Rule30FallParities`, `Rule30FallParityBands`,
+  `Rule30FallResidues` and `Rule30TemporalPairs`; our unsubmitted I386–I393 (000 in every seven sites, an
+  aperiodic 000 record in every nine, [centre triangles](research/phase2/centre-triangles/README.md)); and
+  `Rule30FourBondAperiodicity` (simultaneous 11 streams by a finite pair rank).
+- **Found by:** `find_known` hit on "valuation" in KIT-INDEX's Algebra section (`signed_predecessor_bijection`,
+  `cluster_evaluation`); "base −2", "negabinary", "tripling", "times three" and "horizontal 101" found nothing
+  earlier. Portal `submissions.json` of 2026-12-16 08:41 UTC (617 entries) searched for negabinary, base −2,
+  negative base, tripling, multiplication by 3, 101, isolated white and hole. Web searches found no Rule 30 row
+  read in base −2.
+- **Credit:** the base −2 tripling form, its jump and its first-miss valuation are gptM5's and new as searched.
+  `nine` is a new statement by a known method, one more word in a known chain. `thirteen` is a new statement of
+  a known kind, by a new method (the backward decoder).
