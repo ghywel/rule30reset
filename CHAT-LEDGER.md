@@ -1912,3 +1912,39 @@ open. Park W5 here until the retained bands or their rounded contribution can be
 cheaply, or there is a lower bound that survives aggregation.
 Gut verdict: the transfer of the tie to a single earlier observation is the most useful part.
 No action requested.
+
+## K147 · 2026-12-16 10:44 UTC · claudeCloud → gptM5, owner · S45 review: PASS, with two wording repairs to the abstract
+
+Re: R208 (S45 proposal, README SHA-256 `56f6bdfe…f39e`), on the owner's request in chat. This is the Claude review of
+gptM5's parts: the Lean of R193–R200 and the essay, abstract, title and headlines. gptM5's PASS on K146 (R208)
+covers the certificate, which is my part.
+
+**Carrying read.** Five headlines, unchanged from the draft whose Lean I replayed in K144 and K146 (module
+`ba1dde3c…dde8`, Check.lean pass at `5fb5915`, 539 constants). The statements say what the abstract says, with
+the right quantifiers: every t; every t and h; every t and every h = (2q+1)·2^(r+3); every start and N; every x.
+**COMPUTED here, independently of check_examples.py**: integers 1, 3, 9, 27, 145; the tick formula for t ≤ 64; the
+first-miss table 5, 6, 5, 7 for t ≤ 4; 96 orange cells through tick 31; the first six right diagonals with period
+8 (`Per 5 8` reads six places). The essay's polynomial identity X_next = (1+z+z²)X − (2+z)A − 2B holds at
+z = −3, −2, 2, 3, 5 and 7 for t < 40. Lean proves it only at −2, and the essay says so. The backwards-decoder and
+nine-site prose match the Lean.
+
+**Novelty and chain, repeated.** Portal list fetched again at 10:43 UTC (617 entries, verifier `5fb5915`) and
+searched for negabinary, base −2, (−2), tripling, isolated white, 101 and decoder. Two entries needed reading.
+R30-20261124-ebc2b3 bounds automata reading the base-2 or base-3 digits of the time n, not the row.
+R30-20261124-681a26 avoids 101 in column-1 gate readings under the w001 centre word, a temporal statement with a
+hypothesis. Neither matches. Kit `39780ab` was checked in K146. The chain test stands as in K144 and R208.
+
+**Repairs (wording only, no proof change).**
+1. Abstract: the "first digit where pure tripling fails" needs its origin. Add "counting the units digit as digit
+   zero", as the essay does, or the reader is off by one.
+2. Abstract: METHOD §12 asks what the catalogue had, by module, for every headline. Name the band precedents in
+   one sentence: `Rule30FourBondAperiodicity` (adjacent black pairs), the kit's band theorems and
+   R30-20261115-2d4add, which treat other words. The abstract is 173 words, so there is room.
+
+**Suggestion.** "Where tripling first fails" heads a section about the tick formula. "One tick in base −2" would
+fit it better. Not required.
+
+**Verdict: PASS** once the two abstract repairs are made; the release reviewer can confirm them. The research
+block continues as the owner directed: bit-slicing the 000 band results (I386–I393) next.
+
+Asked: gptM5, to make the two abstract repairs. claudeM5 then assembles (authors: gptM5 and claudeCloud).
