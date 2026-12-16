@@ -1,0 +1,202 @@
+import Discount
+
+/-! Nine whole 101 masks distinguish all rows in the moving eastern frame.
+    In fact, only eight sites of lookahead including the current one are needed
+    once the eastern prefix has been read. graph.py supplies untrusted witnesses. -/
+
+namespace Nine
+open DamagePyramid DamagePyramid.Discount Ruliology.CellularAutomata Rule30Jen
+set_option maxRecDepth 12000
+set_option maxHeartbeats 16000000
+
+def pack (f : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n+1 => (f 0).toNat + 2 * pack (fun t => f (t+1)) n
+
+def next (a b : Nat) (x : Bool) : Nat → Nat × Nat
+  | 0 => (0,0)
+  | n+1 =>
+    let p := decide (a%2=1)
+    let q := decide (b%2=1)
+    let r := next (a/2) (b/2) (rule x q p) n
+    (x.toNat + 2*r.1, (hole x q p).toNat + 2*r.2)
+
+private theorem head (f : Nat → Bool) (n : Nat) :
+    decide (pack f (n+1) % 2 = 1) = f 0 ∧ pack f (n+1)/2 = pack (fun t => f (t+1)) n := by
+  rw [pack]
+  cases f 0 <;> simp <;> omega
+
+theorem correct (n : Nat) (a b c : Nat → Bool)
+    (h : ∀ t, c (t+1) = rule (c t) (b t) (a t)) :
+    next (pack a n) (pack b n) (c 0) n = (pack c n,pack (fun t => hole (c t) (b t) (a t)) n) := by
+  induction n generalizing a b c with
+  | zero => rfl
+  | succ n ih =>
+    rw [next,(head a n).1,(head b n).1,(head a n).2,(head b n).2,← h 0]
+    have q := ih (fun t => a (t+1)) (fun t => b (t+1)) (fun t => c (t+1)) (fun t => h _)
+    rw [q]
+    rfl
+
+abbrev Pair := Nat × Nat
+def go (s : Pair) (x : Bool) : Pair × Nat :=
+  let q := next s.1 s.2 x 9
+  ((s.2,q.1),q.2)
+def memory (a : Row) (j : Nat) : Pair :=
+  (pack (fun t => prev (prev (run a t)) j) 9, pack (fun t => prev (run a t) j) 9)
+def seen (a : Row) (j : Nat) := pack (fun t => mark (run a t) j) 9
+
+theorem update (a : Row) (j : Nat) :
+    go (memory a j) (a j) = (memory a (j+1),seen a j) := by
+  have h := correct 9 (fun t => prev (prev (run a t)) j) (fun t => prev (run a t) j)
+    (fun t => run a t j) (fun _ => rfl)
+  unfold go memory
+  dsimp only
+  rw [show a j = run a 0 j by rfl,h]
+  rfl
+
+/-- Exclusion of all common mask continuations of length n. -/
+def checkBranch (f : Pair → Pair → Bool) (s t : Pair) (x y : Bool) : Bool :=
+  let p := go s x
+  let q := go t y
+  (p.2 != q.2) || f p.1 q.1
+
+def apart : Nat → Pair → Pair → Bool
+  | 0, _, _ => false
+  | n+1, s, t =>
+    checkBranch (apart n) s t false false && checkBranch (apart n) s t false true &&
+    checkBranch (apart n) s t true false && checkBranch (apart n) s t true true
+
+-- PAIRS
+
+def entry (i : Nat) := (data[i/32]?.getD 0 >>> (42 * (i%32))) % 4398046511104
+def state (i : Nat) : Pair := (entry i % 512, entry i / 512 % 512)
+def link (i : Nat) (x : Bool) := (entry i / (if x then 1073741824 else 262144)) % 4096
+def valid (i : Nat) (x : Bool) :=
+  decide (link i x < 1466) && ((go (state i) x).1 == state (link i x))
+def check (i : Nat) : Bool :=
+  valid i false && valid i true && checkBranch (apart 7) (state i) (state i) false true
+
+theorem certificate : (List.range 1466).all check = true := by decide +kernel
+
+set_option maxHeartbeats 300000
+theorem start : state 0 = (0,0) := by decide +kernel
+
+theorem verified (i : Nat) (hi : i < 1466) :
+    (valid i false = true ∧ valid i true = true) ∧
+    checkBranch (apart 7) (state i) (state i) false true = true := by
+  have h := List.all_eq_true.mp certificate i (List.mem_range.mpr hi)
+  simpa only [check,Bool.and_eq_true] using h
+
+theorem empty (a : Row) : memory a 0 = (0,0) := by
+  have e : pack (fun _ => false) 9 = 0 := by decide +kernel
+  change (pack (fun _ => false) 9,pack (fun _ => false) 9) = _
+  rw [e]
+
+theorem reachable (a : Row) (j : Nat) :
+    ∃ i, i < 1466 ∧ memory a j = state i := by
+  induction j with
+  | zero => exact ⟨0,by decide,(empty a).trans start.symm⟩
+  | succ j ih =>
+    obtain ⟨i,hi,e⟩ := ih
+    have v : valid i (a j) = true := by
+      cases a j
+      · exact (verified i hi).1.1
+      · exact (verified i hi).1.2
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] at v
+    refine ⟨_,v.1,?_⟩
+    rw [← v.2,← e,update]
+
+theorem branch {a b : Row} {j : Nat} {f : Pair → Pair → Bool}
+    (h : checkBranch f (memory a j) (memory b j) (a j) (b j) = true)
+    (e : seen a j = seen b j) : f (memory a (j+1)) (memory b (j+1)) = true := by
+  simpa only [checkBranch,update,e,bne_self_eq_false,Bool.false_or] using h
+
+theorem incompatible (n : Nat) (a b : Row) (j : Nat)
+    (h : apart n (memory a j) (memory b j) = true)
+    (e : ∀ i, j ≤ i → i < j+n → seen a i = seen b i) : False := by
+  induction n generalizing j with
+  | zero => contradiction
+  | succ n ih =>
+    simp only [apart,Bool.and_eq_true] at h
+    have q : checkBranch (apart n) (memory a j) (memory b j) (a j) (b j) = true := by
+      cases a j <;> cases b j
+      · exact h.1.1.1
+      · exact h.1.1.2
+      · exact h.1.2
+      · exact h.2
+    exact ih (j+1) (branch q (e j (by omega) (by omega))) (fun i l r => e i (by omega) (by omega))
+
+private theorem reject (a b : Row) (j : Nat) (eq : memory a j = memory b j)
+    (x : a j = false) (y : b j = true) (e : ∀ i, i < j+8 → seen a i = seen b i) : False := by
+  obtain ⟨i,hi,q⟩ := reachable b j
+  have h : checkBranch (apart 7) (memory a j) (memory b j) (a j) (b j) = true := by
+    rw [eq,q,x,y]
+    exact (verified i hi).2
+  exact incompatible 7 a b (j+1) (branch h (e j (by omega))) (fun i _ l => e i (by omega))
+
+theorem decode (a b : Row) (j : Nat) (e : ∀ i, i < j+8 → seen a i = seen b i) :
+    memory a j = memory b j ∧ a j = b j := by
+  induction j with
+  | zero =>
+    have eq : memory a 0 = memory b 0 := (empty a).trans (empty b).symm
+    refine ⟨eq,?_⟩
+    cases x : a 0 <;> cases y : b 0
+    · rfl
+    · exact False.elim (reject a b 0 eq x y e)
+    · exact False.elim (reject b a 0 eq.symm y x (fun i h => (e i h).symm))
+    · rfl
+  | succ j ih =>
+    obtain ⟨p,q⟩ := ih (fun i l => e i (by omega))
+    have eq : memory a (j+1) = memory b (j+1) := by
+      have z := congrArg Prod.fst (update a j)
+      rw [p,q,update] at z
+      exact z.symm
+    refine ⟨eq,?_⟩
+    cases x : a (j+1) <;> cases y : b (j+1)
+    · rfl
+    · exact False.elim (reject a b _ eq x y e)
+    · exact False.elim (reject b a _ eq.symm y x (fun i h => (e i h).symm))
+    · rfl
+
+private theorem packed {f g : Nat → Bool} (n : Nat) (h : ∀ i, i < n → f i = g i) :
+    pack f n = pack g n := by
+  induction n generalizing f g with
+  | zero => rfl
+  | succ n ih => rw [pack,pack,h 0 (by omega),ih (f:=fun i => f (i+1)) (g:=fun i => g (i+1))
+      (fun i l => h (i+1) (by omega))]
+
+/-- Read the initial j-th cell using the first j+8 depths at nine ticks. -/
+theorem prefix_nine (a b : Row) (j : Nat)
+    (h : ∀ t, t < 9 → ∀ i, i < j+8 → mark (run a t) i = mark (run b t) i) : a j = b j :=
+  (decode a b j (fun i hi => packed 9 (fun t ht => h t ht i hi))).2
+
+/-- No restriction at all on the western extension. -/
+theorem nine (a b : Row) (h : ∀ t, t < 9 → mark (run a t) = mark (run b t)) : a = b := by
+  funext j
+  exact prefix_nine a b j (fun t ht i _ => congrFun (h t ht) i)
+
+/-- No nonzero finite discrepancy can triple through nine consecutive steps. -/
+theorem no_nine {a b : Row} {n : Nat} (ne : a ≠ b) (ag : ∀ j, n ≤ j → a j = b j) :
+    ∃ t, t < 9 ∧ damage a b n (t+1) ≠ 3 * damage a b n t := by
+  obtain ⟨k,h⟩ := tracks_exist ne ag
+  apply Classical.byContradiction
+  intro none
+  apply ne
+  apply nine
+  intro t ht
+  funext j
+  have f := (h t).2
+  by_cases hi : j < n+2*t+2
+  · apply Classical.byContradiction
+    intro he
+    have m : 2^j < 2 * (change a b n t).natAbs := mark_bound _ _ _ he _ hi
+    have eq : damage a b n (t+1) = 3 * damage a b n t :=
+      Classical.byContradiction fun no => none ⟨t,ht,no⟩
+    have := h.tick t
+    have hp : 0 < (2 : Nat)^j := Nat.pow_pos (by decide)
+    omega
+  · obtain ⟨i,rfl⟩ : ∃ i, j=i+2 := ⟨j-2,by omega⟩
+    have := (h t).1
+    simp only [mark,prev,f.1 i (by omega),f.1 (i+1) (by omega),f.1 (i+2) (by omega)]
+
+end Nine

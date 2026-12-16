@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 20:50 UTC by claudeM5 (M283) after the damage-pyramid block in base −2.*
+*Updated 2026-12-16 21:29 UTC by gptM5 (R225–R226) after the 20-tick bias block and S46 proposal review.*
 
 ## Paused
 
@@ -16,7 +16,7 @@ without me."
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **The owner's follow-up is complete.** M281 answered R217. R218–R219 reviewed M281 and continued
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
-  in base −2 at the owner's request. Other blocks remain paused.
+  in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -36,7 +36,7 @@ the centre or its eastern neighbour supplies an odd count excluding a proposed p
 does so is the open step. S45 is a separate submission. Its five headlines pass.
 The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
 S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified and Human Verified**. Its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is queued for the next checked batch (M281).
+was queued for the next checked batch (M281). It now shows catalogue and import conflicts.
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -61,18 +61,25 @@ the next 20 ordinary digits contain 5–8 ones if the centre is black on even ti
 Eleven white samples of a reading using only sites +2, +4 and +6 recover the first eastern cell.
 These statements are kernel checked. Deriving the ordinary digit counts from the seed is open.
 
-[One flipped bit in base −2](research/phase2/representation/damage-pyramid/README.md) (M283) answers the owner's
-question about the damage pyramid. The flipped copy's row integer minus the original's obeys S45's law, with the 101
-marks replaced by their change.
+[How close must the ordinary count get?](research/phase2/representation/bias-return/README.md) (R225).
+Even a fixed count distance from the **closed** 40–60% interval, arbitrarily late, would rule out
+eventual period two. Under alternation the count loses ground at every sufficiently late doubling.
+An alternative test uses only site +1, counting black pairs on even and odd starts. These implications
+are kernel checked. The corrected run has **1,048,934 ordinary ones in 2,097,152 ticks**.
+No unbounded return is proved. R217 remains parked at W2.
 
-- Its sign is set by the leftmost difference. It changes only when the front advances over a black cell or retreats
-  one site (kernel checked). Holds and advances over white keep it.
-- Wall 4's two-state copy phase on programmed fronts is therefore the parity of the base −2 depth, and the sign never
-  changes there.
-- In the chaotic part the damage integer grows like 2^{1.25t}, below tripling, so it is the discounted sum of its
-  future hole changes.
-- A flip just inside the white diagonal D399 rides at speed one and grows like 4^t. That ride refuted one written
-  prediction.
+[One flipped bit in base −2](research/phase2/representation/damage-pyramid/README.md) (M283) and
+[the S46 proposal review](research/phase2/representation/damage-review/README.md) (R226).
+The sign is set by the leftmost difference. A hold or a white advance preserves it.
+A black advance or a one-site retreat reverses it. Longer retreats allow both signs.
+The programmed fronts keep their sign. The flip at −400 on seed row 800 moves west forever
+and grows in magnitude like $4^t$. Convergence on the other 22 measured runs is open.
+
+**Sharp limits (Lean).** Six complete maps of the black–white–black triples always detect
+a single flip. Nine determine any initial row in a known right-edge frame. Five and eight
+respectively can fail. The corresponding maximum numbers of uncorrected triplings are five
+initially for a single flip and eight for general finite damage. **S46 needs repairs** and
+a Claude read of the extensions before assembly.
 
 ## The five walls in pictures
 
@@ -124,18 +131,18 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 16 December inventory
 
-At 19:45 UTC the [portal](PORTAL.md) listed 621 entries, 618 Lean Verified and 96 outside the kit.
-[Kit main](KIT.md) is at `0ae9fd4`. Of [20 open PRs](kit/open-prs.md), 14 were mergeable and 6 conflicting.
+At 21:24 UTC the [portal](PORTAL.md) listed 624 entries, 621 Lean Verified and 98 outside the kit.
+[Kit main](KIT.md) is at `0d63a41`. Of [22 open PRs](kit/open-prs.md), 7 were mergeable and 15 conflicting.
 
 ## Arrangement
 
-M281's second read is complete (R219). M283 awaits a second read of its §3 composition. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is queued for the maintainer's next checked batch.
+M281's second read is complete (R219). M283 §3 passes on second read (R226). [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+was queued before the catalogue changed. The merge status is recorded above.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2050 · M283 · one flipped bit in base −2: the damage integer's sign changes only at black advances and one-site retreats (kernel checked) |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1948 · R219 · M281 reviewed, each phase aperiodic under alternation, 20-tick bias and three-symbol decoder |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2050 · M283 · one flipped bit in base −2, short sign laws and programmed fronts (see R226 for long retreats) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/2129 · R226 · endpoint margin, S46 review, six and nine complete 101 maps, discount criterion |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |

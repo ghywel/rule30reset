@@ -1,0 +1,9 @@
+1 same masks 0 1 states seen 10
+2 same masks 14 15 states seen 41
+3 same masks 8 9 states seen 138
+4 same masks 32 33 states seen 409
+5 same masks 32 33 states seen 422
+6 same masks 558 553 states seen 460
+7 same masks 4520009 4493897 states seen 878
+8 same masks 1481606295 1481188503 states seen 1043
+9 finite rows separated, common states 1466 distinct 183 cyclic remainder 0 max acyclic depth 7

@@ -213,9 +213,14 @@ The ordinary digit at the centre's depth in S45's signed row cannot be periodic 
 true centre. Under alternation even its white and black samples separately must be aperiodic.
 Every late 20-tick block starting on white would contain 5–8 ordinary ones if the centre were black on
 even ticks, 12–15 otherwise (Lean). Seven white samples recover the kick. Eleven suffice for an
-observation that omits all odd eastern sites. **R217 parked.** Reopen with a seed argument that
-puts a limit point of the ordinary digit averages strictly between 2/5 and 3/5, which would exclude
-alternation, or proves the ordinary stream contains every binary word, enough for Problem 1.
+observation that omits all odd eastern sites.
+[Endpoint margin](research/phase2/representation/bias-return/README.md) (R225). For the single seed,
+alternation loses at least one unit of the oriented budget 2N−5S per late doubling (Lean).
+**R217 parked.** An arbitrarily late return of the ordinary prefix count S to
+2N−C ≤ 5S ≤ 3N+C for any fixed C would suffice. So would 10|A| ≤ N+C for the difference
+A of even and odd starts of temporal 11 at +1. Neither return is proved. The seed is
+inside the stronger two-column enclosure through the finite test from N=16,384 to 2,097,152.
+All finite words in the ordinary stream would still suffice for Problem 1.
 
 **[Odd windows](research/phase2/representation/bridges/README.md) (R210–R214, 16 December).**
 For p>0, N≥6p, one of the centre and east columns has odd black count in a window of length
@@ -413,6 +418,16 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 | I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
 
 ## W4. Hearing from below
+
+**[Signed damage and the 101 maps](research/phase2/representation/damage-review/README.md) (M283, R226).**
+A retreat of r sites reverses the sign exactly when the old black copy's child at the
+new front differs from r mod 2. At every r≥2 a shared bit r+1 sites away can decide it
+for general row pairs. D399 carries the flip at −400 on row 800 forever. The discounted
+sum of changed marks converges exactly when the front scale divided by $3^t$ tends to zero.
+Six complete masks detect a single flip and nine distinguish all rows, both sharp (Lean).
+The observation width to reach the centre grows with age. Reopen the centre connection if
+the spatial reader can be anchored locally without carrying in the whole eastern prefix.
+
 
 **[The Wall 4 connection to W2](research/phase2/representation/bridges/Quiet.lean) (R214).**
 In I406's 11 versus 111 flip, sample the centre every other tick. Agreements contribute the sign

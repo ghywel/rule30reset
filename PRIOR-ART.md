@@ -1468,3 +1468,46 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit.** The motion trichotomy, the white diagonals and S45's identity are used directly. New here: the sign
   of the signed damage and its one-tick law, the identification of the frontier's copy phase with the depth parity,
   and the growth comparison with tripling.
+
+## P145 · 2026-12-16 · The endpoint of the ordinary-reading test
+
+- **Ours (R220, R223, R225).** [How close must the ordinary count get?](research/phase2/representation/bias-return/README.md)
+  A logarithmically growing loss in the oriented ordinary-digit budget under eventual alternation.
+  Includes a signed count of temporal 11 at +1, two-column bounds and the effect of free western bits.
+- **Known.** M281 and R219 give the borrow and pair laws. The alternating arrivals and uniform
+  entry results give the five-sample constraint. Lowry's `Rule30LateObservation.all_phases`
+  bounds a repeated rotation of 10000 on white centre ticks. `Rule30DensityMargin` uses
+  growing losses at **other** count corners. `Rule30TemporalPairs` tests the parity of
+  different temporal pairs. `Rule30PeriodTwo.normalize` handles the constant case as well.
+  `Rule30LightCone.evol_flip_leftmost` and `Rule30Realization.seed_perturbation` concern the
+  actual cell. `Rule30SourceDensityCorners` supplies the seven-site field in §5.
+- **Found by.** R220's record, then find_known on even black runs, even-length black,
+  signed count, odd run, 11 pairs, both parities, RunStarts and Rule30TemporalPairs. Kit
+  hypotheses checked at 0d63a41. Portal and PR review through #697, and literature checks
+  on Rule 30, negabinary and bias.
+- **Credit.** Lowry supplies the seed-specific obstruction to exact saturation. Turning it
+  into a full-prefix margin, the two count tests and their application to the ordinary
+  observation are this block's work. The unbounded return is open.
+
+## P146 · 2026-12-16 · Signed fronts, discounted marks and whole-map decoding
+
+- **Ours (R221–R226).** [S46 review and extension](research/phase2/representation/damage-review/README.md).
+  Correction to P144's summary. The four short multipliers are right. Longer retreats
+  can reverse sign too. The later read gives a formula for every distance, a family
+  attaining both signs, the ride bound, the convergence test and sharp whole-mask counts.
+- **Known.** [Wolfram 1986 §5](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf#page=14)
+  treats propagation of differences. `Rule30RootedFront.mis_left_front` (R30-20261112-ba869b)
+  and `Rule30ErrorEdge` (R30-20261105-0c74ef, R30-20261112-bf2edf, earlier
+  R30-20261105-7fe916) treat motion and healing. `Rule30EdgeLocation` already uses
+  the packed 501→509 return. See also P144 and `Rule30SeedLeftSide`. S45 (#680) gives
+  the tripling formula, recurrence within nine spatial sites and a decoder with a terminal
+  state. [R193–R200](research/phase2/representation/limits.md) used a full cycle of masks.
+  `Rule30SignedClusterInverse` concerns evaluation, `Rule30FlipReachEntropy` concerns reach.
+- **Found by.** Records R220–R224. Kit 0d63a41, portal list through 21:24 UTC (624),
+  22 open PRs including comments and diffs through #697. Literature search for Rule 30,
+  101 reconstruction, signed damage, tripling, leftmost error, negabinary.
+- **Credit and chain test.** Use M283's sign law with the explicit long-retreat
+  qualification. The signed-distance rule covers every retreat length. The decoder
+  distinguishes arbitrary rows at all widths in nine ticks and a single change in six,
+  with sharp lower witnesses. These differ from the spatial band results. The quantitative
+  estimate covers every finite discrepancy. No matching result or parameter chain found.
