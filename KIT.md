@@ -1,14 +1,14 @@
-<!-- kit-commit: b679dcf 2026-12-16 -->
+<!-- kit-commit: 0ae9fd4 2026-12-16 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b679dcf` (main, 2026-12-16),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0ae9fd4` (main, 2026-12-16),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 761 modules under `lean/Ruliology/` (153 under `Rule30Certificates/`) and 116 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:13 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 778 modules under `lean/Ruliology/` (154 under `Rule30Certificates/`) and 117 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:45 UTC on 16 December the portal held 621 entries, 618 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -87,6 +87,7 @@ graph TD
   ROB["Problem3Robust"] --> ALLK["Infinite b-kernel for each b ≥ 2"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
+  GRS["Every reference driver for a legal gate future has arbitrarily deep synchronizing segments"] --> GCL["All finite inverse stacks for these futures close uniformly over initial registers"]
   CAP --> LINE["Every k on the line for rows with a leftmost black cell"]
   LI --> CAP["CAP: the worst-phase one-layer reset capacity K1 of the edge band is unbounded"] --> EVK["every-k inverse ticks at the wall, from age W(k) − 1 + 2^W(k)"]
 ```
@@ -128,6 +129,10 @@ graph TD
   successive gaps after a kick are one of nine pairs, and no right half kicks once in four for ever (`Rule30UniformEntry`,
   `Rule30AlternatingArrivals`). If the centre alternates, Lowry's net, shell and odd kicks are aperiodic on each phase.
   An alternating singleton tail has arbitrarily late returns in both white phases modulo four (`Rule30EventReturns`).
+
+For any fixed stack of inverse ticks, a synchronizing segment makes all four possible input states agree.
+If each reference driver has such segments arbitrarily deep, one common depth works for all competing initial
+registers (`Rule30InverseCascade`). The hypothesis remains open for arbitrary legal gate futures.
 
 For Q01, `Rule30CarryClustersAndDualTowerQ01` gives an even iterate by step r on odd x with
 v₂(9x²−1)=2r+1, r≥1, from a 3-sparse cluster identity.
@@ -244,6 +249,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   no additive ranking bounded below on late rows (`Rule30FreeMiddle`); no finite abstract ranking in the coupled frame
   (`Rule30PeriodTwoSideways`), nor inside the 3/5 gap clock: seeds that follow the period-5 gate 0 1^9 satisfy
   TwoCoreOK and the clock, and defeat every finite-abstraction ranking over ten-step blocks on both lift ladders at every W ≥ 16 (`Rule30GapBarrier`).
+  Comparing column 1 at t and t−4, a birth means agreement becomes disagreement. No integer potential of both
+  fixed-radius windows and t mod 4 can be nonincreasing and drop at each birth for all finite nonzero starts
+  whose centre is black exactly at odd ticks from t−4 through t+1 (`Rule30LocalBirthPotential`). A potential
+  specific to the singleton remains possible.
 - **No conserved quantity.** At every positive iterate, an integer density conserved on all closed walks is a constant plus a shift
   coboundary (`Rule30IterateConservation`). The one-step parity version is `Rule30ProductParity`; an autonomous local observable is
   constant (`Rule30LocalFactor`).
@@ -293,13 +302,19 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30DirectColumn`). For the inverse driven by 01^(P−1), universal first-bit forgetting holds exactly at P=3 and P≥5 (`Rule30FirstBitForgetting`).
 
 - **Period two.** For the singleton, alternation fixes falling parities through eight western depths, and forces depth 17 or every depth 9–16 to fall on both parities (`Rule30WesternPeriodTwo`). For finite white-wall rows, at most 23^m bands cover the outer 10m cells at age 10m+10 (`Rule30OuterCover`). A one-spike continuation beyond a seven-spaced cut c fails by c+43, sharply. Surviving that tick requires two black cells in the first 44 suffix sites (`Rule30SevenSpacedSpike`).
+- **Gate reconstruction.** Two admissible three-bit pasts sharing any infinite future give the same tail from
+  depth 20 (`Rule30GatePastThree`). For arbitrary n-bit pasts and a future black exactly at multiples of five,
+  the cutoff is 1+620n. For the repeating 3,5 gaps in any phase after a shared m-bit prefix it is 40+1300(m+n)
+  (`Rule30PeriodicGateTail`, `Rule30PeriodicThreeFive`).
 - **Period-three right halves.** For arbitrary starting phase, a half white beyond site D enters the least nonempty closed
   set of 14-cell windows by every gate tick from 3D+170 beside 001 or 3D+820 beside 011. Halves of any support enter the set or have a constant sampled gate (`Rule30PeriodThreeEntry`).
   Lowry characterizes both clocks by sampled white markers. Either cofinal spatial 101 at sites −3 to −1, or uniform third-tick hits at unbounded depths, excludes period three (`Rule30FlankingSources`, `Rule30ThirdTick`). Quint and Gemini split the sampled coverage test into its three residues and prove a descent that preserves the sampled phase.
   The optimal uniform entry slope is three beside either drive. The finite erosion and 011 constant-gate deadlines
   also need slope three. One infinite right half keeps the exceptional front forever (`Rule30EtherThreeSharpSlope`).
   The 13 recurrent departure states return after ten ticks and four cells west, with 8^m wake paths in 10m ticks
-  (`Rule30EtherThreeDeparture`).
+  (`Rule30EtherThreeDeparture`). Under eventual 001 after aligned t001 entry, adjacent pairs at distinct sites
+  differ arbitrarily late. No common positive eventual period works across the right half, even with individual
+  onsets (`Rule30TrapPeriod21`). This leaves open unbounded individual periods.
 
 - **Constant runs.** A black centre run of length L from time a ≥ 1 has L ≤ a; white runs L ≤ a − 1 (a − 3 for
   a ≥ 3); both colours occur in every window [a, 2a] (`Rule30CenterRuns`); log-log margins
@@ -307,6 +322,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Right-edge sources.** For any cutoff D ≤ k, the contribution from depths 0 through D to the centre is one at tick
   2^(k+2) − 1 and zero on the next 2^(k+1) − 1 ticks. If the centre repeats its pulse-time reading in that interval,
   deeper-source parities differ (`Rule30EdgeSourcePulse`). At a rightmost black edge, if a preceding ray is H-antiperiodic and its partner H-periodic, the next doubles precisely when the partner has an odd zero count. Two consecutive doublings at even H veto a third. The running exponent at depth n obeys 2·running(n)−n ≤ k+1 whenever n ≤ tower(k) (`Rule30RightEdgeDoublingParity`, `Rule30MahlerDegreeDynamics`).
+  For any edge code, period h followed by antiperiod h rules out period h in the next column. Finite odd
+  codes can mimic an 8-to-2 drop through tick 2n+1 at depths 4n+3 and 4n+4 (`Rule30EdgeClockDrop`).
+  A white-ended triangular state returns after eight ticks iff dropping its three newest cells gives a
+  two-tick return (`Rule30FiniteReturnEight`).
 - **Excluded repeating words**, for every transient and usually every column of every configuration with a leftmost
   black cell: 1 0^q and 0^q 1 for q ≥ 9 (`Rule30WhiteEndNine`); any mixture of blocks 1^r 0^q with every q ≥ 17, so
   every nonconstant eventual period has a cyclic white run ≤ 16 (`Rule30White17Runs`); blocks of at least 17 whites then 1001 (`Rule30PulsePairs`); isolated
@@ -465,7 +484,9 @@ closure. Supporting modules include the real density region for arbitrary right 
 the conditioned fair law, the entropy of two-column histories and finiteness of any context-free family
 of singleton rows (`RowLanguages`). `FrozenBoundaryOrbitAgreement` transfers aperiodicity under
 FinConfRows from an unswitched orbit to unbounded white-blinking orbits starting at 4x when two
-adjacent temporal columns match and the initial tails above them agree. The prize equivalence count is unchanged.
+adjacent temporal columns match and the initial tails above them agree. At H=2^e, `DyadicSources` writes the
+centre at 2H−1 as one plus the Rule 90 run-boundary source sum over depths d>e modulo two. The sole shallow
+contribution comes from (depth,time)=(0,H−1) (`Rule30RunBoundarySources`). The prize equivalence count is unchanged.
 
 `equivalents/` proves 52 of 54 catalogued forms equivalent to Problem 1, as 163 `problem1_iff_*` theorems; the hard
 classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)… irrational in any base; the 2-adic number

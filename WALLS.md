@@ -208,6 +208,15 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Two readings on one orbit](research/phase2/representation/one-phase/README.md) (R217, M281, R218–R219).**
+The ordinary digit at the centre's depth in S45's signed row cannot be periodic together with the
+true centre. Under alternation even its white and black samples separately must be aperiodic.
+Every late 20-tick block starting on white would contain 5–8 ordinary ones if the centre were black on
+even ticks, 12–15 otherwise (Lean). Seven white samples recover the kick. Eleven suffice for an
+observation that omits all odd eastern sites. **R217 parked.** Reopen with a seed argument that
+puts a limit point of the ordinary digit averages strictly between 2/5 and 3/5, which would exclude
+alternation, or proves the ordinary stream contains every binary word, enough for Problem 1.
+
 **[Odd windows](research/phase2/representation/bridges/README.md) (R210–R214, 16 December).**
 For p>0, N≥6p, one of the centre and east columns has odd black count in a window of length
 N≤n<2N+10p divisible by 2p, starting from n to min(2n,n+6p) (Lean). The centre alone

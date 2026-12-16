@@ -1,0 +1,66 @@
+import SecondReading
+import Ruliology.CellularAutomata.Rule30UniformEntry
+
+/-! R219. The two marked lines are filled by cert.py. Only closed numerals and
+    decidable propositions checked by the kernel are generated. -/
+namespace OnePhase
+open Ruliology.CellularAutomata Rule30Jen Rule30Ether
+open Rule30AlternatingArrivals Rule30AlternatingArrivalsTables Rule30UniformEntry
+open Rule30DrivenPrefix (step)
+
+set_option maxRecDepth 8000
+set_option maxHeartbeats 8000000
+
+-- EDGES
+
+def next (x : Nat) := step true (step false x) % 128
+theorem covers : closedSet.all (fun x => edges.contains (x % 128, next x)) = true := by
+  decide +kernel
+
+/-- Possible answers as two-bit sets. 3 permits either answer. -/
+def obs (b : Bool) : Nat := if b then 2 else 1
+def zeros (x : Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => if x.testBit 0 then 0 else zeros (x >>> 1) n + 1
+def whiteObs (x : Nat) := obs (decide (zeros x 7 % 2 = 1))
+def blackObs (x : Nat) := obs (decide (zeros (step false x) 6 % 2 = 1))
+def sparseObs (x : Nat) :=
+  if x.testBit 1 then 2 else if x.testBit 3 then 1 else if x.testBit 5 then 2 else 3
+def sparseBObs (x : Nat) := sparseObs (step false x)
+def shortObs (x : Nat) := obs (decide (x%4=2))
+def pairObs (x : Nat) := obs (decide (x%4=0))
+def cutObs (x : Nat) := obs (!x.testBit 0 && (x.testBit 1 || !x.testBit 2))
+theorem bounded : closedSet.all (fun x => decide (x%128 ≠ 0)) = true := by decide +kernel
+
+structure Cert where
+  read : Nat → Nat
+  L : Nat
+  R : Nat
+  data : Array Nat
+
+def field (c : Cert) (x y : Nat) := (c.data[x]?.getD 0 >>> (14*y)) % 16384
+def past (a : Nat) := a%16
+def future (a : Nat) := a/16%16
+def cycleCode (a : Nat) := a/256
+def rotate (a : Nat) := a/2 + 32*(a%2)
+def full (c : Cert) (a : Nat) := decide (c.L < past a ∧ c.R < future a)
+def matchAt (c : Cert) (x y : Nat) := (c.read x &&& c.read y) != 0
+
+def validStep (c : Cert) (e f : Nat × Nat) : Bool :=
+  let a := field c e.1 f.1
+  let b := field c e.2 f.2
+  (!matchAt c e.1 f.1 ||
+    ((0 < past a && 0 < future a) &&
+    (!full c a || (if cycleCode a = 0 then e.1%2 == f.1%2 else cycleCode a%2 == e.1%2)) &&
+    (!matchAt c e.2 f.2 ||
+      ((c.L < past b || past a < past b) && (c.R < future a || future b < future a) &&
+       (!(full c a && full c b && cycleCode a != 0) || cycleCode b == rotate (cycleCode a))))))
+def valid (c : Cert) : Bool := edges.all fun e => edges.all (validStep c e)
+-- TABLES
+
+def instant (c : Cert) : Bool :=
+  edges.all fun e => edges.all fun f => cycleCode (field c e.1 f.1) == 0
+
+theorem no_loops : instant white && instant sparse && instant pair && instant cut := by decide +kernel
+
+end OnePhase

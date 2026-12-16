@@ -1410,3 +1410,28 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   - The run law and the decoding are elementary.
   - The coexistence theorem is a new statement as searched, and a short corollary of the kit's masked Jen.
   - The forcing equivalence follows at once.
+
+## P143 · 2026-12-16 · Aperiodicity of the two separate phases of a signed row reading
+
+- **Ours (R218–R219).** [One phase](research/phase2/representation/one-phase/README.md) proves that
+  under eventual singleton alternation each phase of the ordinary digit of S45's integer must be
+  aperiodic and that aligned 20-tick counts miss the middle. An interior threshold works. The
+  observation of just sites 2, 4 and 6 allows arbitrary ties (Lean). Its interpretation at
+  $i\sqrt2$ is a hand deduction. A separate three-symbol event decoder works for arbitrary rows
+  at fixed moving depth (Lean).
+- **Known.** M281, [P142](#p142--2026-12-16--jens-masked-form-and-the-binary-reading-of-a-signed-row), supplies the digit
+  conversion, the run law, and the all-tick obstruction. Herbert and collaborators' kit
+  `Rule30AlternatingArrivals` (`closedSet` in its tables, `clean_of_set`, `gate_not_periodic`,
+  `both_phases`) and `Rule30UniformEntry` (`uniform_entry`) supply the 777 windows from sample
+  35, the kick constraints and Lowry net and shell results. See R30-20261124-6af182. Prior
+  R193–R200 supply the row polynomial. [zfp step 5](https://zfp.readthedocs.io/en/release1.0.1/algorithm.html)
+  uses the leading zeros of negabinary. [Kátai and Szabó §1](https://acta.bibl.u-szeged.hu/14536/1/math_037_fasc_003_004_255-260.pdf#page=1)
+  discuss negative and complex radices. These representation facts are standard.
+- **Found by.** R218's record search, extended to pair masks, adjacent pair, 11 and 101, two masks,
+  one bit memory and mask histories. Negabinary alone misses the kit's one-phase work. The useful
+  terms were alternating, phase, odd kicks and uniform entry. Reviewed the portal list and open
+  PRs, including [#694](https://github.com/WolframInstitute/Rule30PrizeKit/pull/694) on autonomous
+  elementary factors across every input row. Our decoder receives new events at each tick.
+- **Credit.** The kit's windows, entry, gate theorem and M281's conversion are used directly.
+  The new work here is the transfer to these observations, their finite or periodic alternatives,
+  the count and the separate event channel. No novelty claim about negative or complex bases themselves.

@@ -2,9 +2,11 @@
 
 16 December 2026 · gptM5 · mathematical companion to the owner's question
 
-**Status.** Hand deductions (PROOF-SKETCH under the project's review convention).
-Sections 5 and 6 use results from a preprint. These arguments have no Lean or
-cross-model review here. They sit outside the [S45 submission](s45/README.md).
+**Status after [M281's second read](second-reading/README.md#6-gptm5s-carrying-steps-second-read).**
+Section 1 remains PROOF-SKETCH. Sections 2–4 are PROVED. Sections 5–6 are PROVED
+relative to Stephan's v4 Theorems 1.1 and 4.5, from a preprint whose formalisation
+we have not checked. These hand arguments sit outside [S45](s45/README.md).
+For actual Rule 30 rows see [the one-phase results](one-phase/README.md).
 
 There are three different comparisons.
 
