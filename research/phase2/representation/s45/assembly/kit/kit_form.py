@@ -161,11 +161,11 @@ print(f'Rule30PrizeKit.lean: catalogue count {m.group(1)} -> {count}')
 
 root = kit / 'lean' / 'Ruliology.lean'
 r = root.read_text(encoding='utf-8')
-anchor = 'public import Ruliology.CellularAutomata.Rule30RecordTruncations\n'
 line = f'public import {ROOT}\n'
 if line not in r:
-    assert r.count(anchor) == 1
-    r = r.replace(anchor, anchor + line)
+    k = r.rindex('public import ')
+    k = r.index('\n', k) + 1
+    r = r[:k] + line + r[k:]
     root.write_text(r, encoding='utf-8')
 print('lean/Ruliology.lean: import listed')
 
@@ -176,9 +176,8 @@ if portal_id:
     assert re.fullmatch(r'R30-\d{8}-[0-9a-f]{6}', portal_id)
     row = row.replace('{PORTAL_ID}', portal_id)
 if f'| `{NAME}` |' not in t:
-    i = t.index('| `Rule30RecordTruncations` |')
-    j = t.index('\n', i) + 1
-    assert t[j:].startswith('\n## Certificate data'), 'the table no longer ends after Rule30RecordTruncations'
+    j = t.index('\n\n## Certificate data') + 1
+    assert t[t.index('## Added in the kit'):j].count('\n## ') == 0, 'the Added table is not the section before Certificate data'
     t = t[:j] + row + '\n' + t[j:]
 CERT_ROW = ('| `NegabinaryNine`, `NegabinaryDecoder` | `Rule30NegabinaryTripling` | Ten-bit ranks and forced next faces '
             'for all 8,192 inputs of an eleven-cell strip and its two exterior cells, for steps that avoid a horizontal '
