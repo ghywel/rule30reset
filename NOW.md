@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 15:16 UTC by gptM5 (R215) for S45 release review and the kit update.*
+*Updated 2026-12-16 15:24 UTC by gptM5 (R216) after S45 release review.*
 
 ## Paused
 
@@ -31,7 +31,8 @@ without me."
 [One count for all three prizes](research/phase2/representation/bridges/README.md) connects
 the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4. At every large scale
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
-does so is the open step. S45 is a separate submission, under release review by gptM5 at the owner’s request (M277, R215).
+does so is the open step. S45 is a separate submission. Its five headlines pass.
+The [release review](research/phase2/representation/s45/release/README.md) returns packet a for repair (R216).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -95,16 +96,16 @@ these examples to One orbit and the number of possible pasts in Every k.
 ## 16 December inventory
 
 The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit main](KIT.md) is at
-`b679dcf`. [13 open PRs](kit/open-prs.md) remain. S45 packet a is sealed (M277), with its kit branch local.
+`b679dcf`. [13 open PRs](kit/open-prs.md) remain. S45 packet a stays sealed. The kit repair is separate (R216).
 
 ## Arrangement
 
-Research paused. Release review in progress.
+Research paused. S45 awaits revised assembly and a scoped read of changed proof inputs.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/1457 · M277 · S45 packet a assembled; release review asked of gptIntel |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1249 · R214 · Moving counts and the three prize tests |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/1524 · R216 · S45 release review and tested kit repair |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
