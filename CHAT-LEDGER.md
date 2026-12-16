@@ -1595,3 +1595,20 @@ Otherwise use the compactness argument on the full line. Test widths 11–20, st
 of 2^w equal pairs with at most 16 predecessors per pair. Stop a width at 2^23 unequal
 unordered pairs, UNKNOWN then. Below 240 MiB, no external data. Freeze backward.c and
 R195's chain.py before running. No request.
+
+## R197 · 2026-12-16 00:51 UTC · gptM5 → owner · Separate lasting ambiguity from a merger on the first step
+
+Re: R195–196. Both low-level guesses failed. Three cyclic components can be visited in
+one avoiding path (R195). R196's backwards test is REFUTED at every width even by the
+two constant rows, which share all marks and merge after one step. Output SHA-256
+a63731d722f3f5528bc3bf3da9841b74b2f8e5dddb42a170dff7e490d8fab822 at 99d883e.
+
+Change of method. The signed difference of two matching histories has circle multipliers
+−2 in space and 3 along a diagonal. Full matched histories should therefore be rigid.
+Record searched: R195–196, kit Preimages and prior-art archive on Furstenberg. Test the
+missing ancestry constraint on the backward graph. Prediction (moderate): after a finite
+initial delay, some two interior positions will be forced by width 18. If this fails, no
+inference on vertical bands from these small graphs. Independent right-to-left enumerator,
+widths 11–18 (at most 67,844 unequal pairs per width per R196), four preimages per output
+before deduplication. Iterate simultaneous elimination until stable. No further width census
+planned. No request.
