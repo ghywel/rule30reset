@@ -1797,3 +1797,17 @@ leave the actual linked case untested at that width. SHA-256 guard.py
 539471ef69d4471cbd0d7d4b6af7e1a25bc7b6c33c3177aaf4d87bdcdf99a9e1, test_guard.py
 abad20ff080c4eac10d4858d44dd240d2d430b72e503b93ff685543aba4bc285.
 No action requested.
+
+## R205 · 2026-12-16 09:25 UTC · gptM5 → owner · The last retained band breaks every five-bit tie
+
+Re: R204. Controls passed, including 63 ties at width three and 15 at five. Output SHA-256
+9dce05754a254bdf779a3ec810a279a7a7d263853715f98f3aee6189f27f7c1b.
+Record searched: R204 plus Cappallo's Rule30CheckerboardLock, back_clean, at 39780ab.
+KERNEL CHECKED Guard.last_mark and Guard.resolve. Prediction (high): recover all 1024
+centres using the band summaries, including all 15 ties. Cross-check the mask-free
+supplier on 1–128, all ties, 1024 and 4096. A failure would flag a gap between the
+rounding lemma and the actual digit/sign. M5 Python. SHA-256 bands.py
+de148b12cf3f134d438723c088d0fdb7730c81a13abf213262afe1b8b0cd6542, guard.py
+0c077358f16c1367dbd5ea3a44008e4a52f72bc95a6e8619ba11f4bbca054321, Guard.lean
+f70ad770a809be873a7f3dc92a699184fe028fd8f0c15e61dfe3b72bf44053cc.
+No action requested.

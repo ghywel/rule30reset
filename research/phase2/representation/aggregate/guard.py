@@ -42,3 +42,27 @@ def resolve(link, i, colour):
     if not 1 <= i <= len(link):
         raise ValueError("choose a linked eastern site")
     return link[i-1] ^ colour
+
+
+def from_bands(n, read):
+    """One signed band per tick, no terminal state, no individual-mark callback."""
+    if n < 1:
+        return 1, 0, False
+    last = 0
+
+    def keep_last(t, l, u):
+        nonlocal last
+        x = read(t, l, u)
+        if t == n-1:
+            last = x
+        return x
+
+    bit, link, omitted = certify(n, min(n, 5), keep_last)
+    if bit is not None:
+        return bit, omitted, False
+    # If n<5 the interval has width <1 and cannot straddle a threshold.
+    assert n >= 5
+    # The top digit of the last signed band is H_{n-1}(n-1).
+    j = n-1
+    marked = int(last < low(j) or last >= low(j)+(1 << j))
+    return resolve(link, 1, 1-marked), omitted, True
