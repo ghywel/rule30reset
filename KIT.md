@@ -1,14 +1,14 @@
-<!-- kit-commit: 39780ab 2026-12-09 -->
+<!-- kit-commit: 2ec3951 2026-12-16 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `39780ab` (main, 2026-12-09),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2ec3951` (main, 2026-12-16),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 623 modules under `lean/Ruliology/` (136 under `Rule30Certificates/`) and 106 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:06 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 746 modules under `lean/Ruliology/` (153 under `Rule30Certificates/`) and 107 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:05 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -79,7 +79,9 @@ graph TD
   EAST["Unbounded eastern white-run surplus ⇔ unbounded constant runs at any fixed site"] --> P1
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
   P1 <--> RS["Every centre tail has a right-special word of every length"]
-  ROB["Problem3Robust"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
+  F["Same-phase western forks for every N, or unbounded first witness-free delay"] --> P1
+  HD["Eventually H(w+4) ≥ 2H(w)"] --> H["Unbounded H(w)(53/63)^w ⇔ unbounded Z11(w)(53/63)^w"] --> P1
+  ROB["Problem3Robust"] --> ALLK["Infinite b-kernel for each b ≥ 2"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
   CAP --> LINE["Every k on the line for rows with a leftmost black cell"]
@@ -124,6 +126,9 @@ graph TD
   `Rule30AlternatingArrivals`). If the centre alternates, Lowry's net, shell and odd kicks are aperiodic on each phase.
   An alternating singleton tail has arbitrarily late returns in both white phases modulo four (`Rule30EventReturns`).
 
+For Q01, `Rule30CarryClustersAndDualTowerQ01` gives an even iterate by step r on odd x with
+v₂(9x²−1)=2r+1, r≥1, from a 3-sparse cluster identity.
+
 **Period 3**. Quint and Gemini identify period-three universal black-phase escape with Q001 ∧ C3w0(011). The 011 prefix law admits exactly 2^n of 8^n rows.
 
 For the singleton (`Rule30EtherThreeLeft`, `Rule30EtherThreeSkeleton`, `Rule30PeriodThreeLanguage`). Q001 ∧ C3w(011) ⇒ no
@@ -132,6 +137,10 @@ C3g001 ⇒ Left001 and C3r011 ⇒ Left011. Four equal readings arbitrarily late 
 The left statements restrict the free-phase readings by the corresponding complementary gate words. AbsorptionT t001 is **false** (`Rule30EtherThreeNotAbsorption`: a period-15 trap apart
 from t001 holds a right half for ever), so 001 needs a weaker entry statement. GateEntry ⇒ GatePeriodic ⇒ not eventually
 001 (`Rule30EtherThreeGate`; both open; the form for 001 of Lock, on the second white tick of each 001).
+
+For 011 the coupled singleton enters the trap at aligned lengths ≥T+461
+(`Rule30PeriodThreeCoupledEntry`). The coupled gap test excludes all starts of weight ≤24
+at horizon 76 and ≤6 clusters at 132 (`Rule30PeriodThreeCoupledArithmetic`).
 
 **Period 4** (`Rule30Ether`, `Rule30PeriodFourSkeleton`). Absorption w ⇒ Lock w ⇒ not eventually w, for w = 0001,
 0011, 0111; the three Locks ⇒ no least period 4. C3 ⇒ (period 4 ⇒ period 2). Problem2 ⇒ not eventually 0001 or 0111,
@@ -160,6 +169,12 @@ The upper bounds allow arbitrary inverse wall bits, and the sharpness examples u
 For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages for all k would force unique parents for recurrent black-edged rows (`Rule30DrivenLeftDepthTwo`, `Rule30DrivenParentBand`). Quint and Gemini prove the sharp three-inverse-tick ages 31 and 32, and the `ExactAt` to `TargetAt` bridge.
 
 **Other routes to Problem 1.**
+- For horizontal vocabulary H(w) from the centre west, eventual doubling every four cells suffices.
+  Growth beyond all multiples of (63/53)^w is equivalent to that of the prefix-11 increments Z11
+  (`Rule30DrivenSevenCell`, `Rule30TransitionVocabulary`). The unconditional bound 85w≤72H(w)+C
+  holds at arbitrarily large widths (`Rule30VariableBands`).
+- Same-phase western forks at every scale, or unbounded first witness-free delay, suffice
+  (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`).
 - For every tail start and shift P ≥ 2, compare the single-seed diagram with its P-tick translate. Problem 1 is equivalent to an initial centre mismatch or a later failure of the mirror rule: at a black centre the left neighbour must match, and at a white centre the two neighbour differences must agree (`problem1_iff_two_sided_xor_mirror_escape`).
 - The coupled family (`Rule30Coupled`): CQ ω ⇔ no finite configuration has centre ω; CQ ω for every periodic ω with
   a black cell ⇒ Problem 1, with reductions to half-balanced even periods under Problem 2.
@@ -185,6 +200,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 ## 4. Barriers: what cannot work
 
+- **Compression.** Equal blocks of space and time of size >1 cannot emulate Rule 30 itself
+  (`Rule30BlockRigidity`). Nonconstant exact local observations with a fixed resolving window and
+  a closed evolution retain full spatial information rate (`Rule30OverlappingFactors`).
+  The language of two adjacent columns over arbitrary rows is nonregular (`Rule30TwoColumnNotRegular`).
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
 - **Irreducible controls for Q01.** Beside either eventually constant wall, every nonzero finite left start has column −1 word complexity p(n)−n → ∞ (`Rule30ConstantWallComplexity`). An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
 - **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
@@ -235,7 +254,20 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
-  A singleton centre period with just three white phases has length at most 97 (`Rule30SparseWhitePeriods`). Any period is bounded solely by its black-phase count, at arbitrary spacing (`Rule30BlackPhasePeriods`). An eastern white run of length L at site j in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
+  Periods with two, three or four white phases are at most 23, 48 or 139 respectively
+  (`Rule30FivePairRelay`). A fixed number of changes bounds any singleton centre period
+  (`Rule30FewChanges`). Any period is bounded solely by its black-phase count, at arbitrary spacing (`Rule30BlackPhasePeriods`). An eastern white run of length L at site j in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
+- **West and east.** For a singleton west under any eastern drive, late joint p-periodicity of the centre
+  and centre OR east on [a,b) forces b+3⌊log₂ a⌋<2a+C(p) (`Rule30DrivenLogWindow`). A Rule 90 east with
+  eventually periodic initial tail makes every eastern column including the centre aperiodic
+  (`Rule30HybridNinety`). On the true seed under centre period p≥2 the eastern lag mismatch count by
+  age 2^k peaks above rk eventually for each positive rational r<3/2+1/(p+2) (`Rule30LagDiscrepancySix`).
+  In each pair of distinct columns one has linear complexity >n/2 infinitely often after any finite
+  chain of positive-lag differences (`Rule30WhitePhaseComplexity`).
+- **Moving edge.** At most 439·(199/100)^n adjacent ray words of length n+6 occur
+  (`Rule30LightSpeedEntropy`). The full moving diagram is nonautomatic outside power-of-two bases
+  (`Rule30DiagramAutomaticity`). On a fair row the two-column entropy through tick L is bounded by
+  L+2 plus mean westward flip reach, strictly at L≥2 (`Rule30FlipReachEntropy`).
 - **Nonperiodic run classes.** Eastern readings at white ticks obey explicit laws for isolated pulses with ≥10 whites,
   long-black runs, and several mixed classes (`Rule30SparsePulseWall`, `Rule30WhiteEighteenWall`, `Rule30StripeWall`).
   Endpoint rotation orders of ≥10-white pulse gaps are excluded at every finite-left site. Aperiodic orders are covered too
@@ -404,6 +436,13 @@ log n distinct cells (`Rule30MutationHorizons`, `Rule30DirtyCellHorizons`). Unde
 both left and right move counts exceed Kn on the same arbitrarily large inputs (`Rule30ChiralMoveBounds`). Each of the three runtime tiers has equivalent dyadic worst-case, monotone envelope and single-direction movement formulations (`Rule30Problem3Equivalences`, `Rule30CrossingAndChiralEquivalences`).
 
 ## 6. Equivalent forms
+
+In core Lean Problem 3 is equivalent to excluding time n+1, or to excluding one eventual fractional
+slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix automatic centres
+(`Rule30UniversalRadixAutomaticity`). Problem 2 is equivalent to sublinear imbalance on [qn,(q+1)n)
+for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
+`RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
+closure. It supplies no additional prize equivalence.
 
 `equivalents/` proves 52 of 54 catalogued forms equivalent to Problem 1, as 163 `problem1_iff_*` theorems; the hard
 classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)… irrational in any base; the 2-adic number

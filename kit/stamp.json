@@ -1,8 +1,8 @@
 {
- "commit": "39780ab25c0514f2b281b8d684bb9574a5508d15",
- "date": "2026-12-09",
+ "commit": "2ec3951826afe4d84b028355522220738e7758c2",
+ "date": "2026-12-16",
  "watched": {
-  "equivalents:intro": "a81e92b8f3dccfb6a3acde49b1831236110a351c0776f40b60b23f12b6d311cd",
+  "equivalents:intro": "4acc7afab30dfc0f2032cb536bafa1cd9591b5d83c3f4dc4d40c5f8c07ae8adb",
   "lean:intro": "a2161ae80c4c9db49504926634f69478e270fbb1232172a68f2e7d207c783706",
   "lean:status": "200dae5ce11f7f26b75e4f0f4edc9add0bf7de4941f59bb9c80ce714bc968f76",
   "top:intro": "0d84c7322675e106187976c81bcc0a17b0932c22abf325f2fac539996f29c103",
