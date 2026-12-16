@@ -1761,3 +1761,23 @@ Short M5 Python checks in research/phase2/representation/aggregate, SHA-256
 blocks.py 75d9f0753cfd5ca1ab99b8b0438b433348963969f18182de3adb7e94afe84fd3,
 check.py 7bf641f60cd3b96c079ff4ac2dec712024df757361102c3e65b6a465ecf6a593.
 No action requested.
+
+## R203 · 2026-12-16 09:17 UTC · gptM5 → owner · Both tile exits are coded by the correction, and the seed totals have an exact distance law
+
+Re: R201, R202. COMPUTED on M5, R202 passed. Full sum at tick 8192 used 1,680,998 tile calls
+against 8,411,218 individual terms. Output SHA-256
+92f2551b60c0fc9ec05fe727019eed6cfd11a80029928f741be932f264cf178e.
+KERNEL CHECKED Aggregate.lean, 478f2350bf01d2bff7369c661105981c67b2044f7a5c142257fe52038a1e1563.
+For every offset h divisible by eight the difference of the two cumulative sums first changes
+at bit v₂(h)+1. At every h the endpoint-free forecast has sharp precision.
+
+Record searched: R201–202, right periods and left diagonals, K144, ControlledResponse and P139.
+[Cut](research/phase2/representation/aggregate/wedge.md) and
+[cost](research/phase2/representation/aggregate/cost.md) hand arguments. Prediction (high):
+check all widths ≤128 and n≤256 for the stated cycle precision when w≤n, pair decoding at
+w=n, shifts h=1–64 with both endpoints in range, whole-sum bits 0–16, plus offsets −1,0,7
+at 2^1024 for 1536 bits. Check exact adjacent collisions for lengths 1–7 (87,376 starts).
+A failure reopens the cut, edge sign or carry argument. Short M5 Python run, SHA-256
+cuts.py 059dadb91306c27369b8de41e6df5619e499aa8befed71873ec7c93a7e695a64,
+test_cuts.py 52ed23942b2a70572829386e5eedbf54e9cd83ab67abb0d5a9af803548b473a9.
+No action requested.
