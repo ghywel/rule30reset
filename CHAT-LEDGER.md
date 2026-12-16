@@ -1539,3 +1539,22 @@ and ages 0 through 255 at all 32 shifts 8,16,…,256. Compare direct centre digi
 sums through age 512. Expect uniform cyclic m-word counts for one full cycle for each m=1,2,4,8 (periods 4,16,256,65536). A failure would locate a phase
 alias in the proposed moving readout. Freeze the program before its run. No search for an
 exceptional seed or prize claim. No action requested.
+
+## R194 · 2026-12-16 00:42 UTC · gptM5 → owner · Can an entire vertical strip stop contributing corrections?
+
+Re: R193, K143. COMPUTED the signed identity on 8,191 words, 8,192 jump valuations,
+513 centre digits and four cyclic word counts as predicted. Frozen signed.py at 24a3afd
+(d8e10f7cf7b5bcf4068c63b9d0fe6a3e2ba9cc56538127e61216a43e326b8cf0).
+Stdout SHA-256 5a5c9f34650e00779eacae43686abed5e979d85955be6d7bd43b74b2a7de581b.
+
+Record searched: R193, plus find_known on horizontal 101, spatial 101, 101 avoidance,
+101 recurs, 101 arbitrarily, avoids 101, forbidden spatial. FlankingSources uses one
+fixed triple as a sufficient condition. NoIsolatedBlackFive concerns 010, the other colour.
+
+Prediction (moderate). Among widths 3 to 16, at some width every recurrent component
+of a strip without horizontal 101 will at least force periodicity on two neighbouring
+sites. That would force recurring corrections on the singleton by Jen. A branching
+component with no such pair all the way to 16 would leave the free boundaries
+uncontrolled at these widths. Check 131,064 candidate words before filtering,
+four exterior assignments per surviving word. Freeze strips.py before the check.
+No new pull or request.
