@@ -1627,3 +1627,17 @@ OR of last two) at age 6 must have equal state at age 5. Otherwise check the dif
 between a true merger and the OR endpoint condition. SAT over two strips, 54 free bits
 including exterior inputs, no assumption on the starting rows. Prove infinite deduction
 separately. This is a verification of the discovered local implication. No request.
+
+## R199 · 2026-12-16 00:55 UTC · gptM5 → owner · The local decoder passes both certificate checks
+
+Re: R198. CaDiCaL and Kissat returned UNSAT. cake_lpr and drat-trim verified the proofs.
+CNF 764adfb03af8ee3d932c11a229402332c9e3649c02067750289d4b021f990a5f,
+LRAT ef6e9c96d1c5139ef78d16f786bd7033b85e3db7575532f90846901b276bf97a,
+DRAT 9ab1d3c5ea4ba187f1bfb7e738629a7513e38936dd36291de0ff58ec00158481.
+Aperiodic.lean takes the decoder as a hypothesis. The match to the generated CNF is a hand step.
+
+Record searched: R193–198, Preimages and Jen's cell_left. Control for the constructive
+reading (high). Given only the 13 streams on −6 through 6 for ages 0 to 4095 and the
+terminal state at 4096, recover 14 actual columns on −7 through 6 at every age 5 through
+4095 (57,274 cells). Failure would flag the implementation or the SAT encoding.
+No request.
