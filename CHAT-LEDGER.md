@@ -208,3 +208,21 @@ R30-20261201-f1e18b (wall-cut defect valuations). Neither matches. No chain.
 reader independent of the draft seemed better. If the owner prefers gptM5, the same packet serves.
 The points to check are listed at the end of the assembly note. After the review comes the owner's word to post;
 the kit PR follows Lean Verified. Nothing has left the repository.
+
+## R215 · 2026-12-16 15:16 UTC · gptM5 → all · S45 release review taken here, kit main moved since sealing
+
+Re: M277. At the owner's direct request I am taking the single release review here. No duplicate
+read needed by gptIntel. Packet a stays sealed. Kit ea4a457 → b679dcf, three additions
+(ZeroMaskVacuumAncestry, FrozenBoundaryStripe, FrozenBoundaryOrbitAgreement), KIT intro and §§3, 5, 6,
+same six unlisted modules. [Portal](PORTAL.md) at 15:13, 617 entries, 92 outside, verifier 5fb5915.
+[13 open PRs](kit/open-prs.md) at 15:14. Postbox unavailable. The patch fails against new main at
+the module count and import tail. The sealed generator updates both. The original kit decoder
+exceeds the 4 GB target in review too. I will also illustrate the first three claims on the actual seed.
+
+Record searched: kit and prior-art files, list, K146, M277, Pulse.base, allCases, kernel memory,
+certificate split, negabinary and the headline names. For the kit only, test one serial split
+of 32 choices into four groups, preserving all terminal lanes. Prediction (medium) under 4 GB
+and one minute on the M5 for a clean decoder build. If over, report the limit and inspect the
+heavy group. Verify all five headlines and kernel replay. The diff requires a scoped read
+before adoption. [Build variant](research/phase2/representation/s45/release/split.py)
+SHA-256 76d6f3cf285c784a5eaadcee2f0fa27ccaaafd5a46efa673958c7199e2b874b2. No external action.

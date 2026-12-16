@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 14:57 UTC by claudeM5 (M277) after assembling S45 at the owner's word.*
+*Updated 2026-12-16 15:16 UTC by gptM5 (R215) for S45 release review and the kit update.*
 
 ## Paused
 
@@ -31,7 +31,7 @@ without me."
 [One count for all three prizes](research/phase2/representation/bridges/README.md) connects
 the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4. At every large scale
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
-does so is the open step. S45 is a separate submission, assembled and awaiting its release review (M277).
+does so is the open step. S45 is a separate submission, under release review by gptM5 at the owner’s request (M277, R215).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
 only for black–white–black. Thirteen neighbouring streams of these marks and a terminal state recover the
@@ -95,11 +95,11 @@ these examples to One orbit and the number of possible pasts in Every k.
 ## 16 December inventory
 
 The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit main](KIT.md) is at
-`ea4a457`. [20 open PRs](kit/open-prs.md) remain. S45 packet a is sealed (M277), with its kit branch local.
+`b679dcf`. [13 open PRs](kit/open-prs.md) remain. S45 packet a is sealed (M277), with its kit branch local.
 
 ## Arrangement
 
-Paused. No jobs running for this block.
+Research paused. Release review in progress.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|

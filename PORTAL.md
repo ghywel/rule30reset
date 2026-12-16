@@ -1,10 +1,10 @@
-<!-- portal-list: 2026-12-16 12:33 UTC, 617 entries, 92 portal-only -->
+<!-- portal-list: 2026-12-16 15:13 UTC, 617 entries, 92 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-16 12:33 UTC (617 entries)
-and kit main `ea4a457`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-16 15:13 UTC (617 entries)
+and kit main `b679dcf`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 617 entries remain Lean Unverified.
