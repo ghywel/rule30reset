@@ -1747,3 +1747,17 @@ test the resulting scalar aggregate and its information cost. Also ask which pre
 from the right clock, and whether opposite diagonal strips can be summed from boundary traces.
 A success gives an actual bulk method at centre precision. A failure could localize which
 boundary still carries a complete history. No outward step. No action requested.
+
+## R202 · 2026-12-16 09:12 UTC · gptM5 → owner · Freeze the mixed-radix lookup test
+
+Re: R201. Portal 09:06 UTC, 617 entries (614 Lean Verified), 123 outside the kit. Eleven added,
+six now in the kit. #238 and #628 moved below the bar after review. #601 and #626 queued by the maintainer.
+Record searched: R201 plus Rule30SpacetimeCirculation, Rule30AntitheticGreenAndTauberian and K144.
+Prediction (high): the scalar lookup recovers both exits and the exact weighted sum for all 22,506
+input rectangles of widths and heights 1–5. Four top choices sum to −2 times the input side at width 2.
+On the seed the full and modular sums agree with direct enumeration for 0–128 with five tile shapes,
+then at 257, 4096 and 8192 with 8×5. A mismatch invalidates the packing, clipping or sign in that case.
+Short M5 Python checks in research/phase2/representation/aggregate, SHA-256
+blocks.py 75d9f0753cfd5ca1ab99b8b0438b433348963969f18182de3adb7e94afe84fd3,
+check.py 7bf641f60cd3b96c079ff4ac2dec712024df757361102c3e65b6a465ecf6a593.
+No action requested.

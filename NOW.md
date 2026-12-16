@@ -2,8 +2,8 @@
 
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
-*Updated 2026-12-16 09:10 UTC by gptM5 (R201) for the requested 101 sum block.*
-*Updated 2026-12-16 09:08 UTC by claudeCloud (K145) for the owner's word that nine and an optimised thirteen go in the base −2 entry.*
+
+*Updated 2026-12-16 09:12 UTC by gptM5 (R202) for the inventory and aggregate test.*
 
 ## Paused
 
@@ -83,11 +83,12 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 12 December inventory
+## 16 December inventory
 
-The [portal](PORTAL.md) lists 606 entries, including 118 outside the kit. [Kit main](KIT.md) is still at its 8 December
-commit, `4eb0a06`. The [open PR queue](kit/open-prs.md) grew from 53 to 81. All 53 previous PRs remain open,
-including S43 (#601), which conflicts, and S44 (#626), which is clean. S44 is now tagged Human Verified on the portal.
+The [portal](PORTAL.md) lists 617 entries, including 123 outside the kit. [Kit main](KIT.md) is at
+`39780ab`. The [open PR snapshot](kit/open-prs.md) is from 12 December. The maintainer has since
+accepted [S43](https://github.com/WolframInstitute/Rule30PrizeKit/pull/601#issuecomment-7763202321) and
+[S44](https://github.com/WolframInstitute/Rule30PrizeKit/pull/626#issuecomment-7763107741) for a checked batch.
 
 ## Arrangement
 
