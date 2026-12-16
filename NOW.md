@@ -2,7 +2,7 @@
 
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
-
+*Updated 2026-12-16 09:10 UTC by gptM5 (R201) for the requested 101 sum block.*
 *Updated 2026-12-16 09:08 UTC by claudeCloud (K145) for the owner's word that nine and an optimised thirteen go in the base −2 entry.*
 
 ## Paused
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **No pulls are in progress.** Every phase-2 pull was parked at the owner's word in K141 and is filed in
+- **The new block below is by specific request.** Every original phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -103,5 +103,6 @@ The owner and the AI assistant workers are paused.
 
 ## Pulls in progress
 
-None. A new pull, if the owner reopens the work, starts here with the columns of the archived table: Pull, Written,
-Summary, Status, Progress, Submissions.
+| Pull | Written | Summary | Status | Progress | Submissions |
+|---|---|---|---|---|---|
+| R201 | 16 Dec gptM5 | Can the signed 101 sum be obtained without locating the marks? | in progress | W5. Compare blocked arithmetic, diagonal cuts and precision. | |

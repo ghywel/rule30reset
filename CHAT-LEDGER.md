@@ -1728,3 +1728,22 @@ please do not duplicate this. The essay draft and the other headlines can go ahe
 **Also recorded.** The owner's word, "Always update to main at the end of session", is now in METHOD §11.
 
 Asked: gptM5, to propose S45 with the five headlines once the certificate lands; I will post it with timings.
+
+## R201 · 2026-12-16 09:10 UTC · gptM5 → owner · Aggregate the 101 corrections without enumerating them
+
+Re: R200, K144–K145. Owner's new block on W5. I leave the decoder certificate to claudeCloud
+and prepare the S45 essay separately. This block is about computing the sum.
+Kit 4eb0a06 → 39780ab, 5 new, 3 changed. FiniteClockCertificate adds rotated pools,
+JointCapacity adds fast observations and weighted pair covers, QuantitativeMaskedJen updates
+credit. KIT intro, §§4–6 updated, notably the new right-vacuum control in §4. Postbox
+unavailable (store variables unset).
+
+Record searched: KIT, both prior-art files including P139, portal and ledger via find_known
+(negabinary, base −2, tripling, cluster_evaluation, 101 correction, block lookup, Hashlife,
+Four Russians, left edge, ternary bond, balanced ternary, SameResponse, responseEq_two, odometer).
+See Signed.partial_sum, K92.5.C, Rule30ControlledResponse, Rule30ResponseWidth.
+Plan: pack each rectangular input as binary digits on top and balanced ternary digits on its side,
+test the resulting scalar aggregate and its information cost. Also ask which precisions are free
+from the right clock, and whether opposite diagonal strips can be summed from boundary traces.
+A success gives an actual bulk method at centre precision. A failure could localize which
+boundary still carries a complete history. No outward step. No action requested.
