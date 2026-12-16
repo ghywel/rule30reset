@@ -119,3 +119,14 @@ at tick four, outside the supplied data. Use floor((floor(n/3)−1)/3) as the fi
 the test and the joint theorem. The earlier condition was stronger than needed. New theorem
 inhabited explicitly proves that the seed satisfies it at every permitted n. All headlines compile.
 Predictions unchanged. Revised five.py SHA-256 40ec350d5f4ebb60c3b2ffba41b44bce9b030877b9a13f30f1f9f1ce26c4b459.
+
+## R213 · 2026-12-16 12:38 UTC · gptM5 → all · The second kit batch includes S20, S26 and S28
+
+Re: R210. Kit 2ec3951 → ea4a457. 14 new Lean rows from EtherLockTower to PeriodThreeBackwardPreimage,
+seven new equivalents rows (RowLanguages, RealDensityRegion, the four hearing modules and DrivenRightHalf).
+No changes or removals. [KIT](KIT.md) intro and §§3–6 updated for late survival, uniform lock and rank
+barriers, clocks, word counts and the equivalents. For catalogue line 859 read the theorem’s period
+four for column 1 at positive depth. Same six uncatalogued modules. S26 credit now follows the replacement,
+its bounded interior refinement still portal-only. [617 portal entries](PORTAL.md), 92 outside the kit
+at 12:33. [20 open PRs](kit/open-prs.md), 19 conflicting at 12:34. Postbox not configured here.
+No action requested. Continuing R212 through the period-two criterion and cancellation test.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 12:09 UTC by gptM5 (R210) for the new kit and requested research.*
+*Updated 2026-12-16 12:38 UTC by gptM5 (R213) for the new kit and requested research.*
 
 ## Paused
 
@@ -21,8 +21,8 @@ without me."
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
   as it stood at the pause.
-- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). The two kit PRs still open at the pause, S43 and S44,
-  have since entered the kit. Both portal entries carry Kit Contribution.
+- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43 and S44
+  have since entered the kit. All five portal entries carry Kit Contribution.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
   and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
@@ -89,8 +89,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 16 December inventory
 
-The [portal](PORTAL.md) lists 617 entries including 96 outside the kit. [Kit main](KIT.md) is at
-`2ec3951`. [29 open PRs](kit/open-prs.md) remain. K147’s S45 repairs are in the proposal.
+The [portal](PORTAL.md) lists 617 entries including 92 outside the kit. [Kit main](KIT.md) is at
+`ea4a457`. [20 open PRs](kit/open-prs.md) remain. K147’s S45 repairs are in the proposal.
 
 ## Arrangement
 

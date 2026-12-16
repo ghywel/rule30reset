@@ -1,14 +1,14 @@
-<!-- kit-commit: 2ec3951 2026-12-16 -->
+<!-- kit-commit: ea4a457 2026-12-16 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2ec3951` (main, 2026-12-16),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ea4a457` (main, 2026-12-16),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 746 modules under `lean/Ruliology/` (153 under `Rule30Certificates/`) and 107 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:05 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 760 modules under `lean/Ruliology/` (153 under `Rule30Certificates/`) and 114 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:33 UTC on 16 December the portal held 617 entries, 614 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -80,6 +80,8 @@ graph TD
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
   P1 <--> RS["Every centre tail has a right-special word of every length"]
   F["Same-phase western forks for every N, or unbounded first witness-free delay"] --> P1
+  GAPS["Late gaps or late echoes"] --> FEAS["Late feasibility"] --> SURV["Late survival"]
+  SURV --> BOTH["Together with failure of every sufficiently late restart"] --> P1
   HD["Eventually H(w+4) ≥ 2H(w)"] --> H["Unbounded H(w)(53/63)^w ⇔ unbounded Z11(w)(53/63)^w"] --> P1
   ROB["Problem3Robust"] --> ALLK["Infinite b-kernel for each b ≥ 2"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
@@ -169,6 +171,9 @@ The upper bounds allow arbitrary inverse wall bits, and the sharpness examples u
 For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages for all k would force unique parents for recurrent black-edged rows (`Rule30DrivenLeftDepthTwo`, `Rule30DrivenParentBand`). Quint and Gemini prove the sharp three-inverse-tick ages 31 and 32, and the `ExactAt` to `TargetAt` bridge.
 
 **Other routes to Problem 1.**
+- Under a centre period, late survival of white restarts means some phase never fails.
+  Late western gaps or echoes imply survival via feasibility. Combine with eventual failure of
+  every restart for Problem 1 (`Rule30GapAndEchoBridges`).
 - For horizontal vocabulary H(w) from the centre west, eventual doubling every four cells suffices.
   Growth beyond all multiples of (63/53)^w is equivalent to that of the prefix-11 increments Z11
   (`Rule30DrivenSevenCell`, `Rule30TransitionVocabulary`). The unconditional bound 85w≤72H(w)+C
@@ -200,6 +205,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 ## 4. Barriers: what cannot work
 
+- **Uniform certificates.** No single positive-width ether lock table covers all exterior finite seeds
+  (`Rule30EtherLockTower`). Neither finite-left branch of period three admits a strictly decreasing
+  rank through a finite abstraction for blocks divisible by 15 (`Rule30PeriodThreeLeftBarriers`).
 - **Compression.** Equal blocks of space and time of size >1 cannot emulate Rule 30 itself
   (`Rule30BlockRigidity`). Nonconstant exact local observations with a fixed resolving window and
   a closed evolution retain full spatial information rate (`Rule30OverlappingFactors`).
@@ -268,6 +276,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30LightSpeedEntropy`). The full moving diagram is nonautomatic outside power-of-two bases
   (`Rule30DiagramAutomaticity`). On a fair row the two-column entropy through tick L is bounded by
   L+2 plus mean westward flip reach, strictly at L≥2 (`Rule30FlipReachEntropy`).
+- **Two columns and restarts.** Across all initial rows there are at most 28·(148/65)^n adjacent-column
+  words of length n (`Rule30TwoColumnEntropy`). Every rotation of every nonzero periodic driver with
+  isolated blacks fails its white restart within one period (`Rule30PeriodicRestartFamilies`).
+  Period-four locks of positive depth force a four-tick clock at column 1 and a primitive eight-tick
+  secondary clock (`Rule30PeriodFourLockTower`, `Rule30PeriodFourSecondary`).
 - **Nonperiodic run classes.** Eastern readings at white ticks obey explicit laws for isolated pulses with ≥10 whites,
   long-black runs, and several mixed classes (`Rule30SparsePulseWall`, `Rule30WhiteEighteenWall`, `Rule30StripeWall`).
   Endpoint rotation orders of ≥10-white pulse gaps are excluded at every finite-left site. Aperiodic orders are covered too
@@ -442,7 +455,9 @@ slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix a
 (`Rule30UniversalRadixAutomaticity`). Problem 2 is equivalent to sublinear imbalance on [qn,(q+1)n)
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
-closure. It supplies no additional prize equivalence.
+closure. The seven new supporting modules include the real density region for arbitrary right halves,
+the conditioned fair law, the entropy of two-column histories and finiteness of any context-free family
+of singleton rows (`RowLanguages`). The prize equivalence count is unchanged.
 
 `equivalents/` proves 52 of 54 catalogued forms equivalent to Problem 1, as 163 `problem1_iff_*` theorems; the hard
 classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)… irrational in any base; the 2-adic number
