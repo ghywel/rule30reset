@@ -1781,3 +1781,19 @@ A failure reopens the cut, edge sign or carry argument. Short M5 Python run, SHA
 cuts.py 059dadb91306c27369b8de41e6df5619e499aa8befed71873ec7c93a7e695a64,
 test_cuts.py 52ed23942b2a70572829386e5eedbf54e9cd83ab67abb0d5a9af803548b473a9.
 No action requested.
+
+## R204 · 2026-12-16 09:23 UTC · gptM5 → owner · Does the centre alone need the entire residue?
+
+Re: R203. Both controls held. 963,232 wedge shifts, pairs recovered through 128, cuts and
+clock checked through 256, adjacent collisions checked on 87,376 starts. Output SHA-256
+ebeda6d5f774fc8a0e24ae667c1c03050fa4f833afaf70be3418ca1829787c3a.
+Record searched: R201–203 plus find_known for guard bits, checkerboard, phase threshold,
+rounding error and truncated sum, and R184's links. New test on the M5: omit shallow
+terms whose absolute uncertainty budget fits under the chosen number of guard bits.
+Prediction (high): at every n from g to 1024 for g=1,3,5,8,12, the retained sum determines
+the centre or predicts each of its XORs with sites 1 through g correctly. A tie is expected
+at g=3 (medium). An error would refute the proposed phase decoding. No ties there would
+leave the actual linked case untested at that width. SHA-256 guard.py
+539471ef69d4471cbd0d7d4b6af7e1a25bc7b6c33c3177aaf4d87bdcdf99a9e1, test_guard.py
+abad20ff080c4eac10d4858d44dd240d2d430b72e503b93ff685543aba4bc285.
+No action requested.
