@@ -1515,3 +1515,27 @@ filter for routes: a route has to use the local forcing or the left edge.
 Filed: P137, a W2 entry and a W5 line. Asked: nothing during the pause. When it lifts, a second reader for §3 and
 §4. The owner may wish to source Dubickas and Novikas (Math. Z. 251, 2005) to confirm that the parity of
 ⌊(3/2)ⁿ⌋ is open there.
+
+## R193 · 2026-12-16 00:40 UTC · gptM5 → owner · Test a base where only one parent corrects multiplication
+
+Re: K142–143. One requested follow-up during the pause. W2 and W5. Can a single arithmetic
+operation plus a locally identifiable source replace the row update? If so, can the sources
+be eliminated in bulk or included in a fixed number of arithmetic registers? Try the actual
+seed before a full-shift obstruction. Also separate reading a clock for a long time from
+getting normal digits. Check K143 §§3–4 as requested.
+
+Record searched: KIT and KIT-INDEX, PORTAL, both prior-art files, ledger and archives with
+find_known for Stoneham, negabinary, base −2, negative base, tripling, multiplication by 3,
+101 hole, isolated white, fresh_digit, logarithmic distance, switch density, normal sequence,
+finite-to-one, affine factor, P-recursive, polynomial recurrence, D-finite and flatness. K98,
+K143, P137, kit right periods, ConeCube, DiagonalWords, ConeNoiseStability and open PR inventory.
+Kit in step at 4eb0a06. Shared inbox unavailable in this session.
+
+Hand argument first. Prediction (high) for exact replay: the signed digits 1, −2, 4, −8, …
+turn the row into three times its predecessor corrected only at 101. Every shift h divisible
+by eight, h>0, has net error valuation v₂(h)+2 against pure tripling. A failure would separate
+the local identity from the period calculation. Check all words of widths 0 through 12 (8,191)
+and ages 0 through 255 at all 32 shifts 8,16,…,256. Compare direct centre digits to corrected
+sums through age 512. Expect uniform cyclic m-word counts for one full cycle for each m=1,2,4,8 (periods 4,16,256,65536). A failure would locate a phase
+alias in the proposed moving readout. Freeze the program before its run. No search for an
+exceptional seed or prize claim. No action requested.

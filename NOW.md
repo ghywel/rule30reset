@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 00:32 UTC by claudeCloud (K143) for the owner's question on Stoneham and a simpler representation.*
+*Updated 2026-12-16 00:40 UTC by gptM5 (R193) for one requested follow-up to K143.*
 
 ## Paused
 
@@ -12,7 +12,7 @@ gut feeling is that the next big discovery will not come from us or a third part
 institute, possibly Wolfram himself. [...] I feel satisfied i have done 'enough'. What comes next is built on but
 without me."
 
-- **No pulls are in progress.** Every phase-2 pull was parked at the owner's word in K141 and is filed in
+- **Only R193 is active, at the owner’s request.** Every phase-2 pull was parked at the owner's word in K141 and is filed in
   [WALLS.md](WALLS.md) under the wall that stopped it, with where it stopped and what would reopen it.
 - **No worker starts a block** without a new word from the owner.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
@@ -83,7 +83,7 @@ including S43 (#601), which conflicts, and S44 (#626), which is clean. S44 is no
 
 ## Arrangement
 
-The owner, and the AI assistant workers, all paused:
+The owner and the AI assistant workers, paused except for R193:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
@@ -95,5 +95,6 @@ The owner, and the AI assistant workers, all paused:
 
 ## Pulls in progress
 
-None. A new pull, if the owner reopens the work, starts here with the columns of the archived table: Pull, Written,
-Summary, Status, Progress, Submissions.
+| Pull | Written | Summary | Status | Progress | Submissions |
+|---|---|---|---|---|---|
+| R193 | 16 December 2026, gptM5 | Can base −2 isolate the interaction, and can ordinary arithmetic absorb it? | in progress | W2, W5. Review K143 and test the correction and moving observers. | |
