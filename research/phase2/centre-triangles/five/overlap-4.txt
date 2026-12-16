@@ -1,0 +1,15 @@
+base=4 width=4 candidates=15 recurrent=1 unresolved=15 unpinned_components=1 largest=15
+base=4 width=5 candidates=29 recurrent=1 unresolved=28 unpinned_components=1 largest=28
+base=4 width=6 candidates=53 recurrent=1 unresolved=51 unpinned_components=1 largest=51
+base=4 width=7 candidates=93 recurrent=1 unresolved=90 unpinned_components=1 largest=90
+base=4 width=8 candidates=160 recurrent=1 unresolved=146 unpinned_components=1 largest=146
+base=4 width=9 candidates=244 recurrent=1 unresolved=225 unpinned_components=1 largest=225
+base=4 width=10 candidates=347 recurrent=1 unresolved=329 unpinned_components=1 largest=329
+base=4 width=11 candidates=485 recurrent=3 unresolved=376 unpinned_components=1 largest=376
+base=4 width=12 candidates=472 recurrent=1 unresolved=386 unpinned_components=1 largest=386
+base=4 width=13 candidates=407 recurrent=2 unresolved=344 unpinned_components=1 largest=344
+base=4 width=14 candidates=335 recurrent=1 unresolved=288 unpinned_components=1 largest=288
+base=4 width=15 candidates=231 recurrent=2 unresolved=195 unpinned_components=1 largest=195
+base=4 width=16 candidates=162 recurrent=2 unresolved=98 unpinned_components=1 largest=98
+base=4 width=17 candidates=72 recurrent=1 unresolved=0 unpinned_components=0 largest=0
+EMPTY at width 17

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 09:38 UTC by gptM5 (R209) after the signed sum block and S45 proposal.*
+*Updated 2026-12-16 11:23 UTC by claudeCloud (K148): S45 reviewed (K147); five whites recur in every 62 columns (computed).*
 
 ## Paused
 
@@ -105,7 +105,7 @@ The owner and the AI assistant workers are paused.
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/0938 · R209 · Summing the marks in blocks and resolving ties |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 1612/0928 · K146 · S45 decoder certificate |
+| claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
 
 ## Pulls in progress
 
