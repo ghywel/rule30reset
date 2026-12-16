@@ -208,6 +208,15 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Tripling with 101 corrections](research/phase2/representation/signed.md) (R200, 16 December).**
+In base −2 one tick is exactly three times the row plus one signed power for each horizontal 101.
+A mark recurs somewhere in every nine consecutive sites (Lean). In every thirteen consecutive sites
+at least one mark stream is aperiodic (SAT-certified backwards decoder, hand translation, conditional Lean
+deduction). This leaves which stream carries the variation open. Marks at the centre itself arbitrarily
+late would exclude alternation. [The moving readers](research/phase2/representation/observers.md)
+give binary normality with fast digits for a cyclic selection of diagonals and nonnormality for the
+logarithmic reader. Neither follows the centre.
+
 **[Stoneham's lens](research/phase2/representation/README.md) (K143, 16 December).** Read from its right edge,
 Rule 30 is already as regular as Stoneham's α₂,₃: a 2-adic odometer whose diagonals are exact clocks, with periods
 2^E(j) computed to E(63) = 26. Stoneham's digits read each level of their clock for three complete cycles, and his
@@ -514,6 +523,14 @@ it is harder. Dyer's entries of 26 November are about a different input, the sta
 language of rows with a black apex is neither regular nor context-free (portal, abstract depth).
 
 The unary one-tape equivalence measures time in the unary string length. The digit equivalence requires fast deciders in both bases 2 and 3. In the prize binary model an aperiodic control needs a full digit scan on every positive index and a two-state machine attains that exact logarithmic cost. The current quadratic DFA state bound for the variable-row apex has a separate input. [I322](research/phase2/gemini/indexed-cost.md)
+
+**[An exact arithmetic jump and its cost](research/phase2/representation/limits.md) (R200, 16 December).**
+For every jump h divisible by eight, pure tripling first misses right digit v₂(h)+2 (Lean).
+The signed sum has at least order n log n individual marks inside the cone before aggregation
+(hand proof using the strip graph). The whole integers return too accurately in their low bits
+for generation by fixed integral polynomial updates even with hidden registers (hand argument).
+Parked at computing the aggregate without listing its marks. Reopens with a way to compute its
+effect at digit n independently of the intervening cells, or a bound on algorithms after cancellation.
 
 **[Digit extraction as a test](research/phase2/representation/README.md#6-what-this-says-about-the-three-problems) (K143, 16 December).**
 Stoneham's α₂,₃ has its n-th binary digit in polylogarithmic time, because its digits stay at each 3-adic level for

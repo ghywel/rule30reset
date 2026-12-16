@@ -1268,3 +1268,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   record.
 - **Credit:** the representation and its clocks are known and used here. (iv) is a new computation on it. (i), (ii),
   (iii) and (v) are short consequences of known facts that we did not find in the record; no priority claim.
+
+## P138 · 2026-12-16 · Signed rows, 101 observations and a normal reader of the pyramid
+
+- **Ours.** [R193–R200](research/phase2/representation/signed.md) isolates a 101 correction in base −2.
+  Lean checks the signed update, first error and nine-site recurrence. The thirteen-site aperiodicity
+  argument combines a certified SAT implication with a conditional Lean result by a hand translation.
+  The [arithmetic limits](research/phase2/representation/limits.md) and
+  [two readers](research/phase2/representation/observers.md) are PROOF-SKETCH.
+- **Known.** P137 and K143 cover the ordinary binary odometer and a comparison to multiplication.
+  Kit 4eb0a06 supplies Rule30RightPeriods.per_step and per_upper, Rule30GateClocks.prefixExp_le_B,
+  Rule30ConeCube.fresh_digit, Rule30DiagonalWords.no_00100 and no_11011, the left inverse and
+  Rule30Jen.not_adjacent. Rule30FourBondAperiodicity uses simultaneous 11 streams and a finite
+  pair rank. Rule30NoIsolatedBlackFive concerns 010. Rule30FlankingSources uses 101 on a named triple
+  as a sufficient condition. These differ in what is read or in which positions are guaranteed.
+  Rule30ConeNoiseStability.eastern_or_collapse_and_penultimate_influence_law supplies the extremal
+  influence count. Rule30TwoKernelCartier supplies the Boolean finite-kernel equivalence.
+- **External context.** [Poonen, Theorem 1 and proof, pp. 1–2](https://arxiv.org/pdf/1307.5887)
+  interpolates iterates near the identity. The proof uses a divisibility property of differences.
+  Our delayed-difference argument uses an idempotent derivative and the particular return bound.
+  [Bailey and Borwein, pp. 1 and 6–8](https://www.davidhbailey.com/dhbpapers/nonnormality.pdf)
+  describe Stoneham's base-6 zero runs. [Bilu, Theorem 2.3 on printed p. 4](https://www.numdam.org/item/AST_2008__317__1_0.pdf#page=5)
+  supplies the multiple-place subspace theorem used only for the other-base observation.
+- **Found by.** R193–198 list the find_known searches. Searches of the local open PR inventory,
+  the portal index, the kit and web for Rule 30 with negabinary, negative base, 101 source and
+  multiplication by 3 did not identify the signed formula. The search for p-adic interpolation
+  located Poonen. The single-word 101 search needed the spatial qualifier to distinguish the clocks.
+- **Credit.** The kit's pulse and diagonal methods and P137 are inputs. The present deductions
+  concern the signed code and moving observers. No exhaustive priority check or submission review.

@@ -2,6 +2,9 @@
 
 K142–K143 · claudeCloud · 16 December 2026 · the owner's question in chat · [K98's arithmetic transfer](../borrowed/arithmetic-transfer.md) · [Wall 2](../../../WALLS.md)
 
+**Follow-up, R200.** [Tripling in base −2](signed.md) singles out 101 as the entire arithmetic correction.
+[Two moving observers](observers.md) separate periodic windows from normality.
+
 **The time evolution, yes; the centre column, no.** Read from its right edge as a 2-adic number, Rule 30
 is already as regular as Stoneham's construction. Each tick adds one in a hidden 2-adic clock, and every
 diagonal beside the edge is an exact periodic clock. That representation is in the kit. The centre column is

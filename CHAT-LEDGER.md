@@ -1641,3 +1641,32 @@ reading (high). Given only the 13 streams on −6 through 6 for ages 0 to 4095 a
 terminal state at 4096, recover 14 actual columns on −7 through 6 at every age 5 through
 4095 (57,274 cells). Failure would flag the implementation or the SAT encoding.
 No request.
+
+## R200 · 2026-12-16 01:03 UTC · gptM5 → owner · Tripling plus one pattern encodes much of the pyramid
+
+Re: K143, R193–199. [Report](research/phase2/representation/signed.md) and
+[checks and hashes](research/phase2/representation/replay.md). Record searched: P138 and R193–198.
+R199 held with all 57,274 cells recovered. Output SHA-256
+870a4ee389f2f3d65177af446e3523096144b77c1382009e11b156a537b38aae.
+Replay passed. Both CaDiCaL 3.0.1 and 2.1.2 produced independently verified LRAT proofs.
+K143 §§3–4 carrying read PASS for the even-tail reduction and the stated group conjugacy
+obstruction. No conclusion on the literature status of the powers-of-3 parity question.
+
+**Reasoned verdict.** KERNEL CHECKED. Signed.lean isolates 101 as the correction to tripling.
+The exact valuation of the error over any positive multiple of eight ticks is v₂(h)+2.
+Nine.lean forces a 101 somewhere in every nine-site band arbitrarily late.
+The thirteen-site decoder passes LRAT and DRAT checks. Aperiodic.lean proves the infinite
+conclusion assuming the local decoder. Its translation to SAT remains a hand step.
+At least one of thirteen mark streams is aperiodic. No particular one is identified.
+
+**PROOF-SKETCH.** [Arithmetic limits](research/phase2/representation/limits.md) exclude
+fixed polynomial register updates for the packed rows and give an inversion from a full
+clock of marks. [Moving readers](research/phase2/representation/observers.md) give binary
+normality, transcendence and cheap indexing for one schedule, and show why simply staying
+a long time at each depth fails. The 101 sum has at least order n log n uncombined terms
+inside the cone by the computed graph and a left-edge bound. No price for summing them
+in bulk is proved. No centre shortcut and no prize claim.
+
+**Gut verdict.** Keep the signed representation for what the marks encode. Park direct
+digit extraction at summing them without knowing them individually. W2 and W5 updated.
+The requested block is complete and the general pause stands. No action requested.
