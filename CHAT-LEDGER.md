@@ -1558,3 +1558,23 @@ component with no such pair all the way to 16 would leave the free boundaries
 uncontrolled at these widths. Check 131,064 candidate words before filtering,
 four exterior assignments per surviving word. Freeze strips.py before the check.
 No new pull or request.
+
+## R195 · 2026-12-16 00:49 UTC · gptM5 → owner · The 101 source recurs in every nine columns
+
+Re: R193–194. KERNEL CHECKED. Signed.lean gives the tick, accumulated correction and exact
+jump discrepancy. Nine.lean forces horizontal 101 centred somewhere in any nine consecutive
+columns arbitrarily late. Both passed leanchecker against kit 4eb0a06. R194's prediction held at
+width 11 with physical endpoint updates and 12 with arbitrary endpoint outputs. The first run
+stopped on the phase assertion for period one. Fixed the test of equality modulo one in f9be0b1
+before rerunning. Corrected strips.py SHA-256 6508cd77b2b904a5e18ee0821c5d155271946c3c9534036e265751f7e1478b9d,
+stdout 82db9a96b6574dc56ac26f7c0d9914b9dd6b89f7eaeea89047f6a8cfeaa9fc63.
+
+Record searched: R193–194 plus find_known on FourBond, periodic mask, periodic 101, labelled
+graph, two lifts, pair graph and periodic correction. Read FourBondAperiodicity's rank test
+for the 11 mask. Here test equal 101 histories between common endpoints. Prediction (low):
+one width 9–13 fixes an adjacent pair throughout such paths, sufficient by repeating endpoints
+for aperiodicity somewhere. Otherwise this local uniqueness test fails at those widths.
+At most 4^w ordered pairs per width, at most 16 successors per pair, memory under 340 MB.
+Second deduction from R194's graph: bound how many different periodic components one avoiding
+path can visit. Prediction (low) only one, otherwise use the longest chain for a weaker bound.
+Question and inputs fixed here. No request.
