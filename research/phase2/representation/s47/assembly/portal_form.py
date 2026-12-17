@@ -20,25 +20,27 @@ HEADER = """/-!
 
 Read the singleton's west outwards from site −1: depth `j` is site `−(j+1)`. A row departs from a fixed
 infinite western word `R` at depth `d` when its first `d` western cells agree with `R` and the next one
-differs. The difference reaches site −1 at tick `d` and can change the centre at tick `d+1`. Lowry's
+differs. With a common centre input, the difference reaches site −1 at tick `d` and can affect
+the centre at tick `d+1`. Lowry's
 `Rule30MarkedGaps.problem1_of_marks` is the case of the all-white word with a black centre at arrival.
 
 * `SplitForecast.SeedFamilies.problem1_of_black`, `problem1_of_visible` and `problem1_of_batches`: for any
   fixed reference, departures at unbounded depths arriving at a black centre, or at a white centre that passes
-  the local test, give Problem 1. The reference may change between finite batches of ages.
+  the local test, give Problem 1. Arbitrarily large finite batches of ages also suffice if each pair
+  splits at a visible first difference. The reference may change between batches.
 * `SplitForecast.Visibility.visible_iff` and `forever`: the local test on the earlier readings is exact. When
-  it fails, an unrestricted row with the same entire centre column departs at the same depth.
-  `SplitForecast.Visibility.stripe_visible`: departures from the alternating word are visible.
+  it fails, an unrestricted row first differs in the west at that depth and has the same entire centre future.
+  `SplitForecast.Visibility.stripe_visible`: departures from `1010…` at depth `d ≥ 9` arrive white and are visible.
 * `SplitForecast.Recurrent.recurrent_residue` and `SplitForecast.SeedLimits.recurring_siblings`: in every
   residue class of ages, one reference has departures at unbounded depths, each recurring after every age
   cutoff with one arrival colour. `SplitForecast.Recurrent.small_iff_tail_period` is the finite-cover
   criterion behind it, applied with Jen's theorem.
 * `SplitForecast.SeedFamilies.hidden_in_every_phase` and `SplitForecast.SeedLimits.one_arrival_phase`: under
-  an eventual period these splits are hidden, at white arrivals with opposite eastern neighbours, and one
-  arrival phase hides splits at every depth.
+  an eventual period, each launch phase has a branch of hidden splits at white arrivals with opposite
+  eastern neighbours. One arrival phase hides splits at every depth. The pairs may vary with depth.
 * `SplitForecast.Stripe.read_next`, `prescribe`, `read_visible`, `three_bits` and `code_repeats`: after
-  `K ≥ 7m+2` alternating western cells, black first, the next `h < 4m` western digits and the next `h`
-  centre readings determine each other, whatever the centre and the east.
+  `K ≥ 7m+2` alternating western cells, black first, the next `1 ≤ h < 4m` western digits and the
+  centre readings at ticks `K+1` through `K+h` determine each other for any initial centre and east.
 * `SplitForecast.CodeClock.least_period`, `half_rate` and `lower`: that code repeats in `K` exactly at the
   common periods of the odd right-edge words of width `h+2`, through the kit's `Rule30GateClocks`.
 * `SplitForecast.SeedBudget.no_alternation`: four western prefixes departing at `d`, `d+2` and `d+4` and

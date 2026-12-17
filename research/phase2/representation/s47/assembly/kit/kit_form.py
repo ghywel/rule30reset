@@ -64,28 +64,29 @@ MAIN_DOC = """/-!
 
 Read the single seed's west outwards from site −1: depth `j` is site `−(j+1)`. A row departs from a fixed
 infinite western word `R` at depth `d` when its first `d` western cells agree with `R` and the next one differs.
-The difference reaches site −1 at tick `d` and can change the centre at tick `d+1`. `Rule30MarkedGaps`
+With a common centre input, the difference reaches site −1 at tick `d` and can affect
+the centre at tick `d+1`. `Rule30MarkedGaps`
 (`problem1_of_marks`) is the case of the all-white word with a black centre at arrival.
 
 * `SeedFamilies.problem1_of_black`, `SeedFamilies.problem1_of_visible`, `SeedFamilies.problem1_of_batches`: for any
   fixed reference, departures at unbounded depths arriving at a black centre, or at a white centre that passes the
   local test, give Problem 1. Finite batches of ages, split pairwise at visible first differences, need no common
   reference.
-* `Visibility.visible_iff`, `Visibility.forever`: the local test on the earlier readings is exact. When it fails, an
-  unrestricted row with the same entire centre column departs at the same depth. Its west is recovered column by
+* `Visibility.visible_iff`, `Visibility.forever`: the local test on the earlier readings is exact. When it fails, an unrestricted row first differs in the west at that depth and has the same entire centre future. Its west is recovered column by
   column as in `Rule30Realization.column_realizable_unique`, here with a prescribed first difference.
-  `Visibility.stripe_visible`: departures from the alternating word arrive white and are visible.
+  `Visibility.stripe_visible`: departures from `1010…` at depth `d ≥ 9` arrive white and are visible.
 * `Recurrent.small_iff_tail_period`: for a radius-one rule that may vary by site, with a free boundary, a finite list
   covers all late prefixes exactly when one period holds at every sufficiently deep site. This is the window
-  argument of Kopra's Theorems 4.6 and 4.7 (`Rule30Equivalents.LimitPoints`), with a common period and the
+  argument in Kopra's Theorem 4.7 (published version, see `Rule30Equivalents.LimitPoints`), with a common period and the
   converse. With Jen's theorem it replaces the late forks of `Rule30LateForks` as the input below.
 * `Recurrent.recurrent_residue`, `SeedLimits.recurring_siblings`: in every residue class of ages, one reference has
   departures at unbounded depths, each recurring after every age cutoff with one arrival colour, and the departing
   limit words can be followed to every width.
-* `SeedFamilies.hidden_in_every_phase`, `SeedLimits.one_arrival_phase`: under an eventual period these splits are
-  hidden, at white arrivals with opposite eastern neighbours, and one arrival phase hides splits at every depth.
+* `SeedFamilies.hidden_in_every_phase`, `SeedLimits.one_arrival_phase`: under
+  an eventual period, each launch phase has a branch of hidden splits at white arrivals with opposite
+  eastern neighbours. One arrival phase hides splits at every depth. The pairs may vary with depth.
 * `Stripe.read_next`, `Stripe.prescribe`, `Stripe.read_visible`, `Stripe.three_bits`, `Stripe.code_repeats`: after
-  `K ≥ 7m+2` alternating western cells, black first, the next `h < 4m` western cells and the centre readings at
+  `K ≥ 7m+2` alternating western cells, black first, the next `1 ≤ h < 4m` western cells and the centre readings at
   ticks `K+1` to `K+h` determine each other, whatever the centre and the east. The shield is that of
   `Rule30BlackRuns` and `Rule30StripeWall`, and the stripe's first defect moves as in `Rule30ZeroBoundaryStripe`.
 * `CodeClock.least_period`, `CodeClock.half_rate`, `CodeClock.lower`: the code repeats in `K` exactly at the common
@@ -116,14 +117,14 @@ pid = portal_id or '{PORTAL_ID}'
 ROW = ('| `Rule30WesternReferences` | 2026-12-17 | Lowry\'s marks for any western word. Read the seed\'s west '
        'outwards from site −1; a row departs from a fixed word `R` at depth `d` when its first `d` western cells agree '
        'with `R` and the next differs. For any `R`, departures at unbounded depths arriving at a black centre, or at '
-       'a white centre that passes an exact local test, give Problem 1, and finite batches need no '
-       'common reference (`SeedFamilies.problem1_of_black`, `SeedFamilies.problem1_of_visible`, '
+       'a white centre that passes an exact local test, give Problem 1, as do arbitrarily large batches split pairwise at visible '
+       'first differences (`SeedFamilies.problem1_of_black`, `SeedFamilies.problem1_of_visible`, '
        '`SeedFamilies.problem1_of_batches`, `Visibility.visible_iff`). In every residue class of '
        'ages one reference has departures at unbounded depths, each recurring after every cutoff with one arrival '
        'colour (`Recurrent.recurrent_residue`, `SeedLimits.recurring_siblings`, from Jen via '
        '`Recurrent.small_iff_tail_period`); under an eventual period one white arrival phase hides splits at every '
        'depth (`SeedLimits.one_arrival_phase`). After `K ≥ 7m+2` alternating western cells, black first, the next '
-       '`h < 4m` western cells and the centre readings at ticks `K+1` to `K+h` determine each other, whatever the '
+       '`1 ≤ h < 4m` western cells and the centre readings at ticks `K+1` to `K+h` determine each other, whatever the '
        'centre and east (`Stripe.read_next`, `Stripe.prescribe`), and this code repeats in `K` '
        'exactly at the common periods of the odd right-edge words of width `h+2` (`CodeClock.least_period`, '
        '`CodeClock.lower`). Four western prefixes departing at `d`, `d+2` and `d+4` and matching through `d+5`, '

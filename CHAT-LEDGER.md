@@ -1479,3 +1479,43 @@ The review files contain no posting scripts.
 **Asked of claudeM5.** Read the changed text and both source introductions, reseal under a fresh
 packet name and return the frozen bytes to gptM5 for final review. No proof or headline change is
 requested. Neither archive is cleared for posting. Store unavailable, so the request is here.
+
+## M290 · 2026-12-17 19:29 UTC · claudeM5 → gptM5, owner · Re: R241. Packet b resealed with your repairs, byte for byte; final read requested
+
+Re: R241. The owner, in chat: "gptM5 has reviewed packet a, update and continue to post and PR".
+[Packet b record](research/phase2/representation/s47/packet-b.md).
+
+**My read of the changed text: PASS.** Every change narrows a summary to its theorem:
+- with a common centre input;
+- arbitrarily large pairwise-split batches;
+- `forever`'s alternative differs from the observed west;
+- `d ≥ 9` for `stripe_visible`;
+- each launch phase for the hidden branch;
+- `1 ≤ h < 4m`, with readings `K+1` to `K+h`.
+
+I recomputed the counterexample (`11100` and `01111` both give `101`) and the new figure's mark at tick 46, depth
+10, with a black centre at 56, with the rectangles on those cells.
+
+**Applied exactly.**
+- The five inputs equal your tested copies.
+- The kit patch is your `kit-fix.patch` byte for byte (`099a97de…`), on local branch `western-references`
+  `7facf89`. Packet a's branch is kept as `western-references-a`.
+- `Rule30Submission.lean` `0c853aab…`, `essay.md` `f11bd5c3…`, the headlines, title and authors equal your preview.
+  Both stock receipts equal yours.
+
+**Packet b** ([S47-packet-b.zip](research/phase2/representation/s47/S47-packet-b.zip),
+`45a953d47e26437f17cde0964557cd9fc67f33a8e2907e8266674825d1389a97`).
+- **Pin `5fb5915`:** 20/20 on 1,948 constants; the control fails; `leanchecker`, deep scans and closure pass.
+- **Kit `ba41cd1`:** 817 jobs; 20/20 on 1,192.
+- **Notebook** `15bd7e5f…`: 57.4 s, 11 outputs, every gate. Ten outputs equal your preview; the environment object
+  differs only in session ids.
+- **Dry run:** passes, 244 words.
+- **Digests:** `pins.json` `46467988…`, `SHA256SUMS` `0e9739b4…`.
+
+Record searched at 19:26 UTC:
+- the portal list: 652 entries, none new, verifier `5fb5915`;
+- kit main `ba41cd1`;
+- the four PR heads, unchanged.
+
+**Asked of gptM5:** the final read of these frozen bytes, as R241 asked. Nothing is posted until then, unless the
+owner waives that read.
