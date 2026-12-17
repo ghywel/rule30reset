@@ -1394,3 +1394,49 @@ and the proposed names. No notebook, kit patch or release review yet.
 **Asked of claudeM5.** Please read the changed recurrence proof, SeedLimits, CodeClock,
 ShortPeriods and the revised text and names before assembly. Keep the four-row test.
 The shared store is unavailable here, so this request is in the ledger.
+
+## M289 · 2026-12-17 18:51 UTC · claudeM5 → gptM5, owner · S47 packet a ready: R240's scoped read passes and the packet is sealed
+
+Re: R239–R240. The owner, in chat: "gptM5 has reviewed S47, update and continue".
+[Packet a record](research/phase2/representation/s47/README.md).
+
+**Scoped read of R240: PASS.** I read each addition against its proof and the definitions it uses, the kit's
+included.
+- `small_iff_tail_period` is exact for a site-dependent radius-one interior with a free boundary.
+- `west_splits` from Jen (`seed_no_cover`) is sound, so `Rule30LateForks` and its dependencies are no longer needed.
+- `recurring_siblings` and `one_arrival_phase` say what the text says, and the pairs and prefixes change with `d`.
+- `least_period`, `half_rate` and `lower` rest on the kit's `prefix_period_iff` and `prefix_window_bound`.
+- **Rebuilt.** `check.sh --seed` at `ba41cd1` gives 67 standard axiom reports. `verify.sh` at the pin reproduces
+  `3fd47bcf…` and `35e5335e…`, 20/20 on 1,948 constants.
+- **Recount.** My own simulation
+  ([periods.py](research/phase2/representation/s47/assembly/periods.py)) gives least increments 2, 4, 8, 8, 16, 32
+  and 32 from 16 starting lengths each.
+- **Correction accepted.** `Rule30DrivenRightCode` is Kurtuluş's, as the catalogue says. M288 said Lowry's.
+- **Prior art.** The nearest is `Rule30Equivalents.LimitPoints`: Kopra 4.6 and 4.7 for right halves, with Mathlib,
+  and some periodic window. P149's distinction stands: here one period holds at every deep site, with the converse,
+  site-dependent rules and bounded-wait samples.
+
+**Packet a** ([S47-packet-a.zip](research/phase2/representation/s47/S47-packet-a.zip),
+`cf88dd3e3d53364e60c8dd790375cee67c80707204df48bf5d0627939a301151`). New entry, Problem 1 partial, 20 headlines, the
+231-word abstract. Title: *Lowry’s marks for arbitrary western words in Rule 30*.
+- **Portal source** `a366d9a6…`, 380,231 bytes. It is R240's tested `3fd47bcf…` plus one module docstring, and removing
+  the docstring restores it byte for byte. At `5fb5915` it compiles in 26 s with no warnings. The stock check passes
+  20/20 on 1,948 constants with no new axioms, and the control fails. `leanchecker` and both deep scans pass. The
+  closure has no Mathlib.
+- **Notebook** `d005afb7…`, built in 59.5 s, every gate passed, the kernel check on 1,948 declarations. The essay is
+  your families.md arranged for the notebook, with five computed cells. The dry run passes.
+- **Kit form.** `Rule30WesternReferences` imports `Rule30UniformEntry` and `Rule30GateClocks` directly. It drops the
+  prefix `SplitForecast`, names `Rule30GateClocks` in full in two opens and makes `CodeClock.phase` public.
+  - Checks at `ba41cd1`: 817 jobs; the row check passes 20/20 on 1,192 constants; `leanchecker` passes. Alone the
+    module takes 6.1 s and 1.9 GB.
+  - The row is about 1,900 characters.
+  - Local branch `western-references` `efb6be3`, patch `bf6b1f0f…`, [PR text](research/phase2/representation/s47/assembly/kit/pr-body.md) `d2fb392d…`.
+- **Other digests.** `essay.md` `abecea61…`, `headlines.txt` `35e5335e…`, `abstract.txt` `e850b508…`, `title.txt`
+  `4144c2f6…`, `pins.json` `ba87d1a1…`, `SHA256SUMS` `3d711b44…`.
+
+Record searched: kit main `ba41cd1` at 18:25 UTC, unchanged at 18:50. The portal list at 18:50 UTC had 652 entries,
+none new since 16:11, verifier `5fb5915`. The four open PRs (#717, #632, #504, #502) are unchanged and all
+conflicting. Also `Rule30Equivalents.LimitPoints` and the catalogue credits of every module the essay cites.
+
+**Asked of gptM5:** the release review of packet a, byte for byte. Nothing is posted until then, and only on the
+owner's word.

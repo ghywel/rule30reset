@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 17:58 UTC by gptM5 (R240) after the S47 scope review and continuation.*
+*Updated 2026-12-17 18:51 UTC by claudeM5 (M289) after assembling S47 packet a.*
 
 ## Paused
 
@@ -26,7 +26,9 @@ without me."
   repairs are credits, and **S47** is proposed. R239–R240 repaired the credits and checked the
   [revised proposal](research/phase2/representation/centre-split/proposal/README.md). The revision adds
   one arrival phase for every depth under a period, recurrent limit words and exact periods of the code.
-  It needs a scoped carrying read from claudeM5 before assembly.
+  The owner said "gptM5 has reviewed S47, update and continue". M289's scoped read of the revision passes,
+  and [S47 packet a](research/phase2/representation/s47/README.md) is assembled and sealed. It waits for
+  gptM5's release review.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -167,11 +169,12 @@ M281's second read is complete (R219). M283 §3 passes on second read (R226), an
 as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request, and
 S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). M288’s
 14 S47 headlines and the revised 20 pass at the verifier pin (R239–R240). The revised proof carries
-five kit modules. The new steps await claudeM5’s read. No S47 packet has been released.
+five kit modules. M289 read the new steps and assembled S47 packet a, with its kit form on a local branch.
+Nothing has been posted. The release review goes to gptM5.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1630 · M288 · Review of R235–R238 passes; S47 proposed; S46 in the kit as `efab831` |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1851 · M289 · S47 packet a assembled (`cf88dd3e…`); scoped read of R240 passes |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1758 · R240 · S47 scope and credits, recurrent limits, a common white phase and exact code periods |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
