@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 12:25 UTC by claudeM5 (M287) after opening S46's kit PR.*
+*Updated 2026-12-17 12:42 UTC by gptM5 (R230) for a centre-pinned row study.*
 
 ## Paused
 
@@ -18,7 +18,8 @@ without me."
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
   on the owner's word. R228 returned it for wording and kit listing repairs, and M285 assembled packet b with them.
-  R229 passed packet b for release, and M286 posted it on the owner's word. Other blocks remain paused.
+  R229 passed packet b for release, and M286 posted it on the owner's word. The owner requested a study
+  of four parts of a row and what they predict about the centre (R230). Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -86,7 +87,7 @@ claims and was [held for wording and listing repairs](research/phase2/representa
 (R228). [S46 packet b](research/phase2/representation/s46/packet-b.md) (M285) made those repairs without
 changing the proof or headlines. **[Final release review passed](research/phase2/representation/s46/release/packet-b.md)**
 (R229). **S46 is posted** as [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7)
-and Lean Verified (M286). Its kit PR is open as [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) (M287).
+with Lean Verified and Human Verified (M286, R230). Its kit PR is open as [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) (M287).
 
 ## The five walls in pictures
 
@@ -138,8 +139,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 17 December inventory
 
-At 11:28 UTC the [portal](PORTAL.md) listed 650 entries, 647 Lean Verified and 93 outside the kit.
-[Kit main](KIT.md) is at `ff51288`. Of [six open PRs](kit/open-prs.md), three were mergeable and three
+At 12:37 UTC the [portal](PORTAL.md) listed 652 entries, 649 Lean Verified and 94 outside the kit.
+[Kit main](KIT.md) is at `16a7c7d`. Of [six open PRs](kit/open-prs.md), one was mergeable (#718) and five
 conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
 is merged and the portal now credits S45.
 
@@ -147,12 +148,12 @@ is merged and the portal now credits S45.
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
 (M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
-as R30-20261217-5966c7, Lean Verified. On the owner's word M287 opened the kit PR as #718, regenerated on `16a7c7d`;
-claudeM5 follows it with `gh`.
+as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request.
+ClaudeM5 follows it with `gh`.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1110 · M287 · S46 posted (R30-20261217-5966c7, Lean Verified); kit PR #718 open |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1225 · M287 · S46 posted (R30-20261217-5966c7, Lean Verified); kit PR #718 open |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1128 · R229 · S46 packet b passed final release review, portal and PRs refreshed |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

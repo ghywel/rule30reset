@@ -1,14 +1,14 @@
-<!-- kit-commit: ff51288 2026-12-17 -->
+<!-- kit-commit: 16a7c7d 2026-12-17 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ff51288` (main, 2026-12-17),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `16a7c7d` (main, 2026-12-17),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 809 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:24 UTC on 17 December the portal held 650 entries, 647 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 810 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:37 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -393,6 +393,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   complete predecessor tree of exactly any prescribed height (`Rule30WallRecordAncestry`); from check 2 on, two of any three consecutive first checks
   pass a share of rows in [1/40, 39/40], and check n has degree n or n − 1 (`Rule30FirstChecks`, `Rule30FirstCheckDegree`).
 - An output with arbitrarily far-right white cells has at most two whole-line predecessors. Every 2k-tick ancestor of a nonconstant spatially p-periodic row is 2^k p-periodic (`Rule30InverseSpatialPeriod`, `Rule30InverseSixBlack`).
+- **Inverse stacks.** A word of length 19q+3r synchronizes the three-state quotient for k=7q+r inverse
+  layers. If two orbits share that word and the next m cells reading west, they agree k ticks earlier on
+  m cells starting 26q+4r sites west of the word’s start. Minimum synchronizing lengths are subadditive
+  (`Rule30InverseTreeSync`). This gives a word for every k. Its occurrence in a given orbit is a separate question.
 - **Gap-language survivors.** If seed y survives to horizon 2m, the number Z of zeros in its trace at times
   0, 2, …, 2m−2 satisfies m ≤ 5Z and 3Z ≤ m+2. The canonical seed count N(H) is nondecreasing and
   N(10k+r) ≥ 2^k for all natural k and r. For H ≥ 17, swapping the initial (6,10) and (10,6) returns pairs the

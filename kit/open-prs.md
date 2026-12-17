@@ -1,18 +1,24 @@
 # Open Rule 30 Prize Kit pull requests
 
-17 December 2026, 11:24 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **6 open** against [main `ff51288`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ff51288e0ab96bdc0e3e530fca0fa4ec56a2552d), **3 mergeable** and **3 conflicting**.
+17 December 2026, 12:37 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **6 open** against [main `16a7c7d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/16a7c7daad41d1430836427319a7617936329fba), **1 mergeable** and **5 conflicting**.
 Mergeability describes conflicts at this snapshot only.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) | Add Rule30EastChannelCapacity: exact all-N far-east influence (2N-1)2^-N and SFT/Collatz-Wielandt capacity <= 0.44552 bits/tick | `e274504` | Mergeable |
-| [#716](https://github.com/WolframInstitute/Rule30PrizeKit/pull/716) | Add Rule30WildcardStripLadder: wildcard-NFA multi-width layered strip-ladder certificate engine | `a403195` | Mergeable |
-| [#715](https://github.com/WolframInstitute/Rule30PrizeKit/pull/715) | Add Rule30InverseTreeSync: 3-state minimal inverse quotient, subadditivity, and all-k 19/7 synchronization rate | `3fa21ce` | Mergeable |
+| [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) | Add Rule30SignedDamage: six 101 maps expose a changed cell, nine determine the row, and the sign of the base −2 difference | `7956799` | Mergeable |
+| [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) | Add Rule30EastChannelCapacity: exact all-N far-east influence (2N-1)2^-N and SFT/Collatz-Wielandt capacity <= 0.44552 bits/tick | `e274504` | Conflicting |
+| [#716](https://github.com/WolframInstitute/Rule30PrizeKit/pull/716) | Add Rule30WildcardStripLadder: wildcard-NFA multi-width layered strip-ladder certificate engine | `a403195` | Conflicting |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
 
-## Changes since 17 December, 10:34 UTC
+## Changes since 17 December, 11:24 UTC
+
+- [#715](https://github.com/WolframInstitute/Rule30PrizeKit/pull/715) closed after `Rule30InverseTreeSync` entered the kit in [ebb356c](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ebb356c). Its [portal entry](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-c14ca8) carries Kit Contribution.
+- [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) is S46, signed damage and the sharp six- and nine-map bounds. [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7) carries Lean Verified and Human Verified.
+- GitHub now marks both [#716](https://github.com/WolframInstitute/Rule30PrizeKit/pull/716#issuecomment-7802221416) and [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717#issuecomment-7804452457) conflicting. The maintainer queued #716 and asked #717 to reuse the existing word and spacetime definitions and border influence results.
+
+## Changes from 17 December, 10:34 UTC to 11:24 UTC
 
 - [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) adds the influence of a flip two cells inside the eastern edge of the input cone and a bound on centre-word growth with the left half fixed. Both are in [R30-20261217-f354e5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-f354e5).
 - The five earlier heads and their merge statuses are unchanged.
