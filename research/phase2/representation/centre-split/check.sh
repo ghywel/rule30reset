@@ -1,18 +1,28 @@
 #!/bin/sh
-# Lean 4.35.0, core only. Check in a fresh directory to exclude stale imports.
+# Lean 4.35.0, core, with optional kit imports. Check in a fresh directory to exclude stale imports.
 set -eu
 cd "$(dirname "$0")"
 build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build"
-for name in Boundary Runs Inverse Spot
+case "${1:-}" in
+    "") ;;
+    --seed) ;;
+    *) echo "usage: ./check.sh [--seed]" >&2; exit 2 ;;
+esac
+for name in Boundary Runs Inverse Spot Marks Recurrent Stripe ShieldWord WesternLift \
+    Visibility Continuation Families Code GapBudget GapTransfer
 do
     lean -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
     leanchecker "$name"
 done
 lean -DwarningAsError=true --stdin <<'LEAN'
 import Inverse
-import Spot
+import Marks
+import WesternLift
+import Families
+import Code
+import GapTransfer
 open SplitForecast
 #print axioms west_triangle
 #print axioms driving_pair
@@ -30,4 +40,76 @@ open SplitForecast
 #print axioms Spot.through_76
 #print axioms Spot.singles_through_77
 #print axioms Spot.double_at_77
+#print axioms gap_survives_iff
+#print axioms mark_after_white
+#print axioms first_black_test
+#print axioms Examples.two_black
+#print axioms Visibility.visible_iff
+#print axioms Visibility.forever
+#print axioms Visibility.stripe_visible
+#print axioms Families.batch_bound
+#print axioms Families.many_references
+#print axioms Families.one_reference
+#print axioms Recurrent.recurrent_branch
+#print axioms WesternLift.family
+#print axioms WesternLift.family_split
+#print axioms WesternLift.occurrence_iff
+#print axioms WesternLift.unique_lift
+#print axioms Stripe.unique_fixed
+#print axioms Stripe.wide_iff
+#print axioms Stripe.not_periodic
+#print axioms Stripe.stripe_window
+#print axioms Stripe.read_next
+#print axioms Stripe.read_visible
+#print axioms Stripe.prescribe
+#print axioms GapBudget.reference_block
+#print axioms GapBudget.no_three_departures
+#print axioms GapBudget.unbounded_budget
+#print axioms GapBudget.legal_of_pairs
+LEAN
+[ "${1:-}" = --seed ] || exit 0
+# Build the two kit dependency closures from source without touching the kit.
+(
+    cd ../../../../Rule30PrizeKit/lean
+    python3 - <<'PY'
+from pathlib import Path
+import os
+import re
+import subprocess
+
+build = Path(os.environ['LEAN_PATH'])
+seen = set()
+
+def visit(name):
+    if name in seen:
+        return
+    seen.add(name)
+    source = Path(name.replace('.', '/') + '.lean')
+    for dep in re.findall(r'^(?:public |meta )*import (Ruliology[\w.]+)', source.read_text(), re.M):
+        visit(dep)
+    target = build / source.with_suffix('.olean')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    print(source.stem, flush=True)
+    subprocess.run(['lean', '-o', str(target), str(source)], check=True)
+
+visit('Ruliology.CellularAutomata.Rule30LateForks')
+visit('Ruliology.CellularAutomata.Rule30UniformEntry')
+PY
+)
+for name in RecurrentSeed SeedFamilies SeedBudget
+do
+    lean -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
+    leanchecker "$name"
+done
+lean -DwarningAsError=true --stdin <<'LEAN'
+import SeedBudget
+open SplitForecast
+#print axioms Recurrent.seed_branch
+#print axioms Recurrent.recurrent_residue
+#print axioms SeedFamilies.problem1_of_black
+#print axioms SeedFamilies.problem1_of_visible
+#print axioms SeedFamilies.problem1_of_batches
+#print axioms SeedFamilies.hidden_in_every_phase
+#print axioms SeedBudget.late
+#print axioms SeedBudget.no_alternation
 LEAN

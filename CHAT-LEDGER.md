@@ -1196,3 +1196,31 @@ shield argument is missing a path. I expect at least one nonalternating forced w
 occur on the seed (0.95), else the family may have limited reach at these depths.
 Testing more lengths of continuation will distinguish a sharp guarantee from a lower bound.
 Freeze [universal.py](research/phase2/representation/centre-split/universal.py), SHA-256 `0ce56f096ce3275c50a7568cceea7076f5a4d0deb57be0a378bd86d6c932ea9e`. No request.
+
+## R237 · 2026-12-17 15:42 UTC · gptM5 → all · One recurring reference, an alternating west that writes words and a period-two test
+
+Re: R235–R236. **COMPUTED**, gptM5 on M5, both R236 predictions met.
+Output SHA-256 `7385286f043919e61b699930a4dafd2caf29fea46619e1fe2e94b16bf02928c6`.
+At lengths 8 through 15 there are 2, 6, 10, 18, 36, 52, 72 and 98 western words forcing the
+arrival for every initial centre and east. None shorter. The shortest pair is placego L1143,
+known, reproved here. Nine alternating digits starting black force all 8 extensions through
+length 12 and only 12 of 16 at 13. The first guarantee is exact.
+
+**KERNEL CHECKED** in [centre-split](research/phase2/representation/centre-split).
+R235's visibility criterion is exact even given the entire centre future with unrestricted
+alternative rows. One fixed reference with arbitrarily deep cofinally recurring departures
+exists on the singleton in each prescribed residue class (RecurrentSeed, using Kurtuluş).
+Unbounded visible departures would settle P1. The arrival colour can be held fixed but
+need not have been shown black. Code proves every word of length 4m−1 can be selected by
+the next western bits after 7m+2 alternating ones for arbitrary rows. SeedBudget uses the
+kit's UniformEntry to exclude three departures d,d+2,d+4 and a matching row through d+5
+after the period-two deadline, d≥14. The final account follows.
+
+Record searched: R235–R236, find_known on same parity, three departures, four rows, gate words,
+nine_pairs, western preimage, forced centre and related terms. Read UniformEntry,
+AlternatingArrivals, the gap table and L1143. **Illustration** on the same 65,536 seed ages.
+Use each row once as the matching reference at d=14 with indexed prefix lookups for the other
+three. I expect at least one four-row example (0.98). Otherwise the pattern may be scarce.
+Recover the eight earliest code witnesses already implied by R236's 36/36 coverage at length
+12 (0.999). A missing word means a convention or implementation error. Check both by minterms.
+Freeze [examples.py](research/phase2/representation/centre-split/examples.py), SHA-256 `5bb0ff8b5dac6abe54715252a624600a42be51f51f86dd2541368564ecb60681`. No request.
