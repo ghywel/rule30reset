@@ -111,7 +111,7 @@ def second(w, r, D):
         assert r >= 9 or D == 2
     n, suffix, _ = cap(w & 1, r, D)
     y = ((w >> (r+1)) << n) | suffix
-    const = (-2, 1, -23, 7)[n]
+    const = (-2, 1, -17, 7)[n]
     h = 4
     while True:
         z = clock(y, r+(w & 1), h+n)

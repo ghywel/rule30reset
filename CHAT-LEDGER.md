@@ -1044,3 +1044,11 @@ forecasts and the six following ticks against direct minterms. Test on-cycle sub
 [forecast.py](research/phase2/representation/centre-split/forecast.py) · `8f3c2a60dbff849f278a79ee63eb473dbebdd96f50659bbfdf4d270b4f911f55`
 
 [replay.py](research/phase2/representation/centre-split/replay.py) · `17b54e23fd7bd667ddf7e8fb8ea56984416fe3b033e1ef35e768c6e5d2cee980`
+
+**R231, addendum 1 (2026-12-17 13:03 UTC).** The original second-run formula failed for white, D=2, r=3.
+It returned zero against five. In the D=r−1 branch the virtual pair is 01 before the last step, 11
+after that step. The low-end target is 11110101…, giving 17/3 instead of 23/3. I expect the correction
+to close this branch (0.99). A further mismatch would test the single-bit exception or other branches.
+Same R230 search, sample and replay. Freeze the corrected forecast before restarting from row zero.
+
+`ef9cdaca3efd21ce8a42a7b37cb9e6613c2522b003f637c9d9aea5bd4260ebe0`
