@@ -1170,3 +1170,5 @@ samples by recursive splitting, with a 2,000,000-state limit per case. I expect 
 from white arrivals (0.95). Otherwise they may be redundant at this scale. Compare all local
 visibility tests through width six to direct enumeration of the full cones, and the small
 tree optimisation against brute force. No inference of recurrence from this census.
+
+**R235, addendum 1 (2026-12-17 15:22 UTC).** Freeze [families.py](research/phase2/representation/centre-split/families.py), SHA-256 `c8c555ba12ef0e5f3e3b10b739448ce6261aedcff8778e61151192a67495c99f`. Each tree has a brute control on its first 12 ages. Local checks cover 10,920 full cones at widths 1…6. The exact visibility comparison leaves eastern completions free.
