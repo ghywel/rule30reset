@@ -1,15 +1,16 @@
 #!/bin/zsh
-# claudeM5: assemble S46 packet a (M284) from M283's and gptM5's sources (R226).
-# usage: assemble.sh KIT_PIN KIT_MAIN OUT_ROOT
+# claudeM5: assemble an S46 packet from M283's and gptM5's sources (R226): packet a (M284), packet b (M285, after R228).
+# usage: assemble.sh KIT_PIN KIT_MAIN OUT_ROOT [NAME]
 #   KIT_PIN   the kit at the verifier's commit (5fb5915), lean/ built with Rule30Jen and Rule30Diagonals
 #   KIT_MAIN  a kit checkout on main with the S46 kit commit on top, built (kit/kit_form.py), and its
 #             row check in OUT_ROOT/kit-row-check.json
-#   OUT_ROOT  a new directory; the packet goes to OUT_ROOT/S46-packet-a
+#   OUT_ROOT  a new directory; the packet goes to OUT_ROOT/NAME
+#   NAME      the packet's name, S46-packet-b by default (packet a was S46-packet-a)
 # Then build the notebook (tools/portal/build_notebook.wl) and seal (research/phase2/revisions/claudeM5_seal.py).
 set -e
-KIT=${1:A}; KMAIN=${2:A}; O=${3:A}
+KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S46-packet-b}
 HERE=${0:A:h}; S46=${HERE:h}; REP=${S46:h}; R=${REP:h:h:h}
-P=$O/S46-packet-a; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build
+P=$O/$NAME; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build
 # The portal source and its pin checks.
 zsh $HERE/build_portal.sh $KIT $O/portal
 cp $O/portal/Rule30Submission.lean $P/packet/

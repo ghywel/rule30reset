@@ -89,8 +89,8 @@ MAIN_DOC = """/-!
 
 Rows are read from a right edge that moves one site east per tick, padded white to the east: bit `j` of a row is
 the cell at depth `j`. The `101` map `mark a` marks the western cell of every black–white–black triple, and `read`
-weighs depth `j` by `(-2)^j`, as in `Rule30NegabinaryTripling`. Two rows that agree from some depth westward, with
-any common western extension, have a finite signed difference `D = read b - read a`.
+weighs depth `j` by `(-2)^j`, as in `Rule30NegabinaryTripling`. For two distinct rows agreeing at all depths at or beyond
+`n`, take the finite difference `D = read b n - read a n`. This works for any common western extension.
 
 Observation by whole `101` maps:
 * `six_maps_expose_a_flip`, `five_maps_can_miss_a_flip`: six maps, at ticks 0 to 5, expose any single changed
@@ -102,7 +102,8 @@ Observation by whole `101` maps:
   (`Rule30Certificates/MaskHistories`). For a single change all later inputs are shared, and six ticks suffice.
 
 The signed difference:
-* `DamagePyramid.damage_tick`: `D' = 3 * D - 2 * ΔB`, with `ΔB` the same difference of the maps.
+* With two white padding cells, `DamagePyramid.damage_tick` gives `D' = 3 * D - 2 * ΔB`, with `ΔB` the same
+  difference of the maps. `DamagePyramid.Discount.Tracks.tick` handles any common western tail.
 * `one_flip_triples_at_most_five_times`, `no_nine_triplings_in_a_row`, `triplings_attained`: a single flip's `D`
   triples without correction at most five times from the start, no nonzero finite `D` nine times in a row, and
   both bounds are attained.
@@ -156,26 +157,26 @@ t = t[:imports[-1]] + 'public import ' + ROOT + '\n' + t[imports[-1]:]
 ruli.write_text(t, encoding='utf-8')
 
 pid = portal_id or '{PORTAL_ID}'
-ROW = ('| `Rule30SignedDamage` | 2026-12-16 | Whole `101` maps over time, and the signed base −2 difference of two rows. '
+ROW = ('| `Rule30SignedDamage` | 2026-12-17 | Whole `101` maps over time, and the signed base −2 difference of two rows. '
        'Read rows from a right edge moving one site east per tick, with white to the east and any western extension, '
        'and mark the western cell of each black–white–black triple. If two rows differ in exactly one cell, their maps '
-       'differ at one of ticks 0 to 5; five ticks can miss it (`six_maps_expose_a_flip`, `five_maps_can_miss_a_flip`). '
+       'differ at one of ticks 0 to 5. Five ticks can miss it (`six_maps_expose_a_flip`, `five_maps_can_miss_a_flip`). '
        'Any two different rows have different maps at one of ticks 0 to 8, and depths below `j + 8` fix the cell at depth '
-       '`j`; eight ticks can miss a difference (`nine_maps_determine_a_row`, `nine_maps_read_each_depth`, '
+       '`j`. Eight ticks can miss a difference (`nine_maps_determine_a_row`, `nine_maps_read_each_depth`, '
        '`eight_maps_can_miss_a_difference`). In the base −2 reading of `Rule30NegabinaryTripling` the difference `D` of '
-       'two rows that agree from some depth westward satisfies `D′ = 3D − 2ΔB` with `ΔB` the difference of their maps, '
-       'so one flip triples uncorrected at most five times from the start and no finite difference nine times running, '
+       'two distinct rows that agree from some depth westward satisfies `D′ = 3D − 2ΔB` with `ΔB` the difference of their maps, '
+       'so a single flip gives at most five initial triplings and any such pair gives at most eight consecutive triplings, '
        'both attained (`one_flip_triples_at_most_five_times`, `no_nine_triplings_in_a_row`, `triplings_attained`). '
-       '`D` has the sign of its deepest term `(−2)^K (b_K − a_K)` (`DamagePyramid.sign_top`): an advance over a white '
+       '`D` has the sign of its deepest term `(−2)^K (b_K − a_K)` (`DamagePyramid.sign_top`). An advance over a white '
        'cell or a hold keeps it, an advance over a black cell or a one-site retreat reverses it (`DamagePyramid.advance`, '
        '`DamagePyramid.hold`, `DamagePyramid.retreat_one`), and a retreat of `r` sites reverses it exactly when the old '
-       'black copy\'s new front cell differs from `r mod 2`, which one shared cell can decide for the same input '
+       'black copy\'s new front cell differs from `r mod 2`. For each `r ≥ 2` one shared cell can select either sign for the same input '
        'difference (`DamagePyramid.retreat_sign`, `DamagePyramid.both_signs`). The series of `ΔB_t / 3^t` converges '
        'exactly when `2^(K_t) / 3^t → 0`, and then `D₀` is two thirds of its sum '
-       '(`DamagePyramid.Discount.convergence_iff`, `DamagePyramid.Discount.sum_recovers`); the flip at depth 1200 of '
-       'the seed\'s row 800 rides the white left diagonal 399 with `2^(1199+2n) < |D_n| < 2^(1201+2n)` '
+       '(`DamagePyramid.Discount.convergence_iff`, `DamagePyramid.Discount.sum_recovers`). The flip at depth 1200 of '
+       'the seed\'s row 800 rides the white left diagonal 399 with `2^(1199+2n) < abs(D_n) < 2^(1201+2n)` '
        '(`Ride.growth`, with `Rule30Diagonals`). `Rule30ErrorEdge` and `Rule30RootedFront` give the XOR motion of the '
-       'front; `Rule30SourceObservables` recovers a four-cell band from three adjacent `10` sources. Data in '
+       'front. `Rule30SourceObservables` recovers a four-cell band at time one from three adjacent `10` sources with the fifth-cell update retained. Data in '
        '`Rule30Certificates/MaskHistories`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as '
        'Rule 30 Prize submission [' + pid + '](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/' + pid
        + '). | `six_maps_expose_a_flip`, `nine_maps_determine_a_row`, `nine_maps_read_each_depth`, '

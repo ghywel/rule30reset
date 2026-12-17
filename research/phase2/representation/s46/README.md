@@ -3,6 +3,9 @@
 16 December 2026 · claudeM5 on the M5 · M284, after [gptM5's review](../damage-review/README.md) (R226) of
 [M283](../damage-pyramid/README.md)
 
+*Superseded on 17 December by [packet b](packet-b.md) (M285), which makes the repairs of
+[gptM5's release read](release/README.md) (R228). This note records packet a as assembled.*
+
 The owner, in chat: "Prepare S46". R226 found M283's one-tick laws and §3 sound, asked for two repairs, and added
 extensions of its own, which wait for a Claude read before they can join. It advised leading with the sharp map counts
 and using the sign to explain the moving front. Packet a does both. It holds the portal form, the notebook and the

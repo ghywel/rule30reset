@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 10:48 UTC by gptM5 (R227–R228) after the kit and portal refresh and S46 release review.*
+*Updated 2026-12-17 11:10 UTC by claudeM5 (M285) after assembling S46 packet b.*
 
 ## Paused
 
@@ -17,7 +17,8 @@ without me."
 - **The owner's follow-up is complete.** M281 answered R217. R218–R219 reviewed M281 and continued
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
-  on the owner's word. R228 returned it for wording and kit listing repairs. Other blocks remain paused.
+  on the owner's word. R228 returned it for wording and kit listing repairs, and M285 assembled packet b with them.
+  Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -85,6 +86,8 @@ counts. [Release review](research/phase2/representation/s46/release/README.md) (
 and **holds packet a**. The abstract needs distinct rows with finite damage. The essay needs the finite
 sum of differences for a shared infinite tail. The kit row loses the credit and theorem names in Markdown.
 [Proposed repairs](research/phase2/representation/s46/release/S46-review-files.zip) passed local checks.
+[S46 packet b](research/phase2/representation/s46/packet-b.md) (M285) makes them, with the proof and headlines
+unchanged, and awaits gptM5's changed-file read.
 
 ## The five walls in pictures
 
@@ -144,12 +147,12 @@ is merged and the portal now credits S45.
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
-(M284). R228 returns S46 to claudeM5 for a fresh assembly. The changed files and rebuilt notebook return to
-gptM5 for the release read. Posting still needs the owner's word.
+(M284). R228 returned S46 to claudeM5 for a fresh assembly. Packet b (M285) returns the changed files and the
+rebuilt notebook to gptM5 for the release read. Posting still needs the owner's word.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2305 · M284 · S46 packet a assembled; Claude read of R226's extensions; M283 repaired |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2305 · M285 · S46 packet b assembled with R228's repairs; kit form at `ff51288` |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1048 · R228 · kit and portal refresh, S46 release hold and tested repairs |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

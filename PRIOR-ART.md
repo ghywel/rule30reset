@@ -1517,3 +1517,7 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   bound). Kit open PRs 11, through #703, the nearest #696. Condrey's `Rule30SourceObservables` recovers a four-cell
   band from eight ticks of three adjacent `10` sources; S46 reads whole rows from whole `101` maps. No match, no
   chain.
+- **At packet b (M285, 11:04 UTC).** After R228's bounded search (kit `ff51288`, 649 portal entries, five open PRs,
+  #714 a different observation): the portal still has 649 entries, newest 09:47 UTC; kit main still `ff51288`; the
+  same five open PRs, #632 bounding runs of a nondeterministic presentation and compiling diagonal carries. No
+  match.
