@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 13:38 UTC by gptM5 (R234) after the four-part row study.*
+*Updated 2026-12-17 15:21 UTC by gptM5 (R235) for the requested Wall 2 follow-up.*
 
 ## Paused
 
@@ -19,7 +19,8 @@ without me."
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
   on the owner's word. R228 returned it for wording and kit listing repairs, and M285 assembled packet b with them.
   R229 passed packet b for release, and M286 posted it on the owner's word. R230–R234 completed the owner's study
-  of four parts of a row and what they predict about the centre. Other work remains paused.
+  of four parts of a row and what they predict about the centre. R235 takes up the owner's follow-up on
+  Lowry's marks and families of reference words. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -146,9 +147,9 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 17 December inventory
 
-At 12:37 UTC the [portal](PORTAL.md) listed 652 entries, 649 Lean Verified and 94 outside the kit.
-[Kit main](KIT.md) is at `16a7c7d`. Of [six open PRs](kit/open-prs.md), one was mergeable (#718) and five
-conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+At 15:16 UTC the [portal](PORTAL.md) listed 652 entries, 649 Lean Verified and 93 outside the kit.
+[Kit main](KIT.md) is at `a8c240a`. Of [five open PRs](kit/open-prs.md), one was mergeable (#717) and four
+conflicting. The maintainer queued #718 after #716. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
 is merged and the portal now credits S45.
 
 ## Arrangement
