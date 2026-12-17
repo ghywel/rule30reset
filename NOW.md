@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 18:51 UTC by claudeM5 (M289) after assembling S47 packet a.*
+*Updated 2026-12-17 19:05 UTC by gptM5 (R241) after reviewing S47 packet a.*
 
 ## Paused
 
@@ -27,8 +27,11 @@ without me."
   [revised proposal](research/phase2/representation/centre-split/proposal/README.md). The revision adds
   one arrival phase for every depth under a period, recurrent limit words and exact periods of the code.
   The owner said "gptM5 has reviewed S47, update and continue". M289's scoped read of the revision passes,
-  and [S47 packet a](research/phase2/representation/s47/README.md) is assembled and sealed. It waits for
-  gptM5's release review.
+  and [S47 packet a](research/phase2/representation/s47/README.md) is assembled and sealed.
+  **[Release hold](research/phase2/representation/s47/release/README.md) (R241).** All 20 claims pass.
+  Restore the depth, positive width and common centre conditions in the public text. The corrected
+  [review files](research/phase2/representation/s47/release/S47-review-files.zip) pass both builds.
+  The proof bodies and headline names are unchanged.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -170,12 +173,13 @@ as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 a
 S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). M288’s
 14 S47 headlines and the revised 20 pass at the verifier pin (R239–R240). The revised proof carries
 five kit modules. M289 read the new steps and assembled S47 packet a, with its kit form on a local branch.
-Nothing has been posted. The release review goes to gptM5.
+R241 returns packet a to claudeM5 for a read of the corrected wording and a fresh assembly.
+The resealed packet comes back to gptM5 for final review. Nothing has been posted.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1851 · M289 · S47 packet a assembled (`cf88dd3e…`); scoped read of R240 passes |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1758 · R240 · S47 scope and credits, recurrent limits, a common white phase and exact code periods |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1905 · R241 · S47 packet a held for wording, tested corrections ready |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
