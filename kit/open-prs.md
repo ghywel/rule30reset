@@ -1,17 +1,21 @@
 # Open Rule 30 Prize Kit pull requests
 
-17 December 2026, 15:17 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **5 open** against [main `a8c240a`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a8c240a9c4c073dddccac4ac8525e984985e5e6e), **1 mergeable** and **4 conflicting**.
+17 December 2026, 16:23 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **4 open** against [main `ba41cd1`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ba41cd1), **0 mergeable** and **4 conflicting**.
 Mergeability describes conflicts at this snapshot only.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) | Add Rule30SignedDamage: six 101 maps expose a changed cell, nine determine the row, and the sign of the base −2 difference | `7956799` | Conflicting |
-| [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) | Add Rule30EastChannelCapacity: exact all-N far-east influence (2N-1)2^-N and SFT/Collatz-Wielandt capacity <= 0.44552 bits/tick | `e274504` | Mergeable |
+| [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) | Add Rule30EastChannelCapacity: exact all-N far-east influence (2N-1)2^-N and SFT/Collatz-Wielandt capacity <= 0.44552 bits/tick | `e274504` | Conflicting |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
 
-## Changes since 17 December, 12:37 UTC
+## Changes since 17 December, 15:17 UTC
+
+- **S46** entered the kit as [efab831](https://github.com/WolframInstitute/Rule30PrizeKit/commit/efab831), with the count of 813 modules and a shortened catalogue row in [ba41cd1](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ba41cd1). The maintainer closed [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) at 16:13 UTC. The row keeps the headlines, the credit and the submission link.
+- GitHub now marks [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) conflicting at the same head. The other three heads are unchanged.
+
+## Changes from 17 December, 12:37 UTC to 15:17 UTC
 
 - [#716](https://github.com/WolframInstitute/Rule30PrizeKit/pull/716) closed after the kit added `Rule30WildcardStripLadder` in [7c48bef](https://github.com/WolframInstitute/Rule30PrizeKit/commit/7c48bef). The [portal entry](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-092d8e) carries Kit Contribution.
 - The [maintainer](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718#issuecomment-7806263780) queued #718 (S46) after #716 as `efab831`. It remains open and GitHub marks it conflicting. The [portal entry](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7) still carries Lean Verified and Human Verified.

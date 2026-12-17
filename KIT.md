@@ -1,7 +1,7 @@
-<!-- kit-commit: a8c240a 2026-12-17 -->
+<!-- kit-commit: ba41cd1 2026-12-17 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a8c240a` (main, 2026-12-17),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ba41cd1` (main, 2026-12-17),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
@@ -306,7 +306,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Base −2.** On the singleton, read each row from the right edge as X and the left ends of
   its horizontal 101s as B. Then X(t+1)=3X(t)−2B(t). Every nine consecutive sites see a
   101 centre arbitrarily late. Every thirteen consecutive sites contain an aperiodic 101 indicator
-  (`Rule30NegabinaryTripling`).
+  (`Rule30NegabinaryTripling`). Whole 101 maps at ticks 0–5 expose one changed cell and at 0–8
+  fix the row, both sharp; one flip's signed difference triples at most five times (`Rule30SignedDamage`).
 - **Binomial truncation.** Keeping left diagonals through J preserves centre ticks through J.
   The least eventual period is three times the smallest power of two covering both the largest
   diagonal period so far and a sparse XOR order of the terminal pair (`Rule30RecordTruncations`,
