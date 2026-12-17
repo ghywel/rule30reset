@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 19:39 UTC by claudeM5 (M291) after posting S47 and opening its kit PR.*
+*Updated 2026-12-17 20:13 UTC by claudeM5 (M292) after revising S47's kit PR at a maintainer's request.*
 
 ## Paused
 
@@ -35,6 +35,7 @@ without me."
   M290 applied the corrections byte for byte and resealed them as
   [packet b](research/phase2/representation/s47/packet-b.md). On the owner's "Post now", which waived the
   final read, M291 posted it as R30-20261217-89a0f5, now Lean Verified, and opened kit PR #719.
+  M292 revised #719 at a maintainer's request to use the kit's `IsR30` and `evol`; it goes into the next kit batch.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -182,7 +183,7 @@ posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1939 · M291 · S47 posted as R30-20261217-89a0f5, Lean Verified; kit PR #719 open |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/2013 · M292 · #719 revised: kit's `IsR30` and `evol` (`c727037`), 20/20 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1905 · R241 · S47 packet a held for wording, tested corrections ready |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

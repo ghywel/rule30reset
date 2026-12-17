@@ -21,13 +21,14 @@ This adds one catalogue module, `Rule30WesternReferences`. Read the single seed'
 
 **Layout.** The module carries the portal proof under `Ruliology.CellularAutomata.Rule30WesternReferences`, twenty sections in the portal's order.
 - The portal source carries `Rule30UniformEntry` and its four dependencies, which are newer than the verifier's revision. Here they are imported, with `Rule30GateClocks`, `Rule30Jen` and `Rule30Prize`.
+- The kit keeps one copy of each definition. The portal's `Rule` is `Rule30CoincidentForks.IsR30` here, and the private `evolve` in `Visibility` is `Rule30Realization.evol`. Both state the update through `Rule30Jen.rule`. `isR30_iff`, proved by `Iff.rfl`, writes Rule 30 out for the rewrites that need it.
 - The portal's internal namespace prefix `SplitForecast` is dropped, so `Rule30Submission.SplitForecast.Visibility.visible_iff` is `Rule30WesternReferences.Visibility.visible_iff` here.
 - The two selective opens of `Rule30GateClocks` name the namespace in full. Inside `Ruliology.CellularAutomata` the short name also resolves through the enclosing namespace, and the opened names would count as ambiguous.
 - `CodeClock.phase` is public here, because the module system exports the body of `CodeClock.edge`. The [script that writes this module](https://github.com/ghywel/rule30reset/blob/main/research/phase2/representation/s47/assembly/kit/kit_form.py) is in the rule30reset record.
 
 **Checks.** Core Lean 4.35.0 at `ba41cd1`.
-- **Build.** The module builds, and the whole catalogue builds with it (`lake build Ruliology`, 817 jobs). Compiled alone it takes 6.0 s and 1.9 GB on an M5 laptop, with no warning.
-- **Stock partial check.** `Rule30WesternReferences` passes with its twenty headlines, standard axioms only, 1,192 constants. A planted absent headline fails. The standalone `leanchecker` passes.
+- **Build.** The module builds, and the whole catalogue builds with it (`lake build Ruliology`, 817 jobs). Compiled alone it takes about 9 s and 1.9 GB on an M5 laptop, with no warning.
+- **Stock partial check.** `Rule30WesternReferences` passes with its twenty headlines, standard axioms only, 1,185 constants. A planted absent headline fails. The standalone `leanchecker` passes.
 - **Portal.** The portal source, with the five carried modules, passes the stock check at the verifier's revision: 1,948 constants, 20 of 20 headlines, standard axioms only.
 - **Catalogue.** The module files go from 813 to 814, and `Rule30PrizeKit.lean` gives the new count. The row ends the table *Added in the kit*.
 

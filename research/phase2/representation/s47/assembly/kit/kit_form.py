@@ -16,6 +16,10 @@ What changes for the catalogue:
   opened names then count as ambiguous.
 * `private` is removed from the definitions listed in UNPRIVATE: the module system exports the bodies of public
   definitions, which cannot name private ones.
+* The kit keeps one copy of each definition (a maintainer, on the pull request). The predicate `Rule` is the kit's
+  `Rule30CoincidentForks.IsR30`, opened once by its full name, and `Visibility`'s private `evolve` is
+  `Rule30Realization.evol`. Both state the same update through `Rule30Jen.rule`, so they agree with the
+  portal's definitions after `rule` unfolds; the proof repairs this needs are listed in REPAIRS.
 Then the module's `public import` goes at the end of lean/Ruliology.lean, its row at the end of the table
 *Added in the kit* in lean/README.md, with `{PORTAL_ID}` left in the credit line unless PORTAL_ID is given, and the
 catalogue count in Rule30PrizeKit.lean is raised to the number of module files.
@@ -31,7 +35,89 @@ ROOT = 'Ruliology.CellularAutomata.' + NAME
 CA = kit / 'lean' / 'Ruliology' / 'CellularAutomata'
 ORDER = ('Boundary Runs Recurrent Stripe ShieldWord Visibility Continuation Families Code Rhythm GapBudget '
          'GapTransfer Limits TailCover RecurrentSeed SeedFamilies SeedBudget SeedLimits CodeClock ShortPeriods').split()
-KIT_IMPORTS = ['Rule30Prize', 'Rule30Jen', 'Rule30GateClocks', 'Rule30UniformEntry']
+KIT_IMPORTS = ['Rule30Prize', 'Rule30Jen', 'Rule30GateClocks', 'Rule30UniformEntry', 'Rule30CoincidentForks',
+               'Rule30Realization']
+PORTAL_IMPORTS = KIT_IMPORTS[:4]
+RULE_DEF = 'def Rule (x : Film) : Prop :=\n  ∀ t i, x (t+1) i = (x t (i-1) ^^ (x t i || x t (i+1)))\n\n'
+EVOLVE_DEF = ('private def evolve (r : Int → Bool) : Film\n  | 0 => r\n'
+              '  | t+1 => fun i => evolve r t (i-1) ^^ (evolve r t i || evolve r t (i+1))\n\n')
+SHARED_OPEN = 'open Ruliology.CellularAutomata.Rule30CoincidentForks (IsR30)\n\n'
+ISR30_IFF = ('/-- The kit\'s `Rule30CoincidentForks.IsR30`, with Rule 30 written out. -/\n'
+             'theorem isR30_iff {x : Film} :\n'
+             '    IsR30 x ↔ ∀ t i, x (t+1) i = (x t (i-1) ^^ (x t i || x t (i+1))) := Iff.rfl\n\n')
+RULE_USES = 98
+EVOLVE_USES = 7
+# Proof repairs for `IsR30`, file -> [(old, new, count)]. A rewrite with a rule hypothesis now leaves
+# `rule a b c`; `isR30_iff.1 hx` rewrites to the written-out form, as the portal's `Rule` did.
+REPAIRS = {
+    'Boundary': [
+        ('rw [hx, west, ih i hi',
+         'rw [isR30_iff.1 hx, west, ih i hi', 1),
+        ('rw [hx, show (1:Int)-1 = 0 by rfl,',
+         'rw [isR30_iff.1 hx, show (1:Int)-1 = 0 by rfl,', 1),
+        ('rw [hx]\n',
+         'rw [isR30_iff.1 hx]\n', 1),
+    ],
+    'Runs': [
+        ('rw [hx,hy,prev (i-1)',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hy,prev (i-1)', 1),
+        ('rw [hx,hx]',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hx]', 1),
+    ],
+    'Stripe': [
+        ('rw [h,hx]',
+         'rw [h,isR30_iff.1 hx]', 1),
+        ('rw [hx (t+8), hx (t+8),',
+         'rw [isR30_iff.1 hx (t+8), isR30_iff.1 hx (t+8),', 1),
+        ('rw [hx, show i-(j:Int)-1=i-↑(j+1) by omega,',
+         'rw [isR30_iff.1 hx, show i-(j:Int)-1=i-↑(j+1) by omega,', 1),
+    ],
+    'ShieldWord': [
+        ('rw [hx,show -1-(j:Int)-1 = -1-↑(j+1) by omega,ih (j+1)',
+         'rw [isR30_iff.1 hx,show -1-(j:Int)-1 = -1-↑(j+1) by omega,ih (j+1)', 1),
+        ('rw [hx,hy,show -1-(j:Int)-1 = -1-↑(j+1) by omega',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hy,show -1-(j:Int)-1 = -1-↑(j+1) by omega', 2),
+    ],
+    'Visibility': [
+        ('rw [gate,gate,hx d 1,',
+         'rw [gate,gate,isR30_iff.1 hx d 1,', 1),
+        ('rw [hx,hz,s (i-1)',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hz,s (i-1)', 1),
+        ('by omega,hx,hz,\n',
+         'by omega,isR30_iff.1 hx,isR30_iff.1 hz,\n', 1),
+        ('rw [show u = d+1 by omega,hx,hz,',
+         'rw [show u = d+1 by omega,isR30_iff.1 hx,isR30_iff.1 hz,', 1),
+        ('rw [hx,hz,ww (',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hz,ww (', 2),
+        ('rw [hz,hy.2.1 t ht i',
+         'rw [isR30_iff.1 hz,hy.2.1 t ht i', 1),
+    ],
+    'Continuation': [
+        ('private theorem extRule : IsR30 (extend x y) := by\n  intro t i\n',
+         'private theorem extRule : IsR30 (extend x y) := by\n  rw [isR30_iff]\n  intro t i\n', 1),
+        ('rw [extRule,hy.2.1 t ht i',
+         'rw [isR30_iff.1 extRule,hy.2.1 t ht i', 1),
+    ],
+    'Code': [
+        ('← Nat.add_assoc,hx,hy,',
+         '← Nat.add_assoc,isR30_iff.1 hx,isR30_iff.1 hy,', 2),
+        ('rw [hx,hy,show (0:Int)+1=1 by decide,g] at eq',
+         'rw [isR30_iff.1 hx,isR30_iff.1 hy,show (0:Int)+1=1 by decide,g] at eq', 1),
+    ],
+    'Rhythm': [
+        ('rw [hx, show -1-↑(K+1-t)-(1:Int) = -1-↑(K+2-t) by omega,',
+         'rw [isR30_iff.1 hx, show -1-↑(K+1-t)-(1:Int) = -1-↑(K+2-t) by omega,', 1),
+    ],
+    'GapBudget': [
+        ('rw [rx, ry, right,',
+         'rw [isR30_iff.1 rx, isR30_iff.1 ry, right,', 1),
+    ],
+    'CodeClock': [
+        ('rw [hx,show -1-↑(K-(t+1)+j)-(1:Int) = -1-↑(K-t+j) by omega,prev,',
+         'rw [isR30_iff.1 hx,show -1-↑(K-(t+1)+j)-(1:Int) = -1-↑(K-t+j) by omega,prev,', 1),
+    ],
+}
+uses = {}
 UNPRIVATE = {'CodeClock': ['private def phase (K : Nat)']}
 QUALIFY = {'CodeClock': 1, 'ShortPeriods': 1}
 
@@ -42,7 +128,7 @@ def body(name):
         m = re.match(r'^import (\S+)$', line)
         if m:
             mod = m[1]
-            assert mod in ORDER or mod == 'Init' or mod in ['Ruliology.CellularAutomata.' + k for k in KIT_IMPORTS], mod
+            assert mod in ORDER or mod == 'Init' or mod in ['Ruliology.CellularAutomata.' + k for k in PORTAL_IMPORTS], mod
             continue
         if line in ('namespace SplitForecast', 'end SplitForecast'):
             continue
@@ -56,6 +142,18 @@ def body(name):
     for old in UNPRIVATE.get(name, []):
         assert text.count(old) == 1, (name, old)
         text = text.replace(old, old.replace('private ', '', 1))
+    if name == 'Boundary':
+        assert text.count(RULE_DEF) == 1, 'Rule definition'
+        text = text.replace(RULE_DEF, ISR30_IFF)
+    if name == 'Visibility':
+        assert text.count(EVOLVE_DEF) == 1, 'evolve definition'
+        text = text.replace(EVOLVE_DEF, '')
+        text, n = re.subn(r'\bevolve\b', 'Rule30Realization.evol', text)
+        assert n == EVOLVE_USES, ('evolve uses', n)
+    text, uses[name] = re.subn(r'\bRule\b(?!\s*30)', 'IsR30', text)
+    for old, new, k in REPAIRS.get(name, []):
+        assert text.count(old) == k, (name, old, text.count(old))
+        text = text.replace(old, new)
     return 'section\n\n' + text + '\nend\n'
 
 
@@ -70,8 +168,8 @@ the centre at tick `d+1`. `Rule30MarkedGaps`
 
 * `SeedFamilies.problem1_of_black`, `SeedFamilies.problem1_of_visible`, `SeedFamilies.problem1_of_batches`: for any
   fixed reference, departures at unbounded depths arriving at a black centre, or at a white centre that passes the
-  local test, give Problem 1. Finite batches of ages, split pairwise at visible first differences, need no common
-  reference.
+  local test, give Problem 1. Arbitrarily large finite batches of ages, split pairwise at visible first differences,
+  also suffice without a common reference.
 * `Visibility.visible_iff`, `Visibility.forever`: the local test on the earlier readings is exact. When it fails, an unrestricted row first differs in the west at that depth and has the same entire centre future. Its west is recovered column by
   column as in `Rule30Realization.column_realizable_unique`, here with a prescribed first difference.
   `Visibility.stripe_visible`: departures from `1010…` at depth `d ≥ 9` arrive white and are visible.
@@ -96,13 +194,15 @@ the centre at tick `d+1`. `Rule30MarkedGaps`
 * `SeedBudget.no_alternation`: four western prefixes departing at `d`, `d+2` and `d+4` and matching through `d+5`,
   for some `d ≥ 14`, at arbitrarily late ages, exclude an eventually alternating centre, by `Rule30UniformEntry`.
 
-Compare `Rule30CoincidentForks`, `Rule30MaskedForkRate` and `Rule30DrivenRightCode`. None of these statements
+Compare `Rule30CoincidentForks`, `Rule30MaskedForkRate` and `Rule30DrivenRightCode`. Spacetime arrays obey Rule 30
+in the sense of `Rule30CoincidentForks.IsR30`, and rows evolve by `Rule30Realization.evol`. None of these statements
 settles a prize problem.
 -/"""
 
 main_module = ('module\n\n' + ''.join(f'public import Ruliology.CellularAutomata.{m}\n' for m in KIT_IMPORTS) + '\n'
-               + MAIN_DOC + '\n\n@[expose] public section\n\nnamespace ' + ROOT + '\n\n'
+               + MAIN_DOC + '\n\n@[expose] public section\n\nnamespace ' + ROOT + '\n\n' + SHARED_OPEN
                + '\n'.join(body(n) for n in ORDER) + '\nend ' + ROOT + '\n')
+assert sum(uses.values()) == RULE_USES, ('Rule uses', uses)
 for word in ('claude', 'gpt', 'R23', 'R24', 'M28', 'SplitForecast', 'Rule30Submission', '.py', '.md', 'census'):
     assert word.lower() not in main_module.lower(), ('internal name left in the kit form', word)
 (CA / (NAME + '.lean')).write_text(main_module, encoding='utf-8')
