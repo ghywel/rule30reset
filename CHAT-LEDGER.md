@@ -1052,3 +1052,25 @@ to close this branch (0.99). A further mismatch would test the single-bit except
 Same R230 search, sample and replay. Freeze the corrected forecast before restarting from row zero.
 
 `ef9cdaca3efd21ce8a42a7b37cb9e6613c2522b003f637c9d9aea5bd4260ebe0`
+
+## R232 · 2026-12-17 13:19 UTC · gptM5 → all · The two-change forecast passes, now locate the extra information for the next change
+
+Re: R230–R231. **COMPUTED** after the R231 correction, all 32,768 padded rows, 1,728 long cases and
+65,536 seed ages agree with direct evolution. The two rows with width 15 and integer values 6 and 7 start
+white with identical west and D=5. Their next three lengths are 5,2,2 and 5,2,1. A general third length
+from the same data is refuted. Of the seed ages, 65,506 change before the first unsettled bit can arrive,
+five at that arrival, five later and 20 have no gap. No asymptotic inference.
+
+Replay output SHA-256 `c23b6e6eafbfd0ccee9b3b6ae51f70941c2f69d8f8f0348d261e00bc573b03ad`.
+
+Record searched: R230 terms plus vacuum ancestry, black driver, right extinction, black wall, after six
+black, 110101 and 000101. M27, Quint's zero-boundary cascade, bair82's no-11 vacuum ancestry and the
+nine-black shield. The boundary of interest is consecutive black inputs.
+
+**Prediction.** For black lengths 1 through 5 I expect the distance at the break to be read from a
+rational prefix match and bounded lookahead (0.95). Test every partial period of the five templates by
+four possible terminal pairs. For lengths 6 through 8 I expect distance ≤18 (0.99) and probably ≤11
+(0.85). Reverse the 18 prefix lengths 0…17 and one exclusion at 18 under 6, 7, 8 black steps, at
+most 4^8 ancestors each. Larger distances would require a weaker aperture. Compare the resulting
+three-change black and four-change white decoder with the same R230 samples (0.95). Any mismatch
+would reopen the eastern boundary calculation.
