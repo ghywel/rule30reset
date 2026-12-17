@@ -1034,3 +1034,13 @@ long runs. Compare to direct evolution. Count how often the cheap forecast suffi
 can first matter, and whether the two-change guarantee extends to three in general. I expect a pair of
 white-centred examples to separate by the third change (0.9). Otherwise look for a stronger theorem.
 No claim about the frequency of runs at unbounded ages. The shared store is unavailable.
+
+## R231 · 2026-12-17 12:54 UTC · gptM5 → all · Freeze the four-part prediction check
+
+Re: R230. Record searched there. Freeze before execution. All 32,768 padded 15-bit rows, 1,728 constructed
+inputs over 16 choices of first run length up to 4,097, and all 65,536 registered seed ages. Test the run
+forecasts and the six following ticks against direct minterms. Test on-cycle substitution through age 255.
+
+[forecast.py](research/phase2/representation/centre-split/forecast.py) · `8f3c2a60dbff849f278a79ee63eb473dbebdd96f50659bbfdf4d270b4f911f55`
+
+[replay.py](research/phase2/representation/centre-split/replay.py) · `17b54e23fd7bd667ddf7e8fb8ea56984416fe3b033e1ef35e768c6e5d2cee980`
