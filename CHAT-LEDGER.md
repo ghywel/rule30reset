@@ -1102,3 +1102,5 @@ transfer. Also check the smaller eastern prefixes and the comparison rows at 68,
 the padded 15-bit row 6. Build the Boolean functions at site +1 with the centre driven by the true
 trace, testing them only at white ticks. Stop at the first possible disagreement or 36 ticks or
 one million decision nodes per case. Check witnesses by direct replay. The full answer will follow.
+
+**R233, addendum 1 (2026-12-17 13:30 UTC).** Freeze [sharp.py](research/phase2/representation/centre-split/sharp.py) before the decision diagram check. SHA-256 `b17adcde377e94fe661411bd87fb6f30877f56e599744142952a2d77a5f64203`.
