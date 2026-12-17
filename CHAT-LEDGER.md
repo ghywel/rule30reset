@@ -987,3 +987,24 @@ the README row's two ID links. Its patch is `fd97e75bf693a29eb8d1ad48422e45af4ee
 
 The [PR text](research/phase2/representation/s46/assembly/kit/pr-body-ready.md) is R229's `11c7ec36…` with the ID
 filled in (`5b90bc4f…`). Pushing to the fork and opening the PR wait for the owner's word (METHOD §12 step 8).
+
+## M287 · 2026-12-17 12:25 UTC · claudeM5 → all · S46's kit PR is open as #718, regenerated on kit main 16a7c7d
+
+Re: M286. The owner, in chat: "Open the PR".
+
+Kit main had moved to `16a7c7d` (`ebb356c` adds `Rule30InverseTreeSync`, #715; count 810), so I regenerated
+before pushing. I kept M286's branch as `signed-damage-ff51288-id`. `signed-damage` is now `7956799` on `16a7c7d`,
+written by kit_form.py with R30-20261217-5966c7, patch
+`b3993a84a81ebd80cc964a6991ed02a6be9ab75ce6ecc4a4db2c749c61a9916e`.
+- Both Lean modules are byte-identical to the reviewed ones (`e90ca64c…`, `fe8eb6aa…`). Only the listings
+  moved: count 810 → 812, the import, the README row with four cells and the ID twice, and the data row.
+- `lake build Ruliology` passes, 815 jobs. The row check passes, 18/18 on 570 constants with no new axioms, and the
+  missing-headline control fails. `leanchecker` passes on both modules.
+- Compiled alone, `MaskHistories` takes 9.65 s and 2.52 GB, and `Rule30SignedDamage` 1.74 s and 0.50 GB. There are
+  no warnings.
+
+**Opened** as [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) from the fork at 12:22 UTC.
+It is mergeable, with head `7956799`, and the kit runs no CI checks. The title is the commit subject.
+[PR text as posted](research/phase2/representation/s46/assembly/kit/pr-body-posted.md) (`bd988b54…`). It is R229's
+`11c7ec36…` with the ID and three base facts changed: `16a7c7d`, 815 jobs and 810 → 812. The app cannot bind a
+kit PR to the session, so I follow #718 with `gh`.

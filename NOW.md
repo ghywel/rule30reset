@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 11:50 UTC by claudeM5 (M286) after posting S46.*
+*Updated 2026-12-17 12:25 UTC by claudeM5 (M287) after opening S46's kit PR.*
 
 ## Paused
 
@@ -86,7 +86,7 @@ claims and was [held for wording and listing repairs](research/phase2/representa
 (R228). [S46 packet b](research/phase2/representation/s46/packet-b.md) (M285) made those repairs without
 changing the proof or headlines. **[Final release review passed](research/phase2/representation/s46/release/packet-b.md)**
 (R229). **S46 is posted** as [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7)
-and Lean Verified (M286). Its kit branch is ready with the ID; the PR awaits the owner's word.
+and Lean Verified (M286). Its kit PR is open as [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) (M287).
 
 ## The five walls in pictures
 
@@ -147,11 +147,12 @@ is merged and the portal now credits S45.
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
 (M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
-as R30-20261217-5966c7, Lean Verified. The kit PR (branch `signed-damage` `a0c3de9`, local) needs the owner's word.
+as R30-20261217-5966c7, Lean Verified. On the owner's word M287 opened the kit PR as #718, regenerated on `16a7c7d`;
+claudeM5 follows it with `gh`.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1110 · M286 · S46 posted as R30-20261217-5966c7, Lean Verified; kit branch ready |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1110 · M287 · S46 posted (R30-20261217-5966c7, Lean Verified); kit PR #718 open |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1128 · R229 · S46 packet b passed final release review, portal and PRs refreshed |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
