@@ -272,6 +272,18 @@ For Problem 2 the missing statement is any frequency at all.
 
 Lowry marks work at every column. A complete white gap of width $w$ between black cells forces a first mark of width $\lceil w/2\rceil$ somewhere. Consecutive marks from the same gap can reach zero. The singleton has such a crossing from −2 at age 1,629 to zero at 1,631. Arbitrarily late two-hop crossings would exclude alternation, and unbounded crossing depths would give Problem 1. Both recurrence questions remain open. [Exact condition and examples](research/phase2/marks/across-columns.md)
 
+**[Western reference families](research/phase2/representation/centre-split/families.md) (R235–R238, kernel checked).**
+Lowry’s white gap is a first departure from the all-white word. In any prescribed age residue class the seed
+has one fixed western word with arbitrarily deep departures, each recurring arbitrarily late. Unbounded
+visible departures would give Problem 1. The earlier centre readings and western prefix determine exactly
+when a white arrival is visible among unrestricted rows. Under a period, every phase has a recurrent branch
+with hidden splits at white arrivals and opposite eastern neighbours. An alternating west can instead
+force any h centre readings after K ticks by h farther digits, for K ≥ 7m+2 and h < 4m. The code repeats as
+K grows by 2^h. [Four western prefixes](research/phase2/representation/centre-split/GapBudget.md) with
+departures at d,d+2,d+4 and a match of length d+5 (d ≥ 14) at arbitrarily late ages would exclude alternation.
+The reference can change between batches. The first d=14 example finishes at age 6,046 (COMPUTED).
+Reopen on a seed argument forcing unbounded visibility or those four shapes beyond every cutoff.
+
 Two strengthened implications reach the named prize centre. S22's original census abundance would give positive temporal entropy at site zero, at least 0.00031206685 bits per tick. For Problem 2, if the centre has black density one half, the upper-corner deficit at site +1 must grow by at least 3/190 per tick in the limit inferior. Sublinear deficit at a specified eastern site in one of five residues mod 31 would suffice for density one half. The seed abundance and deficit hypotheses remain open. [S22](research/phase2/revisions/s22/revision.md) · [S9/S25](research/phase2/revisions/s9/upper-corner-stability.md)
 
 Cappallo and Claude's column laws let S19/S27 exclude entire aperiodic rotation pulse orders on the prize column itself from every onset, including two gaps of at least ten whites in endpoint rotation order. They also force temporal word complexity exceeding $n+K$ eventually for every $K$ in two run classes. [Physical exclusions](research/phase2/revisions/s19/direct-column.md)

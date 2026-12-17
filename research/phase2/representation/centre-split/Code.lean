@@ -40,7 +40,7 @@ theorem diagonal (hx : Rule x) (a : Prefix x K) (wide : 7*m+2 ≤ K)
     simp [p,s.1,s.2]
 
 /-- On the moving edge the open OR erases the still unknown input on its right. -/
-private theorem inside (hx : Rule x) (hy : Rule y) (a : Prefix x K) (b : Prefix y K)
+theorem inside (hx : Rule x) (hy : Rule y) (a : Prefix x K) (b : Prefix y K)
     (wide : 7*m+2 ≤ K)
     (p : ∀ j : Nat, j < K+h → x 0 (-1-(j:Int)) = y 0 (-1-(j:Int))) :
     ∀ n : Nat, ∀ i : Int, -(h:Int)+n ≤ i → i ≤ n → i+n < 4*(m:Int) →
@@ -120,7 +120,7 @@ theorem read_visible (hx : Rule x) (a : Prefix x K) (wide : 7*m+2 ≤ K)
   unfold Visibility.west
   rwa [show -(↑(K+h):Int)-1 = -1-↑(K+h) by omega]
 
-private def grow (r : Int → Bool) : Film
+def grow (r : Int → Bool) : Film
   | 0 => r
   | t+1 => fun i => grow r t (i-1) ^^ (grow r t i || grow r t (i+1))
 

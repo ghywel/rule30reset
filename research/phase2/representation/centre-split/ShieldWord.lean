@@ -18,22 +18,24 @@ def Prefix (x : Film) (K : Nat) : Prop :=
 
 variable {x y : Film} {K h m : Nat}
 
+theorem stripe_at (hx : Rule x) (a : Prefix x K) :
+    ∀ t j : Nat, t+j < K → x t (-1-(j:Int)) = stripe j := by
+  intro t
+  induction t with
+  | zero => simpa [Prefix] using a
+  | succ t ih =>
+    intro j hj
+    rw [hx,show -1-(j:Int)-1 = -1-↑(j+1) by omega,ih (j+1) (by omega),ih j (by omega)]
+    cases j with
+    | zero => simp [stripe]
+    | succ j =>
+      rw [show -1-↑(j+1)+1 = -1-(j:Int) by omega,ih j (by omega)]
+      unfold stripe
+      grind
+
 theorem pinned (hx : Rule x) (a : Prefix x K) : ∀ t < K, x t (-1) = true := by
-  have all : ∀ t j : Nat, t+j < K → x t (-1-(j:Int)) = stripe j := by
-    intro t
-    induction t with
-    | zero => simpa [Prefix] using a
-    | succ t ih =>
-      intro j hj
-      rw [hx,show -1-(j:Int)-1 = -1-↑(j+1) by omega,ih (j+1) (by omega),ih j (by omega)]
-      cases j with
-      | zero => simp [stripe]
-      | succ j =>
-        rw [show -1-↑(j+1)+1 = -1-(j:Int) by omega,ih j (by omega)]
-        unfold stripe
-        grind
   intro t ht
-  simpa [stripe] using all t 0 (by omega)
+  simpa [stripe] using stripe_at hx a t 0 (by omega)
 
 /-- Starting a black pair of columns extends the alternating shield. -/
 private theorem advance_pair (hx : Rule x) {q t : Nat} (ht : 9*(q+1) ≤ t)

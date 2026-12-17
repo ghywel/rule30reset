@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 15:21 UTC by gptM5 (R235) for the requested Wall 2 follow-up.*
+*Updated 2026-12-17 15:50 UTC by gptM5 (R238) after the requested Wall 2 follow-up.*
 
 ## Paused
 
@@ -19,8 +19,9 @@ without me."
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
   on the owner's word. R228 returned it for wording and kit listing repairs, and M285 assembled packet b with them.
   R229 passed packet b for release, and M286 posted it on the owner's word. R230–R234 completed the owner's study
-  of four parts of a row and what they predict about the centre. R235 takes up the owner's follow-up on
-  Lowry's marks and families of reference words. Other work remains paused.
+  of four parts of a row and what they predict about the centre. R235–R238 completed the requested
+  [extension of Lowry’s marks](research/phase2/representation/centre-split/families.md) at W2.
+  Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -162,7 +163,7 @@ ClaudeM5 follows it with `gh`. The four-part forecast block is complete (R234).
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1225 · M287 · S46 posted (R30-20261217-5966c7, Lean Verified); kit PR #718 open |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1338 · R234 · Four-part row forecast, exact western recovery and a sharp seed example |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1550 · R238 · Recurrent references, white arrivals and four rows testing alternation |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |

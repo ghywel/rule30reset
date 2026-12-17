@@ -7,6 +7,10 @@ centre first differs exactly $j$ ticks later. The centre reads its eastern neigh
 only on white ticks. Often a single distance replaces the entire east for several changes of colour. The boundary of the
 settled wheels can supply one extra western bit.
 
+**[Beyond Lowry’s white gap](families.md)** extends this to arbitrary western references,
+white arrivals that distinguish futures, and a three-bit code with eight actual seed examples.
+[Four rows and period two](GapBudget.md) gives a separate test using only the west.
+
 ## An exact experiment at tick 64
 
 Start with one black cell at tick zero. Read black as 1 and white as 0. These are the only
@@ -180,7 +184,8 @@ c23b6e6eafbfd0ccee9b3b6ae51f70941c2f69d8f8f0348d261e00bc573b03ad
 3cea34e452e5a33c8440f3cf80134e83e0bd24ddb575d128858daf552a102d5d
 ```
 
-[check.sh](check.sh) builds the four Lean files in a temporary directory, runs
+[check.sh](check.sh) builds the core Lean files in a temporary directory, runs
 `leanchecker` and prints axiom dependencies. It covers the stated physical
 implications, the western transfer and the example. The number formulas, period
 reduction, inverse tables and Python programs are separate from these proofs.
+Use `./check.sh --seed` for the additional named singleton theorems in [the follow-up](families.md).

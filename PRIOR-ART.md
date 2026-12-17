@@ -1543,3 +1543,30 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   allows the east to vary, gives the entire western row through a change by a clock with at most three
   extra digits, and reads the next eastern distance by comparison with five rational numbers and finite
   inverses. [Scope and links](research/phase2/representation/centre-split/arithmetic.md). No priority claim.
+
+## P148 · 2026-12-17 · Western references and visibility
+
+- **Ours.** [R235–R238](research/phase2/representation/centre-split/families.md). Kernel checks cover
+  the exact visibility test, unrestricted continuation, branching certificates, one recurrent reference
+  per prescribed seed residue, alternating words that transmit a whole word with no pin/east input,
+  a period bound in the length of the alternating part, and the four-row test for alternation.
+- **Known.** Kit `a8c240a`. Lowry’s `Rule30MarkedGaps.Mark` and `problem1_of_marks`, restart visibility,
+  Amaral’s `Rule30MarkedGapsBarriers`, our I321 and N49. The advancing difference and the black
+  comparison are in `Rule30DrivenLeft` and Kurtuluş’s `Rule30SamePhaseFork.no_fork_of_centers`.
+  His `Rule30LateForks.unbounded_widths` is the input for recurrence. Quint’s
+  `Rule30NullStokesAndTwins` gives the bijection after fixing the east. Compare bair82’s
+  `Rule30SevenCellChannel` for a finite-lookahead bound. Black shields are in `Rule30BlackRuns`,
+  `Rule30FiniteBlackRuns`, Bosdure’s moving-endpoint argument, Quint’s `Rule30MultiStrainHealing`
+  and bair82’s `Rule30ZeroMaskVacuumAncestry`. See P42–P44 and P147. The eight-site return is
+  placego L1143 (GC2026–2028). The triangular doubling mechanism belongs to the edge clocks,
+  compare `Rule30OddEdgePeriods`. The nine gap pairs and uniform entry are already in
+  `Rule30AlternatingArrivals` and our `Rule30UniformEntry`. The quantitative defect comparison
+  uses `Rule30QuantitativeMaskedJen`.
+- **Found by.** `find_known.py` for gap, masked fork, reference, first mismatch, forced white, same
+  phase, late fork, checkerboard, moving endpoint, universal word, western preimage, tree automorphism,
+  gap pairs and related terms, then the Lean hypotheses. Searching 01010100 missed L1143’s reversed
+  physical order `a0101010`. The explicit eight-step formula was found by checking the archive.
+- **Credit.** The black comparison, eight-step identity and shielding mechanisms are known, reproved
+  here. We use the kit’s late forks and uniform entry directly. The family conditions concern a
+  common recurring branch, conditional white visibility and a western code uniform over the whole east.
+  The repetition bound concerns the code as a function of stripe length. No priority claim.

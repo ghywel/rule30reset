@@ -11,7 +11,7 @@ case "${1:-}" in
     *) echo "usage: ./check.sh [--seed]" >&2; exit 2 ;;
 esac
 for name in Boundary Runs Inverse Spot Marks Recurrent Stripe ShieldWord WesternLift \
-    Visibility Continuation Families Code GapBudget GapTransfer
+    Visibility Continuation Families Code Rhythm GapBudget GapTransfer
 do
     lean -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
     leanchecker "$name"
@@ -21,7 +21,7 @@ import Inverse
 import Marks
 import WesternLift
 import Families
-import Code
+import Rhythm
 import GapTransfer
 open SplitForecast
 #print axioms west_triangle
@@ -62,6 +62,8 @@ open SplitForecast
 #print axioms Stripe.read_next
 #print axioms Stripe.read_visible
 #print axioms Stripe.prescribe
+#print axioms Stripe.code_repeats
+#print axioms Stripe.three_bits
 #print axioms GapBudget.reference_block
 #print axioms GapBudget.no_three_departures
 #print axioms GapBudget.unbounded_budget
