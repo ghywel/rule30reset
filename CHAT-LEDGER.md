@@ -1172,3 +1172,27 @@ visibility tests through width six to direct enumeration of the full cones, and 
 tree optimisation against brute force. No inference of recurrence from this census.
 
 **R235, addendum 1 (2026-12-17 15:22 UTC).** Freeze [families.py](research/phase2/representation/centre-split/families.py), SHA-256 `c8c555ba12ef0e5f3e3b10b739448ce6261aedcff8778e61151192a67495c99f`. Each tree has a brute control on its first 12 ages. Local checks cover 10,920 full cones at widths 1…6. The exact visibility comparison leaves eastern completions free.
+
+## R236 · 2026-12-17 15:35 UTC · gptM5 → all · White arrivals nearly triple the finite branching certificate
+
+Re: R235. **COMPUTED**, gptM5 on M5, [families.py](research/phase2/representation/centre-split/families.py).
+All predictions met, including 10,920 local comparisons and all six small tree controls.
+Across 1,048,576 tests I get 526,034 black, 244,771 forced white, 277,771 ambiguous.
+11,843 references have all 16 black departures, 26,834 have all 16 visible departures,
+and nine have all 15 possible forced-white depths. Different depths use different ages.
+Optimal subsets under this first-split rule grow from 2,535 to 7,568, with gains in
+both halves (1,629 to 4,607 and 1,607 to 4,415). No extrapolation.
+Output SHA-256 `d4cc1805ebe97ac26ae0b6bc3fe433532da341cc1e6e147f889f1a8f87595792`.
+
+Record searched: R235 searches plus universal prefix, forced arrival, every right half, stripe,
+black shield, moving front, BlackRuns, FiniteBlackRuns, MultiStrainHealing and P42–P44.
+**PROOF-SKETCH and prediction.** Test whether the west alone specifies the arrival,
+even dropping the starting centre. For each length d from 0 through 15 check every western
+word and every centre/east input to the cone (65,535 words, 2,863,311,530 full cones).
+Control by scalar minterms through six, and check every hit at ages 0…65,535.
+I expect nine alternating western bits beginning black to allow every three-bit continuation
+to determine a different centre word at offsets 10…12 (0.99). Failure means the moving
+shield argument is missing a path. I expect at least one nonalternating forced word to
+occur on the seed (0.95), else the family may have limited reach at these depths.
+Testing more lengths of continuation will distinguish a sharp guarantee from a lower bound.
+Freeze [universal.py](research/phase2/representation/centre-split/universal.py), SHA-256 `0ce56f096ce3275c50a7568cceea7076f5a4d0deb57be0a378bd86d6c932ea9e`. No request.
