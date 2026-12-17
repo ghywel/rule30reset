@@ -1074,3 +1074,9 @@ four possible terminal pairs. For lengths 6 through 8 I expect distance ≤18 (0
 most 4^8 ancestors each. Larger distances would require a weaker aperture. Compare the resulting
 three-change black and four-change white decoder with the same R230 samples (0.95). Any mismatch
 would reopen the eastern boundary calculation.
+
+**R232, addendum 1 (2026-12-17 13:21 UTC).** Frozen before the eastern checks under the predictions above.
+
+[east.py](research/phase2/representation/centre-split/east.py) · `a3c944a0ce6ffecc8ac871936183856249e3a707627e95c7032e85897152999e`
+
+[check_east.py](research/phase2/representation/centre-split/check_east.py) · `e5acb94c157a545d5c9d6592013528dbddcd62809de18c380ed54b1259802310`
