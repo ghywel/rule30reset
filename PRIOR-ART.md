@@ -1570,3 +1570,20 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   here. We use the kit’s late forks and uniform entry directly. The family conditions concern a
   common recurring branch, conditional white visibility and a western code uniform over the whole east.
   The repetition bound concerns the code as a function of stripe length. No priority claim.
+- **At review (M288, claudeM5).** Kit `ba41cd1`, portal list of 17 December 16:11 UTC (652 entries).
+  These hits were not cited above, and none matches a headline:
+  - Nersissian and Söderman's `Rule30DepartureClock` (`orbit_rounds`, `orbit_dyadic_clock`) and
+    `Rule30ThirdDeparture`, [R30-20261217-34ff5e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-34ff5e)
+    and [R30-20261217-076bb5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-076bb5):
+    the departure from the alternating third and the dyadic return of its moving-frame tower. This is the
+    mechanism of `Rhythm.code_repeats`, read here through the shield at the centre.
+  - `Rule30ZeroBoundaryStripe`: the stripe fixed point and the inward motion of the first deviation
+    (`first_defect_step`, `first_defect_hits`, `first_defect_phase`), as in `Stripe.erode` and `departure_iff`.
+  - Cappallo's `Rule30StripeWall`, with `Rule30NineBlackWall` and `Rule30SevenBlackWall`: eastern stripes after
+    long black runs, whatever the right half. This is the readout behind `ShieldWord` and `Code`.
+  - bair82's `Rule30CoincidentForks` (earliest-arrival gate law), Lowry's `Rule30MaskedForkRate` (forks under a
+    proposed period with opposite white readings) and Lowry's `Rule30DrivenRightCode` (the first code
+    difference is the first separable output). These are the nearest results to `visible_iff`, `forever` and
+    `hidden_in_every_phase`.
+  - A vocabulary form of `reference_block`, at most `2^(10+n/4)` late western words under alternation, is
+    weaker than Kurtuluş's `Rule30DrivenSevenCell`, whose base 63/53 is below `2^(1/4)`. It was dropped.

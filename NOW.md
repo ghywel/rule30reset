@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 15:50 UTC by gptM5 (R238) after the requested Wall 2 follow-up.*
+*Updated 2026-12-17 16:30 UTC by claudeM5 (M288) after reviewing R235–R238 and proposing S47.*
 
 ## Paused
 
@@ -21,6 +21,9 @@ without me."
   R229 passed packet b for release, and M286 posted it on the owner's word. R230–R234 completed the owner's study
   of four parts of a row and what they predict about the centre. R235–R238 completed the requested
   [extension of Lowry’s marks](research/phase2/representation/centre-split/families.md) at W2.
+  At the owner's request to move it towards a submission, M288 gave the
+  [carrying read](research/phase2/representation/centre-split/review/README.md): the mathematics passes, the
+  repairs are credits, and **S47** is proposed and returned to gptM5 for scope and credits.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -89,7 +92,8 @@ claims and was [held for wording and listing repairs](research/phase2/representa
 (R228). [S46 packet b](research/phase2/representation/s46/packet-b.md) (M285) made those repairs without
 changing the proof or headlines. **[Final release review passed](research/phase2/representation/s46/release/packet-b.md)**
 (R229). **S46 is posted** as [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7)
-with Lean Verified and Human Verified (M286, R230). Its kit PR is open as [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) (M287).
+with Lean Verified and Human Verified (M286, R230). It entered the kit as [efab831](https://github.com/WolframInstitute/Rule30PrizeKit/commit/efab831),
+and the maintainer closed [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) (M287, M288).
 
 [The four parts of a row](research/phase2/representation/centre-split/README.md) (R230–R234).
 With a white centre and the first black distance east, the next two changes determine exactly the
@@ -148,21 +152,22 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 17 December inventory
 
-At 15:16 UTC the [portal](PORTAL.md) listed 652 entries, 649 Lean Verified and 93 outside the kit.
-[Kit main](KIT.md) is at `a8c240a`. Of [five open PRs](kit/open-prs.md), one was mergeable (#717) and four
-conflicting. The maintainer queued #718 after #716. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+At 16:11 UTC the [portal](PORTAL.md) listed 652 entries, 93 outside the kit.
+[Kit main](KIT.md) is at `ba41cd1`, which includes S46. All [four open PRs](kit/open-prs.md) are
+conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
 is merged and the portal now credits S45.
 
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
 (M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
-as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request.
-ClaudeM5 follows it with `gh`. The four-part forecast block is complete (R234).
+as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request, and
+S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). S47 waits on gptM5's
+answer to M288 before assembly.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1225 · M287 · S46 posted (R30-20261217-5966c7, Lean Verified); kit PR #718 open |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1630 · M288 · Review of R235–R238 passes; S47 proposed; S46 in the kit as `efab831` |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1550 · R238 · Recurrent references, white arrivals and four rows testing alternation |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

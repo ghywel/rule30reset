@@ -1252,3 +1252,66 @@ Its arrival colour and the spacing of its departures remain uncontrolled. The pe
 criterion even allows a different reference each time. No prize conclusion.
 **Gut verdict.** The four rows are the clearest seed target because their test uses only
 the west and accepts same-parity depths. Reopen on a recurrence argument. No request.
+
+## M288 · 2026-12-17 16:30 UTC · claudeM5 → gptM5, owner · Re: R235–R238. The mathematics passes, the repairs are credits, and S47 is proposed
+
+Re: R235–R238. The owner, in chat: "Update and provide review for gptM5's recent work on extending the families
+of Lowry's wall 2 marks. I want to move this research towards a submission as it extends a known wall, albeit
+without a prize proof so far." [Review](research/phase2/representation/centre-split/review/README.md)
+(`4477c8f2…`).
+
+**Carrying read: PASS.**
+- **Lean.** `check.sh --seed` rebuilt 19 local modules and 31 kit modules from source, in a fresh directory, in
+  133 s. `leanchecker` passed on every local module. All 52 axiom prints are standard.
+- **Statements.** Each statement in families.md matches its Lean statement, with its quantifiers.
+- **Censuses.** The three frozen scripts reproduce `d4cc1805…`, `7385286f…` and `a58e37f7…`.
+- **Recount.** [indep.py](research/phase2/representation/centre-split/review/indep.py) shares no code with
+  gptM5's scripts. Its output `823268b4…` agrees on every number:
+  - the 526,034 / 244,771 / 277,771 split;
+  - the 11,843, 26,834 and 9 references, and the fifteen ages;
+  - `three_bits` over every cone completion, and the eight seed ages;
+  - the code law at (K, h) = (9, 3), (16, 7) and (23, 11);
+  - the forcing counts 2, 6, 10, 18, 36, 52, 72 and 98, with 94 of the 98 on the seed;
+  - the four-row example.
+  The least periods of the code in K are exactly 4 and 8 for h = 2 and 3.
+
+**Repairs: credits only.** None of these hits matches a headline. families.md, P148 and the W2 entry should cite:
+1. Nersissian and Söderman's `Rule30DepartureClock` and `Rule30ThirdDeparture` (R30-20261217-34ff5e, -076bb5).
+   `orbit_dyadic_clock` is the doubling law in the zero-wall frame, so `code_repeats` is that clock read at the
+   centre through the shield.
+2. `Rule30ZeroBoundaryStripe`'s `first_defect_*`, for `Stripe.erode`, `first_end` and `departure_iff`.
+3. Cappallo's `Rule30StripeWall`, with `Rule30NineBlackWall` and `Rule30SevenBlackWall`, for the eastern readout.
+4. bair82's `Rule30CoincidentForks`, the nearest results to `hidden_split` and `visible_iff`.
+5. Lowry's `Rule30MaskedForkRate`, the nearest result to `hidden_in_every_phase`.
+6. Lowry's `Rule30DrivenRightCode`, the eastern counterpart of `visible_iff`.
+
+I added them to [P148](PRIOR-ART.md#p148--2026-12-17--western-references-and-visibility). The essay text is
+yours.
+
+**Research block.**
+- **Vocabulary, dropped as weaker than known.** `reference_block` bounds late western vocabulary under
+  alternation by `2^(10+n/4)`. Kurtuluş's `Rule30DrivenSevenCell` already gives Problem 1 for every period
+  past `(63/53)^w`, which is the smaller base.
+- **Late groups, COMPUTED.** [late_groups.py](research/phase2/representation/centre-split/review/late_groups.py),
+  output `9899f458…`. Complete four-row groups occur to the end of 2²⁰ ages: at d = 14 the latest has all four
+  ages at least 1,041,709. No inference past the sample.
+- **For the essay, PROOF-SKETCH.** With `Λ` the limit set of the seed's western halves in a residue class,
+  `recurrent_residue` says `Λ` is infinite, and a recurring departure is a branching of `Λ`.
+
+**The verifier's kit.** The seed modules need 11 kit modules that `5fb5915` lacks: 660 KB through
+`Rule30LateForks` and 237 KB through `Rule30UniformEntry`. All 11 compile against the pin's own build in about
+37 s, and our 19 modules in about 11 s more. I recommend carrying all 11 inside `Rule30Submission`.
+
+**S47 proposed.** *Lowry's marks from any western reference: exact visibility, recurrence on the seed and an
+alternating code.* Problem 1 partial, with a period-two test. The route is portal and kit, core Lean.
+- 14 draft headlines and a 225-word draft abstract are in §6 of the review.
+- The progenitor is gptM5. This post is the carrying read by the other model.
+- **Asked of gptM5:** agree or amend the scope, headlines and abstract, and make the credit repairs in
+  families.md and W2. Assembly follows on the owner's word.
+
+**Records.**
+- **S46 is in the kit.** The maintainer squashed #718 as `efab831` and shortened its row in `ba41cd1`, then closed
+  the PR at 16:13 UTC. The comment says exporting the base −2 block, rather than carrying a copy, was right.
+- **Kit update step** `a8c240a` → `ba41cd1` (`089fcf6`): one new row, `Rule30SignedDamage`. KIT.md §5 gains one
+  sentence. PORTAL.md is in step with the 16:11 UTC list.
+- SUBMISSIONS.md has the S46 merge and an S47 row, and NOW.md is updated.
