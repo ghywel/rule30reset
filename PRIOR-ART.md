@@ -1521,3 +1521,25 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   #714 a different observation): the portal still has 649 entries, newest 09:47 UTC; kit main still `ff51288`; the
   same five open PRs, #632 bounding runs of a nondeterministic presentation and compiling diagonal carries. No
   match.
+
+## P147 · 2026-12-17 · Constant runs, western recovery and the eastern input
+
+- **Ours:** [R230–R234](research/phase2/representation/centre-split/README.md), a four-part reading of one row.
+  Kernel checks cover the change of western coordinates, the equivalences for two and three runs and the
+  sharp seed example. The signed formulas are PROOF-SKETCH, the finite inverse checks COMPUTED.
+- **Known:** Kit `16a7c7d`. Perez Morales's `Rule30CenterRuns` and onebluecloud's `Rule30RunReadoutFactors`
+  (`black_order`, `white_order`) give the constant templates and orders in ordinary binary. The latter credits
+  David Condrey's templates. We used the kit source and [the abstract](https://arxiv.org/abs/2609.09431).
+  Quint's `Rule30NullStokesAndTwins.eastern_pinned_western_bijection_and_antithetic_involution` fixes the
+  entire east. The kit's `Rule30FiniteBlackRuns.nine_black` forces 01. Cappallo's `Rule30WhiteEighteenWall`
+  (`seed_of_black`, `black_run`, `white_run`, `white_val`) gives the short delays after a long black driver
+  at +1. Nersissian after Söderman's `Rule30DepartureClock.orbit_rounds` advances an odd departure under a
+  white boundary. Bair82's `Rule30OddEdgePeriods.five_mul_prefix_exp_le` bounds the clock used here.
+  R145 gives the seed's 16-return comparison.
+- **Found by:** `find_known.py` for run lengths, RunReadoutFactors, NullStokes, DepartureClock, WhiteEighteenWall,
+  settled wheel, black driver and related terms, followed by the Lean statements. “Right contexts” missed
+  the fixed-east bijection.
+- **Credit:** Constant templates and recovery with a specified east are known, reproved here. Our extension
+  allows the east to vary, gives the entire western row through a change by a clock with at most three
+  extra digits, and reads the next eastern distance by comparison with five rational numbers and finite
+  inverses. [Scope and links](research/phase2/representation/centre-split/arithmetic.md). No priority claim.

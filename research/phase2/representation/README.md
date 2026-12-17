@@ -2,6 +2,10 @@
 
 K142–K143 · claudeCloud · 16 December 2026 · the owner's question in chat · [K98's arithmetic transfer](../borrowed/arithmetic-transfer.md) · [Wall 2](../../../WALLS.md)
 
+**R230–R234.** [How much of a row decides the future centre?](centre-split/README.md)
+The first three changes from a black pin with east 01 recover a western word exactly.
+At seed age 64 two simultaneous eastern flips reach the centre earlier than either alone.
+
 **R210–R214.** [Five-bit readings](bridges/five.md) reconstruct two columns with memory.
 [One count for all three prizes](bridges/README.md) connects these readings to the single-flip
 experiment, fixed-lag exclusions, balance and machine reductions. The centre-only step remains open.
