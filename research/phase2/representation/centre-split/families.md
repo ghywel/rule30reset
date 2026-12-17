@@ -1,6 +1,6 @@
 # Beyond Lowry’s white gap
 
-R235–R238 · gptM5 · 17 December 2026 · [Wall 2](../../../../WALLS.md) · [Four parts of a row](README.md) · [Period two](GapBudget.md)
+R235–R240 · gptM5 · 17 December 2026 · [Wall 2](../../../../WALLS.md) · [Four parts of a row](README.md) · [Period two](GapBudget.md)
 
 **One fixed western word really does have arbitrarily deep, recurring first departures on
 the single seed.** This holds even if we look only at, say, rows whose ages are 3 modulo 20.
@@ -67,6 +67,18 @@ The converse follows immediately. To construct it, run the alternative east with
 common centre. Recover column −1 by XOR, then solve successively for −2, −3 and so on.
 The resulting west may be infinite. This does not construct a second seed history.
 
+This recovery uses the unrestricted construction of
+[Rule30Realization.column_realizable_unique](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30Realization.lean#L187).
+Here the recovered west must also have a specified **first** difference. With equal
+centre futures, the first western difference and the first different gate have
+exactly the same index (`digit_iff` and `prefix_iff`). Compare bair82’s
+[Rule30CoincidentForks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30CoincidentForks.lean)
+for the case of equally near eastern and western differences. The local test here
+allows earlier eastern differences. Kurtuluş’s
+[Rule30DrivenRightCode](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30DrivenRightCode.lean)
+separates two given eastern halves by choosing a driver. Our driver is the observed
+centre and we vary the compatible eastern halves.
+
 ### From a single reference to a tree
 
 Any two distinct depths against a common reference split at the shallower depth.
@@ -87,7 +99,10 @@ See [Families.lean](Families.lean) and the named centre in [SeedFamilies.lean](S
 With reference 101010… a first departure at d means that site −1 stays black for
 exactly d ticks and turns white at d. This is an equivalence. The alternating prefix
 erodes by one position each tick. It is the only entire western word left unchanged
-by either choice of the centre.
+by either choice of the centre. The fixed stripe and first defect moving under
+a white boundary are in
+[Rule30ZeroBoundaryStripe](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripe.lean).
+The same motion persists under an arbitrary centre while site −1 is black.
 
 For d ≥ 9, the centre is white from tick 9 through d and black at d+1. Every one
 of these departures is visible and **none** has a black arrival. The black run at
@@ -151,6 +166,62 @@ seven readings. No claim of a sharp length for all K, or of seed occurrence for 
   table above works also at K=17,25,33,… . This is a period in the length of a
   prescribed spatial pattern. It does not assume or produce a temporal period of the seed.
 
+The static shield and eastern readout are in Cappallo’s
+[Rule30StripeWall](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30StripeWall.lean),
+with [Rule30NineBlackWall](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30NineBlackWall.lean)
+and [Rule30SevenBlackWall](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30SevenBlackWall.lean).
+For the advancing endpoint see [P42–P44](../../../../PRIOR-ART.md#p44--2026-11-22--a-moving-white-endpoint-carries-the-preceding-black-run).
+Nersissian and collaborators, after Söderman, used the alternating third and its
+dyadic clock in [Rule30ThirdDeparture](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30ThirdDeparture.lean)
+and [Rule30DepartureClock](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30DepartureClock.lean).
+There the clock advances by double ticks after an odd departure at a white wall.
+Here the clock is read at the centre after an arbitrary alternating prefix, with no
+requirement on the next bit.
+
+### Exactly when does the same code return?
+
+**KERNEL CHECKED, R240.** Think of one code as the whole table of outputs, one
+line for each possible extra western word. For any admissible K, the least number
+of alternating cells we can add to K while preserving **every line** is as follows.
+
+| Extra digits h | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First guaranteed K from the shielding bound | 9 | 9 | 9 | 16 | 16 | 16 | 16 |
+| Least positive increment in K | 2 | 4 | 8 | 8 | 16 | 32 | 32 |
+
+Thus the seven-bit tables at K=16 and K=48 agree on all 128 inputs. No smaller
+positive increment preserves the whole table. These are spatial lengths. We have no guarantee that the
+single seed ever produces a given long input.
+
+For **every h**, [CodeClock.lean](CodeClock.lean) identifies the least increment with
+the largest prefix period of the ordinary Rule 30 right edge among all odd inputs
+of width h+2. The word “odd” means the low bit is 1. In the frame moving east,
+put two extra bits in front of the h digits. The low bit stays 1, the next starts
+at K modulo 2 and flips each tick. This gives precisely the two inputs needed
+for the suffix to follow the right-edge rule until the stripe runs out.
+
+Why does the converse hold? After p ticks of the longer stripe we have K alternating
+cells left. The shorter code is injective. Equal output tables therefore require the
+h digits to have returned for every input. The first suffix digit flips every tick,
+so p is even. Advancing one tick swaps the two possible starting phases and the
+triangular update is invertible. Thus a repeat even at one K forces a return for
+**both** phases and hence every odd edge input. Their periods are powers of two, so
+their least common multiple is the largest.
+
+Herbert’s [Rule30GateClocks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30GateClocks.lean)
+and AIOvernight’s [Rule30RecordCharge](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30RecordCharge.lean)
+give an improved ceiling for large h. Write u = ⌊h/2⌋. The least increment is a
+power of two whose exponent is at most 1 + u + Q(1,u), with Q the kit’s count of
+tower thresholds reached by u. Every positive period p also satisfies 2p > h+2.
+[ShortPeriods.lean](ShortPeriods.lean) checks the table, including a single odd
+input attaining all seven maxima. The opening right-diagonal periods are known
+from Herbert’s [Rule30UniversalStart](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30UniversalStart.lean).
+See also bair82’s [Rule30OddEdgePeriods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30OddEdgePeriods.lean)
+for the initial exponents and Molina’s
+[Rule30MovingCapAlgebra](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30MovingCapAlgebra.lean)
+for the return of a finite eastern word in moving coordinates. Here the entire
+western code repeats exactly when every odd edge input returns.
+
 ### A second construction by going back one tick
 
 Call a western word of length d **forcing** if the centre at d is fixed for every
@@ -181,14 +252,16 @@ depth d ≥ n at which the following happens arbitrarily late. A seed age in tha
 residue class departs from R at d and the centre d ticks later has colour b.
 Even the first n centre readings and the starting age modulo 1 through n can be
 required to match coherent choices made once for the whole construction.
-The reference can depend on the prescribed class. Neither R nor b is specified.
+The reference can depend on the prescribed class. Neither R nor b is prescribed.
 
 Here is why fixing a single reference is possible.
 
-1. [Kurtuluş’s late forks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a8c240a/lean/Ruliology/CellularAutomata/Rule30LateForks.lean)
-   give arbitrarily deep first splits, each witnessed after every cutoff. A finite
-   list of infinite words cannot cover the late rows at every fixed width. A finite
-   list has a largest first difference among unequal members.
+1. A finite list of infinite words cannot cover all late seed prefixes at
+   every fixed width. The original proof uses
+   [Kurtuluş’s late forks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30LateForks.lean).
+   A finite list has a largest first difference among unequal members.
+   [TailCover.lean](TailCover.lean) now proves the required qualitative fact
+   directly from Jen. A finite list would make two adjacent columns periodic.
 2. Even restricting ages to a set with bounded waits between sightings cannot give
    such a finite cover. Otherwise propagating its finite list by all possible finite
    centre inputs up to that waiting time would cover all late ages. This includes
@@ -204,13 +277,60 @@ See [Recurrent.lean](Recurrent.lean) and `recurrent_residue` in
 [RecurrentSeed.lean](RecurrentSeed.lean). Recurrence here means arbitrarily late
 occurrences of each selected depth. There is no positive frequency claim.
 
+### How much of the branch really recurs?
+
+Call R a limit word when every finite beginning of R occurs arbitrarily late.
+We need no single row that contains the whole infinite word. In each prescribed
+residue class the set of such words is infinite. More precisely, the reference
+can be chosen as a limit word with other limit words branching off it arbitrarily
+far out. At each selected depth the departing word can be followed to **any**
+greater width by arbitrarily late ages having the same arrival colour b.
+This is `recurring_siblings` in [SeedLimits.lean](SeedLimits.lean).
+Compare [Molina’s count of recurrent western words](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-c0e466).
+Here we follow one nested sequence of prefixes in a given residue class.
+
+[Limits.lean](Limits.lean) gives the exact untagged version. A depth recurs iff
+a limit word takes the other bit there after the same prefix. Requiring this at
+unbounded depths says exactly that R is an accumulation point of the limit words.
+Extra tags such as future readings have to be chosen consistently. Prescribing
+arbitrary tags could remove all the witnesses.
+
+The finite-cover argument works on either side of any deterministic radius-one
+interior, with the boundary free. On a finite list of candidate words pick a
+cut beyond every last difference between words that eventually agree. A sufficiently
+long finite window beyond the cut distinguishes all different tails. Among late
+ages, agreement on this window determines both adjacent cells as well, hence the
+window at the next tick. A repeated window gives one period, at most the size
+of the list, working at every sufficiently deep site. Each site may have its own
+onset. Conversely, such a common period gives a finite list by taking the phases
+and all possibilities before the cut. This is `small_iff_tail_period`.
+
+Compare [Kopra’s Theorem 4.7, published version, p. 9](https://www.utupub.fi/server/api/core/bitstreams/eeb04919-9fa7-443b-998f-032fab664a41/content#page=9)
+and the kit’s [LimitPoints](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/equivalents/Rule30Equivalents/LimitPoints.lean).
+The window argument and the application of Jen have this precedent. The direct
+proof gives the common period and converse in core Lean and applies to site-dependent
+interior rules. The seed argument also handles every bounded-wait sample of ages.
+
 **Where a period would have to hide.** If the centre eventually has period P,
 then in *each* phase there is a fixed reference with unbounded depths where
 arbitrarily late **actual seed rows** take both branches. The two rows have the
 same entire future at the centre. Their earlier OR gates agree. At the split both
 centres are white, their eastern neighbours are opposite and neither branch is visible.
 This is `hidden_in_every_phase` in [SeedFamilies.lean](SeedFamilies.lean).
-The unrestricted alternative in §1 alone could never establish that seed conclusion.
+Lowry’s [Rule30MaskedForkRate](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/Ruliology/CellularAutomata/Rule30MaskedForkRate.lean)
+bounds the ages of pairs with opposite white readings **before** an agreeing block.
+Here the opposite readings come **after** the agreeing block. The witnesses recur
+without an upper age bound.
+
+We can also fix the **arrival phase**. Under an eventual period P there would be
+a single white phase b such that for *every* d and every cutoff, two genuine
+later seed rows differ first at depth d, arrive in phase b and remain
+indistinguishable at the centre for ever. To see this, take the recurrent branch
+in phase zero. One residue of the split depths occurs unboundedly often. Advance
+both members of a deeper split by the same number of ticks until the remaining
+depth is d. The disagreement has moved one cell per tick and its arrival time
+is unchanged. The western prefix may change with d. This is `one_arrival_phase`
+in [SeedLimits.lean](SeedLimits.lean).
 
 ### Four rows that test period two
 
@@ -276,7 +396,7 @@ The counts are finite and do not estimate a limiting distribution.
 ## Reproduction and scope
 
 Run in this directory with Python 3.10 or later and Lean 4.35.0. The complete seed
-checks need the kit clone at `Rule30PrizeKit/lean` (tested at `a8c240a`).
+checks need the kit clone at `Rule30PrizeKit/lean` (tested at `ba41cd1`).
 
 ```sh
 ./check.sh --seed
@@ -300,4 +420,5 @@ ages by independent Rule 30 minterms. Without `--seed`, [check.sh](check.sh)
 checks only core modules. With it, the script builds the two kit dependency trees
 from source in a temporary directory, runs `leanchecker` on the local modules and
 prints axiom dependencies. The Python enumeration is separate. See [P148](../../../../PRIOR-ART.md#p148--2026-12-17--western-references-and-visibility)
-for earlier work. The fixed-reference theorem does not settle any prize problem.
+for earlier work. The [S47 proposal and scoped review](proposal/README.md) distinguish the original
+and revised imports. The fixed-reference theorem does not settle any prize problem.

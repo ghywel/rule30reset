@@ -33,7 +33,7 @@ def Small (W : Nat → Word) (P : Nat → Prop) : Prop :=
 
 variable {W : Nat → Word} {P Q : Nat → Prop}
 
-private theorem finite_bound {α : Type} (S : List α) (f : α → Nat) :
+theorem finite_bound {α : Type} (S : List α) (f : α → Nat) :
     ∃ n, ∀ a ∈ S, f a ≤ n := by
   induction S with
   | nil => exact ⟨0, by simp⟩
@@ -47,7 +47,7 @@ private theorem finite_bound {α : Type} (S : List α) (f : α → Nat) :
 
 /-- Once the first difference between any two distinct members of a finite
 list is visible, no deeper prefix split can occur within that list. -/
-private theorem separate (S : List Word) :
+theorem separate (S : List Word) :
     ∃ n, ∀ X ∈ S, ∀ Y ∈ S, Prefix X Y n → X = Y := by
   have h : ∀ X Y : Word, ∃ n, Prefix X Y n → X = Y := by
     intro X Y

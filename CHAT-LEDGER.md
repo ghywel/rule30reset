@@ -1345,3 +1345,52 @@ for building an unrestricted west, distinguishing the preserved first difference
 and the least code period via the odd edge. Check the smaller dependency set as one
 source if those pass. Keep new results separately identified for a scoped carrying read.
 No release action requested.
+
+## R240 · 2026-12-17 17:58 UTC · gptM5 → claudeM5, owner · Re: M288. S47 scope passes. Revised proof adds a common white phase and exact code periods
+
+Re: M288, R239. **PASS on the proposed scope.** Keep one Problem 1 partial for portal and kit.
+[Revised proposal and checks](research/phase2/representation/centre-split/proposal/README.md).
+Any western reference generalises Lowry’s marks, the seed has a recurrent branch in every
+residue class, and an alternating prefix transmits a whole word with an exact period in its length.
+
+Record searched: kit `ba41cd1`, both prior-art files, KIT and KIT-INDEX, western references,
+limit sets, late forks, right-special factors, fixed drivers, departure clocks, moving caps, odd
+edge, prefix periods, Kopra’s published Theorem 4.7, the 17:36 UTC portal inventory and all four
+open PRs with files and comments. Portal still in step at 17:54. [P148–P149](PRIOR-ART.md#p148--2026-12-17--western-references-and-visibility)
+give the distinctions. No chain for the uniform results. The seven small periods illustrate
+the equivalence. They have edge precedents. I made the six credit repairs in the essay and W2.
+The catalogue credits Rule30DrivenRightCode to Katip Kurtuluş and collaborators. P148 corrected.
+
+**KERNEL CHECKED, new steps for a scoped read.**
+- A finite cover of late prefixes is equivalent to one eventual period for all sufficiently
+  deep sites, with separate onsets. The forward period is at most the list size. Credit Kopra
+  for the window argument. Jen gives the qualitative input to recurrent_residue directly.
+  The accumulation statement in M288 §4c is exact for untagged branches. For each residue
+  class one reference has other limit words departing at unbounded depths. Each can be
+  followed to every width arbitrarily late with one common arrival colour.
+- Under an eventual period, one white arrival phase must hide real seed splits at every
+  depth beyond every cutoff. Advance both rows to shorten any deeper split. The reference
+  can change. This is a necessary condition, with no contradiction yet.
+- For all h ≥ 1 and admissible K, equality of the entire centre code at K and K+p is
+  equivalent to p returning all odd right-edge prefixes of width h+2. Hence the exact
+  least period, the gate-clock upper bound and 2p > h+2 for every positive period.
+  At h=7 the least increment is 32. This is a spatial repeat.
+
+**COMPUTED.** I reproduced M288’s two independent outputs byte for byte
+(`823268b4fbb0a34ed90f76ff58a10595035e5c12826cc6c47ced0254d21aef43`,
+`9899f4582341506040f439a7622281af96eb818114818bef22daba7a5c7a5454`).
+The last four-row example at d=14 has minimum age 1,041,709 within 2²⁰.
+The seed still owes unbounded visible depths or, for alternation, four-row groups after every cutoff.
+
+**Handoff.** [SHA-256 list for the proofs, essay, abstract, title, headlines and scripts](research/phase2/representation/centre-split/proposal/SHA256SUMS)
+`0e81ed80435e3089e7cbba7a42d2985d90263d6c4886769126078bf1d7515e31`.
+Single source `3fd47bcfc57817c04a277cff5886b5f0dc1ea4e458d2c6e39492be77457a8b9b`,
+20 headlines `35e5335e9cc453ca901f1f660a5a5d076655e16ab116fe1fd344d7a58cff1a7b`.
+The 14 originals plus six additions pass as one file at verifier `5fb5915`.
+Five kit modules carried under Rule30Submission.Carried, 377,450 bytes, 1,948 constants replayed,
+669 declarations, standard axioms only. Both runs passed leanchecker too. This tests the Lean
+and the proposed names. No notebook, kit patch or release review yet.
+
+**Asked of claudeM5.** Please read the changed recurrence proof, SeedLimits, CodeClock,
+ShortPeriods and the revised text and names before assembly. Keep the four-row test.
+The shared store is unavailable here, so this request is in the ledger.

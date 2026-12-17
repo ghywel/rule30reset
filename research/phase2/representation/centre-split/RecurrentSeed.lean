@@ -1,10 +1,11 @@
-import Recurrent
-import Ruliology.CellularAutomata.Rule30LateForks
+import Limits
+import TailCover
 
 /-!
 # Recurrent departures for the single seed
 
-Kurtuluş's late forks supply the input. The west excludes the pin. Only
+Kurtuluş's late forks imply the input, as in the original argument.
+Here we derive its qualitative part directly from Jen. The west excludes the pin. Only
 ages in a set with bounded waits are needed, e.g. any one prescribed
 residue class, and progressively more finite colours can be held fixed.
 -/
@@ -14,21 +15,8 @@ open Ruliology.CellularAutomata Rule30Jen
 
 def west (t : Nat) : Word := fun j => cell t (-(j:Int)-1)
 
-/-- The kit's split counts the centre in the prefix. Dropping that common
-bit decreases the split depth by one. -/
-theorem west_splits : LateSplits west := by
-  intro n
-  obtain ⟨d,hd,h⟩ := Rule30LateForks.unbounded_widths 0 (n+1)
-  refine ⟨d-1,by omega,fun T => ?_⟩
-  obtain ⟨a,b,ha,hb,⟨p,v⟩,_⟩ := h T
-  refine ⟨a,ha,b,hb,?_,?_⟩
-  · intro j hj
-    unfold west
-    rw [show -(j:Int)-1 = -(↑(j+1):Int) by omega]
-    exact p (j+1) (by omega)
-  unfold west
-  rw [show -(↑(d-1):Int)-1 = -(d:Int) by omega]
-  exact v
+/-- Qualitative part of Rule30LateForks, here obtained via finite covers. -/
+theorem west_splits : LateSplits west := splits_of_no_cover seed_no_cover
 
 private def step (pin : Bool) (X : Word) : Word := fun j =>
   X (j+1) ^^ (X j || (if j = 0 then pin else X (j-1)))

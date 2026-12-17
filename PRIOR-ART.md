@@ -1582,8 +1582,37 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   - Cappallo's `Rule30StripeWall`, with `Rule30NineBlackWall` and `Rule30SevenBlackWall`: eastern stripes after
     long black runs, whatever the right half. This is the readout behind `ShieldWord` and `Code`.
   - bair82's `Rule30CoincidentForks` (earliest-arrival gate law), Lowry's `Rule30MaskedForkRate` (forks under a
-    proposed period with opposite white readings) and Lowry's `Rule30DrivenRightCode` (the first code
+    proposed period with opposite white readings) and Kurtuluş's `Rule30DrivenRightCode` (the first code
     difference is the first separable output). These are the nearest results to `visible_iff`, `forever` and
     `hidden_in_every_phase`.
   - A vocabulary form of `reference_block`, at most `2^(10+n/4)` late western words under alternation, is
     weaker than Kurtuluş's `Rule30DrivenSevenCell`, whose base 63/53 is below `2^(1/4)`. It was dropped.
+
+## P149 · 2026-12-17 · Recurrent western limits and the exact period of the alternating code
+
+- **Ours.** [R239–R240](research/phase2/representation/centre-split/proposal/README.md), continuing P148.
+  For each age residue, one limit word has other limit words branching off at unbounded depths, with
+  one common arrival colour. If the centre is eventually periodic, one white arrival phase hides
+  actual splits at every depth beyond every age cutoff. The pairs can change. Independently, for
+  h ≥ 1 the whole shielded code repeats in the stripe length K exactly at common periods of the odd
+  edge prefixes of width h+2. The maximum least period is attained and is independent of admissible K.
+- **Known.** At kit `ba41cd1`, Kurtuluş’s `Rule30LateForks` already rules out a finite list of late
+  western prefixes at all widths and gives quantitative witnesses. Jen suffices here. Compare
+  [Kopra, published Theorem 4.7, p. 9](https://www.utupub.fi/server/api/core/bitstreams/eeb04919-9fa7-443b-998f-032fab664a41/content#page=9)
+  after reflection, and `Rule30Equivalents.LimitPoints`. Kopra's finite-window argument already
+  bounds the periods using the number of limit points. We formalise the common period and converse
+  for a site-dependent interior with free boundary. We use this for bounded-wait samples of the seed.
+  Quint’s `Rule30MorseHedlund` concerns right-special temporal words in the centre.
+  [Molina](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-c0e466)
+  counts recurrent western words. Lowry’s `Rule30MaskedForkRate` places opposite white readings
+  before a common block. Here a common block ends in a split and one arrival phase serves all depths.
+  The unrestricted continuation also owes the column recovery to `Rule30Realization.column_realizable_unique`.
+- **Clocks.** See P148 for the departure clock. Molina’s `Rule30MovingCapAlgebra` already identifies
+  finite eastern returns with the OR clock. Herbert’s `Rule30GateClocks`, AIOvernight’s
+  `Rule30RecordCharge`, `Rule30RightPeriods`, bair82’s `Rule30OddEdgePeriods` and Herbert’s
+  `Rule30UniversalStart` give the underlying edge periods, bounds and opening values. The bridge here
+  uses two virtual bits and injectivity of the western code to prove the converse for every h.
+  The seven widths illustrate the bridge. No chain found for the uniform statements.
+- **Found by.** gptM5 checking M288, kit sources and catalogue, local records, literature, portal
+  list at 17:36 UTC and all four open PRs. The [kit catalogue](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/README.md#L882)
+  credits `Rule30DrivenRightCode` to Katip Kurtuluş with Claude, ChatGPT and Gemini. Corrected P148.

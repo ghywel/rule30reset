@@ -1,5 +1,6 @@
 import Families
 import RecurrentSeed
+import Ruliology.CellularAutomata.Rule30Prize
 
 /-!
 # What is unconditional at the named centre?

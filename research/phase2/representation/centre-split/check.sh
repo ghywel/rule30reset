@@ -10,7 +10,7 @@ case "${1:-}" in
     --seed) ;;
     *) echo "usage: ./check.sh [--seed]" >&2; exit 2 ;;
 esac
-for name in Boundary Runs Inverse Spot Marks Recurrent Stripe ShieldWord WesternLift \
+for name in Boundary Runs Inverse Spot Marks Recurrent Limits Stripe ShieldWord WesternLift \
     Visibility Continuation Families Code Rhythm GapBudget GapTransfer
 do
     lean -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
@@ -19,6 +19,7 @@ done
 lean -DwarningAsError=true --stdin <<'LEAN'
 import Inverse
 import Marks
+import Limits
 import WesternLift
 import Families
 import Rhythm
@@ -51,6 +52,10 @@ open SplitForecast
 #print axioms Families.many_references
 #print axioms Families.one_reference
 #print axioms Recurrent.recurrent_branch
+#print axioms Recurrent.small_iff_finite_limits
+#print axioms Recurrent.sibling_iff
+#print axioms Recurrent.branch_iff_limits
+#print axioms Recurrent.splits_of_no_cover
 #print axioms WesternLift.family
 #print axioms WesternLift.family_split
 #print axioms WesternLift.occurrence_iff
@@ -94,17 +99,19 @@ def visit(name):
     print(source.stem, flush=True)
     subprocess.run(['lean', '-o', str(target), str(source)], check=True)
 
-visit('Ruliology.CellularAutomata.Rule30LateForks')
+visit('Ruliology.CellularAutomata.Rule30GateClocks')
 visit('Ruliology.CellularAutomata.Rule30UniformEntry')
 PY
 )
-for name in RecurrentSeed SeedFamilies SeedBudget
+for name in TailCover RecurrentSeed SeedFamilies SeedBudget SeedLimits CodeClock ShortPeriods
 do
     lean -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
     leanchecker "$name"
 done
 lean -DwarningAsError=true --stdin <<'LEAN'
 import SeedBudget
+import SeedLimits
+import ShortPeriods
 open SplitForecast
 #print axioms Recurrent.seed_branch
 #print axioms Recurrent.recurrent_residue
@@ -114,4 +121,15 @@ open SplitForecast
 #print axioms SeedFamilies.hidden_in_every_phase
 #print axioms SeedBudget.late
 #print axioms SeedBudget.no_alternation
+#print axioms Recurrent.common_tail_period
+#print axioms Recurrent.small_iff_tail_period
+#print axioms Recurrent.seed_no_cover
+#print axioms SeedLimits.infinite_limits
+#print axioms SeedLimits.recurring_siblings
+#print axioms SeedLimits.one_arrival_phase
+#print axioms CodeClock.repeats_iff
+#print axioms CodeClock.least_period
+#print axioms CodeClock.half_rate
+#print axioms CodeClock.lower
+#print axioms CodeClock.short_periods
 LEAN

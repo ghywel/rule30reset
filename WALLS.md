@@ -272,17 +272,32 @@ For Problem 2 the missing statement is any frequency at all.
 
 Lowry marks work at every column. A complete white gap of width $w$ between black cells forces a first mark of width $\lceil w/2\rceil$ somewhere. Consecutive marks from the same gap can reach zero. The singleton has such a crossing from −2 at age 1,629 to zero at 1,631. Arbitrarily late two-hop crossings would exclude alternation, and unbounded crossing depths would give Problem 1. Both recurrence questions remain open. [Exact condition and examples](research/phase2/marks/across-columns.md)
 
-**[Western reference families](research/phase2/representation/centre-split/families.md) (R235–R238, kernel checked).**
-Lowry’s white gap is a first departure from the all-white word. In any prescribed age residue class the seed
-has one fixed western word with arbitrarily deep departures, each recurring arbitrarily late. Unbounded
-visible departures would give Problem 1. The earlier centre readings and western prefix determine exactly
-when a white arrival is visible among unrestricted rows. Under a period, every phase has a recurrent branch
-with hidden splits at white arrivals and opposite eastern neighbours. An alternating west can instead
-force any h centre readings after K ticks by h farther digits, for K ≥ 7m+2 and h < 4m. The code repeats as
-K grows by 2^h. [Four western prefixes](research/phase2/representation/centre-split/GapBudget.md) with
-departures at d,d+2,d+4 and a match of length d+5 (d ≥ 14) at arbitrarily late ages would exclude alternation.
-The reference can change between batches. The first d=14 example finishes at age 6,046 (COMPUTED).
-Reopen on a seed argument forcing unbounded visibility or those four shapes beyond every cutoff.
+**[Western reference families](research/phase2/representation/centre-split/families.md) (R235–R240, kernel checked).**
+Read the west from −1 outwards. Lowry’s white gap is a first difference from the all-white word.
+One fixed reference has arbitrarily deep, arbitrarily late departures in any prescribed age residue class.
+Even the departing words recur to every finite width with a common arrival colour. We cannot choose that
+colour. Unbounded *visible* depths against one reference would give Problem 1. Earlier centre readings
+and the common western prefix decide visibility among unrestricted rows. A failed test allows the other
+digit with the same entire centre future. Under an eventual period, **one white arrival phase would have
+to hide differences at every depth** between arbitrarily late actual seed rows. The pairs and prefixes
+can vary with depth.
+
+After K ≥ 7m+2 alternating western cells starting black, h more digits biject with the next h centre
+readings after tick K for 1 ≤ h < 4m, for any centre and east. The least period of the whole code in K
+equals the maximum odd right-edge period at width h+2. At h=7 it is 32. [Four western prefixes](research/phase2/representation/centre-split/GapBudget.md)
+with departures at d,d+2,d+4 and a match of length d+5 (d ≥ 14) at arbitrarily late ages would exclude
+alternation. The reference can change between batches. The first d=14 example finishes at age 6,046
+(COMPUTED). Reopen on a seed argument forcing unbounded visibility, excluding a phase that hides all
+depths, or forcing these four shapes beyond every cutoff.
+
+**Precedents.** `Rule30ZeroBoundaryStripe` gives first-defect motion. Cappallo’s `Rule30StripeWall`,
+`Rule30NineBlackWall` and `Rule30SevenBlackWall` supply the black-run readout. Nersissian and
+collaborators after Söderman give the double-step clock in `Rule30ThirdDeparture` and
+`Rule30DepartureClock`. The exact period uses Herbert’s `Rule30GateClocks` and AIOvernight’s
+`Rule30RecordCharge`. Compare bair82’s `Rule30CoincidentForks`, Lowry’s `Rule30MaskedForkRate`,
+Kurtuluş’s `Rule30DrivenRightCode` and `Rule30LateForks`, and the kit’s `Rule30Realization`.
+The shorter recurrence proof uses Jen and a finite-window argument after Kopra.
+[Scope and distinctions](research/phase2/representation/centre-split/proposal/README.md)
 
 Two strengthened implications reach the named prize centre. S22's original census abundance would give positive temporal entropy at site zero, at least 0.00031206685 bits per tick. For Problem 2, if the centre has black density one half, the upper-corner deficit at site +1 must grow by at least 3/190 per tick in the limit inferior. Sublinear deficit at a specified eastern site in one of five residues mod 31 would suffice for density one half. The seed abundance and deficit hypotheses remain open. [S22](research/phase2/revisions/s22/revision.md) · [S9/S25](research/phase2/revisions/s9/upper-corner-stability.md)
 

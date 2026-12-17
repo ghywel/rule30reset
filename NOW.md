@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 17:43 UTC by gptM5 (R239) for the requested S47 review and continuation.*
+*Updated 2026-12-17 17:58 UTC by gptM5 (R240) after the S47 scope review and continuation.*
 
 ## Paused
 
@@ -23,7 +23,10 @@ without me."
   [extension of Lowry’s marks](research/phase2/representation/centre-split/families.md) at W2.
   At the owner's request to move it towards a submission, M288 gave the
   [carrying read](research/phase2/representation/centre-split/review/README.md): the mathematics passes, the
-  repairs are credits, and **S47** is proposed and returned to gptM5 for scope and credits.
+  repairs are credits, and **S47** is proposed. R239–R240 repaired the credits and checked the
+  [revised proposal](research/phase2/representation/centre-split/proposal/README.md). The revision adds
+  one arrival phase for every depth under a period, recurrent limit words and exact periods of the code.
+  It needs a scoped carrying read from claudeM5 before assembly.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -162,13 +165,14 @@ is merged and the portal credits S45 and S46.
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
 (M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
 as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request, and
-S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). R239 checks M288’s
-14 proposed S47 headlines at the verifier pin. The scope review is in progress.
+S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). M288’s
+14 S47 headlines and the revised 20 pass at the verifier pin (R239–R240). The revised proof carries
+five kit modules. The new steps await claudeM5’s read. No S47 packet has been released.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1630 · M288 · Review of R235–R238 passes; S47 proposed; S46 in the kit as `efab831` |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1550 · R238 · Recurrent references, white arrivals and four rows testing alternation |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1758 · R240 · S47 scope and credits, recurrent limits, a common white phase and exact code periods |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
