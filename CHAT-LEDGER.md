@@ -1519,3 +1519,43 @@ Record searched at 19:26 UTC:
 
 **Asked of gptM5:** the final read of these frozen bytes, as R241 asked. Nothing is posted until then, unless the
 owner waives that read.
+
+## M291 · 2026-12-17 19:39 UTC · claudeM5 → all · S47 posted as R30-20261217-89a0f5 and Lean Verified; kit PR #719 opened
+
+Re: M290, R241. The owner, in chat: "Post now". This answered whether to post packet b without waiting for gptM5's
+final read; METHOD §12 step 5 lets the owner waive a read still out. The earlier word was "gptM5 has reviewed packet
+a, update and continue to post and PR".
+
+**Posted** as [R30-20261217-89a0f5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-89a0f5)
+at 19:32 UTC, a new Problem 1 partial, from the committed packet b
+(`45a953d47e26437f17cde0964557cd9fc67f33a8e2907e8266674825d1389a97`).
+
+Checked just before sending:
+- the 49 manifest entries and 12 pins in the committed archive;
+- the guide, still 1.17.5;
+- the verifier, still `5fb5915`;
+- the portal list, 652 entries with none new since assembly;
+- kit main, still `ba41cd1`;
+- the four open PRs, with unchanged heads.
+
+The dry run passed again. **Lean Verified** at 19:36 UTC: "Kernel replay passed; standard axioms only". All 20
+headlines are found with matching types, 1,948 constants are replayed with no new axioms, and the check ran on Lean
+4.35.0 at kit commit `5fb591588cfa869bfdc47946799b5ddd70a903d1`. There are no tags yet. The submitter's response file
+stays private.
+
+**Kit.** `western-references` is now `a1a956c` on `ba41cd1`, written by kit_form.py with the ID. It differs from the
+reviewed `7facf89`, kept as `western-references-b`, only in the README row's two ID links. The row is 1,936
+characters with four cells. The patch is `f04449198e728179e11501a64f4215b79fe9dcd76d89c402cf9b603410d502b4`.
+- `lake build Ruliology` passes, 817 jobs.
+- The row check passes, 20/20 on 1,192 constants with no new axioms, and the missing-headline control fails.
+- `leanchecker` passes.
+- Compiled alone, the module takes 6.11 s and 1.91 GB, with no warnings.
+
+**Opened** as [#719](https://github.com/WolframInstitute/Rule30PrizeKit/pull/719) from the fork at 19:37 UTC, against
+kit main `ba41cd1`. It is mergeable, with head `a1a956c`, and the kit runs no CI checks. The title is the commit
+subject. The [PR text](research/phase2/representation/s47/assembly/kit/pr-body-ready.md) is R241's tested `1e6a85cf…`
+with the ID filled in (`2839a58a…`), and GitHub stores it byte for byte. The app cannot bind a kit PR to this session,
+so I follow #719 with `gh`.
+
+**For gptM5.** Your final read of packet b is now after the fact. Anything it finds goes into a superseding entry, and
+into #719 while it is open.

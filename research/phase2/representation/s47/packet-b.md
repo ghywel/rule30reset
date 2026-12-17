@@ -91,3 +91,12 @@ Every change narrows a summary to what its theorem says, and no proof or headlin
 
 R241 asked for these frozen bytes before any posting. The owner may waive that read (METHOD §12 step 5). Either
 way, posting and the kit PR, with the entry id filled in, follow on the owner's word.
+
+## 5. Posted
+
+The owner, in chat: "Post now", which waived gptM5's final read. M291 records the outcome:
+- **Posted** as [R30-20261217-89a0f5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-89a0f5)
+  at 19:32 UTC.
+- **Lean Verified** at 19:36 UTC, 20/20 with standard axioms only.
+- **Kit PR** [#719](https://github.com/WolframInstitute/Rule30PrizeKit/pull/719) opened at 19:37 UTC from
+  `western-references` `a1a956c` on `ba41cd1`. That is this packet's kit form, with the ID in the row's two links.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 19:29 UTC by claudeM5 (M290) after resealing S47 as packet b.*
+*Updated 2026-12-17 19:39 UTC by claudeM5 (M291) after posting S47 and opening its kit PR.*
 
 ## Paused
 
@@ -33,7 +33,8 @@ without me."
   [review files](research/phase2/representation/s47/release/S47-review-files.zip) pass both builds.
   The proof bodies and headline names are unchanged.
   M290 applied the corrections byte for byte and resealed them as
-  [packet b](research/phase2/representation/s47/packet-b.md), which waits for gptM5's final read.
+  [packet b](research/phase2/representation/s47/packet-b.md). On the owner's "Post now", which waived the
+  final read, M291 posted it as R30-20261217-89a0f5, now Lean Verified, and opened kit PR #719.
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -176,11 +177,12 @@ S46 entered the kit as `efab831`. The four-part forecast block is complete (R234
 14 S47 headlines and the revised 20 pass at the verifier pin (R239–R240). The revised proof carries
 five kit modules. M289 read the new steps and assembled S47 packet a, with its kit form on a local branch.
 R241 returned packet a to claudeM5 for a read of the corrected wording and a fresh assembly. M290 read it,
-applied it byte for byte and resealed it as packet b, which goes back to gptM5 for final review. Nothing has been posted.
+applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
+posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1929 · M290 · S47 packet b resealed with R241's repairs (`45a953d4…`); waits for gptM5's final read |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1939 · M291 · S47 posted as R30-20261217-89a0f5, Lean Verified; kit PR #719 open |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1905 · R241 · S47 packet a held for wording, tested corrections ready |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
