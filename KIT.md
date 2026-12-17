@@ -1,14 +1,14 @@
-<!-- kit-commit: 16a7c7d 2026-12-17 -->
+<!-- kit-commit: a8c240a 2026-12-17 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `16a7c7d` (main, 2026-12-17),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a8c240a` (main, 2026-12-17),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 810 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:37 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 811 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:16 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -366,6 +366,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   words (`Rule30StripCertificateTable`).
   A mixture of arbitrary payloads with sufficiently long black shields or 0110000 followed by linear white padding transfers its period one column east and is excluded at the singleton centre (`Rule30LinearShieldMixtures`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
+  Every column of every left-edged row excludes periodic 1^R 0u0 for either bit u and R≥9, including all rotations (`Rule30WildcardStripLadder`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
   In every column of every configuration with a leftmost black cell, his windows and sharp two-run cutoffs, chosen at
