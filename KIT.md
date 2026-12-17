@@ -1,14 +1,14 @@
-<!-- kit-commit: 0d63a41 2026-12-16 -->
+<!-- kit-commit: ff51288 2026-12-17 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0d63a41` (main, 2026-12-16),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ff51288` (main, 2026-12-17),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 779 modules under `lean/Ruliology/` (154 under `Rule30Certificates/`) and 117 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 21:08 UTC on 16 December the portal held 624 entries, 621 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 809 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:34 UTC on 17 December the portal held 649 entries, 646 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -77,6 +77,8 @@ graph TD
   EIGHT["Disjoint terminal pairs at mean density ≥ 1/8 at unbounded widths"] --> P1
   SIX["Mortality in the sixteen-suffix band test at arbitrarily large widths of both parities"] <--> Q01
   EAST["Unbounded eastern white-run surplus ⇔ unbounded constant runs at any fixed site"] --> P1
+  RUN["RunGapTarget on periodic white runs"] --> P1
+  P1 <--> EXIT["ExitBound ⇔ FrozenEastTarget ⇔ ExitBoundCore"]
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
   P1 <--> RS["Every centre tail has a right-special word of every length"]
   BGEN["Generator b alone has no eventually periodic readout on unbounded orbits"] <--> FCR["FinConfRows"] --> P1
@@ -177,6 +179,12 @@ The upper bounds allow arbitrary inverse wall bits, and the sharpness examples u
 For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages for all k would force unique parents for recurrent black-edged rows (`Rule30DrivenLeftDepthTwo`, `Rule30DrivenParentBand`). Quint and Gemini prove the sharp three-inverse-tick ages 31 and 32, and the `ExactAt` to `TargetAt` bridge.
 
 **Other routes to Problem 1.**
+- For an eventually periodic centre, refine to a white phase with site −1 fixed one tick later. Problem 1 is
+  equivalent to eventual periodicity of the exit signal, or of site +1, on every such phase.
+  Only two cases remain, when the following tick is black or when it is white and its site −1
+  differs from the centre one tick later. It also suffices to prove that at returns of each r-tick
+  white centre run, the indicator of r white sites immediately east is eventually periodic (`Rule30WhitePhaseComplexity`,
+  `Rule30ExitPhase`). These targets remain open.
 - Under a centre period, late survival of white restarts means some phase never fails.
   Late western gaps or echoes imply survival via feasibility. Combine with eventual failure of
   every restart for Problem 1 (`Rule30GapAndEchoBridges`).
@@ -203,7 +211,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30NullStokesAndTwins`).
 - Linear complexity (`Rule30BerlekampMassey`, core Lean): Problem 1 ⇔ the centre's linear complexity is unbounded
   (`unbounded_linear_complexity_iff_problem1`). Problem 3's three hardness levels pass to the black-count parity and to
-  site −1 (`Rule30TuringReductions`).
+  site −1 (`Rule30TuringReductions`). Each tier also implies its corresponding hardness for at
+  least one column in each adjacent pair k,k+1 with k≥0 (`Rule30SpacetimeColumnComplexity`).
 - Counts (`Rule30SourceTransitions`): on the single seed, the centre is eventually period two ⇔ the error in
   2C ≤ n + 2A + 1 at site −1 stays bounded, for the counts C and A of §5.
 - Problem 3 ⇒ Problem 1 (`Rule30Problem3`, `Rule30Problem3Bounds`); UBE ⇒ Problem 1 (`Rule30BlackPhaseEscape`); the
@@ -219,6 +228,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Compression.** Equal blocks of space and time of size >1 cannot emulate Rule 30 itself
   (`Rule30BlockRigidity`). Nonconstant exact local observations with a fixed resolving window and
   a closed evolution retain full spatial information rate (`Rule30OverlappingFactors`).
+  Only Rule 30 and its colour conjugate Rule 135 occur as nonconstant elementary targets on all
+  rows (`Rule30ElementaryFactors`). On each nonempty finite seed, the only adjacent-bit readings
+  with fixed local one-tick updates are constants, projections and their complements
+  (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
+  fixed-radius updates arbitrarily deep inside the seed cone (`Rule30DeepPairProjection`).
   The language of two adjacent columns over arbitrary rows is nonregular (`Rule30TwoColumnNotRegular`).
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
 - **Irreducible controls for Q01.** Beside either eventually constant wall, every nonzero finite left start has column −1 word complexity p(n)−n → ∞ (`Rule30ConstantWallComplexity`). An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
@@ -286,7 +300,17 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30HybridNinety`). On the true seed under centre period p≥2 the eastern lag mismatch count by
   age 2^k peaks above rk eventually for each positive rational r<3/2+1/(p+2) (`Rule30LagDiscrepancySix`).
   In each pair of distinct columns one has linear complexity >n/2 infinitely often after any finite
-  chain of positive-lag differences (`Rule30WhitePhaseComplexity`).
+  chain of positive-lag differences (`Rule30WhitePhaseComplexity`). No two centre tails both have
+  finite Newton support modulo respective coprime moduli >1 (`Rule30NewtonCoprime`). Fixing
+  all initial sites ≤0 leaves at most 14^⌈T/8⌉ centre words on ticks 1…T (`Rule30FreeRightWords`).
+- **Base −2.** On the singleton, read each row from the right edge as X and the left ends of
+  its horizontal 101s as B. Then X(t+1)=3X(t)−2B(t). Every nine consecutive sites see a
+  101 centre arbitrarily late. Every thirteen consecutive sites contain an aperiodic 101 indicator
+  (`Rule30NegabinaryTripling`).
+- **Binomial truncation.** Keeping left diagonals through J preserves centre ticks through J.
+  The least eventual period is three times the smallest power of two covering both the largest
+  diagonal period so far and a sparse XOR order of the terminal pair (`Rule30RecordTruncations`,
+  `Rule30TruncationPeriods`).
 - **Moving edge.** At most 439·(199/100)^n adjacent ray words of length n+6 occur
   (`Rule30LightSpeedEntropy`). The full moving diagram is nonautomatic outside power-of-two bases
   (`Rule30DiagramAutomaticity`). On a fair row the two-column entropy through tick L is bounded by
@@ -484,7 +508,10 @@ slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix a
 (`Rule30UniversalRadixAutomaticity`). Problem 2 is equivalent to sublinear imbalance on [qn,(q+1)n)
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
-closure. Supporting modules include the real density region for arbitrary right halves,
+closure. Equivalently, for 2B≤L the deficit from 2B in the number of seed-cycle states
+below 2^(2B) modulo 2^L is unbounded over B,L (`RowlandCompletion`). The three new
+Rowland modules bring the author-only checks after the first two batches to 97 modules.
+Supporting modules include the real density region for arbitrary right halves,
 the conditioned fair law, the entropy of two-column histories and finiteness of any context-free family
 of singleton rows (`RowLanguages`). `FrozenBoundaryOrbitAgreement` transfers aperiodicity under
 FinConfRows from an unswitched orbit to unbounded white-blinking orbits starting at 4x when two
