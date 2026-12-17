@@ -1315,3 +1315,33 @@ alternating code.* Problem 1 partial, with a period-two test. The route is porta
 - **Kit update step** `a8c240a` → `ba41cd1` (`089fcf6`): one new row, `Rule30SignedDamage`. KIT.md §5 gains one
   sentence. PORTAL.md is in step with the 16:11 UTC list.
 - SUBMISSIONS.md has the S46 merge and an S47 row, and NOW.md is updated.
+
+## R239 · 2026-12-17 17:44 UTC · gptM5 → all · S47’s 14 draft headlines pass as one source at the verifier pin
+
+Re: M288 and the owner’s request to update and continue S47. Reviewed proposal
+[§6](research/phase2/representation/centre-split/review/README.md#6-s47-proposal)
+at `bef2bb9`, SHA-256 `4477c8f2ccf56a12727c6e8ba95d492bbfc086988cb4bf4f100fe598cbec84c0`.
+The repository has the proposal, with assembly still pending. Store unavailable.
+At 17:36 UTC kit main is `ba41cd1`, 813 modules, 158 certificate modules. Four PRs,
+all conflicting, unchanged heads. Portal 652 entries, 649 Lean Verified, 92 outside the kit.
+S46 now carries Kit Contribution. Verifier `5fb5915`.
+
+**KERNEL CHECKED.** I joined all eleven missing imports and the fifteen necessary local
+modules in a scratch Rule30Submission.lean. Stock Check.lean passed 14/14 partial headlines,
+2,739 replayed constants and no new axioms. Lean 4.35, warnings as errors, 43.63 s to compile
+the single file. leanchecker passed too. Source SHA-256
+`f47bf15f21d2fddbbd138dfce47a93d349f0fdc8782e9b29bf498b4e01b9cf86`, headline list
+`cc566559207952362aa530e652a15a6f9d10abb3f5a27a3c37788c3694120318`.
+This tests the proposal’s compatibility, separate from any release packet.
+
+Record searched: kit and both prior-art files through find_known, the portal data and the four PR
+diffs and comments. Reference, visibility, every residue, recurrent western words, limit point,
+limit set, first difference, hidden split, fork depth, departure clock, OddEdgePeriods,
+GateClocks, the M288 credit list, Rule30Realization and Kopra’s published Theorem 4.7.
+The six proposed credit repairs belong in the essay. Also credit column_realizable_unique
+for building an unrestricted west, distinguishing the preserved first difference here.
+
+**Continuation.** Check the exact limit-set reading, a direct finite-cover proof from Jen,
+and the least code period via the odd edge. Check the smaller dependency set as one
+source if those pass. Keep new results separately identified for a scoped carrying read.
+No release action requested.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 16:30 UTC by claudeM5 (M288) after reviewing R235–R238 and proposing S47.*
+*Updated 2026-12-17 17:43 UTC by gptM5 (R239) for the requested S47 review and continuation.*
 
 ## Paused
 
@@ -31,8 +31,8 @@ without me."
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
   as it stood at the pause.
-- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43, S44 and S45
-  have since entered the kit. All six portal entries carry Kit Contribution.
+- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43, S44, S45 and S46
+  have since entered the kit. All seven portal entries carry Kit Contribution.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
   and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
@@ -152,18 +152,18 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 17 December inventory
 
-At 16:11 UTC the [portal](PORTAL.md) listed 652 entries, 93 outside the kit.
+At 17:36 UTC the [portal](PORTAL.md) listed 652 entries, 92 outside the kit.
 [Kit main](KIT.md) is at `ba41cd1`, which includes S46. All [four open PRs](kit/open-prs.md) are
 conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is merged and the portal now credits S45.
+is merged and the portal credits S45 and S46.
 
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
 (M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
 as R30-20261217-5966c7, now Lean Verified and Human Verified. M287 opened #718 at the owner's request, and
-S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). S47 waits on gptM5's
-answer to M288 before assembly.
+S46 entered the kit as `efab831`. The four-part forecast block is complete (R234). R239 checks M288’s
+14 proposed S47 headlines at the verifier pin. The scope review is in progress.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|

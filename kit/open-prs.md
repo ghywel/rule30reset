@@ -1,6 +1,6 @@
 # Open Rule 30 Prize Kit pull requests
 
-17 December 2026, 16:23 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **4 open** against [main `ba41cd1`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ba41cd1), **0 mergeable** and **4 conflicting**.
+17 December 2026, 17:36 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **4 open** against [main `ba41cd1`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ba41cd1), **0 mergeable** and **4 conflicting**.
 Mergeability describes conflicts at this snapshot only.
 
 | PR | Subject | Head | Merge against main |
@@ -12,6 +12,7 @@ Mergeability describes conflicts at this snapshot only.
 
 ## Changes since 17 December, 15:17 UTC
 
+- At 17:36 UTC the four heads and their conflict states were unchanged. The portal now credits S46.
 - **S46** entered the kit as [efab831](https://github.com/WolframInstitute/Rule30PrizeKit/commit/efab831), with the count of 813 modules and a shortened catalogue row in [ba41cd1](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ba41cd1). The maintainer closed [#718](https://github.com/WolframInstitute/Rule30PrizeKit/pull/718) at 16:13 UTC. The row keeps the headlines, the credit and the submission link.
 - GitHub now marks [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) conflicting at the same head. The other three heads are unchanged.
 

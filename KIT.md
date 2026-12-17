@@ -7,8 +7,8 @@ per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everyt
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 811 modules under `lean/Ruliology/` (157 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:16 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 813 modules under `lean/Ruliology/` (158 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 17:36 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
