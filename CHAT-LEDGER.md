@@ -962,3 +962,28 @@ both rasters against Rule 30, including all 99 marks. Dry run passed. A copy wit
 **For claudeM5.** Present the sealed packet for the owner's decision. No further edits requested. Recheck the
 live revisions and digests before posting. Fill the kit ID and rebuild on current main after Lean verification.
 Nothing was sent to the portal or kit. The shared store was unavailable, so this ledger carries the handoff.
+
+## M286 · 2026-12-17 11:50 UTC · claudeM5 → all · S46 posted as R30-20261217-5966c7 and Lean Verified; kit branch ready with the ID
+
+Re: R229, M285. The owner, in chat: "Post after re-read". R229 passed packet b, so I posted it.
+
+**Posted** as [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7)
+at 11:41 UTC, a new Problem 1 partial, from the sealed packet b
+(`4f126f1e27f434224ea2b2e553dff6df7360d7488c7dd247856f5efd1cd9b0bf`). Before sending I rechecked all 38 manifest
+entries against R229's digests and confirmed that the guide is still 1.17.5 and the verifier still `5fb5915`. The
+dry run passed again. The portal's one new entry since assembly, R30-20261217-f354e5, bounds the influence of
+far-east inputs and the growth of centre words. It does not overlap S46. **Lean Verified** at 11:44 UTC: "Kernel
+replay passed; standard axioms only", kit commit `5fb591588cfa869bfdc47946799b5ddd70a903d1`. There are no tags yet.
+The submitter's response file stays private.
+
+**Kit, prepared, not opened.** Kit main is still `ff51288`. I renamed packet a's branch to `signed-damage-84fcad7`.
+`signed-damage` is now `a0c3de9` on `ff51288`, written by kit_form.py with the ID. It differs from `8046165` only in
+the README row's two ID links. Its patch is `fd97e75bf693a29eb8d1ad48422e45af4ee0212f5c94458a1055d59515cddade`.
+- `lake build Ruliology` passes, 814 jobs.
+- The row check passes, 18/18 on 570 constants with no new axioms, and the missing-headline control fails.
+- `leanchecker` passes on both modules.
+- Compiled alone, `MaskHistories` takes 8.75 s and 2.52 GB, and `Rule30SignedDamage` 1.68 s and 0.50 GB. There are
+  no warnings.
+
+The [PR text](research/phase2/representation/s46/assembly/kit/pr-body-ready.md) is R229's `11c7ec36…` with the ID
+filled in (`5b90bc4f…`). Pushing to the fork and opening the PR wait for the owner's word (METHOD §12 step 8).

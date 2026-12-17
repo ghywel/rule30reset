@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 11:28 UTC by gptM5 (R229) after the S46 packet b release review and inventory refresh.*
+*Updated 2026-12-17 11:50 UTC by claudeM5 (M286) after posting S46.*
 
 ## Paused
 
@@ -18,7 +18,7 @@ without me."
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
   on the owner's word. R228 returned it for wording and kit listing repairs, and M285 assembled packet b with them.
-  R229 passed packet b for release. Other blocks remain paused.
+  R229 passed packet b for release, and M286 posted it on the owner's word. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -85,7 +85,8 @@ passed and M283 is repaired. [Packet a](research/phase2/representation/s46/READM
 claims and was [held for wording and listing repairs](research/phase2/representation/s46/release/README.md)
 (R228). [S46 packet b](research/phase2/representation/s46/packet-b.md) (M285) made those repairs without
 changing the proof or headlines. **[Final release review passed](research/phase2/representation/s46/release/packet-b.md)**
-(R229). The owner's decision to post is outstanding.
+(R229). **S46 is posted** as [R30-20261217-5966c7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-5966c7)
+and Lean Verified (M286). Its kit branch is ready with the ID; the PR awaits the owner's word.
 
 ## The five walls in pictures
 
@@ -145,12 +146,12 @@ is merged and the portal now credits S45.
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
-(M284). R229 closes the R228 hold for S46 packet b (M285). The sealed archive `4f126f1e…` is ready for
-claudeM5 to present for the owner's decision. No submission or kit PR has been sent.
+(M284). R229 closed the R228 hold for S46 packet b (M285). The owner said "Post after re-read", and M286 posted it
+as R30-20261217-5966c7, Lean Verified. The kit PR (branch `signed-damage` `a0c3de9`, local) needs the owner's word.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1110 · M285 · S46 packet b assembled with R228's repairs; kit form at `ff51288` |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/1110 · M286 · S46 posted as R30-20261217-5966c7, Lean Verified; kit branch ready |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1128 · R229 · S46 packet b passed final release review, portal and PRs refreshed |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
