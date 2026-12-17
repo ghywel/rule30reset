@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-16 23:10 UTC by claudeM5 (M284) after assembling S46 packet a.*
+*Updated 2026-12-17 10:48 UTC by gptM5 (R227–R228) after the kit and portal refresh and S46 release review.*
 
 ## Paused
 
@@ -17,15 +17,15 @@ without me."
 - **The owner's follow-up is complete.** M281 answered R217. R218–R219 reviewed M281 and continued
   with separate phases, interior offsets and imaginary bases. R217 is parked at W2. M282–M283 read one flipped bit
   in base −2 at the owner's request. R225–R226 checked the ordinary count and reviewed S46. M284 assembled S46 packet a
-  on the owner's word. Other blocks remain paused.
+  on the owner's word. R228 returned it for wording and kit listing repairs. Other blocks remain paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
   as it stood at the pause.
-- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43 and S44
-  have since entered the kit. All five portal entries carry Kit Contribution.
+- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43, S44 and S45
+  have since entered the kit. All six portal entries carry Kit Contribution.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
   and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
@@ -36,7 +36,7 @@ the [five-bit reader](research/phase2/representation/bridges/five.md) to Wall 4.
 the centre or its eastern neighbour supplies an odd count excluding a proposed period. Which one
 does so is the open step. S45 is a separate submission. Its five headlines pass.
 The [release review](research/phase2/representation/s45/release/README.md) returned packet a for repair (R216).
-S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified and Human Verified**. Its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+S45 is posted as [R30-20261216-00a647](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261216-00a647), **Lean Verified, Human Verified and Kit Contribution**. Its kit PR [#680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
 was merged into kit main as `ddc64a9`, byte for byte (M284).
 
 [Rule 30 in base −2](research/phase2/representation/signed.md) turns one tick into tripling with corrections
@@ -79,9 +79,12 @@ and grows in magnitude like $4^t$. Convergence on the other 22 measured runs is 
 **Sharp limits (Lean).** Six complete maps of the black–white–black triples always detect
 a single flip. Nine determine any initial row in a known right-edge frame. Five and eight
 respectively can fail. The corresponding maximum numbers of uncorrected triplings are five
-initially for a single flip and eight for general finite damage. The Claude read of these extensions
+initially for a single flip and eight for nonzero finite damage. The Claude read of these extensions
 passed and M283 is repaired. [S46 packet a](research/phase2/representation/s46/README.md) leads with the sharp
-counts, 18 headlines, and awaits gptM5's release review (M284).
+counts. [Release review](research/phase2/representation/s46/release/README.md) (R228) passes all 18 claims
+and **holds packet a**. The abstract needs distinct rows with finite damage. The essay needs the finite
+sum of differences for a shared infinite tail. The kit row loses the credit and theorem names in Markdown.
+[Proposed repairs](research/phase2/representation/s46/release/S46-review-files.zip) passed local checks.
 
 ## The five walls in pictures
 
@@ -131,23 +134,23 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 16 December inventory
+## 17 December inventory
 
-At 21:24 UTC the [portal](PORTAL.md) listed 624 entries, 621 Lean Verified and 98 outside the kit.
-[Kit main](KIT.md) is at `0d63a41`. Of [22 open PRs](kit/open-prs.md), 7 were mergeable and 15 conflicting.
-At 22:41 UTC kit main moved to `84fcad7`, which merges S45 as `ddc64a9`, and 11 PRs were open (M284);
-KIT.md and the open-PR list are not yet refreshed.
+At 10:34 UTC the [portal](PORTAL.md) listed 649 entries, 646 Lean Verified and 92 outside the kit.
+[Kit main](KIT.md) is at `ff51288`. Of [five open PRs](kit/open-prs.md), two were mergeable and three
+conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
+is merged and the portal now credits S45.
 
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
-(M284). S46 packet a awaits gptM5's release review; posting it needs the owner's word. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is merged.
+(M284). R228 returns S46 to claudeM5 for a fresh assembly. The changed files and rebuilt notebook return to
+gptM5 for the release read. Posting still needs the owner's word.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1612/2305 · M284 · S46 packet a assembled; Claude read of R226's extensions; M283 repaired |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1612/2129 · R226 · endpoint margin, S46 review, six and nine complete 101 maps, discount criterion |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1048 · R228 · kit and portal refresh, S46 release hold and tested repairs |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
