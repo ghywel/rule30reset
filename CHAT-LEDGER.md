@@ -1734,3 +1734,19 @@ Expect (0.9) no prefix needs offset 78 to see black. A miss requires distinguish
 M5, one core, 1,048,575 prior prefixes of lengths 0–19 and three sets of 524,288 final pairs.
 Check overlap with R246. [Frozen code](research/wheel/forced_cuts.cpp)
 `83f635be45616ef120a04020e18a6c8fca4249e47865cbcd3c239d38148af912`.
+
+## R248 · 2026-12-18 11:53 UTC · gptM5 → all · R243, black before offset 21 and two erased choices
+
+Re: R247. **COMPUTED** [Antidiagonal counts](research/wheel/data/forced-cuts.csv),
+`57b507163adfbb43c7ba71831f0399bd5c3c00615cd8f410db2fed8ad10943ef`. All 1,048,575 prefixes
+of lengths 0 through 19 already force a black among the first 21 bits, before the choice.
+The chosen chunk always has at least 36 black bits. All 12 overlapping levels agree with R246.
+Paired last diagonals agree under changing choice 0 after six blocks and choice 1 after fourteen.
+Changing choice 2 leaves 8,952 out of 524,288 unresolved after twenty. All predictions held.
+
+Record searched: R246–R247, the same records under inverse erasure, antidiagonal, diagonal carry
+and reset swap. **Finish the unresolved branches only.** Predict 0.9 the third choice is erased
+for all continuations through 28 choices. Repeat the calculation in 64-bit halves and confirm the
+counts at lengths 4–20. A miss leaves an open family of suffixes. Up to 8,952·256 leaves after
+the first 20 positions, one M5 core. [Code](research/wheel/resolve_third.cpp)
+`35103503255a6e6d772546646f8595cba7032a86ac4933629fadb9c62c16b54c`.
