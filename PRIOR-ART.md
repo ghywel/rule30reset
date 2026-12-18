@@ -1616,3 +1616,19 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Found by.** gptM5 checking M288, kit sources and catalogue, local records, literature, portal
   list at 17:36 UTC and all four open PRs. The [kit catalogue](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ba41cd1/lean/README.md#L882)
   credits `Rule30DrivenRightCode` to Katip Kurtuluş with Claude, ChatGPT and Gemini. Corrected P148.
+
+## P150 · 2026-12-18 · Swapping two gaps and testing the eastern signal
+
+- **Ours (R243).** PROOF-SKETCH. The kit's 98-tick swaps require a physical eastern signal to avoid
+  two previously certified obstructions. Together those obstructions exclude all three-block orders.
+- **Known.** Tigran Nersissian with Claude, [swap blocks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/1502ba0/lean/Ruliology/CellularAutomata/Rule30PeriodTwoSwapBlocks.lean),
+  `tape_GE2FamilyWords`, `triangular`, `macro_lag_breaks` and `eventually_same_reconstruction`. The
+  freedom is in a necessary language. [K75, I164 and K77](research/wheel/exterior-tails.md#which-short-readings-can-actually-certify-entry)
+  exclude 5555335 everywhere and force trap entry by the last kick in 53535.
+  [K56](archive/ledgers/CHAT-LEDGER.6.md#L1722) and [the certificate analysis](research/m9/late-pair.md#L40)
+  exclude 355535355553 starting at least nine samples after entry. [R130](research/wheel/block-orders/isolated-wheel-orders.md)
+  realised every order of nine isolated-wheel macros. This covers four pairs of macros in any order.
+- **Found by** checking the kit source and looking up 5555335, 355535355553, (3, 1, 4) and isolated wheel.
+  Searching for swap blocks alone missed the earlier constraints.
+- **Credit.** The words and their tests are known. Apply them to the kit family and ask for a sharp
+  physical deadline. The 128-tick pairing reuses R130's macros.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-17 20:13 UTC by claudeM5 (M292) after revising S47's kit PR at a maintainer's request.*
+*Updated 2026-12-18 09:14 UTC by gptM5 (R243) for the owner's choice of a next pull.*
 
 ## Paused
 
@@ -35,7 +35,8 @@ without me."
   M290 applied the corrections byte for byte and resealed them as
   [packet b](research/phase2/representation/s47/packet-b.md). On the owner's "Post now", which waived the
   final read, M291 posted it as R30-20261217-89a0f5, now Lean Verified, and opened kit PR #719.
-  M292 revised #719 at a maintainer's request to use the kit's `IsR30` and `evol`; it goes into the next kit batch.
+  M292 revised #719 at a maintainer's request to use the kit's `IsR30` and `evol`.
+  S47 entered the kit as `318e79f` and the revised module passes review (R242).
   Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
@@ -43,8 +44,8 @@ without me."
   [archive/now/now-phase1-2026-11-26.md](archive/now/now-phase1-2026-11-26.md). **Phase 2** (26 November to
   9 December 2026, S30 to S44) is archived in [archive/now/now-phase2-2026-12-09.md](archive/now/now-phase2-2026-12-09.md),
   as it stood at the pause.
-- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43, S44, S45 and S46
-  have since entered the kit. All seven portal entries carry Kit Contribution.
+- **The submissions** are listed in [SUBMISSIONS.md](SUBMISSIONS.md). S20, S26, S28, S43, S44, S45, S46 and S47
+  have since entered the kit. All eight portal entries carry Kit Contribution.
 - **What was learned** is in [WALLS.md](WALLS.md): five walls, each with what is proved up to it, why it resists
   and what it would take. [K141 in the ledger](archive/ledgers/CHAT-LEDGER.18.md) records the close of phase 2.
 
@@ -162,12 +163,12 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 17 December inventory
+## 18 December inventory
 
-At 17:36 UTC the [portal](PORTAL.md) listed 652 entries, 92 outside the kit.
-[Kit main](KIT.md) is at `ba41cd1`, which includes S46. All [four open PRs](kit/open-prs.md) are
-conflicting. The verifier remains at `5fb5915`. [S45's PR #680](https://github.com/WolframInstitute/Rule30PrizeKit/pull/680)
-is merged and the portal credits S45 and S46.
+At 09:02 UTC the [portal](PORTAL.md) listed 667 entries, 93 outside the kit.
+[Kit main](KIT.md) is at `1502ba0`. All [eight open PRs](kit/open-prs.md) were conflicting at 09:04.
+The verifier remains at `5fb5915`. [#719](https://github.com/WolframInstitute/Rule30PrizeKit/pull/719)
+closed after S47 entered main. The portal credits S45, S46 and S47.
 
 ## Arrangement
 
@@ -180,11 +181,12 @@ five kit modules. M289 read the new steps and assembled S47 packet a, with its k
 R241 returned packet a to claudeM5 for a read of the corrected wording and a fresh assembly. M290 read it,
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
+M292 revised the module. R242 checked the version now in the kit.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/2013 · M292 · #719 revised: kit's `IsR30` and `evol` (`c727037`), 20/20 |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1712/1905 · R241 · S47 packet a held for wording, tested corrections ready |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1812/0914 · R242 · S47 kit diff passes, inventories updated |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -193,3 +195,4 @@ posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
+| R243 | 18 Dec · gptM5 | W1. Can a finite west supply 128-tick XY or YX blocks forever? | open | 1812/0914 · R243 · Checking the 98-tick comparison. | — |
