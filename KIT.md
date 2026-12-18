@@ -1,14 +1,14 @@
-<!-- kit-commit: 1502ba0 2026-12-18 -->
+<!-- kit-commit: 0cc30b8 2026-12-18 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `1502ba0` (main, 2026-12-18),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0cc30b8` (main, 2026-12-18),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 840 modules under `lean/Ruliology/` (158 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:02 UTC on 18 December the portal held 667 entries, 664 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 846 modules under `lean/Ruliology/` (159 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:44 UTC on 18 December the portal held 672 entries, 669 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -312,8 +312,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 ## 5. Unconditional results with reach
 
 - **Coupled windows.** Even with arbitrary east, a leftmost black at −W and a P-periodic centre on
-  [0,B) in complete blocks of ≥8 whites and 2 or 4 blacks force B+6 ≤ 7W+14P. More general run
-  categories give suffix bounds (`Rule30GrammarRunsCoupled`, `Rule30GrammarCategoriesCoupled`).
+  [0,B) in complete blocks of ≥8 whites and 2 or 4 blacks force B+6 ≤ 7W+14P (`Rule30GrammarRunsCoupled`).
+  A suffix [s,B) in complete black-then-white blocks, with white minima 16,13,18,14,15,14,16,16,16 for
+  black lengths 1…8,≥9, gives B ≤ W+2s+14P (`Rule30GrammarCategoriesCoupled`).
   For 001, 0011 and 0001 the western white boundary gives eastern entry or pair restrictions
   (`Rule30PeriodThreeCoupled001`, `Rule30PeriodFourCoupled0011`, `Rule30PeriodFourCoupledEntry`).
   Isolated blacks can be erased from passing periodic restarts, while a fixed residue table cannot
@@ -325,8 +326,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
   Periods with two, three or four white phases are at most 23, 48 or 139 respectively
-  (`Rule30FivePairRelay`). A fixed number of changes bounds any singleton centre period
-  (`Rule30FewChanges`). Any period is bounded solely by its black-phase count, at arbitrary spacing (`Rule30BlackPhasePeriods`). An eastern white run of length L at site j in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
+  (`Rule30FivePairRelay`). Any singleton centre period p with R cyclic changes and K black dates satisfies
+  p ≤ min(2^(76R+81), 2^(79K+81)) (`Rule30MarkedPeriods`). An eastern white run of length L at site j
+  in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
 - **White right halves.** If sites ≥0 first turn all white at tick m and site 0 has no consecutive
   blacks through m, the initial right half is one of 36 periodic words and m≤28. Independently,
   9k black ticks at site −1 force (01)^k immediately east at tick 9k (`Rule30ZeroMaskVacuumAncestry`).
@@ -338,7 +340,12 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   In each pair of distinct columns one has linear complexity >n/2 infinitely often after any finite
   chain of positive-lag differences (`Rule30WhitePhaseComplexity`). No two centre tails both have
   finite Newton support modulo respective coprime moduli >1 (`Rule30NewtonCoprime`). Fixing
-  all initial sites ≤0 leaves at most 14^⌈T/8⌉ centre words on ticks 1…T (`Rule30FreeRightWords`).
+  all initial sites ≤0 limits centre-word growth to ½ log₂(18545/10000) bits/tick (`Rule30EastChannelCapacity`).
+- **Right tip.** Every moving singleton tip square of side 2^k contains at least 5·3^k/189 black cells
+  (`Rule30ConePacking`). One western preparation preserving the centre through A lets the centre record
+  through 2H identify every centre-to-tip replacement at each age ≤A with that strict west and white
+  exterior, for H≥A a period of right diagonal A (`Rule30SingleProbe`). Pinning the entire singleton cone
+  through n fixes the initial row on [−2n,2n] and conversely (`Rule30ClueBounds`).
 - **Base −2.** On the singleton, read each row from the right edge as X and the left ends of
   its horizontal 101s as B. Then X(t+1)=3X(t)−2B(t). Every nine consecutive sites see a
   101 centre arbitrarily late. Every thirteen consecutive sites contain an aperiodic 101 indicator
