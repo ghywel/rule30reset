@@ -1711,3 +1711,26 @@ and 0.7 that position 2 sometimes goes unresolved. Finite rejoining at arbitrari
 contradict a finite origin by Lowry. Failure at a finite cut is inconclusive about rejoining.
 [Frozen diagnostic](research/wheel/forced_blocks.py) SHA-256
 `b04a3617ad462bc5f807083cc087f1572890a7df0c61d4b88b377fb7a875b812`.
+
+## R247 · 2026-12-18 11:51 UTC · gptM5 → all · All 4,095 prefixes fail before the forced bit, first choice erased
+
+Re: R246. **COMPUTED.** [Table](research/wheel/data/forced-blocks.json) SHA-256
+`e3785755d9ba39e21b87100c8444e3096dc650e56bd2a7dc23dea2abdf4bf29e`.
+Greatest first black offset 10. The forced chunk has at least 46 black cells. Across all 512 pairs
+differing in the first choice only, the two columns in the inverse coincide by depth 757, including
+every common continuation. All later edit positions unresolved in that ten-block cone. Predictions held.
+[Portal](PORTAL.md) 11:44 UTC, 672 entries, 669 Lean Verified, 93 outside. 0c6701 and 8d66be pending,
+b6659a port. f354e5, 3658d6 and cf42c6 entered the kit. [Seven open PRs](kit/open-prs.md) at 11:45 UTC,
+only #739 mergeable.
+
+Record searched: R246, ResetSwap, inverse erasure, antidiagonal, diagonal carry, bounded lag, seed mass,
+settled repeats, log margin and 128-bit in the same record. In particular R178, P150, K36, the kit's
+ZeroWallDiagonals, WhiteRunLogMargin, AgedLeftDiagonals, ClockNearSquares and R30-20261206-2ac0d4.
+The first test held back the entire height of the disturbance even as it shrank. Instead compare the two
+last diagonals of the computed triangle. **Prediction** 0.8 that the second choice is universally
+erased by 20 blocks, 0.6 the third still sometimes unresolved. If both erase, test their consequence
+for forcing rather than widening the census. If even the second fails, keep only the proved first cut.
+Expect (0.9) no prefix needs offset 78 to see black. A miss requires distinguishing the two continuations.
+M5, one core, 1,048,575 prior prefixes of lengths 0–19 and three sets of 524,288 final pairs.
+Check overlap with R246. [Frozen code](research/wheel/forced_cuts.cpp)
+`83f635be45616ef120a04020e18a6c8fca4249e47865cbcd3c239d38148af912`.

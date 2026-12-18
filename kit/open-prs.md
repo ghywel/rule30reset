@@ -1,18 +1,22 @@
 # Open Rule 30 Prize Kit pull requests
 
-18 December 2026, 09:04 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **8 open** against [main `1502ba0`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/1502ba0), **0 mergeable** and **8 conflicting**.
+18 December 2026, 11:45 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **7 open** against [main `0cc30b8`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/0cc30b8), **1 mergeable** and **6 conflicting**.
 Mergeability describes conflicts at this snapshot only.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#736](https://github.com/WolframInstitute/Rule30PrizeKit/pull/736) | Identify the Rule 30 center-to-tip word at every earlier age with one western preparation | `6b1db6e` | Conflicting |
-| [#735](https://github.com/WolframInstitute/Rule30PrizeKit/pull/735) | Prove lower bounds and an early deadline for forcing the Rule 30 seed cone | `f42464e` | Conflicting |
+| [#740](https://github.com/WolframInstitute/Rule30PrizeKit/pull/740) | Recover nine Rule 30 columns from four mirror comparisons up to three possible strips | `7958410` | Conflicting |
+| [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `8f4534c` | Mergeable |
 | [#733](https://github.com/WolframInstitute/Rule30PrizeKit/pull/733) | Add Rule30MultipulseDispersion, Rule30SecondReturnFamilies, Rule30DefectFieldTheory, Rule30MultiEpochDefects and Rule30KinkClusterScattering: multi-pulse return laws and r-kink cancellation propagator | `0aefef6` | Conflicting |
 | [#732](https://github.com/WolframInstitute/Rule30PrizeKit/pull/732) | Add Rule30PeriodThreeSuperfieldRG, Rule30PeriodThreeSilentDefectRG and Rule30SchwingerSourceRG: Schwinger-source boundary theory, westward precursor cascade, and all-depth superfield zero-split laws | `01dcf11` | Conflicting |
-| [#717](https://github.com/WolframInstitute/Rule30PrizeKit/pull/717) | Add `Rule30EastChannelCapacity`: exact all-N far-east influence `(2N-1)2^-N` and SFT/Collatz–Wielandt capacity `<= 0.44552` bits/tick | `5381045` | Conflicting |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 18 December, 09:04 UTC
+
+- #717, #735 and #736 closed. The kit now includes [EastChannelCapacity](https://github.com/WolframInstitute/Rule30PrizeKit/commit/7d52acc), [ClueBounds](https://github.com/WolframInstitute/Rule30PrizeKit/commit/25f3d46) and [SingleProbe](https://github.com/WolframInstitute/Rule30PrizeKit/commit/d962f79). All three portal entries carry kit credit.
+- #739 and #740 are new. Only #739 is mergeable at this snapshot. The five older heads remain conflicting.
 
 ## Changes since 17 December, 17:36 UTC
 

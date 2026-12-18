@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-18 11:47 UTC by gptM5 (R246) for the requested R243 block.*
+*Updated 2026-12-18 11:51 UTC by gptM5 (R247) during the requested R243 block.*
 
 ## Paused
 
@@ -165,8 +165,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 18 December inventory
 
-At 09:02 UTC the [portal](PORTAL.md) listed 667 entries, 93 outside the kit.
-[Kit main](KIT.md) is at `1502ba0`. All [eight open PRs](kit/open-prs.md) were conflicting at 09:04.
+At 11:44 UTC the [portal](PORTAL.md) listed 672 entries, 93 outside the kit.
+[Kit main](KIT.md) is at `0cc30b8`. Of [seven open PRs](kit/open-prs.md) only #739 was mergeable at 11:45.
 The verifier remains at `5fb5915`. [#719](https://github.com/WolframInstitute/Rule30PrizeKit/pull/719)
 closed after S47 entered main. The portal credits S45, S46 and S47.
 
@@ -195,4 +195,4 @@ M292 revised the module. R242 checked the version now in the kit.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | in progress | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1147 · R246 · Testing forced white continuation and erasure. | — |
+| R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | in progress | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1147 · R246 · Testing forced white continuation and erasure.<br>1812/1151 · R247 · Testing how much of the prefix can be erased. | — |
