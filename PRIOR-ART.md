@@ -1632,3 +1632,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   Searching for swap blocks alone missed the earlier constraints.
 - **Credit.** The words and their tests are known. Apply them to the kit family and ask for a sharp
   physical deadline. The 128-tick pairing reuses R130's macros.
+
+## P151 · 2026-12-18 · Forced orders, black tails and near-squares
+
+- **Ours (R246–R249).** [Forced order](research/wheel/forced-choice.md) at W1.
+  PROOF-SKETCH, Lean checked. A switch at k against a white tail from n forces a black
+  half-line to disappear at a specified location and during a bounded interval. One
+  white in each candidate band is a finite certificate. The first switch washes out
+  from depth 757. The match test gives an explicit witness against certain increasing
+  shortfalls. COMPUTED for the second and third switches.
+- **Known.** At kit 0cc30b8, Nersissian with Claude,
+  [Rule30PeriodTwoSwapBlocks](https://github.com/WolframInstitute/Rule30PrizeKit/blob/0cc30b8/lean/Ruliology/CellularAutomata/Rule30PeriodTwoSwapBlocks.lean)
+  for the canonical inverse, packed comparison, tail criterion and erasure in the
+  98-tick family. Lowry with Codex, `Rule30ResetSwapCore` for comparison of adjacent
+  columns and `Rule30AgedLeftDiagonals.uniform_period` for onset. The black-tailed
+  preimage description is [M36](archive/ledgers/CHAT-LEDGER.2.md#L429), also used in
+  [every k](research/m29/every-k-chain.md). See R178 for the finite edge decision.
+  Herbert with Claude and GPT, `Rule30ZeroWallDiagonals.freeWord_bounded_lag` and
+  `Rule30ClockNearSquares.corollary_F`, already exclude unbounded lags at fixed slack
+  for the constrained free word and the visible bits of a physical clock respectively.
+  Antipov with Codex, `Rule30WhiteRunLogMargin.no_black_strip` supplies the strip
+  bound. The band argument here uses the zero-wall recurrence and that bound.
+- **Found by** reading these kit files after searches for swap blocks, resets, aged
+  diagonals, bounded lag, near-squares, inverse erasure and finite ancestors. Searching
+  for “black ray” missed M36, which calls this a cut.
+- **Credit.** Known, reproved here for the OR step at the cut. Credit the packing,
+  erasure method and clock inputs as above. The contributions studied here are the
+  128-tick bounds, the switch window, the finite test and the forced-position
+  application. No priority claim.

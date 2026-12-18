@@ -5,6 +5,9 @@ order requires black cells arbitrarily far west in the starting row. This would 
 entire class of possible period-two tails, including irregular ones. The unrestricted question
 about an alternating centre would remain open.
 
+**R246–R249.** [Forced-choice tests and the necessary black half-line](forced-choice.md)
+give a partial answer to the last question below.
+
 ## What the two neighbours must do
 
 At a white centre, Rule 30 takes the XOR of its two neighbours. To turn black, those neighbours
