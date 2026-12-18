@@ -1,14 +1,14 @@
-<!-- kit-commit: ba41cd1 2026-12-17 -->
+<!-- kit-commit: 1502ba0 2026-12-18 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ba41cd1` (main, 2026-12-17),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `1502ba0` (main, 2026-12-18),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 813 modules under `lean/Ruliology/` (158 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 17:36 UTC on 17 December the portal held 652 entries, 649 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 840 modules under `lean/Ruliology/` (158 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:02 UTC on 18 December the portal held 667 entries, 664 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -65,13 +65,17 @@ graph TD
   Q01 --> CQ01["CQ01 ⇔ no finite configuration has an eventually 2-periodic centre ⇔ Psi R infinite for every finite R ⇔ coupled integer condition"]
   RDQ["RD ∧ Q01Gap, or RD ∧ Q01GapWords"] --> CQ01
   CQ01 --> NP2["no eventual period 2"]
-  Q01 --> NSG["NoSeedGE2"] --> NP2
+  Q01 --> NSG["NoSeedGE2 ⇔ uniform GE2 mass bound by weight"] --> NP2
+  NSG --> NSF["NoSeedGE2FamilyWords"] --> NP2
+  LATE["Late western quartets or violation of the legal word bound after every cutoff"] --> NP2
   NSG --> Q01Gap
   Q01 --> NS01["NoSeed p01 (ladder bounds suffice)"] --> NP2
   CS["Sharp G mass conjecture S (refuted)"] -. "former sufficient condition" .-> NP2
   SEP --> NP2
   BWH --> NP2
   UBE --> P1["Problem 1"]
+  REF["Unbounded visible departures or arbitrarily large visible batches"] --> P1
+  P1 <--> RANK["Unbounded dyadic centre-window rank"]
   RICH["Left richness: under every T and P some width 2n shows more than T + P·2^(n+1) different left words"] --> P1
   CENSUS["Disjoint terminal pairs at mean density ≥ 1/7 at unbounded widths"] --> ENT["Positive centre-word entropy"] --> P1
   EIGHT["Disjoint terminal pairs at mean density ≥ 1/8 at unbounded widths"] --> P1
@@ -117,6 +121,10 @@ graph TD
   `Rule30PeriodTwoGE6Exclusions`): NoSeedGE2TwentyThreeWords ⇒ NoSeedGE2Pure35Refined and ⇒ NoSeedGE2ThirtyWords, each
   ⇒ no eventual period 2, as do their mass floors and ConjS4 forms; all **open**. No right half reads a periodic `[3,5]`
   gate5 trace (`not_periodic_gate5_of_pos`), and preperiodic gate walls have no finite seed (`Rule30PeriodTwoPreperiodicWalls`).
+- `Rule30PeriodTwoGapFamilies` strengthens the thirty-word filter by two infinite families, strictly.
+  Every sufficiently late alternating trace passes. Excluding finite seeds even for this smaller language
+  would exclude period two. For local prefix tests such as GE2, pointwise escape is equivalent to uniform
+  escape at each bounded weight (`Rule30SparseEscape`).
 - `Rule30ZeroBoundaryPeriodLanes`: QP P generalises Q01 (QP 2 ⇔ Q01, QP 3 ⇔ Q001); QP P excludes (0^(P−1) 1)^∞, and every
   period-P word with a black and no two adjacent blacks (`Rule30IsolatedBlackQP`);
   P ∣ Q and QP Q ⇒ QP P; QP 4 ⇒ Q01 ∧ C3 w0001.
@@ -192,6 +200,15 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   Growth beyond all multiples of (63/53)^w is equivalent to that of the prefix-11 increments Z11
   (`Rule30DrivenSevenCell`, `Rule30TransitionVocabulary`). The unconditional bound 85w≤72H(w)+C
   holds at arbitrarily large widths (`Rule30VariableBands`).
+- Unbounded visible departures from one western reference or arbitrarily large pairwise visibly split
+  batches imply Problem 1 (`Rule30WesternReferences`). Under alternation from T, after T+70 every prefix of
+  length ≥14 admits at most 16 six-bit extensions. A seventeenth forces a forbidden quartet. Recording
+  phase and white-time eastern readings bounds the number of length-n western words by
+  (2·277332/27918)·1.303^⌈n/2⌉ (`Rule30WesternForkBudget`, `Rule30WesternGrowthBudget`,
+  `Rule30WesternGateBudget`, `Rule30WesternLegalBudget`).
+- Problem 1 ⇔ for every w, arbitrarily large dyadic H give binary rank > w for the centre windows of
+  length 2H starting at H through H+2^w (`Rule30DyadicSeparation`). Under a period, arbitrarily long
+  western-neighbour returns correspond to a last lag error in a two-sided late seed limit (`Rule30ClockEntry`).
 - Same-phase western forks at every scale, or unbounded first witness-free delay, suffice
   (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`).
 - For every tail start and shift P ≥ 2, compare the single-seed diagram with its P-tick translate. Problem 1 is equivalent to an initial centre mismatch or a later failure of the mirror rule: at a black centre the left neighbour must match, and at a white centre the two neighbour differences must agree (`problem1_iff_two_sided_xor_mirror_escape`).
@@ -222,6 +239,14 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 ## 4. Barriers: what cannot work
 
+- **Local tests.** Every choice of the 98-tick blocks in `Rule30PeriodTwoSwapBlocks` passes
+  GE2FamilyWords at every horizon. Seed bits at 98n+6 are free, and changing only the first block
+  preserves reconstruction from depth 70. Prescribing all these bits black rules out a finite seed.
+  A Thue–Morse example passes 001 phase, word and window tests without finite realisation (`Rule30PhaseClock001`).
+- **Adjacent pairs.** On nonempty finite seeds, genuine Boolean readings of adjacent pairs admit no fixed
+  local predictor at lags 1–7, regardless of radius or drift. At lag k even k neighbours each way are
+  insufficient. A singleton predictor would bound right-edge clock growth (`Rule30PairAncestry`,
+  `Rule30PairCones`, `Rule30PairClocks`). See `Rule30SampledPairs` for elementary updates on progressions.
 - **Uniform certificates.** No single positive-width ether lock table covers all exterior finite seeds
   (`Rule30EtherLockTower`). Neither finite-left branch of period three admits a strictly decreasing
   rank through a finite abstraction for blocks divisible by 15 (`Rule30PeriodThreeLeftBarriers`).
@@ -286,6 +311,17 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 ## 5. Unconditional results with reach
 
+- **Coupled windows.** Even with arbitrary east, a leftmost black at −W and a P-periodic centre on
+  [0,B) in complete blocks of ≥8 whites and 2 or 4 blacks force B+6 ≤ 7W+14P. More general run
+  categories give suffix bounds (`Rule30GrammarRunsCoupled`, `Rule30GrammarCategoriesCoupled`).
+  For 001, 0011 and 0001 the western white boundary gives eastern entry or pair restrictions
+  (`Rule30PeriodThreeCoupled001`, `Rule30PeriodFourCoupled0011`, `Rule30PeriodFourCoupledEntry`).
+  Isolated blacks can be erased from passing periodic restarts, while a fixed residue table cannot
+  decide late double-pulse first returns (`Rule30PeriodicRestartFailure`, `Rule30DoublePulseWindows`).
+- **Western tails.** Three consecutive reset-free western tails force the first eventually constant
+  or repeating 00111 up to phase. Two white left-moving rays 2m+1 apart force eventual periods ≤2^m
+  between them (`Rule30RayEntropyAndDryCollapse`).
+
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
   Periods with two, three or four white phases are at most 23, 48 or 139 respectively
@@ -306,7 +342,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Base −2.** On the singleton, read each row from the right edge as X and the left ends of
   its horizontal 101s as B. Then X(t+1)=3X(t)−2B(t). Every nine consecutive sites see a
   101 centre arbitrarily late. Every thirteen consecutive sites contain an aperiodic 101 indicator
-  (`Rule30NegabinaryTripling`). Whole 101 maps at ticks 0–5 expose one changed cell and at 0–8
+  (`Rule30NegabinaryTripling`). On the singleton B is negative from tick 17. Every nonzero finite
+  row eventually more than triples its absolute reading each tick (`Rule30NegabinarySignDomination`). Whole 101 maps at ticks 0–5 expose one changed cell and at 0–8
   fix the row, both sharp; one flip's signed difference triples at most five times (`Rule30SignedDamage`).
 - **Binomial truncation.** Keeping left diagonals through J preserves centre ticks through J.
   The least eventual period is three times the smallest power of two covering both the largest
