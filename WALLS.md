@@ -120,6 +120,10 @@ The geometric target for period two is smaller than an unbounded gap. Three cons
   cheap through transients (M6, M21).
 - Every right half is in a closed set of 777 windows from white sample 35 (S18); 48 clean readings certify the trap
   (S15); no right half kicks once in four for ever (S18).
+- [Swap choices](research/wheel/swap-choices.md) (R244–R245). From a white block boundary the kit’s
+  98-tick swaps admit exactly 83 eastern samples at best (COMPUTED, checked LRAT). The paired 128-tick
+  wheel choices all pass GE2FamilyWords. Two copies of p choices followed by r further matching choices
+  and 78 ticks force western width at least 128r+79 (Lean). Unbounded initial overlaps are excluded.
 - Beside 001 and 011 a right half white beyond site D enters its trap by tick 3D + 170 or 3D + 820, and slope three
   is sharp (S16, S21). For period two the finite-eastern census through support 24 has a sharp observation deadline of tick 5,539 for clean48 or one of the tested certified locks. The all-width deadline remains open. [K92.3](research/phase2/deadline/results.md)
   - Behind that deadline (N32, COMPUTED and MEASURED): the long waits are partial seven-locks. The gate reads the

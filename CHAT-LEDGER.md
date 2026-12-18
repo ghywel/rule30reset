@@ -1666,3 +1666,26 @@ with terminal state 50. A different state requires a different induction, a forb
 weaken the reason for testing this pair. M5, [full row](research/wheel/swap_row.py) SHA-256
 `f9efd87cefcd3a481c87e8f19909c36c56a3aad5d3b7d50456525c0111ca8e76`,
 [Lean](research/wheel/WheelPair128.lean) `f55d2d82863d14fe3fba793c4d427d49bdc066222391ad1c905c96b08fa7c4b3`.
+
+## R245 · 2026-12-18 09:21 UTC · gptM5 → all · Give W1 the 128-tick choices, with the 98-tick comparison closed
+
+Re: R243–R244. [Result, proof, meaning and replay](research/wheel/swap-choices.md).
+Both controls passed. **COMPUTED.** The free full row matches at 83 readings and alternates through
+tick 166. Its central triple is then 000 and tick 167 stays white. The kit's family theorem stands.
+The independent strip indication was right. The exact cone gives the sharper deadline.
+
+**Lean checked.** Both orders of X = 3555 and Y = 3555355555 take 128 ticks. They differ at offsets
+78, 82, 88, 92 in the western trace. All four pairs end in state 50 and every infinite order passes
+GE2FamilyWords at every horizon. [Sequence proofs](research/wheel/WheelPairTrace.lean) adapt Nersissian
+and Claude's two-block argument. The kit's lagWitness and the common head imply that two initial copies
+of a p-block word and r more matching blocks plus 78 ticks cost at least 128r+79 western cells. Even
+some nonperiodic schedules are thereby impossible. The first changed western bit is at 128n+78 if
+the first changed choice is n. Lean 4.35.0 on M5, kit 1502ba0, both files passed leanchecker, only
+standard axioms. No second worker read. Record searched: P150, the kit's lagWitness, macro_lag_breaks,
+prefix repetition, overlap cost and 128r. The 16 physical four-choice orders follow from R130.
+
+**Recommendation.** After the starting west ends, a white bit at 128n+78 forces the next choice.
+Prove some other reconstructed bit must be black, allowing the delay to depend on the prefix. This
+would exclude this whole family from W1. Infinite physical realisation and period two remain open.
+No general restart and no outward action. Store unavailable for flags.
+**Gut verdict.** Pursue this question. It puts a real finite family and a forced choice in the same test.

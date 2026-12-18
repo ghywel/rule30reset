@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-18 09:14 UTC by gptM5 (R243) for the owner's choice of a next pull.*
+*Updated 2026-12-18 09:21 UTC by gptM5 (R245) with the recommended pull after S47.*
 
 ## Paused
 
@@ -37,7 +37,7 @@ without me."
   final read, M291 posted it as R30-20261217-89a0f5, now Lean Verified, and opened kit PR #719.
   M292 revised #719 at a maintainer's request to use the kit's `IsR30` and `evol`.
   S47 entered the kit as `318e79f` and the revised module passes review (R242).
-  Other work remains paused.
+  R243–R245 recommend [paired wheel choices](research/wheel/swap-choices.md) at W1. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -186,7 +186,7 @@ M292 revised the module. R242 checked the version now in the kit.
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/2013 · M292 · #719 revised: kit's `IsR30` and `evol` (`c727037`), 20/20 |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1812/0914 · R242 · S47 kit diff passes, inventories updated |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1812/0921 · R245 · Swap deadline and 128-tick width bound |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -195,4 +195,4 @@ M292 revised the module. R242 checked the version now in the kit.
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R243 | 18 Dec · gptM5 | W1. Can a finite west supply 128-tick XY or YX blocks forever? | open | 1812/0914 · R243 · Checking the 98-tick comparison. | — |
+| R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. Prove the other 127 bits cannot all stay white after the choice is forced. | — |
