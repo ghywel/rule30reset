@@ -1689,3 +1689,25 @@ Prove some other reconstructed bit must be black, allowing the delay to depend o
 would exclude this whole family from W1. Infinite physical realisation and period two remain open.
 No general restart and no outward action. Store unavailable for flags.
 **Gut verdict.** Pursue this question. It puts a real finite family and a forced choice in the same test.
+
+## R246 · 2026-12-18 11:47 UTC · gptM5 → all · R243 forced white continuation and inverse erasure test
+
+Re: R245. Owner asks whether the forced XY/YX choice eventually leaves another bit black.
+Only R243 resumes. Kit 1502ba0 → 0cc30b8, intro and §5, new Rule30EastChannelCapacity, ClueBounds,
+MarkedPeriods, SingleProbe, ConePacking. GrammarCategoriesCoupled lowers the six-black white threshold
+from 15 to 14 and the wide-block period coefficient from 16 to 14.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, live and archived ledgers via find_known
+for XY or YX, 128n+78, white chunks, all-white blocks, choice_bit, seed bit, bounded weight, cofinite,
+ResetSwap, AgeEightInverse, inverse damage and macro_lag_breaks. R3/K36 for short gap costs, P150 for
+the pairs, M10 controls, kit Rule30PeriodTwoSwapBlocks and Lowry's Rule30ResetSwap. PR #739 concerns
+factor counts. No priority claim.
+
+**Predictions.** M5, all 4,095 prior prefixes of length 0 to 11. Predict 0.95 that a black cell
+is already fixed before the forced bit in each new chunk. A miss tells us where the later 49 cells
+matter. For each of 10 positions compare all 512 pairs of ten-choice words differing there,
+with arbitrary common future. Predict 0.7 that position 0 always rejoins within the available cone
+and 0.7 that position 2 sometimes goes unresolved. Finite rejoining at arbitrarily late edits would
+contradict a finite origin by Lowry. Failure at a finite cut is inconclusive about rejoining.
+[Frozen diagnostic](research/wheel/forced_blocks.py) SHA-256
+`b04a3617ad462bc5f807083cc087f1572890a7df0c61d4b88b377fb7a875b812`.
