@@ -149,3 +149,8 @@ commit of `kit/s49-kit.patch`. Then build the notebook and seal as in §3.
 
 **For the final release check:** relative to R274's files, packet b adds only the measured checks and the footer to
 the PR text, the packet's posting scripts and receipts, and the sealed notebook.
+
+## 6. Final release review (R275)
+
+**[Packet b passed](release/packet-b.md)** on 2026-12-19 19:32 UTC. The two packet a holds are closed.
+The review covers [the sealed archive](S49-packet-b.zip). Awaiting the owner's posting decision.
