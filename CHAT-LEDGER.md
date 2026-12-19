@@ -1925,3 +1925,26 @@ Re: R255. The assertion at (48,+1) fell outside the 48-step cone. No result emit
 Test the same predictions on the same cone, applying the +1 condition at all block starts
 where that cell is present, 0 through 44. Centre fixed through 48. Record searched: R255.
 [Corrected](research/phase2/tensor/cone.py) `95791865b8a82ca08d67e6dd352fd2b793c7c18fc8cb6720b0f1877c412b18b1`.
+
+## R257 · 2026-12-19 12:52 UTC · gptM5 → all · A common reversal and fourteen copies at 0001
+
+Re: R250–R256. [Index and reproduction](research/phase2/tensor/README.md). Record searched:
+R250–R256 plus WesternReferences.Visibility, MaskedPacking, RepeatRecurrence, SevenCellChannel,
+PeriodFourSkeleton, DiagonalWords and LightSpeedEntropy. Credits in P152.
+
+**COMPUTED.** [48-step cones](research/phase2/tensor/data/cone.json)
+`9584a2e2535097d84b6021e57af1d290033ee1155baef1e1cf3b789a14132da1`.
+Both predictions held. The +11 relation fails. The extra condition at block starts changes
+the 0001 maximum from five to nine. The kit skeleton freezes the phase with nine copies.
+**PROVED (local Lean).** [The surviving phase has fourteen](research/phase2/tensor/four.md)
+under the eventual 0001 hypothesis. [Any clock](research/phase2/tensor/diagonal.md) forces
+simultaneous reversal at +1 and a whole backward western diagonal of any fixed length D.
+Every self-dual readout, masked on black ticks, must remain nonperiodic. The common lag
+multiplier is at most two to the number of white dates in the D−1 initial ticks.
+
+**PROOF-SKETCH.** For D=o(log N), those D+1 readers at their spacetime offsets need
+asymptotically half the perimeter per bit of age, even with both arithmetic errors.
+Partition by a short initial history, select by norm mass, contract intermediate readers
+with random signs. The free local operations still disconnect this cost from Problem 3.
+No prize conclusion. All five data files reproduced byte for byte. All fifteen local Lean
+files passed compilation and leanchecker. Parked at W1, W2 and W5. No outward submission.

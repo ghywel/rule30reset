@@ -9,7 +9,8 @@ $+2$. The earliest copy is at most four ticks before $t$. The sites and
 signs stay fixed across the progression.
 
 [Entry.lean](Entry.lean) and [FifthLocal.lean](FifthLocal.lean) prove the
-local identities below. The argument uses the aperiodic phase and linear
+local identities below. [Phases.lean](Phases.lean) and [Five.lean](Five.lean)
+prove the full implication. The argument uses the aperiodic phase and linear
 complexity methods of
 [Rule30WhitePhaseComplexity](https://github.com/WolframInstitute/Rule30PrizeKit/blob/e03ad56/lean/Ruliology/CellularAutomata/Rule30WhitePhaseComplexity.lean).
 
@@ -92,10 +93,15 @@ terms equal to one. In particular $v_1=\neg c_2$.
 
 After any common deletion of samples, the aperiodic bit has binary
 linear complexity strictly above $N/2$ for arbitrarily large prefix
-lengths $N$. Complementation costs at most one, so at those same lengths
-all five streams have complexity at least $\lfloor N/2\rfloor$. Any
+lengths $N$. Even the raw streams reach $\lceil N/2\rceil$ together for arbitrarily large $N$.
+Indeed any recurrence of order $L$ on $N$ raw bits gives the same recurrence
+on the first $N-1$ one-step differences. Apply the strict half bound to those
+differences and add one date. Any
 nonempty finite chain of XOR differences at positive lags cancels the
 signs and preserves aperiodicity. The five differenced streams are
-then identical and exceed $N/2$ together infinitely often. These are
-statements about the sampled streams. They give no contradiction to
+then identical and exceed $N/2$ together infinitely often. [FiveAges.lean](FiveAges.lean) also proves that for arbitrarily large $N$, each of
+the five sites can distinguish the first $N$ starts in that progression from $N-1$
+samples. This uses the nonperiodic direction of [Bugeaud and Kim, Theorem 2.3](https://irma.math.unistra.fr/~bugeaud/travaux/complsturm3ndRev1.pdf#page=4)
+proved in [Ages.lean](Ages.lean). These recording lengths and the high-complexity
+lengths need not be the same. These are statements about the sampled streams. They give no contradiction to
 a repeating centre by themselves.

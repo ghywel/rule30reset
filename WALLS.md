@@ -160,6 +160,12 @@ The two Benboubakeur entries on post-support survival have now had [source reads
 - *It is of Collatz type.* The wall readings conjugate the left half's map to the shift, and the question is whether
   a closed invariant set of rows holds a natural number. No affine structure is there to help (`Rule30LinearCharts`).
 
+**[R250–R257, recording the first difference](research/phase2/tensor/README.md).** In R243, any one
+reading on the inverse diagonal of offset 78 serves as a probe once earlier choices are fixed.
+Recording one bit per block still admits every answer. A lower bound on the table for all choices
+can survive deletion of the all-white probe record. **Parked** until an argument controls a second
+position of that specific path. R243 itself remains as above.
+
 **What it would take.** One statement about a row *after* its support that holds for every row at once. The smallest
 ones nobody has proved:
 1. **The k-th check.** The first check is balanced and the second has a first bound. Nothing covers k checks with
@@ -358,6 +364,13 @@ of no particular one. Both edges are known exactly (left diagonal j has period 2
 and the centre at tick t is t cells from each. Whatever is true of every row is too weak, because other rows have
 periodic centres. Finite data never helps either: every computed fact about the seed leaves room for a longer
 transient.
+
+**[R250–R257, a common signal](research/phase2/tensor/diagonal.md).** Under a repeating centre,
+arbitrarily long aligned western diagonals reverse at two dates, together with the eastern neighbour.
+One nonperiodic stream has exact staggered copies at five sites. For alternation seven sites copy
+one bit and nine reveal its change. For 0001 fourteen sites copy one bit. Lean checked. **Parked**
+until a property of the actual orbit contradicts one of the necessary patterns. A count of copies
+alone gives no such contradiction.
 
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
@@ -628,6 +641,13 @@ Stoneham's α₂,₃ has its n-th binary digit in polylogarithmic time, because 
 complete cycles. A representation of the centre that stayed at each level the same way would compute c(n) as cheaply
 and refute the believed truth here. The right-edge representation is consistent with that truth: its centre readout
 climbs one level per tick (W2).
+
+**[R250–R257, arithmetic tensor geometry](research/phase2/tensor/README.md).** Under a centre clock,
+the joint table of age records on a growing triangle asymptotically costs half its perimeter per
+bit of age, even allowing the two arithmetic errors. Proof sketch. **Parked** at the change of
+cost model. The local linear maps are free and can include the full answer table. Reopens with
+a reduction from the time to compute one centre bit, or an incompatible upper bound for these
+same recordings.
 
 **What it would take.** A lower bound for the particular time-indexed bit of the unaltered seed. Fischer and
 Rabin's hard sequence encodes an arbitrary Presburger sentence in its index. Direct Rule 30 simulation precludes

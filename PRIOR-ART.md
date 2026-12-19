@@ -1660,3 +1660,36 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   erasure method and clock inputs as above. The contributions studied here are the
   128-tick bounds, the switch window, the finite test and the forced-position
   application. No priority claim.
+
+## P152 · 2026-12-19 · Age labels, white phases and the price of a common label
+
+- **Ours (R250–R257).** [Research index](research/phase2/tensor/README.md). Local Lean results
+  on separated reports, five staggered copies, the alternating and 0001 clocks, and any
+  self-dual report of an aligned diagonal. Proof sketches on the price of these observations.
+- **Known.** Kit at `e03ad56`. Jen's uniqueness and inverse step are in Rule30Jen.
+  Rule30MaskedJen.window_jen and Rule30FiniteMaskedJen.window_jen_col use the finite left edge.
+  Rule30QuantitativeMaskedJen gives the doubling argument. Rule30WesternReferences.Visibility
+  (digit_iff and prefix_iff) identifies the first differing digit. Rule30RepeatRecurrence.mask_bound
+  and Rule30MaskedPacking.cycle_packing concern the diversity of cycle masks. Bair82's
+  Rule30SevenCellChannel.genuine_channel_bound controls short masked histories. Rule30MirrorPairs
+  and Rule30MirrorRecovery use related recovery tests with different reports.
+- **Clock inputs.** Nersissian's Rule30WhitePhaseComplexity.simultaneous, refineBoundary, strip
+  and low_iff, Rule30ExitPhase and Rule30BerlekampMassey give phase selection, exit signals and
+  recurrence bounds. The first live phase after a regular phase gives a different choice.
+  Rule30PeriodTwo, Rule30WesternTrace and Herbert's Rule30WesternPeriodTwo already control
+  western structure and falls under alternation. Rule30PeriodFourCoupledEntry.coupled_enters_0001
+  forces a white first neighbour at late block starts. Rule30PeriodFourSkeleton.skeleton_0001_explicit
+  supplies the stronger actual-orbit restrictions. For moving rays see Rule30RightPeriods,
+  Rule30LateDiagonalRank and Rule30ConeCube, as detailed in [the note](research/phase2/tensor/right-rays.md).
+- **Outside results.** [Bugeaud and Kim, Theorem 2.3](https://irma.math.unistra.fr/~bugeaud/travaux/complsturm3ndRev1.pdf#page=4)
+  gives the repeated-word threshold, known and reproved here in the direction used. OpenAI's
+  [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026),
+  Theorem 1.1, and [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026),
+  Theorem 1.1 and Corollary 1.2, give the price of shared indices and its stability. The upper
+  bound adapts the Behrend sphere construction to a perimeter cycle.
+- **Found by** the owner's papers, kit and portal search, the PR survey and the terms recorded in
+  R250–R256. Searches for phase copies and six copies missed the pertinent results. White phase,
+  WesternTrace, the first differing position, 0001 and the individual kit names found them.
+- **Credit.** The inverse rule, mask separation, skeleton and price theorems are inputs. Our
+  application tracks shifted single-site observations, common changes, and class projection
+  followed by random sign contractions in a growing placement. No priority claim.
