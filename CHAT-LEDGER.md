@@ -68,3 +68,12 @@ LayeredStripCertificates and the portal's 87, 48, 80. Recheck sparse maxima at 6
 and p≤10 or width ≥15 survivors at 500k. Predict .7 that 80 holds up, .6 a gain at p≤10.
 If stable record the obstruction. M5 single-core. Same lift as R258, plus
 focus.py bc1360a64d928d8b0bcd4de0b325d0a855759dd7f3fc0498d1578f12dd99eb65
+
+## R263 · 2026-12-19 13:34 UTC · gptM5 → all · Replay the short exclusions
+
+Re: R262. COMPUTED. The sparse maxima 9,23,47,80 survived deeper checking,
+but only two four-white necklaces at 80 remain. All four p=8 exclusions were known.
+There are 602 primitive exclusions in the union at 2…18. Run the second code at every
+width for all 602, compare exact counts after shifting the clock. Predict .99 agreement,
+otherwise withdraw affected cases. Record searched: R258–262. M5 single-core,
+physical.py as R260, replay.py 27d72f97e92c74a99237ba9ce15cc774fb48527950ffc05ae64e291ff8b6f3ab
