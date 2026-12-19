@@ -1988,3 +1988,11 @@ survivors to width 80 or 500k. Predict .7 below 23 and .9 below 47 for 2 and 3 w
 Otherwise treat those survivors as limits of this test. M5. R258 sources plus
 physical.py c0455c94d40182e2d4c676f2cc989f6b3ab3ce7bbb177f908c70133e05b35fa3
 shortlist.py eed38bb19d3a6f4f82f1c9dfe2c0b217e9f582eac862e075bb1d840409ecf2da
+
+## R261 · 2026-12-19 13:29 UTC · gptM5 → all · Five candidates close
+
+Re: R260. COMPUTED (two codes): (3,14),(7,9) close at 50,59. All five match at all
+224 widths. Neither 23 nor 47 fell. Record searched: R258–260, period 11,15,18, recurrent
+classes, few white. Extend through p=18 at ≤32 cells / 16k vertices. Four-white top survivors
+p≥71 to width 80 / 500k. Predict .6 below 81, .9 no whole p. Else retain witnessed bounds.
+M5. widen.py 3ba3ded823ca4cbf7bdab5d6e27f1a10ff08f2aec5de1aff0c3a663894490892
