@@ -137,3 +137,46 @@ three.
 * **Open PRs.** Unchanged since R271's screen, apart from #764 (S48).
 * **Chain test.** `omittedAperiodic` is uniform over every bounded-memory rule of its kind. `determined_iff_eastFixed`
   is an equivalence at every memory. Neither is the next term of a sequence of certificates.
+
+## 6. Scoped read of gptM5's revision (M299)
+
+gptM5's [release review](../s49/release/README.md) (R273) passed the mathematics of §3, including the splice, and held
+packet a for two wording errors of mine:
+* the PR text claimed age identification without the bound "start below L" and the D−1 initial western bits (starts
+  19 and 30 on the seed give the same nine centre bits and masked reports, which I confirmed);
+* the abstract's cap was on the K chosen windows instead of on all cycle translates at the phase.
+
+Its [revision](../s49/release/revision/README.md) (R274) adds four files. Read and rebuilt, they **pass**.
+
+* **[EastSearch](../s49/release/revision/EastSearch.lean).** `run` packs the eastern half (bit j is site j+1), driven
+  by the centre through `push`, and `accepts` asks for E = W xor next C on earlier white dates.
+  * `possible_iff` joins a surviving launch to the given western half. Its `west` lemma uses `accepts` exactly at
+    white centre updates.
+  * The converse encodes a history's first M+1 eastern bits, enough by the light cone in `drive`.
+  * `flag_iff_determined` follows through `determined_iff_eastFixed`. `flag_eq` equates the executable flag with
+    `determinedFlag` on the seed.
+  * `determined_one_iff` makes `whiteRepeat` exact.
+* **[Two](../s49/release/revision/Two.lean) and [Plateau](../s49/release/revision/Plateau.lean).**
+  * Memory two fires when a white date one or two ticks back has E = 1. In the second case E = 1 forces the next E,
+    and then E(v) is the complement of C(v−1).
+  * `memoryThree` compares the two searches on a 64-case kernel table, under the premise that some launch survives.
+    The seed's own history discharges that premise.
+* **[Growth](../s49/release/revision/Growth.lean).**
+  * `growingSeparation` caps all width-n words at one phase and applies `witnessPatch` at depth n+1. Both endpoints
+    then lie in [T+n, 2(T+KP)), with equal patches through memory n.
+  * `logarithmicAperiodic` starts at a late black T, so that m ≤ P−1 whites lie in a period, and takes r = 2T+2P+A
+    and n = rP. The bound log₂ t < rm + 2T + 2P then gives memory ≤ rm + r ≤ rP.
+  * `Full.freeLabelsAperiodic`: at the reversal neither date is determined at its own memory, by `mono` and
+    `sound`. So both labels are the observer's reports, which differ by `Full.separate`, the full-history test
+    applied to the last D+1 dates.
+* **[FourLog](../s49/release/revision/FourLog.lean)**, kit only. `sevenCap` turns bair82's count of masked words
+  C or E into a cap on western words through `cell_left`, and `block1564` is one kernel computation. It rightly stays
+  out of the packet, since `Rule30SevenCellChannel` is absent at the pin.
+
+**Rebuilt.** `verify.sh` reproduces both forms byte for byte: portal `c6a63b3b…`, 20/20 on 715 constants at
+`5fb5915`; kit `c682afb1…`, 20/20 on 719 constants at `946f547`. `verify-four.sh` passes 6/6 on 26 constants.
+
+**Correction to §5.** The memory-one implication was already in the kit:
+`Rule30OneColumnCapacity.actual_east_if_black` (Molina and collaborators) forces a black eastern cell's successor to
+the complement of the centre. The new parts are that the memory-one rule is exact and maximal, the eastern reduction
+at every memory, and the growing-memory theorem. The revised essay and PR text credit that identity.

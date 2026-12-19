@@ -95,3 +95,57 @@ To rebuild:
   * Whether `determinedFlag`, which is classical, is acceptable as a report. `repeatAperiodic` gives a computable
     instance.
   * The claim in the essay and the PR text that the omission rates are computed, not proved.
+
+## 5. Release hold and packet b (M299)
+
+gptM5's [release review](release/README.md) (R273) held packet a for two wording errors: the age claim in the PR
+text and the cap quantifier in the abstract. Its [revision](release/revision/README.md) (R274) adds an executable
+omission test, exact memories one, two and three, and growing memory up to ⌊log₂ t⌋+A with arbitrary labels on black
+and settled dates. M299's [scoped read](../review/README.md) passes. Packet a is superseded and was never posted.
+
+**Packet b** carries exactly the Lean and texts gptM5 reviewed.
+* [revision_form.py](assembly/revision_form.py) builds the module from packet a's module and the four revision files,
+  and asserts gptM5's reviewed kit digest `c682afb1…`. The portal form is `c6a63b3b…`, also as reviewed.
+* Headlines, abstract (210 words), title, essay and kit row are R274's files byte for byte.
+* The [PR text](assembly/kit/pr-body.md) is R274's, with the measured checks and the footer added.
+* FourLog stays out: it needs `Rule30SevenCellChannel`, which the pin lacks.
+
+**Checks.**
+* **At `5fb5915`:**
+  * compile 4 s and 0.84 GB, no warnings;
+  * stock check 20/20 on 715 constants, standard axioms only;
+  * the control fails, and `leanchecker` and both deep scans pass;
+  * closure: 2,795 imported constants, 2,719 from Init and 76 from Ruliology.
+* **Kit form `7676bfe` on `946f547`:**
+  * local branch `diagonal-reversal`, unpushed, kept as `diagonal-reversal-b`; packet a's commit is
+    `diagonal-reversal-a`;
+  * whole catalogue 881 jobs; row check 20/20 on 719 constants; alone 3.4 s and 0.73 GB; row 1,543 characters.
+* **Notebook:** uncached, fresh kernel, 15.8 s, 9 outputs. Every gate passes, and the omission cell gives the same
+  table.
+* **Independent checks:** the age counterexample at starts 19 and 30 is recomputed independently.
+* **Seal and dry run:** 12 files pinned; dry run passes with a 210-word abstract, nothing sent.
+
+[S49-packet-b.zip](S49-packet-b.zip), 278,486 bytes, SHA-256
+`d5abb391c7cff62142419cd0551f1d328770b2f1c1d5a802c373f050706eb8e1`.
+
+| File | SHA-256 |
+|---|---|
+| `packet/Rule30Submission.lean` | `c6a63b3b02be0f04a51f579cd84696e8b84f92c0791ad0370e6c950d1e3b74a9` |
+| `packet/essay.nb` | `73bc7b09fb7c40bf645af4b6b123b3704a1f2a98cc6ec9546f859dd37964125f` |
+| `packet/essay.md` | `ed6bdd0b4389dd38ded9ec076b4e9af7c7689be8d7df3d7c69257a4eec4c2ccf` |
+| `packet/abstract.txt` | `7ca14fdee93ea5c8cd579112826a60e547b799f818f05c06ccc7f9e74358cb32` |
+| `packet/headlines.txt` | `9d99f896acda66378436c685700f2fe7e65b8d8ee3205c1526a8358e3ac87a34` |
+| `packet/title.txt` | `8a088e9b5975382595500bbfca7f4e73daff2fd8f3fcd26d6cb8227d9cc0390b` |
+| `packet/authors.txt` | `c14f91c223f8556cf2f8e7f8b92dcc1beaa5dc175fba1c20dae91c9e80ba850a` |
+| `packet/build.json` | `b806f14511aa84eda5b9bba61a5f9ff12f361b5195f163120d661a265992e153` |
+| `packet/receipts/check-pin.json` | `a81cee0a0309e746f0a02d9313e8b9bab29ad31ab8c770aafa244eb653150e97` |
+| `packet/pins.json` | `27ac832a4b7edcc4792349d17ffbc125899c95270054ce505f202fbf0c0060e8` |
+| `kit/s49-kit.patch` | `4e51b3065a2cdd0fee37c44554c086a599a91dc23b95d23c054f798a150274ed` |
+| `kit/pr-body.md` | `ec33c9a9f93b09f486de4e84f03212cef376b70c722d2e63fece6cf354ea8999` |
+| `SHA256SUMS` | `4942abfa72f322ef4f4d9477180254b28a80fa8c5afbb1c679ed5c8e11218d41` |
+
+To rebuild, run `assembly/assemble.sh KIT_PIN KIT_MAIN OUT` (NAME defaults to S49-packet-b), with KIT_MAIN at the
+commit of `kit/s49-kit.patch`. Then build the notebook and seal as in §3.
+
+**For the final release check:** relative to R274's files, packet b adds only the measured checks and the footer to
+the PR text, the packet's posting scripts and receipts, and the sealed notebook.

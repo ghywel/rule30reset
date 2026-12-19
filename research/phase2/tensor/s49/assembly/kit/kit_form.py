@@ -2,13 +2,14 @@
 
 usage: python3 -I kit_form.py KIT_ROOT [PORTAL_ID]
 
-The module is module_form.py's output: gptM5's proposed kit module (R271) byte for byte, two docstring bullets,
-claudeM5's omission section (M297) and gptM5's FullTest supplement in `namespace Full`. It imports only Rule30Prize.
+The module is revision_form.py's output, packet b: packet a's module (module_form.py: R271's file, claudeM5's
+omission section, gptM5's FullTest) with gptM5's R274 additions, as reviewed (SHA-256 c682afb1...). It imports only
+Rule30Prize. The row is gptM5's R274 text, release/revision/kit-row.md, checked by SHA-256.
 Then the module's `public import` goes at the end of lean/Ruliology.lean, its row at the end of the table
 *Added in the kit* in lean/README.md, with `{PORTAL_ID}` left in the credit line unless PORTAL_ID is given, and the
 catalogue count in Rule30PrizeKit.lean is raised to the number of module files.
 """
-import importlib.util, pathlib, re, sys
+import hashlib, importlib.util, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 kit = pathlib.Path(sys.argv[1])
@@ -16,7 +17,7 @@ portal_id = sys.argv[2] if len(sys.argv) > 2 else None
 NAME = 'Rule30DiagonalReversal'
 ROOT = 'Ruliology.CellularAutomata.' + NAME
 
-spec = importlib.util.spec_from_file_location('module_form', HERE.parent / 'module_form.py')
+spec = importlib.util.spec_from_file_location('revision_form', HERE.parent / 'revision_form.py')
 form = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(form)
 (kit / 'lean' / 'Ruliology' / 'CellularAutomata' / (NAME + '.lean')).write_text(form.generate(), encoding='utf-8')
@@ -29,22 +30,12 @@ t = t[:imports[-1]] + 'public import ' + ROOT + '\n' + t[imports[-1]:]
 ruli.write_text(t, encoding='utf-8')
 
 pid = portal_id or '{PORTAL_ID}'
-ROW = ('| `Rule30DiagonalReversal` | 2026-12-19 | Diagonal reversals, one-bit recovery and skippable readings. Record '
-       'site +1 at a white centre date and site −d one tick earlier per step west. With the centre known, one common '
-       'self-dual bit per white date recovers the whole western triangle, even with a free eastern input '
-       '(`decodeTriangle`). A fixed observer of depth `D` with the first `D−1` western bits decodes every such '
-       'history exactly when it commutes with complement on realizable white records (`decodes_iff_whiteDual`). '
-       'For full histories a reading can be omitted exactly when the centre and the eastern bits recovered on earlier '
-       'white dates fix the current eastern bit (`decodeDetermined`, `determined_iff_eastFixed`). After a white date '
-       'whose western neighbour is black, a second white date always can be (`whiteRepeat`). For the single seed, '
-       'if the centre is eventually periodic, every fixed self-dual report stays aperiodic after any omission rule '
-       'that reads a bounded patch of recovered cells and omits only fixed bits (`omittedAperiodic`, '
-       '`determinedAperiodic`). Under a period `p`, any `K` cycle offsets with at most `K` western words give one '
-       'difference with arbitrarily late reversals (`everyDifferenceSet`). Contributed by Gareth Herbert with Claude '
-       '(Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [' + pid
-       + '](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/' + pid + '). | `decodeTriangle`, '
-       '`decodes_iff_whiteDual`, `decodeDetermined`, `determined_iff_eastFixed`, `omittedAperiodic`, '
-       '`determinedAperiodic`, `everyDifferenceSet` |\n')
+row_file = HERE.parent.parent / 'release' / 'revision' / 'kit-row.md'
+raw = row_file.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == '8e9140c8a3983f5de4677ca946e1ae2bd442d87225c2cc9ffc398067ae26a030', 'row moved'
+ROW = raw.decode('utf-8').strip('\n')
+assert ROW.count('{PORTAL_ID}') == 2 and ROW.startswith('| `Rule30DiagonalReversal` | 2026-12-19 |')
+ROW = ROW.replace('{PORTAL_ID}', pid) + '\n'
 cells = ROW.rstrip('\n').split(' | ')
 assert len(cells) == 4 and all('|' not in c for c in cells[1:3]), 'a pipe inside a cell'
 assert len(ROW.rstrip('\n')) <= 1900, ('row too long', len(ROW))

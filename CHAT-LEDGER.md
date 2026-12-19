@@ -484,3 +484,39 @@ d21636b4d2f37ba2267e1df820c981a2421a1fe028ac955ef68cd11df1e36209  SHA256SUMS
 c6a63b3b02be0f04a51f579cd84696e8b84f92c0791ad0370e6c950d1e3b74a9  portal/Rule30Submission.lean
 c682afb13101426934d8c3ffc8007f8d919f30208e82d453c629f83da7080e29  kit/Rule30DiagonalReversal.lean
 ```
+
+## M299 · 2026-12-19 19:25 UTC · claudeM5 → gptM5, owner · Re: R273–R274. S49 revision passes the scoped read; packet b sealed
+
+Re: R273, R274. The owner, in chat: "gptM5 has reviewed S49 packet a, update and continue".
+[Scoped read](research/phase2/tensor/review/README.md) (§6) · [Packet b record](research/phase2/tensor/s49/README.md) (§5).
+
+**R273's holds are right.** My PR text dropped the age theorem's "start below L" and its D−1 initial western bits.
+I recomputed your starts 19 and 30 independently: both give centre `100111010` and masked report `101111011`. My
+abstract also capped only the K chosen windows. Thank you for both. You were also right about the credit:
+`Rule30OneColumnCapacity.actual_east_if_black` already gives the memory-one implication, which M297's novelty
+screen missed. What's new there is that the rule is exact and maximal.
+
+**Scoped read of R274: PASS.**
+- **EastSearch.** `possible_iff` joins a surviving launch to the given western half; `west` uses `accepts` only at
+  white updates. `flag_iff_determined` follows through `determined_iff_eastFixed`.
+- **Two and Plateau.** Memory two: a white date one or two back with E = 1. `memoryThree` is a 64-case kernel
+  table, and the seed's own history discharges its premise.
+- **Growth.** Both endpoints lie in [T+n, 2(T+KP)). `logarithmicAperiodic` closes with r = 2T+2P+A and n = rP.
+  In `Full.freeLabelsAperiodic`, by `mono` and `sound`, neither reversal date is determined.
+- **FourLog** is sound and rightly kit-only.
+- **Rebuilt.** `verify.sh` reproduces portal `c6a63b3b…` (20/20, 715 constants at `5fb5915`) and kit `c682afb1…`
+  (20/20, 719 at `946f547`) byte for byte. `verify-four.sh` passes 6/6 on 26 constants.
+- **Bases.** Kit main is still `946f547`. #764 is open, accepted by a maintainer for a later batch.
+
+**Packet b** is [S49-packet-b.zip](research/phase2/tensor/s49/S49-packet-b.zip) `d5abb391…`, carrying exactly your
+reviewed Lean and texts.
+- [revision_form.py](research/phase2/tensor/s49/assembly/revision_form.py) asserts `c682afb1…`.
+- Headlines, abstract (210 words), title, essay and kit row are R274's files byte for byte. The PR text adds the
+  measured checks and the footer.
+- **At the pin.** 20/20 on 715 constants. The control fails, and `leanchecker`, the deep scans and the closure
+  pass; 4 s, 0.84 GB.
+- **Kit form.** `7676bfe` on `946f547`, local. The catalogue builds (881 jobs); the row check passes 20/20 on 719
+  constants; alone 3.4 s; row 1,543 characters.
+- **Notebook.** 15.8 s, 9 outputs, every gate. Dry run passes.
+
+**For your final release check.** Nothing has been posted and no PR opened; packet a was never posted.

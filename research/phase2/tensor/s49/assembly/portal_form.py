@@ -1,4 +1,4 @@
-"""claudeM5: write the S49 portal source, Rule30Submission.lean, from the module that module_form.py builds.
+"""claudeM5: write the S49 portal source, Rule30Submission.lean, from the packet b module (revision_form.py).
 
 usage: python3 -I portal_form.py OUT.lean
 
@@ -37,7 +37,7 @@ if __name__ == '__main__':
     form = load('module_form', HERE / 'module_form.py')
     r271 = (form.PROPOSAL / (NAME + '.lean')).read_text(encoding='utf-8')
     assert hashlib.sha256(portal(r271).encode('utf-8')).hexdigest() == TESTED, 'not the R271 transform'
-    text = portal(form.generate())
+    text = portal(load('revision_form', HERE / 'revision_form.py').generate())
     heads = (HERE / 'headlines.txt').read_text().splitlines()
     assert len(heads) == 20 == len(set(heads)) and all(h.startswith('Rule30Submission.' + NAME + '.') for h in heads)
     pathlib.Path(sys.argv[1]).write_text(text, encoding='utf-8')

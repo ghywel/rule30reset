@@ -3,7 +3,7 @@
 # usage: build_portal.sh KIT_PIN OUT
 #   KIT_PIN  a checkout of the kit at the verifier's commit (5fb5915), its lean/ built
 #   OUT      a new directory for Rule30Submission.lean and the receipts
-# The source is the module from module_form.py (R271's file, claudeM5's omission section, gptM5's FullTest) with R271's portal wrappers (portal_form.py). The checks follow S48's:
+# The source is the packet b module (revision_form.py: packet a's module with gptM5's R274 additions) with R271's portal wrappers (portal_form.py). The checks follow S48's:
 # compile with warnings as errors, the stock partial check, a missing-headline control, leanchecker, the deep
 # scans and the closure of constants by module.
 set -e
