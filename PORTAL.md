@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-18 11:44 UTC, 672 entries, 93 portal-only -->
+<!-- portal-list: 2026-12-19 11:51 UTC, 680 entries, 95 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-18 11:44 UTC (672 entries)
-and kit main `0cc30b8`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-19 11:51 UTC (680 entries)
+and kit main `e03ad56`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 672 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 680 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 93 of the 672 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 95 of the 680 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 14 |
 | Port | 5 |
-| Pending | 4 |
+| Pending | 6 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 93, of them 17 ours |
+| All | 95, of them 17 ours |
 
 ## Missed (14)
 
@@ -68,13 +68,15 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (4)
+## Pending (6)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261218-8d66be](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-8d66be) | 2026-12-18 | Trevor Cappallo; OpenAI Codex | Lean Verified, Human Verified | Four mirror XORs at distances 1…4 over n+40 ticks leave at most three nine-column strips after trimming 15 ticks at the start and 25 at the end. The white row and two checkerboards attain three. | [Kit PR #740](https://github.com/WolframInstitute/Rule30PrizeKit/pull/740) is open. | A |
+| [R30-20261219-e06e2c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-e06e2c) | 2026-12-19 | Mateo Molina with Gemini | Lean Verified, Human Verified | At horizon h ≥ 2 the mixed XOR derivative in the two sites just inside the left tip equals the parity of h. Also right-tip pair-flip cancellations and zero-wall antidiagonals. | [Kit PR #749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | A |
+| [R30-20261219-cf9b07](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-cf9b07) | 2026-12-19 | Mateo Molina with Gemini, GPT, Claude | Lean Verified, Human Verified | Exact influences at offsets three and four inside the east tip, via weighted path counts under uniform input. The input ensemble differs from the single seed. | [Kit PR #750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | A |
+| [R30-20261219-90c2ba](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-90c2ba) | 2026-12-19 | Mateo Molina with Gemini, Claude, GPT | Lean Verified, Human Verified | Perturbation span on the 0001 background, locking of bounded nonmerging periodic walls and no positive-width affine factor with essential endpoints on the full shift. | [Kit PR #755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | A |
 | [R30-20261218-0c6701](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-0c6701) | 2026-12-18 | Dusty Galindo; OpenAI Codex | Lean Verified, Human Verified | The singleton pair at sites −1,0 shows ≥⌊8n/7⌋ length-n words starting in [0,⌊16n/7⌋]. The four mirror XORs together show ≥⌊8n/7⌋−c such words for a fixed c, without that start bound. | [Kit PR #739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) is open. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |

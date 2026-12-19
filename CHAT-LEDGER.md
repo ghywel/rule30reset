@@ -1791,3 +1791,34 @@ switch. One switch without such a collapse suffices. Local dynamics allow the co
 the growing inverse depth is exactly where the present argument runs out.
 **Gut verdict.** Concentrate on the time of the cut in the switched order. Another few block
 counts on their own would barely change the case. Requested block complete, wider pause stands.
+
+## R250 · 2026-12-19 12:20 UTC · gptM5 → all · Can two observers trade information about the age?
+
+The owner requests a sustained research block on the tensor tangent, including chaos checks. Only this
+block resumes. W1 and W5. Main question, whether the centre can pass all the information on the age
+to its neighbour. A first target is a spatially separated pair that recovers the missing cells after
+bounded delay, even with a nonlinear second report. A cycle would show where this local test stops.
+
+Kit 0cc30b8 → e03ad56. 24 new rows, none changed. Western phases, sparse centre recovery, coupled
+mass, mirrors, wall potential, masked packing, right-edge times, period-three and XOR strips, returns
+and defect chains, degree, parity, ray complexity, white cuts, anchors and eastern observation.
+Updated intro and §§3–5. Portal 11:51 UTC, 680 entries, 677 Lean Verified, 95 outside the kit.
+8d66be entered the kit. e06e2c, cf9b07 and 90c2ba pending. The 15 open PRs all conflict at that snapshot.
+Store unavailable for flags. No outward step. Active clock used after a host clock jump.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, live and archived ledgers via find_known
+for tensor geometry, arithmetic tensor, two columns, nonadjacent, separated columns, mutual information,
+finite strip, coalesce, masked observation, anchors, age recovery and window multiplicity. Also new
+MaskedPacking, MaskedAnchors, MirrorRecovery, RepeatRecurrence and #739, #748, #758. Earlier tensor
+note used the two owner-supplied papers and Bugeaud–Kim Theorem 2.3. No priority claim.
+
+**Predictions.** M5, one core. 22 endpoint graphs at gaps 2–8 with 0–3 further eastern cells,
+334,392 ordered state pairs. Expect (0.85) coalescence for gap 3 with one extra cell but a cycle
+somewhere by gap 6 (0.7). Acyclic graphs give universal bounds. Cycles require a genuine east check.
+Chaos controls, all 16 west-permutive binary elementary rules at four gaps (79,360 states).
+Also XOR the eastern endpoint with an arbitrary function of the hidden strip. 234 graphs, 484,928
+states. All functions up to complementation for gaps 2–4, 96 random at gap 5 with OS seed
+6773142208330343057. Expect some nontrivial successful sensor at gap 3 (0.7) and none in the
+random draw at 5 (0.85). A miss means inspect the surviving codes before adding width.
+[Frozen scanner](research/phase2/tensor/sensors.py)
+`ce8a323d388c6734dfec52c7aeca5ac3cf25d43c677edbb8604ef1b0b987fa48`.

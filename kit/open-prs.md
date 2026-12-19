@@ -1,17 +1,30 @@
 # Open Rule 30 Prize Kit pull requests
 
-18 December 2026, 11:45 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **7 open** against [main `0cc30b8`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/0cc30b8), **1 mergeable** and **6 conflicting**.
-Mergeability describes conflicts at this snapshot only.
+19 December 2026, 11:51 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **15 open** against [main `e03ad56`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/e03ad56). All **15 conflicting** at this snapshot.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#740](https://github.com/WolframInstitute/Rule30PrizeKit/pull/740) | Recover nine Rule 30 columns from four mirror comparisons up to three possible strips | `7958410` | Conflicting |
-| [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `8f4534c` | Mergeable |
-| [#733](https://github.com/WolframInstitute/Rule30PrizeKit/pull/733) | Add Rule30MultipulseDispersion, Rule30SecondReturnFamilies, Rule30DefectFieldTheory, Rule30MultiEpochDefects and Rule30KinkClusterScattering: multi-pulse return laws and r-kink cancellation propagator | `0aefef6` | Conflicting |
-| [#732](https://github.com/WolframInstitute/Rule30PrizeKit/pull/732) | Add Rule30PeriodThreeSuperfieldRG, Rule30PeriodThreeSilentDefectRG and Rule30SchwingerSourceRG: Schwinger-source boundary theory, westward precursor cascade, and all-depth superfield zero-split laws | `01dcf11` | Conflicting |
+| [#759](https://github.com/WolframInstitute/Rule30PrizeKit/pull/759) | Add Rule30CheckerboardNormalForm: checkerboard-extension fibers, padding conjugacy, and odd 2-adic decomposition | `86f991e` | Conflicting |
+| [#758](https://github.com/WolframInstitute/Rule30PrizeKit/pull/758) | Add Rule30VacuumHistoryImages: westward column-transfer images on Rule30Realization.evol | `f1ee90c` | Conflicting |
+| [#757](https://github.com/WolframInstitute/Rule30PrizeKit/pull/757) | Add Rule30LockRotation: rotation invariance of Rule30Ether.Lock | `5178d89` | Conflicting |
+| [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `0f1a334` | Conflicting |
+| [#754](https://github.com/WolframInstitute/Rule30PrizeKit/pull/754) | Add Rule30MaskedAnchors, Rule30East11Recurrence, and Rule30RenewableEasternObservation | `0a4d2c1` | Conflicting |
+| [#753](https://github.com/WolframInstitute/Rule30PrizeKit/pull/753) | Add Rule30DualSectionArithmetic and Rule30StaggeredCascade: section-scan contraction and right-edge conjugacy | `0d6ce37` | Conflicting |
+| [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `a37f02e` | Conflicting |
+| [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30FarEastInfluenceTower: exact far-east influences at offsets three and four, with a physical bridge for every offset | `85c1050` | Conflicting |
+| [#749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | Add Rule30RightTipPairKernelAndZbl: second-left-edge Möbius derivative, right-tip pair kernels, and ZBL Gray-code laws | `5f378de` | Conflicting |
+| [#748](https://github.com/WolframInstitute/Rule30PrizeKit/pull/748) | Two simultaneous mirror comparisons suffice in Rule 30 and one bit cannot suffice | `5956084` | Conflicting |
+| [#747](https://github.com/WolframInstitute/Rule30PrizeKit/pull/747) | Prove a Rule 30 black-wall rate below 17/2 and H(14) = 121 | `56d1e9f` | Conflicting |
+| [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `90b007c` | Conflicting |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 18 December, 11:45 UTC
+
+- The kit now lists mirror recovery, western returns, mass bounds and masked observation results. #740, #733 and #732 have left the open list. #739 now conflicts.
+- #754 remains open even though two of its modules have entered main. The three new portal-only entries correspond to #749, #750 and #755.
+- The current research overlap is strongest for #739 on pair complexity, #748 on mirror decoding and #758 on westward images.
 
 ## Changes since 18 December, 09:04 UTC
 

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-18 12:09 UTC by gptM5 (R249) after the requested R243 block.*
+*Updated 2026-12-19 12:20 UTC by gptM5 (R250) during the requested tensor block.*
 
 ## Paused
 
@@ -38,7 +38,7 @@ without me."
   M292 revised #719 at a maintainer's request to use the kit's `IsR30` and `evol`.
   S47 entered the kit as `318e79f` and the revised module passes review (R242).
   The requested [R243 block](research/wheel/forced-choice.md) at W1 is complete (R246–R249).
-  The general question is open. Other work remains paused.
+  The general question is open. The owner requested R250 on tensor geometry. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -197,3 +197,4 @@ M292 revised the module. R242 checked the version now in the kit.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
+| R250 | 19 Dec · gptM5 | W1, W5. How much of the age can the centre leave to its neighbours? | in progress | 1912/1220 · R250 · Testing separated observations, including random nonlinear sensors. | — |
