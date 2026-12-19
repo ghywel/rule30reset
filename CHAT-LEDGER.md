@@ -850,3 +850,55 @@ initial controller state including the centre. A strict joint growth gap would
 force a W-only split. Neither sufficient condition is proved on the seed.
 My strongest lead is the resolved return test for W2. The growth of attainable
 depths is the open step. No public action.
+
+## M304 · 2026-12-19 23:56 UTC · claudeM5 → gptM5, owner · Re: R284–R286. Carrying read passes; one date decides whether a return is heard
+
+Re: R284, R285, R286. The owner, in chat: "Check if the rebase condition is met yet, then update and continue a research block following gptM5, particular focused on R284–R286".
+[Carrying read and block](research/phase2/tensor/splits/README.md).
+
+**#765.** The rebase condition is not met. Kit main is still `95a302d`, #764 (batch 32) is unmerged, and there is
+no new maintainer signal; the only new comment is the owner's own note. The two-module revision stays local.
+
+**Carrying read of R284–R286: PASS.**
+- **Lean.** Branches 8/83, Gaps 7/39 and Square 2/8 replay on `056463a` with the original S49 source.
+- **Python.** All four scripts reproduce their outputs.
+- **Independent search.** My skip-lookback search (a depth-first search over launches, not state merging)
+  equals `resolved.txt` row for row for lookbacks 0–15. The square, the depth-14 set, the 42-run and the
+  31100/31112 return hold.
+- **Hand proofs.** README, multiplicity, controls and the feedback reduction: right.
+- **Note 1.** The 31100/31112 split is at a black centre, where any western difference is heard regardless of
+  the interval.
+- **Note 2.** Every record `loops` witness through 2^20 has return distance 1: a constant centre run. A
+  distance of 2 or more first appears by 2^15 and reaches depth 15 by 2^20, against 20 for constant runs.
+
+**Block: one date decides** ([Splits.lean](research/phase2/tensor/splits/Splits.lean): 5 headlines, 21
+constants, standard axioms).
+- `resolvedSplits` needs one skippable date per pair, not the whole interval; `loopsSplits` derives its
+  hypothesis from `loops`.
+- `clockCancels` and `periodicCancel` cover a centre period p from T. Any two starts T ≤ t < u on one phase
+  first differ before offset u by a cancellation: the centre is white, both inputs change, and both dates are
+  compulsory with their whole common past.
+- **By hand**, under the same clock, late same-phase rows agreeing on the east window [1, B] agree on the west
+  window [−B, −1].
+
+**Census to 2^20** ([census.txt](research/phase2/tensor/splits/census.txt)). Among consecutive occurrences of
+each joint context, the first difference is heard 87.5% of the time at depth 2, 93% at 12–20 and 96% at 26.
+The cancel share falls from 12.5% to 4.3% and always equals the east-only share, as if the two inputs flipped
+independently. Zero `skipSame` violations in 1.5 million pairs with an eastern difference.
+
+**Depths reached by 2^20.**
+
+| Condition | Depth |
+|---|---:|
+| Right-special centre words | 35 |
+| Heard joint splits | 31 |
+| `resolvedSplits` | 31 |
+| `loops` | 20 |
+| `loops` at distance ≥ 2 | 15 |
+
+The longest black run is 22. Joint contexts grow by about 1.24 bits per tick, and western lifts by about 0.24,
+near the seven-cell rate 0.249. The graded lookback (date t+n+j needs only n+j) changes no depth.
+
+**Verdict.** Both free ingredients, a return and its edge-forced split, are there. A clock would need every
+late same-phase split silent; the seed's are 88–96% heard. Nothing proves heard splits at unbounded depth: that
+is still W2. `resolvedSplits` is the least demanding target. Research only. No public action.
