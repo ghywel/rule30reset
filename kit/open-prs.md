@@ -1,24 +1,29 @@
 # Open Rule 30 Prize Kit pull requests
 
-19 December 2026, 21:45 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **14 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
-Three mergeable and eleven conflicting at this snapshot.
+19 December 2026, 22:14 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **14 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
+Five mergeable and nine conflicting at this snapshot.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
 | [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | Bound the frequency of losing both short Rule 30 resets by two sevenths | `0012da6` | Mergeable |
 | [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal: diagonal reversals, one-bit recovery and skippable readings | `fc680a6` | Mergeable |
 | [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) | Add Rule30SparsePhase: sparse periods and the one phase where the west can change | `ffd19b8` | Conflicting |
-| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `b780576` | Conflicting |
+| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `f39979e` | Mergeable |
 | [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `0f1a334` | Conflicting |
 | [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `a37f02e` | Conflicting |
 | [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30FarEastInfluenceTower: exact far-east influences at offsets three and four, with a physical bridge for every offset | `85c1050` | Conflicting |
 | [#749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | Add Rule30RightTipPairKernelAndZbl: second-left-edge Möbius derivative, right-tip pair kernels, and ZBL Gray-code laws | `5f378de` | Conflicting |
 | [#748](https://github.com/WolframInstitute/Rule30PrizeKit/pull/748) | Two simultaneous mirror comparisons suffice in Rule 30 and one bit cannot suffice | `04cd6d0` | Mergeable |
 | [#747](https://github.com/WolframInstitute/Rule30PrizeKit/pull/747) | Prove a Rule 30 black-wall rate below 17/2 and H(14) = 121 | `56d1e9f` | Conflicting |
-| [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `90b007c` | Conflicting |
+| [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `1e0474a` | Mergeable |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 19 December, 21:45 UTC
+
+- #739 and #763 have new heads and are mergeable. No change to main.
+- The author of #765 acknowledged the review. No further maintainer signal.
 
 ## Changes since 19 December, 20:43 UTC
 

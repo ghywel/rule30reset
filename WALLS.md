@@ -415,6 +415,15 @@ records. It excludes short report clocks on finite seed windows. Reopen at a pro
 arbitrarily late contradictory cycles or [attainable eastern exchanges](research/phase2/tensor/growth/inner.md).
 Neither follows from an upper bound on possible words.
 
+**[R281–R283, parity network](research/phase2/tensor/network/README.md).** At fixed depth one graph
+covers every period and cutoff. A fixed lossless observer can have a periodic filling exactly
+when no path joins a record to its complement, including the forced complementary copies of
+edges. A phase-dependent observer needs a direct opposite pair to defeat it. Under a centre
+period and logarithmic memory that pair exists. With the entire past the missing step is to
+force arbitrarily late first errors of specific types at common residues. On ticks 7–76 of
+the seed, period five for the report needs depth seven with one justified omission or eight
+with none. This is a finite threshold for the report only.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).
@@ -627,6 +636,13 @@ have zero entropy (I234); a cylinder cannot return to itself (I239, S28); the pa
 beside an alternating column are four, complete to 48 ticks (K87), and one of them has no lock (K91). Beside an
 alternating column "the far east is heard" is false on the locks, about one fair right half in 30, so a proof must
 use what separates the trap from a lock (K120).
+
+**[R282–R283, first arrivals](research/phase2/tensor/network/companions.md).** For any selected
+set of dates, arbitrarily late first errors are equivalent to a single flip arbitrarily far east
+changing membership in that first-error event. One background matching the seed centre forever
+suffices with finite preparation strictly beyond each switch. Reaching the entire seed row
+forces periodic eastern ancestry. There are exactly 19 centre-preserving launches merged by
+tick 256, all present by 28. The computation leaves later mergers and nonmerging backgrounds open.
 
 **What it would take.** A construction that yields exponentially many extra two-column words: a language with hidden
 states, or a horseshoe. Or a reason why a forcing prefix recurs.

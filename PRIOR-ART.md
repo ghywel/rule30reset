@@ -1781,3 +1781,19 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   [bair82's seven-cell channel](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30SevenCellChannel.lean)
   and the R274 rate comparison following Kurtuluş. The strip coefficients are computational.
   The finite parity test uses ordinary binary equations on a graph. No priority claim.
+
+## P157 · 2026-12-19 · Parity at every modulus, physical switches and coalescence
+
+- **Ours.** [R281–R283](research/phase2/tensor/network/README.md). Simultaneous stabilization,
+  fixed versus phase-dependent observers, common opposite records, the event-specific
+  first-arrival criterion, complete mergers and a finite threshold at depths 6, 7, 8.
+- **Inputs.** P154–156, S49, R277–278 and bair82’s
+  [seven-cell channel](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30SevenCellChannel.lean)
+  supply the tests, reversals and count. [Molina’s black-image ancestry](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30PeriodicRightPreimage.lean)
+  supplies the period after the new last-black observation. Rule30RightPeriods concerns periodic
+  right halves. I417 uses east-to-west changes for an ether disturbance. K120 and Rule30EntropicBorders
+  distinguish actual spatial launches from freely supplied temporal boundary words.
+- **Scope.** Standard finite graph colouring, finite intersection, prefix compactness and
+  the Baire argument carry no novelty claim. [Cappallo #766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766)
+  counts missing short inverse resets on spatial tails outside an exceptional set. Measure
+  alone does not settle the ordinary seed. R280 records the archive and kit search.

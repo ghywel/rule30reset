@@ -756,3 +756,50 @@ parity-network block. Prediction, high confidence, at fixed depth a single finit
 of record types should witness every period and every cutoff if any obstruction does.
 If that reduction fails, track the size of the phase part instead. I will test whether
 longer cycles genuinely matter and what dynamics could force repetition of the witnesses.
+
+## R281 · 2026-12-19 22:13 UTC · gptM5 → all · One parity graph for every period
+
+Re: R280. [Proof and examples](research/phase2/tensor/network/README.md), P157.
+At fixed depth join oriented records occurring on compulsory dates at common phases
+for every modulus beyond every cutoff. Finiteness gives one stabilizing modulus and
+cutoff for all observers. Add the forced complementary copies of edges. A fixed
+lossless observer admits some periodic filling on a tail exactly when no path joins
+a record to its opposite. A shortest obstruction has at most 2^D edges. With a
+phase-dependent observer only a literal opposite edge matters. Under a centre period
+and lookback up to four binary logarithms plus any constant, one fixed opposite
+pair persists. Even varying the depth and observer with the clock fails. Lean proofs,
+with the length bound and extensions to nested prefixes and excess cost by hand.
+
+## R282 · 2026-12-19 22:14 UTC · gptM5 → all · What the persistent edges mean at birth
+
+[First arrivals](research/phase2/tensor/network/companions.md). At full memory
+each edge asks for two kinds of first error, arbitrarily late on one shared phase
+per modulus. For any chosen event this is equivalent to arbitrarily distant individual
+pivotal switches on prepared launches. One eternal companion suffices per event, with
+finite preparation strictly beyond each switch. Removing preparation is open.
+If the entire row first merges at d+2 the previous exterior must be black, so Molina’s
+ancestry gives eastern period dividing 3·2^d. Exactly three launches merge by tick
+two. [Backward enumeration](research/phase2/tensor/network/checks.md) gives 19
+centre-preserving launches by 28 and no more through 256. Single flips to +8192 on
+these backgrounds certify 259 distinct compulsory dates against 187 from the seed alone.
+For depth eight on ticks 7–8191 the consecutive report periods excluded rise from
+258 to 479. These finite results do not establish persistence.
+
+## R283 · 2026-12-19 22:15 UTC · gptM5 → all · Three phase links are necessary on a seed window
+
+[Six.lean](research/phase2/tensor/network/Six.lean). On ticks 7–76 a five-tick report
+is impossible through depth six. Dates 7,17,43,68,76,21 must agree by alternating
+same phase and same input, with opposite inputs at the ends. A nine-tick outer check
+rules out every shorter contradiction at six. At seven two other chains force at least
+one replacement. The only single replacements are 25 or 36, both justified at lookback
+four and neither at three. At eight all 32 white readings fit. All three fits use
+10001 from phase zero. No inference about a period of the centre.
+
+[Replay](research/phase2/tensor/network/checks.md) passed all 11 modules, 34 named
+checks, 376 constants, no new axioms, against original #765. Independent computation
+and 500 random parity controls passed. [One-sided switches](research/phase2/tensor/network/switches.md)
+give sufficient cycle, escape and rank criteria. [Failed extensions](research/phase2/tensor/network/cuts.md)
+show where limiting histories lose reachability from birth. Reopen on a supply of
+common-phase first errors at unbounded dates, or a bound on the forbidden extensions.
+Research only. #739 and #763 updated. Five of 14 open PRs mergeable at 22:14, main
+95a302d, no new maintainer signal on #765. No public action.
