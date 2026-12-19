@@ -1721,3 +1721,21 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Found by** searches in R258–R265, including the literal cyclic words, TwoRunR,
   sparse white, pulse relay, wall potential, recurrent masks, padded words and
   the portal's larger tables. Kit main `336d661`, 680 portal entries and 11 open PRs.
+
+## P154 · 2026-12-19 · Diagonal reversals and two missing words
+
+- **Ours.** R271, [S49](research/phase2/tensor/proposal/README.md), Lean checked. A sharp
+  self-duality criterion on realizable white records for a free east input. Full evolution
+  lets earlier cells determine some reports. Even the reduced mask cannot eventually repeat
+  alongside the single-seed centre. Arbitrary prescribed sets of cycle offsets force
+  recurrent reversing differences under a history cap.
+- **Known.** [Quint](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261106-5b95a1),
+  `Rule30DrivenLeft.L_neg_flip_of_col_neg1_top_flip`, already propagates the first difference
+  through each depth. `Rule30DyadicSeparation.mirrored_windows` separates both neighbours.
+  [Orchard Math Daily](https://math.orchardai.ai/uploads/?id=1884371058283150) found exactly
+  the missing words 00100 and 11011 by enumerating a moving diagonal. They read identically
+  backwards. See [the comparison](research/phase2/tensor/proposal/prior.md) and P152–153.
+- **Found by** the kit, portal, PR and literature screens. Self-duality and observer searches
+  alone miss the Orchard match. Searching both literal words with Rule 30 and diagonal found it.
+- **Credit.** The five-bit exclusion is known, reproved here. It illustrates the distinction
+  between self-duality on realized inputs and on all inputs. No headline for that example.

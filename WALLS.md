@@ -384,7 +384,15 @@ extend. An unconstrained right boundary still leaves all six primitive clocks at
 **[R267–R268, S48 proposed](research/phase2/periods/proposal/README.md).** The two-arc condition
 forces the least eventual period and one changing phase for all period lags at any site with
 a leftmost initial black cell. The [diagonal bridge](research/phase2/periods/proposal/DiagonalBridge.lean)
-is checked separately. Reopen the general observation theorem for its own novelty read on request.
+is checked separately. [Packet a passed release review](research/phase2/periods/s48/release/README.md).
+
+**[R271, S49 proposed](research/phase2/tensor/proposal/README.md).** For a freely driven left half,
+one fixed Boolean report recovers the western triangle exactly when it flips on realizable
+complementary white records. In full Rule 30, previous cells sometimes determine the incoming
+diagonal. Even blanking those dates by the three-comparison test leaves every fixed self-dual
+report aperiodic if the single-seed centre repeats. This does not show that the remaining
+required reports ever cease. The application to S48 supplies a prescribed-lag reversal through
+depth twice the period without making either proof depend on the other.
 
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
