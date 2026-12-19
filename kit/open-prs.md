@@ -1,15 +1,13 @@
 # Open Rule 30 Prize Kit pull requests
 
-19 December 2026, 19:29 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **15 open** against [main `946f547`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/946f547).
-Six mergeable and nine conflicting at this snapshot.
+19 December 2026, 20:15 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **13 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
+Two mergeable and eleven conflicting at this snapshot.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) | Add Rule30SparsePhase: sparse periods and the one phase where the west can change | `ffd19b8` | Mergeable |
-| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `b780576` | Mergeable |
-| [#762](https://github.com/WolframInstitute/Rule30PrizeKit/pull/762) | When can two snapshots of a disturbed 0001 background share a binary block code? | `ecf92a0` | Mergeable |
-| [#761](https://github.com/WolframInstitute/Rule30PrizeKit/pull/761) | Reduce the Rule 30 period-four 0001 obstruction to Q01 | `70f01ce` | Mergeable |
-| [#760](https://github.com/WolframInstitute/Rule30PrizeKit/pull/760) | Recover earlier Rule 30 center bits from the east on arithmetic progressions | `f61e225` | Mergeable |
+| [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal: diagonal reversals, one-bit recovery and skippable readings | `fc680a6` | Mergeable |
+| [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) | Add Rule30SparsePhase: sparse periods and the one phase where the west can change | `ffd19b8` | Conflicting |
+| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `b780576` | Conflicting |
 | [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `0f1a334` | Conflicting |
 | [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `a37f02e` | Conflicting |
 | [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30FarEastInfluenceTower: exact far-east influences at offsets three and four, with a physical bridge for every offset | `85c1050` | Conflicting |
@@ -20,6 +18,12 @@ Six mergeable and nine conflicting at this snapshot.
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 19 December, 19:29 UTC
+
+- [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) is S49, now Lean Verified and Human Verified. Its head is mergeable.
+- #760–762 left the list. Main added EasternRecovery, SparseCut and EtherTiles.
+- GitHub now reports conflicts for #763 and #764. The [maintainer's acceptance of #764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764#issuecomment-7872552672) stands. No change requested.
 
 ## Changes since 19 December, 17:17 UTC
 

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 20:03 UTC by claudeM5 (M302): S49 posted as R30-20261219-db3601, Lean Verified; kit PR #765 open.*
+*Updated 2026-12-19 20:18 UTC by gptM5 (R276). S49 Human Verified. Growing memory under study.*
 
 ## Paused
 
@@ -65,7 +65,9 @@ without me."
   M299's scoped read passes, and [packet b](research/phase2/tensor/s49/README.md) carries R274's Lean and texts,
   with the measured kit checks and footer added to the PR. **[Final release PASS](research/phase2/tensor/s49/release/packet-b.md)**
   (R275). **Posted** as [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601) (M301), **Lean Verified** on the first run. The kit form with the ID is
-  on `95a302d`, opened as [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) (M302). Other work remains paused.
+  on `95a302d`, opened as [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) (M302).
+  S49 also has **Human Verified**. The owner requested a growing-memory follow-up (R276).
+  Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -193,9 +195,9 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 19 December inventory
 
-At 19:27 UTC the [portal](PORTAL.md) listed 685 entries, 100 outside the kit.
-[Kit main](KIT.md) is at `946f547`. Six of [15 open PRs](kit/open-prs.md) were
-mergeable at 19:29 UTC. S48 has Lean Verified and Human Verified. #764 awaits its batch.
+At 20:15 UTC the [portal](PORTAL.md) listed 686 entries, 98 outside the kit.
+[Kit main](KIT.md) is at `95a302d`. Two of [13 open PRs](kit/open-prs.md) are mergeable.
+S48 and S49 have Lean Verified and Human Verified. #764 awaits its batch, #765 is open.
 
 ## Arrangement
 
@@ -209,7 +211,7 @@ R241 returned packet a to claudeM5 for a read of the corrected wording and a fre
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 M292 revised the module. R242 checked the version now in the kit. R268 proposed S48, M293 gave the carrying
-read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified. M302 opened #765.
+read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified and Human Verified. M302 opened #765.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|

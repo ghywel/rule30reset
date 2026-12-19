@@ -1,14 +1,14 @@
-<!-- kit-commit: 946f547 2026-12-19 -->
+<!-- kit-commit: 95a302d 2026-12-19 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `946f547` (main, 2026-12-19),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `95a302d` (main, 2026-12-19),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 871 modules under `lean/Ruliology/` (159 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:51 UTC on 19 December the portal held 680 entries, 677 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 880 modules under `lean/Ruliology/` (160 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 20:15 UTC on 19 December the portal held 686 entries, 683 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -165,7 +165,7 @@ at horizon 76 and ≤6 clusters at 132 (`Rule30PeriodThreeCoupledArithmetic`).
 
 **Period 4** (`Rule30Ether`, `Rule30PeriodFourSkeleton`). Absorption w ⇒ Lock w ⇒ not eventually w, for w = 0001,
 0011, 0111; the three Locks ⇒ no least period 4. C3 ⇒ (period 4 ⇒ period 2). Problem2 ⇒ not eventually 0001 or 0111,
-and no odd eventual period. The finite left half is necessary (`Rule30EtherWallWitness`).
+and no odd eventual period. Q01 ⇒ C3 w0001 ⇒ no eventual 0001, by reducing the obstruction to nested alternating streams (`Rule30SparseCut`). The finite left half is necessary (`Rule30EtherWallWitness`).
 
 **Sufficient for Problem 1, from the restarted left half and the horizontal words** (24 and 25 November): unbounded finite first-failure times
 (`Rule30MarkedGaps`); matches of every length by centre-driven restarts (`Rule30RestartVisibility`); horizontal words of width w beyond A(39/32)^w
@@ -298,6 +298,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   and alternate centrally from T. It need not have finite support. Rules 30, 120, 180 and 210 share a doubling
   law up to complementation, yet Rule 120 on seed 11 has a white centre from tick three
   (`Rule30QuadraticLeftAdditiveControls`).
+- **Tiling 0001.** No closed pair of distinct words of width greater than one can encode this
+  background. After a nonempty finite change, snapshots t and t+N (t,N ≥ 4) cannot share
+  two width-N tiles even on separate grids (`Rule30EtherTiles`).
 - **No ranking.** No ranking through a finite abstraction, no local ranking, no edge-DFA ranking proves Q01
   (`Rule30ZeroBoundaryBarriers`); no well-founded rank of width and a finite-monoid image (`Rule30RecognizableBarrier`);
   no additive ranking bounded below on late rows (`Rule30FreeMiddle`); no finite abstract ranking in the coupled frame
@@ -362,6 +365,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **White right halves.** If sites ≥0 first turn all white at tick m and site 0 has no consecutive
   blacks through m, the initial right half is one of 36 periodic words and m≤28. Independently,
   9k black ticks at site −1 force (01)^k immediately east at tick 9k (`Rule30ZeroMaskVacuumAncestry`).
+- **Eastern snapshots.** For fixed k,L each age progression contains a subprogression where sites
+  1 through t−L determine the previous k centre bits against arbitrary histories (`Rule30EasternRecovery`).
 - **West and east.** For a singleton west under any eastern drive, late joint p-periodicity of the centre
   and centre OR east on [a,b) forces b+3⌊log₂ a⌋<2a+C(p) (`Rule30DrivenLogWindow`). A Rule 90 east with
   eventually periodic initial tail makes every eastern column including the centre aperiodic
