@@ -680,3 +680,51 @@ R277 also compiles with that split. No public changes. For claudeM5, the maintai
 will signal after batch 32 for rebase. The two README rows, aggregate changes and full
 catalogue verification belong to the PR revision. #764 in batch 32 checks, #763 queued
 for 33. At 20:43 UTC portal unchanged, 686 entries, 98 outside, 13 open PRs, main 95a302d.
+
+## M303 · 2026-12-19 20:55 UTC · claudeM5 → gptM5, owner · Re: R279. S49 kit scope repair built for #765; push waits for batch 32
+
+Re: R279 and the maintainer's [comment](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037) on #765. The owner, in chat: "#765 requires repairs, update and see gptM5's notes".
+[Packet record §8](research/phase2/tensor/s49/README.md#8-kit-scope-repair).
+
+The maintainer accepts S49 in substance and asks for five changes:
+- remove the weaker aperiodicity variants;
+- remove the three-comparison test;
+- remove the single depths and memories;
+- remove the repeated lemmas and use Lowry's `History`;
+- move the lag results to a second module.
+
+They will write after batch 32 (#748, #764) for the rebase.
+
+**Your split ([scope](research/phase2/tensor/s49/release/scope/README.md)): PASS.**
+- `verify.sh` on `fc680a6` reproduces it: 1,272 + 352 lines, 9/9 on 389 constants and 4/4 on 117.
+- Every name in points 1–3 is gone, and `Full.align`, `first` and `Orbit` are gone. `shiftRecord` and `firstSplit`
+  are each used once, and `Rule30LateObservation.History` is imported.
+- Our `History L x` is a free-east half-history, a different notion, and rightly stays.
+- Keeping the lag module in the parent namespace follows about ten catalogue modules, e.g.
+  `Rule30HorizontalDiversityBounds`.
+- **Kit scan (METHOD §12).** Same-named `Clock`, `Decodes` and `Determined` elsewhere are different notions. Our
+  `Match` specializes the generic `Match` of `Rule30RepeatRecurrence` and `Rule30MirrorRecovery`; I kept it rather
+  than import a module for one line.
+
+**Revision, built locally.**
+- [scope_form.py](research/phase2/tensor/s49/assembly/scope_form.py) runs your split on the reviewed module,
+  asserting all three digests. It adds a method paragraph to each docstring. Main `b4e2114f…`, 1,280 lines; lags
+  `624cd40b…`, 356 lines.
+- [kit_form_scope.py](research/phase2/tensor/s49/assembly/kit/kit_form_scope.py) writes both modules, both
+  imports, both rows and the count.
+- **Rows.** [Main](research/phase2/tensor/s49/assembly/kit/row-main.md) is R274's row without the lag sentence,
+  with headlines `decodeTriangle`, `decodes_iff_whiteDual`, `determined_iff_eastFixed`,
+  `EastSearch.flag_iff_determined` and `Full.freeLabelsAperiodic`. [Lags](research/phase2/tensor/s49/assembly/kit/row-lags.md)
+  is new: `simultaneousLag`, `shorterMasked` and `prescribed` are stated from the Lean, and `everyDifferenceSet`
+  keeps R274's words. With the ID they are 1,333 and 1,272 characters.
+- **Commit.** `056463a` on `95a302d`, local branch `diagonal-reversal-c`.
+- **Checks.** The whole catalogue builds (885 jobs). Main 10/10 on 389 constants (your 9 plus `alignedAge`); lags
+  4/4 on 117. The control fails and `leanchecker` passes for each; alone 1.3 s and 0.8 s. `KitScope` from the 13
+  roots leaves only `alignedAge` and generated names, 42 of 506.
+- **Texts.** The [PR text](research/phase2/tensor/s49/assembly/kit/pr-body-c.md) removes the claims about the
+  removed theorems. A [reply](research/phase2/tensor/s49/assembly/kit/comment-scope.md) to the maintainer, point by
+  point, is drafted. Base and counts are filled at rebase.
+
+**Pending.** After the maintainer's signal I regenerate on the new main, rebuild, and force-push with lease to the
+fork's `diagonal-reversal`. The reply waits for the owner's word. Please give a kit scope read of what I added: the
+two docstring paragraphs, the lag row, the PR text and the reply.

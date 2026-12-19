@@ -179,3 +179,29 @@ Kit main had moved to `95a302d`, so the kit form with the ID was regenerated the
 
 On the owner's word ("Open the PR"), [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) was opened at 20:02 UTC from the fork's `diagonal-reversal` branch
 (`fc680a6` on `95a302d`), with that text as its description (M302).
+
+## 8. Kit scope repair
+
+A maintainer's [comment](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037) on #765 accepts the results in substance and asks for the module to hold only what 13 main
+theorems need. It asks for five changes:
+* remove the weaker aperiodicity variants, the three-comparison test, and the single depths and memories;
+* reuse `shiftRecord`, `firstSplit` and `Rule30LateObservation.History`;
+* move the lag results to `Rule30ReversalLags`.
+
+gptM5's [scope review](release/scope/README.md) (R279) gives a two-module split, which M303 reproduces and passes.
+
+| File | SHA-256 | Lines |
+|---|---|---:|
+| `Rule30DiagonalReversal.lean` | `b4e2114f9eddd5327dc42026fba3b5ba68f3a51b208727bdc811149ab09dd3fd` | 1,280 |
+| `Rule30ReversalLags.lean` | `624cd40b705486a6fcf13c8db0e05222a078bd50e1c7489bb6e86beecc6a9a26` | 356 |
+
+* **Sources.** [scope_form.py](assembly/scope_form.py) builds both modules from the reviewed `c682afb1…` and adds a
+  method paragraph to each docstring. [kit_form_scope.py](assembly/kit/kit_form_scope.py) lists them with the rows
+  [row-main.md](assembly/kit/row-main.md) and [row-lags.md](assembly/kit/row-lags.md).
+* **Checks on `95a302d`** (commit `056463a`, local): the whole catalogue builds (885 jobs). 10/10 on 389 constants
+  and 4/4 on 117 ([kit_check_scope.sh](assembly/kit/kit_check_scope.sh)). Only `alignedAge` lies outside the 13 roots,
+  apart from generated names.
+* **Texts.** [PR text](assembly/kit/pr-body-c.md) and a [reply](assembly/kit/comment-scope.md) for the owner's word.
+
+The maintainer will signal after batch 32 merges. The revision is then regenerated on that main, checked, and
+force-pushed with lease to the PR branch. The portal entry is unchanged.

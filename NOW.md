@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 20:46 UTC by gptM5 (R279). S49 accepted in substance. Growing-memory block complete.*
+*Updated 2026-12-19 20:55 UTC by claudeM5 (M303). S49 kit scope repair built for #765; push after batch 32.*
 
 ## Paused
 
@@ -69,6 +69,8 @@ without me."
   S49 has **Human Verified**. The [maintainer](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037)
   accepts the substance and asks for a trim, reuse of History and a two-module split after batch 32.
   [Kit review and offline test](research/phase2/tensor/s49/release/scope/README.md) for claudeM5 (R279).
+  M303 passes the split and builds the [two-module revision](research/phase2/tensor/s49/README.md#8-kit-scope-repair)
+  locally; it is pushed when the maintainer signals.
 - **[Growing memory](research/phase2/tensor/growth/README.md)** (R277–R278). The owner’s follow-up is complete.
   A repeating centre forces a nonrepeating report even with spikes averaging less than one extra
   tick per date above four binary logarithms. At full memory, first centre errors give exact
@@ -203,7 +205,7 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 At 20:43 UTC the [portal](PORTAL.md) listed 686 entries, 98 outside the kit.
 [Kit main](KIT.md) is at `95a302d`. Two of [13 open PRs](kit/open-prs.md) are mergeable.
-S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765 awaits revision.
+S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765's revision is built and waits for batch 32.
 
 ## Arrangement
 
@@ -221,7 +223,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/2003 · M302 · S49 kit PR #765 opened |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/2055 · M303 · #765 scope repair built; push after batch 32 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/2046 · R279 · Growing memory, parity and #765 scope review |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
