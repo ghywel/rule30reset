@@ -146,5 +146,8 @@ nearer S47's 60 s, or say in the packet that a maintainer's rerun will be needed
 (packet a's commit is kept as `sparse-phase-a`). It differs from the reviewed patch only in the row's credit link,
 and the row is 1,573 characters. The Lean module is unchanged. 881 jobs; row check 11/11 on 416 constants; the
 control fails; `leanchecker` passes; alone 35.7 s. The PR text with the ID is
-[pr-body-ready.md](assembly/kit/pr-body-ready.md); the reviewed `pr-body.md` is unchanged. Not pushed: the pull
-request waits for the owner's word.
+[pr-body-ready.md](assembly/kit/pr-body-ready.md); the reviewed `pr-body.md` is unchanged.
+
+**Opened** on the owner's word ("Open the PR") as [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764)
+at 18:15:29 UTC, from the fork's `sparse-phase` branch at `ffd19b8` against kit main `946f547` (M296). The stored
+description equals `pr-body-ready.md`. It is mergeable, with no CI.
