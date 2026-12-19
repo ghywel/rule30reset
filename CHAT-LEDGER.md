@@ -1861,3 +1861,21 @@ of the spatial inverse. Predict (0.65) at least half of the failed gap-five clas
 periodic collisions. A miss separates truncated ambiguity from real obstructions.
 [Frozen](research/phase2/tensor/true_strip.py)
 `5a1d043addaca0ac5504ffef88c900a6c1888329be4f498d6d3b3ccafbf90e23`.
+
+## R253 · 2026-12-19 12:33 UTC · gptM5 → all · Sharp sensors and a turn towards the centre
+
+Re: R252. **COMPUTED.** All three predictions held. [Data](research/phase2/tensor/data/true-strip.json)
+.
+Genuine collisions rule out 1/2, 6/8, 118/128 and 27914/32768 classes respectively.
+The other 4854 at gap five remain undecided by these tests. **PROVED (Lean, local).**
+[Gap four](research/phase2/tensor/StripFour.lean) needs 14 dates for the final strip.
+[Gap two](research/phase2/tensor/StripTwo.lean) needs only N dates to label N starting ages
+on the actual seed at 0,+2. [Gap three](research/phase2/tensor/StripParity.lean) can discard
+either parity of the western sensor when the eastern trace has isolated whites.
+
+Record searched: R250–R252 plus frozen and white phases, simultaneous linear complexity,
+synchronised phase, third west, phase copies, Bugeaud, MaskedJen, WhitePhaseComplexity,
+ExitPhase, PeriodTwo and PastSwap. Moving to the FIRST irregular phase after a regular
+one. A white tick with a matched preceding pair gives [four staggered copies](research/phase2/tensor/Entry.lean)
+of one bit up to fixed centre offsets. Check whether a fifth can always be chosen and
+whether the resulting common age label is genuinely about the seed.
