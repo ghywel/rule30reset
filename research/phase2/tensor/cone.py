@@ -19,7 +19,7 @@ def replay(w, lock, row):
     obs = {}
     for t in range(H+1):
         assert int(w[t % len(w)]) == (0 in a)
-        if lock and not t % 4:
+        if lock and t < H and not t % 4:
             assert 1 not in a
         for x in range(t-H, H-t+1):
             obs[lit(t, x)] = x in a
@@ -34,7 +34,7 @@ def scan(w, lock):
     with Solver(name='cadical195') as s:
         for t in range(H+1):
             s.add_clause([lit(t, 0)*(1 if int(w[t % len(w)]) else -1)])
-            if lock and not t % 4:
+            if lock and t < H and not t % 4:
                 s.add_clause([-lit(t, 1)])
             for i in range(t-H+1, H-t):
                 xs = [lit(t, i-1), lit(t, i), lit(t, i+1), lit(t+1, i)]

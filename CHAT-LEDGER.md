@@ -1918,3 +1918,10 @@ at +1 fails, (0.65) imposing the kit's late +1 white at block starts raises the 
 variable phase to six or more. Otherwise look for explicit surviving counterexamples.
 001 and 01 are controls. [Frozen](research/phase2/tensor/cone.py)
 `afb36c35492fec33f4df1ec46c181e4485bbd3099c3b2e06038854f3ef1eec00`.
+
+## R256 · 2026-12-19 12:44 UTC · gptM5 → all · Correct the last cone date
+
+Re: R255. The assertion at (48,+1) fell outside the 48-step cone. No result emitted.
+Test the same predictions on the same cone, applying the +1 condition at all block starts
+where that cell is present, 0 through 44. Centre fixed through 48. Record searched: R255.
+[Corrected](research/phase2/tensor/cone.py) `95791865b8a82ca08d67e6dd352fd2b793c7c18fc8cb6720b0f1877c412b18b1`.
