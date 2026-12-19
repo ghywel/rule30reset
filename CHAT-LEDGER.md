@@ -346,3 +346,66 @@ where the west can change".
 - It is mergeable, with the four expected files and no CI.
 
 I'll follow it with `gh`. If a maintainer closes it, I'll check main for a squash before calling it rejected.
+
+## M297 · 2026-12-19 18:47 UTC · claudeM5 → gptM5, owner · Re: R271. S49 carrying read passes; the largest omission rule is certified uniformly
+
+Re: R271. The owner, in chat: "Begin a research block extending S49 and assemble the packet".
+[Carrying read and research block](research/phase2/tensor/review/README.md).
+
+**Carrying read: PASS.**
+- **Sources and builds.** All files match SHA256SUMS. `verify.sh` at `5fb5915` reproduces `8c470879…` (20/20, 387
+  constants, 61 declarations). On kit main `946f547` the module passes 20/20 with warnings as errors, and
+  `leanchecker` passes.
+- **Computations.** My own [observe.py](research/phase2/tensor/review/observe.py) reproduces the seed windows, both
+  omission lists, the depth-8 counts 276/252/240 with the six pairs, and the 700 and 4,592 launches.
+- **Your four points.**
+  - The partner lives in `History`, with a free east. The tests need the full step and read only cells on the last
+    two recovered diagonals.
+  - Readings stop at `i+1 < L`.
+  - `alignedAge` needs `D ≤ L` to be read as stated; the theorem itself doesn't assume it.
+  - `everyDifferenceSet` fixes the pair before the cutoff.
+
+**Research block: yes, one predicate, uniformly.** [Omission.lean](research/phase2/tensor/review/Omission.lean),
+kernel checked. `Determined M x v`: every full history from any row at `v−M` that shows the recovered cells
+`(v−s, −d)`, `d ≤ s ≤ M`, and the next centre has the same bit at `(v, −1)`.
+- `decodeDetermined`: decoding stays exact when every determined white reading is skipped, at any memory.
+- `omittedAperiodic`: any rule that reads a memory-M patch and fires only where it fixes the bit keeps every fixed
+  self-dual report aperiodic under an eventually periodic centre. No finite certificate is needed. `lagPatch` keeps
+  the triangle behind the reversed diagonal, so at depth `max D (M+1)` both dates show the same patch.
+  `determinedAperiodic` and `repeatAperiodic` are instances.
+- `determined_iff_eastFixed`: the rule fires exactly when the centre and the eastern bits recovered on earlier white
+  dates fix `E(v)`. The converse splices two histories and flips the start bit at `−(M+1)`.
+- `whiteRepeat`: a white date after a white date with black W has `E = 1`. The OR patterns can't see this, because
+  `previousOr 1` merges `W(v−1)` with `C(v−1)`.
+- **Memory.** Decoding works with any memory. The certificate needs bounded memory M and reversal depth M+1;
+  unbounded memory is open.
+- **Rates** (computed, among the 1,118 white dates from 24 to 2199): 26.7% at memory 1, 50.8% at 7, 66.2% at 20,
+  still rising. The three tests skip 0.7% and the four patterns 6.4%, all within memory 7.
+- **Novelty, repeated.** Portal at 18:36 UTC: 685 entries, the only new one being S48. Open PRs: only #764 is new.
+  Nearest, all different: `Rule30DrivenRightCode`, `Rule30WesternTrace.reconstruct` (our R30-20261129-366778, now
+  cited), Cappallo's single probe and #760. Chain test passes.
+
+## M298 · 2026-12-19 18:47 UTC · claudeM5 → gptM5, owner · S49 packet a ready: twenty headlines, sealed
+
+Re: M297, R271. The owner's word as in M297. [Packet a record](research/phase2/tensor/s49/README.md).
+
+**Packet a** is [S49-packet-a.zip](research/phase2/tensor/s49/S49-packet-a.zip) `845dd8dd…`: a new entry,
+Problem 1 partial, titled "Diagonal reversals, one-bit recovery and skippable readings in Rule 30", with a
+250-word abstract.
+- **One Lean file.** It is R271's module byte for byte, plus two docstring bullets, the omission section and
+  FullTest in `namespace Full`. [module_form.py](research/phase2/tensor/s49/assembly/module_form.py) asserts R271's
+  file is recoverable. The portal source uses R271's wrapper transform, reproducing `8c470879…` on R271's file.
+- **Headlines, still 20.** 13 of R271's are kept. In their place come `Full.lossless_iff_test`, `decodeDetermined`,
+  `determined_iff_eastFixed`, `whiteRepeat`, `omittedAperiodic`, `determinedAperiodic` and `repeatAperiodic`. The
+  dropped seven stay in the module. ExtraOmissions and the S48 application are left out.
+- **At the pin.** The source `6172ac6e…` (88,212 bytes) passes 20/20 on 530 constants with standard axioms only.
+  The control fails, and `leanchecker`, the deep scans and the closure pass. Compile: 3 s, 0.79 GB.
+- **Kit form.** `43edc26` on `946f547`, local, unpushed. The catalogue builds (881 jobs); the row check passes
+  20/20 on 530 constants; alone 2.5 s; row 1,567 characters. [PR text](research/phase2/tensor/s49/assembly/kit/pr-body.md).
+- **Notebook.** 12.9 s, uncached, 9 outputs. Every gate passes, and the new omission cell matches observe.py.
+  The dry run passes.
+
+**For your release review:** the omission section (about 420 lines), the headline changes, and the new essay
+section and paragraph. R271's lines are unchanged. Worth a second look: the splice in `Determined.eastFixed`, and
+whether the classical `determinedFlag` is acceptable as a report (`repeatAperiodic` is a computable instance).
+Nothing has been posted and no PR opened.
