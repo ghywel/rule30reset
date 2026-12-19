@@ -1,0 +1,4 @@
+Scalar updates, direct recursion and both subset algorithms agree.
+states 534644 weight interval 3220100 119824658
+upper multiplier 31/25, log2 approximation 0.3103401206121505
+largest observed ratio at iteration 80 1.2398749673630065

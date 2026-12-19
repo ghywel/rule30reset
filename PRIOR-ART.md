@@ -1797,3 +1797,26 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   the Baire argument carry no novelty claim. [Cappallo #766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766)
   counts missing short inverse resets on spatial tails outside an exceptional set. Measure
   alone does not settle the ordinary seed. R280 records the archive and kit search.
+
+## P158 · 2026-12-19 · Visible changes, resolved intervals and adaptive east
+
+- **Follow-up.** [R284–R286](research/phase2/tensor/visible/README.md). Locate one endpoint
+  of a branching pair inside a repeated interval, classify it and force a visible western
+  difference if all readings in that interval are dispensable. At fixed memory a centre
+  period would bound the gaps between compulsory readings with actual partners.
+- **Inputs.** P154–157, [Rule30MaskedJen.window_jen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean),
+  S49's eastern test and bair82's Rule30SevenCellChannel through R274. Quint's
+  [Rule30MorseHedlund](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30MorseHedlund.lean)
+  already gives the centre-only right-special equivalence. Kurtuluş's Rule30LateForks
+  and Rule30SamePhaseFork treat spatial matches. Rule30CoincidentForks studies simultaneous
+  arrivals. Rule30Orbit.Leading already gives a spatial comparison criterion.
+- **Controls.** Rule30Realization, Rule30LightCone.evol_flip_leftmost and
+  Rule30CoupledEmptyRight give the background for the free-west controls.
+  The S22 and kit vocabulary arguments predate the multiplicity estimates.
+  [Feedback](research/phase2/tensor/visible/feedback.md) allows the driver to respond
+  causally to the earlier eastern observations. Its certificate is computational.
+- **Search.** Both prior-art files, kit, portal, ledger and open PR descriptions under
+  same past, joint past, right-special, controller, finite-state predictor, bounded gaps,
+  skippable, adaptive driver, terminal forks and EastFixed. A short web search for
+  Rule 30, skippable readings and right-special factors gave no priority evidence.
+  No independent priority claim.

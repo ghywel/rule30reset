@@ -1,0 +1,8 @@
+modulus, date, memory, bit 1 6 2 0
+modulus, date, memory, bit 1 30 10 1
+modulus, date, memory, bit 2 102 34 0
+modulus, date, memory, bit 2 318 106 1
+modulus, date, memory, bit 6 966 322 0
+modulus, date, memory, bit 6 2910 970 1
+white dates with E=1 2775 of 2775
+period four, reachable 21-cell prefixes 723

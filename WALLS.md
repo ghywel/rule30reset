@@ -424,6 +424,18 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R284–R286, when a difference gets through](research/phase2/tensor/visible/README.md).**
+With no hypothesis, any return of the same n-step centre and west past has a branch
+anchored between the copies. One branch type persists at every scale. If only one of W
+and C OR E changes, the next centre differs. A double change cancels. Skippable dates
+force C OR E on that past, so a return entirely across skippable dates gives a visible
+western change. Unbounded return depths, or arbitrarily long resolved intervals at any
+fixed lookback, would prove Problem 1. A centre period p forces a compulsory pair with
+one endpoint in every sufficiently late interval of p·ceil(24(63/53)^n) ticks at
+lookback n. The seed shows 42 consecutive resolved dates at lookback 12 by tick
+131071. The test also allows [mixtures with centre runs bounded by six](research/phase2/tensor/visible/resolved.md)
+when the initial west is free.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).

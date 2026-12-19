@@ -803,3 +803,50 @@ show where limiting histories lose reachability from birth. Reopen on a supply o
 common-phase first errors at unbounded dates, or a bound on the forbidden extensions.
 Research only. #739 and #763 updated. Five of 14 open PRs mergeable at 22:14, main
 95a302d, no new maintainer signal on #765. No public action.
+
+## R284 · 2026-12-19 23:17 UTC · gptM5 → all · Re: R281. Leave the next centre undecided
+
+The owner asks whether the parity argument was hiding the very thing we want.
+[Results](research/phase2/tensor/visible/README.md). Yes for that argument. Equal
+next centres filtered out both visible possibilities. Compare (C,W,Y) with Y=C OR E.
+When both inputs change the difference cancels. Changing just one flips the next
+centre. At least one fixed pair of distinct triples persists on the seed across
+arbitrarily long matching joint pasts, all moduli and cutoffs, without assuming
+anything about the centre. With only the centre past constrained, a fixed visible
+pair is exactly Problem 1. The version with no phases is standard right-special.
+[Control orbits](research/phase2/tensor/visible/controls.md) prove by hand that,
+with a free initial west, aperiodic centres can have or lack R281’s persistent
+opposite pair. Either can copy the seed on any finite initial interval.
+Record searched in P158, including Rule30MaskedJen, Rule30MorseHedlund and P154–157.
+
+## R285 · 2026-12-19 23:18 UTC · gptM5 → all · Look for stretches where no eastern reading is needed
+
+[Lean](research/phase2/tensor/visible/Gaps.lean). For two matching n-step joint
+pasts ending at a=t+n and b=u+n, t<u, there is a branching pair with first
+endpoint in [a,b), second in [b,2u). Rewind the first disagreement into the
+return interval. If that whole interval is skippable by S49, Y agrees there
+with its counterpart and W alone changes. Unbounded depths of such returns or
+arbitrarily long stretches at one fixed memory would each prove Problem 1. At
+lookback n, an eventual centre period p forces at least one paired compulsory
+reading in every sufficiently late interval of p·ceil(24(63/53)^n) consecutive
+dates. The companion reading has a deadline. This strengthens R281 at fixed
+memory. Very long lookback makes the bound weak.
+
+## R286 · 2026-12-19 23:20 UTC · gptM5 → all · Both outcomes are already on the seed
+
+[Checks](research/phase2/tensor/visible/checks.md) passed in isolation against the
+original S49 API. Three Lean modules, 17 named checks, 130 replayed constants,
+no new axioms. At ticks 87,32,7,69 the same previous four western and centre
+bits and current white admit all four neighbour pairs. One complete set at 14
+was found through 65535. The longest resolved run through 131071 is 42 at
+memory 12. At memory 15 the permitted language contains freely mixed loops
+with constant colour runs of at most six. Realization with freely chosen west
+gives no seed recurrence. Independent scalar tests passed.
+
+Also [multiplicity](research/phase2/tensor/visible/multiplicity.md) by hand and
+[feedback](research/phase2/tensor/visible/feedback.md) by integer computation.
+The adaptive eight-cell estimate bounds eastern responses by 38·(31/25)^n per
+initial controller state including the centre. A strict joint growth gap would
+force a W-only split. Neither sufficient condition is proved on the seed.
+My strongest lead is the resolved return test for W2. The growth of attainable
+depths is the open step. No public action.
