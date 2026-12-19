@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-19 13:20 UTC, 680 entries, 95 portal-only -->
+<!-- portal-list: 2026-12-19 17:17 UTC, 684 entries, 99 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-19 13:20 UTC (680 entries)
-and kit main `e03ad56`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-19 17:17 UTC (684 entries)
+and kit main `946f547`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 680 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 684 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 95 of the 680 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 99 of the 684 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 14 |
 | Port | 5 |
-| Pending | 6 |
+| Pending | 10 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 95, of them 17 ours |
+| All | 99, of them 17 ours |
 
 ## Missed (14)
 
@@ -68,12 +68,16 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (6)
+## Pending (10)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261219-f628b7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-f628b7) | 2026-12-19 | Trevor Cappallo with Codex and Dot | Lean Verified | A distinct binary block pair of width N coding a 0001 background and closed on a common grid under some positive Rule 30 time has dyadic N. | [Kit PR #763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | A |
+| [R30-20261219-562984](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-562984) | 2026-12-19 | Trevor Cappallo with Codex and Dot | Lean Verified, Human Verified | For a finite nonempty disturbance of 0001, snapshots at t and t+N cannot both be tiled by the same two N-bit words for t,N ≥ 4, even on separately chosen grids. | [Kit PR #762](https://github.com/WolframInstitute/Rule30PrizeKit/pull/762) | A |
+| [R30-20261219-6306b7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-6306b7) | 2026-12-19 | Trevor Cappallo with Codex | Lean Verified, Human Verified | Dropping three positive depths of the zero-boundary row identifies the 0001 western obstruction with a restricted alternating one. Q01 excludes 0001. | [Kit PR #761](https://github.com/WolframInstitute/Rule30PrizeKit/pull/761) | A |
+| [R30-20261219-ba6042](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-ba6042) | 2026-12-19 | Trevor Cappallo with Codex | Lean Verified, Human Verified | For each k and omitted eastern margin L, every positive-step age progression contains a subprogression where the observed east determines the previous k seed centre readings, even against other histories. | [Kit PR #760](https://github.com/WolframInstitute/Rule30PrizeKit/pull/760) | A |
 | [R30-20261219-e06e2c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-e06e2c) | 2026-12-19 | Mateo Molina with Gemini | Lean Verified, Human Verified | At horizon h ≥ 2 the mixed XOR derivative in the two sites just inside the left tip equals the parity of h. Also right-tip pair-flip cancellations and zero-wall antidiagonals. | [Kit PR #749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | A |
 | [R30-20261219-cf9b07](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-cf9b07) | 2026-12-19 | Mateo Molina with Gemini, GPT, Claude | Lean Verified, Human Verified | Exact influences at offsets three and four inside the east tip, via weighted path counts under uniform input. The input ensemble differs from the single seed. | [Kit PR #750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | A |
 | [R30-20261219-90c2ba](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-90c2ba) | 2026-12-19 | Mateo Molina with Gemini, Claude, GPT | Lean Verified, Human Verified | Perturbation span on the 0001 background, locking of bounded nonmerging periodic walls and no positive-width affine factor with essential endpoints on the full shift. | [Kit PR #755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | A |

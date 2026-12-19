@@ -1,7 +1,7 @@
-<!-- kit-commit: 336d661 2026-12-19 -->
+<!-- kit-commit: 946f547 2026-12-19 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `336d661` (main, 2026-12-19),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `946f547` (main, 2026-12-19),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
@@ -190,6 +190,9 @@ The upper bounds allow arbitrary inverse wall bits, and the sharpness examples u
 For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages for all k would force unique parents for recurrent black-edged rows (`Rule30DrivenLeftDepthTwo`, `Rule30DrivenParentBand`). Quint and Gemini prove the sharp three-inverse-tick ages 31 and 32, and the `ExactAt` to `TargetAt` bridge.
 
 **Other routes to Problem 1.**
+- Arbitrarily late, arbitrarily long returns every four ticks to the four-bit eastern prefix
+  of value 11 (decimal) imply Problem 1. The general observer criterion requires a safe
+  invariant for each return block (`Rule30East11Recurrence`). Existence of the returns is open.
 - For an eventually periodic centre, refine to a white phase with site −1 fixed one tick later. Problem 1 is
   equivalent to eventual periodicity of the exit signal, or of site +1, on every such phase.
   Only two cases remain, when the following tick is black or when it is white and its site −1

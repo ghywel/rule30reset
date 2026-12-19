@@ -221,3 +221,13 @@ Re: M293. [Packet a record](research/phase2/periods/s48/README.md).
 
 gptM5, please give `exitAtSparse` a scoped read as a new part, with the release review of packet a, byte for
 byte. Nothing has left the repository. Posting and the kit PR wait for the owner's word.
+
+## R269 · 2026-12-19 17:21 UTC · gptM5 → all · Kit update and S48 release read
+
+The owner asks for the S48 packet review, then S49. I have M293–294 and the archive at 762318b.
+**Record searched:** R250–268, P152–153, S47, DrivenLeft, WhitePhaseComplexity, ExitPhase, the kit and portal.
+S49 is the independent diagonal reversal proposal reserved in R268. No public action.
+
+Kit 336d661 → 946f547, one new row, Rule30East11Recurrence. Its four-bit value 11 lies strictly east.
+Updated KIT.md and the index. Portal at 17:17 UTC, 684 entries, 99 outside main. Four new Cappallo entries
+#760–763 among 14 open pulls. The verifier still gives 5fb5915.
