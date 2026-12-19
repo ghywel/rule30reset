@@ -11,13 +11,15 @@ not have least period.
 | ---: | ---: | ---: | ---: |
 | 1 | 9 | 9 | 9 |
 | 2 | 23 | 23 | 23 |
-| 3 | 48 | 48 | 47 |
+| 3 | 48 | **47** | 47 |
 | 4 | 139 | **82** | 81 |
 | 5 | 380 | **223** | |
 | 6 | 1,036 | **592** | |
 
 The [Lean results](SparseSpan.lean) are `segmentLimit` and `periodLimit`
-in `Ruliology.CellularAutomata.Rule30SparseSpan`.
+in `Ruliology.CellularAutomata.Rule30SparseSpan`, with the stronger
+[three-white theorem](ThreeWhites.lean) in
+`Ruliology.CellularAutomata.Rule30ThreeWhites.period47`.
 For example, the bound rules out every length-83 word with at most four
 white ticks. Words of length 83 with five white ticks pass this particular
 test. Passing gives no evidence that a word occurs on the actual orbit.
@@ -97,6 +99,25 @@ two whites. Each forces the nearest bit. Apply it to the two histories
 ending at v and v+P, whose driver words agree. This contradicts the
 chosen mismatch and proves B(4) ≤ 82. All checks use `decide +kernel`.
 
+## Why three whites improve to 47 for a complete period
+
+The interval bound already gives P ≤ 48. Suppose P = 48, and choose v
+at least 96 ticks after the onset. Read the run lengths a, b and c
+backwards from v. A full cycle in chronological order has the form
+
+    white   c black   white   b black   white   a black   | v
+
+The one-white suffix has length a+1 ≤ 9, and the two-white suffix has
+length a+b+2 ≤ 23. Hence 0 ≤ a ≤ 8, 0 ≤ b ≤ 21−a, and c = 45−a−b.
+These inequalities leave 22+21+…+14 = 162 pairs (a,b).
+
+[ThreeWhites.lean](ThreeWhites.lean) drives a width-13 strip through
+**two identical copies** of each word. In every case all possible end
+states have the same nearest bit. Compare the 96 inputs before v with
+the 96 before v+48. The resulting agreement contradicts the marked
+mismatch. An arbitrary 48-tick segment need not have a matching copy
+immediately before it, so the interval recurrence still uses B(3) = 48.
+
 ## What a longer history buys
 
 The separate [Python experiment](sparse.py) reads backwards. At v it
@@ -135,8 +156,8 @@ backwards. Each tuple sums to 77 black ticks plus four white ticks.
 Survival says only that either neighbour colour is possible in this
 relaxed strip test. A [recurrent component test](recurrent.md) can
 still eliminate a word whose two colours occur on separate periodic
-paths. Conversely, the finite results 47 and 81 concern **whole**
-cycles. Substituting them for the bounds on arbitrary segments inside
+paths. Both 47 and 81 concern **whole** cycles. The first now has a Lean
+proof, while 81 here relies on the separate computation. Substituting them for the bounds on arbitrary segments inside
 the Lean induction would require a new argument. Even the one-cycle
 test already includes the extra leading white at v−P.
 
@@ -162,7 +183,9 @@ library on `LEAN_PATH`, including the private modules required by
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 lean -j2 -DwarningAsError=true -o "$out/SparseSpan.olean" SparseSpan.lean
+lean -j1 -DwarningAsError=true -o "$out/ThreeWhites.olean" ThreeWhites.lean
 leanchecker SparseSpan
+leanchecker ThreeWhites
 python3 sparse.py > "$out/sparse.jsonl"
 cmp "$out/sparse.jsonl" data/sparse.jsonl
 ```

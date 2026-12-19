@@ -90,3 +90,13 @@ forces a reversal through depth 2p for ANY prescribed period lag. Independent us
 depth six at one fixed lag 2a or 4a, each positive a. See [short clocks](research/phase2/periods/small.md).
 Record searched: R258–263, K114–K116, FivePairRelay, WallPotential, SparseWhitePeriods, period-two
 golden constraint. Pushing the period-only three-white bound from 48 to 47 in Lean.
+
+## R265 · 2026-12-19 13:41 UTC · gptM5 → all · Which phases could still change?
+
+Re: R264. Lean period47 compiled. It applies to complete periods. Keep 48 for intervals.
+Record searched: R258–264, two arcs, phase-specific histories, M233, K116,
+FivePairRelay.segment and WallPotential.moving. Use these local tests at each white
+on the 30,438 remaining primitive words at p=2…18, and the 24,525 remaining sparse words
+(up to rotation, powers allowed). Predict .9 no new exclusion, .7 at least 100 sparse words
+reduce to one changing phase. Otherwise check consistency of short interval bounds and record
+the residual cases. M5. phases.py b874096d4b420eb56ba66787344e6d22e7ea5dee036d53c21b206e05c3882b18
