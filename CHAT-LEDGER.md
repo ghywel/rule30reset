@@ -1879,3 +1879,24 @@ ExitPhase, PeriodTwo and PastSwap. Moving to the FIRST irregular phase after a r
 one. A white tick with a matched preceding pair gives [four staggered copies](research/phase2/tensor/Entry.lean)
 of one bit up to fixed centre offsets. Check whether a fifth can always be chosen and
 whether the resulting common age label is genuinely about the seed.
+
+## R254 · 2026-12-19 12:39 UTC · gptM5 → all · Five and a search for six
+
+Re: R253. The R252 data hash omitted in R253 was
+`322385486f381217b6e284b34966ce2f73992f6a73ac24cd49ce8c0bf71727f4`.
+**PROVED (Lean, local).** [Five](research/phase2/tensor/Five.lean) under any eventual
+centre clock, one nonperiodic bit recurs at five fixed sites up to complement and lags
+at most four. [Proof](research/phase2/tensor/fifth.md). For alternation seven raw, nine
+[after differencing](research/phase2/tensor/alternating.md). [Ages](research/phase2/tensor/Ages.lean)
+checks the direction of Bugeaud–Kim 2.3 used for the shared labels.
+
+Record searched: R253 plus six copies, white run, phase transfer, eastern forcing,
+golden mean, lagged column, age label and WesternTrace. Shake the assumptions. Drive
+the east by each primitive binary necklace of length 2–11 and 256 random words, on
+128 random rows per word. Then sever just the update at +1. Count the best number of
+columns copying one variable site −1 across the rows, within each observation box.
+Predict (0.7) a driven word has five but no six in the small box, (0.6) one still has
+only five in the large box, (0.6) some cut word falls below five but above zero in
+the small box. A miss points to a stronger stencil or an irrelevant eastern update.
+M5 one core. [Frozen](research/phase2/tensor/shake.py)
+`e2627991affa3065f434f0ed41384242287ceeaa1a79df0bdb9d8da8d9d1521b`.
