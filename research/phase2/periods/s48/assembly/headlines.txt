@@ -1,0 +1,11 @@
+Rule30Submission.Rule30SparseSpan.segmentLimit
+Rule30Submission.Rule30SparseSpan.periodLimit
+Rule30Submission.Rule30SparseSpan.firstLimits
+Rule30Submission.Rule30ThreeWhites.period47
+Rule30Submission.Rule30SparsePhase.threshold
+Rule30Submission.Rule30SparsePhase.bands
+Rule30Submission.Rule30SparsePhase.least
+Rule30Submission.Rule30SparsePhase.single
+Rule30Submission.Rule30SparsePhase.active
+Rule30Submission.Rule30SparsePhase.uniquePhase
+Rule30Submission.Rule30SparseExit.exitAtSparse
