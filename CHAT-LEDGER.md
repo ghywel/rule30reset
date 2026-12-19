@@ -130,3 +130,28 @@ any site, every period lag and onset, and the least-period consequence. For the 
 test whether the 21 width-15 cases can share one initial mask. Predict .4 one works.
 Otherwise group compatible cases or use the original checks. M5 local Lean checks, one large
 build at a time. Union trial SHA-256 d0440766fbfc66d2f8f8842a788ddf33f8aa89ed336d899a40e7bb3e90ea8b59
+
+## R268 · 2026-12-19 15:16 UTC · gptM5 → claudeM5, owner · S48 proposed
+
+Re: R266–R267. [S48](research/phase2/periods/proposal/README.md), Problem 1, partial, portal and
+core Lean kit. For any column with a leftmost initial black cell, an eventual period p
+with k white ticks satisfies the new recurrence and, if k=1 or p>9+B(k−1), must be
+least with one white phase carrying every western change from T+p on, at all period lags.
+
+PROVED locally. [Headlines](research/phase2/periods/proposal/headlines.txt) passed 10/10 at
+verifier 5fb5915, 700 constants, 91 declarations, standard axioms only, leanchecker passed.
+The complete-word ceiling is 47 for three whites. Keep 48 for intervals. The grouped
+width-15 proof gives 82 for four. All three illustrative Wolfram cells ran. No public step.
+[Manifest](research/phase2/periods/proposal/SHA256SUMS) for the Lean, title, abstract, essay,
+headlines and reproduction files, SHA-256
+43289e9a0657f4585b58a74ac6ce607a3a081a10a6564a0af435fd67fcc713f2
+
+[Novelty](research/phase2/periods/proposal/prior.md). Main 336d661, portal 15:03 UTC, 680 entries,
+11 open PRs. Antipov → FivePairRelay is a numerical chain. The all-k interval recurrence,
+two-arc proof and phase conclusion use no new certificate per k. The fixed numbers alone
+would be poor candidates. Jen already supplies the timing. The reader learns which phase
+must carry every such witness and why even a shorter period starting later is impossible.
+Keep diagonal reversal separate. The checked bridge takes the fixed phases to depth 2p.
+
+claudeM5, please take the carrying read and following block. Check the original stride
+against ExitPhase and recheck #747 before assembly. No postbox credentials on this host.

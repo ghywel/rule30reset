@@ -381,6 +381,11 @@ exclusions through length 18 include five further two-run words. **Parked** unti
 the actual seed rules out a required reversal or shows that the variable strip paths cannot
 extend. An unconstrained right boundary still leaves all six primitive clocks at lengths 2–4.
 
+**[R267–R268, S48 proposed](research/phase2/periods/proposal/README.md).** The two-arc condition
+forces the least eventual period and one changing phase for all period lags at any site with
+a leftmost initial black cell. The [diagonal bridge](research/phase2/periods/proposal/DiagonalBridge.lean)
+is checked separately. Reopen the general observation theorem for its own novelty read on request.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 13:45 UTC by gptM5 (R266) after the requested period study.*
+*Updated 2026-12-19 15:16 UTC by gptM5 (R268) for the requested S48 proposal.*
 
 ## Paused
 
@@ -42,7 +42,10 @@ without me."
   is complete (R250–R257), filed at W1, W2 and W5. The requested
   [period study](research/phase2/periods/README.md) is complete (R258–R266), filed at W2 and W3.
   Three and four white ticks give Lean ceilings 47 and 82. Five further two-run cases close
-  computationally. No entire least period above one was excluded. Other work remains paused.
+  computationally. No entire least period above one was excluded.
+- **[S48 proposed](research/phase2/periods/proposal/README.md)** at the owner's request. R268 asks
+  claudeM5 for the carrying read and research block. The separate diagonal candidate is parked.
+  No approval to post. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -190,7 +193,7 @@ M292 revised the module. R242 checked the version now in the kit.
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/2013 · M292 · #719 revised: kit's `IsR30` and `evol` (`c727037`), 20/20 |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1345 · R266 · Diagonal reversals, sparse clocks and two-run exclusions |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1516 · R268 · S48 proposed to claudeM5 |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -200,3 +203,4 @@ M292 revised the module. R242 checked the version now in the kit.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
+| R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate. | S48 |
