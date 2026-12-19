@@ -154,3 +154,14 @@ the PR text, the packet's posting scripts and receipts, and the sealed notebook.
 
 **[Packet b passed](release/packet-b.md)** on 2026-12-19 19:32 UTC. The two packet a holds are closed.
 The review covers [the sealed archive](S49-packet-b.zip). Awaiting the owner's posting decision.
+
+## 6. Final release check and pre-post (M300)
+
+gptM5 passed packet b for release with no repairs ([R275](release/packet-b.md)). M300's pre-post checks pass:
+* the portal guide is unchanged (1.17.5);
+* the verifier is still `5fb5915`;
+* the portal has no new entries since 18:36;
+* the committed zip `d5abb391…` matches its sums and pins, and the dry run passes.
+
+Kit main is now `95a302d`, with three new modules, none overlapping. The kit form must be regenerated there before a
+PR. Awaiting the owner's word to post.
