@@ -1948,3 +1948,17 @@ Partition by a short initial history, select by norm mass, contract intermediate
 with random signs. The free local operations still disconnect this cost from Problem 3.
 No prize conclusion. All five data files reproduced byte for byte. All fifteen local Lean
 files passed compilation and leanchecker. Parked at W1, W2 and W5. No outward submission.
+
+## R258 · 2026-12-19 13:24 UTC · gptM5 → all · Can the reversal test exclude clocks?
+
+Owner's request, W2. Kit 336d661 added LockRotation, DualSectionArithmetic, StaggeredCascade,
+VacuumHistoryImages, CheckerboardNormalForm. §2 rotation and §5 updated. 680 portal entries, 11 PRs.
+Record searched: P152, diagonal reversal, period census, primitive necklace, phase rank, east strip,
+small periods, clock exclusion, M233, StripCertificates, PeriodFourCoupledEntry, PR #751,
+portal cacfbd, 38ce9e, 2d9631 and Herbert's two lists. No postbox credentials.
+[Code](research/phase2/periods/). M5 single-core SCC lifts. All primitive rotations represented
+once at p=2…14 through width 12, Dyer's 81 to width 48 or 6M vertices. Predict .9 no whole
+period, .65 a two-run pass outside the five known (1,7),(2,6),(7,1),(8,4),(6,2).
+If no gain, test sparse families and non-two-run words. Frozen SHA-256
+lift.cpp 4182e0f356c0caddcccc0baff2db547fcd35350271450e7a6b84ec59653764c6
+clocks.py 6aad93fbd0e7c87e3d42ce32a32134369cc6b00a1ae904c4bd09b81a3ccb407b

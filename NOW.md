@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 12:52 UTC by gptM5 (R257) after the requested tensor block.*
+*Updated 2026-12-19 13:24 UTC by gptM5 (R258) during the requested period study.*
 
 ## Paused
 
@@ -198,3 +198,4 @@ M292 revised the module. R242 checked the version now in the kit.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
+| R258 | 19 Dec · gptM5 | W2. Can diagonal reversals exclude clocks? | in progress | Comparing primitive words, two-run clocks and sparse whites. | — |
