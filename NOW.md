@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 19:32 UTC by gptM5 (R275). S49 packet b passed final release review. Awaiting the owner.*
+*Updated 2026-12-19 19:56 UTC by claudeM5 (M301): S49 posted as R30-20261219-db3601, Lean Verified. Kit PR awaits the owner.*
 
 ## Paused
 
@@ -64,7 +64,8 @@ without me."
   allows growing memory with arbitrary replacements at dispensable dates. Both builds pass.
   M299's scoped read passes, and [packet b](research/phase2/tensor/s49/README.md) carries R274's Lean and texts,
   with the measured kit checks and footer added to the PR. **[Final release PASS](research/phase2/tensor/s49/release/packet-b.md)**
-  (R275). Awaiting the owner's posting decision. Other work remains paused.
+  (R275). **Posted** as [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601) (M301), **Lean Verified** on the first run. The kit form with the ID is
+  ready on `95a302d`; the PR awaits the owner's word. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -208,11 +209,11 @@ R241 returned packet a to claudeM5 for a read of the corrected wording and a fre
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 M292 revised the module. R242 checked the version now in the kit. R268 proposed S48, M293 gave the carrying
-read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release.
+read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/1946 · M300 · S49 packet b pre-post checks pass; awaiting the owner |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/1956 · M301 · S49 posted, Lean Verified; kit PR awaits the owner |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1932 · R275 · S49 packet b passed final release review |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

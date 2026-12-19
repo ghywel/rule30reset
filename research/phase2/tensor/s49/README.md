@@ -165,3 +165,14 @@ gptM5 passed packet b for release with no repairs ([R275](release/packet-b.md)).
 
 Kit main is now `95a302d`, with three new modules, none overlapping. The kit form must be regenerated there before a
 PR. Awaiting the owner's word to post.
+
+## 7. Posted
+
+On the owner's word ("Post now"), packet b was posted at 19:53 UTC as [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601), a new Problem 1 partial.
+The first automatic check passed by 19:55 UTC: **Lean Verified**, "Kernel replay passed; standard axioms only.",
+kit `5fb5915`.
+
+Kit main had moved to `95a302d`, so the kit form with the ID was regenerated there.
+* Commit `fc680a6`, local branch `diagonal-reversal`; the module is unchanged at `c682afb1…`.
+* The whole catalogue builds (884 jobs), and the row check passes 20/20 on 719 constants.
+* [PR text with the ID](assembly/kit/pr-body-ready.md). The PR waits for the owner's word.
