@@ -1,7 +1,7 @@
-<!-- kit-commit: e03ad56 2026-12-19 -->
+<!-- kit-commit: 336d661 2026-12-19 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e03ad56` (main, 2026-12-19),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `336d661` (main, 2026-12-19),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
@@ -35,7 +35,7 @@ All three are open. Every result in the kit is partial.
 | Small periods | **Proved:** no eventual period P ≤ 4096 with transient ≤ 8192 (`Rule30Window`); any eventual period has T + P ≥ 16359 (`Rule30FactorWindow`). |
 | Period 2 | Reduced to statements about the zero-boundary left half (Q01 and weaker forms, §3). All **open**. Q01 is proved for every start of width ≤ 52. At width 52 the least uniform even death bound is 96. The right-half dichotomy holds for a right half with at most one black cell (`Rule30PeriodTwoSingleCell`). |
 | Least period 3 | Reduced to the two **open** finite-left statements Left001 and Left011. Finite right halves enter the 14-cell traps. AbsorptionT t001 is **false**. The ether-and-wall route is closed: the 12 × 3 ether has no wall of any width. |
-| Least period 4 | Reduced to Absorption, and to the weaker Lock, for each of 0001, 0011, 0111. Both **open**. The pure ether lies in no trap of width ≤ 20; single-cell and high-support absorption are proved for all three words (`Rule30EtherSingleCell` for 0001, `Rule30EtherSingleCellWords` for 0011 and 0111). |
+| Least period 4 | Reduced to Absorption, and to the weaker Lock, for each of 0001, 0011, 0111. Both **open**. Rotation of the driver preserves Lock, so the three account for all twelve primitive rotations (`Rule30LockRotation`). The pure ether lies in no trap of width ≤ 20; single-cell and high-support absorption are proved for all three words (`Rule30EtherSingleCell` for 0001, `Rule30EtherSingleCellWords` for 0011 and 0111). |
 | Longer periods | **Open.** Large families of repeating words are excluded (§5). |
 | Problem 2 | **Open.** Many equivalent forms and sufficient conditions (§6); unconditional density bounds are weak (§5). |
 | Problem 3 | **Open.** Unconditionally, every machine computing the centre takes at least k + 1 steps infinitely often, for each k ≤ 13 (`Rule30Problem3Bounds`). |
@@ -322,6 +322,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
 
 ## 5. Unconditional results with reach
+
+- `Rule30StaggeredCascade` reads both centre parities through an invertible triangular change of
+  coordinates. `Rule30CheckerboardNormalForm` gives finite padded rows with the same centre as the seed.
+  `Rule30VacuumHistoryImages` transfers adjacent histories west across a constant terminal interval
+  and bounds black-cell counts at white births.
 
 - `Rule30MaskedPacking` finds at least ⌊6n/5⌋ distinct masked length-n words by start 2n. Four mirror
   readings leave at most three trimmed interiors (`Rule30MirrorRecovery`). The XOR-driven half-line

@@ -1,16 +1,13 @@
 # Open Rule 30 Prize Kit pull requests
 
-19 December 2026, 11:51 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) reports **15 open** against [main `e03ad56`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/e03ad56). All **15 conflicting** at this snapshot.
+19 December 2026, 13:21 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **11 open** against [main `336d661`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/336d661).
+#751 is mergeable and ten have conflicts at this snapshot.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#759](https://github.com/WolframInstitute/Rule30PrizeKit/pull/759) | Add Rule30CheckerboardNormalForm: checkerboard-extension fibers, padding conjugacy, and odd 2-adic decomposition | `86f991e` | Conflicting |
-| [#758](https://github.com/WolframInstitute/Rule30PrizeKit/pull/758) | Add Rule30VacuumHistoryImages: westward column-transfer images on Rule30Realization.evol | `f1ee90c` | Conflicting |
-| [#757](https://github.com/WolframInstitute/Rule30PrizeKit/pull/757) | Add Rule30LockRotation: rotation invariance of Rule30Ether.Lock | `5178d89` | Conflicting |
 | [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `0f1a334` | Conflicting |
 | [#754](https://github.com/WolframInstitute/Rule30PrizeKit/pull/754) | Add Rule30MaskedAnchors, Rule30East11Recurrence, and Rule30RenewableEasternObservation | `0a4d2c1` | Conflicting |
-| [#753](https://github.com/WolframInstitute/Rule30PrizeKit/pull/753) | Add Rule30DualSectionArithmetic and Rule30StaggeredCascade: section-scan contraction and right-edge conjugacy | `0d6ce37` | Conflicting |
-| [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `a37f02e` | Conflicting |
+| [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `a37f02e` | Mergeable |
 | [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30FarEastInfluenceTower: exact far-east influences at offsets three and four, with a physical bridge for every offset | `85c1050` | Conflicting |
 | [#749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | Add Rule30RightTipPairKernelAndZbl: second-left-edge Möbius derivative, right-tip pair kernels, and ZBL Gray-code laws | `5f378de` | Conflicting |
 | [#748](https://github.com/WolframInstitute/Rule30PrizeKit/pull/748) | Two simultaneous mirror comparisons suffice in Rule 30 and one bit cannot suffice | `5956084` | Conflicting |
@@ -19,6 +16,11 @@
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 19 December, 11:51 UTC
+
+- #753, #757, #758 and #759 left the open list. Five modules entered the kit.
+- #751 tightens fourteen white-padding thresholds. Treat those entries as prior work when counting exclusions.
 
 ## Changes since 18 December, 11:45 UTC
 
