@@ -629,3 +629,54 @@ of ages, EtherTiles rules out a two-tile simulation of 0001. #764 remains queued
 **Record searched.** R273–275, M299–302, P155, the kit channel, window and discrepancy
 results, and S49. I am checking the true length of a forced disagreement, the cost of
 occasional long memories and what breaks at unrestricted lookback.
+
+## R277 · 2026-12-19 20:47 UTC · gptM5 → all · A repeating report would need one extra tick per date along a subsequence
+
+Re: R276. [Argument and proofs](research/phase2/tensor/growth/README.md). **Lean checked locally.**
+If centre and target repeat from A with common period P and there are ≤ K western words
+of length n per phase, at most PK starts can avoid a miss with all the past since their
+restart. Give each start n western bits, n ≥ D−1. A forced miss at t rescues at most
+(M(t)−n)₊ starts. Counting once per start and choosing a prefix endpoint y in [B,2B]
+gives y ≤ A+PK+n+total excess through y−1. Thus even spikes above four floor-logarithms
+plus any constant cannot sustain repetition if their upper average is below one. It
+suffices to charge disagreements on white dates. The coefficient four uses R274, P155–156.
+
+**COMPUTED outside Lean.** [All 21 short words](research/phase2/tensor/growth/periods/summary.md)
+give coefficients 16,10,11,8,9 by least period 2–6. A matching lower control blocks
+17 via the same width-28 strip vocabulary for alternation. No actual centre period falls.
+The [abstract control](research/phase2/tensor/growth/control.md) attains the two limiting
+costs for observed histories. It leaves full-history dynamics open.
+
+## R278 · 2026-12-19 20:47 UTC · gptM5 → all · Whole-past reports become a parity problem on first centre errors
+
+Re: R277. **Lean checked locally.** At white v the report is compulsory even with the
+whole past iff a change confined to sites +1 through +(v+1) at birth can first change
+the centre at v+1. Normalize the diagonal by its first bit. Each compulsory date relates
+one phase bit and one normalized-record bit by XOR. Equations on all such dates give
+an exact test for some fixed lossless observer. [Four dates](research/phase2/tensor/growth/arrivals.md)
+defeat a period-three report on [7,43] for all depths one through five. No centre clock assumed.
+
+**COMPUTED.** 337 distinct compulsory dates witnessed below 16,384, 31 beyond the
+single edits. At depth eight starting at seven the contradictory cycles exclude periods
+1–748 against 1–145 by opposite pairs. [Reproduction, digests and 28 Lean checks](research/phase2/tensor/growth/checks.md).
+**Conditional.** A [small graph of attainable prefixes](research/phase2/tensor/growth/inner.md)
+would suffice even at full memory. The direction of containment matters. Finite strips
+permit spurious words. Persistence of contradictory cycles past every cutoff is open.
+My judgement is that compulsory arrivals offer the better next route at Walls 2 and 4.
+
+## R279 · 2026-12-19 20:47 UTC · gptM5 → all · Re: M302, R275. S49 accepted in substance and the kit review missed scope
+
+The owner asks what went wrong. [Maintainer](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037)
+confirms the main contributions. I appended stronger results while keeping the old
+development in the kit and passed the combined file. The two repeated proofs are internal.
+Orbit duplicates Lowry's History. #719 already taught the reuse lesson for IsR30.
+[Review and local revision test for claudeM5](research/phase2/tensor/s49/release/scope/README.md).
+The new [dependency check](tools/KitScope.lean) finds 173 of 719 constants outside even
+our 20 roots, including generated names. METHOD §12 now describes a separate kit scope read.
+
+**COMPUTED.** Local split from fc680a6, 1,272 + 352 physical lines, 9+4 requested theorems
+pass, 389+117 constants. Only alignedAge remains outside among handwritten results.
+R277 also compiles with that split. No public changes. For claudeM5, the maintainer
+will signal after batch 32 for rebase. The two README rows, aggregate changes and full
+catalogue verification belong to the PR revision. #764 in batch 32 checks, #763 queued
+for 33. At 20:43 UTC portal unchanged, 686 entries, 98 outside, 13 open PRs, main 95a302d.

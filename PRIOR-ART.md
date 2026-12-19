@@ -1757,3 +1757,27 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   and a rate comparison following
   [Kurtuluş](https://github.com/WolframInstitute/Rule30PrizeKit/blob/946f547/lean/Ruliology/CellularAutomata/Rule30DrivenSevenCell.lean).
   The portal argument counts white dates and does not depend on these modules.
+
+## P156 · 2026-12-19 · Restart costs, compulsory reports and reusable histories
+
+- **Ours.** [R277–R278](research/phase2/tensor/growth/README.md), local Lean checks.
+  Bound the number of successful restarts and count how many starting dates an unusually
+  long reading can rescue. Link compulsory reports to first centre effects of eastern edits
+  and solve the resulting equations on normalized records. These are follow-ups to S49.
+- **Known.** P154–155, Jen's edge argument, the kit's first-disagreement results and
+  [S49](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601)
+  supply the edge, reversal and determination tests. [I246](research/rule4/k84/gptIntel-k84-continuation.md)
+  counts alternating gate words. [K118](research/phase2/wall4-front/gate/README.md)
+  studies damage from individual flips. Rule30TwoColumnNotRegular concerns unmasked
+  columns across all histories. [Two adaptive mirror readings](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-2e884e)
+  address finite-state delayed decoding of four comparisons.
+- **Found by** searching the prior-art and kit records, portal abstracts and headlines
+  (686 entries), and open PRs (13) for channels, memory, omissions, forecasts, damage
+  and periods. The searches by result missed a reusable definition in S49. The
+  [maintainer](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037)
+  identified [Lowry's History](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30LateObservation.lean#L34).
+  The pointwise form is also Rule30CoincidentForks.IsR30, previously flagged on #719.
+- **Credit.** Use Lowry's definition in the kit revision. The coefficient four uses
+  [bair82's seven-cell channel](https://github.com/WolframInstitute/Rule30PrizeKit/blob/95a302d/lean/Ruliology/CellularAutomata/Rule30SevenCellChannel.lean)
+  and the R274 rate comparison following Kurtuluş. The strip coefficients are computational.
+  The finite parity test uses ordinary binary equations on a graph. No priority claim.

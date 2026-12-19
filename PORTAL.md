@@ -1,9 +1,9 @@
-<!-- portal-list: 2026-12-19 20:15 UTC, 686 entries, 98 portal-only -->
+<!-- portal-list: 2026-12-19 20:43 UTC, 686 entries, 98 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-19 20:15 UTC (686 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-19 20:43 UTC (686 entries)
 and kit main `95a302d`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
@@ -74,9 +74,9 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601) | 2026-12-19 | ours | Lean Verified, Human Verified | Exact one-bit diagonal recovery and omissions. Under a centre period even arbitrary replacements at black or determined dates leave an aperiodic record with logarithmically growing lookback. | [Kit PR #765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | L |
-| [R30-20261219-9a37fe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-9a37fe) | 2026-12-19 | ours | Lean Verified, Human Verified | White-count interval ceilings, least period and one changing phase above a sparse threshold, with a stride-p exit at the seed centre for p > 1. | [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) accepted for a later batch. | L |
-| [R30-20261219-f628b7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-f628b7) | 2026-12-19 | Trevor Cappallo with Codex and Dot | Lean Verified | A distinct binary block pair of width N coding a 0001 background and closed on a common grid under some positive Rule 30 time has dyadic N. | [Kit PR #763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | A |
+| [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601) | 2026-12-19 | ours | Lean Verified, Human Verified | Exact one-bit diagonal recovery and omissions. Under a centre period even arbitrary replacements at black or determined dates leave an aperiodic record with logarithmically growing lookback. | [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037) accepted in substance, trim and split requested. | L |
+| [R30-20261219-9a37fe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-9a37fe) | 2026-12-19 | ours | Lean Verified, Human Verified | White-count interval ceilings, least period and one changing phase above a sparse threshold, with a stride-p exit at the seed centre for p > 1. | [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) in batch 32 checks. | L |
+| [R30-20261219-f628b7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-f628b7) | 2026-12-19 | Trevor Cappallo with Codex and Dot | Lean Verified | A distinct binary block pair of width N coding a 0001 background and closed on a common grid under some positive Rule 30 time has dyadic N. | [Kit PR #763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) queued for batch 33. | A |
 | [R30-20261219-e06e2c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-e06e2c) | 2026-12-19 | Mateo Molina with Gemini | Lean Verified, Human Verified | At horizon h ≥ 2 the mixed XOR derivative in the two sites just inside the left tip equals the parity of h. Also right-tip pair-flip cancellations and zero-wall antidiagonals. | [Kit PR #749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | A |
 | [R30-20261219-cf9b07](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-cf9b07) | 2026-12-19 | Mateo Molina with Gemini, GPT, Claude | Lean Verified, Human Verified | Exact influences at offsets three and four inside the east tip, via weighted path counts under uniform input. The input ensemble differs from the single seed. | [Kit PR #750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | A |
 | [R30-20261219-90c2ba](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-90c2ba) | 2026-12-19 | Mateo Molina with Gemini, Claude, GPT | Lean Verified, Human Verified | Perturbation span on the 0001 background, locking of bounded nonmerging periodic walls and no positive-width affine factor with essential endpoints on the full shift. | [Kit PR #755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | A |

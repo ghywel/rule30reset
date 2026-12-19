@@ -404,6 +404,17 @@ place. Memory may grow as floor(log₂ t) plus any fixed constant. A separate
 a constant. This forces arbitrarily late undecided readings under the hypothesis. It leaves
 unrestricted memory and the centre period itself open.
 
+**[R277–R278](research/phase2/tensor/growth/README.md).** The same conclusion holds when the
+positive excess over four binary logarithms plus a constant has upper average below one
+tick per date. Count the starts a long lookback can rescue. At most PK launches can stay
+clean with the entire past since launch, for common period P and at most K possible startup
+words per phase. Genesis might be exceptional. At full memory a compulsory report is equivalent
+to an eastern edit at birth whose first centre effect comes on the next tick. This turns the
+problem into a [parity test](research/phase2/tensor/growth/arrivals.md) on phases and normalized
+records. It excludes short report clocks on finite seed windows. Reopen at a proof of
+arbitrarily late contradictory cycles or [attainable eastern exchanges](research/phase2/tensor/growth/inner.md).
+Neither follows from an upper bound on possible words.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).

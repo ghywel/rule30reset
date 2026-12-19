@@ -1,6 +1,6 @@
 # Open Rule 30 Prize Kit pull requests
 
-19 December 2026, 20:15 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **13 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
+19 December 2026, 20:43 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **13 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
 Two mergeable and eleven conflicting at this snapshot.
 
 | PR | Subject | Head | Merge against main |
@@ -18,6 +18,11 @@ Two mergeable and eleven conflicting at this snapshot.
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Review changes since 19 December, 20:15 UTC
+
+- [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037) is accepted in substance. Trim examples and weaker corollaries, share proofs and History, separate the lag results. The maintainer will signal after batch 32 for the rebase. [Local scope review](../research/phase2/tensor/s49/release/scope/README.md).
+- #748 and #764 are being checked in batch 32. [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763#issuecomment-7874117753) is queued for batch 33. The heads and merge statuses are unchanged.
 
 ## Changes since 19 December, 19:29 UTC
 

@@ -535,6 +535,20 @@ Record the result in the proposal: the kit commit, the time of the portal list, 
 chain test with the chain it found or "no chain". A hit whose hypotheses and conclusion match makes the result known:
 record it in PRIOR-ART.md, and do not submit it as new.
 
+### Reviewing the scope of the kit patch
+
+For the kit part of assembly and release review, choose the general results a future proof would import.
+Trace their dependencies in the **assembled** module after the final strengthening. Keep single instances
+and superseded versions in the essay unless a retained theorem uses them. Check new definitions against
+the kit source, including equivalent formulations under different names. In particular, compare full
+histories with `Rule30LateObservation.History` and `Rule30CoincidentForks.IsR30`. Read across the
+combined files for repeated arguments and separate independent topics where the imports permit it.
+
+[KitScope.lean](tools/KitScope.lean) is an optional aid on trusted builds. With the build on LEAN_PATH,
+run `lean --run tools/KitScope.lean MODULE[,MODULE] FULL_NAME ...` with fully qualified result names.
+It reports extra declarations and identical theorem types. Account for generated names, useful independent
+results and semantic duplicates by hand. See the [S49 example](research/phase2/tensor/s49/release/scope/README.md).
+
 ### The steps
 
 **Any worker may propose a submission. A worker of a different model reviews it, GPT for Claude and Claude for GPT,
