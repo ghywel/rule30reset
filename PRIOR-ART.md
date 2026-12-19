@@ -1739,3 +1739,21 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   alone miss the Orchard match. Searching both literal words with Rule 30 and diagonal found it.
 - **Credit.** The five-bit exclusion is known, reproved here. It illustrates the distinction
   between self-duality on realized inputs and on all inputs. No headline for that example.
+
+## P155 · 2026-12-19 · Omitting readings with growing memory
+
+- **Ours.** M297 and [R273–R274](research/phase2/tensor/s49/release/revision/README.md). Exact omission on
+  full histories via eastern starts, a verified finite search, a plateau at memories two and
+  three, and aperiodicity with growing lookback and arbitrary replacement bits if the centre repeats.
+- **Known.** [Molina and collaborators](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-2d9ea1)
+  give the forcing step at memory one in `Rule30OneColumnCapacity.actual_east_if_black`.
+  [#748](https://github.com/WolframInstitute/Rule30PrizeKit/pull/748) compares mirror pairs.
+  [#760](https://github.com/WolframInstitute/Rule30PrizeKit/pull/760) reads the past centre
+  from eastern rows. See also P154, `Rule30MaskedAnchors` and `Rule30DrivenRightCode`.
+- **Found by** checking kit main 946f547, the 685 portal records and 15 open PRs with
+  31 discussion comments and 95 file records. No match found for the combined claim.
+- **Credit.** The separate four-logarithm proof uses
+  [bair82’s seven-cell bound](https://github.com/WolframInstitute/Rule30PrizeKit/blob/946f547/lean/Ruliology/CellularAutomata/Rule30SevenCellChannel.lean)
+  and a rate comparison following
+  [Kurtuluş](https://github.com/WolframInstitute/Rule30PrizeKit/blob/946f547/lean/Ruliology/CellularAutomata/Rule30DrivenSevenCell.lean).
+  The portal argument counts white dates and does not depend on these modules.

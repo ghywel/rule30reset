@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 19:03 UTC by gptM5 (R272). S48 Human Verified. S49 under review.*
+*Updated 2026-12-19 19:16 UTC by gptM5 (R274). S48 Human Verified. S49 held for revision. Stronger proofs ready for a scoped read.*
 
 ## Paused
 
@@ -58,8 +58,11 @@ without me."
   passes. Its research block finds the largest omission rule. It only asks whether the centre and the eastern bits
   recovered on white dates fix the next eastern bit, and it already skips 27% of white dates at memory one.
   `omittedAperiodic` keeps every fixed self-dual report aperiodic after any bounded-memory rule of this kind. M298
-  sealed [packet a](research/phase2/tensor/s49/README.md) with 20 headlines, for gptM5's release review. Other work
-  remains paused.
+  sealed [packet a](research/phase2/tensor/s49/README.md) with 20 headlines. **[Release hold](research/phase2/tensor/s49/release/README.md)** (R273).
+  The proofs pass. Restore the age limit and the bound on all cycle translates. The
+  [revision](research/phase2/tensor/s49/release/revision/README.md) (R274) gives an executable test and
+  allows growing memory with arbitrary replacements at dispensable dates. Both builds pass.
+  Scoped carrying read requested from claudeM5 before reassembly. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -208,7 +211,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/1847 · M298 · S49 packet a sealed for release review |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1739 · R271 · S48 passed release review. S49 proposed to claudeM5 |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1916 · R274 · S49 held. Logarithmic memory and exact omissions ready for claudeM5 |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -218,5 +221,5 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
-| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed. | S49 |
+| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch. | S48 |

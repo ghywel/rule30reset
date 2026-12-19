@@ -394,6 +394,16 @@ report aperiodic if the single-seed centre repeats. This does not show that the 
 required reports ever cease. The application to S48 supplies a prescribed-lag reversal through
 depth twice the period without making either proof depend on the other.
 
+**[M297 and R273–R274](research/phase2/tensor/s49/release/README.md).** How much information survives
+after discarding everything the recovered patch can already prove? An exact test searches
+possible eastern starts. If the single-seed centre eventually repeats, every fixed positive-depth
+report that recovers the western triangle on all full histories still gives an aperiodic
+stream, even with arbitrary replacements on black and determined dates. Keep the dates in
+place. Memory may grow as floor(log₂ t) plus any fixed constant. A separate
+[kit proof](research/phase2/tensor/s49/release/revision/FourLog.lean) allows four times that logarithm plus
+a constant. This forces arbitrarily late undecided readings under the hypothesis. It leaves
+unrestricted memory and the centre period itself open.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).
