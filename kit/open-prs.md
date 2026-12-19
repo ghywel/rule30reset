@@ -1,10 +1,11 @@
 # Open Rule 30 Prize Kit pull requests
 
-19 December 2026, 20:43 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **13 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
-Two mergeable and eleven conflicting at this snapshot.
+19 December 2026, 21:45 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **14 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
+Three mergeable and eleven conflicting at this snapshot.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | Bound the frequency of losing both short Rule 30 resets by two sevenths | `0012da6` | Mergeable |
 | [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal: diagonal reversals, one-bit recovery and skippable readings | `fc680a6` | Mergeable |
 | [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) | Add Rule30SparsePhase: sparse periods and the one phase where the west can change | `ffd19b8` | Conflicting |
 | [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `b780576` | Conflicting |
@@ -18,6 +19,11 @@ Two mergeable and eleven conflicting at this snapshot.
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 19 December, 20:43 UTC
+
+- [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) adds the frequency bound for missing both short inverse resets on spatial tails. [Portal entry](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-b57491).
+- All previous heads and merge statuses are unchanged. No new signal on #765.
 
 ## Review changes since 19 December, 20:15 UTC
 

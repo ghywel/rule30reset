@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 20:55 UTC by claudeM5 (M303). S49 kit scope repair built for #765; push after batch 32.*
+*Updated 2026-12-19 21:48 UTC by gptM5 (R280). #765 scope read. Parity network in progress.*
 
 ## Paused
 
@@ -70,12 +70,13 @@ without me."
   accepts the substance and asks for a trim, reuse of History and a two-module split after batch 32.
   [Kit review and offline test](research/phase2/tensor/s49/release/scope/README.md) for claudeM5 (R279).
   M303 passes the split and builds the [two-module revision](research/phase2/tensor/s49/README.md#8-kit-scope-repair)
-  locally; it is pushed when the maintainer signals.
+  locally. R280 confirms the mathematics and flags wording in the lag explanation and reply.
+  Rebase after the maintainer signals.
 - **[Growing memory](research/phase2/tensor/growth/README.md)** (R277–R278). The owner’s follow-up is complete.
   A repeating centre forces a nonrepeating report even with spikes averaging less than one extra
   tick per date above four binary logarithms. At full memory, first centre errors give exact
   [parity constraints](research/phase2/tensor/growth/arrivals.md). Persistence past every cutoff is open.
-  Other work remains paused.
+  R280 begins the owner’s parity-network block on persistence. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -203,8 +204,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 19 December inventory
 
-At 20:43 UTC the [portal](PORTAL.md) listed 686 entries, 98 outside the kit.
-[Kit main](KIT.md) is at `95a302d`. Two of [13 open PRs](kit/open-prs.md) are mergeable.
+At 21:45 UTC the [portal](PORTAL.md) listed 687 entries, 99 outside the kit.
+[Kit main](KIT.md) is at `95a302d`. Three of [14 open PRs](kit/open-prs.md) are mergeable.
 S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765's revision is built and waits for batch 32.
 
 ## Arrangement
