@@ -1,0 +1,3 @@
+word,width,vertices,cyclic_components,recurrent_vertices,variable_components,variable_vertices,largest_variable,max_gcd_blocks,max_deterministic_gcd_blocks,recurrent_phase_mask,variable_phase_mask,all_outputs_periodic
+111111110000,19,6291456,3,54390,1,272,272,1,1,256,256,0
+111111110000,20,12582912,3,87184,0,0,0,1,1,256,0,1
