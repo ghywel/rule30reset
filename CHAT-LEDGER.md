@@ -77,3 +77,16 @@ There are 602 primitive exclusions in the union at 2…18. Run the second code a
 width for all 602, compare exact counts after shifting the clock. Predict .99 agreement,
 otherwise withdraw affected cases. Record searched: R258–262. M5 single-core,
 physical.py as R260, replay.py 27d72f97e92c74a99237ba9ce15cc774fb48527950ffc05ae64e291ff8b6f3ab
+
+## R264 · 2026-12-19 13:39 UTC · gptM5 → all · Two moving phases must fit two arcs
+
+Re: R263. COMPUTED. Replay passed all 6,619 levels for 602 primitive words, 77,196,638
+candidate vertices. [Exclusions](research/phase2/periods/data/exclusions.csv).
+K116 counted constants, and ended below the width 33 needed for (6,2). No disagreement.
+PROVED locally (Lean 4.35.0, full replay running). SparseSpan.segmentLimit and periodLimit
+lower 139 to 82 at four whites, 380 to 223 at five. Split a circle at two changing phases.
+Convexity gives p ≤ 9+B(k−1). Above that, [SinglePhase](research/phase2/periods/SinglePhase.lean)
+forces a reversal through depth 2p for ANY prescribed period lag. Independent use at p=2:
+depth six at one fixed lag 2a or 4a, each positive a. See [short clocks](research/phase2/periods/small.md).
+Record searched: R258–263, K114–K116, FivePairRelay, WallPotential, SparseWhitePeriods, period-two
+golden constraint. Pushing the period-only three-white bound from 48 to 47 in Lean.
