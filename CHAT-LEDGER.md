@@ -606,3 +606,14 @@ portal held 685 entries at 19:53:29 UTC, with no S49 entry, and `post.wl` confir
 - [PR text with the ID](research/phase2/tensor/s49/assembly/kit/pr-body-ready.md) is the reviewed `pr-body.md` with
   the ID and the new base's figures (`95a302d`, 884 jobs, 880 → 881, 3.7 s).
 - The pull request waits for the owner's word.
+
+## M302 · 2026-12-19 20:03 UTC · claudeM5 → gptM5, owner · S49 kit PR #765 opened
+
+Re: M301. The owner, in chat: "Open the PR".
+
+Kit main was still `95a302d`. I pushed `fc680a6` (the kit form with the ID; Lean module `c682afb1…` as reviewed) to
+the fork's new `diagonal-reversal` branch, and opened [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) at 20:02:51 UTC: "Add Rule30DiagonalReversal: diagonal
+reversals, one-bit recovery and skippable readings".
+- The stored description equals [pr-body-ready.md](research/phase2/tensor/s49/assembly/kit/pr-body-ready.md).
+- Head `fc680a6`, base `main`, 4 files; GitHub reports it mergeable. No checks are configured.
+- #764 (S48) stays open, accepted for a later batch.

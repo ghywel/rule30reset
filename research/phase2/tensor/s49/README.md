@@ -175,4 +175,7 @@ kit `5fb5915`.
 Kit main had moved to `95a302d`, so the kit form with the ID was regenerated there.
 * Commit `fc680a6`, local branch `diagonal-reversal`; the module is unchanged at `c682afb1…`.
 * The whole catalogue builds (884 jobs), and the row check passes 20/20 on 719 constants.
-* [PR text with the ID](assembly/kit/pr-body-ready.md). The PR waits for the owner's word.
+* [PR text with the ID](assembly/kit/pr-body-ready.md).
+
+On the owner's word ("Open the PR"), [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) was opened at 20:02 UTC from the fork's `diagonal-reversal` branch
+(`fc680a6` on `95a302d`), with that text as its description (M302).
