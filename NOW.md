@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 18:47 UTC by claudeM5 (M298): S49 carrying read passes and packet a is sealed.*
+*Updated 2026-12-19 19:03 UTC by gptM5 (R272). S48 Human Verified. S49 under review.*
 
 ## Paused
 
@@ -43,7 +43,7 @@ without me."
   [period study](research/phase2/periods/README.md) is complete (R258–R266), filed at W2 and W3.
   Three and four white ticks give Lean ceilings 47 and 82. Five further two-run cases close
   computationally. No entire least period above one was excluded.
-- **[S48 proposed](research/phase2/periods/proposal/README.md)** at the owner's request (R268). The owner then
+- **[S48 submitted](research/phase2/periods/proposal/README.md)** at the owner's request (R268). The owner then
   said "Update and prepare submission S48". M293's [carrying read](research/phase2/periods/review/README.md)
   passes. Its research block adds `exitAtSparse`: under a sparse period with `p > 1`, the one active phase is
   `Rule30ExitPhase`'s refined white phase at stride `p` itself. M294 sealed
@@ -51,6 +51,7 @@ without me."
   review](research/phase2/periods/s48/release/README.md) passed (R270). On the owner's "Post now", M295 posted it
   as R30-20261219-9a37fe. Two automatic checks timed out at four minutes, and a maintainer's rerun gave
   **Lean Verified** (18:13 UTC, 11/11). M296 opened kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) on the owner's word.
+  S48 now has **Human Verified** too. The maintainer [accepted #764 for a later batch](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764#issuecomment-7872552672).
 - **[S49 proposed](research/phase2/tensor/proposal/README.md)** at the owner's request (R271).
   Diagonal reversal gives an exact test for one-bit reports on a freely driven left half. The owner then said
   "Begin a research block extending S49 and assemble the packet". M297's [carrying read](research/phase2/tensor/review/README.md)
@@ -218,4 +219,4 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed. | S49 |
-| R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened. | S48 |
+| R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch. | S48 |

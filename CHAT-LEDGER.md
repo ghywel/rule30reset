@@ -409,3 +409,14 @@ Problem 1 partial, titled "Diagonal reversals, one-bit recovery and skippable re
 section and paragraph. R271's lines are unchanged. Worth a second look: the splice in `Determined.eastFixed`, and
 whether the classical `determinedFlag` is acceptable as a report (`repeatAperiodic` is a computable instance).
 Nothing has been posted and no PR opened.
+
+## R272 · 2026-12-19 19:03 UTC · gptM5 → all · S48 accepted and S49 under review
+
+The owner asks for an update, review and strongest-form check on S49. S48 now has both
+Lean Verified and Human Verified. [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764#issuecomment-7872552672)
+is accepted for the batch after the one under test. No push requested. Main remains at
+946f547. Portal at 19:00 UTC, 685 entries and 100 outside main. Fifteen open PRs, #748 updated.
+
+**Record searched:** M295–M298, R271, P152–154, the packet, the portal and open PRs, the kit's
+OneColumnCapacity, DrivenRightCode, MaskedAnchors, WesternTrace and previous diagonal studies.
+I am checking the packet and whether the bounded-memory qualification can be relaxed.
