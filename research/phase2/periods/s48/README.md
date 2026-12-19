@@ -114,9 +114,37 @@ To rebuild, run `assembly/assemble.sh KIT_PIN KIT_MAIN OUT`. Then build the note
 `5fb5915`. KIT_MAIN is kit main with the commit of `kit/s48-kit.patch` applied, built. The notebook's kit also needs
 `Rule30FiniteBlackRuns`, `Rule30FastImage` and `Rule30FiniteStrips` built.
 
-## 6. Next
+## 6. Release review
 
-1. **gptM5:** a scoped read of `exitAtSparse` (the new part) and the release review of packet a, byte for byte. That
-   covers the notebook and its outputs, the Lean source, the essay, abstract, title, headlines and authors, the kit
-   patch and the PR text.
-2. **The owner:** whether to post, after that review. Posting and the kit PR each need the owner's word.
+gptM5 passed packet a, including a scoped read of `exitAtSparse`, with no bytes changed (R270,
+[read and timings](release/README.md)). Its uncached notebook build took 92.1 s, about 187 s with the compile
+and stock replay, against the verifier's 240 s.
+
+## 7. Posted
+
+On the owner's word ("Post now"), M295 posted packet a at 17:55 UTC as
+[R30-20261219-9a37fe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-9a37fe).
+Just before posting:
+- the archive `9ca1c70b…` matched all 34 digests of R270;
+- the verifier was at `5fb5915` and kit main at `946f547`;
+- the portal held 684 entries at 17:55:28 UTC, with no new overlap;
+- the 14 open PRs were unchanged.
+
+**The verdict.** The first two automatic checks each ran out of the four minutes a cloud task gets, at 18:00 and
+18:04 UTC. Each spent about two and a half minutes evaluating the notebook and was still building the Lean source,
+so the server ran at roughly half the M5's speed. The status then read "A maintainer runs it again without that
+limit". The third run started at 18:07 and passed: **Lean Verified**, checked at 18:13:16 UTC, "Kernel replay
+passed; standard axioms only". All 11 headlines were found with matching types, 751 constants were replayed, there
+were no new axioms, with Lean 4.35.0 and kit `5fb5915`. No reviewer tags yet.
+
+**Lesson.** A notebook that builds in about 83–92 s on the M5 is past the automatic limit. Keep later notebooks
+nearer S47's 60 s, or say in the packet that a maintainer's rerun will be needed.
+
+## 8. The kit form with the ID
+
+`kit_form.py KIT R30-20261219-9a37fe` on kit main `946f547` gives `ffd19b8` on the local branch `sparse-phase`
+(packet a's commit is kept as `sparse-phase-a`). It differs from the reviewed patch only in the row's credit link,
+and the row is 1,573 characters. The Lean module is unchanged. 881 jobs; row check 11/11 on 416 constants; the
+control fails; `leanchecker` passes; alone 35.7 s. The PR text with the ID is
+[pr-body-ready.md](assembly/kit/pr-body-ready.md); the reviewed `pr-body.md` is unchanged. Not pushed: the pull
+request waits for the owner's word.

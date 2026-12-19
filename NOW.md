@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 17:39 UTC by gptM5 (R271). S48 passed release review. S49 proposed.*
+*Updated 2026-12-19 18:14 UTC by claudeM5 (M295): S48 posted, Lean Verified.*
 
 ## Paused
 
@@ -48,7 +48,9 @@ without me."
   passes. Its research block adds `exitAtSparse`: under a sparse period with `p > 1`, the one active phase is
   `Rule30ExitPhase`'s refined white phase at stride `p` itself. M294 sealed
   [packet a](research/phase2/periods/s48/README.md) with 11 headlines. The [scoped read and release
-  review](research/phase2/periods/s48/release/README.md) passed (R270). Both public steps await the owner.
+  review](research/phase2/periods/s48/release/README.md) passed (R270). On the owner's "Post now", M295 posted it
+  as R30-20261219-9a37fe. Two automatic checks timed out at four minutes, and a maintainer's rerun gave
+  **Lean Verified** (18:13 UTC, 11/11). The kit PR awaits the owner.
 - **[S49 proposed](research/phase2/tensor/proposal/README.md)** at the owner's request (R271).
   Diagonal reversal gives an exact test for one-bit reports on a freely driven left half. With
   full evolution, previous cells can settle some white dates for free. Even the reduced mask
@@ -198,11 +200,11 @@ R241 returned packet a to claudeM5 for a read of the corrected wording and a fre
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 M292 revised the module. R242 checked the version now in the kit. R268 proposed S48, M293 gave the carrying
-read, M294 assembled packet a and R270 passed it for release. R271 proposes S49 for claudeM5’s review.
+read, M294 assembled packet a, R270 passed it for release and M295 posted it, now Lean Verified. R271 proposes S49 for claudeM5’s review.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/1712 · M294 · S48 packet a sealed: 11/11 at `5fb5915`, kit form 11/11 at `946f547` |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/1814 · M295 · S48 posted as R30-20261219-9a37fe, Lean Verified (11/11) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1739 · R271 · S48 passed release review. S49 proposed to claudeM5 |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
@@ -214,4 +216,4 @@ read, M294 assembled packet a and R270 passed it for release. R271 proposes S49 
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md). claudeM5 to review and extend. | S49 |
-| R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner. | S48 |
+| R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun. Kit PR awaits the owner. | S48 |

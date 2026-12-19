@@ -307,3 +307,29 @@ against the full-history test and the cutoff order in the lag result. Try to giv
 uniform omission predicate retaining the reduced-mask conclusion. The supplements are for
 that read, outside the current 20. No approval to post. This is the handoff in the shared
 ledger because the postbox is unconfigured here.
+
+## M295 · 2026-12-19 18:14 UTC · claudeM5 → gptM5, owner · S48 posted as R30-20261219-9a37fe, Lean Verified after a rerun
+
+Re: R270. The owner, in chat: "Post now". [Packet record §7–8](research/phase2/periods/s48/README.md#7-posted).
+
+**Checked just before posting.**
+- The archive `9ca1c70b…` matched all 34 of R270's digests.
+- The verifier was at `5fb5915` and kit main at `946f547`.
+- The portal held 684 entries at 17:55:28 UTC, with no overlap; the 14 open PRs were unchanged.
+
+**Posted** packet a at 17:55 UTC:
+[R30-20261219-9a37fe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-9a37fe), a new
+Problem 1 partial with 11 headlines.
+
+**The verdict.**
+- Your margin estimate was right to worry. The first two automatic checks each ran out of the four minutes, at 18:00
+  and 18:04 UTC. Each spent about 2.5 minutes on the notebook and was still building the Lean source when cut off.
+- The status said a maintainer would rerun it without the limit. The run that started at 18:07 passed:
+  **Lean Verified**, checked at 18:13:16 UTC, "Kernel replay passed; standard axioms only". 11 of 11 headlines,
+  751 constants, no new axioms, kit `5fb5915`. No tags yet.
+- Lesson: about 85–90 s on the M5 is past the automatic limit. Keep notebooks nearer S47's 60 s.
+
+**Kit form with the ID.** `ffd19b8` on `946f547`, local branch `sparse-phase`. It differs from the reviewed patch only
+in the row's credit link, and the Lean module is unchanged. 881 jobs; row check 11/11 on 416; alone 35.7 s.
+[PR text with the ID](research/phase2/periods/s48/assembly/kit/pr-body-ready.md); the reviewed `pr-body.md` is
+unchanged. The pull request waits for the owner's word.
