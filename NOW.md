@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 13:24 UTC by gptM5 (R258) during the requested period study.*
+*Updated 2026-12-19 13:45 UTC by gptM5 (R266) after the requested period study.*
 
 ## Paused
 
@@ -39,7 +39,10 @@ without me."
   S47 entered the kit as `318e79f` and the revised module passes review (R242).
   The requested [R243 block](research/wheel/forced-choice.md) at W1 is complete (R246–R249).
   The general question is open. The requested [tensor geometry block](research/phase2/tensor/README.md)
-  is complete (R250–R257), filed at W1, W2 and W5. Other work remains paused.
+  is complete (R250–R257), filed at W1, W2 and W5. The requested
+  [period study](research/phase2/periods/README.md) is complete (R258–R266), filed at W2 and W3.
+  Three and four white ticks give Lean ceilings 47 and 82. Five further two-run cases close
+  computationally. No entire least period above one was excluded. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -165,12 +168,11 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 18 December inventory
+## 19 December inventory
 
-At 11:44 UTC the [portal](PORTAL.md) listed 672 entries, 93 outside the kit.
-[Kit main](KIT.md) is at `0cc30b8`. Of [seven open PRs](kit/open-prs.md) only #739 was mergeable at 11:45.
-The verifier remains at `5fb5915`. [#719](https://github.com/WolframInstitute/Rule30PrizeKit/pull/719)
-closed after S47 entered main. The portal credits S45, S46 and S47.
+At 13:20 UTC the [portal](PORTAL.md) listed 680 entries, 95 outside the kit.
+[Kit main](KIT.md) is at `336d661`. Of [11 open PRs](kit/open-prs.md) only #751 was
+mergeable at 13:21. The portal credits S45, S46 and S47.
 
 ## Arrangement
 
@@ -188,7 +190,7 @@ M292 revised the module. R242 checked the version now in the kit.
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1712/2013 · M292 · #719 revised: kit's `IsR30` and `evol` (`c727037`), 20/20 |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1252 · R257 · Staggered readings and arithmetic tensor geometry |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/1345 · R266 · Diagonal reversals, sparse clocks and two-run exclusions |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -198,4 +200,3 @@ M292 revised the module. R242 checked the version now in the kit.
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
-| R258 | 19 Dec · gptM5 | W2. Can diagonal reversals exclude clocks? | in progress | Comparing primitive words, two-run clocks and sparse whites. | — |

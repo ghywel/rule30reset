@@ -1693,3 +1693,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit.** The inverse rule, mask separation, skeleton and price theorems are inputs. Our
   application tracks shifted single-site observations, common changes, and class projection
   followed by random sign contractions in a growing placement. No priority claim.
+
+## P153 · 2026-12-19 · Sparse clocks and forced diagonal changes
+
+- **Question.** R258–R266 asked which eventual periods of the centre a simultaneous
+  diagonal change can exclude. [Study and tables](research/phase2/periods/README.md).
+- **Earlier ingredients.** [P152](#p152--2026-12-19--age-labels-white-phases-and-the-price-of-a-common-label),
+  the kit's masked Jen theorem, period-two golden restriction, period-three and four
+  skeletons and gate prohibitions supply the observations. Antipov's sparse-white
+  recurrence and @jangsa's five-pair relay and moving wall supply the backwards count,
+  short tests and strip agreement. Sources and bounds are in
+  [the sparse note](research/phase2/periods/sparse.md). K148 counts horizontal white
+  cells. Here the count is vertical within one repeat.
+- **Finite strips.** M233 and K114–K116 checked small clocks. The kit has single,
+  stratified and layered strip certificates. Periodic-output components may already be
+  removed in layers. We use cyclic classes and extend every remaining variable component
+  one column at a time. [Dyer](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261124-cacfbd)
+  left 81 two-run pairs. [The audit](research/phase2/periods/recurrent.md) identifies
+  six prior exclusions inside them, including Molina's ladders. [PR #751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751)
+  improves the padding thresholds for five, six and eight consecutive blacks to 8, 14
+  and 16 respectively, all outside the remaining ranges for those runs.
+- **Difference.** We sharpen the history bound from K+1 offsets to K, prescribe lags,
+  check the 47 and 82 period ceilings in Lean, and use two separate occurrences of
+  a change to cut the same clock into bounded arcs. The finite computations exclude
+  five additional two-run pairs relative to the sources checked. The 602-word census
+  includes the kit's 30, so 602 is a test total. No general priority claim.
+- **Found by** searches in R258–R265, including the literal cyclic words, TwoRunR,
+  sparse white, pulse relay, wall potential, recurrent masks, padded words and
+  the portal's larger tables. Kit main `336d661`, 680 portal entries and 11 open PRs.

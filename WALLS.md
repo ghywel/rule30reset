@@ -372,6 +372,15 @@ one bit and nine reveal its change. For 0001 fourteen sites copy one bit. Lean c
 until a property of the actual orbit contradicts one of the necessary patterns. A count of copies
 alone gives no such contradiction.
 
+**[R258–R266, two changing phases](research/phase2/periods/README.md).** Cut a repeating centre at
+two white phases where its neighbour changes a period later. The two arcs must fit the local
+sparse bounds, even if the changes occur on different turns. Above $9+B(k-1)$ for k white ticks,
+only one changing phase is possible. It must support simultaneous reversals to depth $2p$ at
+every positive period lag. For alternation, depth six recurs at lag two or four. The 602 computed
+exclusions through length 18 include five further two-run words. **Parked** until a restriction on
+the actual seed rules out a required reversal or shows that the variable strip paths cannot
+extend. An unconstrained right boundary still leaves all six primitive clocks at lengths 2–4.
+
 **What it would take.** An unbounded recurrence at the sites and phases required by a centre criterion. Or a law
 for *where* records fall, tied to the left edge's clocks, the one place where recurrence is proved. For marks, show
 that arbitrarily wide launch bars ending at −2 recur with a black centre at the predicted arrival (I321, I324).
@@ -444,6 +453,12 @@ Galindo’s sixteen-root row forest has one possible carrier per 32 late roots. 
 **Why it resists.** Each certificate grows with the period, and the maintainers take only the statement for every
 value (kit pull request #357). Five counting marks pass at every dyadic clock, and nothing settles from seven. The
 measured tail of the last catch is about 1.36 κˣ with κ ≈ 0.8478 (K5): a fair-coin law again, with no uniform bound.
+
+**[R258–R266, sparse periods](research/phase2/periods/sparse.md).** Lean checks period ceilings
+9, 23, 47, 82, 223 and 592 at one through six white ticks. A complete cycle with three whites
+allows 47, while the interval bound used in the induction remains 48. The strip computation
+gives 80 at four whites and leaves two words there. **Parked** until a constraint on the actual
+clock carries through successive turns or controls how many white ticks the longer clocks need.
 
 **What it would take.** An induction: a statement at one clock that implies itself at the doubled clock. Or a
 counterexample at period 64 or more. S29 adds a lever: ages for every k force a recurrent black-edged row to have at

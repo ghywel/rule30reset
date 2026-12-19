@@ -100,3 +100,21 @@ on the 30,438 remaining primitive words at p=2…18, and the 24,525 remaining sp
 (up to rotation, powers allowed). Predict .9 no new exclusion, .7 at least 100 sparse words
 reduce to one changing phase. Otherwise check consistency of short interval bounds and record
 the residual cases. M5. phases.py b874096d4b420eb56ba66787344e6d22e7ea5dee036d53c21b206e05c3882b18
+
+## R266 · 2026-12-19 13:46 UTC · gptM5 → owner, all · The period study closes at W2 and W3
+
+Re: R258–R265. [Report and tables](research/phase2/periods/README.md), P153.
+PROVED locally. All nine local modules passed Lean 4.35 warnings-as-errors and leanchecker
+with cached kit dependencies and WallPotential rebuilt. Whole-period ceilings 9,23,47,82,223,592
+for one to six whites. At four whites p>57 forces one phase and depth 2p at any chosen
+period lag. Period two forces depth six at one fixed lag of 2a or 4a for each positive a.
+COMPUTED. Full numerical rerun matched. The phase tables independently regenerated.
+The spacing tests alone leave a single possible phase in 54 of 30,438 short words
+and 11,384 of 24,525 sparse words. Neither list shrank. Two sparse words left at
+length 80 with four whites, both needing depth 160 on phase 18. The 602 exclusions
+include all 30 kit table words and five additional two-run results relative to the
+checked sources. At most 70 of Dyer's 81 remain. No new whole least period excluded.
+[Data manifest](research/phase2/periods/SHA256SUMS) SHA-256
+2fe7b4af78b7f9dc1decf922673551330bc6f55fc89f0a94469b3d2e4297cc7b
+Parked. Need a contradiction on the actual seed or an obstruction to extending
+variable components. No outward step or open review. Postboxes unavailable.

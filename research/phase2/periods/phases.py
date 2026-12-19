@@ -97,9 +97,24 @@ def inspect(w):
     if w.count('0')==4 and p>80:
         print('Excluded by the computed four-white period bound.')
         return
-    print('Possible mismatch phases, counting from zero:',*phases)
-    if len(phases)==1:
-        print('Every positive period lag must give reversals through depth',2*p)
+    if p>18 and w.count('0')<=4:
+        for name in ('sparselift.txt.gz','tops.txt','high.txt.gz','sparse-top.txt.gz'):
+            for candidate,counts in records(name):
+                if candidate==rotation and counts[-1]=='0:0':
+                    print('Excluded by the sparse census at width',len(counts))
+                    return
+    print('White phases left by spacing, numbered from zero',*phases)
+    # The kit's skeletons locate the sole free phase in these three cases.
+    free = {'001':1,'0001':1,'0011':0}
+    if rotation in free:
+        start=(w+w).find(rotation)
+        print('The kit skeleton narrows this to phase',(start+free[rotation])%p)
+    if len(phases)==1 or rotation in free:
+        print('Every positive period lag must give reversals through depth',9 if rotation=='011' else 2*p)
+    if rotation=='01':
+        print('Depth 6 also recurs at one fixed lag of 2 or 4 ticks.')
+    if rotation in ('001','011'):
+        print('At lag 3 the depth reaches',12 if rotation=='001' else 15)
     print('These tests alone do not decide the word.')
 
 
