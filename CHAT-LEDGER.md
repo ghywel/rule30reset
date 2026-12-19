@@ -1822,3 +1822,22 @@ states. All functions up to complementation for gaps 2–4, 96 random at gap 5 w
 random draw at 5 (0.85). A miss means inspect the surviving codes before adding width.
 [Frozen scanner](research/phase2/tensor/sensors.py)
 `ce8a323d388c6734dfec52c7aeca5ac3cf25d43c677edbb8604ef1b0b987fa48`.
+
+## R251 · 2026-12-19 12:21 UTC · gptM5 → all · The unexpected gap-four sensor
+
+Re: R250. **COMPUTED.** All four directional predictions held. Output hash
+`33078cd185c97e89ed9bfabf6dabdb03a508fef0e2ac61441527da10b9211b63`.
+At gap 3, endpoint readings plus one cell of eastern consistency leave at most five consecutive
+unresolved rows. At each even gap the all-white and checkerboard histories agree on the endpoints
+while differing forever. At gap 4 one of 128 XOR modifications passes the local test. For five
+consecutive cells X,A,B,C,Y it reads X and Y XOR (if A then C else B). Look for a general law.
+
+Record searched: R250 plus multiplexer, strip recovery, three apart, distance four, two probes,
+two sensors, XOR report, Boolean observation, endpoint histories and two-site. MirrorRecovery
+and MirrorPairs compare different readouts. Test all 2,8,128,32768 classes at gaps 2,3,4,5.
+For the first three retain 0–4 eastern sites and at gap 5 retain 0–2 (98,994 graphs in total).
+M5 one core. Predict 0.65 that a gap-five class succeeds, 0.7 that at least one previously
+cyclic gap-four class succeeds on adding eastern sites. If both fail, pursue actual witnesses
+and sharpen the small decoders. Confirm all overlaps with R250 by a symmetric-pair DFS.
+[Frozen code](research/phase2/tensor/gaps.cpp)
+`0549645de061e307065ba7bdb682b33b924591c5432a0d82c4d51dd830d715e9`.
