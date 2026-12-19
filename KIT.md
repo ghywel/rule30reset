@@ -1,14 +1,14 @@
-<!-- kit-commit: 0cc30b8 2026-12-18 -->
+<!-- kit-commit: e03ad56 2026-12-19 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0cc30b8` (main, 2026-12-18),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e03ad56` (main, 2026-12-19),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 846 modules under `lean/Ruliology/` (159 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:44 UTC on 18 December the portal held 672 entries, 669 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 871 modules under `lean/Ruliology/` (159 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:51 UTC on 19 December the portal held 680 entries, 677 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -74,6 +74,9 @@ graph TD
   SEP --> NP2
   BWH --> NP2
   UBE --> P1["Problem 1"]
+  COF["Cofinal anchored uniqueness or renewable eastern recovery or unbounded white-cut valuations"] --> P1
+  CM["CQ ω"] <--> SHELL["Unbounded minimum coupled mass ⇔ forced outer shell for every inner radius"]
+  RP["Coprime short-clock western return lags after every cutoff"] --> SHORT["No centre clock of least period 2 to 8"]
   REF["Unbounded visible departures or arbitrarily large visible batches"] --> P1
   P1 <--> RANK["Unbounded dyadic centre-window rank"]
   RICH["Left richness: under every T and P some width 2n shows more than T + P·2^(n+1) different left words"] --> P1
@@ -237,7 +240,16 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   orbits of generator b alone is equivalent to FinConfRows, hence suffices for Problem 1
   (`FrozenBoundaryStripe`).
 
+- `Rule30CoupledMass` gives both mass and outer-shell tests for CQ ω. Every finite window alone is realisable.
+- `Rule30MaskedAnchors`, `Rule30RenewableEasternObservation` and `Rule30WhiteCutValuation` give separate sufficient
+  hypotheses for Problem 1. They require cofinal windows under their own endpoint and observation assumptions.
+- `Rule30WesternPhaseReturns` converts the western return hypothesis into an exclusion at periods 2 to 8.
+
 ## 4. Barriers: what cannot work
+
+- At period nine even one fixed infinite strict west can serve two phases (`Rule30WesternPhaseAmbiguity`).
+  A single input bit per tick cannot drive a finite-state decoder of every four-mirror report (`Rule30MirrorLowerBound`).
+  Future pairs on a period-three skeleton can conceal the first free bit for every depth ≥15 (`Rule30PeriodThreeBlockObservables`).
 
 - **Local tests.** Every choice of the 98-tick blocks in `Rule30PeriodTwoSwapBlocks` passes
   GE2FamilyWords at every horizon. Seed bits at 98n+6 are free, and changing only the first block
@@ -310,6 +322,16 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
 
 ## 5. Unconditional results with reach
+
+- `Rule30MaskedPacking` finds at least ⌊6n/5⌋ distinct masked length-n words by start 2n. Four mirror
+  readings leave at most three trimmed interiors (`Rule30MirrorRecovery`). The XOR-driven half-line
+  has no jointly periodic adjacent positive depths from a nonempty finite start even with arbitrary drive
+  (`Rule30XorBoundaryLeftHalf`). For a periodic clock with leftmost black, a black run r<P ending in white
+  satisfies 21r<13P+75 (`Rule30WallPotential`). `Rule30LocalCenterRecovery` recovers interior centre bits
+  when 11 is absent and starts of 00 are ≥38 apart.
+- `Rule30FiniteStateTime` characterises finite-state right-edge time shifts on a cylinder by the signed
+  integers. `Rule30WhiteDegree` relates degree L at all widths to Rowland’s first conjecture.
+  `Rule30SubluminalRayComplexity` extends the hardness transfers to moving observers.
 
 - **Coupled windows.** Even with arbitrary east, a leftmost black at −W and a P-periodic centre on
   [0,B) in complete blocks of ≥8 whites and 2 or 4 blacks force B+6 ≤ 7W+14P (`Rule30GrammarRunsCoupled`).
