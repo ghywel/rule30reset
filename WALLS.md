@@ -72,6 +72,14 @@ Adding one more white can erase a difference between passing states. The first s
 enumeration occurs at nine odd readings. Agreement of physical states is equivalent to agreement of the
 whole remaining space-time region (proof sketch). A test of first failure alone may forget more.
 
+**[R313, a forced word next to alternation](research/phase2/tensor/jumps/finite.md)** (20 December).
+Every [a,2a+184) contains a double at the centre or `1001101000100110` at +1.
+Under alternation seven triples and nine four-letter words recur at +1 in every
+sufficiently late [a,2a+111). Only 1100 among the other four-letter words can recur,
+precisely with arbitrarily late gaps 2 or 4 in the white-centre samples. Reopen
+with an obstruction to the marker in arbitrarily late windows or a proof of a
+forbidden recurrent word at +1. The alternatives need not be exclusive.
+
 **The missing statement.** Any one of these gives *no eventual period two*:
 - `Q01`: no finite left half passes its own checks for ever. In the kit it is also "every natural reaches an even
   number under G", "no Theta f is finite", mortality and the repeat budget.
@@ -424,6 +432,16 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R309–R313, detecting an entrance from three nearby cells](research/phase2/tensor/jumps/README.md)**
+(M306 read passes, R299 parked by R313). A p+2-row window, p+1 for odd p, can reject
+every p-cycle with at most p signed comparisons. The last rejected start would be
+one before the transition. No shift can return all those reports even letting them
+arrive on separate turns. The original test allows at most 2p+2 false passes for
+trials avoiding 111 except all white and rotations of 011. The ten western cells at
+any return of the first eleven seed colours have just five possibilities. None of
+these tests forces a return. Reopen with a proof of incompatible windows after
+every cutoff, or separate phase returns plus a pure-birth obstruction.
+
 **[R306–R308, can the Neural Engine find a required western black?](research/phase2/tensor/neural/README.md)**
 Parked by R308. The 32-tick model scored 49.998% in the largest later block. The exact
 row lookup beat the trained local model. At N = 12,582,912 every possible 19-bit western
@@ -443,7 +461,10 @@ requirement is a checkerboard tail. Reopen with a way to force one black in the
 unique initial west for an arbitrary repeating continuation of the seed prefix,
 an aligned return to the [entrance](research/phase2/tensor/onset/tails.md), or eastern n-word growth
 outstripping every constant multiple of (136/73)ⁿ. A count of possible rows
-alone supplies none of these properties on the actual seed.
+alone supplies none of these properties on the actual seed. As M306 points out,
+the kit’s Rule30SevenCellChannel and Rule30DrivenSevenCell also give Problem 1
+from **western** H(w) outgrowing every multiple of (63/53)ʷ or from eventual
+doubling every four additional western cells.
 
 **[R293–R298, what a predictor can survive](research/phase2/tensor/returning/README.md).**
 A recurrent joint history predicts exactly when every fixed visit has only finitely

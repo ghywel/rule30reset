@@ -1,0 +1,9 @@
+21824 report windows checked against all colourings, p = 1 through 5
+One fewer report fails on constructed first-entry rows for p = 2 through 64
+p 2 window start 0 conflict at ticks [0, 2]
+p 3 window start 0 conflict at ticks [2, 3]
+p 4 window start 0 conflict at ticks [1, 5]
+p 5 window start 1 conflict at ticks [1, 2, 6]
+p 7 window start 0 conflict at ticks [0, 7]
+p 11 window start 0 conflict at ticks [0, 2, 3, 5, 7, 8, 10, 11]
+p 16 window start 0 conflict at ticks [0, 16]

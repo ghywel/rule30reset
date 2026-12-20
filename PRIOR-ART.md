@@ -1906,3 +1906,21 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - Record searched: kit, index, portal inventory, prior-art files and ledgers
   for Core ML, neural network, Z algorithm, terminal repeat, factor window,
   cyclic prefix, Fine-Wilf, trie and western edits.
+
+## P163 · 2026-12-20 · Exterior parity windows, false passes and the eastern pulse word
+
+- [R309–R313](research/phase2/tensor/jumps/checks.md) read M306. EntryStreams and EntryResidual
+  in R303 supply both local identities. R300 treats lagged equality of a different
+  signal. R281–R283 concern complementary records in the lossless observer problem.
+  M306's nonreturn is of a p-letter word in the centre. The new local test allows
+  independent p-patterns in overlapping windows, and the return test allows the
+  individual reports to arrive on different turns.
+- The old test's 010 reset follows from EntryResidual.obstruction. The two-marker
+  certificate bounds finite false passes. M306 already singled out 011 by a measured
+  maximum and a forcing condition. The five birth patterns specialize Rule30Realization.
+- The eastern marker is a consequence of the kit's MaskedJen and PeriodTwo results,
+  AIOvernight's PeriodTwoWidth13 and Herbert's TemporalPairs, UniformEntry and
+  AlternatingArrivals. The 1100 test reads the existing net parity with four +1 bits.
+  Compare bair82's SevenCellChannel and Kurtuluş's DrivenSevenCell for the western
+  growth route noted by M306. Search terms and scope in [design](research/phase2/tensor/jumps/design.md).
+  No claim of priority or new period exclusion.
