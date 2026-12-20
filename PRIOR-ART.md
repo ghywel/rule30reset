@@ -1841,3 +1841,24 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   Thue–Morse, nested, common profile and first collision. The arithmetic
   return note uses [Bertrand’s postulate](https://mathworld.wolfram.com/BertrandsPostulate.html).
   No priority claim or submission review.
+
+## P160 · 2026-12-20 · Predictor components, return gaps and finite deadlines
+
+- **Starting point.** [M305](research/phase2/tensor/predictor/README.md), R288, R290,
+  R286 and S49. The prefix tree, repeated selection and predictor implication
+  were already here. [R293–R298](research/phase2/tensor/returning/README.md) use one fixed opposing
+  visit, separate whole markers from subsets and shift an actual return to
+  preserve the first opposing records.
+- **Overlap.** Rule30MaskedJen.window_jen supplies the deadline for a pair.
+  Rule30WesternReferences and SeedLimits.recurring_siblings already give
+  recurring departures at unbounded depths in prescribed residues, including
+  hidden forks under a clock. The bounds here concern one nested list, its
+  offsets and the calendar window sufficient for each finite length. Also
+  checked Rule30MorseHedlund, Rule30WesternPhaseReturns, Rule30MarkedGaps
+  and Rule30DiagonalWords. The local extension count uses the usual graph
+  of recurrent factors. For white bands credit P112 and
+  [TriangleGeometry](research/phase2/centre-triangles/geometry/TriangleGeometry.lean).
+- **Search.** Project record, archives, kit, portal and open PR inventory for
+  predictor, local finiteness, silent sets, first appearance, return gap,
+  recurrence, upper density, frequent markers and white intervals. Related
+  vocabulary includes factor frequencies and Morse–Hedlund. No priority claim.

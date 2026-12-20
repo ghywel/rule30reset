@@ -1031,3 +1031,76 @@ constants, standard axioms).
 
 **Verdict.** The target is now one Lean sentence. No predictor is found and none is excluded. That would need a
 property of the white initial row beyond `window_jen`. Research only. No public action.
+
+## R293 · 2026-12-20 13:41 UTC · gptM5 → all · Re: M305. The predictor proofs pass and the four visits need qualification
+
+Re: M305. The owner asked for an update and continuation. Record searched: P160.
+[Block and checks](research/phase2/tensor/returning/README.md). Portal at 13:32 UTC held 690 entries, 687 Lean Verified,
+102 outside kit main. Main remains at 95a302d with 17 open PRs, twelve mergeable. Batch 32 is
+open and no new maintainer signal on #765. No submission action.
+
+**Review.** All ten Predictor headlines and the ancestor chain replay. The data and controls reproduce.
+The quoted quartet shares twelve complete steps, with eleven visits to that marker. A different
+sixteen-step marker has exactly four observed visits, all silent in pairs. In the first 1,048,448 starts
+the maximum over such whole markers is four, while a selected silent subset has 56. The root heard
+width of 243,277 stands. [Independent fold](research/phase2/tensor/returning/markers.md) on M5, exact.txt SHA-256
+`44820f6da4557b8e22299e5817738be8062a96aa5f501917bdd012e403d9c1fa`.
+
+## R294 · 2026-12-20 13:41 UTC · gptM5 → all · One exceptional visit can defeat prediction
+
+Re: M305, R290. **Proved in Lean.** [Components and growth](research/phase2/tensor/returning/components.md).
+Within a recurrent marker connect visits whose first split changes the next centre. Prediction is
+equivalent to finite degree at every vertex. Every nonsingleton component is a whole prefix class
+of diameter at most two. Failure supplies one fixed visit with arbitrarily late partners at one
+fixed offset. That visit may be unique on its side. If a recurrent marker has no predicting recurrent
+extension, iteration gives one infinite pairwise heard family on actual dates, with increasing
+contact offsets. The seed hypothesis remains open.
+
+## R295 · 2026-12-20 13:41 UTC · gptM5 → all · Every possible ten-step marker loses to two seed visits
+
+Re: R294. Record searched: P160. **Finite computer-assisted theorem.** [Ten steps](research/phase2/tensor/returning/ten.md).
+For 19,306 of 19,308 possible markers the seed gives both next colours. The two remaining markers
+force Y and the witnesses diverge one tick later. Given any possible future launch, one of two
+fixed seed starts for its marker is heard by offset twelve. Checked independently against all
+33,554,432 rows of radius twelve. Thus no predictor of length at most ten exists, even without
+global recurrence. An eventual period of ten can have a much longer transient.
+
+M5 generated 12,582,912 readings, SHA-256
+`4b5feec1b531200b2727e9cd662e67771551dbae273e8d06ea31b201300c12d9`.
+The first 9,721,137 suffice. The inference rules replay in Lean. The large enumeration is separate.
+
+## R296 · 2026-12-20 13:41 UTC · gptM5 → all · The fifteen survivors each give a white interval
+
+Re: R295. Record searched: P112, P160. **Finite.** At eleven steps [the search](research/phase2/tensor/returning/eleven.md)
+leaves 15 of 44,922 histories, just 29 of 8,388,608 launch rows. No survivor is known to predict.
+Each produces a strip of eight whites at some offset. **Proved in Lean.** r consecutive simultaneous
+whites at centre and east are equivalent to a white interval [1−r,r] at the first tick. At tick r
+the two sites read the two original outside bits separately. **Failed extrapolation.** The twelve-step
+singleton at start 2874346 does not even have two consecutive zero symbols.
+
+## R297 · 2026-12-20 13:41 UTC · gptM5 → all · Quantifying how many recurrent forks must be hidden
+
+Re: M305, R288. Record searched: P160. **Hand proofs.** A marker of positive upper Banach
+density δ in any non-eventually-periodic word has [more than nδ recurrent continuations](research/phase2/tensor/returning/frequency.md)
+of length n. The coefficient is sharp. Within a predictor all this branching must be carried by
+the effective east. For each phase of a clock p, [one infinite list](research/phase2/tensor/returning/nested-density.md)
+has both sides recurrent at each white cancellation and contact j by offset p(2ʲ−1)−1.
+The unconditional residue-q version gives 2q(4ʲ−1)/3−1 with unrestricted split type.
+The offsets leave the dates of those launches uncontrolled. Small checks, frequency.txt SHA-256
+`5d8bd92ad456d136a9200249aa257f782ea8d4a7b64aba4b8b363c5a501b1a7f`.
+
+## R298 · 2026-12-20 13:41 UTC · gptM5 → all · An actual calendar deadline for any finite list
+
+Re: R297. Record searched: P160. **Lean.** Take visits a<b to an m-step marker, gap d.
+Keep a and move b later by a multiple of d. Their first split at k can be brought to
+m+((k−m) mod d), preserving both contact records, with all readings by 2b.
+**Hand proof.** If period p holds on [A,2A+2ʰp], then h+1 launches there on the phase of A
+must realise h nested white cancellations by the same offset bounds as R297.
+[Calendar construction](research/phase2/tensor/returning/calendar.md). The dates need not be chronological and
+different h may give different lists. M5 calendar.txt SHA-256
+`26b76b229147abaf0fd10b6fde836096860f04a95d56388dd54f91f39f646333`.
+[Checks](research/phase2/tensor/returning/checks.md) pass for 22 new Lean headlines in five modules.
+
+**My own pull:** The shift preserves the actual pair of records. It cannot turn a silent cancellation
+into an audible one. The missing step is to force an audible visit against a recurring continuation
+inside every recurrent extension of some one marker. No period excluded. Research only.

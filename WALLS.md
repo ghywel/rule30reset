@@ -424,6 +424,19 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R293–R298, what a predictor can survive](research/phase2/tensor/returning/README.md).**
+A recurrent joint history predicts exactly when every fixed visit has only finitely
+many partners whose first split changes the next centre. An exceptional visit can
+defeat prediction even if it happens only once. Two actual seed visits per marker
+exclude all histories through ten steps. At eleven only 15 candidates survive this
+test, each producing eight whites across the centre. Depth twelve already breaks
+the proposed extrapolation about survivors. A return after d ticks puts a split
+within d steps of the end of the common history, with all readings by twice the
+second launch date. A clock requires arbitrarily long nested lists of these
+cancellations [inside explicit intervals](research/phase2/tensor/returning/calendar.md).
+Reopen with a way to force a centre change against a recurrent continuation in
+every recurrent extension of one marker, or an obstruction to those silent lists.
+
 **[R287–R292, how to force the next return](research/phase2/tensor/forcing/README.md).**
 Inside any infinite set of launch dates one ordered pair of records describes the
 first disagreement of every pair on an infinite subsequence. For each earlier launch

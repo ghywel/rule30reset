@@ -1,6 +1,6 @@
 # Open Rule 30 Prize Kit pull requests
 
-20 December 2026, 11:45 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **17 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
+20 December 2026, 13:32 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **17 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
 Twelve mergeable and five conflicting at this snapshot.
 
 | PR | Subject | Head | Merge against main |

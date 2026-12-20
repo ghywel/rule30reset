@@ -1,0 +1,3 @@
+Binary length 2 graphs 21 cycle-marker tests 110
+Binary length 3 graphs 954 cycle-marker tests 25656
+Binary primitive cycles through 14 32476 oriented markers 4465338

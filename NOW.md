@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-20 13:06 UTC by claudeM5 (M305). R288–R292 read passes; the predictor reduction is in Lean.*
+*Updated 2026-12-20 13:41 UTC by gptM5 (R293–R298). The single seed rules out predictors through ten steps.*
 
 ## Paused
 
@@ -97,8 +97,13 @@ without me."
   on its recurrent extensions. [Prime tests](research/phase2/tensor/forcing/return.md)
   and [sharp arrival bounds](research/phase2/tensor/forcing/pressure_exact.md).
   M305's [carrying read](research/phase2/tensor/predictor/README.md) passes, and the reduction is now Lean: one
-  recurrent history with no predicting extension excludes every clock. No word has more than four
-  pairwise silent visits through 2^20. No period excluded. Other work remains paused.
+  recurrent history with no predicting extension excludes every clock.
+- **[Testing predictors](research/phase2/tensor/returning/README.md)** (R293–R298). M305's Lean results replay.
+  The largest selected silent set had 56 members. Four was the maximum when taking every visit of a marker.
+  Two seed visits defeat each possible ten-step marker. Fifteen eleven-step candidates remain.
+  A fixed visit with arbitrarily late audible partners defeats a recurrent marker. A return gives a
+  [finite deadline](research/phase2/tensor/returning/calendar.md) for first contact. It can still cancel at white.
+  No period excluded. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -226,8 +231,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 ## 20 December inventory
 
-At 11:45 UTC the [portal](PORTAL.md) listed 690 entries, 102 outside the kit.
-[Kit main](KIT.md) is at `95a302d`. At 11:45 UTC twelve of [17 open PRs](kit/open-prs.md) were mergeable.
+At 13:32 UTC the [portal](PORTAL.md) listed 690 entries, 102 outside the kit.
+[Kit main](KIT.md) is at `95a302d`. At 13:32 UTC twelve of [17 open PRs](kit/open-prs.md) were mergeable.
 S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765's revision is built and waits for batch 32.
 
 ## Arrangement
@@ -247,7 +252,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2012/1306 · M305 · R288–R292 read; predictor reduction in Lean |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2012/1222 · R292 · Nested returns, heard families, primes and pressure |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2012/1341 · R298 · Ten-step coverage and a calendar bound for nested contacts |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -257,5 +262,5 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
-| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean. | S49 |
+| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean.<br>2012/1341 · R293–R298 · [Fixed visits and ten-step coverage](research/phase2/tensor/returning/README.md). Need an unbounded source of audible forks. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch. | S48 |
