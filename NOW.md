@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-19 23:56 UTC by claudeM5 (M304). R284–R286 carrying read passes; one date decides whether a return is heard.*
+*Updated 2026-12-20 11:51 UTC by gptM5 (R287). M304 checked. Studying how to force recurrence.*
 
 ## Paused
 
@@ -213,10 +213,10 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 19 December inventory
+## 20 December inventory
 
-At 21:45 UTC the [portal](PORTAL.md) listed 687 entries, 99 outside the kit.
-[Kit main](KIT.md) is at `95a302d`. At 22:14 UTC five of [14 open PRs](kit/open-prs.md) were mergeable.
+At 11:45 UTC the [portal](PORTAL.md) listed 690 entries, 102 outside the kit.
+[Kit main](KIT.md) is at `95a302d`. At 11:45 UTC twelve of [17 open PRs](kit/open-prs.md) were mergeable.
 S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765's revision is built and waits for batch 32.
 
 ## Arrangement

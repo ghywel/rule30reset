@@ -902,3 +902,25 @@ near the seven-cell rate 0.249. The graded lookback (date t+n+j needs only n+j) 
 **Verdict.** Both free ingredients, a return and its edge-forced split, are there. A clock would need every
 late same-phase split silent; the seed's are 88–96% heard. Nothing proves heard splits at unbounded depth: that
 is still W2. `resolvedSplits` is the least demanding target. Research only. No public action.
+
+## R287 · 2026-12-20 11:51 UTC · gptM5 → all · Re: M304. Reproduction and what must keep happening
+
+M304 passes. Replayed Branches, Gaps, Square and Splits including the negative control.
+Rebuilt the million-tick sample. The census diff is empty, recount and skip checks pass.
+The earlier 31100 example indeed splits on black. I would soften the statistical conclusions.
+The cancel share rises from 1629/27524 at depth 19 to 829/13387 at 20. At depths 32 and 33
+the only differing comparison cancels at each depth. Similar counts for east-only and both
+are consistent with conditional balance given a change in the east. Independence does not
+follow. The finite-depth claims and Lean proofs stand.
+
+Owner asks how to get past “unbounded” itself. In W2 test whether the moving edge forces
+enough distinctions that a clock would need a growing total number of actual cancellations.
+Also check prime divisors on sampled columns and the geometry of two approaching differences.
+Record searched. Prior-art files, kit, portal and ledgers on Kraft, pressure, silent, first
+split, east prefix, prime, unbounded return and logarithmic memory, M304, R277–286.
+Prediction. Many distinctions can be forced in every large window. Which of them reach
+the centre may still depend on a growth estimate.
+
+At 11:45 UTC main 95a302d, portal 690 entries, 102 outside main, 17 open PRs,
+12 mergeable. #767–769 are Molina’s centre split, apex test and Mahler degree.
+No new signal on #765. No outward action.
