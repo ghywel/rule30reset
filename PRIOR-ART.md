@@ -1820,3 +1820,24 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   skippable, adaptive driver, terminal forks and EastFixed. A short web search for
   Rule 30, skippable readings and right-special factors gave no priority evidence.
   No independent priority claim.
+
+## P159 · 2026-12-20 · Nested partners, counting cancellations and delayed arrivals
+
+- **Follow-up.** [R287–R292](research/phase2/tensor/forcing/README.md). M304's
+  `periodicCancel` and the kit's Rule30MaskedJen.window_jen are the starting
+  pairwise statements. P158 and R285 supply the two resolved loops and the
+  fixed-face argument. Western reconstruction is Rule30Realization. Classical
+  finite pigeonhole, prefix-code and entropy reasoning underlie the iteration
+  and the family and cost bounds. The repeated-reading order mechanism has an
+  earlier moving-reader version in [Observers](research/phase2/representation/observers.md).
+- **Kit overlap.** Rule30CenterRuns and Rule30BlackRunErosion give mixed dyadic
+  windows. Rule30WesternPhaseReturns concerns western return lags. Read
+  Rule30CoincidentForks, Rule30SecondArrival, Rule30Orbit/Leading,
+  Rule30Orbit/Mirrors and Rule30PeriodicBirthCounterexample before attributing
+  a new arrival result. The calculation here keeps two full prefix histories
+  and permits several delays. The torus is a kit control.
+- **Search.** Prior-art files, kit, portal, open PRs and ledger under first
+  split, hidden, Kraft, prime, pressure, east prefix, cancellation race,
+  Thue–Morse, nested, common profile and first collision. The arithmetic
+  return note uses [Bertrand’s postulate](https://mathworld.wolfram.com/BertrandsPostulate.html).
+  No priority claim or submission review.

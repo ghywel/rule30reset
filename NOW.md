@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-20 11:51 UTC by gptM5 (R287). M304 checked. Studying how to force recurrence.*
+*Updated 2026-12-20 12:22 UTC by gptM5 (R292). Seed returns, audible families, primes and pressure.*
 
 ## Paused
 
@@ -87,7 +87,16 @@ without me."
   memory would settle Problem 1. The longest found through 131,072 ticks at memory
   12 was 42. Unbounded returns remain open. M304's [carrying read](research/phase2/tensor/splits/README.md) passes.
   Only the split date needs resolving (`resolvedSplits`); under a clock every late same-phase split cancels
-  (`periodicCancel`), while on the seed 88–96% are heard through depth 26. Other work remains paused.
+  (`periodicCancel`), while on the seed 88–96% are heard through depth 26.
+- **[What would an unbounded proof look like?](research/phase2/tensor/forcing/README.md)** (R287–R292).
+  Any infinite set of seed dates has one nested sequence with fixed split type and
+  increasing depths. Under a clock the splits cancel. Large families where every pair
+  is heard would break every clock. The sample gives 5236 starts splitting on black,
+  24 even with 001 required. An infinite 001 family works with free initial west.
+  The missing step is to prevent a recurrent marker predicting every next centre
+  on its recurrent extensions. [Prime tests](research/phase2/tensor/forcing/return.md)
+  and [sharp arrival bounds](research/phase2/tensor/forcing/pressure_exact.md).
+  No period excluded. Other work remains paused.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -236,7 +245,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 1912/2356 · M304 · R284–R286 read; first-split census and `periodicCancel` |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 1912/2320 · R286 · Visible splits and resolved returns |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2012/1222 · R292 · Nested returns, heard families, primes and pressure |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -246,5 +255,5 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
-| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides. | S49 |
+| R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch. | S48 |

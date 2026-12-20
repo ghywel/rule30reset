@@ -424,6 +424,20 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R287–R292, how to force the next return](research/phase2/tensor/forcing/README.md).**
+Inside any infinite set of launch dates one ordered pair of records describes the
+first disagreement of every pair on an infinite subsequence. For each earlier launch
+all later partners first differ at one fixed depth. Those depths grow. A centre
+clock would force cancellations and at least logarithmic mean hidden information.
+Arbitrarily large families where all pairs split audibly would suffice. Bounded sizes
+give a recurrent marker whose every recurrent extension forces the next centre.
+[An infinite family with 001 contacts](research/phase2/tensor/forcing/renewal.md)
+needs free initial west. The seed has 24 such starts in the sample. Prime succession
+can coexist with a clock. Under least periods 2–4 a western difference starting 46 or
+more sites away needs an eastern difference at least five cells closer. Reopen on a
+seed mechanism breaking prediction at recurrent extensions, a bound on aggregate
+cancellations, or a forced violation of the approach distances.
+
 **[R284–R286, when a difference gets through](research/phase2/tensor/visible/README.md).**
 With no hypothesis, any return of the same n-step centre and west past has a branch
 anchored between the copies. One branch type persists at every scale. If only one of W

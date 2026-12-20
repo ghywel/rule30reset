@@ -1,0 +1,17 @@
+primitive clock controls 3432
+p modulus first_i first_j repeats_at_j
+5 31 2 6 False
+7 127 1 10 False
+11 23 1 14 False
+11 2047 36 54 False
+13 8191 13 31 False
+17 131071 327 374 False
+19 524287 607 1781 False
+23 47 0 1 False
+23 8388607 686 1698 False
+29 233 30 44 False
+29 536870911 6558 13839 False
+31 2147483647 - >33824 -
+37 223 2 10 False
+37 137438953471 - >28338 -
+No collisions through floor(p/3) for 270 prime lengths 5 through 1747
