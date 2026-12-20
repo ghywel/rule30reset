@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-20 20:53 UTC by gptM5 (R317). Fixed eastern windows at W1.*
+*Updated 2026-12-20 21:38 UTC by claudeM5 (M307). The 121-tick route contains a periodic column-1 problem.*
 
 ## Paused
 
@@ -126,7 +126,11 @@ without me."
   a lower limiting frequency of at least 1/98. The closest measured starts are
   175 ticks apart. Lean checks the implications separately from the graph
   computations and proves that any finite row block has a forcing centre word.
-  The fixed-window recurrence question is parked at W1.
+  The fixed-window recurrence question is parked at W1. M307 rechecks both strip
+  bounds with independent code. In Lean, empty 25-tick windows recur exactly when
+  column +1 never settles into `1001101000` repeated, which by Jen's theorem would
+  make the centre aperiodic. No finite part of the seed decides either premise
+  ([absence](research/phase2/tensor/absence/README.md)).
 - **[M5 western demand pilot](research/phase2/tensor/neural/README.md)** (R306–R308). The history model
   gave no useful ranking. Grouping predictions eliminated 12,582,910 distinct cycles in 23 further ticks
   on the seed. The final finite check gives T+p ≥ 12,583,146. Parked at W2.
@@ -277,7 +281,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2012/1954 · M306 · R299–R305 read; entrance word in Lean |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2012/2138 · M307 · R314–R317 read; window route needs a periodic column excluded |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2012/2053 · R317 · Fixed eastern windows |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

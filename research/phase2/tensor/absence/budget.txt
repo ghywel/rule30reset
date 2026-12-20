@@ -1,0 +1,73 @@
+five-cell test: 0 mismatches over 2^24 rows (1114112 starts)
+A w=1 candidates=2 cyclic=1 kept=1 unresolved=2 max=0
+A w=2 candidates=4 cyclic=1 kept=1 unresolved=4 max=0
+A w=3 candidates=8 cyclic=1 kept=1 unresolved=7 max=0
+A w=4 candidates=14 cyclic=1 kept=1 unresolved=11 max=0
+A w=5 candidates=22 cyclic=1 kept=1 unresolved=19 max=0
+A w=6 candidates=38 cyclic=1 kept=1 unresolved=36 max=0
+A w=7 candidates=72 cyclic=1 kept=1 unresolved=62 max=0
+A w=8 candidates=124 cyclic=1 kept=1 unresolved=111 max=0
+A w=9 candidates=222 cyclic=1 kept=1 unresolved=195 max=0
+A w=10 candidates=390 cyclic=1 kept=1 unresolved=340 max=0
+A w=11 candidates=680 cyclic=1 kept=1 unresolved=587 max=0
+A w=12 candidates=1174 cyclic=2 kept=2 unresolved=824 max=0
+A w=13 candidates=1648 cyclic=2 kept=1 unresolved=1184 max=0
+A w=14 candidates=2368 cyclic=1 kept=1 unresolved=1970 max=0
+A w=15 candidates=3940 cyclic=2 kept=1 unresolved=2939 max=10
+A w=16 candidates=5878 cyclic=2 kept=1 unresolved=2445 max=7
+A w=17 candidates=4890 cyclic=1 kept=1 unresolved=3579 max=0
+A w=18 candidates=7158 cyclic=1 kept=1 unresolved=5375 max=0
+A w=19 candidates=10750 cyclic=2 kept=1 unresolved=7632 max=0
+A w=20 candidates=15264 cyclic=2 kept=2 unresolved=6822 max=0
+A w=21 candidates=13644 cyclic=3 kept=2 unresolved=9864 max=0
+A w=22 candidates=19728 cyclic=2 kept=2 unresolved=14258 max=0
+A w=23 candidates=28516 cyclic=3 kept=1 unresolved=8271 max=22
+A w=24 candidates=16542 cyclic=1 kept=1 unresolved=11069 max=0
+A w=25 candidates=22138 cyclic=2 kept=1 unresolved=15423 max=0
+A w=26 candidates=30846 cyclic=2 kept=1 unresolved=19175 max=0
+A w=27 candidates=38350 cyclic=3 kept=1 unresolved=15977 max=14
+A w=28 candidates=31954 cyclic=1 kept=1 unresolved=19659 max=0
+A w=29 candidates=39318 cyclic=1 kept=1 unresolved=23670 max=0
+A w=30 candidates=47340 cyclic=2 kept=1 unresolved=29220 max=0
+A w=31 candidates=58440 cyclic=1 kept=1 unresolved=36272 max=0
+A w=32 candidates=72544 cyclic=1 kept=0 unresolved=0 max=52
+A resolved at width 32, 474006 candidate vertices in all, max 52
+A NOT resolved by width 40 (303693 unresolved)
+B w=1 candidates=2 cyclic=1 kept=1 unresolved=2 max=0
+B w=2 candidates=4 cyclic=1 kept=1 unresolved=4 max=0
+B w=3 candidates=8 cyclic=1 kept=1 unresolved=7 max=0
+B w=4 candidates=14 cyclic=1 kept=1 unresolved=11 max=0
+B w=5 candidates=22 cyclic=1 kept=1 unresolved=19 max=0
+B w=6 candidates=38 cyclic=1 kept=1 unresolved=36 max=0
+B w=7 candidates=72 cyclic=1 kept=1 unresolved=62 max=0
+B w=8 candidates=124 cyclic=1 kept=1 unresolved=111 max=0
+B w=9 candidates=222 cyclic=1 kept=1 unresolved=195 max=0
+B w=10 candidates=390 cyclic=1 kept=1 unresolved=340 max=0
+B w=11 candidates=680 cyclic=1 kept=1 unresolved=587 max=0
+B w=12 candidates=1174 cyclic=2 kept=2 unresolved=824 max=0
+B w=13 candidates=1648 cyclic=2 kept=1 unresolved=1184 max=0
+B w=14 candidates=2368 cyclic=1 kept=1 unresolved=1970 max=0
+B w=15 candidates=3940 cyclic=2 kept=1 unresolved=2939 max=10
+B w=16 candidates=5878 cyclic=2 kept=1 unresolved=2445 max=7
+B w=17 candidates=4890 cyclic=1 kept=1 unresolved=3579 max=0
+B w=18 candidates=7158 cyclic=1 kept=1 unresolved=5375 max=0
+B w=19 candidates=10750 cyclic=2 kept=1 unresolved=7632 max=0
+B w=20 candidates=15264 cyclic=2 kept=2 unresolved=6822 max=0
+B w=21 candidates=13644 cyclic=3 kept=2 unresolved=9864 max=0
+B w=22 candidates=19728 cyclic=2 kept=2 unresolved=14258 max=0
+B w=23 candidates=28516 cyclic=3 kept=1 unresolved=8271 max=22
+B w=24 candidates=16542 cyclic=1 kept=1 unresolved=11069 max=0
+B w=25 candidates=22138 cyclic=2 kept=1 unresolved=15423 max=0
+B w=26 candidates=30846 cyclic=2 kept=1 unresolved=19175 max=0
+B w=27 candidates=38350 cyclic=3 kept=1 unresolved=15977 max=14
+B w=28 candidates=31954 cyclic=1 kept=1 unresolved=19659 max=0
+B w=29 candidates=39318 cyclic=1 kept=1 unresolved=23670 max=0
+B w=30 candidates=47340 cyclic=2 kept=1 unresolved=29220 max=0
+B w=31 candidates=58440 cyclic=1 kept=1 unresolved=36272 max=0
+B w=32 candidates=72544 cyclic=1 kept=1 unresolved=46399 max=0
+B w=33 candidates=92798 cyclic=1 kept=1 unresolved=61019 max=0
+B w=34 candidates=122038 cyclic=1 kept=0 unresolved=0 max=54
+B resolved at width 34, 688842 candidate vertices in all, max 54
+width-34 graph: cycle with mean above 48 samples per start: yes
+width-34 graph: cycle with mean above 49 samples per start: no
+B NOT resolved by width 40 (303693 unresolved)

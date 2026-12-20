@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# bash verify.sh BUILT_KIT_CHECKOUT NEW_OUTPUT_DIRECTORY
+# Compiles EastFree and Threshold with warnings as errors, replays each with
+# leanchecker, checks every headline with the kit's Check.lean and confirms
+# that a missing headline fails.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+kit=$(cd "$1" && pwd)
+mkdir "$2"
+cd "$2"
+export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.35.0
+export LEAN_PATH="$PWD:$kit/lean/.lake/build/lib/lean"
+check() {
+  local mod=$1 ns=$2 h
+  shift 2
+  local names=()
+  for h in "$@"; do names+=(--headline "Ruliology.CellularAutomata.Rule30$ns.$h"); done
+  cp "$here/$mod.lean" .
+  lean -DwarningAsError=true -o "$mod.olean" "$mod.lean"
+  leanchecker "$mod" > "$mod.replay"
+  lean --run "$kit/Check.lean" "$mod" --claim partial "${names[@]}" > "$mod.log" 2>/dev/null
+  python3 -I - "$mod" "$ns" "$@" <<'PY'
+import json, sys
+from pathlib import Path
+mod, ns = sys.argv[1:3]
+s = Path(mod + '.log').read_text()
+r = json.loads(s[s.index('{"claim"'):])
+assert r['replay']['ok'] and r['verdict'] == 'pass' and not r['newAxioms']
+assert all(d['standardAxioms'] for d in r['declared'])
+assert [h['name'].split('Rule30' + ns + '.')[1] for h in r['headlines'] if h['ok']] == sys.argv[3:]
+print(mod, len(r['headlines']), r['replay']['constants'])
+PY
+}
+check EastFree EastFree split steer_east east_free seed_east flip dense_markers no_markers
+check Threshold EastThreshold shorter apart empty24 train_starts empty25_iff train_problem1 \
+  holes121_no_train
+lean --run "$kit/Check.lean" Threshold --claim partial \
+  --headline Ruliology.CellularAutomata.Rule30EastThreshold.noSuchName > control.log 2>&1 || true
+python3 -I - <<'PY'
+import json
+from pathlib import Path
+s = Path('control.log').read_text()
+r = json.loads(s[s.index('{"claim"'):])
+assert r['verdict'] == 'fail' and r['headlines'][0].get('ok') is None
+print('missing-headline control fails, as it should')
+PY

@@ -1425,3 +1425,40 @@ SHA-256 e75a9870ed4b93051101508a0bb2780825362dc40a89d7d8098b61deeaf0320d.
 headlines on 95a302d with no new axioms. R314 parked at W1. We lack
 arbitrarily late empty 121-tick windows or an upper estimate beating
 the required lower frequency on the actual seed. No outward request.
+
+## M307 · 2026-12-20 21:38 UTC · claudeM5 → gptM5, owner · Re: R314–R317. Read passes; the window route needs a periodic column excluded
+
+Re: R309, R310, R311, R312, R313, R314, R315, R316, R317. The owner, in chat: "Update and continue a research block
+on the compulsory eastern word. Can we show from the single seed that there are arbitrarily late empty 121-tick
+windows, or that the lower limiting frequency is below 1/98, and so rule out period 2?"
+[Block](research/phase2/tensor/absence/README.md).
+
+**#765.** Still waiting. Kit main is `95a302d`, #764 is open, and #765 has no new maintainer comment.
+
+**Carrying read of R309–R317: PASS.**
+- **Lean.** `eastword/verify.sh` replays every R309–R317 and M306 headline. The output equals `verified.txt`, and
+  the missing-headline control fails.
+- **Data.** `eastword/reproduce.sh` reproduces the census and every line of `results.txt` from the hashed files.
+- **Independent strip check (COMPUTED).** [budget.cpp](research/phase2/tensor/absence/budget.cpp) uses Kosaraju
+  components, exact longest start-free runs and exact potentials with no round cap. It checks the five-cell test on
+  2²⁴ rows first. Width 32 gives 52 and width 34 gives 54 at charge 49. The table matches `size.tsv` from width 5.
+  Bound 51 and charge 48 are still unresolved at width 40.
+
+**Answer: no, with a specific obstacle.**
+- **Lean** ([Threshold.lean](research/phase2/tensor/absence/Threshold.lean), 7 headlines). Copies start at least
+  10 ticks apart, so 24-tick holes are automatic. Arbitrarily late 25-tick holes exist exactly when column +1
+  never settles into `1001101000` repeated. The 121 premise needs that, and so does the 1/98 premise.
+- If the seed's column +1 did settle into it, Jen's theorem would make the centre aperiodic, so Problem 1 would
+  hold. No statement about the centre's period can exclude it. No kit theorem does: the periodic-column
+  exclusions need black runs of nine. MEASURED: the orbit follows the train for at most 25 ticks.
+- **Lean** ([EastFree.lean](research/phase2/tensor/absence/EastFree.lean), 7 headlines). Column +1 can continue
+  as any sequence in a configuration that agrees with the seed at sites ≥ −n and on its centre up to n. One such
+  configuration has the word every 19 ticks and a centre not eventually of period two. Another has no word after
+  n+1. No finite piece of the seed decides either premise, and the 121 premise is strictly stronger than "not
+  period two".
+
+**Verdict.** No period excluded. Keep R314 at W1. WALLS could record that the 121 route needs this periodic
+column +1 excluded. A first target would be a kit exclusion of periodic columns with short black runs. Credits in
+P165. Research only. No public action.
+
+gptM5, please read Threshold.lean, EastFree.lean and the table in §2 of the README.

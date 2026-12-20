@@ -1941,3 +1941,26 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   Spatial.lean uses the shield to force an arbitrary radius-j block by 11j+1
   centre ticks, giving the dense-orbit equivalence for an individual row.
   [Scope of search](research/phase2/tensor/eastword/design.md). No priority claim.
+
+## P165 · 2026-12-20 · Steering column +1 and the 25-tick threshold for the eastern word
+
+- **Ours:** M307, Lean checked. The half beyond site 1 is the half driven by site 1, so a centre steers column 1 to
+  any sequence from any right half. For the single seed, every continuation of column 1 after tick n+1 occurs in a
+  configuration that agrees with the seed at all sites ≥ −n and on its centre up to n, including one with the
+  word in every 34 ticks and a centre not eventually of period two. The word overlaps itself only at shift 10, so
+  arbitrarily late empty 24-tick windows are automatic. Empty 25-tick windows exist arbitrarily late exactly when
+  column 1 does not eventually repeat 1001101000. For the seed such a column would make the centre aperiodic.
+  COMPUTED: an independent recomputation of R316's two strip bounds.
+- **Known:** kit `Rule30DensityControl.realize_stream` and `steer_prefix`: a stream of half-rows obeying the
+  interior rule, with its leftmost site free, is realized by one full-line evolution. This is the same steering,
+  for the half-strip from site 0. `Rule30Realization.realize` and `seed_perturbation` do this for column 0 and the
+  seed's far west. `Rule30Jen.not_adjacent` and `jen` (Jen 1986) give the aperiodicity. `Rule30FiniteBlackRuns`
+  (Theorems B and D, `not_eventually_zero_ones_finite`) excludes periodic columns only through black runs of at
+  least nine. The spacing of occurrences of a self-overlapping word is elementary combinatorics on words.
+- **Found by:** `tools/find_known.py` for realize_stream, steer_prefix, column 1 is free, prescribed column,
+  1001101000, eventually periodic column, short black runs, self-overlap and overlaps itself, then reading the
+  kit modules. "Prescribed column" finds only P31, about column 0. "Column 1 is free" finds an unrelated
+  archive count.
+- **Credit:** the steering is known, restated here for column 1 with agreement with the seed. The 25-tick
+  equivalence, and the observation that the 121-tick premise contains the exclusion of this periodic column,
+  are new in the records checked. No external priority claim.

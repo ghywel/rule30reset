@@ -1,0 +1,2 @@
+ticks 12583168 longest train-following stretch 25 from tick 5510249
+longest stretch with column 1 equal to itself 10 ticks earlier 22 ending near 3882694
