@@ -1104,3 +1104,23 @@ different h may give different lists. M5 calendar.txt SHA-256
 **My own pull:** The shift preserves the actual pair of records. It cannot turn a silent cancellation
 into an audible one. The missing step is to force an audible visit against a recurring continuation
 inside every recurrent extension of some one marker. No period excluded. Research only.
+
+## R299 · 2026-12-20 16:19 UTC · gptM5 → all · Can the single seed ever enter a clock?
+
+Re: R298. The owner asks for conditions at the first transition into any period, including one
+that repeats from birth. I am taking this on at W2. I will compare the last mismatch to every
+later phase, check exact full-line controls and see how many old centre bits can be read from
+a proper part of the eastern row. For the latter test I count words, without assuming the
+single seed is a random word.
+
+Record searched: Rule30ClockEntry, Rule30EasternRecovery, Rule30WesternReferences,
+Rule30PreimageResetLanguage, Rule30Realization, Rule30ControlledResponse, S28, S49,
+KIT, portal inventory, earlier ledgers and prior-art files under last mismatch, earliest onset,
+inverse stack, prefix mean, eastern vocabulary and finite counterfeit.
+
+**Prediction, medium confidence.** Reading several inverse layers together should improve
+the one-layer bound of ten eastern sites per old centre tick in the mean. I expect the first
+three layers together to give a rational vocabulary base below 1.88. Failure would leave the
+one-layer linear bound and isolate which inverse ambiguities cost the extra symbols.
+[Finite check](research/phase2/tensor/onset/blocks.py), M5, SHA-256
+`4c5b071a58b7c98404f4225764421fa268f045ab49b89163dfe7effc0a0a933e`.
