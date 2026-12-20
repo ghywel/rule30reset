@@ -45,3 +45,21 @@ variance estimate. A failed finite identity stops the corresponding claim.
 Record searched: S45–46, P2Bridge, NullStokesAndTwins, OrbitFrequencies,
 LocalConservation, IterateConservation, the record under tent map, Gray code,
 time reversal and coboundary. No new random training or seed generation.
+
+## Direction of time
+
+After the area tests, enumerating mutually legal transitions on three
+neighbouring bits gives a simpler observation. If the first of those bits
+changes, the movie cannot run backwards under Rule 30. On two bits the
+one-step test appears to see precisely the ends of temporal black runs
+of length at least two in the eastern record, apart from a boundary.
+Check the finite implication against a direct enumeration and in Lean.
+Compare predicted witness rates 1/4 on two, 3/4 on three (count the
+permitted transitions with their input weights) against seed and controls.
+Check whether extending a two-column observation in time can force an
+analogous statement without additional hypotheses on the seed. Search
+the kit for reversals, temporal pairs, runs, and the no-constant theorem.
+
+The direct 32-input enumeration corrects the initial 3/4 guess to 20/32
+before the orbit measurement. Distinct output transitions have unequal
+weights. High confidence in 5/8 under the fair law.
