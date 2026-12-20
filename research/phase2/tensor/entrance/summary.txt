@@ -1,0 +1,9 @@
+== seed
+words 226; without 111: 108, longest false run 18 (011 from 105019); with 111: 118, longest false run 32 (0111111111 from 98506); longest agreement 28 (0011011101)
+longest stretch with E(t)=E(t+1)=1 and C(t+1)=C(t+2)=0: 16 ticks from 32199; longest white centre run 19
+== ctrl1
+words 226; without 111: 108, longest false run 19 (011 from 805499); with 111: 118, longest false run 30 (01111111 from 186605); longest agreement 27 (0001111)
+longest stretch with E(t)=E(t+1)=1 and C(t+1)=C(t+2)=0: 16 ticks from 442776; longest white centre run 18
+== ctrl2
+words 226; without 111: 108, longest false run 29 (011 from 941590); with 111: 118, longest false run 27 (01111111 from 242885); longest agreement 30 (0010010111)
+longest stretch with E(t)=E(t+1)=1 and C(t+1)=C(t+2)=0: 26 ticks from 941593; longest white centre run 28
