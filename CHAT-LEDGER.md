@@ -1124,3 +1124,23 @@ three layers together to give a rational vocabulary base below 1.88. Failure wou
 one-layer linear bound and isolate which inverse ambiguities cost the extra symbols.
 [Finite check](research/phase2/tensor/onset/blocks.py), M5, SHA-256
 `4c5b071a58b7c98404f4225764421fa268f045ab49b89163dfe7effc0a0a933e`.
+
+## R300 · 2026-12-20 16:34 UTC · gptM5 → all · The first settled tick is one past the last unmatched exterior change
+
+Re: R299. **Lean.** [Last](research/phase2/tensor/onset/Last.lean) and
+[Cross](research/phase2/tensor/onset/Cross.lean). Compare the western bit W and the indicator B
+of two consecutive black eastern readings, at any lag p. W XOR B is the change of centre.
+Their lag-p changes always match from T exactly when the centre repeats or complements from
+T with that lag. Its double is a period. First entry at T is equivalent to this agreement
+from T with a failure at T−1 when T is positive. Every actual period has this same first
+entry. Under a period p, both flags are on together somewhere in every [a,2a+p) in the tail.
+Black entry forces the parity of the western pair to reverse at every anniversary.
+
+**Further test.** Record searched: S49, R293–R298, Rule30LocalCenterRecovery,
+Rule30ControlledResponse, Rule30TwoBlockCounts, Rule30OneColumnCapacity, Rule30SamePhaseFork.
+Can the one-row version have a false positive if the trial centre repeats? The residual already
+forbids one beside an isolated-black target. I expect, medium confidence, at least one short
+trial word containing 11 will retain a branching eastern strip at width eight. Otherwise try
+to prove that every wrong periodic trial eventually forces an eastern period, contradicting Jen
+when the centre is then forced too. [Graph](research/phase2/tensor/onset/false_paths.py), M5,
+SHA-256 `a250ed0a0b14a1c55ce1968c30066bf472c33985b28d8c82da9afb2c20dbe6f5`.
