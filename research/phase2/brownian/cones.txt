@@ -1,0 +1,32 @@
+101 1/8 covariances 7/64 3/64 1/64 0 0 0 rate 15/64
+area -1/4 covariances 7/16 0 1/32 0 0 0 rate 1/2
+gate 1/4 covariances 3/16 0 0 0 0 0 rate 3/16
+gate 1?11, 11?1 5/256 1/64
+gate 1011, 1101 1/64 3/256
+ray 1 -1/2
+ray 2 1/4
+ray 3 -1/4
+ray 4 5/32
+ray 5 -5/64
+ray 6 77/1024
+ray 7 -141/2048
+ray 8 39/512
+width 1 rank mod 65537 1 of 2
+width 2 rank mod 65537 3 of 4
+width 3 rank mod 65537 6 of 8
+width 4 rank mod 65537 12 of 16
+width 5 rank mod 65537 24 of 32
+width 6 rank mod 65537 48 of 64
+width 7 rank mod 65537 96 of 128
+west forecast 2097152 rows 64 histories 32 distinct probabilities
+right on 0 after 0 lefts 1/4
+right on 0 after 1 lefts 3/8
+right on 0 after 2 lefts 5/16
+right on 0 after 3 lefts 11/32
+right on 0 after 4 lefts 21/64
+right on 1 after 0 lefts 1/4
+right on 1 after 1 lefts 1/8
+right on 1 after 2 lefts 1/16
+right on 1 after 3 lefts 1/32
+right on 1 after 4 lefts 1/64
+slow tracer 524288 rows 16 transcripts per convention, all equal

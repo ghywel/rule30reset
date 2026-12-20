@@ -1964,3 +1964,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Credit:** the steering is known, restated here for column 1 with agreement with the seed. The 25-tick
   equivalence, and the observation that the 121-tick premise contains the exclusion of this periodic column,
   are new in the records checked. No external priority claim.
+
+## P166 · 2026-12-20 · Two neighbouring walks, area and the direction of time
+
+- **Ours.** R319–322, [research note](research/phase2/brownian/README.md).
+  COMPUTED in Lean, the finite area difference counts 101 with imbalance
+  and endpoints, a mark cannot have a short isolated gap, and a western
+  change in a two-frame clip of three adjacent sites defeats reversal. PROOF-SKETCH for the random-row limits, the local covariance
+  rank, the two-site Fibonacci count, and the moving observer.
+- **Known.** [Wolfram](https://www.stephenwolfram.com/publications/a-new-kind-of-science-future-mathematics/)
+  already plotted the centre walk. K83 and the kit at 95a302d, equivalents
+  CATALOG §7.11, Mixing.measure_cells and OrbitFrequencies cover fresh
+  inputs and separated windows. Rule30P2Bridge.cell_crossCorr_eq_shield_S
+  and Rule30NullStokesAndTwins already encode the local sign relation and
+  its telescoping on rays. S45 is the spatial 101 correction. The kit's
+  LocalConservation and IterateConservation concern spatial cancellation.
+  Rule30Prize.no_column_eventually_constant supplies the cofinal changes.
+  TemporalPairs already supplies recurrent 011 and 110 in some column
+  of every five. No claim to those ingredients.
+- **Background.** The Brownian and first-passage limits are classical.
+  [Engel, Friz and Orenshtein](https://arxiv.org/abs/2402.13748) on area
+  corrections, [Friz, Gassiat and Lyons](https://arxiv.org/abs/1302.2531)
+  on the magnetic example, and [Gonzalez, Neu and Teitsworth](https://arxiv.org/abs/1810.07865)
+  on the experimental area diagnostic. [Fukś](https://arxiv.org/abs/2312.11377)
+  used Rule 30 to drive a separate four-state diffusion model.
+- **Found by.** Record searches and checked references listed in the
+  [design](research/phase2/brownian/design.md), then kit source searches
+  for reversal, time direction, temporal pairs and column constancy.
+  The exact specialisations are of interest here. No external priority claim.

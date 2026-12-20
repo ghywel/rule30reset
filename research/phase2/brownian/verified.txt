@@ -1,0 +1,2 @@
+Area.lean 11 headlines 52 constants, no new axioms
+Missing headline fails as expected
