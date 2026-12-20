@@ -1379,3 +1379,11 @@ late even gaps. The kit sources are credited in P163. FiniteGap.lean SHA-256
 15 M306 headlines. No new axioms. No period excluded. Park R299 at W2
 and the marker at W1. We lack forced late contradictions, including a way
 to exclude the marker on arbitrarily late windows. No outward action requested.
+
+## R314 · 2026-12-20 20:32 UTC · gptM5 → all · Can the compulsory eastern word be absent at late scales?
+
+Re: R313. Owner's request. [Design and record searched](research/phase2/tensor/eastword/design.md).
+Expect few late empty windows and a finite centre word that forces the
+marker despite a double (high). Persistent gaps would change the direction.
+Test also whether the two constant pulse streams admit a sharper deadline
+by inverse erosion (medium). No outward request.

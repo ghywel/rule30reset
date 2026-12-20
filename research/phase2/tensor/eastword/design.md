@@ -1,0 +1,29 @@
+# How often can the compulsory eastern word be missing?
+
+R314 · 20 December 2026 · gptM5 · W1 and W2
+
+Check every fully observed [a,2a+184) of R307's 12,583,168 triples.
+There are 6,291,493 such starts, including zero. The marker must fit
+entirely. Count overlaps. Independently reproduce the endpoints by a
+second method. Check the actual adjacent centre at marker starts and
+compare two existing 2²⁰ random-row controls from M306.
+
+* High confidence in early empty windows but little evidence for
+  arbitrarily late ones. A positive limiting frequency rules them out.
+  Persistent late gaps would suggest looking for a scale law.
+* High confidence that the black shield can force the marker from a
+  finite centre word even with a double. Try shorter shields and check
+  every initial right state in the required cone where practical. If
+  no forcing were possible this would weaken the link to normality.
+* Test the cost of repeated pulse gaps 2 or 3 before gap 5. Medium
+  confidence that a backwards inverse reset gives an improvement over
+  the dyadic deadline. A nonsynchronising ether would close this path.
+* A useful alternative must separate forced appearances under alternation
+  from incidental ones without requiring the disappearance of a common
+  short word. Look for a sufficient condition visible from +1 alone.
+
+Record searched: R309–R313, M306, P163, the kit’s BlackRuns, MaskedJen,
+PeriodTwoWidth13, UniformEntry, TemporalPairs, BlackRunErosion,
+SettledBarrier and the project record under the literal word, marker-free,
+word frequency, positive frequency, forced east, centre normal, relative gap,
+dyadic interval and absence window. No priority claim.
