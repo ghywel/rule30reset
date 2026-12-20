@@ -1,0 +1,3 @@
+states 15202
+multiplicative numerator 5447569849326 denominator 1000000000000
+additive numerator 112736149788347 denominator 5000000000000

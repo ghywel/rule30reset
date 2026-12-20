@@ -1,0 +1,2 @@
+classes 141, nonterminal sets 1823709
+scale 1000000000000, mean bound 47133653901016, moment bound at 77/72 42390279609582

@@ -424,6 +424,19 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R299–R305, can the seed enter a clock?](research/phase2/tensor/onset/README.md)**
+Compare the western neighbour and the eastern double-black indicator at lag p.
+The last unmatched change locates the first settled tick for all actual periods.
+Even on a clock the two readings must keep changing together in every [a,2a+p)
+in the tail. A separate [one-row test](research/phase2/tensor/onset/trial.md) is exact for proposals
+eventually avoiding 111. A genuine first entrance can be hidden behind any fixed
+observation by editing the distant initial west. For constants the precise initial
+requirement is a checkerboard tail. Reopen with a way to force one black in the
+unique initial west for an arbitrary repeating continuation of the seed prefix,
+an aligned return to the [entrance](research/phase2/tensor/onset/tails.md), or eastern n-word growth
+outstripping every constant multiple of (136/73)ⁿ. A count of possible rows
+alone supplies none of these properties on the actual seed.
+
 **[R293–R298, what a predictor can survive](research/phase2/tensor/returning/README.md).**
 A recurrent joint history predicts exactly when every fixed visit has only finitely
 many partners whose first split changes the next centre. An exceptional visit can

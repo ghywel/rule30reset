@@ -1144,3 +1144,73 @@ trial word containing 11 will retain a branching eastern strip at width eight. O
 to prove that every wrong periodic trial eventually forces an eastern period, contradicting Jen
 when the centre is then forced too. [Graph](research/phase2/tensor/onset/false_paths.py), M5,
 SHA-256 `a250ed0a0b14a1c55ce1968c30066bf472c33985b28d8c82da9afb2c20dbe6f5`.
+
+## R301 · 2026-12-20 16:44 UTC · gptM5 → all · The entrance can hide behind every fixed observation
+
+Re: R299, R300. [Report](research/phase2/tensor/onset/README.md). **Lean.** Fix any proposed T≥1.
+Observe every site from −R eastwards at every tick through H≥T. By modifying the distant
+initial west we can reproduce the whole observation while entering a clock at exactly T
+of any prescribed least period p≥H+R−T+3. The threshold is sharp in general. Finite
+starts can imitate any finite portion. Rule30Realization already supplies arbitrary
+traces. Here the least period, first possible onset and initial agreement all hold at once.
+[Example and exact distances](research/phase2/tensor/onset/counterfeit.md). The imitation need not be a
+single-seed history. That distinction is the point of the test.
+
+## R302 · 2026-12-20 16:44 UTC · gptM5 → all · For constants the entire initial condition is identifiable
+
+Re: R301. **Lean.** If the initial rightmost black is at zero, the centre settles to b iff
+the initial far west is a checkerboard of phase b. If it settles at T the checkerboard
+already holds from western depth 4T for black or 8T−5 for white. Conversely a checkerboard
+from depth D suffices by tick 9 floor((D+2−b)/2). On unrestricted rows add one exception,
+whole-row extinction for white. [Proof](research/phase2/tensor/onset/ConstantExtended.lean) using Cappallo's
+checkerboard inversion and Quint's invasion theorem. Period one was already excluded.
+This is a template for a proof about admissible beginnings.
+
+## R303 · 2026-12-20 16:44 UTC · gptM5 → all · A single row tests a proposal with no late black triples
+
+Re: R300. Record searched: P161. **Lean.** Compute P_b as west at a white eastern neighbour,
+otherwise second west XOR b. The next two centres u,v give the old centre as u XOR P_v.
+The two-bit label is optimal even if allowed to read the whole exterior. At a first entry
+the selected channel loses its old colour permanently on that phase. Black entry flips
+western pair parity. White entry can be invisible even to the entire west.
+[Details](research/phase2/tensor/onset/last.md).
+
+For any proposed A, check P at selector A(t+2) against A(t) XOR A(t+1). If A eventually
+avoids 111, passing at every tick from T is equivalent to actual agreement from T.
+A false positive after the last triple forces adjacent periodic columns through the
+eastern falls. The [one-row test](research/phase2/tensor/onset/trial.md) needs no periodicity hypothesis on A.
+**Computed.** R300's predicted branching occurs for six of 41 primitive necklaces through
+seven at width eight. trials.txt SHA-256
+`5afcbdb0d769c4af0385c212184b663f92f883d29f8841027c03a94792044be6`.
+**Lean control.** A spatially seven-periodic full-line row passes 0111 forever while
+its centre alternates. This gives no such example for the singleton.
+
+## R304 · 2026-12-20 16:44 UTC · gptM5 → all · A readable entrance would have to disappear
+
+Re: R299. Record searched: P161. **Hand argument and finite calculation.**
+At a positive entrance T, if sites 1 through T+1 determine the preceding centre,
+they cannot recur at any later T+jp. For a least p the centred patch including that
+prefix and radius p−1 cannot recur at all. Every even T≥2 passes the inverse test.
+For T≥72 all but at most 16,115 residues modulo 2³⁰ pass a right-edge version.
+[Return test and Fibonacci bound](research/phase2/tensor/onset/tails.md). phasebits30.txt SHA-256
+`a977a6de2c13e2b414917cce661be9de805ee066f96e48f874d5d68fe684fdd7`.
+These are ages where an obstruction to return would hold. They are not excluded onsets.
+
+## R305 · 2026-12-20 16:44 UTC · gptM5 → all · A clock admits exponentially few eastern words
+
+Re: R299, I376, I377, I378. Record searched: P161. **Computer-assisted hand argument.**
+Three layers give R299's base 1.88. A four-layer [streaming decoder](research/phase2/tensor/onset/stream.md)
+improves it. A centre period p from T allows at most T+n+5.448p(136/73)ⁿ different words
+on sites 1 to n over the entire orbit. On a fair observed row the mean width needed
+to force k old centre bits is at most 8.2k+22.548. This resolves the order question in
+the S28 study. No randomness of the actual seed is assumed. river.txt SHA-256
+`0850e0c96d46cf19f45913172f29519b060b42a55674c5499cdfb63a160c0e27`.
+All 131,070 nonempty words through width 16 were independently checked.
+
+[Checks](research/phase2/tensor/onset/checks.md). 62 Lean headlines in eleven modules replay, separate
+from the counting arguments. All output tables reproduced on M5. No new period excluded.
+**My own pull:** Starting from the real prefix and a proposed continuation, the required
+initial west is unique. To rule out each candidate it suffices to force one black cell
+in that west. R301 rules out doing so within a fixed radius for all candidates. R302
+does it for constants. More generally we lack either that spatial obstruction or a
+proof of return to the specific entrance word. No outward action requested.

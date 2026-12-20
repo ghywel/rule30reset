@@ -1862,3 +1862,32 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   predictor, local finiteness, silent sets, first appearance, return gap,
   recurrence, upper density, frequent markers and white intervals. Related
   vocabulary includes factor frequencies and Morse–Hedlund. No priority claim.
+
+## P161 · 2026-12-20 · First entry, initial western cost and eastern recovery
+
+- **First entry.** R299–R305 [report](research/phase2/tensor/onset/README.md). Jen and Rule30MaskedJen
+  give the moving-edge obstruction. Rule30ClockEntry treats a last western
+  disagreement. Rule30PeriodTwoOnset, Rule30UniformEntry and the finite windows
+  have different hypotheses. Compare Rule30TwoBlockCounts on black-child shields,
+  Rule30OneColumnCapacity on the XOR identity, Rule30SamePhaseFork and
+  Rule30LocalCenterRecovery on western evidence. The centre change identity
+  follows immediately from Rule 30. The work here tracks first onset at all lags
+  including reversals, and checks wrong trial histories on the actual seed.
+- **Controls.** Rule30Realization.seed_perturbation already hides a constant tail
+  behind any finite central observation. The exact T, prescribed least p, whole
+  observed half-strip and the sharp threshold use the same triangular mechanism.
+  Rule30ControlledResponse supplies the eastern aliases. The unrestricted constant
+  criterion combines Rule30CheckerboardLock.pre_clean_cell and
+  Rule30MultiStrainHealing.evol_altZ_shield_and_two_ninths_invasion. See also
+  [Eternal rows](research/phase2/eternal-rows.md).
+- **Eastern words.** Start from [S28](research/rule4/s28/strengthening.md),
+  especially I376–I378. The earlier linear to O(k log k) gap concerns mean
+  prefix length, a different quantity from the exact fixed-history mass.
+  Rule30EasternRecovery, Rule30PreimageResetLanguage, Rule30InverseSpatialPeriod,
+  Rule30InverseSixBlack and Rule30NineStepQuadruple cover the recovery and
+  ancestry mechanisms. The kit's seven-cell vocabulary bound concerns western
+  words. Rule30RenewableEasternObservation asks what the centre forces in the east.
+- **Search.** Local kit, project index, portal inventory, prior-art files and
+  ledgers under earliest onset, last error, last mismatch, entry, preperiod,
+  exterior channels, inverse stack, finite imitation, eastern vocabulary,
+  checkerboard, prefix mean and predecessor. No priority or release claim.
