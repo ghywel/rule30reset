@@ -1,0 +1,7 @@
+All snapshot frontiers, tie counts, winning trials, first forced edits and 110 hard cases verified.
+Last row 1 1 1 gives C[12583168] = 0
+min T+p 12583146 unique suffix 111101000000100111011110
+T p next_two
+350926 12232220 00
+6206134 6377012 11
+11545086 1038060 10

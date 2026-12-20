@@ -62,3 +62,25 @@ for i in earlier(c,17):
 saved={r['p']:(r['T'],r['bonus'],bool(r['primitive']),r['first_black_after_snapshot']) for r in rows('hard.tsv')}
 assert direct==saved
 print('All snapshot frontiers, tie counts, winning trials, first forced edits and',len(saved),'hard cases verified.')
+
+# One more colour is determined exactly by the final row. No future
+# neighbours are fabricated. Count all tight bounds by direct substring search.
+cc,w,e=map(int,raw[-4:-1].decode())
+last=w^(cc|e)
+extended=full+str(last).encode()
+n=len(extended)
+h=0
+while extended.find(extended[-h-1:],0,n-1)>=0:
+    h+=1
+print('Last row',cc,w,e,'gives C['+str(n-1)+'] =',last)
+print('min T+p',n-h,'unique suffix',extended[-h-1:].decode())
+winners=[]
+for t in earlier(extended,h):
+    p=n-t-h
+    assert t==0 or extended[t-1]!=extended[t+p-1]
+    assert primitive(extended[t:t+p])
+    winners.append((t,p,extended[t+h:t+h+2].decode()))
+assert (n-h,winners)==(12583146,[(350926,12232220,'00'),(6206134,6377012,'11'),(11545086,1038060,'10')])
+print('T p next_two')
+for trial in winners:
+    print(*trial)

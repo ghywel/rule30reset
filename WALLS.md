@@ -424,6 +424,14 @@ force arbitrarily late first errors of specific types at common residues. On tic
 the seed, period five for the report needs depth seven with one justified omission or eight
 with none. This is a finite threshold for the report only.
 
+**[R306–R308, can the Neural Engine find a required western black?](research/phase2/tensor/neural/README.md)**
+Parked by R308. The 32-tick model scored 49.998% in the largest later block. The exact
+row lookup beat the trained local model. At N = 12,582,912 every possible 19-bit western
+demand occurs at least five times among distinct continuations with T+p ≤ N. At length 44
+all are distinct. The seed killed every one in 23 further ticks. Larger cutoffs admit
+new proposals. Reopen with a cheap input that ranks later failures reproducibly, or a
+reason the group demanding all white empties at unbounded cutoffs.
+
 **[R299–R305, can the seed enter a clock?](research/phase2/tensor/onset/README.md)**
 Compare the western neighbour and the eastern double-black indicator at lag p.
 The last unmatched change locates the first settled tick for all actual periods.

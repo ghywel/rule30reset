@@ -1891,3 +1891,18 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   ledgers under earliest onset, last error, last mismatch, entry, preperiod,
   exterior channels, inverse stack, finite imitation, eastern vocabulary,
   checkerboard, prefix mean and predecessor. No priority or release claim.
+
+## P162 · 2026-12-20 · Western demands and finite clock tests
+
+- [R306–R308](research/phase2/tensor/neural/README.md). The inversion and first-difference arguments are
+  left permutivity, known and reproved here. See Rule30Realization, R301 and P161.
+  M305 and R293–R298 already concern finite prediction on recurrent histories.
+- Rule30FactorWindow uses pairwise distinct 26-bit factors to force T+p ≥ 16,359.
+  [Dyer and collaborators](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-8d0638)
+  have a verified bound of 131,055. Here the independent check needs only one
+  terminal suffix absent earlier. The 12,583,146 bound is computed. No verifier
+  or priority claim. Grouping cyclic predictions counts possible demands at
+  one fixed cutoff, with no restriction on later starts.
+- Record searched: kit, index, portal inventory, prior-art files and ledgers
+  for Core ML, neural network, Z algorithm, terminal repeat, factor window,
+  cyclic prefix, Fine-Wilf, trie and western edits.

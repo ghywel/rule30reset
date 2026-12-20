@@ -173,8 +173,61 @@ Index number(const std::string& arg) {
     return static_cast<Index>(v);
 }
 
+// The next h symbols repeat the last p cyclically. Sort once on all 63
+// bits, then project to shorter prefixes. Only the first n bits are read.
+void groups(const Bits& c, const Profile& x) {
+    const auto n=x.n;
+    constexpr int width=63;
+    std::vector<std::uint64_t> keys;
+    keys.reserve(n);
+    std::uint64_t word=0;
+    for (Index p=1; p<=n; ++p) {
+        word=(word>>1) | (std::uint64_t(c[n-p]-'0')<<(width-1));
+        if (!x.primitive[p]) continue;
+        auto key=word;
+        if (p<width) for (Index j=p; j<width; ++j)
+            key |= std::uint64_t(c[n-p+j%p]-'0')<<(width-1-j);
+        keys.push_back(key);
+    }
+    std::sort(keys.begin(),keys.end());
+    std::cout << "h\toccupied\tsingletons\tmin_size\tmax_size\n";
+    for (int h=1; h<=width; ++h) {
+        Index occupied=0, singletons=0, lo=n, hi=0;
+        auto last=keys.front()>>(width-h);
+        Index size=0;
+        auto finish=[&]() {
+            ++occupied;
+            if (size==1) ++singletons;
+            lo=std::min(lo,size);
+            hi=std::max(hi,size);
+        };
+        for (auto key: keys) {
+            auto prefix=key>>(width-h);
+            if (last!=prefix) {
+                finish();
+                last=prefix;
+                size=0;
+            }
+            ++size;
+        }
+        finish();
+        if (occupied<(std::uint64_t(1)<<h)) lo=0;
+        std::cout << h << '\t' << occupied << '\t' << singletons << '\t'
+                  << lo << '\t' << hi << '\n';
+        if (hi==1) break;
+    }
+}
+
 int main(int argc, char** argv) try {
     if (argc==2 && std::string(argv[1])=="--self-test") { selfTest(); return 0; }
+    if (argc==4 && std::string(argv[1])=="--groups") {
+        Bits c=load(argv[2]);
+        auto n=number(argv[3]);
+        if (!n || n>c.size()) throw std::runtime_error("invalid prefix");
+        c.resize(n);
+        groups(c,Profile(c,n));
+        return 0;
+    }
     if (argc<2) throw std::runtime_error(
         "usage: zprofile FILE.cols [N ...] [--profile NEW_FILE.tsv [--min-bonus K]]");
     Bits c=load(argv[1]);
