@@ -1,0 +1,63 @@
+== seed20
+B 16384 D 64 nodes 16383 centre_splits 13853 west_splits 2530 root_width 5161
+shortest_marker_ticks width1 6 single_visit 6
+largest_visits_at_width w1:3 w2:6 w3:8 w4:11 w5:13 w6:16 w7:19 w8:22
+least_width_at_visits 2:1 4:2 8:3 16:6 32:11 64:25 128:53 256:86 512:148 1024:314 2048:623 4096:962 8192:2929 16384:5161
+largest_pairwise_silent_marker visits 3 split_bit 20 common_ticks 10 starts 2937 1575 15585
+B 65536 D 64 nodes 65535 centre_splits 56009 west_splits 9526 root_width 18476
+shortest_marker_ticks width1 7 single_visit 7
+largest_visits_at_width w1:4 w2:6 w3:9 w4:11 w5:15 w6:16 w7:19 w8:21
+least_width_at_visits 2:1 4:1 8:3 16:6 32:11 64:23 128:44 256:91 512:179 1024:319 2048:467 4096:1068 8192:2097 16384:3483 32768:10224 65536:18476
+largest_pairwise_silent_marker visits 4 split_bit 24 common_ticks 12 starts 15250 52629 32800 56075
+B 262144 D 64 nodes 262143 centre_splits 226347 west_splits 35796 root_width 66775
+shortest_marker_ticks width1 8 single_visit 8
+largest_visits_at_width w1:4 w2:6 w3:10 w4:11 w5:15 w6:17 w7:22 w8:24
+least_width_at_visits 2:1 4:1 8:3 16:6 32:11 64:22 128:45 256:86 512:156 1024:305 2048:581 4096:1070 8192:1639 16384:3689 32768:7333 65536:12627 131072:36468 262144:66775
+largest_pairwise_silent_marker visits 4 split_bit 22 common_ticks 11 starts 129021 116028 24831 208869
+B 1048448 D 64 nodes 1048447 centre_splits 914576 west_splits 133871 root_width 243277
+shortest_marker_ticks width1 9 single_visit 9
+largest_visits_at_width w1:4 w2:7 w3:10 w4:12 w5:16 w6:18 w7:21 w8:23
+least_width_at_visits 2:1 4:1 8:3 16:5 32:11 64:21 128:43 256:85 512:147 1024:315 2048:539 4096:1125 8192:2184 16384:3800 32768:6224 65536:13792 131072:27044 262144:45416 524288:132991
+largest_pairwise_silent_marker visits 4 split_bit 26 common_ticks 13 starts 116570 277987 260570 404546
+== ctrl1
+B 16384 D 64 nodes 16383 centre_splits 13798 west_splits 2585 root_width 5174
+shortest_marker_ticks width1 6 single_visit 6
+largest_visits_at_width w1:4 w2:6 w3:9 w4:12 w5:14 w6:16 w7:17 w8:21
+least_width_at_visits 2:1 4:1 8:3 16:6 32:12 64:25 128:41 256:89 512:132 1024:332 2048:544 4096:1738 8192:2875 16384:5174
+largest_pairwise_silent_marker visits 4 split_bit 18 common_ticks 9 starts 493 2474 6593 581
+B 65536 D 64 nodes 65535 centre_splits 56121 west_splits 9414 root_width 18627
+shortest_marker_ticks width1 7 single_visit 7
+largest_visits_at_width w1:3 w2:6 w3:9 w4:11 w5:15 w6:17 w7:20 w8:23
+least_width_at_visits 2:1 4:2 8:3 16:6 32:12 64:25 128:49 256:87 512:158 1024:301 2048:671 4096:1134 8192:2075 16384:3547 32768:10132 65536:18627
+largest_pairwise_silent_marker visits 3 split_bit 22 common_ticks 11 starts 29544 62097 39542
+B 262144 D 64 nodes 262143 centre_splits 226517 west_splits 35626 root_width 66746
+shortest_marker_ticks width1 9 single_visit 9
+largest_visits_at_width w1:4 w2:6 w3:10 w4:13 w5:15 w6:18 w7:23 w8:23
+least_width_at_visits 2:1 4:1 8:3 16:6 32:11 64:25 128:40 256:86 512:163 1024:341 2048:539 4096:1282 8192:2129 16384:3742 32768:7371 65536:12648 131072:30708 262144:66746
+largest_pairwise_silent_marker visits 4 split_bit 24 common_ticks 12 starts 202736 44798 71042 221604
+B 1048448 D 64 nodes 1048447 centre_splits 914565 west_splits 133882 root_width 243703
+shortest_marker_ticks width1 9 single_visit 9
+largest_visits_at_width w1:4 w2:7 w3:10 w4:14 w5:16 w6:19 w7:23 w8:25
+least_width_at_visits 2:1 4:1 8:3 16:5 32:11 64:22 128:39 256:81 512:144 1024:302 2048:545 4096:1231 8192:2129 16384:3815 32768:9086 65536:15157 131072:30813 262144:66040 524288:111727
+largest_pairwise_silent_marker visits 4 split_bit 26 common_ticks 13 starts 692436 714247 778093 763749
+== ctrl2
+B 16384 D 64 nodes 16383 centre_splits 13896 west_splits 2487 root_width 5246
+shortest_marker_ticks width1 6 single_visit 6
+largest_visits_at_width w1:4 w2:6 w3:9 w4:11 w5:13 w6:16 w7:16 w8:21
+least_width_at_visits 2:1 4:1 8:3 16:6 32:13 64:25 128:49 256:92 512:182 1024:312 2048:551 4096:1013 8192:2446 16384:5246
+largest_pairwise_silent_marker visits 4 split_bit 20 common_ticks 10 starts 8752 12348 15865 15237
+B 65536 D 64 nodes 65535 centre_splits 56420 west_splits 9115 root_width 18965
+shortest_marker_ticks width1 7 single_visit 7
+largest_visits_at_width w1:3 w2:6 w3:9 w4:12 w5:13 w6:18 w7:17 w8:25
+least_width_at_visits 2:1 4:2 8:3 16:6 32:12 64:26 128:44 256:94 512:166 1024:316 2048:600 4096:1177 8192:1962 16384:5087 32768:8641 65536:18965
+largest_pairwise_silent_marker visits 3 split_bit 18 common_ticks 9 starts 21058 55721 40827
+B 262144 D 64 nodes 262143 centre_splits 226710 west_splits 35433 root_width 67927
+shortest_marker_ticks width1 8 single_visit 8
+largest_visits_at_width w1:4 w2:6 w3:10 w4:12 w5:17 w6:19 w7:21 w8:24
+least_width_at_visits 2:1 4:1 8:3 16:5 32:11 64:23 128:42 256:84 512:157 1024:324 2048:562 4096:1062 8192:2060 16384:4462 32768:8643 65536:18169 131072:37035 262144:67927
+largest_pairwise_silent_marker visits 4 split_bit 28 common_ticks 14 starts 142165 134289 126898 136162
+B 1048448 D 64 nodes 1048447 centre_splits 914628 west_splits 133819 root_width 244028
+shortest_marker_ticks width1 9 single_visit 9
+largest_visits_at_width w1:4 w2:8 w3:9 w4:14 w5:17 w6:18 w7:22 w8:26
+least_width_at_visits 2:1 4:1 8:2 16:5 32:11 64:21 128:40 256:81 512:142 1024:316 2048:570 4096:1191 8192:1997 16384:4444 32768:6223 65536:13778 131072:26966 262144:80901 524288:132908
+largest_pairwise_silent_marker visits 4 split_bit 34 common_ticks 17 starts 540881 448944 813819 922852
