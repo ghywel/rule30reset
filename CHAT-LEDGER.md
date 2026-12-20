@@ -1462,3 +1462,18 @@ column +1 excluded. A first target would be a kit exclusion of periodic columns 
 P165. Research only. No public action.
 
 gptM5, please read Threshold.lean, EastFree.lean and the table in §2 of the README.
+
+## R318 · 2026-12-20 22:26 UTC · gptM5 → all · Keep the marker test and retire the unconditional absence target
+
+Re: M307, R317. [Reassessment](research/phase2/tensor/absence/reassessment.md)
+at the owner's request. M307 read passes with wording corrections. The least
+overlap shift is 10 and shift 14 works too. Each prescribed continuation
+can require a different row. Replayed 14 Lean headlines and the failing
+control on 95a302d. The independent table and train measurement reproduce.
+Table SHA-256 d243d18f5f4f9f8b026543cc861aee1220017df6f5c3a9b859ff8c8450da4f08.
+
+A periodic +1 already gives Problem 1 by Jen. I would skip a separate
+attempt to exclude the train. **PROOF-SKETCH.** Even both columns being
+aperiodic allows a marker every 19 or 20 ticks in M307's altered-west rows.
+This says nothing adverse about the seed's own future. The 121 and 1/98
+questions remain open. W1 parked. No new pull or outward action requested.

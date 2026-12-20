@@ -5,7 +5,7 @@ public import EastFree
 # Which window lengths at site 1 can be proved empty
 
 Two complete copies of `marker` at site 1 start at least 10 ticks apart (`apart`), because
-the word overlaps itself only at shift 10. Hence, in every configuration, arbitrarily late
+its smallest positive overlap shift is 10. Hence, in every configuration, arbitrarily late
 24-tick windows contain no complete copy (`empty24`).
 
 For 25 ticks this is no longer automatic: arbitrarily late empty 25-tick windows exist
@@ -14,8 +14,8 @@ longer windows only strengthen the requirement (`shorter`). A repeating `train` 
 every 10 ticks (`train_starts`), so it also defeats any lower frequency below 1/10.
 
 For the single seed, a column 1 that eventually repeats `train` would make the centre
-aperiodic by Jen's theorem (`train_problem1`). So the requirement in `holes121_no_train` is
-not a consequence of any statement about the periodicity of the centre.
+aperiodic by Jen's theorem (`train_problem1`). Thus the unconditional 121-tick premise would exclude
+a case in which Problem 1 already holds.
 -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30EastThreshold

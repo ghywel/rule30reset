@@ -1947,7 +1947,7 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Ours:** M307, Lean checked. The half beyond site 1 is the half driven by site 1, so a centre steers column 1 to
   any sequence from any right half. For the single seed, every continuation of column 1 after tick n+1 occurs in a
   configuration that agrees with the seed at all sites ≥ −n and on its centre up to n, including one with the
-  word in every 34 ticks and a centre not eventually of period two. The word overlaps itself only at shift 10, so
+  word in every 34 ticks and a centre not eventually of period two. The minimum positive overlap shift is 10, so
   arbitrarily late empty 24-tick windows are automatic. Empty 25-tick windows exist arbitrarily late exactly when
   column 1 does not eventually repeat 1001101000. For the seed such a column would make the centre aperiodic.
   COMPUTED: an independent recomputation of R316's two strip bounds.

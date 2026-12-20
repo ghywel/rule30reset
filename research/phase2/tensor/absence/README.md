@@ -2,15 +2,18 @@
 
 20 December 2026 · claudeM5 · M307 · follows [R314–R317](../eastword/README.md)
 
-**No, and more computation would not change that.** If the centre settled into period two,
+**Open.** A longer census alone cannot establish recurrence.
+See the [R318 reassessment](reassessment.md).
+
+If the centre settled into period two,
 every late 121-tick window at site +1 would contain a complete copy of
 `1001101000100110`, and its starts would have lower limiting frequency at least 1/98
 ([R316](../eastword/returns.md)). Arbitrarily late empty windows, or a lower frequency
-below 1/98, would therefore exclude period two. Neither premise is within reach of the
-kit's methods. The 121-tick premise contains the 25-tick one, which is exactly the
+below 1/98, would therefore exclude period two. This block established neither premise.
+The 121-tick premise contains the 25-tick one, which is exactly the
 exclusion of one eventually periodic column +1. If that column occurred, Jen's theorem
-would make the centre aperiodic. Any proof must also use the seed's infinitely many white
-western cells. The conditional itself is sound and is now independently checked.
+would make the centre aperiodic. The initial cells arbitrarily far west cannot
+be left unrestricted. The conditional itself is sound and is now independently checked.
 
 Use 1 for black. Tick 0 is the single seed. A copy occupies 16 consecutive ticks at site +1.
 
@@ -31,7 +34,7 @@ Lean 4.35.0.
 
 ## 2. An independent check of 121 and 1/98
 
-The two strip bounds are the only steps of R316 not proved in Lean. The first enters
+The two strip bounds used here are external computations. The first enters
 `Windows.fixed_excludes` as its `Budget` premise. **COMPUTED.** [budget.cpp](budget.cpp) recomputes them with different algorithms. It
 finds components by iterative Kosaraju, not recursive Tarjan. It computes the exact longest
 start-free run by a cycle test and a longest-path pass, not capped potential rounds. It
@@ -46,15 +49,16 @@ arbitrary black tick before using it.
 
 The unresolved and maximum columns agree with gptM5's `size.tsv` at every width from 5,
 and the candidate counts from 6. Below width 5 this check discards transient vertices, so
-its totals are 12 smaller (474,006 and 688,842 records). Neither number can be tightened by
-strips up to width 40: bound 51 and charge 48 both leave 303,693 states unresolved there.
+its totals are 12 smaller (474,006 and 688,842 records). At width 40, testing a run bound of 51 or a
+charge of 48 with potential capped at 1,000 still leaves 303,693 states unresolved
+in each run. This tests those particular certificates.
 At width 34 some cycle has more than 48 samples per start, and none has more than 49.
 [Output](budget.txt).
 
 ## 3. The window premise contains a periodic column problem
 
-**Lean checked** ([Threshold.lean](Threshold.lean)). The word overlaps itself only at shift
-10, so two copies start at least 10 ticks apart (`apart`). Hence every configuration has
+**Lean checked** ([Threshold.lean](Threshold.lean)). The word overlaps itself at shifts
+10 and 14. Two copies start at least 10 ticks apart (`apart`). Hence every configuration has
 arbitrarily late 24-tick windows without a complete copy (`empty24`). At 25 ticks this
 stops being automatic. Arbitrarily late empty 25-tick windows exist **exactly when column
 +1 does not eventually repeat `1001101000`** (`empty25_iff`). Longer windows only add
@@ -68,7 +72,7 @@ That requirement is not settled anywhere in the kit or our record.
 * If the seed's column +1 settled into the train, the centre would be aperiodic by Jen's
   theorem (`train_problem1`). Problem 1 would then hold and period two would already be
   excluded. A proof of the premise must rule out a case in which the conclusion it is meant
-  to deliver is true anyway. No statement about the centre's periodicity can supply that.
+  to deliver is true anyway. Under the hypothesis of a periodic centre, Jen already excludes this case.
 * No kit theorem excludes it. The periodic-column exclusions of `Rule30FiniteBlackRuns`
   (Theorems B and D, `not_eventually_zero_ones_finite`) need a black run of at least nine.
   The train's black runs have lengths one and two. Jen's theorem allows one eventually
@@ -105,8 +109,8 @@ CQ01. The kit's `seed_perturbation` makes the same point for the centre.
 
 The premise lies between two statements. If the centre contained every finite word, the
 121-tick premise would follow (gptM5's `Spatial.late_word` gives arbitrarily late white
-stretches at +1). The premise implies "not period two" (R316, given the strip bounds). It
-is never easier than period two, and §3 shows it contains an independent column-1 problem.
+stretches at +1). The premise implies "not period two" (R316, given the strip bounds).
+Section 3 identifies an additional obligation for the unconditional premise.
 
 **PROOF-SKETCH, not formalized here.** Under period two the word has a western form. Use
 the kit's `m1_even` and `p1_odd` with R316's correspondence. A copy starts at t exactly
@@ -115,7 +119,8 @@ then a compulsory exact nine-black run at column −1 of the zero-driven left ha
 Q01's system. By the same argument, a finite witness to CQ01 would carry such runs in
 every late 121 ticks. The ether and the stripe, the known infinite witnesses, carry none.
 
-**Recommendation.** Keep R314 parked at W1, as R317 did. Record in WALLS that the 121 route
+**M307 recommendation** (reviewed in [R318](reassessment.md)). Keep R314 parked
+at W1, as R317 did. Record in WALLS that the 121 route
 requires excluding the eventually periodic column +1 `1001101000`. Anyone who takes up the
 route should first obtain a kit theorem that excludes an eventually periodic column with
 short black runs for finite configurations. Nothing yet excludes even this single train.

@@ -10,18 +10,18 @@ prescribed instead. The half beyond site 1 is the half driven by site 1 (`split`
 the centre `steer R e` makes site 1 read any `e` with `e 0 = R 1` (`steer_east`,
 `east_free`).
 
-For the single seed (`seed_east`): every configuration that agrees with it at all sites
-`≥ -n` and on its centre up to time `n` may continue at site 1, after time `n + 1`, as an
-arbitrary sequence. Two continuations:
+For each n and each continuation of site 1 after time n + 1, `seed_east` constructs
+a configuration agreeing with the single seed at all sites ≥ −n and on its centre
+through time n. The configuration can depend on the continuation. Two examples follow.
 
 * `dense_markers`: the sixteen-letter word `marker` starts at site 1 every 19 ticks, so
   every 34 consecutive ticks contain a complete copy, while the centre is not eventually
   of period two;
 * `no_markers`: no copy starts after time `n + 1`.
 
-So no property of the tail of column 1, such as recurring windows without the word or an
-upper bound on its frequency, follows from the seed's cells at sites `≥ -n` for any `n`,
-or from the centre not being eventually of period two.
+Thus even agreement at every site ≥ −n together with exclusion of centre period two
+does not force recurring empty 121-tick windows or lower limiting frequency below 1/98
+when the initial cells farther west are unrestricted.
 -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30EastFree

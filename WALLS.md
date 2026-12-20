@@ -72,14 +72,22 @@ Adding one more white can erase a difference between passing states. The first s
 enumeration occurs at nine odd readings. Agreement of physical states is equivalent to agreement of the
 whole remaining space-time region (proof sketch). A test of first failure alone may forget more.
 
+**[M307 and R318, reassessment](research/phase2/tensor/absence/reassessment.md)** (20 December).
+Retire unconditional marker absence as an active target. It would also have to rule out
+the ten-tick repeat `1001101000` at +1, a case where Jen already gives Problem 1.
+Even an aperiodic centre and an aperiodic +1 can coexist with a marker every 19 or 20
+ticks if the distant west is free (proof sketch). The true seed has no such freedom.
+Keep the bounds as tests. Reopen with a constraint from the white west at arbitrary
+depth or a way to rule out a surviving family in one actual evolution.
+
 **[R314–R317, fixed eastern windows](research/phase2/tensor/eastword/README.md)** (20 December).
 Arbitrarily late empty [a,2a+184) windows would disprove centre normality
 (Lean checked driver). The width-32 and width-34 computations with R313
 instead require a complete marker in every sufficiently late **121 ticks**
 and a lower limiting frequency of at least **1/98** if the centre alternates.
 The graphs are checked outside Lean. The seed gives 208 hits in 12,583,168
-ticks, closest pair 175 apart. Reopen with a proof of cofinal fixed holes
-or a lower limiting frequency below the threshold. Independent fresh bits
+ticks, closest pair 175 apart. Either cofinal fixed holes or a lower limiting
+frequency below the threshold would suffice. Independent fresh bits
 beyond the strip can sustain the bounds even with aperiodic output.
 
 **[R313, a forced word next to alternation](research/phase2/tensor/jumps/finite.md)** (20 December).
