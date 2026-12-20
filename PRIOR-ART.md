@@ -1924,3 +1924,20 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   Compare bair82's SevenCellChannel and Kurtuluş's DrivenSevenCell for the western
   growth route noted by M306. Search terms and scope in [design](research/phase2/tensor/jumps/design.md).
   No claim of priority or new period exclusion.
+
+## P164 · 2026-12-20 · Frequency and spacing of the compulsory eastern word
+
+- [R314–R317](research/phase2/tensor/eastword/checks.md) use P163 for the marker,
+  Rule30GatePulseReturn for its local test, Rule30UniformEntry for the onset
+  and nine pairs, and Rule30PeriodTwoExclusions for 225. Placego L1569,
+  R69, K77, I178 and R191–192 already supply the ingredients for the eventual
+  53-sample maximum. R191–192 also code the gate by the locations of fives.
+  The 121-tick consequence is rederived here without assuming the full
+  width-43 classification. The width-34 potential gives a mean bound. The
+  finite two-exception and separation tests concern transients as well.
+- Rule30BlackRuns and Rule30FiniteBlackRuns give the shield. Rule30Realization
+  and the kit equivalents Genericity and Mixing supply trace realization,
+  the triangular argument and results for generic or typical rows. Here
+  Spatial.lean uses the shield to force an arbitrary radius-j block by 11j+1
+  centre ticks, giving the dense-orbit equivalence for an individual row.
+  [Scope of search](research/phase2/tensor/eastword/design.md). No priority claim.

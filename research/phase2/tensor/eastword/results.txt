@@ -1,0 +1,15 @@
+7b8be0db26f8aec0ff80dc2906a24495802b89d936f0bc8afbdd39f6e0d763dd  marker.bin
+Verified 16384 cones for the five-cell test
+W32 verified 474018 records, 1896072 double steps, sample count <= 53 * marks + 52 on the final tail
+W34 verified 688854 records, 2755416 double steps, sample count <= 49 * marks + 54 on the final tail
+Finite right half: marker starts 2 and 108, no complete copy in [3,123)
+Width 32: all loop seams verified, start spacings 106 and 90 ticks
+The sampled gate reads 100001 once per loop, at sample 2
+Width 34: return loops give sample spacings [49] and [49,43]
+age one, terminal 33, closure 328071 2671 18504
+possible endpoints for 4 0
+possible endpoints for 22 0
+3 23 82790 1048 24801 0
+2 32 1639708 29963 1247251 0
+29 399430 2176 2198 29.0 4.0
+Rejected a false one-cell certificate

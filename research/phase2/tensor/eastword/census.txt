@@ -1,0 +1,27 @@
+single 12583168 ticks, 208 hits, 10 with alternating centre
+  Empty growing windows 22964 of 6291493 inclusive ranges [(0, 1504), (3179, 16142), (39889, 42956), (105989, 111415)]
+  Empty 121-tick windows 12561000 of 12583048
+  Closest starts (distance, first, next) (175, 1901372, 1901547)
+  First hits [3178, 32454, 39888, 86082, 105988, 223000, 293278, 300888, 306967, 365306] last 12523209
+  Four successive odd starts [1901547, 1918173, 1925279, 1943557] sample spacings [8313, 3553, 9139]
+  Alternating centre [1630194, 1767849, 1786472, 3972293, 5318395, 6423736, 6550437, 10064481, 10949074, 11565082] empty if required [(0, 815012), (1786473, 1986062)]
+  Start parities Counter({0: 118, 1: 90})
+  Empty for parity 0 [(0, 1504), (3179, 16142), (39889, 42956), (105989, 111415)]
+  Empty for parity 1 [(0, 153399), (306968, 324235)]
+  Simultaneous 11 at centre 47
+  Hits per 2^20 start positions (last bin has 241) [16, 26, 15, 17, 14, 16, 20, 15, 17, 16, 16, 20, 0]
+  First hit centre 1100101010101011
+  Boundary 111415 223014 []
+  Boundary 111416 223016 [223000]
+seed 1048576 ticks, 16 hits, 0 with alternating centre
+  Empty growing windows 22964 of 524197 inclusive ranges [(0, 1504), (3179, 16142), (39889, 42956), (105989, 111415)]
+  Empty 121-tick windows 1046760 of 1048456
+  Closest starts (distance, first, next) (6053, 908174, 914227)
+ctrl1 1048576 ticks, 13 hits, 3 with alternating centre
+  Empty growing windows 33403 of 524197 inclusive ranges [(0, 9126), (18423, 42698)]
+  Empty 121-tick windows 1047078 of 1048456
+  Closest starts (distance, first, next) (4459, 588433, 592892)
+ctrl2 1048576 ticks, 16 hits, 3 with alternating centre
+  Empty growing windows 47355 of 524197 inclusive ranges [(0, 47354)]
+  Empty 121-tick windows 1046760 of 1048456
+  Closest starts (distance, first, next) (7640, 1005726, 1013366)

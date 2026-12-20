@@ -72,6 +72,16 @@ Adding one more white can erase a difference between passing states. The first s
 enumeration occurs at nine odd readings. Agreement of physical states is equivalent to agreement of the
 whole remaining space-time region (proof sketch). A test of first failure alone may forget more.
 
+**[R314–R317, fixed eastern windows](research/phase2/tensor/eastword/README.md)** (20 December).
+Arbitrarily late empty [a,2a+184) windows would disprove centre normality
+(Lean checked driver). The width-32 and width-34 computations with R313
+instead require a complete marker in every sufficiently late **121 ticks**
+and a lower limiting frequency of at least **1/98** if the centre alternates.
+The graphs are checked outside Lean. The seed gives 208 hits in 12,583,168
+ticks, closest pair 175 apart. Reopen with a proof of cofinal fixed holes
+or a lower limiting frequency below the threshold. Independent fresh bits
+beyond the strip can sustain the bounds even with aperiodic output.
+
 **[R313, a forced word next to alternation](research/phase2/tensor/jumps/finite.md)** (20 December).
 Every [a,2a+184) contains a double at the centre or `1001101000100110` at +1.
 Under alternation seven triples and nine four-letter words recur at +1 in every

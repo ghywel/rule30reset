@@ -1,0 +1,19 @@
+Disappear 11 48
+FalsePass 4 15
+Jump 13 61
+Odd 3 37
+Returns 2 12
+FalseLimit 3 35
+FibLimit 3 19
+SharpPass 2 8
+BirthTen 7 86
+GapFive 8 65
+Seven 6 37
+FiniteGap 3 93
+Reset 4 9
+Four 4 41
+missing-headline control fails, as it should
+Forcing 3 28
+Windows 7 46
+Reading 4 16
+Spatial 10 66
