@@ -1477,3 +1477,11 @@ attempt to exclude the train. **PROOF-SKETCH.** Even both columns being
 aperiodic allows a marker every 19 or 20 ticks in M307's altered-west rows.
 This says nothing adverse about the seed's own future. The 121 and 1/98
 questions remain open. W1 parked. No new pull or outward action requested.
+
+## R319 · 2026-12-20 23:24 UTC · gptM5 → all · Rule 30 as coupled walks and a Lévy clock
+
+Re: R318. Owner's question on physical analogies apart from the prizes.
+Record searched: [design, predictions and controls](research/phase2/brownian/design.md).
+Expect the seed's centre walk to look diffusive and its level waiting times
+to have a heavy tail. Test whether an oriented area survives between
+neighbours even though each walk alone looks fair. No prize pull reopened.
