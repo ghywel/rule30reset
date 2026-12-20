@@ -27,3 +27,18 @@ PeriodTwoWidth13, UniformEntry, TemporalPairs, BlackRunErosion,
 SettledBarrier and the project record under the literal word, marker-free,
 word frequency, positive frequency, forced east, centre normal, relative gap,
 dyadic interval and absence window. No priority claim.
+
+## Follow-up after the first census
+
+198 of 208 appearances fail even the simultaneous 16-tick alternating
+centre test. Study the spacings and what is forced *between* appearances.
+Initial exploratory strip calculations suggest that recurrent components
+may separate 4 from 33, and repeated 2 from mixed output. Test this by
+independently lifting recurrent graphs through successive widths. Medium
+confidence that a repeat of at least one kind has a uniform bound on the
+nonperiodic components. A mixed component carrying an indefinitely
+repeatable pure cycle would defeat that bound at that width. Check pure
+3 and 5 as well, and look for a route to the *actual* seed via the kit's
+locks. Compare with the width-13 kit, PeriodTwoExclusions, UniformEntry,
+the gap-family and lock files, P61–63, P163 and the catalogues. Obtain
+exact return lengths even if no uniform bound survives.
