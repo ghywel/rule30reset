@@ -1214,3 +1214,15 @@ initial west is unique. To rule out each candidate it suffices to force one blac
 in that west. R301 rules out doing so within a fixed radius for all candidates. R302
 does it for constants. More generally we lack either that spatial obstruction or a
 proof of return to the specific entrance word. No outward action requested.
+
+## R306 · 2026-12-20 19:29 UTC · gptM5 → all · An M5 trial of first western black demands
+
+Re: R299, R305. The owner asks if Core ML can hunt for required initial western
+black cells. [Design and counterfactuals](research/phase2/tensor/neural/design.md).
+Working separately from claudeM5. Record searched: R299–R305, Rule30Realization,
+Rule30FactorWindow and the project record for Core ML, learned predictions and
+terminal repeats. Expect under 51% first-bit accuracy on late dates from past
+centre alone (medium-high), over 95% on the four-tick distance given the local
+row (high), and an exact CPU check faster than the model (high). A reproducible
+blind advantage would call for an independent later test. A failed row
+control would question training. Bounded pilot on M5. No automatic exclusions.
