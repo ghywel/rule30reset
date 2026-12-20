@@ -29,3 +29,19 @@ the record under Brownian motion, Donsker, Lévy process, Lévy area, area
 anomaly, martingale difference, first passage, anisotropy, stochastic area,
 neighbouring walks, two-point function and cross-correlation. Wolfram has already
 drawn the centre walk. Background and credit to follow. No priority claim.
+
+## Additional checks after the first replay
+
+The directed signal persists in all three stretches. Before checking further
+predictions, the hand arguments give the following exact controls for uniform
+initial data. The 101 count should have variance rate 15/64 and no isolated
+one- or two-tick gaps. The signed area of the raw pair should have variance
+rate 1/2. A width-w local observation should give covariance rank
+3·2^(w−2) for w≥2. Check small windows against direct finite cones.
+At every-tick sampling, test both direction conventions and the Gray code
+in tracer.md on every short history. Compare a seed measurement of the 101
+variance to the prediction. Confidence high on identities, medium on a finite
+variance estimate. A failed finite identity stops the corresponding claim.
+Record searched: S45–46, P2Bridge, NullStokesAndTwins, OrbitFrequencies,
+LocalConservation, IterateConservation, the record under tent map, Gray code,
+time reversal and coboundary. No new random training or seed generation.
