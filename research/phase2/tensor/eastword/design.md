@@ -42,3 +42,13 @@ repeatable pure cycle would defeat that bound at that width. Check pure
 locks. Compare with the width-13 kit, PeriodTwoExclusions, UniformEntry,
 the gap-family and lock files, P61–63, P163 and the catalogues. Obtain
 exact return lengths even if no uniform bound survives.
+
+## Tightness and controls
+
+R69, I178 and R191–192 suggest 53 samples, i.e. 106 ticks between starts.
+Try for a smaller independent certificate than the width-43 classification.
+Test a shortened countdown of 51, a broken proof file, the longest gap
+on genuine rows and whether a *mean* bound beats the worst return. Medium
+confidence the smaller deadline fails on the graph, lower confidence a
+finite row realizes the full length. A verified shorter bound beats the
+grammar consequence. If only the mean improves, state it separately.
