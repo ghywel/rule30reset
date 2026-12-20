@@ -1,0 +1,27 @@
+{
+  "trace": {
+    "epoch": 2,
+    "loss": 0.6935701966285706,
+    "widths": [
+      32,
+      64,
+      64,
+      4
+    ],
+    "train_examples": 131037,
+    "weights_sha256": "b7d2f335b22bfb4bffcf9672bc43bdd79b82f01f3838bc7db6f17efdd35c6cba"
+  },
+  "cone": {
+    "epoch": 61,
+    "loss": 0.0015772541519254446,
+    "widths": [
+      9,
+      128,
+      128,
+      128,
+      4
+    ],
+    "train_examples": 512,
+    "weights_sha256": "aaced9b6c9ae4b597468c47c61c41ce3678e1307d346a25607dedd684f5f3929"
+  }
+}
