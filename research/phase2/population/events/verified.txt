@@ -1,0 +1,6 @@
+WestWords.lean 5 headlines 85 constants, no new axioms
+EastWords.lean 3 headlines 55 constants, no new axioms
+EventCopies.lean 1 headlines 126 constants, no new axioms
+Three.lean 15 headlines 172 constants, no new axioms
+EastAge.lean 5 headlines 22 constants, no new axioms
+Flanked.lean 2 headlines 38 constants, no new axioms

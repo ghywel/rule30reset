@@ -2176,3 +2176,19 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
 - **Credit.** The witness is known. The portal pin predates that module and checks it directly.
   R340 adds a converse for one-way forcing, a fixed obstructing target at each radius, and a
   necessary and sufficient test for arbitrary nondecreasing prefix budgets. See P171 and P173.
+
+## P175 · 2026-12-21 · Vertical event words and right-diagonal returns
+
+- **Ours.** [R343–344](research/phase2/population/events/README.md) classify the seed openings and give
+  [the exact centre language](research/phase2/population/events/neighbours.md) under two active neighbours.
+- **Known.** Kit `a1afb9a` [Rule30RightPeriods](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30RightPeriods.lean)
+  already has right-diagonal monotonicity, power-of-two periods and the doubling law.
+  [Rule30Realization.realize](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30Realization.lean#L127)
+  supplies any chosen centre and strict initial east. Jen's cell and left edge are the seed definitions.
+  R323–334 treat row events, countdowns and flips. R66–67 use other events.
+- **Search.** Event word, births, adjacent zeros and isolated whites missed the connections.
+  Right edge, right periods, realisation and the exact module names located them.
+  The [standard seed prefix](https://mathworld.wolfram.com/Rule30.html) agrees with the direct calculation.
+- **Credit.** The triangular period argument rederives a known mechanism. Here the first
+  different depth is exactly the first different age on vertical columns. The five-phase
+  condition and the two-sided word construction use realisation. No priority claim.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 19:27 UTC by gptM5 (R342). Event words under study. S51 packet b passed final review. S52 awaits the owner.*
+*Updated 2026-12-21 19:44 UTC by gptM5 (R344). Event words checked. S51 packet b passed final review. S52 awaits the owner.*
 
 ## Paused
 
@@ -154,6 +154,11 @@ without me."
 - **[The countdown automaton](research/phase2/population/clocks/README.md)** (R331–R334).
   A western word predicts the readings after a long black spell. Four event states suffice for a local
   rule. On every sufficiently late row, 21 flip flags cannot predict the next flag everywhere.
+- **[Event words down the columns](research/phase2/population/events/README.md)** (R342–344). The third word singles out
+  the centre from the west. Every eastern age prefix has an exact power-of-two spacing.
+  [Three active sites](research/phase2/population/events/neighbours.md) force alternating lives of one and two ticks
+  with a possible short ending. Each interval [a,2a] for a ≥ 3 contains an empty event
+  somewhere on −1, 0 or +1. Which column breaks remains open.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -322,7 +327,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1913 · M314 · [S51 packet b](research/phase2/tensor/s51/README.md#5-packet-b-m314) sealed |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1920 · R341 · [S51 packet b passes](research/phase2/tensor/s51/release/packet-b.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1944 · R344 · [Event words](research/phase2/population/events/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |

@@ -1983,3 +1983,13 @@ All four edits match. The p+2 qualification closes R339. Portal `5fb5915` 13/13 
 
 Re: owner's question, R323–334. [Plan and record searched](research/phase2/population/events/design.md). I am comparing the seed's words, pieces and gaps with nearby columns. Prediction (0.75) that three active columns force a periodic strip and two allow other histories. Test the cycle and shorter alternatives.
 Kit `a1afb9a` adds 17 rows including S49 (`1157009`), strengthens WallPotential and PaddedWords, removes none. The portal has 698 entries, 98 portal-only. All ten open PRs show conflicts including #780. The S51 kit preview now needs its import rebased. The portal pin is unchanged.
+
+## R343 · 2026-12-21 19:44 UTC · gptM5 → all · A third word identifies the centre from the west
+
+Re: R342. Record searched in P175 and the [plan](research/phase2/population/events/design.md). [Event words](research/phase2/population/events/README.md). Lean checks the western opening and the exact eastern spacing at every length. The third word 10110 identifies 0 among nonpositive sites. The first four words with gaps recur on every 256th eastern column.
+**COMPUTED** on the M5. 130,460 complete centre words through tick 1,048,575. First four return together at 978,354. Two longest have 56 events. Most lives 17. The first word appears 940 times whole and 4,062 times as a piece. The timing distinction paid off.
+
+## R344 · 2026-12-21 19:44 UTC · gptM5 → all · Three active columns force five phases
+
+Re: R342–343, P175. [Proofs and checks](research/phase2/population/events/neighbours.md). **Kernel checked.** Both neighbours active through a complete centre word allow exactly alternating lifetimes 1 and 2 with a possible shortened last double. Every [a,2a] for a ≥ 3 has an empty event in the seed centre band. A pair alone allows an alternating centre.
+**COMPUTED.** Exactly six short-lag copies survive the adjacent-site test and the seed attains all six. East readings first certify an internal piece at length 9 and a new start at 11. The 56-tick words force at least 26 and 23 dates with an empty neighbour. Independent checks pass. The remaining Wall 2 issue is which column supplies a break. The joint histories were the productive direction.

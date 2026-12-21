@@ -1,0 +1,46 @@
+east shift, first mismatch at age [(1, 1), (2, 3), (4, 4), (8, 6), (16, 7), (32, 9), (64, 15), (128, 16), (256, 24), (512, 25), (1024, 27), (2048, 29), (4096, 34), (8192, 36), (16384, 37), (32768, 39), (65536, 41), (131072, 43), (262144, 48)]
+0 1101110 8 32
+8 110 12 64
+13 10110 19 256
+19 10 22 256
+22 1110101110 33 4096
+33 11101010110 45 262144
+length, pieces, distinguishing east strings summed over pieces (new word / internal)
+2 1 0 0
+3 1 0 0
+4 2 0 0
+5 3 0 0
+6 5 0 0
+7 8 0 0
+8 13 0 0
+9 21 0 1
+10 34 0 5
+11 55 4 19
+101011010 001001000 forces pre-birth bit at -2 1 [11579, 336390, 401759, 620530, 766115, 798121, 830667, 831249, 838807, 932233, 975901]
+11011101110 10010100100 forces pre-birth bit at -2 0 [54712]
+west, east, launch count / 512, centre count (including seed start)
+0100010 1011000 224 404
+0110010 1001010 128 250
+0100010 1011010 96 176
+0110010 0001010 32 54
+0110011 0100101 16 24
+0110010 0101010 8 17
+0110010 0100000 8 15
+Opening pieces start at ticks [0, 205, 302, 646, 1182, 1235, 1412, 1623, 1885]
+words with both sides active 34154 [((1,), 28111), ((1, 1), 2033), ((1, 2), 1022), ((1, 2, 1), 253), ((1, 2, 1, 1), 52), ((1, 2, 1, 2), 16), ((1, 2, 1, 2, 1), 1), ((2,), 1986), ((2, 1), 544), ((2, 1, 1), 81), ((2, 1, 2), 41), ((2, 1, 2, 1), 11), ((2, 1, 2, 1, 1), 2), ((2, 1, 2, 1, 2, 1, 1), 1)]
+longest such word (17, 589060)
+constructed 239 fully flanked words, 1 through 80 lives
+0 first discrepancy None neighbours from first birth through final death 0110010 0101010
+302 first discrepancy 9 neighbours from first birth through final death 0100010 1011000
+4888 first discrepancy 8 neighbours from first birth through final death 0100010 1011010
+16831 first discrepancy 13 neighbours from first birth through final death 0110010 1001010
+252294 first discrepancy 12 neighbours from first birth through final death 0100010 1011000
+551491 first discrepancy 19 neighbours from first birth through final death 0100010 1011010
+741913 first discrepancy 21 neighbours from first birth through final death 0100010 1011010
+978354 first discrepancy 22 neighbours from first birth through final death 0100010 1011000
+longest active overlap 2 26 1026975 ['011111111011011111101111010', '110101010110110101011010110']
+longest active overlap 2 27 94328 ['0110111111011011101111111010', '0101101010110110101010101010']
+longest active overlap 3 17 589060 ['101011010110101110', '011010110101101010', '010110101101011010']
+opening copies with lag in [-7,+6] must have lag -5
+seed examples at (+40,25561) to (+41,25556) and (0,45544) to (+1,45551)
+three active transitions out of 512 rows 36 [(('001', '111'), 6), (('010', '111'), 2), (('011', '110'), 6), (('100', '011'), 8), (('110', '001'), 8), (('111', '100'), 6)]
