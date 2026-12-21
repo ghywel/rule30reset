@@ -179,3 +179,7 @@ passes, and the module takes 0.55 s alone. [PR text with the ID](assembly/kit/pr
 
 **Opened** [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) at 18:08 UTC from the fork's
 `forcing-words` (`9d0b521` on `5193a04`), with that text as its description. It is mergeable, and no CI runs.
+
+**Merged** (M319). [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) entered the kit as `71382805` at 22:40 UTC on 21 December. The maintainer's
+`a44a33d4` follows it and removes the bold labels from nine docstrings. The entry now carries Kit Contribution, Lean Verified
+and Human Verified.

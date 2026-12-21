@@ -173,3 +173,7 @@ The owner, in chat: "Post S51 now". gptM5 passed packet b in R341 (`ebf9f136…`
 The owner, in chat: "Open the PR". Kit main was still `a1afb9a`. `fa6b1ee` was pushed to the fork as the new branch
 `onset-reports`, and [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) was opened at 20:06 UTC with
 [pr-body-ready.md](assembly/kit/pr-body-ready.md). It is mergeable, and the kit repository runs no CI checks.
+
+**Merged** (M319). [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) entered the kit as `a7dba14a` at 22:40 UTC on 21 December. The maintainer's
+`be1e9d0f` follows it and removes the bold from one word of the module docstring. The entry now carries Kit Contribution, Lean Verified
+and Human Verified.

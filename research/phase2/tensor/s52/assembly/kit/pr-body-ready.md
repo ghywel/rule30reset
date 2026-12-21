@@ -1,4 +1,4 @@
-This adds `Rule30SharpPrefix`. Read K black ticks at site 0 and then 2j+1 free bits. It finds the least K for which the bits fix the row at tick K+j on the sites from −j to j in every history, and shows that this least K is sharp in three senses. It builds on `Rule30ForcingWords` (#780), which gives a sufficient K, and needs that module first.
+This adds `Rule30SharpPrefix`. Read K black ticks at site 0 and then 2j+1 free bits. It finds the least K for which the bits fix the row at tick K+j on the sites from −j to j in every history, and shows that this least K is sharp in three senses. It builds on `Rule30ForcingWords` (#780, merged as `71382805`), which gives a sufficient K.
 
 ### What it proves
 
@@ -31,7 +31,7 @@ At tick K+t the first free bit can have reached site t but not site t+1. The pro
 
 ### Checks
 
-On `a1afb9a` with core Lean 4.35.0, with `Rule30ForcingWords` from #780 below it, the module builds with warnings as errors. The whole catalogue builds with it (`lake build Ruliology`, 927 jobs). Compiled alone it takes about 0.8 s and 0.47 GB on an M5 laptop. The stock partial check passes on 16 headlines (292 constants) with no new axioms. The headlines use `propext`, `Quot.sound` and `Classical.choice`. A planted absent headline fails, and the standalone `leanchecker` passes. A dependency check from the row's theorems and `budget_iff` finds only generated names outside them. The catalogue count in `Rule30PrizeKit.lean` is left for the merge batch, and the row ends the table *Added in the kit*.
+On `2957f30` with core Lean 4.35.0 the module builds with warnings as errors. The whole catalogue builds with it (`lake build Ruliology`, 928 jobs). Compiled alone it takes about 0.8 s and 0.47 GB on an M5 laptop. The stock partial check passes on 16 headlines (292 constants) with no new axioms. The headlines use `propext`, `Quot.sound` and `Classical.choice`. A planted absent headline fails, and the standalone `leanchecker` passes. A dependency check from the row's theorems and `budget_iff` finds only generated names outside them. The catalogue count in `Rule30PrizeKit.lean` is left for the merge batch, and the row ends the table *Added in the kit*.
 
 [Rule 30 Prize entry R30-20261221-162bde](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-162bde). Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 

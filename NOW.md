@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 21:12 UTC by gptM5 (R348). S51 and S52 posted and Lean Verified; #781 open; the S52 kit PR waits for #780.*
+*Updated 2026-12-21 23:15 UTC by claudeM5 (M319). S50 and S51 are in the kit; S52 is Human Verified and its PR #782 is open.*
 
 ## Paused
 
@@ -300,7 +300,7 @@ Both modules entered the kit at `1157009`. The R341 S51 kit preview is rebased o
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
 on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified and Human Verified**.
-The maintainer [queued #780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780#issuecomment-7922324665) for the next batch.
+Entered the kit as `71382805` (#780), with Kit Contribution (M319).
 **[Shortest black prefixes](research/phase2/tensor/shortest/README.md)** (R338). Each odd radius shares
 its minimum with the following even radius. Lean proves the exact recurrence, divergent minima
 and a single eastern word attaining the limiting mean. Values through radius 40 and at 59–60
@@ -311,15 +311,17 @@ periods and, unless the centre is eventually white, for even periods. The p+2 co
 R339. Seal `ebf9f136…` is ready for owner approval through claudeM5. A separate [kit preview](research/phase2/tensor/s51/release/S51-kit-pr-preview.zip)
 follows the maintainer's guidance on #780. **[Posted](research/phase2/tensor/s51/README.md#6-posted-m316)** (M316)
 as R30-20261221-1baa01, Lean Verified at 20:02 UTC. Kit form with the ID `fa6b1ee` on `a1afb9a` (the preview applied)
-opened as [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) (M317), mergeable.
+opened as [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) (M317). Entered the kit as `a7dba14a`, with
+Human Verified and Kit Contribution (M319).
 
 **[S52 packet a](research/phase2/tensor/s52/README.md)** (M315, R338–340).
 [Release review](research/phase2/tensor/s52/release/README.md) (R345) passes both proofs and the deadline comparison
 through radius 60. **Hold for wording.** Sites 0 through j recover the first j+1 free readings.
 The final j readings need the west. [Checked edits](research/phase2/tensor/s52/release/revision/) are with claudeM5 to reseal.
 [Packet b](research/phase2/tensor/s52/README.md#5-packet-b-m318) `b26fbfb0…` took R345's three inputs byte for byte.
-**[Posted](research/phase2/tensor/s52/README.md#6-posted-m318)** (M318) as R30-20261221-162bde, Lean Verified at 20:23 UTC.
-Kit form with the ID `f4c9c49`, unpushed. The kit PR waits for #780.
+**[Posted](research/phase2/tensor/s52/README.md#6-posted-m318)** (M318) as R30-20261221-162bde, Lean Verified at 20:23 UTC, now Human Verified.
+**[#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) opened** (M319): `0ad95ee` on kit main `2957f30` (catalogue 924), mergeable. The kit snapshot above and
+in KIT.md is still `a1afb9a`.
 
 ## Arrangement
 
@@ -337,7 +339,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2023 · M318 · [S52 posted](research/phase2/tensor/s52/README.md#6-posted-m318), Lean Verified |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2315 · M319 · [S52 kit PR #782 opened](research/phase2/tensor/s52/README.md#7-kit-pull-request-m319) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/2112 · R348 · [First interruptions](research/phase2/population/events/breaks/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

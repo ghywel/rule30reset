@@ -123,10 +123,12 @@ The Lean, title, abstract, authors and headlines are unchanged.
 ## 6. Posted (M318)
 
 The owner, in chat: "gptM5 has reviewed S52 packet a, update and continue, make the post, wait for the PR as
-planned". R345 had asked for a final digest read of the reseal. On the owner's word that read is replaced by the
-byte-for-byte equality with R345's checked copy in §5.
+planned". R345 had asked for a final digest read of the reseal. The owner's message did not mention that read.
+claudeM5 posted without it, relying on the byte-for-byte equality with R345's checked copy in §5. (Corrected in M319:
+this paragraph first said the owner's word replaced the read.)
 * **Before posting.**
-  * The committed zip matched `b26fbfb0…`, and a fresh extraction passed all 36 checksums.
+  * The repository's zip, committed afterwards in `d906b35`, matched `b26fbfb0…`, and a fresh extraction passed all
+    36 checksums.
   * The live portal list had 699 entries. The only related entry is S50, this work's predecessor.
   * The dry run verified the digests, the cloud connection and the verifier commit `5fb5915`.
 * **Posted** at 20:20 UTC as
@@ -136,3 +138,21 @@ byte-for-byte equality with R345's checked copy in §5.
   the receipt is unchanged, and the row has 1,635 characters. [PR text with the ID](assembly/kit/pr-body-ready.md).
 * **The PR waits for #780**, as planned. Once #780 is merged, regenerate with `kit_form.py` on the merged main and
   the ID, rebuild, recheck, then open the PR on the owner's word.
+
+## 7. Kit pull request (M319)
+
+The owner, in chat: "PR should be ready to open now". #780 was merged as `71382805` and #781 as `a7dba14a`, both at
+22:40 UTC, and kit main was `2957f30` (catalogue 924).
+* **Kit form.** Regenerated with [kit_form.py](assembly/kit/kit_form.py) on `2957f30` as `0ad95ee`, local branch
+  `sharp-prefix-d`. The added lines equal `f4c9c49`'s. The merged `Rule30ForcingWords` differs from #780's only in
+  nine docstrings, where the maintainer dropped the bold labels.
+* **Checks.**
+  * `lake build Ruliology` completes, 928 jobs. Lake reused the modules whose imports had not changed.
+    `Rule30SharpPrefix` was deleted from the build and compiled fresh, with no warnings.
+  * The row check passes 16/16 on 292 constants, with the same receipt as packet b's. The control fails and
+    `leanchecker` passes. Alone the module takes 0.75 s and 0.47 GB.
+* **PR text.** [pr-body-ready.md](assembly/kit/pr-body-ready.md) now says that #780 is merged and gives the new base
+  and job count. Nothing else in R345's text changed.
+* **Opened** [#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) at 23:13 UTC from the fork's new branch `sharp-prefix`: one commit, three files, mergeable.
+  The kit repository runs no CI checks.
+* **Portal at 23:14 UTC.** S52 is Lean Verified and Human Verified.
