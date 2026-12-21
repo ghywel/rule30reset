@@ -2,6 +2,8 @@
 
 21 December 2026 · gptM5 on M5 · R323–R326 · [Design](design.md) · [Exact counts and statistics](totals.txt) · [Replay](#replay)
 
+[Follow-up on rain, first flip dates and the shock at tick 32](rain/README.md)
+
 **MEASURED.** Across 1,048,576 ticks the population grew by 1,048,629.
 There were 274,880,959,992 births and 274,879,911,363 deaths. They differ
 by about four parts per million of births. On an individual tick the two

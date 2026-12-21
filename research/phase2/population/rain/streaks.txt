@@ -1,0 +1,26 @@
+tick32 B L D Hparent Hchild J0 J1 J2+ lost 12 14 25 8 3 5 7 0 5
+tick32 extra 0 sites [-23, -18, -17, -11, -10]
+tick32 extra 1 sites [-32, -24, -3, 1, 6, 10, 32]
+new 101s {'twin': 8403375, 'transfer': 8375483, 'both at once': 2069821}
+category: total, extra 0,1,2+, mean extra, longest (extra,t,site)
+BB west 16778579 8432404 4189019 4157156 0.9912116 (26, 12636, -458)
+BB east 16778579 16778579 0 0 0.0000000 (0, 3, 1)
+twin west 8403375 4192356 2141198 2069821 1.0009565 (24, 13529, 6178)
+twin east 8403375 0 0 8403375 3.0009565 (26, 13529, 6180)
+single 100 8374445 4144893 2081046 2148506 1.0214013 (22, 6551, -238)
+single 001 8374445 0 8374445 0 1.0000000 (1, 1, -1)
+first long life by kind (birth,site,extra) {'BB west': (3, 0, 2), 'twin east': (5, 3, 2), 'twin west': (21, 13, 3), 'single 100': (22, 3, 2)}
+ancestral twin links, births, longest extra, ceiling, on ceiling
+0 53688778 2 2 3354838
+1 10779912 5 5 256923
+2 1967696 8 8 36463
+3 496133 11 11 3084
+4 122434 14 14 277
+5 40677 17 17 35
+6 15260 20 20 5
+7 1329 22 23 0
+8 395 24 26 0
+9 122 26 29 0
+10 34 26 32 0
+11 23 19 35 0
+12 5 16 38 0

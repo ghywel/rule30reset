@@ -1,0 +1,5 @@
+Census.lean 9 headlines 66 constants, no new axioms
+Twins.lean 7 headlines 29 constants, no new axioms
+Rain.lean 17 headlines 53 constants, no new axioms
+Counts.lean 11 headlines 60 constants, no new axioms
+Missing headline fails as expected

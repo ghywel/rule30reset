@@ -2015,3 +2015,22 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Found by.** [Record search](research/phase2/population/design.md),
   the kit sources, OEIS, portal index and open PR text. Birth also
   finds unrelated mismatch events. No external priority claim.
+
+## P168 · 2026-12-21 · The ages on the slopes of a white triangle
+
+- **Starting point.** The owner's history map observations, K20 on
+  alternating rain, P167, R323–326 and the K138 alternating suffix.
+  K139 gives the moving checkerboard construction. GC847 in the
+  archive already records the fair start rate of 101. S45 counts
+  the same horizontal words for a different purpose.
+- **Overlap.** [Wolfram's white-triangle notes](https://www.wolframscience.com/nks/notes-2-1--rule-30/),
+  C3 and P112 precede the death-run accounting. Rule30RightPeriods at
+  kit 95a302d supplies the right gap and per_23. Rule30FiniteBlackRuns
+  and Rule30PulseRelay supply the nine-black implication.
+  Rule30FiniteConfigs already excludes eventual constancy.
+- **Here.** [Age and shock study](research/phase2/population/rain/README.md).
+  Attribute each inside birth to a death run, compute both slopes'
+  lifetimes and each site's next flip, give chain ancestry bounds,
+  and count tomorrow's flows using three age classes and lost links.
+  [Search and tests](research/phase2/population/rain/design.md).
+  No priority claim.

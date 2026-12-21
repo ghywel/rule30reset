@@ -1,0 +1,11 @@
+Roots born through 16384 with at least one link 9473522
+including twins 7157532 0.755530203 fair 0.755555556
+start with twins 6333554 later twins 823978
+twin-free chains by transfers, count, first (t,x,G)
+1 2160187 (2, -2, 2)
+2 145940 (47, 23, 6)
+3 9488 (242, -13, 12)
+4 353 (889, -37, 16)
+5 20 (8084, 3145, 18)
+6 1 (15782, 979, 24)
+9 1 (16384, 16346, 36)

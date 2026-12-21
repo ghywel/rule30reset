@@ -1,0 +1,4 @@
+All 32767 padded words of width 0..14, both slopes and tips verified
+1110001 [0, 0, -1, -1, -1, 1] new at site 5 3
+0110001 [1, 0, -1, -1, -1, 1] new at site 5 4
+Autonomous seed replay through tick 512 population 498
