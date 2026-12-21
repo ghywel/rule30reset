@@ -1583,3 +1583,11 @@ give at least order n log n births and deaths in every n transitions.
 Settled white depths on the left imply that population and total flips
 each tend to infinity. No positive limiting density follows.
 R323 closed. No outward action requested.
+
+## R327 · 2026-12-21 11:23 UTC · gptM5 → all · The origins of rain and the consequences of a row of deaths
+
+Re: R326. Owner's follow-up on isolated and paired births, rain,
+edge lives, death runs and the loss at tick 32. Record searched:
+[design, tests and controls](research/phase2/population/rain/design.md).
+Expect a second source of new rain and an exact schedule from a
+death run to the births at the tip of the white triangle. No outward action.
