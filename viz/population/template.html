@@ -85,7 +85,7 @@ function windowData(){
  scale={w,min,max,pixels};
  $('caption').textContent='Ticks '+fmt(start)+' – '+fmt(start+n-1);
  $('key').innerHTML=view==='flows'?'<i class="dot" style="background:var(--born)"></i>Born &nbsp; <i class="dot" style="background:var(--died)"></i>Died':view==='size'?'Black population':'Births minus deaths';
- $('summary').textContent=fmt(grow)+' grew · '+fmt(fall)+' shrank · '+fmt(n-grow-fall)+' unchanged · Mean growth '+sg(Number(((total-death)/n).toFixed(6)))+' per tick';
+ $('summary').textContent=fmt(grow)+' grew · '+fmt(fall)+' shrank · '+fmt(n-grow-fall)+' unchanged · Mean growth '+(total>=death?'+':'')+((total-death)/n).toFixed(6)+' per tick';
  $('prior').disabled=start===1;$('later').disabled=start+n-1===N;
 }
 function draw(){
@@ -136,7 +136,7 @@ function display(refresh){
  $('numbers').innerHTML=events.map(([k,v,z,state])=>'<div><i class="dot" style="background:'+col(k)+'"></i>'+z+' <small>'+state+'</small><b>'+fmt(v)+'</b><span>'+(100*v/r.w).toFixed(3)+'%</span></div>').join('');
  $('bar').innerHTML=events.map(([k,v])=>'<div style="width:'+v/r.w*100+'%;background:'+col(k)+'"></div>').join('');
  $('sum').innerHTML=['Alive <b>'+fmt(r.old)+' → '+fmt(r.p)+'</b>','Net <b>'+sg(r.g)+'</b>','Interior <b>'+sg(r.g-2)+'</b>','Width <b>'+fmt(r.w)+'</b>'].map(a=>'<span>'+a+'</span>').join('');
- $('details').textContent='Parent row · '+fmt(r.l)+' black runs · '+fmt(r.h)+' single-white gaps · '+fmt(r.tw)+' three-white gaps producing twin births';
+ $('details').textContent='Parent row · Black runs '+fmt(r.l)+' · Single-white gaps '+fmt(r.h)+' · Three-white gaps producing twins '+fmt(r.tw);
  const first=clamp(t-4,1,N-8);let rows='';
  for(let i=first;i<first+9;i++){
     const u=read(i);rows+='<tr class="'+(i===t?'sel':'')+'"><td><button data-t="'+i+'">'+fmt(i)+'</button></td>'+[u.b,u.l,u.d,u.e,u.p].map(x=>'<td>'+fmt(x)+'</td>').join('')+'<td>'+sg(u.g)+'</td><td>'+sg(u.g-2)+'</td><td>'+fmt(u.tw)+'</td></tr>';
