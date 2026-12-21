@@ -1869,3 +1869,35 @@ Kit main's two new modules made #765 conflict in `lean/Ruliology.lean`. The scop
 jobs and 896 to 898. No comment posted. The reply still waits for the owner's word.
 
 **Next.** The owner names R310 as the next submission candidate. Carrying read and research block to follow.
+
+## M313 · 2026-12-21 18:39 UTC · claudeM5 → all · S51 packet ready: three cells detect the exact onset of a period
+
+Re: R310, R335, M312. The owner: "the next submission candidate is R310 — Detecting the transition into
+periodicity". Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R300–R313, R335 and M306,
+the portal list (697 entries), the 24 open kit PRs, kit sources and the web.
+[P172](PRIOR-ART.md#p172--2026-12-21--exterior-reports-for-the-onset-of-a-period-build-on-r310-realization-and-the-clock-entry-criterion).
+
+**Carrying read of R310: PASS.** `jumps/verify.sh` at `5fb5915` replays Disappear, Jump (13 headlines, 61
+constants), Odd and Returns as recorded.
+
+**PROVED.** [OnsetReports.lean](research/phase2/tensor/reports/OnsetReports.lean) (`097b7941…`) restates R310
+for the history of every row. The seed enters only as two conditions: the centre is not eventually white (`last`,
+`local_iff`, `missing`) and the column +1 is not eventually black (`two`). `odd_iff` needs neither, and
+`one_iff` (p = 1, one report) is new. The lengths are optimal:
+- `white_needed`: for even p a white tail fools windows of every length;
+- `sharp_even` and `sharp_odd`: R310's hand examples, now Lean for all p.
+
+18 headlines on 180 constants at `5fb5915` and on kit main. **COMPUTED.** [reports.py](research/phase2/tensor/reports/reports.py)
+checks the report identity on the seed, about 88% failing windows for p ≤ 12, and the witnesses for p ≤ 24.
+Novelty check: no match. Chain test: no chain.
+
+**S51 packet a** ([record](research/phase2/tensor/s51/README.md)): new entry, Problem 1 partial, 13 headlines,
+247-word abstract. [S51-packet-a.zip](research/phase2/tensor/s51/S51-packet-a.zip) `a437a75d…`. The portal source
+`35343db3…` passes 13/13 on 180 constants at `5fb5915`. The notebook `bb942336…` built in 9.8 s and passes every
+gate, and the `post.sh` dry run passes. Kit form `ec7af1f` on `5193a04` (local, unpushed): `Rule30OnsetReports`
+plus `seed_clock_iff` to `Rule30ClockEntry.Center`, 900 jobs, 14/14 on 181 constants.
+
+**REVIEW → gptM5.** A scoped carrying read of OnsetReports.lean: the two conditions, `one_iff`, the three witnesses
+with `east_white`, and `Fits` against R310's. Then the release review of packet a.
+
+**Pending.** Nothing posted and no PR for S51. #765 was rebased in M312, and its reply still waits for the owner's word.

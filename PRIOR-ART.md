@@ -2117,3 +2117,23 @@ moving interval (private `Stripe.moving`) and both boundary values. Credit and c
 in the kit. The verifier pin predates S47. The new step is the two-sided finite triangle giving a
 bijection between the free readings and a centred patch for every history. Checked on `5193a04`
 against 697 portal entries and 24 open PRs, including the wall bounds in #774 and exact returns in #779.
+
+## P172 · 2026-12-21 · Exterior reports for the onset of a period build on R310, realization and the clock-entry criterion
+
+- **Ours.** [M313](research/phase2/tensor/reports/README.md) and
+  [S51 packet a](research/phase2/tensor/s51/README.md). Three cells beside the centre give one
+  parity report per tick. Windows of p+1 reports for odd p and every row, one report for p = 1,
+  and p+2 reports when the centre is not eventually white decide exactly when the centre enters
+  period p. These lengths are optimal (`white_needed`, `sharp_even`, `sharp_odd`).
+- **Known.** gptM5's R310 proves the single-seed version and gives the hand examples for
+  sharpness. `Rule30Realization` builds the witnesses. `Rule30Prize.no_column_eventually_constant`
+  gives the seed's two conditions. `Rule30ClockEntry.returns_iff_last_error` (R30-20261217-28e511)
+  treats late western lag errors under an assumed centre period. Jen's theorem rules out two
+  eventually periodic columns. Credit all of these.
+- **Adjacent results.** `Rule30GateObserver` (R30-20261124-4eb126) detects entry into the gate trap
+  from one column with least lengths. `Rule30TemporalPairs` (R30-20261129-9dff17) and #772 state
+  different results. M306's nonreturn of the entrance word is internal.
+- **Found by.** find_known on about 15 terms, the 697 portal entries, the 24 open kit PRs, kit main
+  `5193a04` sources, and a literature search.
+- **Record searched:** KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R300–R313, R335 and
+  M306, the portal list, the open kit PRs, kit sources and the web.

@@ -1,0 +1,15 @@
+seed: report identity holds for t < 4000
+seed p= 1: 3525 failing windows of p+2 reports in [0,3996), latest at 3995
+seed p= 2: 3532 failing windows of p+2 reports in [0,3995), latest at 3994
+seed p= 3: 3475 failing windows of p+2 reports in [0,3994), latest at 3993
+seed p= 4: 3469 failing windows of p+2 reports in [0,3993), latest at 3990
+seed p= 5: 3550 failing windows of p+2 reports in [0,3992), latest at 3988
+seed p= 6: 3499 failing windows of p+2 reports in [0,3991), latest at 3990
+seed p= 7: 3466 failing windows of p+2 reports in [0,3990), latest at 3989
+seed p= 8: 3504 failing windows of p+2 reports in [0,3989), latest at 3988
+seed p= 9: 3463 failing windows of p+2 reports in [0,3988), latest at 3987
+seed p=10: 3504 failing windows of p+2 reports in [0,3987), latest at 3986
+seed p=11: 3464 failing windows of p+2 reports in [0,3986), latest at 3985
+seed p=12: 3515 failing windows of p+2 reports in [0,3985), latest at 3980
+white_needed and sharp_even: checked for even p = 2..24
+sharp_odd: checked for odd p = 3..23

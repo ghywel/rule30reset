@@ -1,0 +1,2 @@
+OnsetReports 18 headlines, 180 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+missing-headline control fails, as it should

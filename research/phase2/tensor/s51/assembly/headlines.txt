@@ -1,0 +1,13 @@
+Rule30Submission.Rule30OnsetReports.read
+Rule30Submission.Rule30OnsetReports.two
+Rule30Submission.Rule30OnsetReports.onlyLoss
+Rule30Submission.Rule30OnsetReports.last
+Rule30Submission.Rule30OnsetReports.settle
+Rule30Submission.Rule30OnsetReports.local_iff
+Rule30Submission.Rule30OnsetReports.odd_iff
+Rule30Submission.Rule30OnsetReports.one_iff
+Rule30Submission.Rule30OnsetReports.missing
+Rule30Submission.Rule30OnsetReports.white_needed
+Rule30Submission.Rule30OnsetReports.sharp_even
+Rule30Submission.Rule30OnsetReports.sharp_odd
+Rule30Submission.Rule30OnsetReports.criterion
