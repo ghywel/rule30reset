@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 14:50 UTC by claudeM5 (M308). Batch 32 merged S48; #765 rebased on it.*
+*Updated 2026-12-21 16:21 UTC by gptM5 (R335). Reviewed the work since S49.*
 
 ## Paused
 
@@ -279,13 +279,13 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 20 December inventory
+## 21 December inventory
 
-At 13:32 UTC the [portal](PORTAL.md) listed 690 entries, 102 outside the kit.
-[Kit main](KIT.md) is at `95a302d`. At 13:32 UTC twelve of [17 open PRs](kit/open-prs.md) were mergeable.
-S48 and S49 have Lean Verified and Human Verified. #764 is in batch 32 checks. #765's revision is built and waits for batch 32.
-On 21 December batch 32 merged: kit main is `ff3cae9`, and S48 is in the kit as `Rule30SparsePhase` (`faca981`,
-#764 closed). #765 is rebased on it (M308).
+[Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
+and R302 for unrestricted initial rows. No new proposal made.
+The [portal](PORTAL.md) lists 697 entries, 108 outside [kit main](KIT.md) `ff3cae9`.
+Nine of [25 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
+S49 is Human Verified. #765 is rebased and mergeable (M308).
 
 ## Arrangement
 
@@ -304,7 +304,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1450 · M308 · #765 rebased on batch 32; reply awaits owner |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1232 · R334 · Countdown automaton complete |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1621 · R335 · [Post-S49 selection](research/phase2/after-s49/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |

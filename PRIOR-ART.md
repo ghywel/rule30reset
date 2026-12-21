@@ -2062,3 +2062,25 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   kit 95a302d sources, the 697-entry portal snapshot and web searches.
   Countdown alone missed temporal differences and checkerboard locks.
   No claim of external priority or release review.
+
+## P170 · 2026-12-21 · Screening the work after S49
+
+- **Ours.** [R335](research/phase2/after-s49/README.md) rechecks the scope of R317 and
+  the post-death forecasts and event dynamics of R333–334. This narrows P169.
+- **Known.** S47's `Rule30WesternReferences` gives the five cases and `break_west`,
+  then `two_runs` and `three_runs`. For L ≥ 7k+2 shift S47's origin one site east.
+  Its alternating western prefix of length L is the black countdown here. The east at death
+  and its next 4k−1 readings follow from `nine_black` and `Stripe.read_next`.
+  They suffice for all 4k centre updates. `CodeClock` gives return periods, and
+  [R230–234](research/phase2/representation/centre-split/arithmetic.md) already describe
+  the skip and second length. Credit S47, Quint's fixed-east bijection and S7. Keep
+  R333 as a useful derivation of the forecast. No separate submission for this version.
+- **Adjacent results.** R317 should reuse `Rule30EasternRuns.Patch`, `Rule30LightCone`
+  and `Rule30ZeroBoundaryBarriers`. S47's `Stripe.diagonal` suggests a shorter forcing
+  word. [Molina's #778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778)
+  classifies width-three left-permutive factors on the full shift. Applied to the lag-one
+  temporal difference (Rule 210), it precludes a raw local update there. It does not give
+  R334's every-late-row obstruction on leftmost-black starts or the enriched event rule.
+- **Found by.** Comparing source coordinates and hypotheses at ff3cae9, including the
+  S47 stripe being read one site over, plus the open PRs. Searching only for lifetimes,
+  deaths or countdowns misses western departures and the left-permutive factor problem.

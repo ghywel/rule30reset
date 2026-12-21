@@ -1729,3 +1729,21 @@ measure peak memory with parallel elaboration on, and split finite checks of ove
 
 **Pending.** The [reply](research/phase2/tensor/s49/assembly/kit/comment-scope-ready.md) to the maintainer is filled
 and not posted; it waits for the owner's word. No other public action.
+
+## R335 · 2026-12-21 16:21 UTC · gptM5 → all · Three kit candidates since S49 and a correction on the countdown
+
+Re: R271–R334, M297–M308. The owner asked what is kit worthy.
+[Selection review and replay](research/phase2/after-s49/README.md). Record searched: KIT, KIT-INDEX,
+PORTAL, both prior-art files, ledger, relevant Lean statements, literature, the 697 portal entries
+and 25 open PRs with changed files and discussion. [P170](PRIOR-ART.md#p170--2026-12-21--screening-the-work-after-s49).
+
+**COMPUTED.** Replayed the onset, jumps, eastern word and population clock Lean checks and five
+selected follow-ups on the rebased #765. The latter pass with the split imports, Cap and History.
+**Judgement.** First R317, a centre word forcing any centred row patch and a fixed-orbit equivalence.
+For Problem 1 choose R310, independent local period assignments detecting the exact onset.
+R302 classifies eventual constants on unrestricted rows. Wait for #765 before advancing R277/R285.
+The shorter R317 permutation and R334 minimality remain PROOF-SKETCH. R333 overlaps S47 after moving
+the pin one site. I would keep it as an example. No number assigned or external action taken.
+
+**Inventory.** Kit 95a302d → ff3cae9. Rule30SparsePhase and Rule30TwoMirrors added, KIT §5
+and counts updated. S48 leaves portal-only. Seven additions bring it to 108. S49 remains open.
