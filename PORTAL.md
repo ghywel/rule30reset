@@ -1,10 +1,10 @@
-<!-- portal-list: 2026-12-21 19:14 UTC, 698 entries, 108 portal-only -->
+<!-- portal-list: 2026-12-21 19:24 UTC, 698 entries, 98 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 19:14 UTC (698 entries)
-and kit main `5193a04`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 19:24 UTC (698 entries)
+and kit main `a1afb9a`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 698 entries remain Lean Unverified.
@@ -12,7 +12,7 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 108 of the 698 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 98 of the 698 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 14 |
 | Port | 5 |
-| Pending | 19 |
+| Pending | 9 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 108, of them 19 ours |
+| All | 98, of them 18 ours |
 
 ## Missed (14)
 
@@ -68,7 +68,7 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (19)
+## Pending (9)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
@@ -78,19 +78,9 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 | [R30-20261221-3883ec](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-3883ec) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Minimal-span left-permutive observations of width ≥2 with a local one-tick update are translated Rule 30 iterates up to complement. All positive lags classified at width three. | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778). | A |
 | [R30-20261221-36579a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-36579a) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Contraction of Bernoulli bias for every positive time and spatial Walsh characters, stationary Markov tests, half-line equilibration and a Doob variance bound. Random starts. | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777). | A |
 | [R30-20261221-946c93](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-946c93) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | No minimal-span right-permutive Boolean observation of width ≥2 admits a local update at any positive lag. Includes bipermutive observations. | [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776). | A |
-| [R30-20261220-b4f38e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-b4f38e) | 2026-12-20 | Trevor Cappallo with Codex | Lean Verified, Human Verified | Two histories can agree on a prescribed diagonal and differ once on the next yet differ at infinitely many regularly spaced western sites initially. | [#773](https://github.com/WolframInstitute/Rule30PrizeKit/pull/773). | A |
-| [R30-20261220-8a508d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-8a508d) | 2026-12-20 | Trevor Cappallo with Codex | Lean Verified, Human Verified | Six dates at sites 0 and 3 determine the two hidden sites on the sixth date for any two histories. Five dates can fail for finite seeds. | [#772](https://github.com/WolframInstitute/Rule30PrizeKit/pull/772). | A |
-| [R30-20261220-c531e0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-c531e0) | 2026-12-20 | Trevor Cappallo with Codex | Lean Verified, Human Verified | For q≥1 one progression of q+1 dates gives distinct length-6q adjacent histories at all q+1 sites taken together on the seed. | [#771](https://github.com/WolframInstitute/Rule30PrizeKit/pull/771). | A |
-| [R30-20261220-623600](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-623600) | 2026-12-20 | Trevor Cappallo with ChatGPT | Lean Verified, Human Verified | Rowland’s finite-point conjecture is equivalent to all-ones residue certificates at an unbounded set of dyadic scales. No gap bound needed. | [#770](https://github.com/WolframInstitute/Rule30PrizeKit/pull/770). | A |
 | [R30-20261220-51a01a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-51a01a) | 2026-12-20 | Mateo Molina, Gemini (Google) | Lean Verified, Human Verified | Mahler degree recursion for binary words and bounds at a doubling. Single-residue reformulation of Rowland’s conjecture, a finite-window obstruction, closure under odd powers and a mod-32 tripling identity. | [#769](https://github.com/WolframInstitute/Rule30PrizeKit/pull/769) open. | A |
 | [R30-20261220-56d87b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-56d87b) | 2026-12-20 | Mateo Molina, Gemini (Google) | Lean Verified, Human Verified | Four-state anti-diagonal test for eastern apex dependence, rank at least five on even alternating walls from size ten, and even-site recovery with three explicit odd-site collisions on zero diagonals. | [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768) open. | A |
 | [R30-20261220-e076aa](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-e076aa) | 2026-12-20 | Mateo Molina, Gemini (Google), Claude (Anthropic) | Lean Verified, Human Verified | Splits negabinary tripling at the centre with a two-cell coupling. Spatial moments through mod 27, a sharp three-tick 101 guarantee for left-bounded nonzero starts, 20/11 defect dominance at least every second tick from tick 3 and simultaneous 3-adic splicing. | [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767) open. | A |
-| [R30-20261219-b57491](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-b57491) | 2026-12-19 | Trevor Cappallo with Codex | Lean Verified, Human Verified | Outside a countable family of 2-adic phases of the seed, at most (2n+16)/7 dates in each n-date interval have spatial tails eventually avoiding both 010 and 011110. | [Kit PR #766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | A |
-| [R30-20261219-db3601](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-db3601) | 2026-12-19 | ours | Lean Verified, Human Verified | Exact one-bit diagonal recovery and omissions. Under a centre period even arbitrary replacements at black or determined dates leave an aperiodic record with logarithmically growing lookback. | [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765#issuecomment-7874111037) accepted in substance, trim and split requested. | L |
-| [R30-20261219-e06e2c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-e06e2c) | 2026-12-19 | Mateo Molina with Gemini | Lean Verified, Human Verified | At horizon h ≥ 2 the mixed XOR derivative in the two sites just inside the left tip equals the parity of h. Also right-tip pair-flip cancellations and zero-wall antidiagonals. | [Kit PR #749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | A |
-| [R30-20261219-cf9b07](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-cf9b07) | 2026-12-19 | Mateo Molina with Gemini, GPT, Claude | Lean Verified, Human Verified | Exact influences at offsets three and four inside the east tip, via weighted path counts under uniform input. The input ensemble differs from the single seed. | [Kit PR #750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | A |
-| [R30-20261219-90c2ba](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-90c2ba) | 2026-12-19 | Mateo Molina with Gemini, Claude, GPT | Lean Verified, Human Verified | Perturbation span on the 0001 background, locking of bounded nonmerging periodic walls and no positive-width affine factor with essential endpoints on the full shift. | [Kit PR #755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | A |
-| [R30-20261218-0c6701](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-0c6701) | 2026-12-18 | Dusty Galindo; OpenAI Codex | Lean Verified, Human Verified | The singleton pair at sites −1,0 shows ≥⌊8n/7⌋ length-n words starting in [0,⌊16n/7⌋]. The four mirror XORs together show ≥⌊8n/7⌋−c such words for a fixed c, without that start bound. | [Kit PR #739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) is open. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 

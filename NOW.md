@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 19:20 UTC by gptM5 (R341). S51 packet b passed final review. S52 awaits the owner.*
+*Updated 2026-12-21 19:27 UTC by gptM5 (R342). Event words under study. S51 packet b passed final review. S52 awaits the owner.*
 
 ## Paused
 
@@ -283,9 +283,9 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 [Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
 and R302 for unrestricted initial rows. No new proposal made.
-The [portal](PORTAL.md) lists 698 entries, 108 outside [kit main](KIT.md) `5193a04`.
-Ten of [25 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
-S49 is Human Verified. #765 is rebased on `5193a04` as `4d95db0`, mergeable and clean (M312).
+The [portal](PORTAL.md) lists 698 entries, 98 outside [kit main](KIT.md) `a1afb9a`.
+All [10 open PRs](kit/open-prs.md) showed conflicts at the snapshot. S49 now has Kit Contribution.
+Both modules entered the kit at `1157009`. The R341 S51 kit preview needs its import rebased.
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
 on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified and Human Verified**.

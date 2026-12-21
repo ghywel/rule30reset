@@ -1,14 +1,14 @@
-<!-- kit-commit: 5193a04 2026-12-21 -->
+<!-- kit-commit: a1afb9a 2026-12-21 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `5193a04` (main, 2026-12-21),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a1afb9a` (main, 2026-12-21),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 896 modules under `lean/Ruliology/` (172 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 17:09 UTC on 21 December the portal held 697 entries, 694 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 922 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:24 UTC on 21 December the portal held 698 entries, 695 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -98,6 +98,7 @@ graph TD
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
   GRS["Every reference driver for a legal gate future has arbitrarily deep synchronizing segments"] --> GCL["All finite inverse stacks for these futures close uniformly over initial registers"]
   CAP --> LINE["Every k on the line for rows with a leftmost black cell"]
+  ROW["Rowland finite-point conjecture"] <--> DY["Right-edge all-ones certificates at unbounded dyadic scales"]
   LI --> CAP["CAP: the worst-phase one-layer reset capacity K1 of the edge band is unbounded"] --> EVK["every-k inverse ticks at the wall, from age W(k) − 1 + 2^W(k)"]
 ```
 
@@ -269,7 +270,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30BlockRigidity`). Nonconstant exact local observations with a fixed resolving window and
   a closed evolution retain full spatial information rate (`Rule30OverlappingFactors`).
   Only Rule 30 and its colour conjugate Rule 135 occur as nonconstant elementary targets on all
-  rows (`Rule30ElementaryFactors`). On each nonempty finite seed, the only adjacent-bit readings
+  rows (`Rule30ElementaryFactors`). No minimal-span window of positive width, sampled with positive
+  space and time strides on all rows, evolves affinely over an abelian group (`Rule30AffineFactors`).
+  On each nonempty finite seed, the only adjacent-bit readings
   with fixed local one-tick updates are constants, projections and their complements
   (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
   fixed-radius updates arbitrarily deep inside the seed cone (`Rule30DeepPairProjection`).
@@ -288,7 +291,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 - **Structure alone is not enough.** Rules 90, 150 and 210 satisfy every structural fact the arguments use, yet their
   centre columns are eventually constant (`Rule30Realization`). Rules 90 and 150 beside a wall have exact, sharp Q01
-  deadlines (`Rule30WallDeadlines`). For planting depth L ≥ 1, the survivor count through time t at width ≤ W equals
+  deadlines (`Rule30WallDeadlines`). With a white wall in rule 210, a start of width ≤W makes depth 1
+  white at some even tick ≤2W+2 (`Rule30Rule210DyadicForcing`). For planting depth L ≥ 1, the survivor count through time t at width ≤ W equals
   rule 30's plus one exactly when W ≥ 2L−1 and t ≥ 2⌈W/2⌉. It equals rule 30's elsewhere
   (`Rule30PlantedSurvivor`). Radius-2 left permutivity allows periodic columns (`Rule30RadiusTwoClock`).
   An alternating 90/150 hybrid has immortal finite rows (`Rule30HybridWall`). For rule 210 the empty left half
@@ -325,6 +329,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   readings on white ticks for n updates starting at age b≥31 requires 35n<27b+2478 in every phase (`Rule30LateObservation`).
   Under any proposed singleton centre period, matching future left windows and clock phase can hide the previous
   right bit. A reader recovering it on the singleton would prove Problem 1 (`Rule30PastSwap`).
+  If the singleton centre eventually repeats, every fixed positive-depth lossless diagonal report
+  for full histories remains aperiodic even with arbitrary labels at black and determined dates
+  for eventual lookback ≤⌊log₂ t⌋+O(1) (`Rule30DiagonalReversal`). For period P from S and depth D≥1,
+  a pair of complementary white-date records occurs at lag kP with 1≤k≤2^n where n counts white
+  centre dates in [S,S+D−1) (`Rule30ReversalLags`).
 - **Finite starts can share a growing centre window.** At h = 336q + 97, two starts supported on [−h,h] agree in
   columns 0 through 112q + 26 at every tick from 28 through h, then have opposite centre bits at h + 1. The entire
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
@@ -336,13 +345,18 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   `Rule30VacuumHistoryImages` transfers adjacent histories west across a constant terminal interval
   and bounds black-cell counts at white births.
 
-- `Rule30MaskedPacking` finds at least ⌊6n/5⌋ distinct masked length-n words by start 2n. Four mirror
-  readings leave at most three trimmed interiors (`Rule30MirrorRecovery`). After 12 startup dates, two adaptive readings
+- By start 2n there are at least ⌊6n/5⌋ distinct masked length-n words and as many joint words at −1,0
+  (`Rule30MaskedPacking`, `Rule30OrbitWords`). Four joint mirror readings have ≥⌊6n/5⌋−69 by start 2n+69
+  and leave at most three trimmed interiors (`Rule30MirrorRecovery`). After 12 startup dates, two adaptive readings
   recover all four with delay three (`Rule30TwoMirrors`). The XOR-driven half-line
   has no jointly periodic adjacent positive depths from a nonempty finite start even with arbitrary drive
   (`Rule30XorBoundaryLeftHalf`). For a periodic clock with leftmost black, a black run r<P ending in white
-  satisfies 21r<13P+75 (`Rule30WallPotential`). `Rule30LocalCenterRecovery` recovers interior centre bits
-  when 11 is absent and starts of 00 are ≥38 apart.
+  satisfies both 21r<13P+75 and 67r<41P+272 (`Rule30WallPotential`). `Rule30LocalCenterRecovery` recovers
+  interior centre bits when 11 is absent and starts of 00 are ≥38 apart. At distance three, six consecutive
+  endpoint readings determine both final interior cells, sharply (`Rule30SixDates`).
+- In any right-moving stream without eventually periodic spatial tails, at most (2n+16)/7 rows
+  in any n dates eventually avoid both 010 and 011110. This holds outside countably many
+  singleton 2-adic phases (`Rule30ResetDensity`).
 - `Rule30FiniteStateTime` characterises finite-state right-edge time shifts on a cylinder by the signed
   integers. `Rule30WhiteDegree` relates degree L at all widths to Rowland’s first conjecture.
   `Rule30SubluminalRayComplexity` extends the hardness transfers to moving observers.
@@ -451,6 +465,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   words (`Rule30StripCertificateTable`).
   A mixture of arbitrary payloads with sufficiently long black shields or 0110000 followed by linear white padding transfers its period one column east and is excluded at the singleton centre (`Rule30LinearShieldMixtures`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
+  If the initial row has a leftmost black, `Rule30PaddedWords` excludes in every column
+  eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥22 for six-bit tails beginning and ending in 1.
   Every column of every left-edged row excludes periodic 1^R 0u0 for either bit u and R≥9, including all rotations (`Rule30WildcardStripLadder`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
@@ -599,8 +615,9 @@ slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix a
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
 closure. Equivalently, for 2B≤L the deficit from 2B in the number of seed-cycle states
-below 2^(2B) modulo 2^L is unbounded over B,L (`RowlandCompletion`). The three new
-Rowland modules bring the author-only checks after the first two batches to 97 modules.
+below 2^(2B) modulo 2^L is unbounded over B,L (`RowlandCompletion`). The finite-point conjecture
+also holds exactly when, at unbounded dyadic scales p, some finite window starting 2p−2 cells in
+from the right edge contains black at every age congruent to p−1 modulo p (`Rule30RowlandAllOnes`).
 Supporting modules include the real density region for arbitrary right halves,
 the conditioned fair law, the entropy of two-column histories and finiteness of any context-free family
 of singleton rows (`RowLanguages`). `FrozenBoundaryOrbitAgreement` transfers aperiodicity under
