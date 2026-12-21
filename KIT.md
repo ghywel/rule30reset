@@ -1,14 +1,14 @@
-<!-- kit-commit: 95a302d 2026-12-19 -->
+<!-- kit-commit: ff3cae9 2026-12-19 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `95a302d` (main, 2026-12-19),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ff3cae9` (main, 2026-12-19),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 880 modules under `lean/Ruliology/` (160 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 13:32 UTC on 20 December the portal held 690 entries, 687 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 894 modules under `lean/Ruliology/` (172 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 16:06 UTC on 21 December the portal held 697 entries, 694 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -335,7 +335,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   and bounds black-cell counts at white births.
 
 - `Rule30MaskedPacking` finds at least ⌊6n/5⌋ distinct masked length-n words by start 2n. Four mirror
-  readings leave at most three trimmed interiors (`Rule30MirrorRecovery`). The XOR-driven half-line
+  readings leave at most three trimmed interiors (`Rule30MirrorRecovery`). After 12 startup dates, two adaptive readings
+  recover all four with delay three (`Rule30TwoMirrors`). The XOR-driven half-line
   has no jointly periodic adjacent positive depths from a nonempty finite start even with arbitrary drive
   (`Rule30XorBoundaryLeftHalf`). For a periodic clock with leftmost black, a black run r<P ending in white
   satisfies 21r<13P+75 (`Rule30WallPotential`). `Rule30LocalCenterRecovery` recovers interior centre bits
@@ -358,8 +359,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
-  Periods with two, three or four white phases are at most 23, 48 or 139 respectively
-  (`Rule30FivePairRelay`). Any singleton centre period p with R cyclic changes and K black dates satisfies
+  For starts with a leftmost black, one to four white dates per period give ceilings 9, 23, 47 and 82.
+  `Rule30SparsePhase` bounds every white count recursively. Above its sparse threshold, the period is
+  least and one white phase carries all western changes, sharpening `Rule30FivePairRelay`.
+  Any singleton centre period p with R cyclic changes and K black dates satisfies
   p ≤ min(2^(76R+81), 2^(79K+81)) (`Rule30MarkedPeriods`). An eastern white run of length L at site j
   in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
 - **White right halves.** If sites ≥0 first turn all white at tick m and site 0 has no consecutive

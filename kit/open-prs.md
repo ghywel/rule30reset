@@ -1,27 +1,42 @@
 # Open Rule 30 Prize Kit pull requests
 
-20 December 2026, 13:32 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **17 open** against [main `95a302d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/95a302d).
-Twelve mergeable and five conflicting at this snapshot.
+21 December 2026, 16:07 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **25 open** against [main `ff3cae9`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ff3cae9).
+Nine mergeable and sixteen conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#769](https://github.com/WolframInstitute/Rule30PrizeKit/pull/769) | Add Rule30RowlandMahlerRigidity: Mahler degree recursion, Rowland equivalence, window barrier, and odd-power 2-adic orbit closure | `2182477` | Mergeable |
-| [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768) | Add Rule30ApexRankAndTransducer: anti-diagonal transducer, period-2 wall rank bound, and zero-diagonal solitons | `f418226` | Mergeable |
-| [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767) | Add Rule30NegabinaryCenterSplit: center-split tripling, mod 3/9/27 moments, 20/11 dominance, and 3-adic splicing | `92e9bbf` | Mergeable |
-| [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | Bound the frequency of losing both short Rule 30 resets by two sevenths | `0012da6` | Mergeable |
-| [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal: diagonal reversals, one-bit recovery and skippable readings | `fc680a6` | Mergeable |
-| [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) | Add Rule30SparsePhase: sparse periods and the one phase where the west can change | `ffd19b8` | Conflicting |
-| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `f39979e` | Mergeable |
-| [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `08cc0d6` | Mergeable |
-| [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `dc6e6ec` | Mergeable |
-| [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30EastEdgeInfluence: exact east-edge influences at offsets three and four, with one table engine for every offset | `6923fe0` | Mergeable |
-| [#749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | Add Rule30EdgeFlips, Rule30AntidiagonalGray and Rule30Popcount: left-edge Möbius derivative, right-tail flip relations with single-seed consequences, and antidiagonal Gray-code laws | `f1ff51c` | Mergeable |
-| [#748](https://github.com/WolframInstitute/Rule30PrizeKit/pull/748) | Two simultaneous mirror comparisons suffice in Rule 30 and one bit cannot suffice | `04cd6d0` | Mergeable |
+| [#779](https://github.com/WolframInstitute/Rule30PrizeKit/pull/779) | Bound the mean wait on an exact return at a Rule 30 black wall | `f9278b8` | Mergeable |
+| [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bdf65a9` | Conflicting |
+| [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `94c74ac` | Conflicting |
+| [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776) | Add Rule30RightPermutiveFactors: all-width exclusion of right-permutive and bipermutive Boolean factors | `5af828b` | Conflicting |
+| [#775](https://github.com/WolframInstitute/Rule30PrizeKit/pull/775) | Rule30Rule210DyadicForcing: forced cells at depths 2^j and a 2W + 2 wall deadline for rule 210 | `597838f` | Conflicting |
+| [#774](https://github.com/WolframInstitute/Rule30PrizeKit/pull/774) | Refine the Rule 30 black-wall and periodic-tail bounds | `26a4396` | Mergeable |
+| [#773](https://github.com/WolframInstitute/Rule30PrizeKit/pull/773) | Prove one missing diagonal reading can hide infinitely many initial Rule 30 differences | `acf4709` | Mergeable |
+| [#772](https://github.com/WolframInstitute/Rule30PrizeKit/pull/772) | Recover two hidden Rule 30 cells from six endpoint dates and prove sharpness | `d30b8e5` | Mergeable |
+| [#771](https://github.com/WolframInstitute/Rule30PrizeKit/pull/771) | Separate a quadratic grid of interior pair histories in the Rule 30 singleton | `ed306f2` | Mergeable |
+| [#770](https://github.com/WolframInstitute/Rule30PrizeKit/pull/770) | Rowland equivalence via arbitrarily sparse all-ones residues | `ff0aa64` | Mergeable |
+| [#769](https://github.com/WolframInstitute/Rule30PrizeKit/pull/769) | Add Rule30RowlandMahlerRigidity: Mahler degree recursion, Rowland equivalence, window barrier, and odd-power 2-adic orbit closure | `2182477` | Conflicting |
+| [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768) | Add Rule30ApexRankAndTransducer: anti-diagonal transducer, period-2 wall rank bound, and zero-diagonal solitons | `f418226` | Conflicting |
+| [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767) | Add Rule30NegabinaryCenterSplit: center-split tripling, mod 3/9/27 moments, 20/11 dominance, and 3-adic splicing | `92e9bbf` | Conflicting |
+| [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | Bound the frequency of losing both short Rule 30 resets by two sevenths | `d2d4d1d` | Mergeable |
+| [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal and Rule30ReversalLags: diagonal reversals, one-bit recovery and skippable readings | `ef8d8ad` | Mergeable |
+| [#763](https://github.com/WolframInstitute/Rule30PrizeKit/pull/763) | Only power-of-two block widths can return on the 0001 background of Rule 30 | `f39979e` | Conflicting |
+| [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `08cc0d6` | Conflicting |
+| [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `dc6e6ec` | Conflicting |
+| [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30EastEdgeInfluence: exact east-edge influences at offsets three and four, with one table engine for every offset | `6923fe0` | Conflicting |
+| [#749](https://github.com/WolframInstitute/Rule30PrizeKit/pull/749) | Add Rule30EdgeFlips, Rule30AntidiagonalGray and Rule30Popcount: left-edge Möbius derivative, right-tail flip relations with single-seed consequences, and antidiagonal Gray-code laws | `f1ff51c` | Conflicting |
 | [#747](https://github.com/WolframInstitute/Rule30PrizeKit/pull/747) | Prove a Rule 30 black-wall rate below 17/2 and H(14) = 121 | `56d1e9f` | Conflicting |
 | [#739](https://github.com/WolframInstitute/Rule30PrizeKit/pull/739) | Linear factor growth for adjacent columns and mirror comparisons in Rule 30 | `1e0474a` | Mergeable |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 20 December, 13:32 UTC
+
+- #748 and #764 entered batch 32 as `Rule30TwoMirrors` and `Rule30SparsePhase`. #765 is rebased and split.
+- #770–773 cover sparse Rowland certificates, an interior grid, six-date recovery and diagonal erasures.
+- #774, #775 and #779 cover wall bounds, Rule 210 and mean waits at an exact return.
+- #776–778 concern Boolean factors and random initial measures.
 
 ## Changes since 19 December, 22:14 UTC
 
