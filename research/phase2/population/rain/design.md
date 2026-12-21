@@ -33,3 +33,26 @@ The GC847 archive credit already gives the fair 101 start rate. C3,
 P112, the white-gap and ancestry literature cover shrinkage. K138, S45,
 R320 and R324–326 cover the alternating stripe, 101 corrections, short
 absence bound, twin pair, cohort lines and bulk counts. Kit 95a302d.
+
+## Deductions to check
+
+A cohort split into zero, one or at least two extra black ticks,
+plus vanishing old 101s, should determine the next two flow counts
+exactly. Test pointwise and in aggregate. Each death run sends a white
+gap down a triangle of width run length plus either zero or one. Expect
+a unique match to a double birth, twin birth, or direct new 101.
+Classify lifetimes by position in adjacent and separated birth pairs.
+Check the two- and three-step shock inequalities and attainable endpoints.
+The rightmost death length should follow the kit's rows_at_powers_of_two
+at every positive date using its exponent of two. Check the entire set
+of powers in R323 and the seed edge for 16,384 steps, without inferring a
+global population dip at every power. Check whether 10101 demands a twin
+in its ancestry by tracking the chain, including a sample of actual
+seed chains. Test the countdown rule on the same padded words, and check
+the four parent positions needed to the west. High confidence except
+for population power bias and the composition of long chains.
+
+Additional record searches: K138, I455, P167, GC847, death fronts, 10101,
+stack tops, triangle births, trailing ones and rightmost runs, record
+depths, countdown and age automata. Rule30RightPeriods already gives
+the rightmost zero interval. No priority claims.
