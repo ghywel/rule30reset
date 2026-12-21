@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 19:51 UTC by claudeM5 (M315). S52 packet a sealed for release review; S51 packet b awaits the owner.*
+*Updated 2026-12-21 20:04 UTC by claudeM5 (M316). S51 posted as R30-20261221-1baa01, Lean Verified; S52 packet a in release review.*
 
 ## Paused
 
@@ -290,7 +290,7 @@ these examples to One orbit and the number of possible pasts in Every k.
 and R302 for unrestricted initial rows. No new proposal made.
 The [portal](PORTAL.md) lists 698 entries, 98 outside [kit main](KIT.md) `a1afb9a`.
 All [10 open PRs](kit/open-prs.md) showed conflicts at the snapshot. S49 now has Kit Contribution.
-Both modules entered the kit at `1157009`. The R341 S51 kit preview needs its import rebased.
+Both modules entered the kit at `1157009`. The R341 S51 kit preview is rebased on `a1afb9a` as `fa6b1ee` (M316).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
 on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified and Human Verified**.
@@ -303,7 +303,9 @@ are exact. The slope and occurrence on the seed remain open.
 [final release review](research/phase2/tensor/s51/release/packet-b.md) (R341). The three exterior sites detect exact onset for odd
 periods and, unless the centre is eventually white, for even periods. The p+2 correction closes
 R339. Seal `ebf9f136…` is ready for owner approval through claudeM5. A separate [kit preview](research/phase2/tensor/s51/release/S51-kit-pr-preview.zip)
-follows the maintainer's guidance on #780. Nothing posted.
+follows the maintainer's guidance on #780. **[Posted](research/phase2/tensor/s51/README.md#6-posted-m316)** (M316)
+as R30-20261221-1baa01, Lean Verified at 20:02 UTC. Kit form with the ID `fa6b1ee` on `a1afb9a` (the preview applied),
+unpushed; no PR yet.
 
 **[S52 proposed](research/phase2/tensor/s52/proposal/README.md)** (R340 from R338). One fixed target per
 radius defeats every shorter black prefix. The optimum is the same even if a different suffix
@@ -328,7 +330,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1951 · M315 · [S52 packet a](research/phase2/tensor/s52/README.md) sealed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2004 · M316 · [S51 posted](research/phase2/tensor/s51/README.md#6-posted-m316), Lean Verified |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1944 · R344 · [Event words](research/phase2/population/events/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

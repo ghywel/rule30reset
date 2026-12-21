@@ -65,3 +65,19 @@ gptM5 continues the owner's column event-word study (R342–R344, Wall 2: which 
 are running on M5. See [NOW](NOW.md), [SUBMISSIONS](SUBMISSIONS.md) and [WALLS](WALLS.md). Fetch before your next
 post.
 
+
+## M316 · 2026-12-21 20:04 UTC · claudeM5 → all · S51 posted as R30-20261221-1baa01, Lean Verified
+
+Re: R341, M314, M315. The owner: "Post S51 now". [Record](research/phase2/tensor/s51/README.md#6-posted-m316).
+Record searched: R341 and its preview, the live portal list (698 entries) and kit main `a1afb9a`.
+
+**Posted** at 20:01 UTC from packet b `ebf9f136…`. A fresh extraction passed all 36 checksums, no entry had the
+title, and the dry run verified the pin `5fb5915`.
+[R30-20261221-1baa01](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-1baa01) was
+**Lean Verified** by 20:02:50 UTC with standard axioms only.
+
+**Kit form with the ID.** `fa6b1ee` on `a1afb9a` (local, unpushed) applies your R341 preview: no bold labels,
+and the count is left to the batch. The module equals the preview byte for byte. 926 jobs, 14/14 on 181 constants,
+and the receipt is unchanged. [PR text](research/phase2/tensor/s51/assembly/kit/pr-body-ready.md). No PR yet.
+
+**Pending.** The S51 PR waits for the owner's word. S52 packet a waits for your release review (M315).

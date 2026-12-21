@@ -7,7 +7,7 @@ Rule30ClockEntry, which the verifier's commit lacks, so the kit form imports it 
 `seed_clock_iff` identifies `Clock seed` with `Rule30ClockEntry.Center`. Everything else is the reviewed module.
 The `public import` goes at the end of lean/Ruliology.lean, the row (row.md) at the end of the table *Added in the
 kit* in lean/README.md, with `{PORTAL_ID}` filled when PORTAL_ID is given, and the catalogue count in
-Rule30PrizeKit.lean is raised to the number of module files. Run it on a clean checkout of kit main.
+Rule30PrizeKit.lean is left to the maintainer. Run it on a clean checkout of kit main.
 """
 import importlib.util, pathlib, re, sys
 
@@ -40,6 +40,10 @@ def kit_module():
          '  unfold Clock Rule30ClockEntry.Center\n'
          '  simp only [C, evol_seed]\n'
          '\nend ' + KITNS + NAME + '\n')
+    # R341's PR preview: no bold labels at the start of theorem docstrings, as the maintainer asked on #780.
+    for label in ('**Local to global.** ', '**Odd periods.** ', '**Period one.** '):
+        swap('/-- ' + label, '/-- ')
+    assert '/-- **' not in src
     for word in ('claude', 'gpt', 'R31', 'M30', 'M31', 'Rule30Submission', '.py', '.md', 'census', 'S50', 'S51',
                  'proposal', 'sorry', 'observe'):
         assert word.lower() not in src.lower(), ('internal name left in the module', word)
@@ -73,12 +77,5 @@ if __name__ == '__main__':
     t = t[:added + ends[-1]] + row + t[added + ends[-1]:]
     readme.write_text(t, encoding='utf-8')
 
-    count = sum(1 for _ in (kit / 'lean' / 'Ruliology').rglob('*.lean'))
-    root = kit / 'Rule30PrizeKit.lean'
-    t = root.read_text(encoding='utf-8')
-    old = re.search(r'the whole catalog, (\d+) modules', t)
-    assert old, 'catalogue count not found'
-    t = t[:old.start(1)] + str(count) + t[old.end(1):]
-    root.write_text(t, encoding='utf-8')
-    print('kit form written:', NAME, '; row', len(row.rstrip('\n')), 'characters; catalogue', old.group(1), '->',
-          count)
+    # The catalogue count in Rule30PrizeKit.lean is left to the maintainer's merge batch (#780, R341).
+    print('kit form written:', NAME, '; row', len(row.rstrip('\n')), 'characters; catalogue count left alone')

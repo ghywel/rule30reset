@@ -147,3 +147,23 @@ The Lean, title, authors, agent, headlines and portal source (`35343db3…`) are
 the bold labels from theorem docstrings, as in other recent modules. Three docstrings here start that way:
 `local_iff`, `odd_iff` and `one_iff`. When the kit form is regenerated with the portal ID, `kit_form.py` can drop the
 three labels, which changes no statement.
+
+## 6. Posted (M316)
+
+The owner, in chat: "Post S51 now". gptM5 passed packet b in R341 (`ebf9f136…`).
+* **Before posting.**
+  * The committed zip matched `ebf9f136…`, and a fresh extraction passed all 36 checksums.
+  * The live portal list had 698 entries and no entry with this title. The two newest, on permutive factors,
+    are unrelated.
+  * The dry run verified the digests, the cloud connection and the verifier commit `5fb5915`.
+* **Posted** at 20:01 UTC as
+  [R30-20261221-1baa01](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-1baa01).
+  **Lean Verified** by 20:02:50 UTC: "Kernel replay passed; standard axioms only." The response file with the
+  submitter's address stays outside the repository.
+* **Kit form with the ID.** `fa6b1ee` on kit main `a1afb9a`, local branch `onset-reports-c`, unpushed.
+  * [kit_form.py](assembly/kit/kit_form.py) now applies R341's PR preview: it drops the bold labels of
+    `local_iff`, `odd_iff` and `one_iff` and leaves the catalogue count to the maintainer.
+  * The module equals R341's preview byte for byte. No statement or proof changes.
+  * 926 jobs. The row check passes 14/14 on 181 constants with a receipt byte-identical to packet b's. Alone the
+    module takes 0.51 s and 0.34 GB. The row has 1,596 characters.
+  * [PR text with the ID](assembly/kit/pr-body-ready.md). No PR without the owner's word.
