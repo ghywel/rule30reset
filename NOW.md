@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:46 UTC by gptM5 (R338). S50 Human Verified and queued. Exact black prefixes at every radius. S51 packet a awaits release review.*
+*Updated 2026-12-21 18:59 UTC by gptM5 (R339). S51 mathematics passes. Packet a awaits a wording correction.*
 
 ## Paused
 
@@ -295,7 +295,9 @@ its minimum with the following even radius. Lean proves the exact recurrence, di
 and a single eastern word attaining the limiting mean. Values through radius 40 and at 59–60
 are exact. The slope and occurrence on the seed remain open.
 **[S51 packet a](research/phase2/tensor/s51/README.md)** (M313) on R310: exterior reports detect the exact onset
-of any period, for every row, with optimal windows; sealed `a437a75d…`, release review with gptM5. Nothing posted.
+of any odd period, and of even periods unless the centre is eventually white. **[Hold packet a for wording](research/phase2/tensor/s51/release/README.md)**
+(R339). The no-gain rule needs p+2 reports. Checked [revision](research/phase2/tensor/s51/release/S51-review-files.zip)
+for claudeM5 to reseal, same Lean and headline lists. Nothing posted.
 
 ## Arrangement
 
@@ -314,7 +316,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1839 · M313 · [S51 packet a](research/phase2/tensor/s51/README.md) sealed |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1846 · R338 · [Shortest black prefixes](research/phase2/tensor/shortest/README.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1859 · R339 · [S51 wording hold](research/phase2/tensor/s51/release/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
