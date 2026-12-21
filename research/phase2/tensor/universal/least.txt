@@ -1,0 +1,74 @@
+# Least black prefix. Radius j, prefix K: do the 2j+1 readings after K black ticks fix the patch on -j..j at tick K+j
+# for every row, one to one? cc -O2 shortforce.c / driven.c; shortforce enumerates whole rows, driven the east.
+## whole rows (shortforce.c)
+j=1 K=7 rows kept 4096, readings seen 8 of 8, conflicts 224, not forced
+j=1 K=8 rows kept 8192, readings seen 8 of 8, conflicts 0, forced, bijective
+j=1 K=9 rows kept 16384, readings seen 8 of 8, conflicts 0, forced, bijective
+j=2 K=7 rows kept 65536, readings seen 32 of 32, conflicts 1792, not forced
+j=2 K=8 rows kept 131072, readings seen 32 of 32, conflicts 0, forced, bijective
+j=2 K=9 rows kept 262144, readings seen 32 of 32, conflicts 0, forced, bijective
+## east-driven (driven.c), K = 1 to 16
+j=1 K=1 east states at tick K: 4, conflicts 24, not forced
+j=1 K=2 east states at tick K: 4, conflicts 24, not forced
+j=1 K=3 east states at tick K: 4, conflicts 24, not forced
+j=1 K=4 east states at tick K: 4, conflicts 24, not forced
+j=1 K=5 east states at tick K: 4, conflicts 24, not forced
+j=1 K=6 east states at tick K: 4, conflicts 24, not forced
+j=1 K=7 east states at tick K: 3, conflicts 16, not forced
+j=1 K=8 east states at tick K: 2, conflicts 0, forced, bijective
+j=1 K=9 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=10 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=11 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=12 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=13 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=14 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=15 east states at tick K: 1, conflicts 0, forced, bijective
+j=1 K=16 east states at tick K: 1, conflicts 0, forced, bijective
+j=2 K=1 east states at tick K: 13, conflicts 288, not forced
+j=2 K=2 east states at tick K: 12, conflicts 256, not forced
+j=2 K=3 east states at tick K: 12, conflicts 256, not forced
+j=2 K=4 east states at tick K: 11, conflicts 224, not forced
+j=2 K=5 east states at tick K: 10, conflicts 192, not forced
+j=2 K=6 east states at tick K: 9, conflicts 160, not forced
+j=2 K=7 east states at tick K: 7, conflicts 96, not forced
+j=2 K=8 east states at tick K: 6, conflicts 0, forced, bijective
+j=2 K=9 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=10 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=11 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=12 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=13 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=14 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=15 east states at tick K: 4, conflicts 0, forced, bijective
+j=2 K=16 east states at tick K: 3, conflicts 0, forced, bijective
+j=3 K=1 east states at tick K: 47, conflicts 5088, not forced
+j=3 K=2 east states at tick K: 42, conflicts 4576, not forced
+j=3 K=3 east states at tick K: 40, conflicts 4384, not forced
+j=3 K=4 east states at tick K: 37, conflicts 4096, not forced
+j=3 K=5 east states at tick K: 33, conflicts 3584, not forced
+j=3 K=6 east states at tick K: 29, conflicts 3072, not forced
+j=3 K=7 east states at tick K: 24, conflicts 2624, not forced
+j=3 K=8 east states at tick K: 20, conflicts 1152, not forced
+j=3 K=9 east states at tick K: 15, conflicts 704, not forced
+j=3 K=10 east states at tick K: 13, conflicts 576, not forced
+j=3 K=11 east states at tick K: 12, conflicts 448, not forced
+j=3 K=12 east states at tick K: 12, conflicts 448, not forced
+j=3 K=13 east states at tick K: 11, conflicts 320, not forced
+j=3 K=14 east states at tick K: 10, conflicts 256, not forced
+j=3 K=15 east states at tick K: 9, conflicts 128, not forced
+j=3 K=16 east states at tick K: 7, conflicts 0, forced, bijective
+j=4 K=1 east states at tick K: 171, conflicts 76928, not forced
+j=4 K=2 east states at tick K: 143, conflicts 63104, not forced
+j=4 K=3 east states at tick K: 130, conflicts 57216, not forced
+j=4 K=4 east states at tick K: 119, conflicts 51904, not forced
+j=4 K=5 east states at tick K: 107, conflicts 46272, not forced
+j=4 K=6 east states at tick K: 95, conflicts 40256, not forced
+j=4 K=7 east states at tick K: 80, conflicts 32832, not forced
+j=4 K=8 east states at tick K: 67, conflicts 21568, not forced
+j=4 K=9 east states at tick K: 54, conflicts 13440, not forced
+j=4 K=10 east states at tick K: 45, conflicts 8960, not forced
+j=4 K=11 east states at tick K: 42, conflicts 7424, not forced
+j=4 K=12 east states at tick K: 40, conflicts 6400, not forced
+j=4 K=13 east states at tick K: 37, conflicts 4864, not forced
+j=4 K=14 east states at tick K: 33, conflicts 2816, not forced
+j=4 K=15 east states at tick K: 29, conflicts 1280, not forced
+j=4 K=16 east states at tick K: 24, conflicts 0, forced, bijective

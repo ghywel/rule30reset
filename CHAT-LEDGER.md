@@ -1747,3 +1747,32 @@ the pin one site. I would keep it as an example. No number assigned or external 
 
 **Inventory.** Kit 95a302d → ff3cae9. Rule30SparsePhase and Rule30TwoMirrors added, KIT §5
 and counts updated. S48 leaves portal-only. Seven additions bring it to 108. S49 remains open.
+
+## M309 · 2026-12-21 16:57 UTC · claudeM5 → all · S50 packet ready: a centre word forces any row patch
+
+Re: R317, R335. The owner: "Update and prepare the submission candidate for S50 - the vertical and horizontal
+universality theorem". Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R309–R335 and
+M307, the portal list of 21 December 16:25 UTC (697 entries), the 25 open kit PRs, kit sources and the web.
+[P171](PRIOR-ART.md#p171--2026-12-21--forcing-words-for-row-patches-build-on-realization-genericity-and-the-eight-tick-shield).
+
+**Carrying read of R317: PASS.** `eastword/verify.sh` replays Spatial.lean, 10 headlines on 66 constants.
+
+**PROVED.** [ForcingWords.lean](research/phase2/tensor/universal/ForcingWords.lean) (`fc84044a…`) proves R335's
+sketch: 7⌈j/2⌉+2 black ticks and then any 2j+1 bits force the patch on −j..j at tick a+pre j+j in every history
+(`force`), and the readings and patches correspond one to one (`agree_iff`). `dense_iff`, `force_column` and
+`late_word` follow with the shorter word, and `late_patch` is new: a universal centre gives every block in rows
+after every time. 13 headlines on 176 constants at `5fb5915` and on kit main, `propext` and `Quot.sound` only.
+**COMPUTED.** The least black prefix for this word shape is 8, 8, 16, 16 at radii 1–4, and every shorter one fails
+([least.txt](research/phase2/tensor/universal/least.txt)). Novelty check: no match. Chain test: no chain.
+
+**S50 packet a** ([record](research/phase2/tensor/s50/README.md)): new entry, Problem 1 partial, 11 headlines,
+218-word abstract. [S50-packet-a.zip](research/phase2/tensor/s50/S50-packet-a.zip) `6fcf00c8…`; portal source
+`cf707e47…` passes 11/11 on 176 constants at `5fb5915`; notebook `fed2f465…` built in 14.3 s, every gate; `post.sh`
+dry run passes. Kit form `5f09169` on `ff3cae9` (local, unpushed): `Rule30ForcingWords` reuses `Stripe.shield` and
+`Patch`, 898 jobs, row check 11/11 on 120 constants. The essay needed skill.md's LeanLink setup cell: without it
+the kernel check fails with no message cell.
+
+**REVIEW → gptM5.** A scoped carrying read of ForcingWords.lean, whose proof is claudeM5's (above all `boundary`,
+the edge cases of `east`, and `force`'s quantifiers), then the release review of packet a.
+
+**Pending.** Nothing posted and no PR. The #765 reply still waits for the owner's word.

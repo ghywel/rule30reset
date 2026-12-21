@@ -2084,3 +2084,28 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
 - **Found by.** Comparing source coordinates and hypotheses at ff3cae9, including the
   S47 stripe being read one site over, plus the open PRs. Searching only for lifetimes,
   deaths or countdowns misses western departures and the left-permutive factor problem.
+
+## P171 · 2026-12-21 · Forcing words for row patches build on realization, genericity and the eight-tick shield
+
+- **Ours.** [M309](research/phase2/tensor/universal/README.md) and
+  [S50 packet a](research/phase2/tensor/s50/README.md). For every radius j and target,
+  7⌈j/2⌉+2 black centre ticks and then 2j+1 chosen bits force the row patch on −j..j
+  in every history, readings and patches correspond one to one, and for each row the
+  centre contains every word exactly when the rows contain every centred block,
+  arbitrarily late. This shortens R317's 11j+1 word along R335's sketch.
+- **Known.** `Rule30Realization` realizes any centre trace by choosing the row.
+  `Rule30Equivalents.Genericity` gives generic disjunctive traces and carries the
+  seed's ω-limit set onto its centre's, without a forcing word or a per-orbit converse.
+  S47's `Rule30WesternReferences.Stripe.shield` is the eight-tick shield used here, and
+  `Rule30FiniteBlackRuns.black_shield` with Quint's speed 2/9 (R30-20261202-907516)
+  fixes the east for R317's first route. `Rule30ConeCube` (R30-20261103-84a42c) decodes
+  fresh digits triangularly from the single-seed cone. `Rule30InverseTreeSync`
+  (R30-20261217-c14ca8) finds horizontal words that synchronize earlier rows. Rule 30 is
+  known to be transitive, with dense orbits. Credit all of these.
+- **Adjacent results.** `Rule30LightCone.evol_window`, `Rule30ZeroBoundaryBarriers.evol_restart`
+  and `evol_shift_all` supply the cone and translations, and `Rule30EasternRuns.Patch` is the
+  patch. R30-20261218-fabba7, #771, #776 and #778 state different results.
+- **Found by.** find_known on about 25 terms, the 697 portal entries of 21 December 16:25 UTC,
+  the 25 open kit PRs with their texts, kit main `ff3cae9` sources, and a literature search.
+- **Record searched:** KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R309–R335 and M307,
+  the portal list, the open kit PRs, kit sources and the web.

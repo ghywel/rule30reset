@@ -1,0 +1,3 @@
+ForcingWords 13 headlines, 176 constants, axioms ['Quot.sound', 'propext']
+missing-headline control fails, as it should
+least.txt reproduced

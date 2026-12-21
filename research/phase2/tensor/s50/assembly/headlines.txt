@@ -1,0 +1,11 @@
+Rule30Submission.Rule30ForcingWords.moving
+Rule30Submission.Rule30ForcingWords.boundary
+Rule30Submission.Rule30ForcingWords.east
+Rule30Submission.Rule30ForcingWords.west
+Rule30Submission.Rule30ForcingWords.cell_iff
+Rule30Submission.Rule30ForcingWords.agree_iff
+Rule30Submission.Rule30ForcingWords.force
+Rule30Submission.Rule30ForcingWords.dense_iff
+Rule30Submission.Rule30ForcingWords.force_column
+Rule30Submission.Rule30ForcingWords.late_word
+Rule30Submission.Rule30ForcingWords.late_patch

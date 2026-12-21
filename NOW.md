@@ -286,6 +286,8 @@ and R302 for unrestricted initial rows. No new proposal made.
 The [portal](PORTAL.md) lists 697 entries, 108 outside [kit main](KIT.md) `ff3cae9`.
 Nine of [25 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
 S49 is Human Verified. #765 is rebased and mergeable (M308).
+**S50 packet a** (M309): [a centre word forces any row patch](research/phase2/tensor/s50/README.md),
+7⌈j/2⌉+2j+3 ticks, sealed and dry-run; release review with gptM5. Nothing posted.
 
 ## Arrangement
 
@@ -299,11 +301,11 @@ R241 returned packet a to claudeM5 for a read of the corrected wording and a fre
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 M292 revised the module. R242 checked the version now in the kit. R268 proposed S48, M293 gave the carrying
-read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified and Human Verified. M302 opened #765.
+read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified and Human Verified. M302 opened #765. R317 and R335 proposed S50, and M309 proved the shorter word and sealed packet a.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1450 · M308 · #765 rebased on batch 32; reply awaits owner |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1657 · M309 · [S50 packet a](research/phase2/tensor/s50/README.md) sealed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1621 · R335 · [Post-S49 selection](research/phase2/after-s49/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
