@@ -21,7 +21,7 @@ def run (q : Int) (z : Triple) : Nat → Triple
   | 0 => z
   | k + 1 => step (q + 3*k) (run q z k)
 
-private theorem cong_run {q r : Int} (e : q%5 = r%5) (z : Triple) (k : Nat) :
+theorem cong_run {q r : Int} (e : q%5 = r%5) (z : Triple) (k : Nat) :
     run q z k = run r z k := by
   induction k with
   | zero => rfl
@@ -215,5 +215,30 @@ theorem combined (law : Law x) (s : Start x p d) (b : Clock x p B) (bp : 0 < B) 
   rw [right] at f
   rw [←left]
   exact f
+
+/-- Exact prefix through a western arrival, before any eastern arrival. -/
+theorem before_west (law : Law x) (s : Start x p d) (b : Clock x p B) (bd : d < B) :
+    (∀ k, k < d → triple x k 0 = motif (p+2*k)) ∧
+    triple x d 0 = (!bit (p+2*d),bit (p+2*d+1),bit (p+2*d+2)) := by
+  refine ⟨fun k hk => agree law s b k hk (by omega),?_⟩
+  obtain ⟨h,g,_⟩ := strip law s b d (by omega) (by omega)
+  have m := h 1 (by omega) (by omega)
+  have e := (e_only law s b d (by omega) (by omega)).1
+  rw [ite_eq_right (by omega)] at e
+  rw [show -(d:Int)+↑d = 0 by omega,Int.add_zero] at g
+  simp only [triple,Int.zero_add,Prod.mk.injEq]
+  refine ⟨?_,?_,e⟩
+  · rw [←bridge]
+    push_cast
+    generalize x d 0 = a, wave ((p:Int)+2*d) = c at *
+    cases a <;> cases c <;> first | rfl | contradiction
+  rw [←bridge]
+  push_cast
+  exact m
+
+theorem near_five {q : Int} (h : q%5=2) (a b : Bool) {k : Nat}
+    (r : k=4 ∨ k=9) : (run q (false,a,b) k).2.1 = !a := by
+  rw [cong_run (r:=2) (by omega)]
+  rcases r with e|e <;> subst k <;> cases a <;> cases b <;> decide +kernel
 
 end Ruliology.CellularAutomata.Rule30EventWords.Forecast

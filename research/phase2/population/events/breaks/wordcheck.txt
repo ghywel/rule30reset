@@ -1,0 +1,29 @@
+Noninitial complete seed words 130459 types 6066
+Certificates [('free10', 32), ('free12', 5), ('free6', 303), ('free8', 175), ('odd_then_one', 3483), ('ten', 173), ('triple', 5801), ('witness E', 1896), ('witness W', 264)]
+E 187 5840 shortest 101010 (1, 1, 1)
+W 1819 41444 shortest 1110 (3,)
+WE 3983 10851 shortest 10101110 (1, 1, 3)
+either 57 4180 shortest 110110 (2, 2)
+quiet 20 68144 shortest 10 (1,)
+Other forced W 1 first 8 [(2, 2, 2, 2, 2, 2)]
+Other forced E 514 first 8 [(2, 3, 3, 1), (8, 1, 1), (1, 3, 5, 1), (2, 3, 3, 2), (4, 1, 2, 1, 1), (8, 1, 2), (1, 2, 3, 2, 2), (1, 2, 3, 3, 1)]
+First E E (522, '101010110')
+First E WE (1395, '110101010')
+First W W (101, '1110')
+First W WE (72, '11110')
+First WE WE (22, '1110101110')
+First either E (344, '10110110')
+First either W (984, '11011010')
+First either WE (107, '11011011010')
+First quiet  (8, '110')
+First quiet E (13, '10110')
+First quiet W (47, '110')
+First quiet WE (476, '11010')
+Shape at 0 1101110 939 W triple 0x7
+Shape at 113274 11101010101010101010101110 1 WE triple odd_then_one
+Shape at 410986 10111111110111111111011010110110110101110110101111111110 1 WE triple free6
+Shape at 589060 11010110101101010 4 quiet 0x4 0x13
+Shape at 652710 110110110110110110 1 W free6 0x4b
+Shape at 731765 110101011111111111111111111110 1 WE triple odd_then_one
+Shape at 834088 11010101101101101011010101010111010101010 1 WE triple odd_then_one
+Shape at 872539 10101111110101110101101111011101101101101011111011111110 1 WE triple odd_then_one

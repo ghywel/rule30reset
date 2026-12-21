@@ -9,6 +9,8 @@ from every western column. On the east, copies of as much of the opening
 as we wish are guaranteed. In the centre itself the first four complete
 words return together at tick **978,354**, including all their gaps.
 
+[Follow-up study](breaks/README.md) · [Which neighbours does a centre word require?](breaks/words.md)
+
 ## Reading a word
 
 Index a transition by the tick it **enters**. Take white before tick

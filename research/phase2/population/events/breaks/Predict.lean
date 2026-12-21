@@ -24,7 +24,7 @@ def firstMiss (f : Nat → Bool) : Nat → Nat
   | 0 => 0
   | n+1 => if f 0 then 0 else firstMiss (fun i => f (i+1)) n + 1
 
-private theorem found {n : Nat} {f : Nat → Bool} (h : ∃ i, i ≤ n ∧ f i = true) :
+theorem found {n : Nat} {f : Nat → Bool} (h : ∃ i, i ≤ n ∧ f i = true) :
     f (firstMiss f n) = true ∧ (∀ i, i < firstMiss f n → f i = false) := by
   induction n generalizing f with
   | zero =>
@@ -66,7 +66,7 @@ def predict (r : Row) (n : Nat) : Nat × Triple :=
 
 variable {x : History} {p u n : Nat}
 
-private theorem drive (law : Law x) (pos : 0 < u)
+theorem drive (law : Law x) (pos : 0 < u)
     (pre : ∀ i : Int, 2 ≤ i → i < 2 + u → x 0 i = wave (p+2+(i-2)))
     (miss : x 0 (2+u) ≠ wave (p+2+(u:Int))) :
     Clock x p (time (x 0) 2 (p+2) u) := by

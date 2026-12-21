@@ -111,8 +111,9 @@ At time s ≥ 2 the left edge of the seed, including the white just
 outside, reads `0110`. Neither repeating pattern contains it.
 Consequently N ≤ s+j+2 when j ≥ −s. Put s = a−1 and j = −1.
 The a+1 transitions into ticks a through 2a would exceed this bound.
-**Which column breaks is unresolved.** Even repeated breaks beside
-an alternating centre are consistent with that centre staying active.
+[R346–348](breaks/README.md) now give the exact date and set of first
+interruptions from the launch row. Whether the seed must select the
+centre arbitrarily late remains open.
 
 ## Moving the same complete word by one column
 

@@ -1,0 +1,14 @@
+All positive witnesses reproduced as two-sided rows
+Exact recovery of W and E on 130459 complete words excluding genesis
+110, east empty offsets / extra report / west empty offsets / first start () False (0,) 47
+110, east empty offsets / extra report / west empty offsets / first start () True () 8
+110, east empty offsets / extra report / west empty offsets / first start (0,) True () 656
+110, east empty offsets / extra report / west empty offsets / first start (0, 1, 2) True () 2100
+110, east empty offsets / extra report / west empty offsets / first start (2,) False (0,) 860
+Six doubles 0 652708 001101101101101101100 W empty offsets from first birth (3, 9, 15)
+Six doubles -1 632906 001101101101101101100 W empty offsets from first birth (12,)
+Six doubles 7 664053 101101101101101101100 W empty offsets from first birth ()
+148036 100 011 110 001 111 100 011 110 001 111 000 101
+387793 100 011 110 001 111 100 011 110 001 111 000 100
+367757 100 011 110 001 111 100 011 110 001 111 000 001
+33406 100 011 110 001 111 100 011 110 001 111 000 000

@@ -29,7 +29,7 @@ def possible(shape, w):
     return True
 
 
-def replay(shape, east, leading='00'):
+def replay(shape, east, leading='00', side='W'):
     """Reconstruct a two-sided initial row using the western XOR rule.
     Check it by shrinking the row with the integer truth table 30.
     Return the interruptions on all dates from birth to final death.
@@ -55,7 +55,8 @@ def replay(shape, east, leading='00'):
             assert west[-1] == columns[-1][t]
             assert row[n-t+1] == e[t]
         row = [(30 >> (4*l + 2*u + r)) & 1 for l,u,r in zip(row,row[1:],row[2:])]
-    return [t for t in range(len(leading)-1, n-1) if west[t] == west[t+1] == 0]
+    selected = west if side=='W' else e
+    return [t for t in range(len(leading)-1, n-1) if selected[t] == selected[t+1] == 0]
 
 
 def short_words():

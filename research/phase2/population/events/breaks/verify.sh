@@ -37,7 +37,7 @@ lean -DwarningAsError=true -o Three.olean Three.lean
 check Wave "$east" wave_step time_pos
 check EastClock "$east" arrival matches_before
 check Finish "$ns" first_exit
-check WestClock "$forecast" short_run combined
+check WestClock "$forecast" short_run combined before_west
 check Predict "$forecast" regular_ok predict_ok seed_forecast
 check Mandatory "$ns" compulsory_site no_outer_pair
 check Hidden "$ns" hidden_winner
@@ -47,3 +47,9 @@ check Early "$ns" early_bound early_empty
 check Parity "$ns" west_birth west_life east_parity west_parity
 check Doubles "$ns" double_pair
 check Sharp "$ns" double_sharp
+check Sided "$ns" either_birth odd_single alternating ten_east twelve_both
+check Decode "$ns.Decode" east_ok recover interruptions
+check LogGain "$ns.LogGain" no_strip band_bound centre
+check MixedGain "$ns.MixedGain" no_strip band_bound centre
+check TwoBits "$forecast" two_bits
+check Every "$forecast" any_delay

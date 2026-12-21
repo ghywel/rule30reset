@@ -2211,3 +2211,36 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
   `Rule30WallReturn`.
 - **Record searched:** P171, P173–P175, KIT, KIT-INDEX, PORTAL, the ledger through R344, R338,
   R340 and the proposal files, kit main `a1afb9a`, the portal list and the open kit PRs.
+
+## P177 · 2026-12-21 · First interruption and periodic strips
+
+- **Ours.** [R346–348](research/phase2/population/events/breaks/README.md). Exact date
+  and set of first empty sites among three, horizontal input distances, independent
+  controls, the [word classification](research/phase2/population/events/breaks/words.md)
+  and [explicit edge estimate](research/phase2/population/events/breaks/MixedGain.lean).
+- **Record searched.** P175, the kit and index at a1afb9a, portal and both prior-art
+  files, ledger and archives. Three active, empty event, first interruption, 11100,
+  interruption, isolated whites, travelling pattern, five phases. Also checked the
+  earlier portal and open-PR snapshot and searched for Rule 30 11100 travelling
+  defects. No claim to priority. The phrase *first interruption* misses the kit
+  connections. Search also for departure, temporal pairs and periodic strips.
+- **Wave and local rules.** Lowry's [Rule30SpatialIsolates](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30SpatialIsolates.lean)
+  and Molina's [Rule30NoIsolatedBlackFive](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30NoIsolatedBlackFive.lean)
+  already use 11100. [Rule30EtherThreeDeparture](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30EtherThreeDeparture.lean)
+  gives a related front calculation for a different ether. The alternating-centre
+  flank mechanism is already in the kit. See S39 and
+  [the pulse argument](research/phase2/tensor/jumps/proof.md). The ten-black
+  interruption uses the kit's [nine_black](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30FiniteBlackRuns.lean).
+  P175 covers Jen and the realisation theorem.
+- **Edge.** [MixedGain](research/phase2/population/events/breaks/MixedGain.lean)
+  uses bair82's [period_predecessor_finite](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30VacuumGapAncestry.lean)
+  and Kurtuluş's [edge_no_spatial_period_all](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30EdgeNoSpatialPeriod.lean).
+  Molina's [no_periodic_strip](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30HorizontalVocabulary.lean)
+  already excludes fixed-depth strips qualitatively.
+  Herbert's [leftmost_masked_margin_log_three](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30DrivenLogWindow.lean#L88)
+  applies with p = 5 on R344's interior C,E pair. It gives a stronger asymptotic
+  saving of three times log₂ a up to an additive constant. For p = 5,
+  [WireLog.base](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a1afb9a/lean/Ruliology/CellularAutomata/Rule30Certificates/DrivenWireRate.lean#L264)
+  has integer logarithm 12,307, so that particular theorem requires a ≥ 2¹²³⁰⁸.
+  Credit the logarithmic saving as known. Here the mixed-period spatial exclusion
+  gives useful explicit early thresholds.

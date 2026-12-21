@@ -1,0 +1,11 @@
+Centre k 0 observed switches and counts [((0, 0), 1), ((1, 0), 4), ((1, 1), 2)]
+Centre k 1 observed switches and counts []
+Earliest [((0, 0), 512515), ((1, 0), 148036), ((1, 1), 387793)]
+Artificial patches checked 144
+Every wait from 2 to 121, four controls each, passed
+Row 148036 sites -32 through +31 0001111011101011010010001110011100111001100000101011011100101100
+Bits 0 0 trace 100 011 110 001 111 100 011 110 001 111 000 001 also at centre 512515
+Bits 0 1 trace 100 011 110 001 111 100 011 110 001 111 000 000 also at centre 33406
+Complete 19-site patch at site -1 row 126575
+Bits 1 0 trace 100 011 110 001 111 100 011 110 001 111 000 101 also at centre 148036
+Bits 1 1 trace 100 011 110 001 111 100 011 110 001 111 000 100 also at centre 387793
