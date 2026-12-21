@@ -1,0 +1,6 @@
+Six-cell masks 0xffffffffffffffff 0xfbebfaebbb6afaeb 0xaa6bba6bab6aba6b 0x5597759757957517 0xe7d7e4d66695e4c6 0xcbea8aaa896a9aaa 0x5595711555957115 0xe2d7a4d66295a4c6 0xcbea8aaa896a8aaa 0x5515711555157115 0xe2d6a4d66294a4c6 0xcaea8aaa886a8aaa 0x5515511555155115 0xe2c6a4c66284a4c6
+Invariant launch set size 27
+Other nonempty shapes through 18 events 262 largest witness 112
+Leading colours 00 east 16 W empty dates departing [13]
+Leading colours 00 east 112 W empty dates departing [16]
+Leading colours 10 east 59 W empty dates departing []

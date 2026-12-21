@@ -1,0 +1,27 @@
+All 19-bit cones 524288 [('C', 127488), ('CE', 45744), ('E', 148832), ('W', 112864), ('WC', 26688), ('WCE', 45744), ('WE', 16384), ('later', 544)]
+Planted patches 73440 ties [('E', 7424)]
+Seed 1048576 decided 1048571 unfinished 4
+By outcome [('C', 255059), ('CE', 91290), ('E', 298410), ('W', 226740), ('WC', 52638), ('WCE', 91505), ('WE', 32929)] use clocks 688899
+Three or more active transitions 75008
+E earlier E 4516
+W earlier C 17633
+W earlier CE 9932
+W earlier E 10780
+W earlier W 13237
+W earlier WC 4277
+W earlier WCE 9812
+tie E 4821
+Farthest C launch 116372 empty 116386 Forecast(ticks=14, columns='C', setup=0, phase=2, west=13, east=3, east_time=16, tail='011')
+Farthest CE launch 589059 empty 589077 Forecast(ticks=18, columns='CE', setup=0, phase=2, west=16, east=9, east_time=26, tail='')
+Farthest E launch 188519 empty 188534 Forecast(ticks=15, columns='E', setup=0, phase=4, west=16, east=1, east_time=15, tail='01001')
+Farthest W launch 74141 empty 74157 Forecast(ticks=16, columns='W', setup=0, phase=4, west=16, east=1, east_time=20, tail='010001')
+Farthest WC launch 367757 empty 367768 Forecast(ticks=11, columns='WC', setup=0, phase=2, west=10, east=3, east_time=16, tail='011')
+Farthest WCE launch 122926 empty 122938 Forecast(ticks=12, columns='WCE', setup=0, phase=4, west=10, east=1, east_time=15, tail='01001')
+Farthest WE launch 63 empty 64 Forecast(ticks=1, columns='WE', setup=1, phase=-1, west=0, east=0, east_time=0, tail='')
+Identical rows on WCE through last pre-break row 13 [('C', 858013), ('CE', 387791)]
+Identical rows on WCE through last pre-break row 11 [('C', 148036), ('CE', 387793), ('WC', 367757), ('WCE', 33406)]
+Identical rows on WCE through last pre-break row 11 [('C', 148036), ('CE', 387793), ('WC', 367757), ('WCE', 33406)]
+0 Forecast(ticks=4, columns='W', setup=1, phase=0, west=3, east=3, east_time=7, tail='')
+589059 Forecast(ticks=18, columns='CE', setup=0, phase=2, west=16, east=9, east_time=26, tail='')
+652709 Forecast(ticks=4, columns='W', setup=0, phase=2, west=4, east=4, east_time=11, tail='')
+410985 Forecast(ticks=4, columns='W', setup=0, phase=3, west=4, east=4, east_time=8, tail='')

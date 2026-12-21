@@ -1,0 +1,13 @@
+Wave.lean 2 headlines 12 constants, no new axioms
+EastClock.lean 2 headlines 90 constants, no new axioms
+Finish.lean 1 headlines 41 constants, no new axioms
+WestClock.lean 2 headlines 113 constants, no new axioms
+Predict.lean 3 headlines 111 constants, no new axioms
+Mandatory.lean 2 headlines 11 constants, no new axioms
+Hidden.lean 1 headlines 63 constants, no new axioms
+Reach.lean 2 headlines 110 constants, no new axioms
+Bounds.lean 7 headlines 88 constants, no new axioms
+Early.lean 2 headlines 19 constants, no new axioms
+Parity.lean 4 headlines 22 constants, no new axioms
+Doubles.lean 1 headlines 44 constants, no new axioms
+Sharp.lean 1 headlines 9 constants, no new axioms

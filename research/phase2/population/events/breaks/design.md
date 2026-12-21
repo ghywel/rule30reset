@@ -26,3 +26,18 @@ an alternating tail. Distinguish this from an algorithm for individual windows.
   with errors, and across the existing 2²⁰-tick strip. Keep unfinished windows
   separate. Check seed examples for histories that agree but end differently.
   If rare masks occur only off the seed, report that distinction.
+
+## Reading a centre word without the surrounding row
+
+Follow-up to the first-interruption formula. For each of the 6,066 complete
+word types seen in the seed sample, surrounded by two earlier white readings
+and one closing white, ask which neighbour is compulsory during the word.
+Count all occurrences with a genuine prehistory separately from the initial
+virtual birth. W2. Record searched as above and Rule30PeriodTwo.no_BB,
+Rule30RightWall, Rule30EtherThreeSkeleton and R344's minimum calculation.
+
+I expect (0.9) that a run of three black readings and a run of three singleton
+births already explain most examples on their respective sides. A residual
+set would give short patterns to explain. Count before attribution. A positive
+avoidance verdict requires a concrete right-half launch. An impossibility
+requires an upper enclosure with arbitrary outside bits or an exact solver.
