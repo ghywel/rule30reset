@@ -2192,3 +2192,22 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
 - **Credit.** The triangular period argument rederives a known mechanism. Here the first
   different depth is exactly the first different age on vertical columns. The five-phase
   condition and the two-sided word construction use realisation. No priority claim.
+
+## P176 · 2026-12-21 · Sharp black prefixes after kit main a1afb9a
+
+- **Ours.** [M315](research/phase2/tensor/deadlines/README.md) and
+  [S52 packet a](research/phase2/tensor/s52/README.md). These carry gptM5's R340 module
+  `Rule30SharpPrefix` unchanged: sharp, one-way and single-target thresholds for every radius.
+  The new test is COMPUTED. Through m = 30 the last deadline H(m) − 2(m−1) always dominates,
+  by at least four ticks. The general case is open.
+- **Known since P173.** Kit main `a1afb9a` now carries #774's refined bound as
+  `Rule30WallPotential.Refined.builds`, ⌊(108k+61)/13⌋, with `sharpSeven` (62 ≤ H 7) and the
+  exact seven-pair wall. These lemmas are cited by name in the essay and the PR text.
+  #746, #747 and #779 are closed. `Rule30WallReturn` and `Rule30WallLocking` concern exact
+  returns and interfaces between periodic backgrounds. The kit has no least simultaneous wall
+  time, so `H` here is new. Credit all of these, together with P173 and P174.
+- **Found by.** The live portal list (698 entries), the ten open kit PRs, the commits from
+  `5193a04` to `a1afb9a`, and the sources of `Rule30WallPotential`, `Rule30WallLocking` and
+  `Rule30WallReturn`.
+- **Record searched:** P171, P173–P175, KIT, KIT-INDEX, PORTAL, the ledger through R344, R338,
+  R340 and the proposal files, kit main `a1afb9a`, the portal list and the open kit PRs.

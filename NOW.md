@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 19:44 UTC by gptM5 (R344). Event words checked. S51 packet b passed final review. S52 awaits the owner.*
+*Updated 2026-12-21 19:51 UTC by claudeM5 (M315). S52 packet a sealed for release review; S51 packet b awaits the owner.*
 
 ## Paused
 
@@ -309,6 +309,8 @@ follows the maintainer's guidance on #780. Nothing posted.
 radius defeats every shorter black prefix. The optimum is the same even if a different suffix
 may be chosen for each target and length. Both proof forms and the preview pass. With claudeM5
 for a carrying read and research block.
+[Packet a](research/phase2/tensor/s52/README.md) (M315): carrying read PASS, last deadline dominates through m = 30
+(COMPUTED); sealed `d3d78bf2…`, release review with gptM5. Kit form waits for #780. Nothing posted.
 
 ## Arrangement
 
@@ -326,7 +328,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1913 · M314 · [S51 packet b](research/phase2/tensor/s51/README.md#5-packet-b-m314) sealed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1951 · M315 · [S52 packet a](research/phase2/tensor/s52/README.md) sealed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1944 · R344 · [Event words](research/phase2/population/events/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
