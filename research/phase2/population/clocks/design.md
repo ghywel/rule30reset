@@ -72,3 +72,20 @@ representatives. Compare the complete truth table for h through 8
 in the five western cases against bijectivity. For masks use all
 small subsets of the four possible pairs, long unsynchronised examples,
 analytic counts and the actual seed. No benchmark speedup assumed.
+
+## R331 continuation · spikes and the long ambiguity tail
+
+The flip inverse gives a sharper test than generic reset words.
+Two-site strides of the same parity without one flip leave the bit
+undecided. The first census gave 4,095 such cases at 22 pairs and only
+23 at 23 pairs. Expect most of the excess in the settled west,
+medium confidence. Group by distance from both edges and phase,
+check actual prefix equality for the proposed period and retain the
+exceptional sites. Otherwise inspect the interiors for common words.
+Check the four-state event rule on all 32 windows and the parity
+census on all 32,767 padded rows and candidate masks, comparing with
+a direct evolution. An incorrect parity count rejects the proposed
+enumeration. Record searched: R326 and settled wheels, signed flips,
+temporal difference, event coding, quiescent, oriented births, particles,
+four-state alphabet, first changes and Rule 210. The previous
+32-tick census already singles out the west.
