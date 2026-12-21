@@ -42,3 +42,33 @@ Kit 95a302d. Check wider sources alongside the work.
   Include long uniform and alternating rows, perturbed backgrounds,
   random padded inputs and adversarial phase changes. Save code,
   digests and exact replay results. No inference to limiting frequencies.
+
+## R331 continuation · beyond a flip
+
+Record searched: black shield, black_shield, after the flip, after
+death, after the run, post-run, end of a black run, finite diagonals,
+west extension and checkerboard perturbations. The kit's finite
+diagonal recurrences and nine-black shield are direct inputs.
+The portal list updated 12:08:30 UTC includes Dyer's white bound
+R30-20261126-19e94d, already giving j+2 from a left edge. See also
+R30-20261127-e97216 on temporal differences.
+
+High confidence. Given a colour, a first-flip wait L and its cause,
+take h fresh initial bits beginning one west of the western foot
+at distance L. The left block at the flip should be an invertible
+triangular update on just these h bits. Expect four white modes
+according to the first eastern arrival and one black mode. Expect
+a direct parity formula at h=1 including a single fresh bit, and
+a fixed upper bound on how many distinct moving states one needs
+as L grows. Expect to ignore the whole east for black L ≥ 9⌈h/2⌉.
+For white, first account for travel across the initial gap, then use
+the black shield at site +1 when it has been driven for long enough.
+If this fails, isolate the mode and boundary where extra information
+enters. Verify the full block, not only the observed column, with
+h through 6 on the padded words and seed samples, larger h on
+constructed long gaps and stripes. Include synthetic waits above
+10^12 by periodic reduction and independently verify tractable
+representatives. Compare the complete truth table for h through 8
+in the five western cases against bijectivity. For masks use all
+small subsets of the four possible pairs, long unsynchronised examples,
+analytic counts and the actual seed. No benchmark speedup assumed.
