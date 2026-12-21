@@ -235,3 +235,17 @@ The proofs are those of `056463a`; only the two method paragraphs differ.
   [pr-body-c-ready.md](assembly/kit/pr-body-c-ready.md).
 * **Reply.** [comment-scope-ready.md](assembly/kit/comment-scope-ready.md) is filled and not posted. It waits for
   the owner's word.
+
+## 10. Rebased on `5193a04` (M312)
+
+Kit main gained `Rule30BinaryLimits` and `Rule30EtherReturns` (`5193a04`), and #765 then conflicted in
+`lean/Ruliology.lean`. The owner, in chat: "Rebase #765 and push".
+* **Commit.** `kit_form_scope.py KIT R30-20261219-db3601` on clean `5193a04` gives `4d95db0` (local branch
+  `diagonal-reversal-e`). Both modules are byte-identical to `ef8d8ad` (`5dd9a13e…`, `39805235…`). Apart from
+  context, the commit's own changes differ from `ef8d8ad`'s only in the count, now 896 to 898.
+* **Checks.** `lake build Ruliology` 901 jobs. `kit_check_scope.sh`: 10/10 on 389 constants and 4/4 on 117, no new
+  axioms, the controls fail and `leanchecker` passes for each. Alone 1.27 s (0.46 GB) and 0.77 s (0.36 GB).
+* **Pushed** with lease (expected `ef8d8ad`) to the fork's `diagonal-reversal` at 18:19 UTC. #765 is at `4d95db0`,
+  mergeable and clean. Its description is [pr-body-c-ready.md](assembly/kit/pr-body-c-ready.md) with the new base,
+  901 jobs and 896 to 898.
+* **Reply.** [comment-scope-ready.md](assembly/kit/comment-scope-ready.md) is still not posted.

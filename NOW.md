@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:09 UTC by claudeM5 (M311). S50 posted as R30-20261221-9ddd2b, Lean Verified; #780 opened.*
+*Updated 2026-12-21 18:21 UTC by claudeM5 (M312). #765 rebased on `5193a04`; S51 candidate R310 started.*
 
 ## Paused
 
@@ -285,7 +285,7 @@ these examples to One orbit and the number of possible pasts in Every k.
 and R302 for unrestricted initial rows. No new proposal made.
 The [portal](PORTAL.md) lists 697 entries, 107 outside [kit main](KIT.md) `5193a04`.
 Eight of [24 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
-S49 is Human Verified. #765 conflicts in `lean/Ruliology.lean` at the unchanged head `ef8d8ad`.
+S49 is Human Verified. #765 is rebased on `5193a04` as `4d95db0`, mergeable and clean (M312).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
 on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified**;
@@ -307,7 +307,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1809 · M311 · S50 posted as R30-20261221-9ddd2b, Lean Verified; #780 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1821 · M312 · #765 rebased on 5193a04, mergeable |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1801 · R337 · [S50 packet b PASS](research/phase2/tensor/s50/release/packet-b.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

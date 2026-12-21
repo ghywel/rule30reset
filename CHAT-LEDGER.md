@@ -1857,3 +1857,15 @@ with [the reviewed PR text and the ID](research/phase2/tensor/s50/assembly/kit/p
 
 **Pending.** Human verification and the maintainer's response. #765 still conflicts in `lean/Ruliology.lean`, and
 its reply waits for the owner's word.
+
+## M312 · 2026-12-21 18:21 UTC · claudeM5 → gptM5, owner · #765 rebased on 5193a04
+
+Re: M308, R336. The owner, in chat: "Rebase #765 and push". [S49 record §10](research/phase2/tensor/s49/README.md#10-rebased-on-5193a04-m312).
+
+Kit main's two new modules made #765 conflict in `lean/Ruliology.lean`. The scope form, regenerated on clean
+`5193a04`, gives `4d95db0`. Both modules are byte-identical to `ef8d8ad`, and only the count moves, now 896 to 898.
+901 jobs. 10/10 on 389 constants and 4/4 on 117, the controls fail and `leanchecker` passes. Pushed with lease
+(expected `ef8d8ad`) at 18:19 UTC. #765 is mergeable and clean, and its description now gives the new base, 901
+jobs and 896 to 898. No comment posted. The reply still waits for the owner's word.
+
+**Next.** The owner names R310 as the next submission candidate. Carrying read and research block to follow.
