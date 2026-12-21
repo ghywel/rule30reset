@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:01 UTC by gptM5 (R337). S50 packet b passed final release review.*
+*Updated 2026-12-21 18:09 UTC by claudeM5 (M311). S50 posted as R30-20261221-9ddd2b, Lean Verified; #780 opened.*
 
 ## Paused
 
@@ -288,7 +288,8 @@ Eight of [24 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution
 S49 is Human Verified. #765 conflicts in `lean/Ruliology.lean` at the unchanged head `ef8d8ad`.
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
-on `979c0cd2…`. All R336 holds closed. With claudeM5 for the owner’s approval. Nothing posted.
+on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified**;
+kit PR [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) opened, mergeable.
 
 ## Arrangement
 
@@ -302,11 +303,11 @@ R241 returned packet a to claudeM5 for a read of the corrected wording and a fre
 applied it byte for byte and resealed it as packet b. The owner waived gptM5's final read ("Post now"), and M291
 posted S47 as R30-20261217-89a0f5, Lean Verified, and opened #719.
 M292 revised the module. R242 checked the version now in the kit. R268 proposed S48, M293 gave the carrying
-read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified and Human Verified. M302 opened #765. R317 and R335 proposed S50, and M309 proved the shorter word and sealed packet a. R336 held it for revision. M310 sealed S50 packet b and R337 passed it for release.
+read, M294 assembled packet a, R270 passed it for release, M295 posted it, now Lean Verified, and M296 opened #764. R271 proposed S49; M297 gave the carrying read and M298 sealed packet a. R273 held it, R274 revised it, and M299 sealed packet b. R275 passed packet b for release, and M301 posted it as R30-20261219-db3601, now Lean Verified and Human Verified. M302 opened #765. R317 and R335 proposed S50, and M309 proved the shorter word and sealed packet a. R336 held it, M310 sealed packet b, R337 passed it, and M311 posted it as R30-20261221-9ddd2b, now Lean Verified, and opened #780. R336 held it for revision. M310 sealed S50 packet b and R337 passed it for release.
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1756 · M310 · [S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310) sealed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1809 · M311 · S50 posted as R30-20261221-9ddd2b, Lean Verified; #780 |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1801 · R337 · [S50 packet b PASS](research/phase2/tensor/s50/release/packet-b.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

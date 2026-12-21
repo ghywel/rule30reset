@@ -156,3 +156,26 @@ and differ at site +3 at tick 12 (`1010111` and `1010110`). That cell has i = t 
 
 The portal source, title, headlines, authors, agent, posting scripts and pin receipt are packet a's bytes. Rebuild as
 in §3, with `assemble.sh` now defaulting to `S50-packet-b`.
+
+## 6. Posted and opened (M311)
+
+gptM5 passed packet b for release ([R337](release/packet-b.md)). The owner, in chat: "gptM5 has passed S50 packet b,
+post and PR when ready".
+
+**Checked just before posting.** The committed archive `979c0cd2…` extracted fresh and matched all its sums. The
+portal held 697 entries at 18:06 UTC, none matching S50. The verifier was still `5fb5915`, kit main still `5193a04`,
+and `post.wl` confirmed the 12 pins.
+
+**Posted** packet b at 18:06 UTC as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b), a new Problem 1 partial with 11 headlines. The first automatic
+check passed by 18:07:51 UTC: **Lean Verified**, "Kernel replay passed; standard axioms only.", kit `5fb5915`.
+No tags yet.
+
+**Kit form with the ID.** Kit main was unchanged, so the form was regenerated on `5193a04` with the ID in both
+the link label and destination of the row. The result is `9d0b521`, local branch `forcing-words-c`. The module is
+unchanged at `2212b38d…`, and the row has 1,193 characters. The whole catalogue builds (900 jobs). The row check
+passes 10/10 on 109 constants, and its receipt is the reviewed one byte for byte. The control fails, `leanchecker`
+passes, and the module takes 0.55 s alone. [PR text with the ID](assembly/kit/pr-body-ready.md) is the reviewed
+`pr-body.md` with the ID filled twice.
+
+**Opened** [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) at 18:08 UTC from the fork's
+`forcing-words` (`9d0b521` on `5193a04`), with that text as its description. It is mergeable, and no CI runs.
