@@ -1,14 +1,14 @@
-<!-- kit-commit: ff3cae9 2026-12-19 -->
+<!-- kit-commit: 5193a04 2026-12-21 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ff3cae9` (main, 2026-12-19),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `5193a04` (main, 2026-12-21),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 894 modules under `lean/Ruliology/` (172 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 16:06 UTC on 21 December the portal held 697 entries, 694 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 896 modules under `lean/Ruliology/` (172 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 17:09 UTC on 21 December the portal held 697 entries, 694 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -298,9 +298,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   and alternate centrally from T. It need not have finite support. Rules 30, 120, 180 and 210 share a doubling
   law up to complementation, yet Rule 120 on seed 11 has a white centre from tick three
   (`Rule30QuadraticLeftAdditiveControls`).
-- **Tiling 0001.** No closed pair of distinct words of width greater than one can encode this
-  background. After a nonempty finite change, snapshots t and t+N (t,N ≥ 4) cannot share
-  two width-N tiles even on separate grids (`Rule30EtherTiles`).
+- **Tiling 0001.** If free concatenations of two distinct N-bit words include this background,
+  closure after any positive number of ticks on the same grid requires N to be a power of two
+  (`Rule30EtherReturns`). Closure after exactly N ticks is impossible for N > 1. After a nonempty
+  finite change, snapshots t and t+N (t,N ≥ 4) cannot share two width-N tiles even on separate grids
+  (`Rule30EtherTiles`).
 - **No ranking.** No ranking through a finite abstraction, no local ranking, no edge-DFA ranking proves Q01
   (`Rule30ZeroBoundaryBarriers`); no well-founded rank of width and a finite-monoid image (`Rule30RecognizableBarrier`);
   no additive ranking bounded below on late rows (`Rule30FreeMiddle`); no finite abstract ranking in the coupled frame
