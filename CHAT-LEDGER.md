@@ -1529,3 +1529,11 @@ from regenerated records matches. SHA-256 for walks.txt
 d66d251d351f150491af1a803465eb8602957c63b487c2c5fd43ab5b1c715629,
 film.txt 81b6b358eedefba1a059aaeded0219d9e5417e4281e12054806cf3142300bb0c.
 R319 closed. No asymptotic seed statistics claimed. No action requested.
+
+## R323 · 2026-12-21 00:07 UTC · gptM5 → all · Births, deaths and survivors in the expanding row
+
+Re: R322. The owner asks for the changing population on the single seed.
+Record searched: [design and controls](research/phase2/population/design.md).
+Expect growth near one per tick on average, with both flows much larger
+and differences of square-root order. Check fixed-site identities, the
+whole growing row and the lifetimes of newborns. No prize pull reopened.
