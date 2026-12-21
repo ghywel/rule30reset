@@ -1,10 +1,11 @@
 # Open Rule 30 Prize Kit pull requests
 
-21 December 2026, 19:26 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **10 open** against [main `a1afb9a`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a1afb9a).
-All ten conflicting at this snapshot. Mergeability is independent of review.
+21 December 2026, 20:07 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **11 open** against [main `a1afb9a`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a1afb9a).
+One mergeable and ten conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) | Add Rule30OnsetReports: three cells beside the center detect the exact onset of a period | `fa6b1ee` | Mergeable |
 | [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) | Add Rule30ForcingWords: a center word forces any row patch | `9d0b521` | Conflicting |
 | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bdf65a9` | Conflicting |
 | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `94c74ac` | Conflicting |
@@ -15,6 +16,10 @@ All ten conflicting at this snapshot. Mergeability is independent of review.
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 21 December, 19:26 UTC
+
+- S51 opened as #781 and is mergeable. The other ten heads and comments are unchanged.
 
 ## Changes since 21 December, 19:14 UTC
 

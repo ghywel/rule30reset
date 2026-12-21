@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-21 19:24 UTC, 698 entries, 98 portal-only -->
+<!-- portal-list: 2026-12-21 20:07 UTC, 699 entries, 99 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 19:24 UTC (698 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 20:07 UTC (699 entries)
 and kit main `a1afb9a`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 698 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 699 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 98 of the 698 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 99 of the 699 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 14 |
 | Port | 5 |
-| Pending | 9 |
+| Pending | 10 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 98, of them 18 ours |
+| All | 99, of them 19 ours |
 
 ## Missed (14)
 
@@ -68,12 +68,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (9)
+## Pending (10)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261221-1baa01](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-1baa01) | 2026-12-21 | ours | Lean Verified | Reports from sites −2, −1 and +1 detect the exact onset of period p by independent fits at every start. One report for p = 1, p+1 for larger odd p, p+2 for even p unless the centre is eventually white. The lengths are sharp. | [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) adds Rule30OnsetReports. [S51 review](research/phase2/tensor/s51/release/packet-b.md). | L |
 | [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) | 2026-12-21 | ours | Lean Verified, Human Verified | After 7⌈j/2⌉+2 black centre ticks, the next 2j+1 readings correspond bijectively to centred radius-j patches at their middle tick, uniformly over all histories. A centre contains every finite word exactly when its rows visit every centred block. | [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780#issuecomment-7922324665) queued for the next merge batch as `Rule30ForcingWords`. | L |
 | [R30-20261221-3883ec](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-3883ec) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Minimal-span left-permutive observations of width ≥2 with a local one-tick update are translated Rule 30 iterates up to complement. All positive lags classified at width three. | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778). | A |
 | [R30-20261221-36579a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-36579a) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Contraction of Bernoulli bias for every positive time and spatial Walsh characters, stationary Markov tests, half-line equilibration and a Doob variance bound. Random starts. | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777). | A |
