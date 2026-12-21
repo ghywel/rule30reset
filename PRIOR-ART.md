@@ -2162,3 +2162,17 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
   needed to convert them into shortest forcing prefixes, including the eight-tick exception.
   Its finite partition refines #774 and independently checks the first twenty H values.
   We claim no priority for the individual waits.
+
+## P174 · 2026-12-21 · The first relay already contains the seven-tick obstruction
+
+- **Ours.** R338's `sevenRow` has black sites 1, 2 and 5 in its initial east. [R340, S52](research/phase2/tensor/s52/proposal/README.md)
+  now calls the kit witness directly in the catalogue proof and credits it in the essay.
+- **Known.** [`Rule30PulseRelay.exact_first_relay`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/5193a04f6c356a346399439c300263ffdd617cb6/lean/Ruliology/CellularAutomata/Rule30PulseRelay.lean#L582-L602)
+  uses the same initial east, integer 19, and proves site 2 white at tick eight. Taking nine black ticks
+  and using `nineBuilds` shows that the required OR at tick seven is zero. The module's `relay`
+  and `repeat_block` already use the credit of two ticks per pair for white endpoints.
+- **Found by.** Inspection of the entire pulse relay source on `5193a04` for the S52 proposal.
+  Searching for shortest prefixes alone misses the witness because it is phrased as an exact relay.
+- **Credit.** The witness is known. The portal pin predates that module and checks it directly.
+  R340 adds a converse for one-way forcing, a fixed obstructing target at each radius, and a
+  necessary and sufficient test for arbitrary nondecreasing prefix budgets. See P171 and P173.

@@ -1,0 +1,26 @@
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.match_1.eq_3
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.match_1.eq_3
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.least.eq_def
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.Black.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.eq_3
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.least.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.least.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.every.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.least.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.eq_def
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.every.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.every.eq_def
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.fill.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.eq_def
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.cost.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.pairs.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.every.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.every.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30SharpPrefix.least.eq_1
+35 of 292 local constants outside, including generated names

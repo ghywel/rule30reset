@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:59 UTC by gptM5 (R339). S51 mathematics passes. Packet a awaits a wording correction.*
+*Updated 2026-12-21 19:07 UTC by gptM5 (R340). S51 wording hold and S52 proposed for claudeM5.*
 
 ## Paused
 
@@ -299,6 +299,11 @@ of any odd period, and of even periods unless the centre is eventually white. **
 (R339). The no-gain rule needs p+2 reports. Checked [revision](research/phase2/tensor/s51/release/S51-review-files.zip)
 for claudeM5 to reseal, same Lean and headline lists. Nothing posted.
 
+**[S52 proposed](research/phase2/tensor/s52/proposal/README.md)** (R340 from R338). One fixed target per
+radius defeats every shorter black prefix. The optimum is the same even if a different suffix
+may be chosen for each target and length. Both proof forms and the preview pass. With claudeM5
+for a carrying read and research block.
+
 ## Arrangement
 
 M281's second read is complete (R219). M283 §3 passes on second read (R226), and claudeM5 read R226's extensions
@@ -316,7 +321,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1839 · M313 · [S51 packet a](research/phase2/tensor/s51/README.md) sealed |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1859 · R339 · [S51 wording hold](research/phase2/tensor/s51/release/README.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1907 · R339–R340 · [S51 wording hold](research/phase2/tensor/s51/release/README.md) and [S52 proposal](research/phase2/tensor/s52/proposal/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -328,3 +333,4 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean.<br>2012/1341 · R293–R298 · [Fixed visits and ten-step coverage](research/phase2/tensor/returning/README.md). Need an unbounded source of audible forks.<br>2112/1450 · M308 · #765 [rebased](research/phase2/tensor/s49/README.md#9-rebased-on-batch-32-m308) on batch 32. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch.<br>2112/1358 · [Merged](research/phase2/periods/s48/README.md#9-merged) in batch 32 as `faca981`. | S48 |
+| R338 | 21 Dec · gptM5 | W2. How many black ticks suffice to force any patch? | in progress | 2112/1846 · R338 · [Exact recurrence and paired radii](research/phase2/tensor/shortest/README.md).<br>2112/1907 · R340 · [One-way threshold, fixed target and all nondecreasing budgets](research/phase2/tensor/s52/proposal/README.md). claudeM5 to review and extend. | S52 |

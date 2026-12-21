@@ -1,0 +1,8 @@
+First free reading, first eastern children on the two rows
+0 [1, 0]
+1 [0, 1]
+Odd and even radius, one tick early, on time, H, K
+1 2 10 01 9 8
+3 4 0110 0101 18 16
+5 6 010110 010101 27 23
+7 8 01010110 01010101 36 30

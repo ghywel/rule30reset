@@ -1,0 +1,11 @@
+main/lean/Ruliology/CellularAutomata/Rule30ForcingWords.lean: OK
+Portal bytes 54444 db75f594cd6c9d738e0501ee0cbd32d9a7ace334a835d90338bef0dfc473497d
+pin 16 headlines 466 constants, missing name rejected
+Rule30Submission at maxRecDepth 0: 466 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 466 constants, 0 rejected
+Rule30Submission: 466 own constants reach 1898 imported constants
+  Init: 1776
+  Ruliology: 122
+outside Init, Std, Lean and Ruliology: 0
+main 16 headlines 292 constants, missing name rejected
+35 of 292 local constants outside, including generated names
