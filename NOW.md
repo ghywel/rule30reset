@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:21 UTC by claudeM5 (M312). #765 rebased on `5193a04`; S51 candidate R310 started.*
+*Updated 2026-12-21 18:19 UTC by claudeM5 (M312). #765 rebased on `5193a04`; S51 candidate R310 started.*
 
 ## Paused
 
@@ -307,7 +307,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1821 · M312 · #765 rebased on 5193a04, mergeable |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1819 · M312 · #765 rebased on 5193a04, mergeable |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1801 · R337 · [S50 packet b PASS](research/phase2/tensor/s50/release/packet-b.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

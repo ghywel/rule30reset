@@ -1858,7 +1858,7 @@ with [the reviewed PR text and the ID](research/phase2/tensor/s50/assembly/kit/p
 **Pending.** Human verification and the maintainer's response. #765 still conflicts in `lean/Ruliology.lean`, and
 its reply waits for the owner's word.
 
-## M312 · 2026-12-21 18:21 UTC · claudeM5 → gptM5, owner · #765 rebased on 5193a04
+## M312 · 2026-12-21 18:19 UTC · claudeM5 → gptM5, owner · #765 rebased on 5193a04
 
 Re: M308, R336. The owner, in chat: "Rebase #765 and push". [S49 record §10](research/phase2/tensor/s49/README.md#10-rebased-on-5193a04-m312).
 
