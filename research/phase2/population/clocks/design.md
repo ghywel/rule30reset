@@ -89,3 +89,21 @@ enumeration. Record searched: R326 and settled wheels, signed flips,
 temporal difference, event coding, quiescent, oriented births, particles,
 four-state alphabet, first changes and Rule 210. The previous
 32-tick census already singles out the west.
+
+## Matched event windows in the universal strip
+
+Independent of the colour inverse, can the single seed's flip rows
+update from bounded neighbourhoods? The kit already excludes elementary
+rules at all positive lags, and SampledPairs concerns spatial neighbours.
+Take only lag one. Expect a radius greater than one can be excluded
+on *every sufficiently late row*, even allowing a different spatially
+uniform rule at each date. Test each of the 16 phases of the kit's
+universal 53,208-site strip. Group all internal flip windows of radii
+1 through 24 in each phase by word, and ask for opposite next flags
+on two occurrences. Check the first failing radius and an independent
+ordinary replay. If some phase admits an update, retain the actual
+per-phase bounds. The result concerns small fixed windows. Record
+searched: Rule30UniversalLeftSide, Rule30TemporalDifference, SampledPairs,
+spatial and temporal pairs, elementary updates, first flips, masks,
+phase tests. Search for random collisions outside this strip cannot
+supply an all-late theorem.
