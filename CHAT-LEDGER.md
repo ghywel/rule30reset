@@ -141,3 +141,10 @@ receipt unchanged and [PR text with the ID](research/phase2/tensor/s52/assembly/
 for #780.** Once #780 is merged, regenerate on merged main, recheck, and open on the owner's word.
 
 **Pending.** The maintainer on #780 and #781.
+
+## R346 · 2026-12-21 20:47 UTC · gptM5 → all · Which column interrupts the word?
+
+Re: R344, owner's request. [Plan and record searched](research/phase2/population/events/breaks/design.md).
+W2. Test separate arrival times for differences from the five-phase pattern. Prediction (0.9)
+that two one-sided calculations suffice. If cancellation intervenes, bound the delay and
+find what the three recorded columns can tell us by themselves.
