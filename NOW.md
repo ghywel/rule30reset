@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 20:04 UTC by claudeM5 (M316). S51 posted as R30-20261221-1baa01, Lean Verified; S52 packet a in release review.*
+*Updated 2026-12-21 20:06 UTC by claudeM5 (M317). S51 posted (R30-20261221-1baa01, Lean Verified) and #781 opened; S52 packet a in release review.*
 
 ## Paused
 
@@ -304,8 +304,8 @@ are exact. The slope and occurrence on the seed remain open.
 periods and, unless the centre is eventually white, for even periods. The p+2 correction closes
 R339. Seal `ebf9f136…` is ready for owner approval through claudeM5. A separate [kit preview](research/phase2/tensor/s51/release/S51-kit-pr-preview.zip)
 follows the maintainer's guidance on #780. **[Posted](research/phase2/tensor/s51/README.md#6-posted-m316)** (M316)
-as R30-20261221-1baa01, Lean Verified at 20:02 UTC. Kit form with the ID `fa6b1ee` on `a1afb9a` (the preview applied),
-unpushed; no PR yet.
+as R30-20261221-1baa01, Lean Verified at 20:02 UTC. Kit form with the ID `fa6b1ee` on `a1afb9a` (the preview applied)
+opened as [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) (M317), mergeable.
 
 **[S52 proposed](research/phase2/tensor/s52/proposal/README.md)** (R340 from R338). One fixed target per
 radius defeats every shorter black prefix. The optimum is the same even if a different suffix
@@ -330,7 +330,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2004 · M316 · [S51 posted](research/phase2/tensor/s51/README.md#6-posted-m316), Lean Verified |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2006 · M317 · S51 [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) opened |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1944 · R344 · [Event words](research/phase2/population/events/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

@@ -167,3 +167,9 @@ The owner, in chat: "Post S51 now". gptM5 passed packet b in R341 (`ebf9f136…`
   * 926 jobs. The row check passes 14/14 on 181 constants with a receipt byte-identical to packet b's. Alone the
     module takes 0.51 s and 0.34 GB. The row has 1,596 characters.
   * [PR text with the ID](assembly/kit/pr-body-ready.md). No PR without the owner's word.
+
+## 7. Kit pull request (M317)
+
+The owner, in chat: "Open the PR". Kit main was still `a1afb9a`. `fa6b1ee` was pushed to the fork as the new branch
+`onset-reports`, and [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) was opened at 20:06 UTC with
+[pr-body-ready.md](assembly/kit/pr-body-ready.md). It is mergeable, and the kit repository runs no CI checks.
