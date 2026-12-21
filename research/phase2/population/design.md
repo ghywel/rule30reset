@@ -35,3 +35,21 @@ On a smaller seed sample, measure completed and future lives of newborns
 using alternating suffixes. Compare the full lifetime distribution against
 the geometric law for a fair starting row. This comparison is exploratory.
 Report any disagreement with exact claims and withhold that claim.
+
+## After the first population replay
+
+The late standardised population deviations have correlation around 0.4
+at lag 32, persisting at much larger multiples of 32. At lag one the
+coefficient varies markedly between bands. The census has not been
+split by location yet. Test attribution to the western wheels.
+Record searched: I420, K124, centre-split, the record under settled
+prefix, moving left edge, wheel front and 0.756. Compute the first
+disagreement of each parent with its 32-tick predecessor, comparing
+sites by distance from the western edge. The common prefix evolves
+autonomously and thereafter repeats with period dividing 32. Predict
+around 0.38 of the width at the late dates, with most lag-32 dependence
+in that region. Use a fixed number of western sites over the last 1/16
+of each doubling interval. Count the four transitions on both sides,
+and check the residual correlations. If the prefix is short or the
+remainder carries comparable lag-32 correlation the attribution fails.
+Check lags 16 and 64 at the same cuts for specificity. Medium confidence.
