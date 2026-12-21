@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule 30 · Population census</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f6f1;--card:#fffefa;--ink:#172c37;--dim:#516670;--grid:#d7dfde;--born:#008678;--lived:#365ba9;--died:#c54932;--empty:#adb8bd;--area:#e0eeeb}
+@media(prefers-color-scheme:dark){:root{--paper:#12191e;--card:#19232a;--ink:#edf2f3;--dim:#a3b7bf;--grid:#34444b;--born:#62d7bf;--lived:#8cb4fe;--died:#ff957a;--empty:#586e78;--area:#203833}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1160px;background:var(--paper);color:var(--ink);font:15px/1.46 system-ui,sans-serif;padding:clamp(12px,3.3vw,48px);font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font:500 clamp(31px,4vw,57px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:10px 0 8px}h2{font-size:18px;font-weight:600}
+header p,small,footer,.muted{color:var(--dim)}.tag{color:var(--born);font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+section{margin:20px 0;background:var(--card);border:1px solid var(--grid);border-radius:14px;padding:clamp(14px,2vw,25px)}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.split{justify-content:space-between}
+button,select,input,a{text-decoration:none;font:inherit;color:var(--ink);border:1px solid var(--grid);background:transparent;padding:7px 10px;border-radius:8px;min-height:39px}
+button,select,a{cursor:pointer}button:hover,a:hover{background:var(--area)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+input{width:130px}a{font-size:14px}label{display:inline-flex;align-items:center;gap:8px}
+#numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+#numbers b{display:block;font-size:clamp(20px,2.6vw,32px);font-weight:550;letter-spacing:-.03em}
+#numbers span{color:var(--dim);font-size:13px}
+#bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin-top:12px}
+.dot{display:inline-block;height:.68em;width:.68em;border-radius:3px;margin-right:7px}
+#sum{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:17px;border-top:1px solid var(--grid);padding-top:14px}
+#sum b{font-weight:600}.pad{margin-top:16px}#summary{margin-top:12px}#chart{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--grid)}
+th{font-weight:500;color:var(--dim)}td:first-child,th:first-child{text-align:left}tr.sel{background:var(--area);font-weight:600}
+td button{padding:2px 5px;min-height:25px;border:0;text-decoration:underline;text-underline-offset:3px}footer{font-size:13px}strong{font-weight:600}
+@media(max-width:640px){#numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.jump{font-size:13px}body{font-size:14px}input{font-size:16px}}
+</style>
+<main>
+<header><div class="flex split"><div class="tag">Rule 30 &nbsp; / &nbsp; One black seed</div><a href="rule30-population.csv.gz" download>All rows · CSV.gz ↓</a></div>
+<h1>Population by generation</h1>
+<p>1,048,576 transitions. Each site is compared with itself one tick earlier, including both new edges.</p>
+</header>
+<section>
+<div class="flex split">
+<div class="flex"><button id="back" aria-label="Previous row">←</button><label>Tick <input id="tick" type="number" min="1" max="1048576" value="5"></label><button id="next" aria-label="Next row">→</button></div>
+<div class="flex jump"><button data-t="2">No growth</button><button data-t="5">First twins</button><button data-t="725339">Biggest gain</button><button data-t="1002662">Biggest loss</button><button data-t="1000000">One million</button></div></div>
+<div id="numbers"></div><div id="bar"></div><div id="sum" aria-live="polite"></div>
+<div class="pad muted" id="details"></div>
+</section>
+<section>
+<div class="flex split"><div class="flex" id="modes">
+<button data-view="balance" aria-pressed="true">Net change</button><button data-view="size" aria-pressed="false">Alive</button><button data-view="flows" aria-pressed="false">Births &amp; deaths</button></div>
+<label>Window <select id="span"><option value="64">64 ticks</option><option value="1024">1,024 ticks</option><option value="65536">65,536 ticks</option><option value="1048576">All ticks</option></select></label></div>
+<div class="flex split pad"><h2 id="caption"></h2><small id="key"></small></div>
+<canvas id="chart" height="290" aria-label="Population chart for selected tick range"></canvas>
+<div class="flex split"><div class="flex"><button id="prior" aria-label="Earlier window">← Earlier</button><button id="later">Later →</button></div><small id="inspect">Select a point to inspect that tick.</small></div>
+<div id="summary"></div>
+</section>
+<section>
+<div class="flex split"><h2>Generations near the selection</h2><small>Choose a tick to centre the table.</small></div>
+<div class="tab pad"><table><thead><tr><th>Tick</th><th>Born</th><th>Lived</th><th>Died</th><th>Empty</th><th>Alive</th><th>Net</th><th>Interior net</th><th>Twin pairs</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer>Only the expanding footprint is counted. The founder is alive at tick zero. Interior net excludes the two guaranteed edge births. Twin pairs arise at the ends of a three-white gap. The plot preserves the high and low values in every pixel column. All figures come from exact integer counts.</footer>
+</main>
+<script id="dataset" type="application/octet-stream">CENSUS_DATA_HERE</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),N=1048576,buf=atob($('dataset').textContent.trim());
+function value(i){return buf.charCodeAt(i)+256*buf.charCodeAt(i+1)+65536*buf.charCodeAt(i+2)}
+function count(t){return t?value(9*(t-1)):1}
+function read(t){
+ const o=9*(t-1),p=value(o),l=value(o+3),tw=value(o+6),old=count(t-1);
+ const b=p-l,d=old-l,w=2*t+1,g=b-d;
+ return {p,l,tw,old,b,d,w,g,e:w-b-old,h:l-b/2};
+}
+const fmt=x=>x.toLocaleString('en-US'),sg=x=>(x>0?'+':'')+fmt(x),clamp=(x,l,h)=>Math.min(h,Math.max(l,x));
+const col=k=>'var(--'+k+')';
+let t=5,n=64,start=1,view='balance',series,scale;
+function windowData(){
+ const vals=view==='flows'?['b','d']:[view==='size'?'p':'g'];
+ const w=Math.max(240,Math.floor($('chart').getBoundingClientRect().width)),pixels=Math.min(n,Math.max(1,Math.floor(w-91)));
+ let min=view==='balance'?0:Infinity,max=0,grow=0,fall=0,total=0,death=0;
+ series=vals.map(()=>Array.from({length:pixels},()=>[Infinity,-Infinity]));
+ for(let i=0;i<n;i++){
+   const j=Math.floor(i*pixels/n),v=read(start+i);
+   grow+=+(v.g>0);fall+=+(v.g<0);total+=v.b;death+=v.d;
+   for(let k=0;k<vals.length;k++){
+     const a=series[k][j],r=v[vals[k]];a[0]=Math.min(a[0],r);a[1]=Math.max(a[1],r);
+     min=Math.min(min,r);max=Math.max(max,r);
+   }
+ }
+ if(view==='balance'){max=Math.max(max,-min);min=-max}
+ if(max<=min)max=min+1;
+ scale={w,min,max,pixels};
+ $('caption').textContent='Ticks '+fmt(start)+' – '+fmt(start+n-1);
+ $('key').innerHTML=view==='flows'?'<i class="dot" style="background:var(--born)"></i>Born &nbsp; <i class="dot" style="background:var(--died)"></i>Died':view==='size'?'Black population':'Births minus deaths';
+ $('summary').textContent=fmt(grow)+' grew · '+fmt(fall)+' shrank · '+fmt(n-grow-fall)+' unchanged · Mean growth '+sg(Number(((total-death)/n).toFixed(6)))+' per tick';
+ $('prior').disabled=start===1;$('later').disabled=start+n-1===N;
+}
+function draw(){
+ const {w,min,max,pixels}=scale,h=277,x0=68,x1=w-23,y0=14,y1=h-39;
+ const c=$('chart'),px=Math.min(3,window.devicePixelRatio||1); c.width=w*px;c.height=h*px;c.style.height=h+'px';
+ const ctx=c.getContext('2d'),css=getComputedStyle(document.documentElement),ink=k=>css.getPropertyValue('--'+k).trim();
+ ctx.scale(px,px);ctx.font='12px system-ui';ctx.lineWidth=1;
+ const x=i=>x0+i/(n-1)*(x1-x0),y=v=>y1-(v-min)/(max-min)*(y1-y0);
+ function line(u,v,s,r,color,width=1){ctx.strokeStyle=ink(color);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(s,r);ctx.stroke()}
+ ctx.textAlign='right';
+ for(let j=0;j<=4;j++){
+  const v=Math.round(min+(max-min)*j/4);
+  line(x0,y(v),x1,y(v),v===0?'dim':'grid');ctx.fillStyle=ink('dim');ctx.fillText(fmt(v),x0-7,y(v)+4);
+ }
+ const steps=w<430?1:4;
+ for(let j=0;j<=steps;j++){
+  let i=Math.round((n-1)*j/steps);ctx.textAlign=j===0?'left':j===steps?'right':'center';
+  ctx.fillText(fmt(i+start),x(i),h-12);
+ }
+ series.forEach((a,k)=>{
+  let pick=view==='flows'?(k?'died':'born'):'lived';
+  const xpos=i=>x0+i/(pixels-1)*(x1-x0);
+  for(let i=0;i<pixels;i++){
+   const [low,high]=a[i],u=xpos(i);
+   if(pixels===n&&view==='balance'){
+     line(u,y(0),u,y(low),low>0?'born':'died',Math.max(1,(x1-x0)/n*.74));
+   }else if(pixels===n){
+     if(i) line(xpos(i-1),y(a[i-1][0]),u,y(low),pick,1.7);
+   }else{
+     if(view==='balance'){
+        if(high>0)line(u,y(Math.max(0,low)),u,y(high)-.7,'born');
+        if(low<0)line(u,y(Math.min(0,high)),u,y(low)+.7,'died');
+     }else{
+        ctx.globalAlpha=series.length===2 ? .68 : 1;line(u,y(low)+.8,u,y(high)-.8,pick,1.2);ctx.globalAlpha=1;
+     }
+   }
+  }
+ });
+ const j=x(t-start);ctx.setLineDash([3,3]);line(j,y0,j,y1,'ink');ctx.setLineDash([]);
+ const v=read(t);
+ for(const m of view==='balance'?[v.g]:view==='flows'?[v.b,v.d]:[v.p]){
+  ctx.fillStyle=ink('ink');ctx.beginPath();ctx.arc(j,y(m),3.7,0,2*Math.PI);ctx.fill()
+ }
+}
+function display(refresh){
+ const r=read(t);$('tick').value=t;$('next').disabled=t===N;$('back').disabled=t===1;
+ const events=[['born',r.b,'Born','0 → 1'],['lived',r.l,'Lived','1 → 1'],['died',r.d,'Died','1 → 0'],['empty',r.e,'Empty','0 → 0']];
+ $('numbers').innerHTML=events.map(([k,v,z,state])=>'<div><i class="dot" style="background:'+col(k)+'"></i>'+z+' <small>'+state+'</small><b>'+fmt(v)+'</b><span>'+(100*v/r.w).toFixed(3)+'%</span></div>').join('');
+ $('bar').innerHTML=events.map(([k,v])=>'<div style="width:'+v/r.w*100+'%;background:'+col(k)+'"></div>').join('');
+ $('sum').innerHTML=['Alive <b>'+fmt(r.old)+' → '+fmt(r.p)+'</b>','Net <b>'+sg(r.g)+'</b>','Interior <b>'+sg(r.g-2)+'</b>','Width <b>'+fmt(r.w)+'</b>'].map(a=>'<span>'+a+'</span>').join('');
+ $('details').textContent='Parent row · '+fmt(r.l)+' black runs · '+fmt(r.h)+' single-white gaps · '+fmt(r.tw)+' three-white gaps producing twin births';
+ const first=clamp(t-4,1,N-8);let rows='';
+ for(let i=first;i<first+9;i++){
+    const u=read(i);rows+='<tr class="'+(i===t?'sel':'')+'"><td><button data-t="'+i+'">'+fmt(i)+'</button></td>'+[u.b,u.l,u.d,u.e,u.p].map(x=>'<td>'+fmt(x)+'</td>').join('')+'<td>'+sg(u.g)+'</td><td>'+sg(u.g-2)+'</td><td>'+fmt(u.tw)+'</td></tr>';
+ }
+ $('rows').innerHTML=rows;
+ if(refresh)windowData();
+ draw();
+}
+function jump(i,force=false){
+ if(!Number.isFinite(i)){ $('tick').value=t;return }
+ t=clamp(Math.round(i),1,N);
+ let s=force||t<start||t>=start+n?1+Math.floor((t-1)/n)*n:start;
+ const changed=s!==start;start=s;display(changed||force);
+}
+$('tick').onchange=e=>jump(e.target.valueAsNumber);
+$('tick').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('span').onchange=e=>{n=+e.target.value;jump(t,true)};
+$('back').onclick=()=>jump(t-1);$('next').onclick=()=>jump(t+1);
+$('prior').onclick=()=>jump(t-n);$('later').onclick=()=>jump(t+n);
+document.addEventListener('click',e=>{
+ const q=e.target.dataset;
+ if(q.t)jump(+q.t);
+ if(q.view){view=q.view;document.querySelectorAll('[data-view]').forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.view===view)));display(true)}
+});
+function pick(e){const u=e.clientX-$('chart').getBoundingClientRect().left;return start+clamp(Math.round((u-68)*(n-1)/(scale.w-91)),0,n-1)}
+$('chart').onclick=e=>jump(pick(e));
+$('chart').onpointermove=e=>{const k=pick(e),r=read(k);$('inspect').textContent='Tick '+fmt(k)+' · Alive '+fmt(r.p)+' · Born '+fmt(r.b)+' · Died '+fmt(r.d)+' · Net '+sg(r.g)};
+$('chart').onpointerleave=()=>{$('inspect').textContent='Select a point to inspect that tick.'};
+window.addEventListener('resize',()=>display(true));
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+display(true);
+</script>
+</html>

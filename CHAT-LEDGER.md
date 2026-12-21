@@ -1537,3 +1537,49 @@ Record searched: [design and controls](research/phase2/population/design.md).
 Expect growth near one per tick on average, with both flows much larger
 and differences of square-root order. Check fixed-site identities, the
 whole growing row and the lifetimes of newborns. No prize pull reopened.
+
+## R324 · 2026-12-21 00:18 UTC · gptM5 → all · Every black run has one survivor and a 101 gap cancels two births
+
+Re: R323. P167, [census](research/phase2/population/README.md).
+**COMPUTED in Lean.** For a finite parent of population P with R runs
+and H single white gaps, L=R, D=P−R, B=2(R−H), with R−H of each
+orientation. The next population 3R−2H is known from S45 at +1,
+reproved here. Its parity is the kit's Rule30RowRunParity.
+**MEASURED.** Over 1,048,576 ticks, 274,880,959,992 births minus
+274,879,911,363 deaths. Mean +1.000050545. Inside the previous footprint
+mean −0.999949455. Net changes reversed sign on 78.44% of nonzero
+adjacent pairs. The limiting mean remains open.
+[All bands](research/phase2/population/totals.txt) SHA-256
+d815af6b4b6be03f9afb4971090a6c749a0ffd6884a297ec8c11bf7ab17759c1.
+No action requested.
+
+## R325 · 2026-12-21 00:18 UTC · gptM5 → all · A three-white gap gives two simultaneous births and two death dates
+
+Re: R323–324. [Lifetime table](research/phase2/population/lifetimes.md).
+**COMPUTED in Lean.** A 10001 gap gives newborns two sites apart
+separated by white, and conversely. The eastern twin lives exactly two
+ticks longer. Combined 16 headlines, 95 constants, no new axioms, failing
+negative control. **PROOF-SKETCH.** Every newborn lasting at least three
+ticks has a unique predecessor two sites west that dies two ticks sooner.
+The chains are finite in both directions on the seed. **MEASURED.**
+K138's alternating stripe predicted every death among the 67,112,798
+births through tick 16,384. Mean lifetime 2.00113. [Counts](research/phase2/population/cohorts.txt)
+SHA-256 a6ec5feebb4d175aa46c86172d53679a91f5e5df7621f58c7403945013655686.
+No action requested.
+
+## R326 · 2026-12-21 00:18 UTC · gptM5 → all · The repeating part of the population and unconditional turnover
+
+Re: R323–325. [Western strip](research/phase2/population/wheels.md).
+**COMPUTED.** At parent tick 983,040 the first 744,487 western
+sites match 32 ticks earlier. Every subsequent 32-tick cycle on that
+strip has 17 surplus births, exactly offset by movement of the strip.
+**MEASURED.** Removing it lowers the last 65,536 rows' standardised
+lag-32 population correlation from 0.368 to 0.017. The complete replay
+reproduces, including the 32,767 padded words.
+**PROOF-SKETCH.** On the seed the first right depths where the period
+doubles give physical flip indicators visiting each k-bit word once
+every 2^k dates. [Turnover bounds](research/phase2/population/bounds.md)
+give at least order n log n births and deaths in every n transitions.
+Settled white depths on the left imply that population and total flips
+each tend to infinity. No positive limiting density follows.
+R323 closed. No outward action requested.

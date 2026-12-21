@@ -1992,3 +1992,26 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   [design](research/phase2/brownian/design.md), then kit source searches
   for reversal, time direction, temporal pairs and column constancy.
   The exact specialisations are of interest here. No external priority claim.
+
+## P167 · 2026-12-21 · Fixed-site lives and the whole-row census
+
+- **Ours.** R323–326, [population](research/phase2/population/README.md).
+  COMPUTED in Lean, all four events from the counts of black cells,
+  runs and isolated whites, equal numbers of left and right births,
+  and the 10001 pair with lifetimes L and L+2. MEASURED on the seed.
+  PROOF-SKETCH for life chains, moving-strip flux and turnover bounds.
+- **Known.** [A070952](https://oeis.org/A070952) records the row counts.
+  A110267 indexes their cumulative sum. [S45](research/phase2/representation/s45/essay-draft.md)
+  at z = 1 already gives the population formula, known and reproved here.
+  Kurtuluş's Rule30RowRunParity gives its mod-two form. The archived K138
+  and I455 and the kit's black triangle and Norris shield give the exact
+  residual lifetime as the length of the alternating suffix. I420 and
+  the centre split give the western prefix equality test.
+- **Kit dependencies.** At 95a302d the flip detectors use the antiperiod
+  of Rule30RightPeriods and the half-period pairing in Nersissian's
+  Rule30RightRecordMaskOrder. Other lower bounds use Rule30LeftUnbounded,
+  Rule30SettledBarrierEffective and Galindo's Rule30ConePacking.
+  [Detailed credits and argument](research/phase2/population/bounds.md).
+- **Found by.** [Record search](research/phase2/population/design.md),
+  the kit sources, OEIS, portal index and open PR text. Birth also
+  finds unrelated mismatch events. No external priority claim.
