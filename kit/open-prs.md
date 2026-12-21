@@ -1,10 +1,11 @@
 # Open Rule 30 Prize Kit pull requests
 
-21 December 2026, 17:09 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **24 open** against [main `5193a04`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5193a04).
-Eight mergeable and sixteen conflicting at this snapshot. Mergeability is independent of review.
+21 December 2026, 18:18 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **25 open** against [main `5193a04`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5193a04).
+Nine mergeable and sixteen conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) | Add Rule30ForcingWords: a center word forces any row patch | `9d0b521` | Mergeable |
 | [#779](https://github.com/WolframInstitute/Rule30PrizeKit/pull/779) | Bound the mean wait on an exact return at a Rule 30 black wall | `f9278b8` | Mergeable |
 | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bdf65a9` | Conflicting |
 | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `94c74ac` | Conflicting |
@@ -29,6 +30,11 @@ Eight mergeable and sixteen conflicting at this snapshot. Mergeability is indepe
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 21 December, 17:09 UTC
+
+- [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) is S50 on forcing a centred row patch from a centre word. The [portal entry](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) is Lean Verified.
+- All previous heads and merge statuses are unchanged. No new comments or reviews.
 
 ## Changes since 21 December, 16:07 UTC
 
