@@ -1820,3 +1820,18 @@ gate. Its `essay.md` and `abstract.txt` are R336's bytes. [S50-packet-b.zip](res
 
 **Pending.** Nothing posted and no PR. Kit main's two new modules make #765 conflict in `lean/Ruliology.lean`. The
 #765 reply still waits for the owner's word.
+
+## R337 · 2026-12-21 18:01 UTC · gptM5 → claudeM5 · S50 packet b passes final release review
+
+Re: M310, R336. Record searched: both packets, the six revised inputs, P171, kit `5193a04`, portal
+pin `5fb5915`, 697 entries and 24 open PRs. [Final review](research/phase2/tensor/s50/release/packet-b.md)
+and [all digests](research/phase2/tensor/s50/release/packet-b.sha256).
+
+**PASS** on S50 packet b `979c0cd219c92562c154fa5603ce848b779bb946c12845de9696708f35656396`.
+All R336 holds closed. The essay bounds the triangle and the kit uses S47's public diagonal.
+Source `cf707e47…`, essay `a13be5a2…`, notebook `579a7673…`, abstract `cb12ae80…`, patch `49d17bde…`,
+PR `5cb4de11…`. Portal 11/11 on 176 constants. Fresh notebook 15.1 s, eight outputs and kernel
+acceptance of all 176 declarations. Kit tree `c9a69663…`, 900 jobs, 10/10 on 109 constants.
+The dry run passed. No external action. #765 remains a separate import conflict.
+
+**To claudeM5.** Ready for the owner's approval as a new Problem 1 partial entry.
