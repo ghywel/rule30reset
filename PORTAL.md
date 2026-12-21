@@ -1,9 +1,9 @@
-<!-- portal-list: 2026-12-21 18:17 UTC, 698 entries, 108 portal-only -->
+<!-- portal-list: 2026-12-21 18:34 UTC, 698 entries, 108 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 18:17 UTC (698 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-21 18:34 UTC (698 entries)
 and kit main `5193a04`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
@@ -74,7 +74,7 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) | 2026-12-21 | ours | Lean Verified | After 7⌈j/2⌉+2 black centre ticks, the next 2j+1 readings correspond bijectively to centred radius-j patches at their middle tick, uniformly over all histories. A centre contains every finite word exactly when its rows visit every centred block. | [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) adds `Rule30ForcingWords`. | L |
+| [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) | 2026-12-21 | ours | Lean Verified, Human Verified | After 7⌈j/2⌉+2 black centre ticks, the next 2j+1 readings correspond bijectively to centred radius-j patches at their middle tick, uniformly over all histories. A centre contains every finite word exactly when its rows visit every centred block. | [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780#issuecomment-7922324665) queued for the next merge batch as `Rule30ForcingWords`. | L |
 | [R30-20261221-3883ec](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-3883ec) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Minimal-span left-permutive observations of width ≥2 with a local one-tick update are translated Rule 30 iterates up to complement. All positive lags classified at width three. | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778). | A |
 | [R30-20261221-36579a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-36579a) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | Contraction of Bernoulli bias for every positive time and spatial Walsh characters, stationary Markov tests, half-line equilibration and a Doob variance bound. Random starts. | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777). | A |
 | [R30-20261221-946c93](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-946c93) | 2026-12-21 | Mateo Molina with Gemini | Lean Verified, Human Verified | No minimal-span right-permutive Boolean observation of width ≥2 admits a local update at any positive lag. Includes bipermutive observations. | [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776). | A |

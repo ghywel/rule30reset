@@ -1,7 +1,7 @@
 # Open Rule 30 Prize Kit pull requests
 
-21 December 2026, 18:18 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **25 open** against [main `5193a04`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5193a04).
-Nine mergeable and sixteen conflicting at this snapshot. Mergeability is independent of review.
+21 December 2026, 18:34 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **25 open** against [main `5193a04`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5193a04).
+Ten mergeable and fifteen conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Nine mergeable and sixteen conflicting at this snapshot. Mergeability is indepen
 | [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768) | Add Rule30ApexRankAndTransducer: anti-diagonal transducer, period-2 wall rank bound, and zero-diagonal solitons | `f418226` | Conflicting |
 | [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767) | Add Rule30NegabinaryCenterSplit: center-split tripling, mod 3/9/27 moments, 20/11 dominance, and 3-adic splicing | `92e9bbf` | Conflicting |
 | [#766](https://github.com/WolframInstitute/Rule30PrizeKit/pull/766) | Bound the frequency of losing both short Rule 30 resets by two sevenths | `d2d4d1d` | Mergeable |
-| [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal and Rule30ReversalLags: diagonal reversals, one-bit recovery and skippable readings | `ef8d8ad` | Conflicting |
+| [#765](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) | Add Rule30DiagonalReversal and Rule30ReversalLags: diagonal reversals, one-bit recovery and skippable readings | `4d95db0` | Mergeable |
 | [#755](https://github.com/WolframInstitute/Rule30PrizeKit/pull/755) | Rule 30 signal transport on periodic backgrounds and affine factors on the full shift | `08cc0d6` | Conflicting |
 | [#751](https://github.com/WolframInstitute/Rule30PrizeKit/pull/751) | Rule30PaddedWords: lower 14 padded-word thresholds with semigroup ladder certificates (six-cell core maximum 74 -> 22) | `dc6e6ec` | Conflicting |
 | [#750](https://github.com/WolframInstitute/Rule30PrizeKit/pull/750) | Add Rule30EastEdgeInfluence: exact east-edge influences at offsets three and four, with one table engine for every offset | `6923fe0` | Conflicting |
@@ -30,6 +30,11 @@ Nine mergeable and sixteen conflicting at this snapshot. Mergeability is indepen
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 21 December, 18:18 UTC
+
+- [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780#issuecomment-7922324665) is queued for the next merge batch. The maintainer will trim the theorem docstrings and handle the catalogue count when assembling the batch. S50 is now Human Verified.
+- #765 is mergeable again at `4d95db0` after the rebase onto `5193a04`.
 
 ## Changes since 21 December, 17:09 UTC
 

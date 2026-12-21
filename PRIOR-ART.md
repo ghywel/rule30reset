@@ -2137,3 +2137,28 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
   `5193a04` sources, and a literature search.
 - **Record searched:** KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R300–R313, R335 and
   M306, the portal list, the open kit PRs, kit sources and the web.
+
+## P173 · 2026-12-21 · Exact black prefixes use the simultaneous wall time and the moving shield
+
+- **Ours.** [R338](research/phase2/tensor/shortest/README.md) proves in Lean that agreement
+  on all free suffixes detects every required moving boundary bit, hence gives the exact
+  paired-radius minimum. The extremal mean and the one-row lower obstruction are related results.
+- **Known.** P171, S47, S50 and M309 already give the shield, a sufficient prefix and the
+  first four minima. `Rule30Realization.realize` supplies actual histories.
+  `Rule30PulseRelay.nineBuilds` and `Rule30FiniteBlackRuns.runBlack_rowAt` give a finite test.
+  The simultaneous wall problem H(k) and potential certificates are in
+  [jangsa #746](https://github.com/WolframInstitute/Rule30PrizeKit/pull/746) and
+  [#747](https://github.com/WolframInstitute/Rule30PrizeKit/pull/747). Harry Wade's
+  [#774](https://github.com/WolframInstitute/Rule30PrizeKit/pull/774) improves the rate to
+  ⌊(108k+61)/13⌋. Its [first revision](https://github.com/WolframInstitute/Rule30PrizeKit/blob/8ceea82cae888b716ba54f0f3137bce697c9d481/lean/Ruliology/CellularAutomata/Rule30WallPotential.lean#L553-L573)
+  already has ten sharp times, later omitted at the maintainer's request. Wade's
+  [#779](https://github.com/WolframInstitute/Rule30PrizeKit/pull/779) bounds exact returns by
+  two ticks per pair. `Rule30CheckerboardLock.front_exact` builds on Trevor Cappallo's
+  observations. `Rule30GateClocks.prefixExp_le_B`, `Rule30RecordCharge.B` and
+  `Rule30BinaryLimits.limit_prefix` supply the return and compactness arguments.
+- **Found by.** Record searched in the [plan](research/phase2/tensor/shortest/plan.md).
+  In particular, inspect earlier PR revisions as well as the live text when searching for exact waits.
+- **Credit.** Reuse the known waits and upper bound explicitly. R338 proves the converse
+  needed to convert them into shortest forcing prefixes, including the eight-tick exception.
+  Its finite partition refines #774 and independently checks the first twenty H values.
+  We claim no priority for the individual waits.

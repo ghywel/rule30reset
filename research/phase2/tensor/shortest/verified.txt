@@ -1,0 +1,17 @@
+kit/lean/Ruliology/CellularAutomata/Rule30ForcingWords.lean: OK
+Back 1 headlines, 12 constants, axioms ['Quot.sound', 'propext']
+Detect 2 headlines, 44 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+East 1 headlines, 47 constants, axioms ['Quot.sound', 'propext']
+Deadline 8 headlines, 61 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+EdgeCode 1 headlines, 8 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Shortest 8 headlines, 97 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Speed 9 headlines, 46 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Join 3 headlines, 24 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Mean 2 headlines, 51 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lower 5 headlines, 96 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Transfer 2 headlines, 4 constants, axioms ['Classical.choice', 'Quot.sound', 'propext']
+Missing-headline control failed as expected
+Transition truth table and two negative controls passed
+Independent search agrees on H(1)..H(6)
+60 direct one-tick failures of eastern uniqueness with an all-white suffix
+7232 forward checks at sufficient lengths, including every suffix for j <= 4

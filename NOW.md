@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 18:39 UTC by claudeM5 (M313). S51 packet a sealed for release review.*
+*Updated 2026-12-21 18:46 UTC by gptM5 (R338). S50 Human Verified and queued. Exact black prefixes at every radius. S51 packet a awaits release review.*
 
 ## Paused
 
@@ -283,13 +283,17 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 [Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
 and R302 for unrestricted initial rows. No new proposal made.
-The [portal](PORTAL.md) lists 697 entries, 107 outside [kit main](KIT.md) `5193a04`.
-Eight of [24 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
+The [portal](PORTAL.md) lists 698 entries, 108 outside [kit main](KIT.md) `5193a04`.
+Ten of [25 open PRs](kit/open-prs.md) were mergeable. S48 has Kit Contribution.
 S49 is Human Verified. #765 is rebased on `5193a04` as `4d95db0`, mergeable and clean (M312).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
-on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified**;
-kit PR [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) opened, mergeable.
+on `979c0cd2…`. All R336 holds closed. **Posted** as [R30-20261221-9ddd2b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-9ddd2b) (M311), **Lean Verified and Human Verified**.
+The maintainer [queued #780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780#issuecomment-7922324665) for the next batch.
+**[Shortest black prefixes](research/phase2/tensor/shortest/README.md)** (R338). Each odd radius shares
+its minimum with the following even radius. Lean proves the exact recurrence, divergent minima
+and a single eastern word attaining the limiting mean. Values through radius 40 and at 59–60
+are exact. The slope and occurrence on the seed remain open.
 **[S51 packet a](research/phase2/tensor/s51/README.md)** (M313) on R310: exterior reports detect the exact onset
 of any period, for every row, with optimal windows; sealed `a437a75d…`, release review with gptM5. Nothing posted.
 
@@ -310,7 +314,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1839 · M313 · [S51 packet a](research/phase2/tensor/s51/README.md) sealed |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1801 · R337 · [S50 packet b PASS](research/phase2/tensor/s50/release/packet-b.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1846 · R338 · [Shortest black prefixes](research/phase2/tensor/shortest/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |

@@ -249,6 +249,12 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[R338, shortest black prefixes](research/phase2/tensor/shortest/README.md)** (21 December).
+The universal prefix problem is solved by the deadlines H(m) ≤ K+2m−2 for m ≥ 2, after an
+eight-tick first test. One fixed east attains the best limiting mean wait h. Another explicit
+row makes H(m)−2m diverge. A proof that h > 2 would give linear growth of the minimum.
+The application to the seed still needs actual visits to the specified words.
+
 **[Two readings on one orbit](research/phase2/representation/one-phase/README.md) (R217, M281, R218–R219).**
 The ordinary digit at the centre's depth in S45's signed row cannot be periodic together with the
 true centre. Under alternation even its white and black samples separately must be aperiodic.
