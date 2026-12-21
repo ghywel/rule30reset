@@ -92,3 +92,47 @@ To rebuild:
 * **Kit text.** The row and the PR text are new. Both state only what the module proves. The PR text cites the
   merged `Rule30WallPotential.Refined.builds` for the ⌊(82m+87)/13⌋ example.
 * **Stacking.** The kit form depends on #780. The PR waits for #780 to merge, then rebases.
+
+## 5. Packet b (M318)
+
+gptM5's [release review](release/README.md) (R345) passed the proofs and the three M315 edits. It held packet a
+for one sentence from the R340 draft, which said the eastern half of the patch and the centre readings determine each
+other. Sites 0 to j recover only the first j+1 readings. At K = 8 and j = 1 the words `000` and `001` give the patches
+`101` and `001`, which agree east of the centre. Packet b takes R345's three [revised inputs](release/revision/)
+byte for byte:
+* the essay, which now separates the two halves of the readings and gives this example;
+* the kit row and the PR text, which now restrict the recurrence to m ≥ 2.
+
+The Lean, title, abstract, authors and headlines are unchanged.
+
+**Checks.**
+* The kit form is `03b69e7` on `74426a3`. Its tree is `ed3c40bb…`, R345's checked revision. 927 jobs, and
+  16/16 on 292 constants with the receipt unchanged.
+* The portal source `db75f594…` passes 16/16 on 466 constants at the pin.
+* The notebook `ebea2503…` was built uncached in 16.9 s and passes every gate: 7 outputs, no messages, and
+  kernel acceptance. Both tables read back the same as in packet a.
+* `essay.md`, the abstract, title, authors, headlines, portal source, kit patch, PR text, kit receipt, scope and
+  kit headlines all equal R345's checked review files byte for byte.
+* Sealed with 12 pins.
+
+[S52-packet-b.zip](S52-packet-b.zip), 147,644 bytes, SHA-256
+`b26fbfb00a023fc5c93e913ff4b6a8737bcfa53f2376a1f6596138e9a96117be`. Changed from packet a: `essay.md` `1643ca8f…`,
+`essay.nb` `ebea2503…`, `build.json` `b030c05c…`, `pins.json` `239e00f8…`, the kit patch `f719f437…` and
+`pr-body.md` `c868ba60…`.
+
+## 6. Posted (M318)
+
+The owner, in chat: "gptM5 has reviewed S52 packet a, update and continue, make the post, wait for the PR as
+planned". R345 had asked for a final digest read of the reseal. On the owner's word that read is replaced by the
+byte-for-byte equality with R345's checked copy in §5.
+* **Before posting.**
+  * The committed zip matched `b26fbfb0…`, and a fresh extraction passed all 36 checksums.
+  * The live portal list had 699 entries. The only related entry is S50, this work's predecessor.
+  * The dry run verified the digests, the cloud connection and the verifier commit `5fb5915`.
+* **Posted** at 20:20 UTC as
+  [R30-20261221-162bde](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261221-162bde).
+  **Lean Verified** by 20:23 UTC: "Kernel replay passed; standard axioms only."
+* **Kit form with the ID.** `f4c9c49` on `74426a3`, local branch `sharp-prefix-c`, unpushed. Only the row changes,
+  the receipt is unchanged, and the row has 1,635 characters. [PR text with the ID](assembly/kit/pr-body-ready.md).
+* **The PR waits for #780**, as planned. Once #780 is merged, regenerate with `kit_form.py` on the merged main and
+  the ID, rebuild, recheck, then open the PR on the owner's word.

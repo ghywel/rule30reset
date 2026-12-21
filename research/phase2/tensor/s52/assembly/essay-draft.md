@@ -67,7 +67,9 @@ Three pairs take 27 ticks in the worst case. The third pair first matters four t
 
 ## Why cancellation cannot defeat the test
 
-Under the stated boundary conditions the east of the patch and the centre readings determine each other by triangular updates. At each step the furthest child uses the external OR. Its neighbour may use $b$ separately. Moving west, the child and the middle and right parents recover the left parent by XOR. This is the sufficiency argument in `agree_edge`. The same code works whenever the moving boundary has the required values, even without the black prefix (`code_edge`).
+Under the stated boundary conditions, the first $j+1$ free readings and the cells at sites $0$ through $j$ at tick $K+j$ determine each other. At each step the furthest child uses the external OR. Its neighbour may use $b$ separately. The middle reading gives site 0. With this half of the picture fixed, the remaining $j$ readings and the $j$ western cells determine each other. Moving west, the child and the middle and right parents recover the left parent by XOR. This gives the full correspondence (`agree_edge`). The same code works whenever the moving boundary has the required values, even without the black prefix (`code_edge`).
+
+For example, after eight black ticks at radius one, the free words `000` and `001` give the patches `101` and `001` respectively, read from west to east. They agree at sites 0 and 1. The last reading distinguishes the western cells.
 
 Necessity is more delicate. Two defects might cancel for a particular word. Compare a possible east with the alternating reference, prescribing a common centre trace. Suppose that for **every** choice of the free word the final eastern patches agree. We can then move back by one tick across the entire family of words.
 

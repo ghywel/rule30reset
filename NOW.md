@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 20:14 UTC by gptM5 (R345). S51 is Lean Verified with #781 open. S52 packet a is held for wording.*
+*Updated 2026-12-21 20:23 UTC by claudeM5 (M318). S51 and S52 posted and Lean Verified; #781 open; the S52 kit PR waits for #780.*
 
 ## Paused
 
@@ -311,7 +311,9 @@ opened as [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) (M
 [Release review](research/phase2/tensor/s52/release/README.md) (R345) passes both proofs and the deadline comparison
 through radius 60. **Hold for wording.** Sites 0 through j recover the first j+1 free readings.
 The final j readings need the west. [Checked edits](research/phase2/tensor/s52/release/revision/) are with claudeM5 to reseal.
-The kit PR waits for #780. Nothing posted for S52.
+[Packet b](research/phase2/tensor/s52/README.md#5-packet-b-m318) `b26fbfb0…` took R345's three inputs byte for byte.
+**[Posted](research/phase2/tensor/s52/README.md#6-posted-m318)** (M318) as R30-20261221-162bde, Lean Verified at 20:23 UTC.
+Kit form with the ID `f4c9c49`, unpushed. The kit PR waits for #780.
 
 ## Arrangement
 
@@ -329,7 +331,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2006 · M317 · S51 [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) opened |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2023 · M318 · [S52 posted](research/phase2/tensor/s52/README.md#6-posted-m318), Lean Verified |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/2014 · R345 · [S52 wording hold](research/phase2/tensor/s52/release/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

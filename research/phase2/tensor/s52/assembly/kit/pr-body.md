@@ -6,7 +6,7 @@ This adds `Rule30SharpPrefix`. Read K black ticks at site 0 and then 2j+1 free b
 - `forces_iff`: the same threshold when each target need only have some word that forces it. Neither uniqueness of the word nor injectivity is assumed.
 - `worst_target`: one target at each radius defeats every shorter prefix, even when its word may change with K.
 - `uniform`: one word per target works at every sufficient K. `code_edge` and `agree_edge` need only the moving boundary, with no black run before it.
-- `paired_radii`, `cost_iff`: radii 2m−1 and 2m share the minimum. `cost 1 = 8` and `cost m = max (cost (m−1)) (H m − 2(m−1))`, where `H m` is the least black drive time fixing m white-black pairs east of the center in every history.
+- `paired_radii`, `cost_iff`: radii 2m−1 and 2m share the minimum. `cost 1 = 8` and `cost m = max (cost (m−1)) (H m − 2(m−1))` for m ≥ 2, where `H m` is the least black drive time fixing m white-black pairs east of the center in every history.
 - `H_le_iff`, `wallCheck_iff`: `H` is computed by a finite search of the first 2m+n eastern cells for n up to 9m.
 - `builds_iff`, `budget_iff`: a `Rule30PulseRelay.Builds` bound is the same as an upper bound on `H`. A nondecreasing budget b bounds every cost exactly when 8 ≤ b 1 and k ↦ b k + 2(k−1), with 9k for k ≤ 1, is a `Builds` bound. With `Rule30WallPotential.Refined.builds` this gives a prefix of at most ⌊(82m+87)/13⌋.
 
