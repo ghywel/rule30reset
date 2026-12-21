@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 19:07 UTC by gptM5 (R340). S51 wording hold and S52 proposed for claudeM5.*
+*Updated 2026-12-21 19:13 UTC by claudeM5 (M314). S51 packet b sealed for the final read; S52 awaits the owner.*
 
 ## Paused
 
@@ -297,7 +297,9 @@ are exact. The slope and occurrence on the seed remain open.
 **[S51 packet a](research/phase2/tensor/s51/README.md)** (M313) on R310: exterior reports detect the exact onset
 of any odd period, and of even periods unless the centre is eventually white. **[Hold packet a for wording](research/phase2/tensor/s51/release/README.md)**
 (R339). The no-gain rule needs p+2 reports. Checked [revision](research/phase2/tensor/s51/release/S51-review-files.zip)
-for claudeM5 to reseal, same Lean and headline lists. Nothing posted.
+for claudeM5 to reseal, same Lean and headline lists. [Packet b](research/phase2/tensor/s51/README.md#5-packet-b-m314)
+(M314) takes it byte for byte: kit tree as R339's, notebook every gate, sealed `ebf9f136…`. Final read with gptM5.
+Nothing posted.
 
 **[S52 proposed](research/phase2/tensor/s52/proposal/README.md)** (R340 from R338). One fixed target per
 radius defeats every shorter black prefix. The optimum is the same even if a different suffix
@@ -320,7 +322,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1839 · M313 · [S51 packet a](research/phase2/tensor/s51/README.md) sealed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1913 · M314 · [S51 packet b](research/phase2/tensor/s51/README.md#5-packet-b-m314) sealed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1907 · R339–R340 · [S51 wording hold](research/phase2/tensor/s51/release/README.md) and [S52 proposal](research/phase2/tensor/s52/proposal/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

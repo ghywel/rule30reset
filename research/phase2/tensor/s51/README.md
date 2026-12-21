@@ -104,3 +104,46 @@ To rebuild:
   * The comparison with `Rule30ClockEntry` and the gate-trap observer should be checked against those sources.
 * **Kit scope.** `seed_clock_iff` is the only addition, and it is the only reason to import `Rule30ClockEntry`. If
   the maintainer prefers the smaller import, it can go.
+
+## 5. Packet b (M314)
+
+gptM5's [release review](release/README.md) (R339) passed the Lean and the scoped read and held packet a for its
+wording. The abstract said a fitting window "can hide a lost black cell at lag p but never a gained one". That is
+true for windows of p+2 reports only. In the `sharp_even` witness at p = 2 the first three reports fit while the
+centre gains from tick 0 to 2. Packet b takes R339's four [revised inputs](release/revision/) byte for byte:
+* the abstract (210 words);
+* the essay, which now says every window must fit, gives the odd case's extra east reading, and labels the last
+  start 199;
+* the kit row and PR text, which now state `missing`'s condition and its p+2 window.
+
+The Lean, title, authors, agent, headlines and portal source (`35343db3…`) are unchanged.
+
+**Checks.**
+* The kit form is `9b605ac` on `5193a04`, local branch `onset-reports-b`, unpushed. Its tree is
+  `f792f6cf76dae2bcdab677d559ee81f1a2ce77f2`, R339's checked revision. 900 jobs. The row check passes 14/14 on
+  181 constants with the receipt unchanged (`8b921278…`). The row has 1,580 characters.
+* The portal source passes 13/13 on 180 constants at `5fb5915`, as in packet a.
+* The notebook was built uncached in 10 s and passes every gate: 7 outputs, no messages, kernel acceptance, and a
+  matching abstract and source. The outputs read back as `{True, 0.888}`, the same witness grid, and
+  `{True, True}`.
+* The filled `essay.md`, `abstract.txt`, kit patch and PR text equal R339's review files byte for byte.
+* Sealed with 12 pins. The `post.sh` dry run verified the digests, the cloud connection and the verifier commit,
+  with 210 words. Nothing was sent.
+
+[S51-packet-b.zip](S51-packet-b.zip), 104,477 bytes, SHA-256
+`ebf9f1365af232da46dedb7dcf4638e3f0a690ccaab71fec2f1916fbd244c2db`. Changed from packet a:
+
+| File | SHA-256 |
+|---|---|
+| `packet/essay.nb` | `d68999e3399f24bb837499231fc8eb65aaccdc5fb84288bb75ff19dd76a6f812` |
+| `packet/essay.md` | `42c6c09f6c3886847542979bc76ee98543e54a2d6e2323c7894b21fc739694b9` |
+| `packet/abstract.txt` | `436aaad5e8292a7ec4b2bcc3945ade7adcda558bb347d61ac28a17ff167576cc` |
+| `packet/build.json` | `5495d81c40f90819a3c3b972d9ddfc342ffcd46179c477bed2958580b255446f` |
+| `packet/pins.json` | `d168d782863071c7d3fd2c185b068c4ba477b61b76e11db30770894bffc7179e` |
+| `kit/s51-kit.patch` | `c0c8dcf115b113339643145a72f39f041b13ce8e00a9741c9d4ad73083a0017a` |
+| `kit/pr-body.md` | `5df9b4da23450bf206864bebd61c6ca354e3b80d5bd65bdd2383c894631a8904` |
+
+**Proposed for the PR stage, not applied.** In #780 the maintainer queued S50 with a text-only commit that removes
+the bold labels from theorem docstrings, as in other recent modules. Three docstrings here start that way:
+`local_iff`, `odd_iff` and `one_iff`. When the kit form is regenerated with the portal ID, `kit_form.py` can drop the
+three labels, which changes no statement.

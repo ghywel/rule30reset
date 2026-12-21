@@ -1,4 +1,4 @@
-This adds `Rule30OnsetReports`. Three cells beside the center of any history, at sites −2, −1 and +1, give one report per tick: the parity of the center at the tick and one or two ticks later, chosen by the east cell. Short windows of reports, each fitted by its own periodic trial, decide exactly when the center enters a period p. The window lengths are optimal.
+This adds `Rule30OnsetReports`. Three cells beside the center of any history, at sites −2, −1 and +1, give one report per tick: the parity of the center at the tick and one or two ticks later, chosen by the east cell. The exact onset test uses every window on a tail, each with its own periodic trial. It holds for all odd periods and, unless the center is eventually white, for all even periods. The window lengths are optimal.
 
 ### What it proves
 
@@ -6,7 +6,7 @@ This adds `Rule30OnsetReports`. Three cells beside the center of any history, at
 - `odd_iff`: for odd p and every initial row, every window of p+1 reports from s on fits a p-periodic trial exactly when the center has period p from s. `one_iff`: for p = 1 one report per window suffices.
 - `local_iff`: for every p, if the center is not eventually white, windows of p+2 reports suffice.
 - `white_needed`, `sharp_even`, `sharp_odd`: for even p a white center tail lets windows of every length fit one tick early. For even p ≥ 2 windows of p+1 reports, and for odd p ≥ 3 windows of p reports, can all fit one tick early on rows whose center is not eventually white. Each witness is a full history from `Rule30Realization`.
-- `missing`: at a last wrong tick no positive phase shift brings back every report of the failed window, even with a separate turn for each report.
+- `missing`: if the center is not eventually white, at a last wrong tick no positive phase shift brings back every report in the p+2 window, even with a separate turn for each report.
 - `two`: if the column +1 is not eventually black, a trial passing every report of a tail differs from the center by a constant.
 - `criterion`: for the seed (`seed_white`, `seed_east`), Problem 1 holds exactly when for every p > 0 a window of p+2 reports fails arbitrarily late. `seed_clock_iff` identifies `Clock seed` with `Rule30ClockEntry.Center`.
 
