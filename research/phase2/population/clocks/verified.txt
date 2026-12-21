@@ -1,0 +1,6 @@
+Census.lean 9 headlines 66 constants, no new axioms
+Twins.lean 7 headlines 29 constants, no new axioms
+Clocks.lean 20 headlines 101 constants, no new axioms
+After.lean 8 headlines 51 constants, no new axioms
+Events.lean 18 headlines 98 constants, no new axioms
+Missing headline fails as expected

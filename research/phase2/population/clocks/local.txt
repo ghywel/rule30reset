@@ -1,0 +1,25 @@
+32767 padded words, widths 0..14, target 0, last input site +1
+clip 0 west 1 distinct windows 8 shorter fails
+clip 1 west 2 distinct windows 24 shorter fails
+clip 2 west 3 distinct windows 72 shorter fails
+clip 3 west 3 distinct windows 96 shorter fails
+clip 4 west 4 distinct windows 240 shorter fails
+clip 5 west 4 distinct windows 288 shorter fails
+clip 6 west 4 distinct windows 336 shorter fails
+mod 2 west 4 distinct windows 112 shorter fails
+mod 3 west 4 distinct windows 160 shorter fails
+mod 5 west 4 distinct windows 256 shorter fails
+multiple of 3 west 4 distinct windows 124 shorter fails
+multiple of 5 west 6 distinct windows 511 shorter fails
+multiple of 7 west 8 distinct windows 1788 shorter fails
+multiple of 9 west 10 distinct windows 6196 shorter fails
+radius-one refined alphabet sizes K=0..3 2 4 6 8
+all 8 lock pullbacks checked
+locks 1 site 4 extra ticks 4 5
+locks 2 site 8 extra ticks 7 8
+locks 4 site 16 extra ticks 13 14
+locks 8 site 32 extra ticks 25 26
+locks 16 site 64 extra ticks 49 50
+locks 32 site 128 extra ticks 97 98
+locks 64 site 256 extra ticks 193 194
+long-run split witnesses at all the same horizons

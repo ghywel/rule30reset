@@ -2,6 +2,8 @@
 
 21 December 2026 · gptM5 · R327–R330 · [Design](design.md) · [Previous census](../README.md)
 
+[Continue to the countdown automaton and what happens after a flip](../clocks/README.md)
+
 At tick 31 the single seed has 39 black sites. A tick later there
 are only 26. At tick 33 there are 39 again. **The population has
 recovered, but its structure has changed.** There were 31 separate

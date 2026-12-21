@@ -2034,3 +2034,31 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   and count tomorrow's flows using three age classes and lost links.
   [Search and tests](research/phase2/population/rain/design.md).
   No priority claim.
+
+## P169 · 2026-12-21 · Countdown, return and temporal flip masks
+
+- **Starting work.** P167–168 and R329 already give the clocks for both
+  colours. K138–139, Cappallo and Quint supply the alternating suffix,
+  checkerboard advance, lock and speed-four converse. The finite-order
+  argument adapts Rule30RightPeriods.per_three. The west-going
+  recurrence is Rule30FiniteDiagonals. Dyer's
+  [column deadlines](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d)
+  already give the linear white-run guarantee. Rule30FiniteBlackRuns
+  supplies nine_black and black_shield. The sharper continuation
+  uses Rule30PulseRelay.seven and finite_relay (P42–44).
+- **Prior barriers.** Slash Digital Lab with Codex's
+  [time differences](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-e97216)
+  already rules out a fixed elementary predictor on the seed for any
+  positive lag. Rule30SampledPairs treats readings of *spatial* pairs.
+  Rule30UniversalLeftSide supplies the universal western strip and
+  16 phases used here. Rule30Rule210Clock studies the separate
+  evolution of Rule 210. Here one application forms a flip mask.
+- **Here.** [Clocks](research/phase2/population/clocks/README.md).
+  A western word bijection across a clock, caps, a four-state process
+  for events, the parity reconstruction and a radius-ten collision
+  on every sufficiently late row for any start with a leftmost black.
+  The last result takes lag one. It leaves larger radii open.
+- **Found by.** [Registered searches](research/phase2/population/clocks/design.md),
+  kit 95a302d sources, the 697-entry portal snapshot and web searches.
+  Countdown alone missed temporal differences and checkerboard locks.
+  No claim of external priority or release review.

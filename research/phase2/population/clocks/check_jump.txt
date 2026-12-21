@@ -1,0 +1,9 @@
+32767 padded words at h=6, including 15 empty words with no events [(-1, 16383), (0, 5461), (1, 5454), (2, 2727), (3, 2727)]
+Five modes at 23 lengths to 256 agree through h=12
+500 random finite words through h=17
+All 5 western permutations checked at h=1..8 for L=9,38,1000000000017
+formal strip only -1 00001010
+formal strip only 0 11000000
+formal strip only 1 00000000
+formal strip only 2 00010000
+formal strip only 3 00001010

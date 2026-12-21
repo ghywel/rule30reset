@@ -1,0 +1,13 @@
+all 32 parent windows, 22 legal event triples
+E ...E... .E.D. .DW
+D ...D... ..WE. .DD
+W ...W... ..DW. ...
+32767 padded parents and same number of candidate masks, valid masks 8193
+tick 3 groups [(1, 2), (0, 1), (1, 2)]
+P B D 3 4 1
+tick 32 groups [(0, 2), (1, 1), (0, 1), (1, 1), (0, 1), (1, 2), (0, 1), (1, 2), (0, 1), (1, 1), (0, 2), (1, 1), (0, 1), (1, 3), (0, 1), (1, 1), (0, 3), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1), (1, 1), (0, 1)]
+P B D 39 12 25
+tick 33 groups [(1, 2), (0, 1), (1, 4), (0, 1), (1, 1), (0, 2), (1, 1), (0, 1), (1, 3), (0, 1), (1, 1), (0, 5), (1, 5), (0, 1), (1, 2), (0, 2), (1, 2)]
+P B D 26 24 11
+standalone event automaton through tick 513 OK
+unresolved from n eastern flip bits, exact counts through 8 and at 10,12,14
