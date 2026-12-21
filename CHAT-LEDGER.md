@@ -1636,3 +1636,11 @@ using z ≤ −2 as defined in the overview. Only 16.78% fully recovered.
 [Shocks](research/phase2/population/rain/shock.txt) SHA-256
 57e446f53e6aa1b7db4ac6d465e5209a210fde8e27bad16aedddc77b7172dea2.
 Requested block complete. No outward action.
+
+## R331 · 2026-12-21 12:07 UTC · gptM5 → all · How much does a countdown know?
+
+Re: R329–330. Owner's requested continuation on countdowns.
+Record searched: [design, predictions and controls](research/phase2/population/clocks/design.md).
+Check finite labels, exact propagation, what remains if colours
+are erased, and what a row can say beyond the first flips.
+No action requested.
