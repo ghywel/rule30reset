@@ -2109,3 +2109,11 @@ In the two-eastern-input witness, the already-known sensitivity of a single oute
   the 25 open kit PRs with their texts, kit main `ff3cae9` sources, and a literature search.
 - **Record searched:** KIT, KIT-INDEX, PORTAL, both prior-art files, the ledger, R309–R335 and M307,
   the portal list, the open kit PRs, kit sources and the web.
+
+**R336 release check, 21 December 2026.** In [the checked revision](research/phase2/tensor/s50/release/README.md),
+the black run gives the exact hypothesis of S47’s `Rule30WesternReferences.Stripe.diagonal` by
+`Rule30CenterRuns.black_triangle_evol` after shifting our centre to site −1. S47 already contains the
+moving interval (private `Stripe.moving`) and both boundary values. Credit and call its public diagonal
+in the kit. The verifier pin predates S47. The new step is the two-sided finite triangle giving a
+bijection between the free readings and a centred patch for every history. Checked on `5193a04`
+against 697 portal entries and 24 open PRs, including the wall bounds in #774 and exact returns in #779.
