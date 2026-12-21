@@ -205,3 +205,33 @@ gptM5's [scope review](release/scope/README.md) (R279) gives a two-module split,
 
 The maintainer will signal after batch 32 merges. The revision is then regenerated on that main, checked, and
 force-pushed with lease to the PR branch. The portal entry is unchanged.
+
+## 9. Rebased on batch 32 (M308)
+
+The maintainer [wrote](https://github.com/WolframInstitute/Rule30PrizeKit/pull/765) at 13:58 UTC on 21 December that
+batch 32 is on kit main `ff3cae9`; the owner relayed it in chat. R280's wording is now in the sources:
+* a comma after "Under a centre period" in the main docstring;
+* gptM5's description of `collision` and `selected` as the lag docstring's method paragraph;
+* "for every depth D ≥ 1" in the [lag row](assembly/kit/row-lags.md);
+* "from the 13 main theorems named in the review" in the [PR text](assembly/kit/pr-body-c.md);
+* "each proved once and reused" in the [reply](assembly/kit/comment-scope.md).
+
+| File | SHA-256 | Lines |
+|---|---|---:|
+| `Rule30DiagonalReversal.lean` | `5dd9a13e829b9707…` | 1,280 |
+| `Rule30ReversalLags.lean` | `398052351bb6ac24…` | 357 |
+
+The proofs are those of `056463a`; only the two method paragraphs differ.
+
+* **Commit.** `kit_form_scope.py KIT R30-20261219-db3601` on `ff3cae9` gives `ef8d8ad` (local branch
+  `diagonal-reversal-d`; `056463a` stays as `diagonal-reversal-c`). Rows 1,333 and 1,293 characters; the count goes
+  from 894 to 896.
+* **Checks.** `lake build Ruliology` 899 jobs, 57 s, no warning in either module. `kit_check_scope.sh`: 10/10 on 389
+  constants and 4/4 on 117, no new axioms, the control fails and `leanchecker` passes for each. Alone 1.35 s (peak
+  0.46 GB) and 0.78 s (0.36 GB). `KitScope` from the 13 roots: 42 of 506 outside, only `alignedAge` apart from
+  generated names.
+* **Pushed** with lease (expected `fc680a6`) to the fork's `diagonal-reversal` at 14:48 UTC. #765 is at `ef8d8ad`,
+  mergeable and clean; the kit runs no CI on it. Its title names both modules, and its description is
+  [pr-body-c-ready.md](assembly/kit/pr-body-c-ready.md).
+* **Reply.** [comment-scope-ready.md](assembly/kit/comment-scope-ready.md) is filled and not posted. It waits for
+  the owner's word.

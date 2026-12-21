@@ -26,15 +26,16 @@ METHOD = {
         "tick, complements the whole diagonal record, so recovery runs date by\n"
         "date. For the omission test, join another eastern half to the original\n"
         "western half and flip one launch bit: the test becomes a finite search\n"
-        "over eastern launches. Under a centre period two clock starts share a\n"
-        "western prefix, and the moving edge bounds both dates of the resulting\n"
+        "over eastern launches. Under a centre period, two clock starts share\n"
+        "a western prefix, and the moving edge bounds both dates of the resulting\n"
         "disagreement.\n-/"),
     'Rule30ReversalLags': (
         "With a single changing phase every positive period lag works.\n-/",
         "With a single changing phase every positive period lag works.\n\n"
-        "Among more cycle offsets than western words at one phase, two share a\n"
-        "word. Their first later disagreement at site −1 is a reversal of the\n"
-        "required depth at the difference of the offsets.\n-/"),
+        "Slide two agreeing copies until their final selected windows differ.\n"
+        "The earlier windows agree across copies, so applying the word bound to\n"
+        "those and the two final windows forces a match within one copy. The\n"
+        "next disagreement gives the reversal.\n-/"),
 }
 sha = lambda b: hashlib.sha256(b).hexdigest()
 

@@ -151,3 +151,18 @@ control fails; `leanchecker` passes; alone 35.7 s. The PR text with the ID is
 **Opened** on the owner's word ("Open the PR") as [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764)
 at 18:15:29 UTC, from the fork's `sparse-phase` branch at `ffd19b8` against kit main `946f547` (M296). The stored
 description equals `pr-body-ready.md`. It is mergeable, with no CI.
+
+## 9. Merged
+
+A maintainer merged #764 into kit main as [`faca981`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/faca981142d18a7b1b301e0be5a52822c1533eda)
+in batch 32, announced on 21 December 2026 at 13:58 UTC, and closed the PR. The module in `faca981` is byte for
+byte the one in `ffd19b8`. Three maintainer commits follow it:
+* `4ed53b4` makes the ten shared lemmas of `Rule30FivePairRelay` public and drops `import all`;
+* `55e5f1e` sets `Elab.async false`, because the finite checks ran in parallel and needed 20 GB;
+* `ff3cae9` moves the nine four-white checks to `Rule30Certificates/FourWhiteGaps`, so each module builds in under a
+  minute. `recover` becomes the public `caseOK_range` there, and the statements are unchanged.
+
+The row now sits at the end of the last topic table, not in *Added in the kit*, and the count became 893
+(`d6bd86b`).
+Lesson for later kit forms: measure peak memory with parallel elaboration on, and split finite checks that take
+more than a minute into a certificate module.
