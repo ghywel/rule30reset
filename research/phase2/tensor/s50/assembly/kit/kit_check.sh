@@ -3,7 +3,7 @@
 # usage: kit_check.sh KIT_MAIN OUT
 #   KIT_MAIN  the kit checkout with kit_form.py's files, built
 #   OUT       a directory for kit-row-check.json and the logs
-# The stock partial check runs on the module with the portal entry's 11 headlines under the module's namespace
+# The stock partial check runs on the module with the 10 common headlines under the module's namespace
 # (Rule30Submission.Rule30ForcingWords becomes Ruliology.CellularAutomata.Rule30ForcingWords); a planted
 # absent name must fail it. leanchecker replays the module, which is then compiled alone, timed, with the
 # peak resident memory.
@@ -15,6 +15,7 @@ echo "kit $(git -C $KIT rev-parse --short HEAD) on $(git -C $KIT rev-parse --sho
 cd $KIT/lean
 H=()
 while read -r h; do
+  [[ "$h" == *.moving ]] && continue  # The kit takes the public diagonal from WesternReferences.
   h=${h/Rule30Submission.Rule30ForcingWords./$M.}
   H+=(--headline $h)
 done < $HERE/../headlines.txt
@@ -34,7 +35,7 @@ LP=$(lake env printenv LEAN_PATH)
 LEAN_PATH="$LP" /usr/bin/time -l lean -DwarningAsError=true -o $O/Rule30ForcingWords.olean \
   Ruliology/CellularAutomata/Rule30ForcingWords.lean > $O/compile.out 2>&1
 echo "Rule30ForcingWords alone: $(grep ' real' $O/compile.out | awk '{print $1}') s, peak $(grep 'maximum resident' $O/compile.out | awk '{printf "%.2f GB", $1/1e9}'), warnings $(grep -c 'warning' $O/compile.out || true)"
-# The kit form reuses Rule30EasternRuns.Patch and Rule30WesternReferences.Stripe.shield; the dependency check lists
+# The kit form reuses Rule30EasternRuns.Patch and Rule30WesternReferences.Stripe.diagonal; the dependency check lists
 # the module's declarations outside the closure of the row's headlines.
 R=${HERE:h:h:h:h:h:h}
 NS=$M; roots=($NS.force $NS.agree_iff $NS.dense_iff $NS.late_word $NS.late_patch $NS.force_column)

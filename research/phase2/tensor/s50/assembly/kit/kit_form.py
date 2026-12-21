@@ -1,17 +1,12 @@
-"""claudeM5: write the kit form of S50, the catalogue module Rule30ForcingWords, with its import, row and count.
+"""Kit form for the S50 revision. Apply this file in assembly/kit/.
 
-usage: python3 -I kit_form.py KIT_ROOT [PORTAL_ID]
+Usage: python3 -IB kit_form.py CLEAN_KIT_ROOT [PORTAL_ID]
 
-The module is universal/ForcingWords.lean (the digest is asserted in ../portal_form.py) with two kit reuses, since
-kit main has what the verifier's commit lacks:
-  * the local eight-tick shield section is dropped, and its two uses call Rule30WesternReferences.Stripe.shield
-    on the history `evol X`, which satisfies Rule30CoincidentForks.IsR30 by definition;
-  * the local `Patch` is dropped for Rule30EasternRuns.Patch, the same definition.
-The `public import` goes at the end of lean/Ruliology.lean, the row (row.md) at the end of the table *Added in the
-kit* in lean/README.md, with `{PORTAL_ID}` filled when PORTAL_ID is given, and the catalogue count in
-Rule30PrizeKit.lean is raised to the number of module files. Run it on a clean checkout of kit main.
+Start from the digest-checked research module. Use EasternRuns.Patch and
+the public western stripe diagonal via the center's black triangle. The
+portal version still supplies its own shield at the older verifier pin.
 """
-import importlib.util, pathlib, re, sys, textwrap
+import importlib.util, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = 'Rule30ForcingWords'
@@ -36,17 +31,33 @@ def kit_module():
     swap('public import ' + KITNS + 'Rule30LightCone\n',
          'public import ' + KITNS + 'Rule30EasternRuns\npublic import ' + KITNS + 'Rule30LightCone\n'
          'public import ' + KITNS + 'Rule30WesternReferences\n')
-    start, end = src.index('section Shield\n'), src.index('end Shield\n') + len('end Shield\n\n')
+    start, end = src.index('Black at a site from tick'), src.index('-/\n\n@[expose]')
+    src = src[:start] + '''The center's black run yields a western stripe by `Rule30CenterRuns.black_triangle_evol`.
+The moving edge of `Rule30WesternReferences.Stripe.diagonal` then supplies both boundary values
+(`boundary`). In the finite triangle each cell is the reading on its own antidiagonal XOR a Boolean
+function of earlier readings (`east`), and left permutivity carries the same form west (`west`).
+''' + src[end:]
+    # Only the temporal-to-spatial conversion is new in this boundary proof.
+    start, end = src.index('section Shield'), src.index('/-- After `K ≥')
     src = src[:start] + src[end:]
-    swap('    have s := (shield X (2*(q:Int)) (t-9) (fun u l r => ih u (by omega) (by omega))).2\n',
-         '    have s := (shield (x := evol X) (fun _ _ => rfl) (2*(q:Int)) (t-9)\n'
-         '      (fun u l r => ih u (by omega) (by omega))).2\n')
-    swap('have s := shield X (2*((n/2:Nat):Int))', 'have s := shield (x := evol X) (fun _ _ => rfl) (2*((n/2:Nat):Int))')
-    swap('open Rule30LightCone (evol_window)\n', 'open Rule30LightCone (evol_window)\nopen Rule30WesternReferences.Stripe (shield)\n')
-    swap('(`shield`)', '(`Rule30WesternReferences.Stripe.shield`)')
-    start = src.index('Black at a site from tick')
-    end = src.index('(`west`).', start) + len('(`west`).')
-    src = src[:start] + textwrap.fill(' '.join(src[start:end].split()), width=104, break_on_hyphens=False) + src[end:]
+    start, end = src.index('  by_cases p : n%2'), src.index('private theorem xor_congr_iff')
+    src = src[:start] + '''  -- Shift the center to the stripe theorem's site -1.
+  let y := fun t (i : Int) => evol X t (i+1)
+  have hy : Rule30CoincidentForks.IsR30 y := by
+    intro t i
+    change rule (evol X t (i+1-1)) (evol X t (i+1)) (evol X t (i+1+1)) =
+      rule (evol X t (i-1+1)) (evol X t (i+1)) (evol X t (i+1+1))
+    rw [show i+1-1=i-1+1 by omega]
+  have a : Prefix y K := by
+    intro d hd
+    unfold y
+    rw [show -1-(d:Int)+1 = 0-d by omega]
+    exact Rule30CenterRuns.black_triangle_evol X 0 0 K (by simpa using h) d 0 (by omega) (by omega)
+  simpa only [y, show (n:Int)+1+1 = n+2 by omega] using diagonal hy a wide n hn
+
+''' + src[end:]
+    swap('open Rule30LightCone (evol_window)\n',
+         'open Rule30LightCone (evol_window)\nopen Rule30WesternReferences.Stripe (Prefix diagonal)\n')
     swap('''/-- The row at time `a` agrees with `y` on the sites from `-r` to `r`. -/
 def Patch (x : Row) (a r : Nat) (y : Row) : Prop :=
   ∀ i : Int, -(r:Int) ≤ i → i ≤ (r:Int) → evol x a i = y i

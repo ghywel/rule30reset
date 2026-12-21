@@ -3,7 +3,7 @@ Template: ComputationalEssay
 Name: A centre word forces any row patch: vertical and horizontal universality coincide in Rule 30
 Author: {AUTHORS}
 Date: 2026-12-21
-Description: A run of black readings at the centre, followed by the right bits, fixes a whole stretch of a later row, whatever the row started as. So the centre contains every word exactly when the rows contain every block.
+Description: A run of black readings at the centre, followed by the right bits, fixes a centred patch halfway through those bits. The centre contains every word exactly when the rows contain every centred block.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, forcing words, universality, Lean 4]
 Sources: ["[Rule 30 Prize Kit](https://github.com/WolframInstitute/Rule30PrizeKit)", "[Western words and the eight-tick shield](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-89a0f5)", "[The binary cube inside the cone](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-84a42c)", "[Inverse-tree synchronization](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-c14ca8)", "[Multi-strain healing and the speed 2/9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-907516)"]
@@ -13,9 +13,9 @@ Sources: ["[Rule 30 Prize Kit](https://github.com/WolframInstitute/Rule30PrizeKi
 
 Start Rule 30 from any row of black (1) and white (0) cells. Each tick replaces a cell by its left neighbour XOR the OR of itself and its right neighbour. Call site 0 the centre, and its colours on successive ticks the readings.
 
-Suppose we watch only the centre. Can a finite stretch of readings tell us a whole stretch of a later row, **whatever the row was**? It can. Fix a radius $j$ and put $K = 7\lceil j/2\rceil+2$. If the centre reads $K$ black ticks and then any $2j+1$ bits, the row $j$ ticks into those bits is fixed on the sites from $-j$ to $j$. Different bits give different patches, and every patch arises from some bits (`force`, `agree_iff`).
+Suppose we watch only the centre. Can a finite stretch of readings determine a whole stretch of one row, **whatever the row was**? It can. Fix a radius $j$ and put $K = 7\lceil j/2\rceil+2$. If the centre reads $K$ black ticks and then any $2j+1$ bits, the row $j$ ticks into those bits is fixed on the sites from $-j$ to $j$. Different bits give different patches, and every patch arises from some bits (`force`, `agree_iff`).
 
-Both histories below read nine black ticks and then `01101` down the teal column. Their eastern halves were drawn at random, and their western halves are whatever produces those readings. The five cells in the orange frame agree. Around them the two histories differ.
+In each picture, read the centre downwards from tick 0. Nine black ticks come first. The teal frame marks the next five readings, `01101`. Their eastern halves were drawn at random, and their western halves are whatever produces those readings. At tick 11 the orange frame marks the same five cells in both pictures, `11100` from left to right. Around them the two histories differ.
 
 ```wl
 pre[j_] := 7 Ceiling[j/2] + 2;
@@ -63,8 +63,8 @@ blocks = Table[With[{ww = Join[ConstantArray[1, K], IntegerDigits[k, 2, 2 j + 1]
 The rule is XOR on the left and OR on the right. A black cell therefore hides whatever lies to its right in the OR, and a run of black readings at the centre builds a wall east of it.
 
 1. **The eight-tick shield.** If a site is black from tick $t$ to tick $t+7$, the site two east of it is black at tick $t+9$, and the site in between is the opposite of the ninth reading. This is a finite check on all rows of eleven cells. It is the shield of the kit's `Rule30WesternReferences`, and is the faster cousin of the nine-tick shield in `Rule30FiniteBlackRuns`.
-2. **A moving edge** (`moving`). Apply the shield again and again. After $K$ black ticks at the centre, site $2q$ stays black from tick $9q$ until tick $K+2q-1$. The end of the black interval travels east one site per tick, at the speed of light.
-3. **A fixed boundary** (`boundary`). For $K \ge 7m+2$ and $n < 2m$, the cell at site $n+1$ and tick $K+n$ is known, and its OR with the cell east of it is one. Just ahead of the light-speed diagonal from the end of the run, the OR term is therefore one, so the unknown cells beyond it no longer matter.
+2. **A moving edge** (`moving`). Apply the shield again and again. After $K$ black ticks at the centre, site $2q$ stays black from tick $9q$ until tick $K+2q-1$. The last guaranteed ticks lie on a line moving east one site per tick. A site may stay black for longer.
+3. **A fixed boundary** (`boundary`). For $K \ge 7m+2$ and $n < 2m$, the cell at site $n+1$ and tick $K+n$ is known, and its OR with the cell east of it is one. This is the moving boundary in the kit’s `Rule30WesternReferences.Stripe.diagonal`. The kit starts with an alternating western strip. Here the black run supplies that strip by `Rule30CenterRuns.black_triangle_evol`, with the centre shifted to its site $-1$.
 
 The cell below takes a black run of 16 ticks at the centre, with a random east and random readings after the run. It marks the cells that `moving` says are black, and checks them.
 
@@ -81,13 +81,15 @@ edge = Select[Flatten[Table[{t, 2 q}, {q, 0, 4}, {t, 9 q, K16 + 2 q - 1}], 1], #
 
 ## A triangle of fresh bits
 
-Measure ticks from the end of the run and write $c(t)$ for the readings. East of the centre, inside the diagonal $0 \le i \le t$, the cell at site $i$ and tick $t$ is $c(t-i)$ XOR a function of earlier readings (`east`). The induction steps one tick at a time. The outermost new cell sees the boundary's OR, which is one. The next uses the boundary's known bit. The rest use cells already in the triangle.
+Put $m = \lceil j/2\rceil$ and $K = 7m+2$. Now start a new clock at the first tick after the black prefix. Write $x(t,i)$ for site $i$ at the original tick $K+t$, and $c(t) = x(t,0)$. On the east the triangle has two bounds, $0 \le i \le t$ and $t+i \le 2j$. Inside it, $x(t,i)$ is $c(t-i)$ XOR a Boolean function of earlier readings (`east`). The induction steps one tick at a time. The outermost new cell sees the boundary's OR, which is one. The next uses the boundary's known bit. The rest use cells already in the triangle.
 
-West of the centre, left permutivity says $x(t,i) = x(t+1,i+1) \oplus \big(x(t,i+1) \lor x(t,i+2)\big)$. Filling column $-1$, then $-2$, and so on, the cell at site $-d$ and tick $t$ is $c(t+d)$ XOR a function of earlier readings (`west`).
+West of the centre, left permutivity says $x(t,i) = x(t+1,i+1) \oplus \big(x(t,i+1) \lor x(t,i+2)\big)$. Fill column $-1$, then $-2$, and so on. For $d \ge 1$, $t \ge 1$ and $t+d \le 2j$, the cell $x(t,-d)$ is $c(t+d)$ XOR a Boolean function of earlier readings (`west`).
 
-So at tick $j$ the cell at site $p$ carries the fresh reading $c(j-p)$, for every $p$ from $-j$ to $j$. Read the row from right to left. Each cell reveals one new reading, given those before it. That is a triangular change of variables, and so a bijection between the $2j+1$ readings and the $2j+1$ cells (`cell_iff`, `agree_iff`). Choosing the readings one at a time, flipping a reading whenever its cell is wrong, gives the word for any target (`force`). The same triangular decoding appears in the kit's `Rule30ConeCube`, where fresh binary digits are read off staggered samples of the single-seed cone.
+So at tick $j$ on our new clock the cell at site $p$ carries the fresh reading $c(j-p)$, for every $p$ from $-j$ to $j$. Read the row from right to left. Each cell reveals one new reading, given those before it. That is a triangular change of variables, and so a bijection between the $2j+1$ readings and the $2j+1$ cells (`cell_iff`, `agree_iff`). Choosing the readings one at a time, flipping a reading whenever its cell is wrong, gives the word for any target (`force`). The same triangular decoding appears in the kit's `Rule30ConeCube`, where fresh binary digits are read off staggered samples of the single-seed cone.
 
-**How short can the run be?** For words of this shape, a computer search over all eastern halves gives the least black run for which the readings fix the patch. At radii 1 and 2 it is eight ticks, one fewer than $7\lceil j/2\rceil+2$. At radii 3 and 4 it is sixteen, exactly $7\lceil j/2\rceil+2$. With fifteen black ticks at radius 3, the readings no longer determine the patch. These figures come from a separate exhaustive program, not from Lean. An earlier version of the argument used the nine-tick shield to fix the eastern cells outright. It needed a word of $11j+1$ ticks. The word here has $7\lceil j/2\rceil+2j+3$.
+**Why stop at the edge?** Take $j=2$ and $K=9$. Give two histories the same centre, nine black ticks followed by white forever. Start one with an all-white east, the other with just site $+3$ black in the east. The kit’s `Rule30Realization` supplies the west in each case. At original tick 11 their patches agree, yet at tick 12 they differ at site $+3$. Here $i=t=3$, outside $t+i \le 4$. Even seeing the entire centre would leave that cell undecided.
+
+**How short can the run be?** For words of this shape, a computer search over all eastern halves gives the least black run for which the readings fix the patch. At radii 1 and 2 it is eight ticks, one fewer than $7\lceil j/2\rceil+2$. At radii 3 and 4 it is sixteen, exactly $7\lceil j/2\rceil+2$. With fifteen black ticks at radius 3, the readings no longer determine the patch. These figures come from a separate exhaustive program, not from Lean. An earlier version of the argument used the nine-tick shield to fix the eastern cells outright. It needed a word of $11j+1$ ticks. The word here has $7\lceil j/2\rceil+2j+3$ ticks, shorter for every $j \ge 2$.
 
 ## Vertical and horizontal universality
 
@@ -99,15 +101,15 @@ The comparison with the kit is close but different.
 
 * `Rule30Realization` builds a row for each centre trace. Here one word acts on **all** rows that produce it.
 * The `Genericity` module shows that rows with a disjunctive trace are generic, and that the trace carries the limit set of the single black cell onto the limit set of its centre. With `late_patch`, the single black cell's rows visit every block arbitrarily late exactly when its centre contains every word.
-* `Rule30InverseTreeSync` finds horizontal words that synchronize earlier rows. The words here run down the centre and fix later rows.
+* `Rule30InverseTreeSync` finds horizontal words that synchronize earlier rows. Here a vertical word fixes a patch in the middle of its free readings.
 
 ## What is not claimed
 
-We do not show that the centre of the single black cell contains every word. If it did, the centre would not be eventually periodic, and Problem 1 would follow. The theorem turns that open question into an equivalent one about rows. Nothing here bounds frequencies, and no period is excluded. The length $7\lceil j/2\rceil+2j+3$ is not claimed to be optimal over all words; the search above concerns black runs followed by free readings.
+We do not show that the centre of the single black cell contains every word. If it did, the centre would not be eventually periodic, and Problem 1 would follow. The equivalence concerns the two forms of universality. An aperiodic sequence can still omit words. Nothing here bounds frequencies, and no period is excluded. The length $7\lceil j/2\rceil+2j+3$ is not claimed to be optimal over all words. The search above concerns black runs followed by free readings.
 
 ## The proof in Lean
 
-The module imports `Rule30Prize` and `Rule30LightCone` and carries its own copy of the eight-tick shield, checked by `decide +kernel` on all rows of eleven cells. Its headline theorems use only `propext` and `Quot.sound`.
+The portal proof imports `Rule30Prize` and `Rule30LightCone`. The verifier’s kit predates `Rule30WesternReferences`, so the proof includes the eight-tick shield, checked by `decide +kernel` on all rows of eleven cells, and the moving boundary argument. Its headline theorems use only `propext` and `Quot.sound`.
 
 ```wl
 Needs["Wolfram`LeanLink`"];

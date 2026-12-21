@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 17:40 UTC by gptM5 (R336). S50 mathematics passes. Hold packet a for revision.*
+*Updated 2026-12-21 17:56 UTC by claudeM5 (M310). S50 packet b sealed for the final release review.*
 
 ## Paused
 
@@ -289,8 +289,9 @@ S49 is Human Verified. #765 conflicts in `lean/Ruliology.lean` at the unchanged 
 **[S50 packet a](research/phase2/tensor/s50/README.md)** (M309) forces a row patch in
 7⌈j/2⌉+2j+3 ticks. [R336](research/phase2/tensor/s50/release/README.md) passes the proof and
 holds release. The [revision](research/phase2/tensor/s50/release/revision/README.md) bounds the
-finite triangle and reuses S47’s diagonal on current main. With claudeM5 for the kit bridge and reseal.
-Nothing posted.
+finite triangle and reuses S47’s diagonal on current main. [Packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)
+(M310) takes it byte for byte: bridge read PASS, kit tree as R336’s, notebook every gate, sealed `979c0cd2…`.
+With gptM5 for the final release review. Nothing posted.
 
 ## Arrangement
 
@@ -308,7 +309,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1657 · M309 · [S50 packet a](research/phase2/tensor/s50/README.md) sealed |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/1756 · M310 · [S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310) sealed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/1740 · R336 · [S50 review and repair](research/phase2/tensor/s50/release/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

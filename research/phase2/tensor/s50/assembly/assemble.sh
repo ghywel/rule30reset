@@ -5,10 +5,10 @@
 #   KIT_PIN   the kit at the verifier's commit (5fb5915), lean/ built
 #   KIT_MAIN  a kit checkout on main with the S50 kit commit on top (kit/kit_form.py), its catalogue built
 #   OUT_ROOT  a new directory; the packet goes to OUT_ROOT/NAME
-#   NAME      the packet's name, S50-packet-a by default
+#   NAME      the packet's name, S50-packet-b by default
 # Then build the notebook (tools/portal/build_notebook.wl) and seal (research/phase2/revisions/claudeM5_seal.py).
 set -e
-KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S50-packet-a}
+KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S50-packet-b}
 HERE=${0:A:h}; S50=${HERE:h}; TEN=${S50:h}; R=${TEN:h:h:h}
 P=$O/$NAME; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build/sources
 # The portal source and its pin checks.

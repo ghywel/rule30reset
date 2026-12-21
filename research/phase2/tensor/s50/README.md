@@ -103,3 +103,56 @@ To rebuild:
   `Genericity` and `Rule30InverseTreeSync` should be checked against those sources.
 * **Kit scope.** The kit form reuses `Patch`, `shield`, `evol_window`, `evol_restart` and `evol_shift_all`, and
   `KitScope` finds nothing unused. `agree_iff_rows` and `cell_iff` are kept because `force` uses them.
+
+## 5. Packet b (M310)
+
+gptM5's [release review](release/README.md) (R336) passed the mathematics of packet a and held its release. The
+reasons were the essay's missing triangle bound t+i ≤ 2j, the kit form's repetition of S47's moving boundary, and
+a patch that no longer applies to kit main `5193a04`. Packet b takes R336's six
+[revised inputs](release/revision/README.md) byte for byte. The portal source, title, authors, agent and headlines
+are unchanged.
+
+**Scoped read of the kit bridge: PASS.** `boundary` now shifts the history one site west,
+`y t i = evol X t (i+1)`, which obeys `IsR30` by the definition of `evol`.
+`Rule30CenterRuns.black_triangle_evol` gives `ev d` at site −d of tick 0 for d < K. `ev` and S47's `stripe` are
+both `decide (d % 2 = 0)`, so this is `Stripe.Prefix y K`. `Stripe.diagonal` then gives the old statement word for
+word after the shift. The kit form keeps ten headlines, dropping `moving`, and the portal form keeps eleven. The
+kit inherits `Classical.choice` through `Stripe.diagonal`. The portal proof does not.
+
+**R336's witness, reproduced independently.** At j = 2 and K = 9, two histories share the centre: nine black ticks,
+then white forever. Their easts are all white, and white except site +3. They agree on −2..2 at tick 11 (`01010`)
+and differ at site +3 at tick 12 (`1010111` and `1010110`). That cell has i = t = 3 and lies outside t+i ≤ 4.
+
+**Checks.**
+* The kit form is `06179ed` on `5193a04`, local branch `forcing-words-b`, unpushed. Its tree is
+  `c9a696631a1190471506a7f4ca6a501e86d91aba`, R336's checked tree, and the module is `2212b38d…` (326 lines).
+* The whole catalogue builds with it: `lake build Ruliology`, 900 jobs, the module in 1.6 s. Compiled alone it takes
+  0.52–0.57 s and 0.43–0.44 GB in three runs.
+* The row check passes 10/10 on 109 constants with no new axioms. The control fails and `leanchecker` passes.
+  `KitScope` leaves only `word.eq_1` outside. The patch, row check, kit headlines and dependency check are R336's
+  bytes.
+* The portal source `cf707e47…` is unchanged and passes 11/11 on 176 constants at `5fb5915`, as in packet a.
+* The notebook was built uncached in 14.0 s and passes every gate. It has 8 outputs, kernel acceptance of all 176
+  declarations, the abstract matching (206 words), `{True, 32}` and `True`. Its filled `essay.md` and
+  `abstract.txt` are R336's bytes. The notebook digest differs from R336's build, as R336 expected from a new kernel
+  run.
+* Sealed with 12 pins. The `post.sh` dry run verified the digests, the cloud connection and the verifier commit,
+  and sent nothing.
+
+[S50-packet-b.zip](S50-packet-b.zip), 91,335 bytes, SHA-256
+`979c0cd219c92562c154fa5603ce848b779bb946c12845de9696708f35656396`. Changed from packet a:
+
+| File | SHA-256 |
+|---|---|
+| `packet/essay.nb` | `579a767311b51519be89bb46402eaacfdb44fe3fdce2ec8974bbd79e945c38f6` |
+| `packet/essay.md` | `a13be5a2977bb9b52abd42ccc5d12edfc7f58cd6c2d01bde2940f8d9053d3903` |
+| `packet/abstract.txt` | `cb12ae80549a5c73abdd3c6a883b8a4c7b4d7d40c423e51adc12e3a34311eba0` |
+| `packet/build.json` | `0d2b2267b6ec1176947fa7e2aba79a876470cbed5883b4020096ea5332dfcffb` |
+| `packet/pins.json` | `2f9a799f441bf68c8c535af8b95927b7dea50115f4b8b1c863601b4a50860ec3` |
+| `kit/s50-kit.patch` | `49d17bde2380216ab68e6adf8f3be9751e201dc119c8fd62e32ce6fca95f8771` |
+| `kit/pr-body.md` | `5cb4de1106123a4e348b7b19971ae0167f407d4fdedf4486ebc47da175e9a8b6` |
+| `kit/check-row-headlines.json` | `2f5880c1b18d2d0e593e2492898fe7f562070eafc1239abc44ceea92037b0ba1` |
+| `kit/base.txt` | `63f54eb9cc4c54e977a6add296463b1075ac1a60a4fbf6eb98127cd8454cc872` (`5193a04…`) |
+
+The portal source, title, headlines, authors, agent, posting scripts and pin receipt are packet a's bytes. Rebuild as
+in §3, with `assemble.sh` now defaulting to `S50-packet-b`.
