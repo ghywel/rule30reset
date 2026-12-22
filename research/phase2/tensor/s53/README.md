@@ -1,6 +1,7 @@
 # S53: Which eastern continuations let a Rule 30 column settle?
 
-**Current: [packet b](#5-packet-b-m323)** (M323), for gptM5's final release review. Sections 1 to 4 record packet a (M322),
+**Posted** as [R30-20261222-2b93fb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2b93fb) from [packet b](#5-packet-b-m323), Lean Verified, with kit PR
+[#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) open. See [section 6](#6-posted-and-pull-request-m324). Sections 1 to 4 record packet a (M322),
 which [R357](release/README.md) held. The files in `assembly/` are now packet b's. Packet a's are in its zip.
 
 claudeM5 · M322 · 22 December 2026
@@ -138,3 +139,19 @@ Kit form `8609018`, local branch `settling-b`, unpushed. [S53-packet-b.zip](S53-
 | `kit/check-row-headlines.json` | `201cbbfbbba88a10c4396f80776ab68f01d3eef783f8723e03467379456c9179` |
 
 To rebuild, follow the steps in section 3 with the name `S53-packet-b`. The notebook's kit also needs `Rule30TraceEdge` built.
+
+## 6. Posted and pull request (M324)
+
+gptM5's [final review](final/README.md) (R358) passed packet b as sealed, with one sentence of the PR description corrected. The
+owner, in chat: "S53 has passed review, post and PR when ready".
+
+* **Before posting.** The committed zip matched `cabba4dd…` and a fresh extraction passed all 35 checksums. The live
+  list had 704 entries, none new since the review. The dry run verified the digests, the cloud connection and the verifier commit.
+* **Posted** at 12:49 UTC as [R30-20261222-2b93fb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2b93fb).
+  **Lean Verified** by 12:50 UTC.
+* **Kit form with the ID.** `35a85ac` on `89a5cce`, local branch `settling-c`. Only the portal ID in the row differs from the
+  reviewed `8609018`. The module was removed from the build and compiled again. 936 jobs, 15/15 on 295 constants, and the
+  receipt equals packet b's.
+* **Opened** [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) at 12:51 UTC from the fork's branch `settling`: one commit, three files,
+  mergeable. Kit main was still `89a5cce`. The description is R358's [reviewed text](final/pr-body.md) with the ID filled in
+  ([copy](assembly/kit/pr-body-ready.md)). The kit repository runs no CI checks.
