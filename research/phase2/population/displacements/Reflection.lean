@@ -4,16 +4,18 @@ public import Displacements
 /-!
 # Rule 30 reflects the walk of whites minus blacks
 
-Read a row from west to east. `Rule30Spacing.level` is the walk that steps up for a white and down for a black.
-A black cell's displacement from black-first alternation is the walk just before it, as in R365.
+Read a row from west to east. `Rule30Spacing.level` is the walk that steps up for a white and down
+for a black. A black cell's displacement from black-first alternation is the walk just before it
+(`Rule30Spacing.blackAt`). A white cell's is minus the walk minus one (`Rule30Spacing.whiteAt`).
 
-Each cell of the child comes from the cell one site west of it. It has the opposite colour, unless that parent
-cell is followed by two whites, when it keeps its colour (`flip`). Summing, the child's walk read one site east
-is the parent's walk reflected, plus twice the balance of kept whites over kept blacks (`reflect`). So each black
-of the child carries the displacement of the cell it came from, reflected, plus that balance (`from_white`,
-`from_black`), and it comes from one of those two cells (`origin`). Over two ticks the reflections cancel
-(`twice`). On the single seed the same law gives the displacements in R365's own frames (`seed_white`,
-`seed_black`) and, at the end of the row, the population law (`seed`).
+Each cell of the child comes from the cell one site west of it. It has the opposite colour, unless
+that parent cell is followed by two whites, when it keeps its colour (`flip`). Summing, the child's
+walk read one site east is the parent's walk reflected, plus twice the balance of kept whites over
+kept blacks (`reflect`). So each black of the child carries the displacement of the cell it came
+from, reflected, plus that balance (`from_white`, `from_black`), and it comes from one of those two
+kinds of cell (`origin`). Over two ticks the reflections cancel (`twice`). On the single seed the
+same law gives the displacements measured from each row's own west edge (`seed_white`,
+`seed_black`) and, over whole rows, the population law (`seed`).
 -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30Reflection
@@ -36,18 +38,29 @@ theorem flip (x : Row) (i : Int) : child x (i+1) = if kept x i then x i else !x 
   unfold rule
   cases x i <;> cases x (i+1) <;> cases x (i+2) <;> decide
 
-/-- The child's walk, read one site east, is the parent's walk reflected, plus twice the kept balance. -/
+/-- Counting form of `flip`: each parent cell gives exactly one of a child black, a parent black,
+or a kept white, and a kept black gives two. -/
+private theorem flip_count (x : Row) (a : Int) (n : Nat) :
+    count (child x) (a+1) n + count x a n + count (keptWhite x) a n =
+      n + count (keptBlack x) a n := by
+  induction n with
+  | zero => simp [count]
+  | succ n ih =>
+    have e : bit (child x (a+1+n)) + bit (x (a+n)) + bit (keptWhite x (a+n)) =
+        1 + bit (keptBlack x (a+n)) := by
+      rw [show a+1+(n : Int) = a+n+1 by omega, flip]
+      unfold keptWhite keptBlack
+      cases x (a+n) <;> cases kept x (a+n) <;> rfl
+    simp only [count]
+    omega
+
+/-- The child's walk, read one site east, is the parent's walk reflected, plus twice the kept
+balance. -/
 theorem reflect (x : Row) (a : Int) (n : Nat) :
     level (child x) (a+1) n = -level x a n + 2 * balance x a n := by
-  induction n with
-  | zero => simp [level, balance, count]
-  | succ n ih =>
-    have f := flip x (a+n)
-    unfold level balance at *
-    simp only [count]
-    rw [show a+1+(n : Int) = a+n+1 by omega, f]
-    unfold keptWhite keptBlack
-    cases x (a+n) <;> cases kept x (a+n) <;> simp [bit] <;> omega
+  have h := flip_count x a n
+  unfold level balance
+  omega
 
 /-- Every black of the child comes from a parent white not followed by two whites,
 or from a parent black followed by two whites. -/
@@ -110,7 +123,8 @@ private theorem count_cons (p : Row) (a : Int) (n : Nat) :
 private theorem front (t q : Nat) (p : Row) (h1 : p (-(t : Int)-2) = false)
     (h2 : p (-(t : Int)-1) = false) :
     count p (-(t : Int)-2) (q+2) = count p (-(t : Int)) q := by
-  rw [count_cons, count_cons, h1, h2, show -(t : Int)-2+1+1 = -(t : Int) by omega]
+  rw [count_cons, count_cons, show -(t : Int)-2+1 = -(t : Int)-1 by omega,
+    show -(t : Int)-1+1 = -(t : Int) by omega, h1, h2]
   simp [bit]
 
 private theorem padded_kept (t : Nat) :
@@ -136,43 +150,47 @@ private theorem seed_count (t q : Nat) :
     count (cell t) (-(t : Int)-2) (q+2) = count (cell t) (-(t : Int)) q :=
   front t q (cell t) (padded_white t).1 (padded_white t).2
 
-/-- On the single seed, in R365's frames: a black of row t+1 that comes from a white of row t with
-displacement e has displacement e - 1 plus twice the kept balance of row t to its west. -/
+/-- The reflection on the single seed, with each row's walk read from its own west edge. -/
+private theorem seed_level (t q : Nat) :
+    level (cell (t+1)) (-((t+1 : Nat) : Int)) (q+2) =
+      -(level (cell t) (-(t : Int)) q + 2) + 2 * balance (cell t) (-(t : Int)) q := by
+  have r := reflect (cell t) (-(t : Int)-2) (q+2)
+  rw [seed_balance, show -(t : Int)-2+1 = -((t+1 : Nat) : Int) by omega] at r
+  change level (cell (t+1)) _ _ = _ at r
+  have c := seed_count t q
+  rw [r]
+  unfold level
+  omega
+
+/-- On the single seed, measured from each row's west edge: a black of row t+1 that comes from a
+white of row t with displacement e has displacement e - 1 plus twice the kept balance of row t to
+its west. -/
 theorem seed_white {t q : Nat} {e : Int} (w : whiteAt (cell t) (-(t : Int)) e q = true)
     (b : cell (t+1) (-(t : Int)+1+q) = true) :
     blackAt (cell (t+1)) (-((t+1 : Nat) : Int)) (e - 1 + 2 * balance (cell t) (-(t : Int)) q) (q+2)
       = true := by
-  have r := reflect (cell t) (-(t : Int)-2) (q+2)
-  have c := seed_count t q
-  rw [seed_balance, show -(t : Int)-2+1 = -((t+1 : Nat) : Int) by omega] at r
+  have r := seed_level t q
   unfold whiteAt at w
   unfold blackAt
   unfold level at r
   simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at w
-  rw [show -((t+1 : Nat) : Int) + ((q+2 : Nat) : Int) = -(t : Int)+1+q by omega]
-  change cell (t+1) (-(t : Int)+1+q) && _ = true
-  rw [b]
+  rw [show -((t+1 : Nat) : Int) + ((q+2 : Nat) : Int) = -(t : Int)+1+q by omega, b]
   simp only [Bool.true_and, decide_eq_true_eq]
-  change ((q+2 : Nat) : Int) - 2 * (count (child (cell t)) _ (q+2) : Int) = _
   omega
 
-/-- On the single seed, in R365's frames: a black of row t+1 that comes from a black of row t with
-displacement d has displacement -d - 2 plus twice the kept balance of row t to its west. -/
+/-- On the single seed, measured from each row's west edge: a black of row t+1 that comes from a
+black of row t with displacement d has displacement -d - 2 plus twice the kept balance of row t to
+its west. -/
 theorem seed_black {t q : Nat} {d : Int} (h : blackAt (cell t) (-(t : Int)) d q = true)
     (b : cell (t+1) (-(t : Int)+1+q) = true) :
     blackAt (cell (t+1)) (-((t+1 : Nat) : Int)) (-d - 2 + 2 * balance (cell t) (-(t : Int)) q) (q+2)
       = true := by
-  have r := reflect (cell t) (-(t : Int)-2) (q+2)
-  have c := seed_count t q
-  rw [seed_balance, show -(t : Int)-2+1 = -((t+1 : Nat) : Int) by omega] at r
+  have r := seed_level t q
   unfold blackAt at h ⊢
   unfold level at r
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
-  rw [show -((t+1 : Nat) : Int) + ((q+2 : Nat) : Int) = -(t : Int)+1+q by omega]
-  change cell (t+1) (-(t : Int)+1+q) && _ = true
-  rw [b]
+  rw [show -((t+1 : Nat) : Int) + ((q+2 : Nat) : Int) = -(t : Int)+1+q by omega, b]
   simp only [Bool.true_and, decide_eq_true_eq]
-  change ((q+2 : Nat) : Int) - 2 * (count (child (cell t)) _ (q+2) : Int) = _
   omega
 
 /-- On the single seed, with two whites written in front of row t, the populations of rows t and t+1

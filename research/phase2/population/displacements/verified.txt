@@ -1,0 +1,3 @@
+Reflection.lean 9 headlines 49 constants, no new axioms
+Missing headline fails as expected
+Kit build 9b404b9 (9673e6d plus #788, which Reflection does not use), Lean 4.35.0, 5.0 s

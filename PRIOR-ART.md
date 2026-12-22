@@ -2605,3 +2605,23 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   Rule30FiveColumnBound controls five fixed adjacent columns for T ticks. The five-row calculation
   here scans across varying widths, with an additional two-sided score for alternating spacing.
   Also checked the related edge staircases and cone packing. No priority claim or submission.
+
+## P193 · 2026-12-22 · Reflection of the walk and the fair-row memory of the population
+
+- **M330–332.** [Answer, results and proofs](research/phase2/population/displacements/README.md). COMPUTED in Lean for the flip law, the
+  reflection of the walk, the displacement updates, the two-tick transport and the seed's population law. COMPUTED
+  by exhaustive enumeration for c(k) to k = 19, with a second program to k = 9. MEASURED for the seed beyond its
+  32-periodic strip against c(k), and for where the triangle's deficit sits. PROOF-SKETCH for the fair-row
+  autocorrelation and for the absence of an exact local reversal.
+- **Known inputs.** R365 supplies the walk, the displacements and their duality. R363–365 supply the census and
+  population laws that `seed` restates. The mean-field density map is classical and was generalised by H. Gutowitz,
+  J. Victor and B. Knight, Physica D 28 (1987). B. Martin, J. Cellular Automata 3 (2008): no nonlinear elementary
+  rule is correlation immune. B. Hellouin de Menibus, V. Salo and I. Törmä, arXiv:2504.06058, compare
+  symbol-frequency correlations of surjective automata with the identity. They give no response constant and do
+  not treat Rule 30. We found no record of the values of c(k).
+- **Kit at 9673e6d.** Rule30WalshFourier: every nonzero apex Walsh coefficient uses the western corner, which is
+  why only the corner correlates with the apex. Rule30NullStokesAndTwins: an identity for the cross-correlation of
+  column −L with the centre L ticks later; c(k) is the fair-row value of such a null-lag product.
+  Rule30IterateConservation: every integer additive quantity conserved by an iterate is a constant plus a
+  coboundary, which gives the remark on exact reversal. Rule30BiasContraction: biased inputs contract the centre
+  bias. Rule30UniversalLeftSide and Rule30FourLeftSides describe the western strip. No priority claim or submission.
