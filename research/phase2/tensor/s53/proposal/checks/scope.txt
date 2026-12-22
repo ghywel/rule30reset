@@ -1,0 +1,2 @@
+outside Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ.eq_1
+1 of 122 local constants outside, including generated names

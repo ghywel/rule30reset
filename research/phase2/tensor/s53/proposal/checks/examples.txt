@@ -1,0 +1,4 @@
+Six-site ring, 62 die and only 010101 and 101010 remain nonwhite.
+000011 at tick 10, first edge site and number of suffixes = {-5: 32}
+100 at tick 2, first edge site and number of suffixes = {-1: 2, 0: 2}
+Essay Wolfram code agrees at every displayed cell (756) and every ring date (64).

@@ -1,0 +1,10 @@
+Rule30Submission.Rule30Settling.completions
+Rule30Submission.Rule30Settling.two_easts_iff
+Rule30Submission.Rule30Settling.initial_iff
+Rule30Submission.Rule30Settling.unique_iff
+Rule30Submission.Rule30Settling.cut_profiles
+Rule30Submission.Rule30Settling.cutoff_iff
+Rule30Submission.Rule30Settling.moving_cut_iff
+Rule30Submission.Rule30Settling.edge_dates
+Rule30Submission.Rule30Settling.edge_iff
+Rule30Submission.Rule30Settling.edit_jen

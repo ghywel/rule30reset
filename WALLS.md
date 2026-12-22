@@ -251,7 +251,11 @@ The known recurrences leave open the specific events and growth rates that would
 
 **[How many easts work?](research/phase2/tensor/onset/constant/README.md)** (R351–352).
 Holding any initial western half fixed, all, one or no easts give an eventually
-constant column. If even one triple of neighbours avoids empty events forever
+constant column. [S53 proposed](research/phase2/tensor/s53/proposal/README.md) (R353). Revealing the first
+difference from a dying completion removes the last success. Its extinction tick
+is exactly when the edited row first has a leftmost black.
+
+Separately, if even one triple of neighbours avoids empty events forever
 from some date, the entire next row is the travelling 11100 wave. Only one east
 can do that. Every spatially aperiodic start therefore has arbitrarily late
 empty events in every triple. This still leaves the choice of column open.
