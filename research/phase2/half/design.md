@@ -40,3 +40,13 @@ would mean that the real-valued digit formula has the wrong boundary convention.
 first three-bit output check. It indexed the printed string 00011110 from the wrong end.
 The corrected table extracts bit 4a+2b+c of the integer 30 directly. No expected value or
 sample range changed. The first run produced no downstream results.
+
+## Scope added when the owner asked about a realised half
+
+Before reading the totals of the old records anew, check whole rows, two consecutive rows,
+the whole triangle, and the centre from time zero. Whole rows can never tie. Expect actual
+ties on the centre and on two-row bands with high confidence. A miss on either would prompt
+a search for a persistent sign or a modular restriction. Unsure whether the whole triangle
+ever ties even when its sign changes, because the jumps grow and can skip zero. A tie there
+would give a complete, unselected finite object. Reuse the two saved records and check the
+first 16,385 states with a direct integer update.
