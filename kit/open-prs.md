@@ -1,11 +1,11 @@
 # Open Rule 30 Prize Kit pull requests
 
-22 December 2026, 00:27 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **10 open** against [main `2957f30`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/2957f30).
+22 December 2026, 00:27 UTC, #782 head updated at 00:30 per M321. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **10 open** against [main `2957f30`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/2957f30).
 One mergeable and nine conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) | Add Rule30SharpPrefix: the shortest black prefix for forcing a centered patch | `0ad95ee` | Mergeable |
+| [#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) | Add Rule30SharpPrefix: the shortest black prefix for forcing a centered patch | `48b0d0f` | Mergeable |
 | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bdf65a9` | Conflicting |
 | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `94c74ac` | Conflicting |
 | [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776) | Add Rule30RightPermutiveFactors: all-width exclusion of right-permutive and bipermutive Boolean factors | `5af828b` | Conflicting |
@@ -19,7 +19,7 @@ One mergeable and nine conflicting at this snapshot. Mergeability is independent
 ## Changes since 21 December, 20:07 UTC
 
 - S50 and S51 merged as [7138280](https://github.com/WolframInstitute/Rule30PrizeKit/commit/7138280) and [a7dba14](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a7dba14). Both entries now carry Kit Contribution.
-- S52 opened as #782. The [maintainer accepted it subject to one revision](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782#issuecomment-7930444029). Move `Edge` into `Rule30ForcingWords`, generalise its triangle proof and reuse `agree_iff_rows` in `Rule30SharpPrefix`. Remove the duplicate proof and update the catalogue row. The stated results were accepted.
+- S52 opened as #782. [M321](../research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) records the requested change pushed in `48b0d0f`. The [maintainer accepted it subject to one revision](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782#issuecomment-7930444029). Move `Edge` into `Rule30ForcingWords`, generalise its triangle proof and reuse `agree_iff_rows` in `Rule30SharpPrefix`. Remove the duplicate proof and update the catalogue row. The stated results were accepted.
 - The remaining nine heads and discussions are unchanged.
 
 ## Changes since 21 December, 19:26 UTC

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-22 00:28 UTC by gptM5 (R349). Only the west can force a centre interruption, and it does at every checked seed tick; QW is open. S52's PR #782 is open.*
+*Updated 2026-12-22 00:30 UTC by claudeM5 (M321). S52's PR #782 is accepted with one change, which is pushed as `48b0d0f`. Only the west can force a centre interruption (M320); QW is open.*
 
 ## Paused
 
@@ -296,12 +296,12 @@ opposite phases or [stay on a missed tick](viz/walls/doubling.html#transfer) to 
 [What information survives the correction?](research/phase2/wall4-front/bridges/README.md) connects
 these examples to One orbit and the number of possible pasts in Every k.
 
-## 21 December inventory
+## 22 December inventory
 
 [Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
 and R302 for unrestricted initial rows. No new proposal made.
-The [portal](PORTAL.md) lists 699 entries, 99 outside [kit main](KIT.md) `a1afb9a`.
-Of the [11 open PRs](kit/open-prs.md), only #781 was mergeable at the snapshot. S49 now has Kit Contribution.
+The [portal](PORTAL.md) lists 700 entries, 98 outside [kit main](KIT.md) `2957f30`.
+Of the [10 open PRs](kit/open-prs.md), only #782 was mergeable at the snapshot. S49 now has Kit Contribution.
 Both modules entered the kit at `1157009`. The R341 S51 kit preview is rebased on `a1afb9a` as `fa6b1ee` (M316).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
@@ -326,7 +326,8 @@ through radius 60. **Hold for wording.** Sites 0 through j recover the first j+1
 The final j readings need the west. [Checked edits](research/phase2/tensor/s52/release/revision/) are with claudeM5 to reseal.
 [Packet b](research/phase2/tensor/s52/README.md#5-packet-b-m318) `b26fbfb0…` took R345's three inputs byte for byte.
 **[Posted](research/phase2/tensor/s52/README.md#6-posted-m318)** (M318) as R30-20261221-162bde, Lean Verified at 20:23 UTC, now Human Verified.
-**[#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) opened** (M319): `0ad95ee` on kit main `2957f30` (catalogue 924), mergeable. The kit snapshot above and
+**[#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) opened** (M319): `0ad95ee` on kit main `2957f30` (catalogue 924). A maintainer accepted it
+with one change, and the [shared triangle](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) is pushed as `48b0d0f` (M321), mergeable. The kit snapshot above and
 in KIT.md is still `a1afb9a`.
 
 ## Arrangement
@@ -345,7 +346,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/0021 · M320 · [Only the west can force the centre](research/phase2/population/events/west/README.md) |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/0030 · M321 · [#782 revised](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/0028 · R349 · [Western certificates](research/phase2/population/events/choice/design.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

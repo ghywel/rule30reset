@@ -156,3 +156,31 @@ The owner, in chat: "PR should be ready to open now". #780 was merged as `713828
 * **Opened** [#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) at 23:13 UTC from the fork's new branch `sharp-prefix`: one commit, three files, mergeable.
   The kit repository runs no CI checks.
 * **Portal at 23:14 UTC.** S52 is Lean Verified and Human Verified.
+
+## 8. One copy of the triangle (M321)
+
+The owner, in chat: "Fix the maintainers requests on #782". A maintainer's
+[comment](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) at 23:35 UTC on 21 December accepts the module
+with one change before the merge. `agree_edge` proved the triangle of `Rule30ForcingWords.agree_iff_rows` a second
+time, under `Edge` in place of the two black runs. The request has three steps, all done as asked:
+1. `Edge` is in `Rule30ForcingWords` after `boundary`, with the lemma `edge_of_black`.
+2. `east`, `west`, `cell_iff` and `agree_iff_rows` take `Edge` for both histories. The proofs used `boundary` only at
+   t < j, as the maintainer read them.
+3. `Rule30SharpPrefix` drops `east_step`, `west_step` and `agree_edge` and uses `agree_iff_rows`. So does its row.
+
+`code_edge` now also takes `Edge` from `edge_of_black`. It had repeated that derivation.
+
+* **Commit.** `48b0d0f` on `0ad95ee`, local branch `sharp-prefix-e`, [patch](assembly/kit/one-triangle.patch).
+  `Rule30SharpPrefix` goes from 820 to 701 lines and `Rule30ForcingWords` from 326 to 337.
+* **Statements.** Compared by printed type and axioms before and after. Only `east`, `west`, `cell_iff` and
+  `agree_iff_rows` changed. `code_edge` and `sufficient` differ only in the namespace of `Edge`.
+* **Checks** ([kit_check_edge.sh](assembly/kit/kit_check_edge.sh)). `lake build Ruliology` 928 jobs.
+  `Rule30SharpPrefix` 15/15 on 245 constants, the entry's 16 headlines less `agree_edge`. `Rule30ForcingWords` 12/12
+  on 111. No new axioms, the controls fail and `leanchecker` passes for each.
+* **Pushed** at 00:30 UTC on 22 December to the fork's `sharp-prefix` as a second commit, without a force push. #782
+  is mergeable and clean. Its description is [pr-body-ready.md](assembly/kit/pr-body-ready.md), revised to match.
+* **Reply.** [comment-triangle.md](assembly/kit/comment-triangle.md) is drafted and not posted. It waits for the
+  owner's word.
+
+The portal entry keeps its own proof of `agree_edge` and is unchanged. `kit_form.py` still writes the first form, so a
+regeneration needs the patch on top.
