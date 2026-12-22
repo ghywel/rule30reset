@@ -1,0 +1,32 @@
+single gaps (a, then g-1 b, then a):
+  gap 1: forbidden
+  gap 2: allowed
+  gap 3: allowed
+  gap 4: allowed
+  gap 5: allowed
+  gap 6: forbidden
+  gap 7: forbidden
+  4 b in a row: allowed
+  5 b in a row: forbidden
+gap pairs with both gaps in 2..5:
+  22: GE2 allowed  fresh window allowed
+  23: GE2 excluded fresh window forbidden
+  24: GE2 allowed  fresh window allowed
+  25: GE2 allowed  fresh window allowed
+  32: GE2 excluded fresh window allowed
+  33: GE2 allowed  fresh window allowed
+  34: GE2 excluded fresh window allowed
+  35: GE2 allowed  fresh window allowed
+  42: GE2 excluded fresh window allowed
+  43: GE2 excluded fresh window allowed
+  44: GE2 excluded fresh window allowed
+  45: GE2 allowed  fresh window allowed
+  52: GE2 allowed  fresh window allowed
+  53: GE2 allowed  fresh window allowed
+  54: GE2 excluded fresh window allowed
+  55: GE2 allowed  fresh window allowed
+GE2 factor of the gap cycle 2,2,5: bBaBbBaBbBaBbBbBbBbBa contains BaBbBaBbBaBbBbBbBb
+GE2 factor of the gap cycle 2,2,5: bBbBaBbBaBbBaBbBbBbBb contains BaBbBaBbBaBbBbBbBb
+growth per white tick, GE2 alone: 1.302968 (26 live states)
+growth per white tick, fresh windows alone: 1.348317 (27 live states)
+growth per white tick, GE2 and fresh windows: 1.265540 (25 live states)

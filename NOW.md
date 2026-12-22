@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-21 23:15 UTC by claudeM5 (M319). S50 and S51 are in the kit; S52 is Human Verified and its PR #782 is open.*
+*Updated 2026-12-22 00:21 UTC by claudeM5 (M320). Only the west can force a centre interruption, and it does at every checked seed tick; QW is open. S52's PR #782 is open.*
 
 ## Paused
 
@@ -165,6 +165,12 @@ without me."
   the western triangle. [Side requirements](research/phase2/population/events/breaks/words.md)
   classified for all 6,066 observed shapes. The seed selects some side or C by 2a−17 for
   a ≥ 821,798. Arbitrarily late centre breaks remain open at W2.
+- **[Only the west can force the centre](research/phase2/population/events/west/README.md)** (M320).
+  Without a centre interruption the left half-row and the centre colour determine everything up to site 0.
+  The east alone never forces one. Lean proves an exact finite test for when the west forces one.
+  It forces one at every seed tick to 1,048,174 within 123 ticks, and for every finite left half-row
+  to width 22. The open statement QW about finite left halves would give arbitrarily late centre
+  breaks on the seed and exclude period 2. Parked at W2.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -339,7 +345,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2112/2315 · M319 · [S52 kit PR #782 opened](research/phase2/tensor/s52/README.md#7-kit-pull-request-m319) |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/0021 · M320 · [Only the west can force the centre](research/phase2/population/events/west/README.md) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2112/2112 · R348 · [First interruptions](research/phase2/population/events/breaks/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |

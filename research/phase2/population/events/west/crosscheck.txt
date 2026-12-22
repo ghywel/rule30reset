@@ -1,0 +1,1 @@
+checked 614 windows of length <= 16 and 400 sampled of length 17-22; disagreements 0

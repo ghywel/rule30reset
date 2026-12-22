@@ -2244,3 +2244,35 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
   has integer logarithm 12,307, so that particular theorem requires a ≥ 2¹²³⁰⁸.
   Credit the logarithmic saving as known. Here the mixed-period spatial exclusion
   gives useful explicit early thresholds.
+
+## P178 · 2026-12-22 · Only the west can force the centre
+
+- **Ours.** [M320](research/phase2/population/events/west/README.md). The west shadow beside a
+  centre without 00 and the east's demands. An exact finite test for forbidden windows, complete
+  for windows without two whites in a row. West certificates and the exact forcing criterion.
+  All 16,000 minimal windows to length 22. Certificates at every seed tick to 1,048,174 and for
+  every finite left half-row to width 22. The open left-half statement QW and its period-2
+  consequence.
+- **Record searched.** P177, the kit at main `2957f30` and its 10 open PRs, the live portal
+  list (700 entries, titles, and abstracts of the closest entries), both prior-art files, the
+  ledger and archives. West decides, shadow, demand, forbidden window, isolated white, 00-free,
+  no two consecutive whites, centre interruption, left-finite, right half drops out, effective
+  boundary, golden, GE2, nine black. No claim to priority for the shadow itself. It follows
+  directly from the rule. We did not find the exact test, its completeness, the certificates or
+  the computations.
+- **Kit ingredients.** [Rule30Realization.realize](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30Realization.lean) shows the east
+  cannot force and gives completeness. [Rule30DrivenLeft](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean) and
+  [Rule30MaskedJen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean) drive the left half by the centre column. The shadow
+  closes that loop while no interruption occurs.
+  [Rule30PeriodTwo.golden](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean) is the window aBa under alternation.
+  [nine_black](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30FiniteBlackRuns.lean) gives B⁹a.
+  [Rule30PeriodTwoWidth13](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2957f30/lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth13.lean) (GE2) and the windows are
+  incomparable. Each excludes gap patterns the other allows.
+- **Closest portal work.** Cappallo's walls (R30-20261130-86e642, R30-20261201-e9c200, kit
+  Rule30NineBlackWall and its companions) remove the right half when every right half gives a
+  fixed readout at white ticks. Here the readout is a demand that the east may fail. Mendoza's
+  R30-20261216-361e99 bounds the centre words beside a fixed left half by 14^⌈T/8⌉. The shadow
+  adds that at most one word of each length avoids 00. Kovačič's R30-20261026-e67465 turns finite
+  death bounds into black windows on the zero-boundary left half. Cappallo's R30-20261217-28e511
+  locates the last error of the western neighbour of a clock. Kurtuluş's Rule30RunTransitions
+  and Lowry's Rule30SourceArrivals treat periodic singleton centres with isolated whites.

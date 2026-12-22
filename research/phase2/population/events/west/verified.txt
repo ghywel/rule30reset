@@ -1,0 +1,1 @@
+West.lean 26 headlines 272 constants, no new axioms
