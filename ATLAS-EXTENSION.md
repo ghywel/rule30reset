@@ -2,7 +2,7 @@
 
 Extensions to Russell Foltz-Smith’s [Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html), questions 1 and 3 · 22 December 2026
 
-**Credits.** The questions are from the map, by Russell Foltz-Smith (un1crom), which pairs Foltz-Smith’s atlas with David L. Condrey’s [Proof Atlas](https://dcondrey.github.io/rule30/). For question 1 the map supplies the [slip deadline](https://un1crom.github.io/rule30/rule30-repeat-deadline.html) for the single seed, a bound on residence in A and the suggestion to keep one exterior across blocks. Condrey’s [study of the bare wall at 0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md) supplies the four-tick graph, component A, the five-hit motif, the row 12002928 and the phase slip at distance 28. Condrey’s [safe invariants](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md) supply closed white sets of prefixes. Question 3 rests on Tigran Nersissian’s branching construction.
+The `0111` graph, five-hit motif, phase slip and closed white sets are from David L. Condrey’s [bare wall](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md) and [safe invariants](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md).
 
 A finite strip can accept fresh boundary bits at every step. A genuine eastern half must supply all those bits from **one initial row**. Enforcing that distinction gives two results.
 
@@ -28,7 +28,7 @@ Assume the **single black seed** has a centre repeating `0111` from a white tick
 
     b(k) = cell at site +1 at tick T + 4k.
 
-A **slip at k** means b(k) differs from b(k+28). This is [Condrey’s phase slip, §4](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md). Its first endpoint is T+4k. The lag is 112 physical ticks. The comparison says nothing by itself about the consecutive ticks in between.
+A **slip at k** means b(k) differs from b(k+28). Its first endpoint is T+4k. The lag is 112 physical ticks. The comparison says nothing by itself about the consecutive ticks in between.
 
 ### Entry time and the first black sample are different
 
@@ -115,7 +115,7 @@ The full flanks give 128 whites on **each** side of the pair. Even 84 whites on 
 
 **Exactly four slips therefore require a single `1001` between white stretches.** If the first slip is i, the two black readings are at i+28 and i+31 and the slips are precisely i, i+3, i+28 and i+31. **One genuine east attains this cost with both full flanks.** Give it the initial integer 972642040210275136858283123289591812653362, low bit at site +1 and white beyond, driven by `0111` starting white. The first 128 samples are white, then comes `1001`, then white forever. The only slips start at 100, 103, 128 and 131.
 
-At sample 138 the low 27 bits equal 107551026. Under every four-bit extension at every block, those 27 sites range over a closed set of 27 prefixes, all white at site +1. Apart from the entry prefix itself, they are the 26 members of [Condrey’s closed set C₂](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md), and the certificate is Condrey’s. The 20-bit projections are 596274 and 694578, each with a path to 825650. From 825650 a path reaches the initial 20-bit prefix 721202. The trajectory supplies the rest of the paths in both directions, proving residence in A at every sample. The first 579 sites suffice to force the prefix at sample 138, since 579 = 27 + 4·138. Lean checks every finite continuation agreeing there in `four_attained`. The standalone `four.py` replays this and a second witness. The boundary here is supplied externally. Permanent white after the excursion would violate the next deadline for a single seed sustaining `0111`.
+At sample 138 the low 27 bits equal 107551026. Under every four-bit extension at every block, those 27 sites range over a closed set of 27 prefixes, all white at site +1. Apart from the entry prefix, they are Condrey’s closed set C₂. The 20-bit projections are 596274 and 694578, each with a path to 825650. From 825650 a path reaches the initial 20-bit prefix 721202. The trajectory supplies the rest of the paths in both directions, proving residence in A at every sample. The first 579 sites suffice to force the prefix at sample 138, since 579 = 27 + 4·138. Lean checks every finite continuation agreeing there in `four_attained`. The standalone `four.py` replays this and a second witness. The boundary here is supplied externally. Permanent white after the excursion would violate the next deadline for a single seed sustaining `0111`.
 
 ### Four slips in one deadline window
 

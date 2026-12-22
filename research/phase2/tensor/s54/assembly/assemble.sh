@@ -5,10 +5,10 @@
 #   KIT_CLONE  a kit clone holding commits 5fb5915 and 89a5cce, its lean/ built (verify.sh clones it twice)
 #   KIT_MAIN   kit main with the S54 kit commit on top (kit/kit_form.py), its catalogue built
 #   OUT_ROOT   a new directory; the packet goes to OUT_ROOT/NAME
-#   NAME       the packet's name, S54-packet-b by default
+#   NAME       the packet's name, S54-packet-c by default
 # Then build the notebook (tools/portal/build_notebook.wl) and seal (research/phase2/revisions/claudeM5_seal.py).
 set -e
-KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S54-packet-b}
+KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S54-packet-c}
 HERE=${0:A:h}; S54=${HERE:h}; TEN=${S54:h}; R=${TEN:h:h:h}
 P=$O/$NAME; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build/sources $P/build/proofs
 # The two proof forms in fresh clones (gptM5's verify.sh: pin and main, controls, scans, closure, scope and types),

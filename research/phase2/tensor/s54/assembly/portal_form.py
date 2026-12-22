@@ -28,11 +28,8 @@ import Ruliology.CellularAutomata.Rule30FourFronts
 the driven step, moving-edge deadline and single-seed clock missing from the pin.
 New arguments begin in Rule30Submission.Rule30Quiet.
 
-The question is the first in the Rule 30 research map of Russell Foltz-Smith
-(un1crom.github.io/rule30). The comparison at distance 28, the five-hit word, the
-component around 825650 and closed white sets of prefixes come from David L. Condrey,
-dcondrey/rule30 at commit 3bf7ccfb, experiments/rule30/bare-wall-return and
-experiments/rule30/safe-invariant. -/
+After Russell Foltz-Smith's Rule 30 research map (un1crom.github.io/rule30) and
+David L. Condrey's study of the 0111 wall (dcondrey/rule30). -/
 open Ruliology.CellularAutomata''')
 include('GateTrapBranching', 'Tigran Nersissian with ChatGPT and Claude', 17, 38)
 include('EdgeLocation', 'Trevor Cappallo and OpenAI Codex', 24, 237)

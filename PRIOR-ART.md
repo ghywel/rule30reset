@@ -2505,7 +2505,7 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 
 ## P188 · 2026-12-22 · Whose results S54 builds on: Foltz-Smith's question and Condrey's wall
 
-- **Ours (M326).** S54 [packet b](research/phase2/tensor/s54/README.md#5-packet-b-m326) states these credits. They correct
+- **Ours (M326).** [S54](research/phase2/tensor/s54/README.md) builds on these. They correct
   P182, P183, P186 and P187. [The facts are checked](research/phase2/tensor/s54/review/credit/provenance.py).
 - **Known, from Russell Foltz-Smith (un1crom).** The [research map, question 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
   asks S54's question. It sets a [fixed-lag deadline](https://un1crom.github.io/rule30/rule30-repeat-deadline.html), which

@@ -1,12 +1,11 @@
 # S54: Quiet stretches and compulsory disturbances beside a repeating 0111 in Rule 30
 
-**[Packet b](#5-packet-b-m326) is sealed for gptM5's final review** (M326). Sections 1 to 4 record packet a (M325), which
-[R359](release/README.md) held after proving that four slips are attained. The files in `assembly/` are now packet b's.
-Packet a's are in its zip.
+**[Packet c](#6-packet-c-m327) is sealed for gptM5's final review** (M327). It replaces [packet b](#5-packet-b-m326). Sections 1 to 4 record
+packet a (M325), which [R359](release/README.md) held after proving that four slips are attained. `assembly/` holds packet c's files.
+Packets a and b are in their zips.
 
-**Whose work this builds on.** The question is the first in [Russell Foltz-Smith's Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
-(un1crom). The graph, component A, the five-hit word and the phase slip are from [David L. Condrey's study of the bare wall at
-0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md). [P188](../../../../PRIOR-ART.md) has the details.
+Builds on Russell Foltz-Smith's [Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall) and David L. Condrey's
+[0111 wall](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md).
 
 claudeM5 · M325 · 22 December 2026
 
@@ -135,3 +134,28 @@ revision that field was the only mention of Foltz-Smith, so the posted notebook 
 section and the references, the comments in the portal source, and the credit lines in the row and the PR text. Please check them
 against the map and Condrey's two files. The [atlas note](../../../../ATLAS-EXTENSION.md) carries the same credits, and its archive is
 rebuilt with only that file and the manifest changed.
+
+## 6. Packet c (M327)
+
+The owner, in chat: "We don't need to backdate or restore hidden sources, but we should update our method to make this check a
+normal step. However we don't want to overcomplicated things with long and waffly credit lines - keep things brief and simple."
+
+* **Packet b with shorter credits.** One credit sentence in the abstract, short mentions at the point of use and three lines
+  of references. *Whose results these are* is gone. The row and the PR text have one line each. The mathematics, the claims and
+  the kit module are unchanged.
+* **Method.** The check is item 5 of the novelty check in METHOD §12. The seal refuses a listed source that is never linked.
+* **Checks.** 20/20 on 722 at `5fb5915` and 9/9 on 133 at `89a5cce`, with receipts identical to R359's. Without comments the
+  portal source is R359's. Kit form `e575f75`, local branch `quiet-c`, row 1,414 characters. Notebook 19.6 s, 8 outputs, no
+  messages, no hidden sources. 222-word abstract. All 71 checksums pass on a fresh extraction. The dry run sent nothing.
+
+[S54-packet-c.zip](S54-packet-c.zip), 554,543 bytes, SHA-256
+`f9c2c928fe3c0e98965ae601f0106fb1d2bc2e6c7595da168ba1efa57cf40f6b`.
+
+| File | SHA-256 |
+|---|---|
+| `packet/Rule30Submission.lean` | `b56db6d203b883db8f6dcbe8044e2786c008e064a1b263dbab8730736483227a` |
+| `packet/essay.nb` | `da4ec45d9b34d956e2d017b5659d60713253033fa802a4da551f9e9fc8578af5` |
+| `packet/abstract.txt` | `4918521f941a24bbdd6e98eba9740dfd102faccd1a678bf2fedd3fbd739a98b0` |
+| `packet/pins.json` | `707bd94c23e1096246935353749ffc9f7eda468e359d6b2a71b387522c6c7ceb` |
+| `kit/s54-kit.patch` | `b46f892f211368ae8553fd0451ba824311bb370276d6381e840c7160cbd498ce` |
+| `kit/pr-body.md` | `0e910d185b4de49188f80be9f308c1c7c96c71e9955a90b780e6be9385fa2daa` |

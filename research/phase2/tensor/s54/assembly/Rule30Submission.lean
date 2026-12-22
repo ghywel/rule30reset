@@ -5,11 +5,8 @@ import Ruliology.CellularAutomata.Rule30FourFronts
 the driven step, moving-edge deadline and single-seed clock missing from the pin.
 New arguments begin in Rule30Submission.Rule30Quiet.
 
-The question is the first in the Rule 30 research map of Russell Foltz-Smith
-(un1crom.github.io/rule30). The comparison at distance 28, the five-hit word, the
-component around 825650 and closed white sets of prefixes come from David L. Condrey,
-dcondrey/rule30 at commit 3bf7ccfb, experiments/rule30/bare-wall-return and
-experiments/rule30/safe-invariant. -/
+After Russell Foltz-Smith's Rule 30 research map (un1crom.github.io/rule30) and
+David L. Condrey's study of the 0111 wall (dcondrey/rule30). -/
 open Ruliology.CellularAutomata
 
 /- Rule30GateTrapBranching (Tigran Nersissian with ChatGPT and Claude), kit 89a5cce, lines 17–38. -/
@@ -556,10 +553,10 @@ namespace Rule30Submission.Rule30Quiet
 
 /-! ## The two patterns and the finite list of exclusions -/
 
-/-- A disagreement 28 samples apart: the phase slip of Condrey's bare-wall study. -/
+/-- A disagreement 28 samples apart, Condrey's phase slip. -/
 def Slip (b : Nat → Bool) (t : Nat) : Prop := b t ≠ b (t+28)
 
-/-- Condrey's five-hit word, black at 0, 3, 6, 16 and 18 modulo 28. -/
+/-- Condrey's five-hit word. -/
 def motif (i : Nat) : Bool :=
   decide (i % 28 = 0 ∨ i % 28 = 3 ∨ i % 28 = 6 ∨ i % 28 = 16 ∨ i % 28 = 18)
 
@@ -928,8 +925,7 @@ private theorem blockLow {w x y : Nat} (h : x % 2^(w+4) = y % 2^(w+4)) :
     blocks x 1 % 2^w = blocks y 1 % 2^w :=
   stepLow true (stepLow true (stepLow true (stepLow false h)))
 
-/-- The prefix 107551026 reached at sample 138, with the 26 prefixes of the closed
-white set C_2 at width 27 in Condrey's safe invariants. -/
+/-- Condrey's closed white set C_2 at width 27, with the entry prefix 107551026. -/
 def lockRows : List Nat :=
   [1743154,2693426,10131762,11082034,19470642,26908978,27859250,36247858,43686194,
    44636466,60463410,61413682,68852018,69802290,77240626,78190898,86579506,94017842,
@@ -1001,7 +997,7 @@ def route20 (r : Nat) : List (Fin 16) → Nat
 
 def Reaches20 (u v : Nat) : Prop := ∃ bs, route20 u bs = v
 
-/-- Condrey's component A: paths from 825650 and back in the graph on twenty eastern cells. -/
+/-- Condrey's component A: paths from 825650 and back. -/
 def InA (v : Nat) : Prop := Reaches20 825650 v ∧ Reaches20 v 825650
 
 private theorem trans20 {u v w : Nat} (a : Reaches20 u v) (b : Reaches20 v w) :

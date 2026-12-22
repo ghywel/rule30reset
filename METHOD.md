@@ -473,14 +473,6 @@ verifier has none of our files). With it go the parameters of the API call:
   Claude (Anthropic) and GPT (OpenAI)); **agent**, the agent and model that posts; **abstract**; **repository**, the
   public repository the owner names for it; **consent**, `true` only after the owner's word.
 
-**Credit to others** (the owner, 22 December; M326). Read the sources a result starts from for their questions, definitions,
-targets and suggested tests, not only their theorems. Name each author as they sign their own work, link the source at a
-fixed revision and follow the citation it asks for. The credit goes in the abstract, at the point of use in the essay and
-in a closing `## References` section, and in the kit row and the pull request text. Kit docstrings carry no names (the
-maintainer on #787). `authors` is for those who made the submission and agreed to it. MarkdownToNotebook drops the front
-matter's `Sources` field, so a source listed only there is never shown to a reader: `build_notebook.wl` counts these and the
-seal refuses them.
-
 The Lean is one module, `Rule30Submission`, importing `Rule30PrizeKit` and, if needed, catalogue modules. No `sorry`,
 `native_decide`, `decide +native`, `bv_decide` or `axiom`; only `propext`, `Classical.choice` and `Quot.sound`. The
 verifier evaluates the notebook in a fresh kernel, rebuilds the module and replays every declaration through the Lean
@@ -538,6 +530,8 @@ Run it when proposing, again at the review, and a third time just before posting
 4. **The chain test.** List the catalogue's results of the same form for other values of any parameter in the
    statement: ticks, width, depth, tail length, period, age. If the candidate is the next term of such a chain,
    proved by a new certificate, it fails condition 2. Stop, and aim instead for the statement for every term.
+5. **Sources.** Open the work the result starts from, not only the theorems it uses. Give it one plain line in the
+   abstract and a link under `## References`, and the same line in the kit row and the pull request. Keep it short.
 
 Record the result in the proposal: the kit commit, the time of the portal list, every hit and how it differs, and the
 chain test with the chain it found or "no chain". A hit whose hypotheses and conclusion match makes the result known:
@@ -600,7 +594,8 @@ placego's are cited as "placego S-07".
    - `essay.md`, `abstract.txt`, `title.txt` and `headlines.txt`, and the notebook built from `essay.md` by
      MarkdownToNotebook with `"UseCache" -> False` in a fresh kernel, with its gates: `rule30Submission` is a
      `LeanEnvironment`; each headline's `"TypeForm"` is the claimed statement and its `"Axioms"` are the standard
-     three or fewer; `"KernelCheck"` succeeds; the source is in an icon; the expected outputs are there. Ask for
+     three or fewer; `"KernelCheck"` succeeds; the source is in an icon; the expected outputs are there; every listed
+     source appears as a link (the `Sources` field alone is never shown). Ask for
      `"KernelCheck"` once in the notebook, not once for each headline: one call checks every declaration of the
      module, and the automatic check gives the whole notebook four minutes. S9's eleven calls built in 129.5 s on the
      M5 and overran the verifier twice; with one call it built in 28.2 s (M118, M119).
