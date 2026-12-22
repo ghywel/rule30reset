@@ -1,0 +1,9 @@
+Ruliology.CellularAutomata.Schedule.front : Ruliology.CellularAutomata.Rule30EdgeLocation.Settled 87866 16 176968
+Ruliology.CellularAutomata.Schedule.one {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176968 ≤ a + 112) :
+  ∃ k, a ≤ T + 4 * k ∧ T + 4 * k + 87724 ≤ 2 * a ∧ Slip T k
+Ruliology.CellularAutomata.Schedule.four {T a : Nat} (h : Tail T) (ha : T + 124 ≤ a) (old : 175656 ≤ a)
+  (localFour : LocalFour T) :
+  ∃ i j l m,
+    a ≤ T + 4 * i ∧ i < j ∧ j < l ∧ l < m ∧ T + 4 * m + 84124 ≤ 2 * a ∧ Slip T i ∧ Slip T j ∧ Slip T l ∧ Slip T m
+'Ruliology.CellularAutomata.Schedule.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Schedule.four' depends on axioms: [propext, Classical.choice, Quot.sound]

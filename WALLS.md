@@ -249,6 +249,15 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Can one east meet the 0111 schedule?](research/phase2/tensor/schedule/README.md)** (R354–355).
+An eventual singleton 0111 must stay in Condrey's component A by sample 31.
+One hundred quiet lag-28 comparisons allow only white or the five-hit rhythm.
+The western clock and the eastern calculation force at least four slips in
+every stated deadline window. The unresolved step is to control how often
+one finite east can leave these rhythms. Under alternation, [two returns to
+the 18-site pivot](research/phase2/tensor/schedule/branch_returns.md) already fail on any genuine east.
+The projected words alone still allow mixed orders through three blocks.
+
 **[How many easts work?](research/phase2/tensor/onset/constant/README.md)** (R351–352).
 Holding any initial western half fixed, all, one or no easts give an eventually
 constant column. [S53 proposed](research/phase2/tensor/s53/proposal/README.md) (R353). Revealing the first

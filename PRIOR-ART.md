@@ -2376,3 +2376,25 @@ of priority or release approval.
   difference, periodic background, hide, jump at most and leftmost black. "First difference" missed the checkerboard case.
   Reading the kit's lemmas on agreement to the left found it.
 - **Credit.** The general period is new here as far as found. The method and the sharp case are Cappallo's and Lowry's.
+
+## P182 · 2026-12-22 · One exterior across repeated observations
+
+R354–355. [Research map](https://un1crom.github.io/rule30/rule30-research-map.html),
+routes 1, 3 and 8. Checked the linked [bare wall](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md)
+and [safe invariant](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md)
+at Condrey's comparison revision 3bf7ccfb, kit 89a5cce, portal snapshot,
+both prior-art files and the ledgers. Terms included 0111, 112 ticks,
+28 blocks, bare wall, fixed lag, 14179, pivot and alternating returns.
+
+* Condrey gives the 20- and 32-cell components, 19 black observations outside
+  A, the dominant five-hit rhythm, the lag-28 goal and seed 12002928. The map
+  combines this with the singleton deadlines. Our [test](research/phase2/tensor/schedule/README.md)
+  bounds time before entry and enumerates the admissible late entrances.
+  [Quiet intervals](research/phase2/tensor/schedule/quiet.md) exhaust the 28-periodic possibilities
+  on 128 samples in A and give costs for departures. The settling clock and
+  paired reconstruction are Kit SeedLeftSide, Herbert et al. FourFronts and
+  Cappallo EdgeLocation. The single-witness bound is their application.
+* Nersissian's Rule30GateTrapBranching uses independent control at site 19.
+  Our [access and return checks](research/phase2/tensor/schedule/branch_returns.md) retain a common east.
+  The 98-tick Rule30PeriodTwoSwapBlocks question was already addressed in R243.
+  Both concern prescribed alternation, distinct from 0111. No priority claim.

@@ -1,0 +1,13 @@
+Kit gap word 555553 10000100001000010000100001001
+Kit gap word 555355 10000100001000010010000100001
+Width 19, first possible pivot on an even date 52
+Width 20, first possible pivot on an even date 58
+Genuine first pivot at tick 58 replayed from entry window 49415.
+Width 28, initial match 18, counts at 56-tick intervals [1024, 150, 146, 146]
+Width 29, initial match 18, counts at 56-tick intervals [2048, 147, 0]
+Width 29, initial match 15, counts at 56-tick intervals [16384, 147, 0]
+Both single projected loops with the pivot at each end replayed.
+Widths (14, 18, 18) replayed, full 18-bit windows [235111, 22119, 22119]
+Widths (18, 17, 18) replayed, full 18-bit windows [22119, 153191, 22119]
+Widths (18, 18, 17) replayed, full 18-bit windows [22119, 22119, 153191]
+All eight three-word projections replayed with no pivot requirement.
