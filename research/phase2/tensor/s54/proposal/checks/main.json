@@ -1,0 +1,566 @@
+{
+ "claim": "partial",
+ "declared": [
+  {
+   "kind": "inductive",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket",
+   "standardAxioms": true
+  },
+  {
+   "kind": "inductive",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Good",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Pair",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.QuietTest",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Sieve",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Slip",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tail",
+   "standardAxioms": true
+  },
+  {
+   "kind": "inductive",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.blocks",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.bracket",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.bracket_four",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.bridge",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.classify",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.cost",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.dist",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.dist_shift",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.dist_zero",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.distance",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.distances",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.equality",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.four",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.front",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.groupCost",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.identify",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.local_four",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.motif",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off14",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off_deadline",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off_forces_slip",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.on_calendar",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.one",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.period",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.phase",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.physical_splice",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.rejected",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.repeat28",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.roundTrip",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.sample",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.samples",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.slide",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.slips",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.smallReturn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.spliceSeed",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.tally",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.walk",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.white",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.window",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.after",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.before",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.casesOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.first",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.last",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.lp",
+   "standardAxioms": true
+  },
+  {
+   "kind": "constructor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.mk",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.order",
+   "standardAxioms": true
+  },
+  {
+   "kind": "recursor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.rec",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.recOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.rq",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Bracket.start",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.casesOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.doubles",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.isolated",
+   "standardAxioms": true
+  },
+  {
+   "kind": "constructor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.mk",
+   "standardAxioms": true
+  },
+  {
+   "kind": "recursor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.rec",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.recOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Ends.short",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.casesOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.departure",
+   "standardAxioms": true
+  },
+  {
+   "kind": "constructor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.mk",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.quiet",
+   "standardAxioms": true
+  },
+  {
+   "kind": "recursor",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.rec",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.Tests.recOn",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.motif.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.phase.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.tally.eq_1",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.tally.eq_2",
+   "standardAxioms": true
+  },
+  {
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.tally.eq_def",
+   "standardAxioms": true
+  },
+  {
+   "kind": "def",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.tally.match_1",
+   "standardAxioms": true
+  }
+ ],
+ "headlines": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.classify",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.distances",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.identify",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off14",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.physical_splice",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off_forces_slip",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.groupCost",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.equality",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.local_four",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.one",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.off_deadline",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "found": true,
+   "kind": "theorem",
+   "name": "Ruliology.CellularAutomata.Rule30Quiet.four",
+   "ok": true,
+   "problems": [],
+   "typeMatches": true
+  }
+ ],
+ "importsStatements": true,
+ "module": "Ruliology.CellularAutomata.Rule30Quiet",
+ "newAxioms": [],
+ "official": [],
+ "reasons": [],
+ "replay": {
+  "constants": 362,
+  "ok": true
+ },
+ "verdict": "pass",
+ "verifiedTargets": []
+}

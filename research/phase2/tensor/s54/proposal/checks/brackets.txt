@@ -1,0 +1,11 @@
+22 whites, 101, 76 whites excluded
+spacing 2, 171 samples, all 28-factors admitted
+budget 800, widest 34, unresolved
+budget 2600, widest 51, excluded
+spacing 2, 259 samples, all 28-factors admitted
+budget 800, widest 34, unresolved
+budget 2600, widest 51, excluded
+spacing 3, 260 samples, all 28-factors admitted
+budget 800, widest 24, unresolved
+budget 2600, widest 26, unresolved
+budget 8000, widest 32, unresolved

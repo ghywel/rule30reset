@@ -2398,3 +2398,27 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   Our [access and return checks](research/phase2/tensor/schedule/branch_returns.md) retain a common east.
   The 98-tick Rule30PeriodTwoSwapBlocks question was already addressed in R243.
   Both concern prescribed alternation, distinct from 0111. No priority claim.
+
+## P183 · 2026-12-22 · Quiet stretches, departures and failed windows
+
+- **Ours.** R356, [S54 proposal](research/phase2/tensor/s54/proposal/README.md), extends P182 and R355.
+  The 29 calendars have a sharp fourteen-sample identification length. One slip forces fourteen consecutive
+  failed window starts, attained locally by a finite driven east. The single-seed deadline for these starts
+  is proved in Lean from the 0111 hypothesis. The classification, group costs and four-slip deadline use
+  explicit finite inputs. Four slips require one 1001. A 101 with 84 whites each side is excluded by both
+  implementations even though every 28-sample factor occurs in the graph.
+- **Known.** [Condrey, §§3–4](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md)
+  supplies the components, motif, experiment and eventual question. The [research map, 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
+  gives permanent entry and one disagreement per deadline. Kit `Rule30EdgeLocation.white_witness`,
+  `Rule30FourFronts` and `Rule30SeedLeftSide.seed_eq_A0_from_F` give the clock used here.
+  `Rule30GateTrapBranching.rightStep` supplies the update. `Rule30QuantitativeMaskedJen.defect_window`
+  is the earlier lag bound. Period-four absorption, rotation and ether trap assertions concern different events.
+- **Found by.** P182, kit 89a5cce, KIT, KIT-INDEX, PORTAL, both prior-art files, the ledgers, 704 portal
+  records at 11:38 UTC, the changes and discussions for #786, #785, #784, #632, #504 and #502 at 11:51 UTC.
+  Searched the proposed names, motif, quiet intervals, phase slips, bare wall, lag 28, 112 ticks and 14179.
+  Searching white witnesses alone also finds earlier diagonal and gate bounds. None gives a count or
+  classification of changes between two quiet patterns.
+- **Credit.** The proposed extension is about complete stretches, arbitrary groups and the sharp obstruction
+  at a slip. No chain found. The time constants alone are applications of earlier theorems. Question 3 of
+  the [atlas note](ATLAS-EXTENSION.md) credits Nersissian’s separate families and replays the earlier R243
+  swap result. It is outside S54.

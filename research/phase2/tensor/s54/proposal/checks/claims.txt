@@ -1,0 +1,115 @@
+@Ruliology.CellularAutomata.Rule30Quiet.classify : ∀ {b : Nat → Bool} {lo a : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.QuietTest b lo →
+    lo ≤ a →
+      (∀ (t : Nat), a ≤ t → t < a + 100 → ¬Ruliology.CellularAutomata.Rule30Quiet.Slip b t) →
+        ∃ p, p ≤ 28 ∧ ∀ (t : Nat), a ≤ t → t < a + 128 → b t = Ruliology.CellularAutomata.Rule30Quiet.phase p t
+@Ruliology.CellularAutomata.Rule30Quiet.distances : ∀ {p q : Nat},
+  p ≤ 28 →
+    q ≤ 28 →
+      ∀ (a : Nat),
+        (p = q → Ruliology.CellularAutomata.Rule30Quiet.dist p q a = 0) ∧
+          (p ≠ q → p = 28 ∨ q = 28 → Ruliology.CellularAutomata.Rule30Quiet.dist p q a = 5) ∧
+            (p ≠ q →
+              p < 28 →
+                q < 28 →
+                  6 ≤ Ruliology.CellularAutomata.Rule30Quiet.dist p q a ∧
+                    Ruliology.CellularAutomata.Rule30Quiet.dist p q a % 2 = 0)
+@Ruliology.CellularAutomata.Rule30Quiet.identify : ∀ {p q : Nat},
+  p ≤ 28 →
+    q ≤ 28 →
+      ∀ (a : Nat),
+        (∀ (i : Nat),
+            i < 14 →
+              Ruliology.CellularAutomata.Rule30Quiet.phase p (a + i) =
+                Ruliology.CellularAutomata.Rule30Quiet.phase q (a + i)) →
+          p = q
+@Ruliology.CellularAutomata.Rule30Quiet.off14 : ∀ {b : Nat → Bool} {k : Nat},
+  13 ≤ k →
+    Ruliology.CellularAutomata.Rule30Quiet.Slip b k →
+      ∃ s, k ≤ s + 13 ∧ s ≤ k + 1 ∧ ∀ (i : Nat), s ≤ i → i < s + 14 → ¬Ruliology.CellularAutomata.Rule30Quiet.Good b i
+Ruliology.CellularAutomata.Rule30Quiet.physical_splice : Ruliology.CellularAutomata.Rule30Quiet.Slip
+    (Ruliology.CellularAutomata.Rule30Quiet.sample Ruliology.CellularAutomata.Rule30Quiet.spliceSeed) 14 ∧
+  Ruliology.CellularAutomata.Rule30Quiet.Good
+      (Ruliology.CellularAutomata.Rule30Quiet.sample Ruliology.CellularAutomata.Rule30Quiet.spliceSeed) 0 ∧
+    Ruliology.CellularAutomata.Rule30Quiet.Good
+        (Ruliology.CellularAutomata.Rule30Quiet.sample Ruliology.CellularAutomata.Rule30Quiet.spliceSeed) 15 ∧
+      ∀ (i : Nat),
+        1 ≤ i →
+          i ≤ 14 →
+            ¬Ruliology.CellularAutomata.Rule30Quiet.Good
+                (Ruliology.CellularAutomata.Rule30Quiet.sample Ruliology.CellularAutomata.Rule30Quiet.spliceSeed) i
+@Ruliology.CellularAutomata.Rule30Quiet.off_forces_slip : ∀ {b : Nat → Bool} {lo s : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.QuietTest b lo →
+    lo ≤ s →
+      ¬Ruliology.CellularAutomata.Rule30Quiet.Good b s →
+        ∃ t, s ≤ t ∧ t < s + 100 ∧ Ruliology.CellularAutomata.Rule30Quiet.Slip b t
+@Ruliology.CellularAutomata.Rule30Quiet.groupCost : ∀ {b : Nat → Bool} {lo i j p q : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tests b lo →
+    Ruliology.CellularAutomata.Rule30Quiet.Bracket b lo i j p q →
+      4 ≤ Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) ∧
+        (p = 28 ∧ q = 28 → Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) % 2 = 0) ∧
+          (p = 28 ∧ q < 28 ∨ q = 28 ∧ p < 28 →
+              5 ≤ Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) ∧
+                Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) % 2 = 1) ∧
+            (p < 28 →
+              q < 28 →
+                6 ≤ Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) ∧
+                  Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) % 2 = 0)
+@Ruliology.CellularAutomata.Rule30Quiet.equality : ∀ {b : Nat → Bool} {lo i j p q : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tests b lo →
+    Ruliology.CellularAutomata.Rule30Quiet.Ends b lo →
+      Ruliology.CellularAutomata.Rule30Quiet.Bracket b lo i j p q →
+        Ruliology.CellularAutomata.Rule30Quiet.slips b i (j + 1 - i) = 4 →
+          p = 28 ∧
+            q = 28 ∧ j = i + 31 ∧ ∀ (t : Nat), i ≤ t + 100 → t ≤ j + 128 → (b t = Bool.true ↔ t = i + 28 ∨ t = i + 31)
+@Ruliology.CellularAutomata.Rule30Quiet.local_four : ∀ {b : Nat → Bool} {lo k : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tests b lo →
+    lo + 300 ≤ k →
+      Ruliology.CellularAutomata.Rule30Quiet.Slip b k →
+        ∃ i j l m,
+          k ≤ i + 300 ∧
+            i < j ∧
+              j < l ∧
+                l < m ∧
+                  m ≤ k + 300 ∧
+                    Ruliology.CellularAutomata.Rule30Quiet.Slip b i ∧
+                      Ruliology.CellularAutomata.Rule30Quiet.Slip b j ∧
+                        Ruliology.CellularAutomata.Rule30Quiet.Slip b l ∧
+                          Ruliology.CellularAutomata.Rule30Quiet.Slip b m
+@Ruliology.CellularAutomata.Rule30Quiet.one : ∀ {T a : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tail T →
+    T ≤ a →
+      176968 ≤ a + 112 →
+        ∃ k,
+          a ≤ T + 4 * k ∧
+            T + 4 * k + 87724 ≤ 2 * a ∧
+              Ruliology.CellularAutomata.Rule30Quiet.Slip (Ruliology.CellularAutomata.Rule30Quiet.samples T) k
+@Ruliology.CellularAutomata.Rule30Quiet.off_deadline : ∀ {T a : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tail T →
+    T ≤ a →
+      176804 ≤ a →
+        ∃ s,
+          a ≤ T + 4 * s ∧
+            T + 4 * (s + 13) + 87564 ≤ 2 * a ∧
+              ∀ (i : Nat),
+                s ≤ i →
+                  i < s + 14 →
+                    ¬Ruliology.CellularAutomata.Rule30Quiet.Good (Ruliology.CellularAutomata.Rule30Quiet.samples T) i
+@Ruliology.CellularAutomata.Rule30Quiet.four : ∀ {T a : Nat},
+  Ruliology.CellularAutomata.Rule30Quiet.Tail T →
+    T + 124 ≤ a →
+      175656 ≤ a →
+        Ruliology.CellularAutomata.Rule30Quiet.Tests (Ruliology.CellularAutomata.Rule30Quiet.samples T) 31 →
+          ∃ i j l m,
+            a ≤ T + 4 * i ∧
+              i < j ∧
+                j < l ∧
+                  l < m ∧
+                    T + 4 * m + 84124 ≤ 2 * a ∧
+                      Ruliology.CellularAutomata.Rule30Quiet.Slip (Ruliology.CellularAutomata.Rule30Quiet.samples T) i ∧
+                        Ruliology.CellularAutomata.Rule30Quiet.Slip (Ruliology.CellularAutomata.Rule30Quiet.samples T)
+                            j ∧
+                          Ruliology.CellularAutomata.Rule30Quiet.Slip (Ruliology.CellularAutomata.Rule30Quiet.samples T)
+                              l ∧
+                            Ruliology.CellularAutomata.Rule30Quiet.Slip
+                              (Ruliology.CellularAutomata.Rule30Quiet.samples T) m

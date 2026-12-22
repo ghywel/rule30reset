@@ -1,0 +1,3 @@
+The 20 designated phases in Lean match the C++ run in chronological bit order.
+Truth table matches the 134-sample run, the 43-sample example and all 16 window decisions.
+Wolfram agrees on the patterns, both sample sequences, every decision and the displayed masks.

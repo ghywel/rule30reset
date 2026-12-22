@@ -257,6 +257,10 @@ every stated deadline window. The unresolved step is to control how often
 one finite east can leave these rhythms. Under alternation, [two returns to
 the 18-site pivot](research/phase2/tensor/schedule/branch_returns.md) already fail on any genuine east.
 The projected words alone still allow mixed orders through three blocks.
+[Atlas questions 1 and 3](ATLAS-EXTENSION.md) and [S54 proposed](research/phase2/tensor/s54/proposal/README.md) (R356).
+One slip forces fourteen consecutive failed window starts. Four slips between quiet stretches require
+one 1001. The 101 alternative fails even with 84 whites on either side. Whether 1001 can occur
+between two stretches of 128 whites while staying in A is open.
 
 **[How many easts work?](research/phase2/tensor/onset/constant/README.md)** (R351–352).
 Holding any initial western half fixed, all, one or no easts give an eventually

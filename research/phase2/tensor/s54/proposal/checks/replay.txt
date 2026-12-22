@@ -1,0 +1,11 @@
+pin 12 headlines 602 constants, missing name rejected
+Rule30Submission at maxRecDepth 0: 602 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 602 constants, 0 rejected
+Rule30Submission: 602 own constants reach 2822 imported constants
+  Init: 2250
+  Ruliology: 572
+outside Init, Std, Lean and Ruliology: 0
+main 12 headlines 362 constants, missing name rejected
+23 of 362 local constants outside, including generated names
+Same headline names in the two namespaces.
+All headline types agree after namespace and whitespace alignment.
