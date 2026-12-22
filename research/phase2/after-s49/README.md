@@ -107,6 +107,11 @@ return conclusion. Leave the finite tests of particular words out.
 
 ## 3. Exactly which starting rows can settle to one colour?
 
+**R352 update.** [The new review](../tensor/onset/constant/README.md)
+replaces the recommendation below. Use the kit's existing arbitrary-onset
+synchronisation. Lead with the all/one/none theorem and the exact appearance
+of a leftmost black cell. See P180.
+
 **COMPUTED.** [R302, allRows](../tensor/onset/ConstantExtended.lean#L238) allows any
 bi-infinite initial row. Column zero eventually stays at colour b exactly if the far
 western tail at time zero is eventually the checkerboard x(−r) = b XOR (r mod 2),

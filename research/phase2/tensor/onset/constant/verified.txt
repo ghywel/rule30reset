@@ -1,0 +1,25 @@
+2026-12-22 Lean 4.35.0, warnings as errors, leanchecker and kit Check.lean --claim partial
+Kit 89a5cce47c98980d9b0cf29176bb81c6856790dd. Same results with 70 dependencies built from source.
+Rule30Settling.lean 5 headlines 76 constants, no new axioms
+Rule30MortalWest.lean 5 headlines 35 constants, no new axioms
+Rule30ConstantSpectrum.lean 5 headlines 47 constants, no new axioms
+Invasion.lean 2 headlines 42 constants, no new axioms
+Sharp.lean 6 headlines 154 constants, no new axioms
+WhiteBound.lean 2 headlines 106 constants, no new axioms
+Wave.lean 8 headlines 107 constants, no new axioms
+Defect.lean 3 headlines 68 constants, no new axioms
+WaveBasin.lean 5 headlines 24 constants, no new axioms
+Combined.lean 2 headlines 11 constants, no new axioms
+Rule30EasternCompletions.lean 6 headlines 111 constants, no new axioms
+1988c202a2eaf0e553966b8624886cb3017e1c1c7b246960dad41439030d9938  Rule30EasternCompletions.lean
+
+Portal compatibility preview. Local check at 5fb591588cfa869bfdc47946799b5ddd70a903d1
+Rule30Submission.lean 6 headlines 431 constants, no new axioms
+cd6779cb7bc0dbee5374ed7df2a63691a534e44a879ca379fb1f1535669847f4  Rule30Submission.lean
+Rule30Submission at maxRecDepth 0: 431 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 431 constants, 0 rejected
+Rule30Submission: 431 own constants reach 2435 imported constants
+  Init: 2325
+  Ruliology: 110
+outside Init, Std, Lean and Ruliology: 0
+Negative control detected a missing headline.

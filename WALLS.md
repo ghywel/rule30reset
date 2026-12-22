@@ -249,6 +249,13 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[How many easts work?](research/phase2/tensor/onset/constant/README.md)** (R351–352).
+Holding any initial western half fixed, all, one or no easts give an eventually
+constant column. If even one triple of neighbours avoids empty events forever
+from some date, the entire next row is the travelling 11100 wave. Only one east
+can do that. Every spatially aperiodic start therefore has arbitrarily late
+empty events in every triple. This still leaves the choice of column open.
+
 **[The first centre interruption](research/phase2/population/events/choice/README.md)** (M320, R349–350).
 Among first three-site breaks including C, exactly the ending 001 → 111 → 000 is inevitable
 against every east. The other long endings can be postponed by an earlier empty at +1,

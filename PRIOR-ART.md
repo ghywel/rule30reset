@@ -2305,3 +2305,53 @@ GE2, arbitrary east, almost every west, compactness, density and swap.
   GE2FamilyWords. [R243](research/wheel/swap-choices.md) already rules out a common east
   for these schedules. The additional thresholds measure the window length required with
   unrelated easts. No priority claim.
+
+## P180 · 2026-12-22 · Constant columns and uninterrupted triples
+
+R351–352 · [Classification and comparison](research/phase2/tensor/onset/constant/README.md).
+Kit `89a5cce`, 704 portal entries at 09:51 UTC. Searched the two prior-art files,
+KIT, index, ledger, portal abstracts and headlines for constant traces, eventual
+constancy, checkerboards, white rows, invasion, extinction, periodic ancestors,
+11100, half-lines, and the six headline names. Compared the diffs and discussions
+of #786, #785, #784, #632, #504 and #502. They concern automaticity, Walsh
+scores, quadratic relations, diagonal carries and two white-window problems.
+
+* [Condrey](https://arxiv.org/abs/2609.09431) solves the constant-from-launch
+  fibres with a prescribed right half, sharp finite-prefix bounds and finite
+  exclusion. `Rule30SharpConstantRuns` already treats the finite initial runs.
+  `FiniteConfigs` supplies Jen for every leftmost-black start. The unrestricted
+  arbitrary-onset criterion is our R302, reviewed M306. R335 did not adequately
+  credit Molina's `Rule30AlternatingPreimageSync.black_tail_sync` and
+  `white_tail_sync` for arbitrary onset. They now supply both inverse bounds.
+  Invasion is Quint's `Rule30MultiStrainHealing`. Cappallo's
+  `Rule30CheckerboardLock` and the three-step converse in `Rule30CheckerboardDynamics`
+  concern the inverse front. [Sharp dates](research/phase2/tensor/onset/constant/cost.md)
+  use those mechanisms and Herbert's `Rule30FrozenRuler` edge coordinates.
+* The gap and strip implications are bair82's `Rule30VacuumGapAncestry`.
+  Molina's `Rule30PeriodicRightPreimage.black_image_ancestry` and
+  `Rule30PeriodicPreimageDepth.depth_cap_global` already give the period upper
+  bound and the ring clock. `Rule30InverseSpatialPeriod` is Lowry's whole-line
+  lift. Molina's `Rule30PreimagePeriodExact` has the local doubling criterion.
+  Cappallo's `Rule30InversePhases` realises the 3·2^k phases on western tails
+  of finite-seed inverse layers. The new classification concerns the **initial
+  whole line**, number of eastern completions, and exact date at which an
+  arbitrary edit bounded on the left gets a leftmost black. `Rule30TraceMerge`
+  treats trace equality and eventual finite support. `Rule30ZeroMaskVacuumAncestry`
+  and [82686b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261122-82686b)
+  concern a right-side mask or a zero-boundary tail. Neither supplies those
+  completion quantifiers.
+* The travelling 11100 wave is known. See `Rule30SuperluminalWaves` on shifting
+  configurations and `Rule30NoIsolatedBlackFive` on horizontal avoidance of
+  010. [Three](research/phase2/population/events/Three.lean) already has the
+  five-date test on the next row. [R350](research/phase2/population/events/choice/README.md)
+  uses a moving departure for a different task. Here the exact same-row
+  threshold is 3m+18. Its infinite consequence requires a global wave on the
+  next row. [The spectrum argument](research/phase2/tensor/onset/constant/periods.md)
+  adapts the private onto proof from `Rule30ElementaryFactors` and uses
+  `Rule30BinaryLimits`. The doubled-ring criterion concerns all nonconstant
+  periodic targets. Check its independent novelty before any separate proposal.
+
+**Chain test.** No matching all/one/none result found. The variable is a whole
+eastern continuation at an arbitrary cut. No finite depth or width is being
+advanced by one more certificate. This is a candidate review, without a claim
+of priority or release approval.

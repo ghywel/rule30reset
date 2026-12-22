@@ -89,6 +89,10 @@ does not follow the five-cycle. This example is for general histories.
 
 ### An unlimited consequence on the seed
 
+**R352.** The [same-row recovery theorem](../../tensor/onset/constant/wave.md)
+gives the original m-th eastern cell in 3m+18 readings of a travelling pair.
+If a triple remains active forever the entire next row must be the wave.
+
 **Kernel checked** by `Three.lean`, theorem `seed_empty`. For every
 a ≥ 3 the inclusive interval **[a, 2a] contains an empty event at
 one or more of −1, 0 and +1**.

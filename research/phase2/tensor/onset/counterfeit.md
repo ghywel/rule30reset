@@ -173,6 +173,11 @@ constancy for any start with a leftmost black cell.
 
 ## A full transition criterion for period one
 
+**22 December, R352.** [The initial-row classification](constant/README.md)
+now includes an extinction test, the count of all successful eastern completions
+and [optimal depths](constant/cost.md) for both colours. The estimates below
+record the earlier R302 argument.
+
 There is also a converse. Consider any initial row x with its rightmost
 black at 0 and an arbitrary, possibly infinite, west. For b in {0,1},
 let D be the smallest nonnegative integer with
