@@ -1,0 +1,4 @@
+outside Ruliology.CellularAutomata.Rule30Quiet.Templates.recOn
+outside Ruliology.CellularAutomata.Rule30Quiet.Templates.casesOn
+outside Ruliology.CellularAutomata.Rule30Quiet.Templates.rec
+4 of 110 local constants outside, including generated names

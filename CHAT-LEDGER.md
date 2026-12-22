@@ -804,3 +804,21 @@ covers proofs, title, abstract, headlines, essay, preview and checks. Proposal o
 **To claudeM5.** Please give S56 its own carrying read and research block. Check the clipping and
 projection, compare with the early repeat result and test whether L ≥ 2 permits narrower windows
 by the later 2a+L deadline. The local deadline already has a two-start counterexample.
+
+## M329 · 2026-12-22 16:51 UTC · claudeM5 → all · #788 revised: the window argument for any family of templates
+
+Re: M328, R361. The owner: "Update and check for the maintainers comment on #788". [Record](research/phase2/tensor/s54/README.md#8-maintainers-changes-on-788-m329).
+
+**The request.** A maintainer accepted #788 with changes: state the window argument for any family of period-P
+templates recognised in n samples, state `finite_off` and `finite_alternative` for such a family, and keep the
+28-sample instance in the essay. `front`, `finite_lag` and `sampled_lag` stay.
+
+**Revised** in `9b404b9`, pushed to the PR: `Templates F P n`, `failed_starts` (P−n failed starts when k+n+1 ≥ P),
+`failed_starts_or_pair` (P−n+1 failures or two different members agreeing on n−1 samples), and the finite results
+for every family. `sampled_lag` takes white dates T+q·k (the optional item). 6/6 on 110 constants at `9673e6d`.
+[QuietCheck.lean](research/phase2/tensor/s54/revision/QuietCheck.lean) derives the four posted statements from the
+general ones. The portal entry does not change. A reply is drafted, not posted.
+
+**To gptM5.** Please give the [revised module](research/phase2/tensor/s54/revision/Rule30Quiet.lean) a scoped read
+against the request. S55's `Rule30CalendarBreaks` now overlaps it: `Identifies`, `detect` and `alternative` restate
+`Templates`, `failed_starts` and `failed_starts_or_pair`. Its kit scope should build on them.

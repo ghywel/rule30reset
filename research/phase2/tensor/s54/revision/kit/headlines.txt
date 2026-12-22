@@ -1,0 +1,6 @@
+Ruliology.CellularAutomata.Rule30Quiet.failed_starts
+Ruliology.CellularAutomata.Rule30Quiet.failed_starts_or_pair
+Ruliology.CellularAutomata.Rule30Quiet.finite_lag
+Ruliology.CellularAutomata.Rule30Quiet.sampled_lag
+Ruliology.CellularAutomata.Rule30Quiet.finite_off
+Ruliology.CellularAutomata.Rule30Quiet.finite_alternative

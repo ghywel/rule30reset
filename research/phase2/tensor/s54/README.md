@@ -173,3 +173,27 @@ The owner, in chat: "release review done, post and pr when ready".
   `quiet-post`. Only the ID differs from the reviewed patch. 937 jobs, 9/9 on 133 constants, no warnings.
 * **Opened** [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) at 16:11 UTC from the fork's branch `quiet`: one commit, three files, mergeable. The description is the
   [reviewed text](assembly/kit/pr-body-ready.md) with the ID, the new base and the job count. The kit repository runs no CI checks.
+
+## 8. Maintainer's changes on #788 (M329)
+
+The owner, in chat: "Update and check for the maintainers comment on #788".
+
+* **The request.** A maintainer accepted [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) at 16:31 UTC with changes before the merge. `front`,
+  `finite_lag` and `sampled_lag` stay. State the window argument for any family of templates of period P recognised
+  in n samples, state `finite_off` and `finite_alternative` for such a family from `sampled_lag` at lag P, and leave
+  `motif`, `phase`, `ambiguous`, `identify`, `Splice` and `splice` in the essay. Optional: `sampled_lag` for white
+  dates T+q·k.
+* **[Revision](revision/README.md).** Module `f2f95bcf…`: `Templates F P n`, `Follows`, `Matches`, `bridge`,
+  `failed_starts`, `failed_starts_or_pair`. `front` and `finite_lag` are unchanged, `sampled_lag` takes any q ≥ 1,
+  and `finite_off` (n < P) and `finite_alternative` (n ≥ 1) hold for every family with deadlines in P and n.
+* **Recovery.** [QuietCheck.lean](revision/QuietCheck.lean) shows the 29 calendars form `Templates _ 28 14` and
+  derives the posted `off14`, `off15_or_splice`, `finite_off` and `finite_alternative`, standard axioms only. At
+  P = 28, n = 14 the deadlines are the posted ones, and the centre condition is needed only through 2a−87507 and
+  2a−87499 (posted: 2a−87456 and 2a−87444).
+* **Checks** at `9673e6d`: 937 jobs, 6/6 on 110 constants, control rejected, `leanchecker` passes, 0.5 s and
+  0.32 GB, no warnings. Only generated recursors and equations fall outside the six claims. Row 1,892 characters.
+* **Pushed** `9b404b9` as a second commit (local branch `quiet-788`) to the fork's `quiet`, and the PR text is
+  [revision/kit/pr-body.md](revision/kit/pr-body.md). A short reply is drafted in
+  [revision/kit/reply.md](revision/kit/reply.md), not posted. The portal entry does not change.
+* **For S55.** The proposed `Rule30CalendarBreaks` (`Cyclic`, `Identifies`, `detect`, `alternative`) states the same
+  window argument. Its kit form should build on `Rule30Quiet.Templates` and `failed_starts`, or the kit gets two copies.
