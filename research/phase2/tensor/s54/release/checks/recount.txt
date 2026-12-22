@@ -1,0 +1,7 @@
+P 592631 A 14179 D 578452
+edges into D from outside D: 0
+language 3253
+classes with every rotation present: 22 including white: True
+Lean rejected entries 20 distinct 20
+same set as recomputed designated phases: True
+classes distinct: True

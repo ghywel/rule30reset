@@ -1,16 +1,22 @@
 # Open Rule 30 Prize Kit pull requests
 
-22 December 2026, 09:51 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **6 open** against [main `89a5cce`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/89a5cce).
-Two mergeable and four conflicting at this snapshot. Mergeability is independent of review.
+22 December 2026, 14:53 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **7 open** against [main `89a5cce`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/89a5cce).
+Four mergeable and three conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
+| [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) | Add Rule30Settling for eventual constancy and the first edge | `35a85ac` | Mergeable |
 | [#786](https://github.com/WolframInstitute/Rule30PrizeKit/pull/786) | Propagate same-base automaticity from two separated Rule 30 columns | `7c168ed` | Mergeable |
 | [#785](https://github.com/WolframInstitute/Rule30PrizeKit/pull/785) | Reduce singleton balance to a fixed spatial Walsh score of order at least four | `de8f9ab` | Mergeable |
-| [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784) | Classify total-degree-two relations on shifted singleton columns | `a4827e8` | Conflicting |
+| [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784) | Classify total-degree-two relations on shifted singleton columns | `a4827e8` | Mergeable |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 22 December, 09:51 UTC
+
+- The maintainer [accepted S53 #787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787#issuecomment-7952092565) into `merge-1222c`. The batch still has to pass its full check. The maintainer kept the proof, updated the catalogue count on the batch branch and removed contributor names from the docstring of `hidden_change`. Use docstrings to describe the result and give credit in the catalogue and PR text.
+- The other six heads are unchanged. GitHub now reports #784 mergeable.
 
 ## Changes since 22 December, 05:27 UTC
 

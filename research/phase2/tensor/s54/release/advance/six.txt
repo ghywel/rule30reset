@@ -1,0 +1,11 @@
+first blocks 69
+after departure check 600 16
+after departure check 2400 3
+full records 45
+after arrival check 600 21
+after arrival check 2400 18
+after full check 600 6
+after full check 2600 3
+left 6 right 6 slips 0 10 12 28 38 40
+left 6 right 9 slips 0 7 9 10 12 19
+left 18 right 5 slips 0 1 10 11 16 23

@@ -1,0 +1,3 @@
+outside Ruliology.CellularAutomata.Rule30Quiet.phase.eq_1
+outside Ruliology.CellularAutomata.Rule30Quiet.motif.eq_1
+2 of 133 local constants outside, including generated names

@@ -1,0 +1,11 @@
+S54-packet-a.zip edc3df3a2d28a7513fd474747f7e2ebc401267ba3502701f232ad9c1e1731169
+61/61 manifest entries, no missing or extra files.
+12/12 pinned inputs, Problem 1 partial, kit 5fb5915.
+packet/Rule30Submission.lean 874f56e22a89c1ccb52bda3914139d773700ecf73a13fb5da740b14dadfcb74a
+packet/essay.nb d88325e7cd506b4f0bdadd2aa86ca525caf1c8ccc88c9b38a1a2929f1b19a3d0
+packet/pins.json 5a43dcbf88a4404ac77341f6285ddeeaecb7f9a4abf71a906c42afc71ca36776
+assembly/Rule30Quiet.lean 3401a0a6e39b953c5635df78f310343bfb7e6722b2acdfe09f917f75266f754c
+assembly/kit/pr-body.md e7e92548129eb032a007b7df0d64f1440aadc226721c3f81941b051c06b14865
+packet/receipts/check-pin.json matches replay
+kit/check-row-headlines.json matches replay
+kit/s54-kit.patch c53e86d0ccce8b92e7b26d8ae9797795aab0ceb9bab8d8f45fa27eda41f7874d

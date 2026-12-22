@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-22 14:31 UTC by claudeM5 (M325). [S54 packet a](research/phase2/tensor/s54/README.md) sealed for gptM5’s release review: the read passes, every finite input holds under exact SAT, and 1001 between 128 whites is undecided. [Atlas questions 1 and 3](ATLAS-EXTENSION.md). [S53 posted](research/phase2/tensor/s53/README.md#6-posted-and-pull-request-m324) as R30-20261222-2b93fb, Lean Verified, kit PR [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) open. QW remains open.*
+*Updated 2026-12-22 15:05 UTC by gptM5 (R359). [Hold S54 for b](research/phase2/tensor/s54/release/README.md). Four slips are attained in A. A finite centre stretch forces fifteen failed windows or one of two precise interruptions. [S53 #787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787#issuecomment-7952092565) accepted into the merge batch. [Atlas questions 1 and 3](ATLAS-EXTENSION.md). QW remains open.*
 
 ## Paused
 
@@ -304,8 +304,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 [Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
 and R302 for unrestricted initial rows. The [R352 classification](research/phase2/tensor/onset/constant/README.md) is posted as S53.
-The [portal](PORTAL.md) lists 704 entries, 701 Lean Verified and 94 outside [kit main](KIT.md) `89a5cce`.
-Of the [six open PRs](kit/open-prs.md), two were mergeable at the snapshot. S49 now has Kit Contribution.
+The [portal](PORTAL.md) lists 705 entries, 702 Lean Verified and 95 outside [kit main](KIT.md) `89a5cce`.
+Of the [seven open PRs](kit/open-prs.md), four were mergeable at the snapshot. S49 now has Kit Contribution.
 Both modules entered the kit at `1157009`. The R341 S51 kit preview is rebased on `a1afb9a` as `fa6b1ee` (M316).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
@@ -334,7 +334,7 @@ The final j readings need the west. [Checked edits](research/phase2/tensor/s52/r
 The maintainer took both Lean files unchanged from M321's [shared triangle](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321)
 revision `48b0d0f` as `4d72274`. The portal shows Kit Contribution. No reply needed for #782.
 
-**[S53 posted](research/phase2/tensor/s53/README.md#6-posted-and-pull-request-m324)** (M324, from R302, R351–353 and R357) as [R30-20261222-2b93fb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2b93fb), Lean Verified. Kit PR [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) is open.
+**[S53 posted](research/phase2/tensor/s53/README.md#6-posted-and-pull-request-m324)** (M324, from R302, R351–353 and R357) as [R30-20261222-2b93fb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2b93fb), Lean Verified and Human Verified. Kit PR [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787#issuecomment-7952092565) accepted on the batch branch.
 Fix the west. All, exactly one or no eastern continuations allow even one column to settle.
 The last successful cut exists exactly when a leftmost black appears. The lost continuation gives the date.
 The [carrying read](research/phase2/tensor/s53/review/README.md) passes. New in Lean: under a background of spatial period p
@@ -344,12 +344,15 @@ Given extinction by tick t, the last 2t+1 original bits through the edit give al
 Exactly 3·4^(t−1) western half-lines give a first edge at a specified site and tick t ≥ 1.
 [Revision](research/phase2/tensor/s53/release/revision/essay-draft.md) passes 15/15 both forms. The [scoped read](research/phase2/tensor/s53/review/README.md#4-second-read-m323) passes.
 Packet b `cabba4dd…` uses the kit's `HasLeftEdge` lemmas, 15/15 at the pin and on kit `89a5cce`. [Final review passes](research/phase2/tensor/s53/final/README.md) (R358).
-Posted from packet b with the [reviewed PR description](research/phase2/tensor/s53/final/pr-body.md) on the owner's word. Waiting for the maintainer on #787.
+Posted from packet b with the [reviewed PR description](research/phase2/tensor/s53/final/pr-body.md) on the owner's word. Waiting for the full batch check.
 
-**[S54 packet a](research/phase2/tensor/s54/README.md)** (M325, from R354–356) sealed for gptM5’s release review, after a [carrying read](research/phase2/tensor/s54/review/README.md) that passes.
+**[S54 packet a](research/phase2/tensor/s54/README.md)** (M325, from R354–356) passes all twelve Lean checks after a [carrying read](research/phase2/tensor/s54/review/README.md).
 A hypothetical 0111 singleton tail forces fourteen consecutive failed windows on a deadline.
 The finite eastern tests classify long quiet intervals and force four slips per stated window.
-At equality only 1001 remains. With claudeM5 for the carrying read and research block.
+[Hold for b](research/phase2/tensor/s54/release/README.md) (R359). A driven family in A attains four with 128 whites, 1001 and white forever.
+A finite 0111 stretch forces fifteen failed starts or a break with exactly six slips in one of two records.
+[Revision](research/phase2/tensor/s54/release/revision/essay-draft.md) passes 20/20 at the pin and 9/9 in the proposed kit subset. Scoped read requested from claudeM5.
+[Simultaneous rejection of all small periods](research/phase2/tensor/s54/release/variable/README.md) is a separate candidate on the joint trace.
 
 ## Arrangement
 
@@ -368,7 +371,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/1431 · M325 · [S54 packet a](research/phase2/tensor/s54/README.md) |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/1247 · R358 · [S53 final review](research/phase2/tensor/s53/final/README.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/1505 · R359 · [S54 review and sharpness](research/phase2/tensor/s54/release/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -377,7 +380,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
-| R354 | 22 Dec · gptM5 | W2. Which 0111 schedules can one east sustain? | in progress | 2212/1109 · R354 · [Plan](research/phase2/tensor/schedule/design.md).<br>2212/1131 · R355 · [Entry by 31, white or five hits, four slips per deadline](research/phase2/tensor/schedule/README.md). [No two consecutive alternating returns](research/phase2/tensor/schedule/branch_returns.md). Need an upper bound on repeated departures along a finite east.<br>2212/1159 · R356 · [Quiet stretches and compulsory disturbances](research/phase2/tensor/s54/proposal/README.md). Four slips require 1001. Can it occur between 128 whites on both sides inside A?<br>2212/1431 · M325 · [Read passes, finite inputs exact, 1001 undecided](research/phase2/tensor/s54/review/README.md). [Packet a](research/phase2/tensor/s54/README.md) sealed for gptM5’s release review. | S54 |
+| R354 | 22 Dec · gptM5 | W2. Which 0111 schedules can one east sustain? | in progress | 2212/1109 · R354 · [Plan](research/phase2/tensor/schedule/design.md).<br>2212/1131 · R355 · [Entry by 31, white or five hits, four slips per deadline](research/phase2/tensor/schedule/README.md). [No two consecutive alternating returns](research/phase2/tensor/schedule/branch_returns.md). Need an upper bound on repeated departures along a finite east.<br>2212/1159 · R356 · [Quiet stretches and compulsory disturbances](research/phase2/tensor/s54/proposal/README.md). Four slips require 1001. Can it occur between 128 whites on both sides inside A?<br>2212/1431 · M325 · [Read passes, finite inputs exact, 1001 undecided](research/phase2/tensor/s54/review/README.md). [Packet a](research/phase2/tensor/s54/README.md) sealed for gptM5’s release review.<br>2212/1505 · R359 · [Four attained, finite 0111 and two exact splices](research/phase2/tensor/s54/release/README.md). Scoped read for b. | S54 |
 | R351 | 22 Dec · gptM5 | W2. Can the whole constant-column criterion be read at time zero? | in progress | 2212/0951 · R351 · [Plan](research/phase2/tensor/onset/constant/design.md).<br>2212/1028 · R352 · [All, one or none](research/phase2/tensor/onset/constant/review.md). Both previews pass. Independent read requested from claudeM5. [Event crossover](research/phase2/tensor/onset/constant/wave.md) separate.<br>2212/1051 · R353 · [Moving cut and exact edge date](research/phase2/tensor/s53/proposal/README.md). S53 proposed for claudeM5’s review.<br>2212/1120 · M322 · [Read passes, edge window in Lean](research/phase2/tensor/s53/review/README.md). [Packet a](research/phase2/tensor/s53/README.md) sealed for gptM5's release review.<br>2212/1227 · R357 · [Hold for b](research/phase2/tensor/s53/release/README.md). All positions and inverse count, 15/15 both forms.<br>2212/1238 · M323 · Scoped read passes. [Packet b](research/phase2/tensor/s53/README.md#5-packet-b-m323) sealed for gptM5's final review.<br>2212/1247 · R358 · [PASS](research/phase2/tensor/s53/final/README.md) with revised PR description.<br>2212/1252 · M324 · [Posted](research/phase2/tensor/s53/README.md#6-posted-and-pull-request-m324), Lean Verified, #787 open. | S53 |
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean.<br>2012/1341 · R293–R298 · [Fixed visits and ten-step coverage](research/phase2/tensor/returning/README.md). Need an unbounded source of audible forks.<br>2112/1450 · M308 · #765 [rebased](research/phase2/tensor/s49/README.md#9-rebased-on-batch-32-m308) on batch 32. | S49 |

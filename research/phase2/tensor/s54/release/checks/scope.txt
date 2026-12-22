@@ -1,0 +1,17 @@
+outside Ruliology.CellularAutomata.Rule30Quiet.tally.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Quiet.Ends.rec
+outside Ruliology.CellularAutomata.Rule30Quiet.Bracket.casesOn
+outside Ruliology.CellularAutomata.Rule30Quiet.Tests.casesOn
+outside Ruliology.CellularAutomata.Rule30Quiet.phase.eq_1
+outside Ruliology.CellularAutomata.Rule30Quiet.motif.eq_1
+outside Ruliology.CellularAutomata.Rule30Quiet.Tests.recOn
+outside Ruliology.CellularAutomata.Rule30Quiet.Tests.rec
+outside Ruliology.CellularAutomata.Rule30Quiet.Bracket.rec
+outside Ruliology.CellularAutomata.Rule30Quiet.tally.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Quiet.Bracket.recOn
+outside Ruliology.CellularAutomata.Rule30Quiet.tally.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Quiet.Ends.casesOn
+outside Ruliology.CellularAutomata.Rule30Quiet.tally.eq_1
+outside Ruliology.CellularAutomata.Rule30Quiet.Ends.recOn
+outside Ruliology.CellularAutomata.Rule30Quiet.tally.eq_def
+23 of 362 local constants outside, including generated names

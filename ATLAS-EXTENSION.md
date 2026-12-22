@@ -4,7 +4,7 @@ Extensions to [the Rule 30 research map](https://un1crom.github.io/rule30/rule30
 
 A finite strip can accept fresh boundary bits at every step. A genuine eastern half must supply all those bits from **one initial row**. Enforcing that distinction gives two results.
 
-* **[Question 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall).** Under the proposed single-seed `0111` tail, the first 20 eastern cells stay in component A from sample 31. Every sufficiently late deadline window specified below contains at least **four** disagreements at lag 112. Between groups of disagreements, the only long repeating patterns are white and the five-black-sample pattern observed by Condrey.
+* **[Question 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall).** Under the proposed single-seed `0111` tail, the first 20 eastern cells stay in component A from sample 31. Every sufficiently late deadline window specified below contains at least **four** disagreements at lag 112. Between groups of disagreements, the only long repeating patterns are white and the five-black-sample pattern observed by Condrey. One genuine externally driven east attains the four-slip bound between quiet stretches.
 * **[Question 3](https://un1crom.github.io/rule30/rule30-research-map.html#alternation).** With an alternating centre, each of Nersissian's two projected return words can occur with its specified endpoint windows. **No two consecutive returns** can preserve all three windows on a genuine east, even an infinite one.
 
 These results leave eventual periodicity of the single seed open. The second result concerns the boundary windows. If one keeps only the first eastern cell, all eight orders of three words have genuine finite witnesses.
@@ -89,6 +89,10 @@ Here is an exact example. Drive the finite east 43769086291230089174811903330615
 
 There is a slip at 14. Starts 0 and 15 match, and exactly the 14 intervening starts fail. Thus the local guarantee is sharp even for a driven right half. It says nothing about earlier singleton ancestry. Conversely, once permanently in A, every failed start s implies a slip among comparisons s through s+99 by the classification.
 
+A slip at index 14 or later actually forces **fifteen failed starts or one of two exact interruptions**. If the fourteen failures cannot extend in either direction, the matches on either side begin at j and j+15. Their thirteen shared bits agree. Among the 29 × 29 pairs of templates only two agree there and allow a slip between them. Counting left rotations from each window’s own start, these pairs are (18,17) and (2,5). They give exactly the same six slip offsets in the fifteen available comparisons, namely 0, 1, 4, 10, 13 and 14 from j. Both 43-sample records have genuine driven witnesses.
+
+This alternative also holds on a finite centre segment of the single seed. For a ≥ max(T,176800), suppose the centre is white exactly on dates T+4k in [a, 2a−87444]. The fifteen failures or the two matches and all intervening failures have starting ticks in [a, 2a−87552]. Use the moving-edge witness at u=a+56, allowing fourteen sample steps to move back. The last start leaves 108 ticks for the last window. Lean proves this in `finite_alternative`, independently of the enumeration inside A.
+
 ### Leaving and returning has a cost
 
 Take a nonempty group of slips with at least 100 quiet comparisons immediately before and after it, all within A. Compare the two periodic patterns on the **same** calendar of residues modulo 28.
@@ -107,7 +111,9 @@ We can determine the entire excursion when there are four slips. Each affected r
 
 The full flanks give 128 whites on **each** side of the pair. Even 84 whites on each side of `101` are impossible in A. All of that word’s 28-sample factors occur in the graph, but requiring compatible prefixes across its 171 samples empties a layer.
 
-**Exactly four slips therefore require a single `1001` between white stretches.** If the first slip is i, the two black readings are at i+28 and i+31 and the slips are precisely i, i+3, i+28 and i+31. Whether one genuine east realises 128 whites, `1001`, 128 whites while staying inside A is still open. This gives a finite test of sharpness.
+**Exactly four slips therefore require a single `1001` between white stretches.** If the first slip is i, the two black readings are at i+28 and i+31 and the slips are precisely i, i+3, i+28 and i+31. **One genuine east attains this cost with both full flanks.** Give it the initial integer 972642040210275136858283123289591812653362, low bit at site +1 and white beyond, driven by `0111` starting white. The first 128 samples are white, then comes `1001`, then white forever. The only slips start at 100, 103, 128 and 131.
+
+At sample 138 the low 27 bits equal 107551026. Under every four-bit extension at every block, those 27 sites range over a closed set of 27 prefixes, all white at site +1. The 20-bit projections are 596274 and 694578, each with a path to 825650. From 825650 a path reaches the initial 20-bit prefix 721202. The trajectory supplies the rest of the paths in both directions, proving residence in A at every sample. The first 579 sites suffice to force the prefix at sample 138, since 579 = 27 + 4·138. Lean checks every finite continuation agreeing there in `four_attained`. The standalone `four.py` replays this and a second witness. The boundary here is supplied externally. Permanent white after the excursion would violate the next deadline for a single seed sustaining `0111`.
 
 ### Four slips in one deadline window
 
@@ -172,4 +178,4 @@ shasum -a 256 -c SHA256SUMS
 bash verify.sh /path/to/Rule30PrizeKit "$(mktemp -d)/check"
 ```
 
-The functions in `Rule30Quiet.lean` named `QuietTest`, `Tests` and `Ends` specify the external inputs. `off_deadline` needs none of them. The two quiet-interval programs share the mathematical reduction. The LRAT checks certify the finite Boolean formulas. The translation to Rule 30 uses the cone argument above. No claim here refutes the strip theorems or proves that either proposed centre tail is unreachable from the single seed.
+The definitions in `Rule30Quiet.lean` named `QuietTest`, `Tests` and `Ends` specify the external inputs. `off_deadline`, `finite_alternative` and `four_attained` need none of them. The two quiet-interval programs share the mathematical reduction. The LRAT checks certify the finite Boolean formulas. The translation to Rule 30 uses the cone argument above. No claim here refutes the strip theorems or proves that either proposed centre tail is unreachable from the single seed.

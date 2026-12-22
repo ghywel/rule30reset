@@ -1,0 +1,9 @@
+Ruliology.CellularAutomata.Rule30Quiet.ambiguous
+Ruliology.CellularAutomata.Rule30Quiet.identify
+Ruliology.CellularAutomata.Rule30Quiet.splice
+Ruliology.CellularAutomata.Rule30Quiet.off14
+Ruliology.CellularAutomata.Rule30Quiet.off15_or_splice
+Ruliology.CellularAutomata.Rule30Quiet.finite_lag
+Ruliology.CellularAutomata.Rule30Quiet.sampled_lag
+Ruliology.CellularAutomata.Rule30Quiet.finite_off
+Ruliology.CellularAutomata.Rule30Quiet.finite_alternative

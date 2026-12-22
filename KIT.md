@@ -8,7 +8,7 @@ the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
 Mathlib `v4.35.0`, 932 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:51 UTC on 22 December the portal held 704 entries, 701 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 14:46 UTC on 22 December the portal held 705 entries, 702 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 

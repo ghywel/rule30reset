@@ -1,0 +1,5 @@
+28 whites, 1001, 28 whites: 60 samples, every prefix in A, 256 cells, unchanged under 8 random tails
+40 whites, 1001, 40 whites: 84 samples, every prefix in A, 184 cells, unchanged under 8 random tails
+60 whites, 1001, 28 whites: 92 samples, every prefix in A, 211 cells, unchanged under 8 random tails
+28 whites, 1001, 128 whites: 160 samples, every prefix in A, 656 cells, unchanged under 8 random tails
+56 whites, 1001, 128 whites: 188 samples, every prefix in A, 767 cells, unchanged under 8 random tails

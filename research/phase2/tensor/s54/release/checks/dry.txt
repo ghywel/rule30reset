@@ -1,0 +1,16 @@
+verified: digests, cloud connection, verifier commit 5fb5915
+title: Quiet stretches and compulsory disturbances beside a repeating 0111 in Rule 30
+headlines: Rule30Submission.Rule30Quiet.classify
+Rule30Submission.Rule30Quiet.distances
+Rule30Submission.Rule30Quiet.identify
+Rule30Submission.Rule30Quiet.off14
+Rule30Submission.Rule30Quiet.physical_splice
+Rule30Submission.Rule30Quiet.off_forces_slip
+Rule30Submission.Rule30Quiet.groupCost
+Rule30Submission.Rule30Quiet.equality
+Rule30Submission.Rule30Quiet.local_four
+Rule30Submission.Rule30Quiet.one
+Rule30Submission.Rule30Quiet.off_deadline
+Rule30Submission.Rule30Quiet.four
+abstract words: 199
+DRY RUN: nothing sent

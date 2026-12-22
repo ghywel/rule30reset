@@ -1,0 +1,55 @@
+Ruliology.CellularAutomata.Rule30Quiet.classify {b : Nat → Bool} {lo a : Nat} (test : QuietTest b lo) (start : lo ≤ a)
+  (quiet : ∀ (t : Nat), a ≤ t → t < a + 100 → ¬Slip b t) :
+  ∃ p, p ≤ 28 ∧ ∀ (t : Nat), a ≤ t → t < a + 128 → b t = phase p t
+Ruliology.CellularAutomata.Rule30Quiet.groupCost {b : Nat → Bool} {lo i j p q : Nat} (H : Tests b lo)
+  (B : Bracket b lo i j p q) :
+  4 ≤ slips b i (j + 1 - i) ∧
+    (p = 28 ∧ q = 28 → slips b i (j + 1 - i) % 2 = 0) ∧
+      (p = 28 ∧ q < 28 ∨ q = 28 ∧ p < 28 → 5 ≤ slips b i (j + 1 - i) ∧ slips b i (j + 1 - i) % 2 = 1) ∧
+        (p < 28 → q < 28 → 6 ≤ slips b i (j + 1 - i) ∧ slips b i (j + 1 - i) % 2 = 0)
+Ruliology.CellularAutomata.Rule30Quiet.equality {b : Nat → Bool} {lo i j p q : Nat} (H : Tests b lo) (E : Ends b lo)
+  (B : Bracket b lo i j p q) (four : slips b i (j + 1 - i) = 4) :
+  p = 28 ∧ q = 28 ∧ j = i + 31 ∧ ∀ (t : Nat), i ≤ t + 100 → t ≤ j + 128 → (b t = true ↔ t = i + 28 ∨ t = i + 31)
+Ruliology.CellularAutomata.Rule30Quiet.physical_splice :
+  Slip (sample spliceSeed) 14 ∧
+    Good (sample spliceSeed) 0 ∧ Good (sample spliceSeed) 15 ∧ ∀ (i : Nat), 1 ≤ i → i ≤ 14 → ¬Good (sample spliceSeed) i
+Ruliology.CellularAutomata.Rule30Quiet.one {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176968 ≤ a + 112) :
+  ∃ k, a ≤ T + 4 * k ∧ T + 4 * k + 87724 ≤ 2 * a ∧ Slip (samples T) k
+Ruliology.CellularAutomata.Rule30Quiet.off_deadline {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176804 ≤ a) :
+  ∃ s, a ≤ T + 4 * s ∧ T + 4 * (s + 13) + 87564 ≤ 2 * a ∧ ∀ (i : Nat), s ≤ i → i < s + 14 → ¬Good (samples T) i
+Ruliology.CellularAutomata.Rule30Quiet.four {T a : Nat} (h : Tail T) (ha : T + 124 ≤ a) (old : 175656 ≤ a)
+  (test : Tests (samples T) 31) :
+  ∃ i j l m,
+    a ≤ T + 4 * i ∧
+      i < j ∧
+        j < l ∧
+          l < m ∧
+            T + 4 * m + 84124 ≤ 2 * a ∧
+              Slip (samples T) i ∧ Slip (samples T) j ∧ Slip (samples T) l ∧ Slip (samples T) m
+Ruliology.CellularAutomata.Rule30Quiet.four_attained (tail : Nat) :
+  have x := returnSeed + 2 ^ 579 * tail;
+  (∀ (t : Nat), InA (blocks x t % 2 ^ 20)) ∧
+    (∀ (t : Nat), sample x t = true ↔ t = 128 ∨ t = 131) ∧
+      ∀ (i : Nat), Slip (sample x) i ↔ i = 100 ∨ i = 103 ∨ i = 128 ∨ i = 131
+Ruliology.CellularAutomata.Rule30Quiet.finite_alternative {T a : Nat} (ha : T ≤ a) (old : 176800 ≤ a)
+  (run :
+    ∀ (t : Nat),
+      a ≤ t → t + 87444 ≤ 2 * a → (Ruliology.CellularAutomata.Rule30Jen.cell t 0 = false ↔ ∃ k, t = T + 4 * k)) :
+  (∃ s, a ≤ T + 4 * s ∧ T + 4 * (s + 14) + 87552 ≤ 2 * a ∧ ∀ (i : Nat), s ≤ i → i < s + 15 → ¬Good (samples T) i) ∨
+    ∃ j,
+      a ≤ T + 4 * j ∧
+        T + 4 * (j + 15) + 87552 ≤ 2 * a ∧ Splice (samples T) j ∧ ∀ (i : Nat), j < i → i < j + 15 → ¬Good (samples T) i
+Ruliology.CellularAutomata.Rule30Quiet.off15_or_splice {b : Nat → Bool} {k : Nat} (hk : 14 ≤ k) (bad : Slip b k) :
+  (∃ s, k ≤ s + 14 ∧ s ≤ k + 1 ∧ ∀ (i : Nat), s ≤ i → i < s + 15 → ¬Good b i) ∨
+    ∃ j, j ≤ k ∧ k < j + 15 ∧ Splice b j ∧ ∀ (i : Nat), j < i → i < j + 15 → ¬Good b i
+'Ruliology.CellularAutomata.Rule30Quiet.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.groupCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.physical_splice' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.off_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.four_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.finite_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30Quiet.off15_or_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+The Lean claims, the finite eastern restrictions and the alternating tests replayed.

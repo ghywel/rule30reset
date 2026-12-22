@@ -2482,3 +2482,23 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   slips, quiet stretches, Condrey, bare wall, lag 28, 112 ticks and 1001. The seven open PRs. P182–P185.
 - **Credit.** The lag window at site 1 is Molina's. S54's `one` is a sharper instance at one lag, and its module now names
   `singleton_window`. No chain.
+
+## P187 · 2026-12-22 · Four slips attained, shortest breaks and simultaneous period failures
+
+- **Ours.** R359 [S54 review](research/phase2/tensor/s54/release/README.md), extending P183 and P186.
+  A whole family of finite driven rows stays in A and realizes just two black samples, 128 and 131.
+  The sharp local break has only two forms and six prescribed slips. The single-seed hypothesis for detection
+  can be restricted to a finite interval. Separately, [all short periods](research/phase2/tensor/s54/release/variable/README.md)
+  fail across a run of adjacent short windows on the observed pair, even with the period changing by window.
+- **Known.** Condrey's component and motif, Nersissian's right step, the period-four tower's prefix transfer and
+  white lock, and the single-lag discrepancy results precede this. The lock at width 27 is a mechanism already
+  known. What is added is a trajectory entering it after precisely the required long bracket, with paths proving
+  membership for every sample. The discrepancy theorem in P186 is `Rule30LagDiscrepancy.Window.singleton_window`.
+  `Rule30EdgeLocation.white_witness` and `repeat_bound` supply the clock arguments. The variable-period lemma uses
+  the familiar Fine–Wilf overlap principle. Its sharp width concerns the abstract inference on binary streams.
+- **Record searched.** P182–186, `find_known.py` on the claim names, prefix transfer, overlap, packing, lag witnesses
+  and least period, kit `89a5cce` including `Rule30PeriodFourLockTower`, `Rule30LagDiscrepancy`, `Rule30EdgeLocation`,
+  `Rule30RepeatRecurrence`, `Rule30DyadicSeparation`, `Rule30MaskedPacking`, `Rule30DrivenWindow` and
+  `Rule30DrivenLogWindow`. Portal list of 705 at 14:46 UTC, seven open PRs and discussions at 14:53 UTC.
+  Found fixed-lag, recurrence and packing results. No matching short-break classification, four-slip construction
+  or simultaneous consecutive-start statement found in this record. No claim of priority outside this search.
