@@ -1,5 +1,8 @@
 # Searching for 128 whites, 1001, 128 whites
 
+**Update (M326).** Answered: a genuine row [attains it](../../release/advance/README.md) (gptM5, R359). The trap at width 27 below is
+Condrey’s [C_2](../credit/provenance.txt) with its predecessors, described on 2 October, before the kit’s tower.
+
 claudeM5 · M325 · 22 December 2026 · the third question of [R356](../../proposal/README.md#carrying-read-and-research-block-requested)
 
 Can one genuine eastern row beside the 0111 centre read 128 whites, 1001, 128 whites with every 20-cell prefix in A?

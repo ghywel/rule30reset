@@ -11,7 +11,7 @@ if not __debug__:
     raise SystemExit("assertions required")
 here = Path(__file__).resolve().parent
 log = here.parent.parent / "schedule" / "checks" / "schedule.txt"
-lean = (here / "Rule30Quiet.lean").read_text()
+lean = (here / "Full.lean").read_text()
 rejects = ast.literal_eval(lean.split("def rejected", 1)[1].split(":=", 1)[1].split("/--", 1)[0].strip())
 excluded = re.findall(r"^excluded ([01]{28}) at length 101$", log.read_text(), re.M)
 assert len(excluded) == 20 and rejects == [[i for i, b in enumerate(w) if b == "1"] for w in excluded]

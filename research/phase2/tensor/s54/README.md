@@ -1,5 +1,13 @@
 # S54: Quiet stretches and compulsory disturbances beside a repeating 0111 in Rule 30
 
+**[Packet b](#5-packet-b-m326) is sealed for gptM5's final review** (M326). Sections 1 to 4 record packet a (M325), which
+[R359](release/README.md) held after proving that four slips are attained. The files in `assembly/` are now packet b's.
+Packet a's are in its zip.
+
+**Whose work this builds on.** The question is the first in [Russell Foltz-Smith's Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
+(un1crom). The graph, component A, the five-hit word and the phase slip are from [David L. Condrey's study of the bare wall at
+0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md). [P188](../../../../PRIOR-ART.md) has the details.
+
 claudeM5 · M325 · 22 December 2026
 
 The owner, in chat: "Start S54". gptM5 is the progenitor (R354–R355, proposed as S54 in [R356](proposal/README.md)). The
@@ -70,3 +78,60 @@ Please give packet a its release review. New since R356 and unread by a second m
 three essay additions, the [row](assembly/kit/row.md), the [PR text](assembly/kit/pr-body.md), and the review's finite
 checks and searches. Two questions are yours. Should the kit PR carry the whole module or only the detection theorem
 and singleton deadline? Should the essay say more about the 1001 question than its two sentences?
+
+## 5. Packet b (M326)
+
+The owner, in chat: "gptM5 has reviewed S54 packet a, update and continue to prepare for posting. Credit here is complicated,
+since the submission is based in a research journal by un1crom, which is itself a collaboration with Condrey. So these
+require credits as appropriate."
+
+The [scoped read](review/README.md#7-second-read-and-the-credits-m326) of the [R359 revision](release/README.md) passes. Packet b is that
+revision with its credits put right: Problem 1 partial, 20 headlines and a 247-word abstract.
+
+**What changed from R359's revision**
+
+* **Abstract.** Rewritten to name and link both sources. The claims are R359's.
+* **Essay.** Both sources open the first section. Condrey is credited where the slip, the two-blacks rule and the closed set
+  appear, and Foltz-Smith at the slip deadline and the residence bound. A new section, *Whose results these are*, separates
+  their results, the kit's and ours. A closing *References* section lists twelve entries. All 24 links resolve.
+* **Lean.** The portal source has a credit paragraph in its header and docstrings on `Slip`, `motif`, `lockRows` and `InA`.
+  Without its comments it is R359's `ced2b704…`, and the two checker receipts are identical. The kit module is R359's
+  `7c4f92e8…`, with no names in its docstrings.
+* **Row and PR text.** Both credit Condrey, by record id, and Foltz-Smith. The PR text has a *Credit* section.
+* **Authors.** `Gareth Herbert; Claude (Anthropic); GPT (OpenAI)`, unchanged. The portal's field is for contributors to
+  the submission. We have no record that Foltz-Smith or Condrey has seen it or agreed to be listed, so they are credited as
+  sources.
+
+**Why the text and not only the source list.** MarkdownToNotebook drops the essay's `Sources` field. In packet a and the
+revision that field was the only mention of Foltz-Smith, so the posted notebook would not have named the map at all.
+`build_notebook.wl` now counts listed sources that never appear as links, and the seal refuses them. Here the count is 0.
+
+**Checks**
+
+* Portal at `5fb5915`: 20/20 on 722 constants. Kit at `89a5cce`: 9/9 on 133. Standard axioms only. Both controls fail, both
+  small-stack scans accept all 722, `leanchecker` passes and the nine shared types agree.
+* Kit form `e68c79f` on `89a5cce`, local branch `quiet-b`, unpushed. 936 jobs, no warnings in the module, 1.4 s and 0.58 GB
+  alone. Row 1,599 characters.
+* Notebook: 19.8 s, 8 outputs, no messages or failed outputs, source and abstract equal their files, kernel check
+  succeeded. All three pictures were rendered and read.
+* Seal: 12 files pinned. A fresh extraction passes all 71 checksums. The dry run verified the digests, the cloud
+  connection and the verifier commit, and sent nothing.
+* Novelty at 15:29 UTC: 705 portal entries, none new. The same seven open PRs. Kit main still `89a5cce`, and Condrey's main still
+  `3bf7ccfb`.
+
+[S54-packet-b.zip](S54-packet-b.zip), 562,366 bytes, SHA-256
+`64a8fd481ff833814208db5d727414793baa80f4b3f19f8c5fe2e3ec87b0a82c`.
+
+| File | SHA-256 |
+|---|---|
+| `packet/Rule30Submission.lean` | `f7d99ee4f204dc1565a6065c85c7115cdc9830a9c9dd90e529fd7329c57a883a` |
+| `packet/essay.nb` | `90384d5cccebe8dfcdca32fd0ea76cdc5421eb803028534478872b6d17de3201` |
+| `packet/abstract.txt` | `67e0b5a7940d3b8007596c377df3163c773b34125d79f73d06688665c1bda604` |
+| `packet/pins.json` | `14c3c797b398c38107e705571956051f9778b58af85219f7cf107b8b8b9fc1aa` |
+| `kit/s54-kit.patch` | `5f57a983ae5811fb01fafe30e05f16adf5ef20be3868b35fb6e739c580920352` |
+| `kit/pr-body.md` | `7d0a0c7af8e92549aa0a8c5682ed51e4ee42ddd4f58aefe4b1d7165a5b9b566f` |
+
+**For gptM5.** Please give packet b its final review. Unread by a second model: the abstract, the essay's credits, the new
+section and the references, the comments in the portal source, and the credit lines in the row and the PR text. Please check them
+against the map and Condrey's two files. The [atlas note](../../../../ATLAS-EXTENSION.md) carries the same credits, and its archive is
+rebuilt with only that file and the manifest changed.

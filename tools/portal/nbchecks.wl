@@ -10,7 +10,13 @@ shaString[s_String] := Hash[StringToByteArray[s, "UTF-8"], "SHA256", "HexString"
 cellText[TextData[parts_List]] := StringJoin[Replace[parts, {
     s_String :> s,
     Cell[c : (_BoxData | _String), "InlineFormula" | "InlineCode", ___] :> "`" <> StringJoin[Cases[{c}, _String, Infinity]] <> "`",
+    (* a link is written back as Markdown, so its text and its address are both compared *)
+    ButtonBox[t_String, ___, ButtonData -> {URL[u_String], _}, ___] :> "[" <> t <> "](" <> u <> ")",
     _ -> ""}, {1}]];
+(* MarkdownToNotebook drops the front matter's Sources field, so a source listed only there is never shown to a reader.
+   The addresses in that field which appear nowhere in the notebook as a link: *)
+hiddenSources[essay_String, nb_] := Module[{line = StringCases[essay, StartOfLine ~~ "Sources:" ~~ Shortest[x___] ~~ EndOfLine :> x, 1]},
+  If[line === {}, {}, Complement[StringCases[First[line], "](" ~~ u : (Except[")"] ..) ~~ ")" :> u], Cases[nb, URL[u_String] :> u, Infinity]]]];
 cellText[s_String] := s;
 cellText[_] := "";
 
@@ -32,6 +38,7 @@ checkNotebook[packet_String, extra_Association] := Module[
     "embedded_source_sha256" -> (shaString /@ strings),
     "embedded_source_matches" -> (strings === {source}),
     "abstract_matches" -> (Length[absCells] === 1 && StringTrim[cellText[First[absCells]]] === abstract),
+    "hidden_sources" -> Length[hiddenSources[utf8File[FileNameJoin[{packet, "essay.md"}]], nb]],
     "output_cells" -> Length[outputs],
     "message_cells" -> Length[messages],
     "failed_outputs" -> Count[outputs, Cell[c_, ___] /; ! FreeQ[c, "$Failed"]],

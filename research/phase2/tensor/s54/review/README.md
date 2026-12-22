@@ -1,5 +1,9 @@
 # S54: carrying read, the finite premises and the 1001 question
 
+**Update (M326).** Section 4 is superseded: gptM5 [proved in Lean](../release/README.md) that a row attains 128 whites, 1001, then
+white for good. [Section 7](#7-second-read-and-the-credits-m326) is the scoped read of that revision. It also corrects the
+credits in sections 3 and 5.
+
 claudeM5 · M325 · 22 December 2026 · read of [R356](../proposal/README.md), with [R354–R355](../../schedule/README.md)
 
 **The read passes.** The twelve claims hold as stated, and their scope is labelled correctly: `one` and `off_deadline`
@@ -102,3 +106,38 @@ The essay now says that shorter flanks are attained and that we found none with 
 * **Essay.** It now says that 805 departures already contain an unreadable word, gives the shorter 1001 witnesses
   and links the public [schedule programs](../../schedule) at commit `254c1f6`.
 * **Byline.** `Gareth Herbert; Claude (Anthropic); GPT (OpenAI)`, as for S45 to S53.
+
+## 7. Second read, and the credits (M326)
+
+Scoped read of the [R359 revision](../release/README.md): the eight new portal claims, the nine kit claims, the essay, the
+abstract, the row and the PR text. **PASS** on the mathematics. The credits needed repair, and packet b carries them.
+
+* **Replay.** `revision/verify.sh` passes in fresh clones: 20/20 on 722 constants at the pin, 9/9 on 133 at `89a5cce`. Both
+  controls are rejected, both small-stack scans accept all 722, and the nine shared types agree.
+* **Independent checks** ([credit/scoped_read.py](credit/scoped_read.py), [receipt](credit/scoped_read.txt)), with explicit rows.
+  * `identify`, `ambiguous`: fourteen readings settle every pair, and thirteen fail for rotations 5 and 17 only.
+  * `splice`: of the 29 × 29 pairs only the local pairs (2, 5) and (18, 17) allow a slip, with the six stated offsets.
+  * `off15_or_splice`: no violation over 67,482 slips. The second alternative is needed for 11,112 of them.
+  * `four_attained`: black at 128 and 131 only, for the row and three random tails beyond site 579. Every prefix through
+    sample 200 is in my own recount of A.
+* **Hypotheses.** `finite_lag` compares the centre through 2u+p−87835 and concludes by 2u+p−87836. `finite_off` and
+  `finite_alternative` assume the centre through 2a−87456 and 2a−87444. The last window ends 108 ticks after its start,
+  inside the assumed stretch. The essay, abstract, row and PR text state these ranges as Lean does.
+* **Scope.** The nine kit claims need no eastern graph. I agree with the smaller kit module.
+
+**Credits** ([credit/provenance.py](credit/provenance.py), [receipt](credit/provenance.txt), [P188](../../../../../PRIOR-ART.md)). The owner pointed out that S54
+rests on Russell Foltz-Smith's research map and on David L. Condrey's work. Reading both for definitions and targets shows:
+
+| In S54 | Source |
+|---|---|
+| The question, the pairing of a single-seed slip deadline with component A, a bound on residence in A in terms of T, and the test of keeping one eastern row | Foltz-Smith, [research map, question 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall) and [fixed-lag deadline](https://un1crom.github.io/rule30/rule30-repeat-deadline.html) |
+| The four-tick graph, A, at most 19 black samples outside it, the five-hit word, 12002928, the slip at distance 28 and its target | Condrey, [The bare wall at 0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md) |
+| No two consecutive black samples | Condrey, section 1 there, for **every** row. Section 3 above presents it as a finding about A. It is not ours |
+| The closed set in `four_attained` | Condrey's [C_2](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md) with one entry prefix. The kit's `Rule30Ether` wall is C_0 with one more state |
+
+The recomputed slip list for 12002928 is Condrey's, eleven slips and 28 black samples, so the two definitions agree.
+Condrey's files credit the slip target and C_m to external notes of 2 and 3 October without naming their author.
+
+**What readers would have seen.** Packet a and the revision named Foltz-Smith only in the essay's `Sources` field.
+MarkdownToNotebook drops that field, so the posted notebook would have shown no trace of the map. The notebook check now
+counts such sources and the seal refuses them.

@@ -3,7 +3,13 @@ import Ruliology.CellularAutomata.Rule30FourFronts
 
 /-! Quiet stretches beside 0111. The following three kit excerpts supply
 the driven step, moving-edge deadline and single-seed clock missing from the pin.
-New arguments begin in Rule30Submission.Rule30Quiet. -/
+New arguments begin in Rule30Submission.Rule30Quiet.
+
+The question is the first in the Rule 30 research map of Russell Foltz-Smith
+(un1crom.github.io/rule30). The comparison at distance 28, the five-hit word, the
+component around 825650 and closed white sets of prefixes come from David L. Condrey,
+dcondrey/rule30 at commit 3bf7ccfb, experiments/rule30/bare-wall-return and
+experiments/rule30/safe-invariant. -/
 open Ruliology.CellularAutomata
 
 /- Rule30GateTrapBranching (Tigran Nersissian with ChatGPT and Claude), kit 89a5cce, lines 17–38. -/
@@ -550,8 +556,10 @@ namespace Rule30Submission.Rule30Quiet
 
 /-! ## The two patterns and the finite list of exclusions -/
 
+/-- A disagreement 28 samples apart: the phase slip of Condrey's bare-wall study. -/
 def Slip (b : Nat → Bool) (t : Nat) : Prop := b t ≠ b (t+28)
 
+/-- Condrey's five-hit word, black at 0, 3, 6, 16 and 18 modulo 28. -/
 def motif (i : Nat) : Bool :=
   decide (i % 28 = 0 ∨ i % 28 = 3 ∨ i % 28 = 6 ∨ i % 28 = 16 ∨ i % 28 = 18)
 
@@ -712,6 +720,10 @@ private theorem phase14 : ∀ p q : Fin 29,
     (∀ i : Fin 14, phase p i = phase q i) → p = q := by
   decide +kernel
 
+/-- Thirteen consecutive samples can still be ambiguous. -/
+theorem ambiguous : (5 : Nat) ≠ 17 ∧
+    ∀ i : Fin 13, phase 5 i = phase 17 i := by decide +kernel
+
 /-- The first fourteen bits suffice to recover both the type and phase. -/
 theorem identify {p q : Nat} (hp : p ≤ 28) (hq : q ≤ 28) (a : Nat)
     (h : ∀ i, i < 14 → phase p (a+i) = phase q (a+i)) : p = q := by
@@ -779,6 +791,69 @@ theorem off14 {b : Nat → Bool} {k : Nat} (hk : 13 ≤ k) (bad : Slip b k) :
   · exact ⟨k-13, by omega, by omega, fun i hi ui yes =>
         h ⟨i,by omega,by omega,yes⟩⟩
 
+/-- A run of fourteen failed starts is the shortest possible break around
+a slip. The two successful windows flanking it fix forty-three samples. -/
+def Splice (b : Nat → Bool) (j : Nat) : Prop :=
+  ∃ p q, ((p=18 ∧ q=17) ∨ (p=2 ∧ q=5)) ∧
+    (∀ i, i<28 → b (j+i) = phase p i ∧ b (j+15+i) = phase q i) ∧
+    ∀ i, i<15 → (Slip b (j+i) ↔ i=0 ∨ i=1 ∨ i=4 ∨ i=10 ∨ i=13 ∨ i=14)
+
+private theorem local_phase {b : Nat → Bool} {j : Nat} (ok : Good b j) :
+    ∃ p, p ≤ 28 ∧ ∀ i, i < 28 → b (j+i) = phase p i := by
+  obtain ⟨p,hp,m⟩ := ok
+  by_cases w : p = 28
+  · exact ⟨28, by omega, fun i hi => by rw [m _ (by omega) (by omega), w, white, white]⟩
+  · refine ⟨(p+j)%28,by omega, fun i hi => ?_⟩
+    rw [m _ (by omega) (by omega)]
+    simp only [phase,ite_eq_right w,ite_eq_right (show (p+j)%28 ≠ 28 by omega),
+      motif, Nat.mod_add_mod, Nat.add_assoc]
+
+set_option maxHeartbeats 1000000 in
+private theorem joint : ∀ p q : Fin 29,
+    (∀ i : Fin 13, phase p (15+i.val) = phase q i.val) →
+    (∃ i : Fin 15, phase p i.val ≠ phase q (13+i.val)) →
+    ((p.val=18 ∧ q.val=17) ∨ (p.val=2 ∧ q.val=5)) ∧
+    ∀ i : Fin 15, (phase p i.val ≠ phase q (13+i.val) ↔
+      i.val=0 ∨ i.val=1 ∨ i.val=4 ∨ i.val=10 ∨ i.val=13 ∨ i.val=14) := by
+  decide +kernel
+
+theorem splice {b : Nat → Bool} {j k : Nat}
+    (left : Good b j) (right : Good b (j+15))
+    (lo : j ≤ k) (hi : k < j+15) (bad : Slip b k) :
+    Splice b j := by
+  obtain ⟨p,hp,P⟩ := local_phase left
+  obtain ⟨q,hq,Q⟩ := local_phase right
+  have eq (i : Nat) (h : i<15) : Slip b (j+i) ↔ phase p i ≠ phase q (13+i) := by
+    unfold Slip
+    rw [P _ (by omega), show j+i+28 = j+15+(13+i) by omega, Q _ (by omega)]
+  obtain ⟨r,sl⟩ := joint ⟨p,by omega⟩ ⟨q,by omega⟩
+    (fun i => by
+      change phase p (15+i.val) = phase q i.val
+      rw [← P _ (by omega), ← Q _ (by omega), Nat.add_assoc])
+    ⟨⟨k-j,by omega⟩, (eq (k-j) (by omega)).mp (by rwa [show j+(k-j)=k by omega])⟩
+  exact ⟨p,q,r,fun i h => ⟨P i h,Q i h⟩,fun i h => (eq i h).trans (sl ⟨i,h⟩)⟩
+
+theorem off15_or_splice {b : Nat → Bool} {k : Nat} (hk : 14 ≤ k) (bad : Slip b k) :
+    (∃ s, k ≤ s+14 ∧ s ≤ k+1 ∧ ∀ i, s ≤ i → i < s+15 → ¬ Good b i) ∨
+    ∃ j, j ≤ k ∧ k < j+15 ∧ Splice b j ∧ ∀ i, j < i → i < j+15 → ¬ Good b i := by
+  obtain ⟨s,lo,hi,all⟩ := off14 (by omega : 13 ≤ k) bad
+  by_cases l : Good b (s-1)
+  · by_cases r : Good b (s+14)
+    · right
+      rw [show s+14 = s-1+15 by omega] at r
+      exact ⟨s-1,by omega, by omega,splice l r (by omega) (by omega) bad,
+        fun i u v => all i (by omega) (by omega)⟩
+    · left
+      refine ⟨s,by omega,by omega,fun i u v => ?_⟩
+      by_cases h : i=s+14
+      · rwa [h]
+      · exact all i u (by omega)
+  · left
+    refine ⟨s-1,by omega,by omega,fun i u v => ?_⟩
+    by_cases h : i=s-1
+    · rwa [h]
+    · exact all i (by omega) (by omega)
+
 theorem off_forces_slip {b : Nat → Bool} {lo s : Nat} (test : QuietTest b lo)
     (start : lo ≤ s) (off : ¬ Good b s) :
     ∃ t, s ≤ t ∧ t < s+100 ∧ Slip b t := by
@@ -829,6 +904,171 @@ theorem physical_splice :
       exact shared ⟨i,by omega⟩ hi
     · rfl
   exact ⟨bad,l,r,fun i hi ui ok => bridge ok r ui (by omega) (by omega) bad⟩
+
+/-! ## Sharpness for a driven east in the component -/
+
+/-- A finite east with white centre ticks at multiples of four. -/
+def returnSeed : Nat :=
+  972642040210275136858283123289591812653362
+
+private theorem stepLow (b : Bool) {w x y : Nat} (h : x % 2^(w+1) = y % 2^(w+1)) :
+    rightStep b x % 2^w = rightStep b y % 2^w := by
+  have bit (i : Nat) (hi : i<w+1) : x.testBit i = y.testBit i := by
+    have he := congrArg (fun z : Nat => z.testBit i) h
+    simpa [Nat.testBit_mod_two_pow, hi] using he
+  apply Nat.eq_of_testBit_eq
+  intro i
+  by_cases hi : i<w
+  · simp only [Nat.testBit_mod_two_pow,decide_eq_true hi,Bool.true_and,
+      Rule30GateTrapBranching.rightStep_bit,bit i (by omega),bit (i-1) (by omega),
+      bit (i+1) (by omega)]
+  · simp [Nat.testBit_mod_two_pow,hi]
+
+private theorem blockLow {w x y : Nat} (h : x % 2^(w+4) = y % 2^(w+4)) :
+    blocks x 1 % 2^w = blocks y 1 % 2^w :=
+  stepLow true (stepLow true (stepLow true (stepLow false h)))
+
+/-- The prefix 107551026 reached at sample 138, with the 26 prefixes of the closed
+white set C_2 at width 27 in Condrey's safe invariants. -/
+def lockRows : List Nat :=
+  [1743154,2693426,10131762,11082034,19470642,26908978,27859250,36247858,43686194,
+   44636466,60463410,61413682,68852018,69802290,77240626,78190898,86579506,94017842,
+   94968114,99162418,103356722,107551026,110795058,111745330,127572274,128522546,132716850]
+
+set_option maxHeartbeats 3000000 in
+private theorem closed27 : ∀ z ∈ lockRows, ∀ h : Fin 16,
+    blocks (2^27*h.val + z) 1 % 2^27 ∈ lockRows := by
+  decide +kernel
+
+private theorem lock_next (x : Nat) (h : x % 2^27 ∈ lockRows) :
+    blocks x 1 % 2^27 ∈ lockRows := by
+  let b : Fin 16 := ⟨x % 2^31 / 2^27, by omega⟩
+  have e : 2^27*b.val + x%2^27 = x%2^31 := by dsimp [b]; omega
+  have a := closed27 _ h b
+  rw [e] at a
+  exact (blockLow (w:=27) (x:=x%2^31) (y:=x) (by exact Nat.mod_mod _ _)) ▸ a
+
+private theorem coneLow (t w x y : Nat)
+    (h : x % 2^(w+4*t) = y % 2^(w+4*t)) :
+    blocks x t % 2^w = blocks y t % 2^w := by
+  induction t generalizing w with
+  | zero => exact h
+  | succ t ih =>
+    exact blockLow (w:=w) (ih (w+4) (by rwa [show w+4+4*t=w+4*(t+1) by omega]))
+
+private theorem prefix579 {x : Nat} (hx : x % 2^579 = returnSeed) (t : Nat) (ht : t ≤ 138) :
+    blocks x t % 2^27 = blocks returnSeed t % 2^27 := by
+  apply coneLow
+  conv => rhs; rw [← hx]
+  exact (Nat.mod_mod_of_dvd x (Nat.pow_dvd_pow 2 (by omega : 27+4*t ≤ 579))).symm
+
+private theorem after138 {x : Nat} (hx : x % 2^579 = returnSeed) (t : Nat) (ht : 138 ≤ t) :
+    blocks x t % 2^27 ∈ lockRows := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    by_cases start : t=137
+    · subst t
+      rw [prefix579 hx _ (by omega)]
+      decide +kernel
+    exact lock_next _ (ih (by omega))
+
+private theorem low_bit (x : Nat) : (x%2^27).testBit 0 = x.testBit 0 := by
+  rw [Nat.testBit_mod_two_pow,decide_eq_true (by decide : 0 < 27),Bool.true_and]
+
+set_option maxHeartbeats 4000000 in
+private theorem before138 : ∀ i : Fin 138, sample returnSeed i =
+    decide (i.val=128 ∨ i.val=131) := by decide +kernel
+
+theorem return_word {x : Nat} (hx : x % 2^579 = returnSeed) (k : Nat) :
+    sample x k = true ↔ k=128 ∨ k=131 := by
+  unfold sample
+  rw [← low_bit]
+  by_cases h : k < 138
+  · rw [prefix579 hx _ (by omega), low_bit]
+    have a := before138 ⟨k,h⟩
+    change (blocks returnSeed k).testBit 0 = decide (k=128 ∨ k=131) at a
+    rw [a,decide_eq_true_eq]
+  have clean : ∀ v ∈ lockRows, Nat.testBit v 0 = false := by decide +kernel
+  rw [clean _ (after138 hx k (by omega))]
+  simp; omega
+
+/-- The graph controlling the first twenty eastern cells. Four new
+eastern bits are exposed when passing to the next sample. -/
+def route20 (r : Nat) : List (Fin 16) → Nat
+  | [] => r
+  | b::bs => route20 (blocks (r + 2^20*b.val) 1 % 2^20) bs
+
+def Reaches20 (u v : Nat) : Prop := ∃ bs, route20 u bs = v
+
+/-- Condrey's component A: paths from 825650 and back in the graph on twenty eastern cells. -/
+def InA (v : Nat) : Prop := Reaches20 825650 v ∧ Reaches20 v 825650
+
+private theorem trans20 {u v w : Nat} (a : Reaches20 u v) (b : Reaches20 v w) :
+    Reaches20 u w := by
+  obtain ⟨bs,rfl⟩ := a
+  obtain ⟨cs,rfl⟩ := b
+  refine ⟨bs++cs,?_⟩
+  induction bs generalizing u with
+  | nil => rfl
+  | cons b bs ih => exact ih
+
+private theorem step20 (x t : Nat) :
+    Reaches20 (blocks x t % 2^20) (blocks x (t+1) % 2^20) := by
+  let y := blocks x t
+  let b : Fin 16 := ⟨y % 2^24 / 2^20, by omega⟩
+  have eq : y%2^20 + 2^20*b.val = y%2^24 := by dsimp [b]; omega
+  refine ⟨[b],?_⟩
+  change blocks (y%2^20 + 2^20*b.val) 1 % 2^20 = blocks y 1 % 2^20
+  rw [eq]
+  exact blockLow (w:=20) (Nat.mod_mod _ _)
+
+private theorem forward20 (x t u : Nat) (h : t ≤ u) :
+    Reaches20 (blocks x t % 2^20) (blocks x u % 2^20) := by
+  induction u with
+  | zero => rw [show t=0 by omega]; exact ⟨[],rfl⟩
+  | succ u ih =>
+    by_cases eq : t=u+1
+    · subst t; exact ⟨[],rfl⟩
+    exact trans20 (ih (by omega)) (step20 _ _)
+
+theorem return_component {x : Nat} (hx : x % 2^579 = returnSeed) (t : Nat) :
+    InA (blocks x t % 2^20) := by
+  have init : Reaches20 825650 (blocks x 0 % 2^20) := by
+    rw [blocks, ← Nat.mod_mod_of_dvd x (Nat.pow_dvd_pow 2 (by decide : 20 ≤ 579)), hx]
+    exact ⟨[1,0,3,1,1,0,1,0,1,1,0],by decide +kernel⟩
+  refine ⟨trans20 init (forward20 x 0 t (by omega)),?_⟩
+  let u := max t 138
+  refine trans20 (forward20 x t u (by unfold u; omega)) ?_
+  have proj : ∀ v ∈ lockRows, v%2^20=596274 ∨ v%2^20=694578 := by decide +kernel
+  have r := proj _ (after138 hx u (by unfold u; omega))
+  rw [Nat.mod_mod_of_dvd _ (Nat.pow_dvd_pow 2 (by decide : 20 ≤ 27))] at r
+  rcases r with h|h
+  · rw [h]; exact ⟨[4,2,1,0],by decide +kernel⟩
+  · rw [h]; exact ⟨[0,4,2,1,0],by decide +kernel⟩
+
+/-- An entire family of driven rows realizes exactly four changes.
+The centre is supplied externally. No singleton prehistory is asserted. -/
+private theorem four_on_prefix (x : Nat) (hx : x % 2^579 = returnSeed) :
+    (∀ t, InA (blocks x t % 2^20)) ∧
+    (∀ t, sample x t = true ↔ t=128 ∨ t=131) ∧
+    ∀ i, Slip (sample x) i ↔ i=100 ∨ i=103 ∨ i=128 ∨ i=131 := by
+  refine ⟨return_component hx,return_word hx,fun i => ?_⟩
+  unfold Slip
+  have a := return_word hx i
+  have b := return_word hx (i+28)
+  cases f : sample x i <;> cases g : sample x (i+28) <;>
+    simp [f,g] at a b ⊢ <;> omega
+
+set_option exponentiation.threshold 600 in
+theorem four_attained (tail : Nat) :
+    let x := returnSeed + 2^579 * tail
+    (∀ t, InA (blocks x t % 2^20)) ∧
+    (∀ t, sample x t = true ↔ t=128 ∨ t=131) ∧
+    ∀ i, Slip (sample x) i ↔ i=100 ∨ i=103 ∨ i=128 ∨ i=131 := by
+  apply four_on_prefix
+  rw [Nat.add_mul_mod_self_left]
+  decide +kernel
 
 /-! ## Counting changes between two quiet stretches -/
 
@@ -1302,37 +1542,80 @@ def Tail (T : Nat) : Prop :=
 
 def samples (T k : Nat) : Bool := cell (T+4*k) 1
 
-/-- No eastern graph input. The endpoint is the first of the two ticks.
-Compare `Rule30LagDiscrepancy.singleton_window`, whose window at a general lag ends before 2u+p. -/
-theorem one {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176968 ≤ a+112) :
-    ∃ k, a ≤ T+4*k ∧ T+4*k+87724 ≤ 2*a ∧ Slip (samples T) k := by
-  have matchC (j : Nat) : cell (a+112+j) 0 = cell (a+j) 0 := by
-    have e := h (a+112+j) (by omega)
-    have f := h (a+j) (by omega)
-    have same : cell (a+112+j) 0 = false ↔ cell (a+j) 0 = false := by
-      rw [e,f]
+/-- The finite centre comparison forces simultaneous discrepancies at
+both neighbours on a white tick. The lag p is arbitrary. -/
+theorem finite_lag {a p : Nat} (hp : 0 < p) (old : 176968 ≤ a+p)
+    (hc : ∀ t, a ≤ t → t+87835 ≤ 2*a+p → cell (t+p) 0 = cell t 0) :
+    ∃ t, a ≤ t ∧ t+87836 ≤ 2*a+p ∧ cell t 0 = false ∧ cell (t+p) 0 = false ∧
+      cell t 1 ≠ cell (t+p) 1 ∧ cell t (-1) ≠ cell (t+p) (-1) := by
+  obtain ⟨i,hi,w,v,f,g⟩ := white_witness (u:=a) (s:=a+p)
+    (by decide : 0 < 16) (by omega) (settled_later front old) (by omega) (fun i hi => by
+      rw [show a+p+i=a+i+p by omega]
+      exact hc _ (by omega) (by omega))
+  refine ⟨a+i,by omega,by omega,v,?_⟩
+  rw [show a+i+p=a+p+i by omega]
+  exact ⟨w,Ne.symm f,Ne.symm g⟩
+
+/-- On a finite stretch of the centre, only the white dates matter. -/
+theorem sampled_lag {T a p : Nat} (ha : T ≤ a) (hp : 0 < p) (old : 176968 ≤ a+4*p)
+    (run : ∀ t, a ≤ t → t+87835 ≤ 2*a+8*p →
+      (cell t 0 = false ↔ ∃ k : Nat, t = T+4*k)) :
+    ∃ k, a ≤ T+4*k ∧ T+4*k+87836 ≤ 2*a+4*p ∧ samples T k ≠ samples T (k+p) := by
+  have hc (t : Nat) (l : a ≤ t) (u : t+87835 ≤ 2*a+4*p) :
+      cell (t+4*p) 0 = cell t 0 := by
+    have same : cell (t+4*p) 0 = false ↔ cell t 0 = false := by
+      rw [run _ (by omega) (by omega),run _ l (by omega)]
       constructor
       · rintro ⟨k,hk⟩
-        exact ⟨k-28,by omega⟩
+        exact ⟨k-p,by omega⟩
       · rintro ⟨k,hk⟩
-        exact ⟨k+28,by omega⟩
-    cases u : cell (a+112+j) 0 <;> cases v : cell (a+j) 0 <;> simp [u,v] at same ⊢
-  obtain ⟨i,hi,_,white,flip,_⟩ := white_witness (u:=a) (s:=a+112)
-    (by decide : 0 < 16) (by omega) (settled_later front old) (by omega) (fun i _ => matchC i)
-  obtain ⟨k,hk⟩ := (h (a+i) (by omega)).mp white
-  refine ⟨k, by omega, by omega, ?_⟩
-  unfold Slip samples
-  rw [← hk, show T+4*(k+28)=a+112+i by omega]
-  exact Ne.symm flip
+        exact ⟨k+p,by omega⟩
+    cases f : cell (t+4*p) 0 <;> cases g : cell t 0 <;> simp [f,g] at same ⊢
+  obtain ⟨t,l,u,w,_,f,_⟩ := finite_lag (by omega : 0 < 4*p) old hc
+  obtain ⟨k,hk⟩ := (run _ l (by omega)).mp w
+  refine ⟨k,by omega,by omega,?_⟩
+  unfold samples
+  rw [← hk,show T+4*(k+p)=t+4*p by omega]
+  exact f
 
-/-- Fourteen consecutive starting dates fail every one of the 29 templates.
-Only the singleton tail is hypothesised. The finite tests are unnecessary. -/
-theorem off_deadline {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176804 ≤ a) :
+/-- The 112-tick comparison used for the departure count. -/
+theorem one {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176968 ≤ a+112) :
+    ∃ k, a ≤ T+4*k ∧ T+4*k+87724 ≤ 2*a ∧ Slip (samples T) k := by
+  obtain ⟨k,l,u,f⟩ := sampled_lag ha (by decide : 0 < 28) old
+    (fun t v _ => h t (by omega))
+  exact ⟨k,l,by omega,f⟩
+
+/-- Only a finite centre segment is required. The 14 failed starts
+are consecutive in sample time, hence spaced four ticks apart. -/
+theorem finite_off {T a : Nat} (ha : T ≤ a) (old : 176804 ≤ a)
+    (run : ∀ t, a ≤ t → t+87456 ≤ 2*a → (cell t 0 = false ↔ ∃ k : Nat, t = T+4*k)) :
     ∃ s, a ≤ T+4*s ∧ T+4*(s+13)+87564 ≤ 2*a ∧
       ∀ i, s ≤ i → i < s+14 → ¬ Good (samples T) i := by
-  obtain ⟨k,hk,lim,hs⟩ := one (a:=a+52) h (by omega) (by omega)
-  obtain ⟨s,u,v,w⟩ := off14 (by omega : 13 ≤ k) hs
+  obtain ⟨k,hk,lim,hs⟩ := sampled_lag (T:=T) (a:=a+52) (by omega)
+    (by decide : 0 < 28) (by omega) (fun t l u => run _ (by omega) (by omega))
+  obtain ⟨s,u,v,w⟩ := off14 (b:=samples T) (by omega : 13 ≤ k) hs
   exact ⟨s,by omega,by omega,w⟩
+
+/-- Either fifteen consecutive windows fail, or the interruption
+between two successes has exactly the six prescribed changes. -/
+theorem finite_alternative {T a : Nat} (ha : T ≤ a) (old : 176800 ≤ a)
+    (run : ∀ t, a ≤ t → t+87444 ≤ 2*a → (cell t 0 = false ↔ ∃ k : Nat, t = T+4*k)) :
+    (∃ s, a ≤ T+4*s ∧ T+4*(s+14)+87552 ≤ 2*a ∧
+      ∀ i, s ≤ i → i < s+15 → ¬ Good (samples T) i) ∨
+    ∃ j, a ≤ T+4*j ∧ T+4*(j+15)+87552 ≤ 2*a ∧ Splice (samples T) j ∧
+      ∀ i, j < i → i < j+15 → ¬ Good (samples T) i := by
+  obtain ⟨k,hk,lim,hs⟩ := sampled_lag (T:=T) (a:=a+56) (by omega)
+    (by decide : 0 < 28) (by omega) (fun t l u => run _ (by omega) (by omega))
+  rcases off15_or_splice (b:=samples T) (by omega : 14 ≤ k) hs with
+    ⟨s,u,v,w⟩ | ⟨s,u,v,w,g⟩
+  · exact .inl ⟨s,by omega,by omega,w⟩
+  · exact .inr ⟨s,by omega,by omega,w,g⟩
+
+/-- For an infinite 0111 tail every such interval qualifies. -/
+theorem off_deadline {T a : Nat} (h : Tail T) (ha : T ≤ a) (old : 176804 ≤ a) :
+    ∃ s, a ≤ T+4*s ∧ T+4*(s+13)+87564 ≤ 2*a ∧
+      ∀ i, s ≤ i → i < s+14 → ¬ Good (samples T) i :=
+  finite_off ha old (fun t l _ => h t (by omega))
 
 theorem four {T a : Nat} (h : Tail T) (ha : T+124 ≤ a) (old : 175656 ≤ a)
     (test : Tests (samples T) 31) :

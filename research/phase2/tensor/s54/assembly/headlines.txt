@@ -10,3 +10,11 @@ Rule30Submission.Rule30Quiet.local_four
 Rule30Submission.Rule30Quiet.one
 Rule30Submission.Rule30Quiet.off_deadline
 Rule30Submission.Rule30Quiet.four
+Rule30Submission.Rule30Quiet.ambiguous
+Rule30Submission.Rule30Quiet.splice
+Rule30Submission.Rule30Quiet.off15_or_splice
+Rule30Submission.Rule30Quiet.finite_lag
+Rule30Submission.Rule30Quiet.sampled_lag
+Rule30Submission.Rule30Quiet.finite_off
+Rule30Submission.Rule30Quiet.finite_alternative
+Rule30Submission.Rule30Quiet.four_attained

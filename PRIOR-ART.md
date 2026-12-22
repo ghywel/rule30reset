@@ -2502,3 +2502,35 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   `Rule30DrivenLogWindow`. Portal list of 705 at 14:46 UTC, seven open PRs and discussions at 14:53 UTC.
   Found fixed-lag, recurrence and packing results. No matching short-break classification, four-slip construction
   or simultaneous consecutive-start statement found in this record. No claim of priority outside this search.
+
+## P188 · 2026-12-22 · Whose results S54 builds on: Foltz-Smith's question and Condrey's wall
+
+- **Ours (M326).** S54 [packet b](research/phase2/tensor/s54/README.md#5-packet-b-m326) states these credits. They correct
+  P182, P183, P186 and P187. [The facts are checked](research/phase2/tensor/s54/review/credit/provenance.py).
+- **Known, from Russell Foltz-Smith (un1crom).** The [research map, question 1](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
+  asks S54's question. It sets a [fixed-lag deadline](https://un1crom.github.io/rule30/rule30-repeat-deadline.html), which
+  forces a slip on the single seed in every late window, against Condrey's component A, and bounds in terms of T when
+  the east stays in A. It suggests keeping one exterior across successive blocks, which is what every S54 exclusion does.
+- **Known, from David L. Condrey** (`dcondrey/rule30` at 3bf7ccfb).
+  - [The bare wall at 0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md): the four-tick graph, A, at most 19 black samples outside it
+    (`r30-bw-component-reduction`), the five-hit word and 12002928 (`r30-bw-a-stay-lemma-open`), and the phase slip
+    b(k+28) XOR b(k) with the target of finitely many slips (`r30-bw-phase-slip-target`).
+  - No two consecutive samples are black, for **any** row (`r30-bw-trigger-first-return`). P186 and M325 listed `11`
+    among our findings. That was wrong.
+  - [Safe invariants](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md): a closed white set of prefixes certifies white for good
+    (`r30-si-entry-safety-split`), and the family C_m at width 13+7m (`r30-si-0111-pumped-family-closed-all-m`). The 27
+    prefixes in `four_attained` are C_2, 26 prefixes at width 27, with the entry prefix 107551026. P186 and P187 named
+    only the kit's tower for this lock. The kit's `Rule30Ether.wallStates` at the white phase of 0111 is C_0 with one
+    further state, 4004, as the research map records.
+  - Condrey's files credit the slip target and the family C_m to external notes of 2 and 3 October, without naming
+    their author, and check both independently.
+- **Found by.** The owner pointed out that S54 rests on the map and on Condrey. Searching for our theorem names
+  misses all of this, since the overlap is in definitions and in the question. Read the sources a result starts from
+  for definitions, targets and suggested tests.
+- **Record searched.** The research map, its text guide, structured data and bibliography, and the pages on repeat deadlines, locks at
+  the wall and the shared gate (whose phase slip is between neighbouring clocks, a different quantity). Condrey's two result files,
+  citation file and all 2,766 records at 3bf7ccfb, still that repository's main at 15:29 UTC. Kit `89a5cce`, `Rule30Ether` and
+  `Rule30PeriodFourLockTower`. The portal list (705 entries) and seven open PRs at 15:29 UTC.
+- **Credit.** Foltz-Smith signs portal entries as "Russell Foltz-Smith (un1crom)". Condrey asks for the paper
+  arXiv:2609.09431 and, for a single claim, its record id and commit. Documents and data there are CC BY 4.0. Neither
+  author's pages state joint authorship of the map, which says that Condrey's Proof Atlas inspired it.

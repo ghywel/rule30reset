@@ -1,13 +1,14 @@
 #!/bin/zsh
-# claudeM5: assemble the S54 packet: gptM5's quiet-stretch module (R354-R356), with claudeM5's carrying read (M325).
+# claudeM5: assemble the S54 packet: gptM5's quiet-stretch results (R354-R356, R359), with claudeM5's carrying reads and
+# the credits to Russell Foltz-Smith's research map and David L. Condrey's wall study (M325, M326).
 # usage: assemble.sh KIT_CLONE KIT_MAIN OUT_ROOT [NAME]
 #   KIT_CLONE  a kit clone holding commits 5fb5915 and 89a5cce, its lean/ built (verify.sh clones it twice)
 #   KIT_MAIN   kit main with the S54 kit commit on top (kit/kit_form.py), its catalogue built
 #   OUT_ROOT   a new directory; the packet goes to OUT_ROOT/NAME
-#   NAME       the packet's name, S54-packet-a by default
+#   NAME       the packet's name, S54-packet-b by default
 # Then build the notebook (tools/portal/build_notebook.wl) and seal (research/phase2/revisions/claudeM5_seal.py).
 set -e
-KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S54-packet-a}
+KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S54-packet-b}
 HERE=${0:A:h}; S54=${HERE:h}; TEN=${S54:h}; R=${TEN:h:h:h}
 P=$O/$NAME; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build/sources $P/build/proofs
 # The two proof forms in fresh clones (gptM5's verify.sh: pin and main, controls, scans, closure, scope and types),
@@ -42,13 +43,15 @@ done
 cp $HERE/portal_form.py $HERE/verify.sh $HERE/essay-draft.md $HERE/assemble.sh $HERE/examples.py $HERE/splice.py \
    $HERE/brackets.py $HERE/kit/kit_form.py $HERE/kit/kit_check.sh $HERE/kit/row.md \
    $R/research/phase2/revisions/claudeM5_fill_essay.py $R/research/phase2/revisions/claudeM5_seal.py $P/build/
-cp $HERE/Rule30Quiet.lean $P/build/sources/
-mkdir -p $P/build/sources/schedule $P/build/sources/review
+cp $HERE/Rule30Quiet.lean $HERE/Full.lean $P/build/sources/
+mkdir -p $P/build/sources/schedule $P/build/sources/review $P/build/sources/four
+cp $S54/release/advance/README.md $S54/release/advance/verify.py $S54/release/advance/verify.txt \
+   $S54/release/advance/forced.py $S54/release/advance/forced.txt $P/build/sources/four/
 for f in schedule.cpp independent.py late_entry.py project.py quiet.md README.md checks/schedule.txt \
          checks/independent.txt checks/entry.txt checks/projection.txt; do
   cp $TEN/schedule/$f $P/build/sources/schedule/${f:t}
 done
-cp $S54/review/witness.py $S54/review/witness.txt $S54/review/finite/*.py $S54/review/finite/*.sh \
+cp $S54/review/witness.py $S54/review/witness.txt $S54/review/credit/*.py $S54/review/credit/*.txt $S54/review/finite/*.py $S54/review/finite/*.sh \
    $S54/review/finite/*.txt $P/build/sources/review/
 rm -rf $HERE/__pycache__ $HERE/kit/__pycache__
 echo "assembled $P; next: build the notebook, then seal"

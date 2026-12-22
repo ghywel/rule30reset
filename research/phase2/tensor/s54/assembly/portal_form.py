@@ -26,7 +26,13 @@ import Ruliology.CellularAutomata.Rule30FourFronts
 
 /-! Quiet stretches beside 0111. The following three kit excerpts supply
 the driven step, moving-edge deadline and single-seed clock missing from the pin.
-New arguments begin in Rule30Submission.Rule30Quiet. -/
+New arguments begin in Rule30Submission.Rule30Quiet.
+
+The question is the first in the Rule 30 research map of Russell Foltz-Smith
+(un1crom.github.io/rule30). The comparison at distance 28, the five-hit word, the
+component around 825650 and closed white sets of prefixes come from David L. Condrey,
+dcondrey/rule30 at commit 3bf7ccfb, experiments/rule30/bare-wall-return and
+experiments/rule30/safe-invariant. -/
 open Ruliology.CellularAutomata''')
 include('GateTrapBranching', 'Tigran Nersissian with ChatGPT and Claude', 17, 38)
 include('EdgeLocation', 'Trevor Cappallo and OpenAI Codex', 24, 237)
@@ -64,5 +70,5 @@ print("    " + ", ".join(["rowAt_add'"]*(len(steps)-1)) + ",")
 print("    " + ", ".join('gap'+str(end) for _, end in steps) + "]")
 print('\n'.join(seed[95:251]))
 print('end Rule30Submission.Rule30SeedLeftSide')
-body = (src / 'Rule30Quiet.lean').read_text().split('@[expose] public section', 1)[1]
+body = (src / 'Full.lean').read_text().split('@[expose] public section', 1)[1]
 print(body.replace('Ruliology.CellularAutomata.Rule30Quiet', 'Rule30Submission.Rule30Quiet').rstrip())

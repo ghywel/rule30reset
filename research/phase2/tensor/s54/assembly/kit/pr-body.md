@@ -1,25 +1,25 @@
-Suppose the Rule 30 centre repeats 0111 from a white tick T. Read site 1 on the white ticks, b(k) at T+4k, and compare it with b(k+28), 112 ticks later. How often must the eastern neighbour change?
+## Detect breaks in quiet stretches on finite 0111 intervals
 
-`Rule30Quiet` gives a deadline for the single seed with no further hypothesis. Given explicit finite eastern tests as hypotheses, it also classifies long quiet stretches and counts the changes between them.
+Sample site 1 at the white centre dates T+4k. Compare a sample with the one 28 places later and call a disagreement a slip. When testing a 28-sample window, allow all white or any rotation of the five-hit pattern 1001001000000000101000000000.
 
-### Results
+* `ambiguous` and `identify` give the exact recognition length. Rotations 5 and 17 agree on thirteen samples. Fourteen distinguish every pair, including white.
+* `off14` gives fourteen consecutive failed starts around any slip at index k ≥ 13. For k ≥ 14, `off15_or_splice` gives fifteen failures or exactly fourteen between matches. In the latter case `splice` gives both possible records. The local phases are (18,17) or (2,5). Among the fifteen available comparisons, precisely offsets 0, 1, 4, 10, 13 and 14 from the first matching start slip.
+* `finite_lag` applies `Rule30EdgeLocation.white_witness` to a settled western front. If a positive lag p has u+p ≥ 176968 and the single-seed centres match at that lag for u ≤ t ≤ 2u+p−87835, both neighbours differ at that lag on a white date in [u, 2u+p−87836]. `sampled_lag` gives the eastern discrepancy at any positive sample lag under a finite 0111 hypothesis.
+* `finite_off` places fourteen failed starts in [a, 2a−87564] for a ≥ max(T,176804) when the centre is white exactly on the dates T+4k from a through 2a−87456. `finite_alternative` places the fifteen failures or the two flanking matches and intervening failures in [a, 2a−87552] for a ≥ max(T,176800) under that same centre condition from a through 2a−87444. Starts are four ticks apart.
 
-* Twenty-nine calendars are relevant: all white and the 28 phases of the five-hit word 1001001000000000101000000000. `identify` and `distances` show that fourteen readings determine the calendar and thirteen do not. Distinct phases differ in at least six places, and white differs from each phase in five.
-* `off14`: a slip at k ≥ 13 forces fourteen consecutive window starts matching no calendar, among k−13 to k+14. This holds for every bit sequence. `physical_splice` attains it on a finite driven east, using `Rule30GateTrapBranching.rightStep`.
-* `one`: for the single seed under the 0111 tail, every u ≥ max(T, 176856) has a slip with first tick in [u, 2u−87724]. It applies `Rule30EdgeLocation.white_witness` at lag 112 with the 16-tick clock from `Rule30SeedLeftSide` and `Rule30FourFronts`. `off_deadline` then places fourteen consecutive failed starts in [a, 2a−87564] for every a ≥ max(T, 176804).
-* `QuietTest`, `Tests` and `Ends` state the finite eastern tests as hypotheses. They are computed outside Lean, on Condrey's 20-cell component A. Given them, 100 quiet comparisons force one calendar on 128 samples (`classify`), and a failed start predicts a slip within 100 comparisons (`off_forces_slip`).
-* `groupCost`: a nonempty group of slips between two such quiet stretches costs at least four, an odd number at least five when the type changes, and an even number at least six between five-hit phases. `equality` shows that four forces a single 1001 between white stretches, with slips at i, i+3, i+28 and i+31.
-* `local_four` and `four`: with the tests from sample 31, every slip at k ≥ 331 has four within 300 samples, and four slips have first ticks in [a, 2a−84124] for every a ≥ max(T+124, 175656).
+## Credit
 
-### Relation to the catalogue
+The question is the first in Russell Foltz-Smith’s [Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall): can the east keep changing on schedule beside a repeating 0111? The map sets Foltz-Smith’s [fixed-lag deadline](https://un1crom.github.io/rule30/rule30-repeat-deadline.html) for the single seed against David L. Condrey’s [study of the bare wall at 0111](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md). The five-hit word and the comparison 28 samples apart, which Condrey calls a phase slip, come from that study. Its records are `r30-bw-a-stay-lemma-open` and `r30-bw-phase-slip-target` at commit 3bf7ccfb. This module proves what must surround a slip.
 
-`Rule30LagDiscrepancy.singleton_window` finds a lag disagreement at site 1 before 2u+p for any lag p. `one` uses the settled diagonals to end the window at 2u−87724 for p = 112. `Rule30QuantitativeMaskedJen.defect_window` gives doubling windows under an aligned mask. In `Rule30PeriodFourLockTower`, entry into the ether lock fixes site 1 on every later white tick. The results here describe what must surround each disagreement.
+## Relation to the catalogue
 
-Whether the single seed can sustain the 0111 tail remains open, and so does whether four slips are attained with both full quiet flanks.
+Molina’s `Rule30LagDiscrepancy.Window.singleton_window` already gives a lag discrepancy before 2u+p. The sharpened interval uses Cappallo’s moving-edge theorem with the settling bounds in `Rule30SeedLeftSide` and `Rule30FourFronts`. The contribution here is to turn a discrepancy into a whole run of failed windows and identify the shortest possible interruption. The exact run alternative works for arbitrary bit streams. No infinite repeating tail or eastern graph calculation is assumed.
 
-### Checks
+The [portal essay](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}) also gives driven examples, including an excursion with exactly four slips, and a classification with explicit finite-test hypotheses. These additional results stay in the essay. Whether the centre ever settles into 0111 remains open.
 
-On kit `89a5cce`, Lean 4.35.0 builds the module with warnings as errors. The full catalogue builds with it (936 jobs, cached dependencies). The partial checker passes 12/12 on 362 constants with no new axioms. The missing-name control fails and `leanchecker` passes. Only generated recursors and equations fall outside the dependencies of the twelve claims. The compatible portal version passes the same twelve claims on 602 constants at `5fb5915`. The catalogue count is left for the merge batch.
+## Checks
+
+Lean 4.35.0 at `89a5cce`, warnings as errors for the module. The catalogue build passed with cached dependencies and both changed targets rebuilt (936 jobs). The partial checker accepted nine claims on 133 constants. The negative control was rejected. Kernel replay passed, with no new axioms. Only two generated equations fall outside the dependencies of those claims. Their nine statements match the corresponding claims checked at portal pin `5fb5915`.
 
 [Rule 30 Prize entry {PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}). Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 

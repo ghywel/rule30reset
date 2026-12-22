@@ -23,6 +23,7 @@ build = json.loads((packet / 'build.json').read_text())
 for k in ('built', 'embedded_source_matches', 'abstract_matches', 'kernelcheck_ok', 'iconized'):
     assert build.get(k) is True, (k, build.get(k))
 assert build.get('failed_outputs') == 0 and build.get('message_cells') == 0 and build.get('local_paths') == 0, build
+assert build.get('hidden_sources') == 0, 'the notebook never links a listed source: ' + str(build.get('hidden_sources'))
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 skip = {'pins.json', 'response.private.json'}
 files = {str(p.relative_to(packet)): sha(p) for p in sorted(packet.rglob('*')) if p.is_file() and p.name not in skip}

@@ -1,12 +1,7 @@
-"""claudeM5: write the kit form of S54, the catalogue module Rule30Quiet, with its import and row.
+"""Write the kit form of S54: the reusable detection results (gptM5, R359), their import and catalogue row (credits: M326).
 
 usage: python3 -I kit_form.py KIT_ROOT [PORTAL_ID]
-
-The module is ../Rule30Quiet.lean: gptM5's proposal/Rule30Quiet.lean (R356) with one docstring line pointing to the
-kit's singleton_window. Its digest is asserted. The `public import` goes at the end of
-lean/Ruliology.lean and the row (row.md) at the end of the table *Added in the kit* in lean/README.md, with
-`{PORTAL_ID}` filled when PORTAL_ID is given. The catalogue count in Rule30PrizeKit.lean is left alone: the
-maintainer updates it when a merge batch is assembled.
+Keep the portal placeholder for a dry review. Leave the catalogue count to the maintainer.
 """
 import hashlib, pathlib, re, sys
 
@@ -14,7 +9,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 NAME = 'Rule30Quiet'
 KITNS = 'Ruliology.CellularAutomata.'
 SOURCE = HERE.parent / (NAME + '.lean')
-DIGEST = '3401a0a6e39b953c5635df78f310343bfb7e6722b2acdfe09f917f75266f754c'
+DIGEST = '7c4f92e8c8cb38ba43a79a9d1a036c4c81625b2b9d74676303637d753d18165f'
 
 
 def kit_module():
@@ -22,7 +17,7 @@ def kit_module():
     assert hashlib.sha256(raw).hexdigest() == DIGEST, 'module changed'
     src = raw.decode('utf-8')
     for word in ('claude', 'gpt', 'R35', 'R36', 'M32', 'Rule30Submission', '.py', '.md', 'census', 'S53', 'S54',
-                 'proposal', 'sorry', 'condrey', '14179', 'native_decide'):
+                 'proposal', 'sorry', 'condrey', 'foltz', 'un1crom', '14179', 'native_decide'):
         assert word.lower() not in src.lower(), ('internal name left in the module', word)
     assert all(len(line) <= 104 for line in src.splitlines())
     assert '/-- **' not in src, 'bold docstring label'

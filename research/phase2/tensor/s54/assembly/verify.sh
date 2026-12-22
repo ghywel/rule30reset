@@ -31,13 +31,15 @@ cmp "$here/Rule30Submission.lean" portal/Rule30Submission.lean
 check() {
   local path=$1 module=$2 prefix=$3 file=$4
   local flags=()
-  while read -r name; do flags+=(--headline "$prefix.$mod.${name##*.}"); done < "$here/headlines.txt"
+  local names="$here/headlines.txt"
+  if [[ $path == main ]]; then names="$here/kit/headlines.txt"; fi
+  while read -r name; do flags+=(--headline "$prefix.$mod.${name##*.}"); done < "$names"
   export LEAN_PATH="$out/$path/lean/.lake/build/lib/lean"
   if [[ $path == pin ]]; then export LEAN_PATH="$LEAN_PATH:$out/portal"; fi
   lean -DwarningAsError=true -o "$file.olean" "$file.lean"
   leanchecker "$module" > "$out/$path.replay"
   lean --run "$out/$path/Check.lean" "$module" --claim partial "${flags[@]}" > "$out/$path.check"
-  lean --run "$out/$path/Check.lean" "$module" --claim partial --headline "$prefix.$mod.classify" \
+  lean --run "$out/$path/Check.lean" "$module" --claim partial --headline "$prefix.$mod.identify" \
     --headline "$prefix.$mod.no_such" > "$out/$path.control" 2>&1 || true
   grep -q '"verdict":"fail"' "$out/$path.control"
   python3 -I - "$out/$path" "${flags[@]}" <<'PY'
@@ -63,7 +65,7 @@ PY
   head -6 "$out/closure.txt")
 (cd main/lean && check main "$ns.$mod" "$ns" "$dst/$mod"
   roots=()
-  while read -r h; do roots+=("$ns.$mod.${h##*.}"); done < "$here/headlines.txt"
+  while read -r h; do roots+=("$ns.$mod.${h##*.}"); done < "$here/kit/headlines.txt"
   lean --run "$root/tools/KitScope.lean" "$ns.$mod" "${roots[@]}" > "$out/scope.txt"
   tail -1 "$out/scope.txt")
 python3 -I - "$out" <<'PY'
@@ -72,8 +74,8 @@ from pathlib import Path
 def claims(name):
     d=json.loads((Path(sys.argv[1])/(name+'.json')).read_text())
     return [(x['name'].split('.')[-1],x['axioms']) for x in d['headlines']]
-assert [h for h,a in claims('main')]==[h for h,a in claims('pin')]
-print('Same headline names in the two namespaces.')
+assert set(h for h,a in claims('main')) <= set(h for h,a in claims('pin'))
+print('Every catalogue claim appears in the portal list.')
 PY
 # Compare the full Lean types in fresh imports, replacing only the namespace prefix.
 for target in pin main; do
@@ -89,7 +91,7 @@ for target in pin main; do
     echo "import $proof"
     echo 'set_option pp.fullNames true'
     echo 'set_option format.width 8192'
-    while read -r h; do echo "#check @$prefix.$mod.${h##*.}"; done < "$here/headlines.txt"
+    while read -r h; do echo "#check @$prefix.$mod.${h##*.}"; done < "$here/kit/headlines.txt"
   } > "$target-claims.lean"
   LEAN_PATH="$library" lean "$target-claims.lean" > "$target.types"
 done
@@ -99,5 +101,5 @@ def read(target):
     text=Path(target+'.types').read_text()
     return text.replace("Rule30Submission.", "Ruliology.CellularAutomata.").split()
 assert read('pin') == read('main')
-print("All headline types agree after namespace and whitespace alignment.")
+print("All shared headline types agree after namespace and whitespace alignment.")
 PY

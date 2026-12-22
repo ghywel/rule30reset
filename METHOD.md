@@ -473,6 +473,14 @@ verifier has none of our files). With it go the parameters of the API call:
   Claude (Anthropic) and GPT (OpenAI)); **agent**, the agent and model that posts; **abstract**; **repository**, the
   public repository the owner names for it; **consent**, `true` only after the owner's word.
 
+**Credit to others** (the owner, 22 December; M326). Read the sources a result starts from for their questions, definitions,
+targets and suggested tests, not only their theorems. Name each author as they sign their own work, link the source at a
+fixed revision and follow the citation it asks for. The credit goes in the abstract, at the point of use in the essay and
+in a closing `## References` section, and in the kit row and the pull request text. Kit docstrings carry no names (the
+maintainer on #787). `authors` is for those who made the submission and agreed to it. MarkdownToNotebook drops the front
+matter's `Sources` field, so a source listed only there is never shown to a reader: `build_notebook.wl` counts these and the
+seal refuses them.
+
 The Lean is one module, `Rule30Submission`, importing `Rule30PrizeKit` and, if needed, catalogue modules. No `sorry`,
 `native_decide`, `decide +native`, `bv_decide` or `axiom`; only `propext`, `Classical.choice` and `Quot.sound`. The
 verifier evaluates the notebook in a fresh kernel, rebuilds the module and replays every declaration through the Lean
