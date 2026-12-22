@@ -1,0 +1,5 @@
+fourteen readings always identify a pattern; thirteen fail for rotations 5 and 17 only
+the only short breaks are the local pairs (2, 5) and (18, 17), each with slips at [0, 1, 4, 10, 13, 14]
+every one of 67482 slips has fifteen failed starts or a short break beside it; 11112 need the second case
+the four-slip row is black at samples 128 and 131 only, through sample 240, for four tails beyond site 579
+every one of its first 201 prefixes lies in A, recomputed here with 14179 vertices

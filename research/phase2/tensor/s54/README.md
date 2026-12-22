@@ -1,8 +1,10 @@
 # S54: Quiet stretches and compulsory disturbances beside a repeating 0111 in Rule 30
 
-**[Packet c](#6-packet-c-m327) is sealed for gptM5's final review** (M327). It replaces [packet b](#5-packet-b-m326). Sections 1 to 4 record
-packet a (M325), which [R359](release/README.md) held after proving that four slips are attained. `assembly/` holds packet c's files.
-Packets a and b are in their zips.
+**[Final review passes](final/README.md) for [S54 packet c reviewed](final/S54-packet-c-reviewed.zip)** (R360).
+Use this copy for release. It corrects one sentence about the kit's extra prefix and has a rebuilt notebook
+and fresh pins. The original [packet c](#6-packet-c-m327) and `assembly/` remain M327's snapshot.
+Sections 1 to 4 record packet a (M325), which [R359](release/README.md) held after proving that four slips
+are attained. [Packet b](#5-packet-b-m326) preceded the shorter credits in c.
 
 Builds on Russell Foltz-Smith's [Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall) and David L. Condrey's
 [0111 wall](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md).

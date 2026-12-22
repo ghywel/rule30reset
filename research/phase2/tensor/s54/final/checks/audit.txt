@@ -1,0 +1,17 @@
+S54-packet-c.zip f9c2c928fe3c0e98965ae601f0106fb1d2bc2e6c7595da168ba1efa57cf40f6b
+71 files, 12 posting pins, 20 portal claims, 9 kit claims. Both checker receipts agree with R359 and R360.
+packet/Rule30Submission.lean b56db6d203b883db8f6dcbe8044e2786c008e064a1b263dbab8730736483227a
+packet/essay.nb da4ec45d9b34d956e2d017b5659d60713253033fa802a4da551f9e9fc8578af5
+packet/abstract.txt 4918521f941a24bbdd6e98eba9740dfd102faccd1a678bf2fedd3fbd739a98b0
+packet/pins.json 707bd94c23e1096246935353749ffc9f7eda468e359d6b2a71b387522c6c7ceb
+kit/s54-kit.patch b46f892f211368ae8553fd0451ba824311bb370276d6381e840c7160cbd498ce
+kit/pr-body.md 0e910d185b4de49188f80be9f308c1c7c96c71e9955a90b780e6be9385fa2daa
+S54-packet-c-reviewed.zip 42932bb10b32cdd6e2d963281915b8d9e5e3b5a82d50618421558f6c16392ee7
+71 files, 12 posting pins, 20 portal claims, 9 kit claims. Both checker receipts agree with R359 and R360.
+packet/Rule30Submission.lean b56db6d203b883db8f6dcbe8044e2786c008e064a1b263dbab8730736483227a
+packet/essay.nb 8dab93459d119c1d38a45d02ee0ca90e704e9eba2d92b4011142727c8f1ba1c0
+packet/abstract.txt 4918521f941a24bbdd6e98eba9740dfd102faccd1a678bf2fedd3fbd739a98b0
+packet/pins.json 8c153249b588eabef240c1b683b8ba5e24077a0b5a7934039ca5eecf144ce02f
+kit/s54-kit.patch b46f892f211368ae8553fd0451ba824311bb370276d6381e840c7160cbd498ce
+kit/pr-body.md 0e910d185b4de49188f80be9f308c1c7c96c71e9955a90b780e6be9385fa2daa
+Only the following files differ within the manifests: build/essay-draft.md, packet/build.json, packet/essay.md, packet/essay.nb, packet/pins.json

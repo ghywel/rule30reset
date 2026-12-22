@@ -1,0 +1,13 @@
+a1795daa2a0fcf0a444982aac2f7bfd9a9c5055c
+pin 20 headlines 722 constants, missing name rejected
+Rule30Submission at maxRecDepth 0: 722 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 722 constants, 0 rejected
+Rule30Submission: 722 own constants reach 2848 imported constants
+  Init: 2276
+  Ruliology: 572
+outside Init, Std, Lean and Ruliology: 0
+main 9 headlines 133 constants, missing name rejected
+2 of 133 local constants outside, including generated names
+Every catalogue claim appears in the portal list.
+All shared headline types agree after namespace and whitespace alignment.
+All three sealed checker receipts match.

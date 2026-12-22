@@ -1,0 +1,5 @@
+'Compare.differences' depends on axioms: [propext]
+'Compare.images' depends on axioms: [propext]
+[65607986]
+[107551026]
+26

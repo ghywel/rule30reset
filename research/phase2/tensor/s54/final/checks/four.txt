@@ -1,0 +1,9 @@
+From 107551026 the 27-bit prefixes close on 27 white states under all 16 inputs.
+All 2 projected trap states reach 825650.
+Row 179684199508178726614185797174484110917202 (138 bits), initial prefix 245330.
+Only samples 128 and 131 black through sample 138. Prefix at 138 is 107551026.
+All later samples are white, all prefixes in A. A common cone uses 579 initial cells.
+Row 972642040210275136858283123289591812653362 (140 bits), initial prefix 721202.
+Only samples 128 and 131 black through sample 138. Prefix at 138 is 107551026.
+All later samples are white, all prefixes in A. A common cone uses 579 initial cells.
+The only four slips start at [100, 103, 128, 131]

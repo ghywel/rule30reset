@@ -1,0 +1,3 @@
+✔ [934/936] Built Ruliology.CellularAutomata.Rule30Quiet (1.5s)
+✔ [935/936] Built Ruliology (1.4s)
+Build completed successfully (936 jobs).

@@ -1,0 +1,6 @@
+kit 89a5cce on 6651ffd
+row check pass {'constants': 133, 'ok': True} new axioms [] 9 of 9 headlines ok
+missing-headline control "verdict":"fail"
+leanchecker exit 0
+Rule30Quiet alone: 1.43 s, peak 0.58 GB, warnings 0
+2 of 133 local constants outside, including generated names

@@ -1,0 +1,5 @@
+slip lists agree on 12002928: [1, 8, 9, 11, 12, 14, 136, 138, 148, 151, 154] with 28 black samples
+the row follows the five-hit word from sample 15 through 163
+two consecutive samples are never both black, for all 32 assignments of cells 1 to 5
+lockRows is C_2 (26 prefixes at width 27) with the entry prefix 107551026, and one block leads into C_2
+the kit wall at the white phase is C_0 with the one further state 4004, as the research map records

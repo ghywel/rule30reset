@@ -2534,3 +2534,17 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Credit.** Foltz-Smith signs portal entries as "Russell Foltz-Smith (un1crom)". Condrey asks for the paper
   arXiv:2609.09431 and, for a single claim, its record id and commit. Documents and data there are CC BY 4.0. Neither
   author's pages state joint authorship of the map, which says that Condrey's Proof Atlas inspired it.
+
+## P189 · 2026-12-22 · The two 27-prefix sets in S54
+
+- **Correction.** P188 gives Condrey’s C₂ with 26 members and the extra prefix in S54. The original packet C
+  essay also identified the resulting 27-prefix set with the kit’s tower. At the white 0111 phase the depth-2
+  tower adds 65607986, whereas S54 adds 107551026. Their intersection is C₂ and their one-block images both
+  equal C₂. [Lean comparison](research/phase2/tensor/s54/final/Compare.lean) at `89a5cce` and
+  [direct construction](research/phase2/tensor/s54/final/checks/provenance.txt). The reviewed copy corrects that
+  one sentence. The lock mechanism and phase-slip question remain credited as in P188.
+- **Record searched.** The map, fixed-lag page, Condrey’s wall and safe-invariant files at `3bf7ccfb`,
+  `Rule30Ether.wallStates`, `Rule30PeriodFourLockTower.InEtherWallP4`, lag windows, moving-edge and front
+  results, P183 and P186–188, the 705-entry portal list and seven open PRs with changes and discussions at
+  15:58 UTC. No new portal or PR overlap and no chain. The nine kit claims address arbitrary bit streams,
+  positive lags and finite intervals. The classification with extra graph inputs stays in the portal essay.

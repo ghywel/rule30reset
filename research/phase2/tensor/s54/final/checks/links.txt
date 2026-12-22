@@ -1,0 +1,15 @@
+200 https://arxiv.org/abs/2609.09431
+200 https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md
+200 https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/safe-invariant/RESULTS.md
+200 https://github.com/ghywel/rule30reset/blob/5e2190e437e7b7c2dff42cb86a258f321819b0ce/research/phase2/tensor/s54/proposal/brackets.py
+200 https://github.com/ghywel/rule30reset/blob/7de57239bb7656a3b25614fb661fae14e9fcbb9d/research/phase2/tensor/s54/release/advance/verify.py
+200 https://github.com/ghywel/rule30reset/tree/254c1f6f00c1f7cbf372644d8c6325264cd89ee3/research/phase2/tensor/schedule
+200 https://github.com/ghywel/rule30reset/tree/5e2190e437e7b7c2dff42cb86a258f321819b0ce/research/phase2/tensor/s54/review
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30EdgeLocation.lean
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30FourFronts.lean
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30GateTrapBranching.lean
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30LagDiscrepancy.lean
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30PeriodFourLockTower.lean
+200 https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30SeedLeftSide.lean
+200 https://un1crom.github.io/rule30/rule30-repeat-deadline.html
+200 https://un1crom.github.io/rule30/rule30-research-map.html#wall
