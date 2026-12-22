@@ -241,13 +241,21 @@ ones nobody has proved:
 
 ## W2. One orbit
 
-**In plain words.** With fair coins on the left, the centre column is an exact fair-coin sequence whatever the right
-half is (the rule is permutive in its left cell): aperiodic, with density one half. With fair coins only on the
+**In plain words.** With a fixed east and fair coins on the left, the centre after launch is an exact fair-coin
+sequence by left permutivity. Almost surely it is aperiodic with density one half. With fair coins only on the
 right, beside a fixed finite left half, even "no eventual period" is open: S28 gives the law of the right half and
 reduces the question to pure periods (corrected, K118 addendum 2). For period two the pure-period question is whether
 a positive share of right halves meets one finite left half's demand; the locks' kick words have such a share and
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
+
+**[The first centre interruption](research/phase2/population/events/choice/README.md)** (M320, R349–350).
+Among first three-site breaks including C, exactly the ending 001 → 111 → 000 is inevitable
+against every east. The other long endings can be postponed by an earlier empty at +1,
+in one case also required at +2. The exact worst centre deadline over the checked seed
+launches is 99. For almost every fair west the lower density of empties at C is at least
+1/24 even when the east is chosen after seeing the west. The single seed still needs
+a recurrence argument.
 
 **[R338, shortest black prefixes](research/phase2/tensor/shortest/README.md)** (21 December).
 The universal prefix problem is solved by the deadlines H(m) ≤ K+2m−2 for m ≥ 2, after an
@@ -548,6 +556,7 @@ count for density, and I295.4 seeks the first superlinear vocabulary bound. [Act
 
 | Pull | Where it stopped | Reopens with |
 |---|---|---|
+| M320, R349–350 (22 Dec) | [Every east](research/phase2/population/events/choice/README.md). The first-break comparison is closed and QW is equivalent to a finite deadline per width. | Show that finite white western tails cannot keep passing the tests indefinitely, or produce a finite west with an infinite completion. |
 | R346–348 (21 Dec) | [The first interruption](research/phase2/population/events/breaks/README.md) is predictable from the launch row. Even identical three-column histories can give four different answers. | A seed constraint that forces the centre itself to be interrupted arbitrarily late. Under alternation the east alone can supply all breaks. |
 | I295.5 (parked at the owner's word, M230) | on the seed to k = 20, c(t) ≠ c(t + 2^k) somewhere in [2^k, 2^(k+1)) at every k from 3 (none at k = 2), filling half of each interval; the forcing event (a black centre at both ages with different western neighbours) explains the quarter that chance gives (M229). The lag-2^k difference's fronts are the rows' edges, the kit's powers-of-two restart and right-diagonal periods stay off the centre, and a yes would exclude the singleton's eventual period two (W1) | a structure on the seed that reaches the centre at dyadic scales, such as a diagonal of period dividing 2^k through the centre at some age in [2^k, 2^(k+1)); or a proof that the singleton centre is not eventually alternating (M229) |
 | K92.5.C (parked at the owner's word, M232) | the white-phase 0/2 choice of the ternary origin bond is site 1, so the question is the kit's bitmask strip certificate. Of the 1,377 primitive centre masks up to length 13, 40 are certified to strip width 18, none of length 2 to 7, and the kit's table is complete at width 9. Rule 30 orbits on rings are eternal right halves in every strip limit set, so 0, 01, 001, 011, 0001, 0011, 01011 and 0011101 have no bitmask certificate at any width (M231). The exact any-period strip test, which covers rank certificates, leaves 01, 001 and 011 uncertified to widths 24, 20 and 20 (M233) | a strip or window model that keeps the seed's finite right half (a rightmost black cell) and is sound for the seed, tested first on the eight ring-phantom masks (M231) |

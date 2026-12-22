@@ -1,0 +1,19 @@
+First empty masks [('C', 254944), ('CE', 91240), ('E', 298310), ('W', 226655), ('WC', 52620), ('WCE', 91481), ('WE', 32923)]
+First break includes C 490285 inevitable 50042
+000 130075 max wait 1 first at 6
+101 130996 max wait 1 first at 10
+110 101 32939 max wait 2 first at 9
+111 000 64964 max wait 2 first at 5
+001 111 000 50042 max wait 14 first at 858012
+010 111 000 16187 max wait 3 first at 4
+011 110 101 38177 max wait 14 first at 116372
+100 111 000 26905 max wait 18 first at 589059
+T 858012 actual 14 east cones allowing longer 0 of 16384
+T 116372 actual 14 east cones allowing longer 768 of 16384
+  flip [4]
+  actual W C E +2 1001 0111 1100 1010 0010
+  edited W C E +2 1000 0100 1111 1000 0100
+T 589059 actual 18 east cones allowing longer 1792 of 262144
+  flip [7, 8, 9]
+  actual W C E +2 1110 1001 1111 0000 1001
+  edited W C E +2 1111 1000 1100 0011 1110

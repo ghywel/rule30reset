@@ -1,0 +1,7 @@
+Pulse.lean 2 headlines 101 constants, no new axioms
+Choice.lean 4 headlines 88 constants, no new axioms
+Transfer.lean 3 headlines 5 constants, no new axioms
+Compact.lean 7 headlines 22 constants, no new axioms
+Width.lean 4 headlines 27 constants, no new axioms
+Prefix.lean 7 headlines 52 constants, no new axioms
+Union.lean 7 headlines 177 constants, no new axioms

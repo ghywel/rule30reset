@@ -1,0 +1,11 @@
+maximum check at width 5 for 1048173 launches
+maximum check at width 8 for 239 launches
+maximum check at width 12 for 51 launches
+maximum check at width 16 for 25 launches
+maximum check at width 21 for 2 launches
+actual waits at most 57, 48540 distinct truncated shadows
+guaranteed deadline equals actual wait at 144150 launches, later at 904023
+1048173 launches, unique maximum 99 at T=64304, actual wait 1
+east 0x385d44b28f9, first interruption at 99
+T=978838, exact deadline 35, east 0x3d4, actual wait 1
+minimal obstruction ending at 35, aBBBBBBBbBBaBbBBbBBbBBBBBaBBa (width 8)

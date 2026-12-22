@@ -1,0 +1,9 @@
+W LRAT twice CNF SHA256 cdd897b2872c4f1e1adf9156ed614fd3a0e5195f6f908da0042b9a23ab1a3ecf
+W 3433 relaxed, 3378 actual
+B LRAT twice CNF SHA256 9a897727b3d7ee819efe48b4bd6829515efb31d55a0f4deeb817ab15e68d46de
+B 3154 relaxed, 3098 actual
+Relaxed B 3154 words, core 1187 vertices 1394 edges, 117589159358918 < 10^14 x growth < 117589159358919
+Exact B 3098 words, core 1158 vertices 1356 edges, 117344231646854 < 10^14 x growth < 117344231646855
+57 ticks pass all swap choices. 58 first detects 53 at offset 35.
+swap35 LRAT twice CNF SHA256 f4f42995d775b9adf22bdd61f801c88eb49b5e451a61abe1be925935685ea2ac
+122 ticks pass 35 after first. 123 detects 35 at offset 22.

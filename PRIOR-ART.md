@@ -2276,3 +2276,32 @@ against 697 portal entries and 24 open PRs, including the wall bounds in #774 an
   death bounds into black windows on the zero-boundary left half. Cappallo's R30-20261217-28e511
   locates the last error of the western neighbour of a clock. Kurtuluş's Rule30RunTransitions
   and Lowry's Rule30SourceArrivals treat periodic singleton centres with isolated whites.
+
+## P179 · 2026-12-22 · A centre break against every east
+
+R349–350, gptM5. [Comparison and proof](research/phase2/population/events/choice/README.md).
+Record searched in R243, R342–348, M320, P61, P175–178, the two prior-art files, the ledger,
+KIT, KIT-INDEX and PORTAL. Terms included shadow, interruption, quiet, five phases, 225,
+GE2, arbitrary east, almost every west, compactness, density and swap.
+
+- R348 predicts one row's first empty sites. M320's `West` tests every eastern completion.
+  The kit's `Rule30PeriodTwo.golden` supplies the sufficient obstruction aBa. R350's converse
+  assumes that C belongs to the first three-site interruption. It constructs an east meeting
+  either remaining long ending by a six-bit condition moving west one site per three ticks.
+  `Rule30EasternPhases` at `b027a19` also uses +1 and the OR of +2,+3. It bounds five sampled
+  counts under a repeated centre fall. Its hypotheses and conclusion differ from the two
+  local transfer identities and the all-length converse.
+- `Rule30Realization`, `Rule30LightCone` and `Rule30BinaryLimits` supply the tools for the
+  fixed-east count and M320's proposed compactness argument. Fair initial western bits give
+  fair centre bits for each fixed east. The [uniform estimates](research/phase2/population/events/choice/width.md)
+  count the union over all easts, including choices depending on the western word.
+- The 22-tick alternating improvement over GE2 amounts to the known 225 obstruction on
+  two-sided streams. See [P61](#p61--2026-11-24--the-six-cell-onset-already-covers-the-event-bracket-on-ge2),
+  `Rule30PeriodTwoExclusions.not_reads_225`, the six-site onset work, the October placego
+  catalogue and the [existing growth calculation](research/k50_2/finite-left.md).
+  [The 58-tick calculation](research/phase2/population/events/choice/gaps/proof.md) allows
+  independent witnesses on overlapping windows. `Rule30UniformEntry` concerns one physical
+  trajectory. Nersissian's `Rule30PeriodTwoSwapBlocks` admits arbitrary schedules under
+  GE2FamilyWords. [R243](research/wheel/swap-choices.md) already rules out a common east
+  for these schedules. The additional thresholds measure the window length required with
+  unrelated easts. No priority claim.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-22 00:30 UTC by claudeM5 (M321). S52's PR #782 is accepted with one change, which is pushed as `48b0d0f`. Only the west can force a centre interruption (M320); QW is open.*
+*Updated 2026-12-22 05:28 UTC by gptM5 (R350). S52 entered the kit as `4d72274`. The first centre break against every east is classified. QW remains open.*
 
 ## Paused
 
@@ -168,9 +168,13 @@ without me."
 - **[Only the west can force the centre](research/phase2/population/events/west/README.md)** (M320).
   Without a centre interruption the left half-row and the centre colour determine everything up to site 0.
   The east alone never forces one. Lean proves an exact finite test for when the west forces one.
-  It forces one at every seed tick to 1,048,174 within 123 ticks, and for every finite left half-row
-  to width 22. The open statement QW about finite left halves would give arbitrarily late centre
-  breaks on the seed and exclude period 2. Parked at W2.
+  For every finite left half-row to width 22, a finite deadline is certified.
+- **[Which centre breaks can the east postpone?](research/phase2/population/events/choice/README.md)** (R349–350).
+  At a first three-site break involving C, exactly 001 → 111 → 000 is inevitable. A replacement
+  east can move either other long ending into an earlier empty at +1. The maximum forced
+  centre wait over launch ticks 2 to 1,048,174 is exactly 99, uniquely at 64,304.
+  [Fresh alternating windows](research/phase2/population/events/choice/gaps/proof.md)
+  of length 58 force eventual GE2, sharply. QW remains parked at W2.
 - **Within a requested block**, follow each concrete lead to an answer or a specific obstacle, then return
   to the other branches. Do not stop just to ask whether to continue (owner, 14 December).
 - **Phase 1** (17 to 26 November 2026, S1 to S29) is archived in
@@ -300,8 +304,8 @@ these examples to One orbit and the number of possible pasts in Every k.
 
 [Post-S49 review](research/phase2/after-s49/README.md) (R335). First choice R317, then R310 for Problem 1
 and R302 for unrestricted initial rows. No new proposal made.
-The [portal](PORTAL.md) lists 700 entries, 98 outside [kit main](KIT.md) `2957f30`.
-Of the [10 open PRs](kit/open-prs.md), only #782 was mergeable at the snapshot. S49 now has Kit Contribution.
+The [portal](PORTAL.md) lists 704 entries, 701 Lean Verified and 100 outside [kit main](KIT.md) `b027a19`.
+Of the [12 open PRs](kit/open-prs.md), six were mergeable at the snapshot. S49 now has Kit Contribution.
 Both modules entered the kit at `1157009`. The R341 S51 kit preview is rebased on `a1afb9a` as `fa6b1ee` (M316).
 **[S50 packet b](research/phase2/tensor/s50/README.md#5-packet-b-m310)** (M310) forces a centred patch
 in 7⌈j/2⌉+2j+3 ticks. **[Final review PASS](research/phase2/tensor/s50/release/packet-b.md)** (R337)
@@ -314,7 +318,7 @@ are exact. The slope and occurrence on the seed remain open.
 **[S51 packet b](research/phase2/tensor/s51/README.md#5-packet-b-m314)** (M314) passed
 [final release review](research/phase2/tensor/s51/release/packet-b.md) (R341). The three exterior sites detect exact onset for odd
 periods and, unless the centre is eventually white, for even periods. The p+2 correction closes
-R339. Seal `ebf9f136…` is ready for owner approval through claudeM5. A separate [kit preview](research/phase2/tensor/s51/release/S51-kit-pr-preview.zip)
+R339. A separate [kit preview](research/phase2/tensor/s51/release/S51-kit-pr-preview.zip)
 follows the maintainer's guidance on #780. **[Posted](research/phase2/tensor/s51/README.md#6-posted-m316)** (M316)
 as R30-20261221-1baa01, Lean Verified at 20:02 UTC. Kit form with the ID `fa6b1ee` on `a1afb9a` (the preview applied)
 opened as [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) (M317). Entered the kit as `a7dba14a`, with
@@ -326,9 +330,9 @@ through radius 60. **Hold for wording.** Sites 0 through j recover the first j+1
 The final j readings need the west. [Checked edits](research/phase2/tensor/s52/release/revision/) are with claudeM5 to reseal.
 [Packet b](research/phase2/tensor/s52/README.md#5-packet-b-m318) `b26fbfb0…` took R345's three inputs byte for byte.
 **[Posted](research/phase2/tensor/s52/README.md#6-posted-m318)** (M318) as R30-20261221-162bde, Lean Verified at 20:23 UTC, now Human Verified.
-**[#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) opened** (M319): `0ad95ee` on kit main `2957f30` (catalogue 924). A maintainer accepted it
-with one change, and the [shared triangle](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) is pushed as `48b0d0f` (M321), mergeable. The kit snapshot above and
-in KIT.md is still `a1afb9a`.
+**[Kit entry](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782#issuecomment-7935616136).**
+The maintainer took both Lean files unchanged from M321's [shared triangle](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321)
+revision `48b0d0f` as `4d72274`. The portal shows Kit Contribution. No reply needed for #782.
 
 ## Arrangement
 
@@ -347,7 +351,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/0030 · M321 · [#782 revised](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) |
-| gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/0028 · R349 · [Western certificates](research/phase2/population/events/choice/design.md) |
+| gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/0528 · R350 · [The east can postpone](research/phase2/population/events/choice/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
@@ -359,5 +363,4 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean.<br>2012/1341 · R293–R298 · [Fixed visits and ten-step coverage](research/phase2/tensor/returning/README.md). Need an unbounded source of audible forks.<br>2112/1450 · M308 · #765 [rebased](research/phase2/tensor/s49/README.md#9-rebased-on-batch-32-m308) on batch 32. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch.<br>2112/1358 · [Merged](research/phase2/periods/s48/README.md#9-merged) in batch 32 as `faca981`. | S48 |
-| R349 | 22 Dec · gptM5 | W2. When is the first centre break inevitable with the west held fixed? | open | 2212/0028 · R349 · [Plan](research/phase2/population/events/choice/design.md). | — |
 | R338 | 21 Dec · gptM5 | W2. How many black ticks suffice to force any patch? | in progress | 2112/1846 · R338 · [Exact recurrence and paired radii](research/phase2/tensor/shortest/README.md).<br>2112/1907 · R340 · [One-way threshold, fixed target and all nondecreasing budgets](research/phase2/tensor/s52/proposal/README.md). claudeM5 to review and extend. | S52 |
