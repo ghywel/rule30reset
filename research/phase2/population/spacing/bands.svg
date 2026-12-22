@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" font-family="Helvetica, Arial, sans-serif" role="img">
+<title>Black share of individual rows as the pyramid grows</title><desc>Each tick band doubles in length. Thin bars span every row, thick bars the middle 95%. Dots mark the last row.</desc><rect width="920" height="390" fill="#ffffff"/>
+<text x="20.00" y="32.00" font-size="22" font-weight="600" fill="#14344a" text-anchor="start">Black share of individual rows as the pyramid grows</text>
+<text x="20.00" y="58.00" font-size="15" font-weight="400" fill="#627486" text-anchor="start">Each tick band doubles in length. Thin bars span every row, thick bars the middle 95%. Dots mark the last row.</text>
+<text x="78.00" y="311.60" font-size="15" font-weight="400" fill="#14344a" text-anchor="end">49.2%</text>
+<path d="M88.00,306.60 L890.00,306.60" stroke="#dce3e9" stroke-width="1"/>
+<text x="78.00" y="260.80" font-size="15" font-weight="400" fill="#14344a" text-anchor="end">49.6%</text>
+<path d="M88.00,255.80 L890.00,255.80" stroke="#dce3e9" stroke-width="1"/>
+<text x="78.00" y="210.00" font-size="15" font-weight="400" fill="#14344a" text-anchor="end">50.0%</text>
+<path d="M88.00,205.00 L890.00,205.00" stroke="#627486" stroke-width="1"/>
+<text x="78.00" y="159.20" font-size="15" font-weight="400" fill="#14344a" text-anchor="end">50.4%</text>
+<path d="M88.00,154.20 L890.00,154.20" stroke="#dce3e9" stroke-width="1"/>
+<text x="78.00" y="108.40" font-size="15" font-weight="400" fill="#14344a" text-anchor="end">50.8%</text>
+<path d="M88.00,103.40 L890.00,103.40" stroke="#dce3e9" stroke-width="1"/>
+<path d="M122.00,322.35 L122.00,96.68" stroke="#627486" stroke-width="2"/>
+<path d="M122.00,259.07 L122.00,151.86" stroke="#007263" stroke-width="12"/>
+<circle cx="122.0" cy="215.37" r="4" fill="#ed9d25"/>
+<text x="122.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">32,768</text>
+<path d="M214.00,293.86 L214.00,120.35" stroke="#627486" stroke-width="2"/>
+<path d="M214.00,243.80 L214.00,165.75" stroke="#007263" stroke-width="12"/>
+<circle cx="214.0" cy="187.03" r="4" fill="#ed9d25"/>
+<text x="214.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">65,536</text>
+<path d="M306.00,267.57 L306.00,143.40" stroke="#627486" stroke-width="2"/>
+<path d="M306.00,232.82 L306.00,176.86" stroke="#007263" stroke-width="12"/>
+<circle cx="306.0" cy="190.39" r="4" fill="#ed9d25"/>
+<text x="306.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">131,072</text>
+<path d="M398.00,245.71 L398.00,157.74" stroke="#627486" stroke-width="2"/>
+<path d="M398.00,223.53 L398.00,184.94" stroke="#007263" stroke-width="12"/>
+<circle cx="398.0" cy="204.65" r="4" fill="#ed9d25"/>
+<text x="398.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">262,144</text>
+<path d="M490.00,237.52 L490.00,170.57" stroke="#627486" stroke-width="2"/>
+<path d="M490.00,219.62 L490.00,191.06" stroke="#007263" stroke-width="12"/>
+<circle cx="490.0" cy="205.94" r="4" fill="#ed9d25"/>
+<text x="490.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">524,288</text>
+<path d="M582.00,231.93 L582.00,177.70" stroke="#627486" stroke-width="2"/>
+<path d="M582.00,215.82 L582.00,195.07" stroke="#007263" stroke-width="12"/>
+<circle cx="582.0" cy="204.68" r="4" fill="#ed9d25"/>
+<text x="582.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">1,048,576</text>
+<path d="M674.00,224.99 L674.00,187.77" stroke="#627486" stroke-width="2"/>
+<path d="M674.00,212.27 L674.00,197.83" stroke="#007263" stroke-width="12"/>
+<circle cx="674.0" cy="204.58" r="4" fill="#ed9d25"/>
+<text x="674.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">2,097,152</text>
+<path d="M766.00,217.47 L766.00,192.04" stroke="#627486" stroke-width="2"/>
+<path d="M766.00,210.47 L766.00,199.48" stroke="#007263" stroke-width="12"/>
+<circle cx="766.0" cy="203.89" r="4" fill="#ed9d25"/>
+<text x="766.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">4,194,304</text>
+<path d="M858.00,214.92 L858.00,193.28" stroke="#627486" stroke-width="2"/>
+<path d="M858.00,208.86 L858.00,201.09" stroke="#007263" stroke-width="12"/>
+<circle cx="858.0" cy="205.55" r="4" fill="#ed9d25"/>
+<text x="858.00" y="351.00" font-size="13" font-weight="400" fill="#14344a" text-anchor="middle">8,388,608</text>
+<text x="466.00" y="379.00" font-size="14" font-weight="400" fill="#627486" text-anchor="middle">Final tick of each band</text>
+</svg>

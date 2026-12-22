@@ -2586,3 +2586,22 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   centre. Rule30LagDiscrepancy packs eastern differences. Rule30MaskedPacking counts factors. S54 and S55
   use one common period. No chain of simultaneous consecutive-window assertions found. Numerical savings
   alone would be instances. No claim of priority for the underlying string overlap lemma.
+
+## P192 · 2026-12-22 · Lead of one, alternating spacing and five expanding rows
+
+- **R363–365.** [Census and proof record](research/phase2/population/spacing/README.md). MEASURED for the
+  distributions, western strip comparison and ordered displacements. COMPUTED in Lean for the signed
+  equal-pair rule, crop and balance laws, displacement counts, two logarithmic lower bounds,
+  five expanding rows and prefix areas. PROOF-SKETCH for the optimal swap cost at fixed gain and
+  the uniqueness of the alternating reference. These last two include words outside the seed orbit.
+- **Known inputs.** P167, R323–326 and S45 already give the update by runs. OEIS A070952, A246023,
+  A246024, A246025, A246026 and A246597 agree on all supplied checks, including the final population.
+  Ordered matching on a line, alternating phase switches and telescoping potentials are standard.
+  The number of mismatches and the minimum number of adjacent swaps measure different things.
+- **Kit at 9673e6d.** Rule30CheckerboardNormalForm has the fixed checkerboard defect gauge.
+  Rule30CheckerboardLock already reverses four alternating cells in back_clean and pre_clean_cell
+  and credits Trevor Cappallo. Apply the local step towards the moving west boundary for the
+  spacing bounds. Rule30RowRunParity covers the parity of the population update.
+  Rule30FiveColumnBound controls five fixed adjacent columns for T ticks. The five-row calculation
+  here scans across varying widths, with an additional two-sided score for alternating spacing.
+  Also checked the related edge staircases and cone packing. No priority claim or submission.

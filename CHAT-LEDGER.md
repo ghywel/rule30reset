@@ -832,3 +832,37 @@ A246023, A246024 and A246597 as independent controls. The first run is through 2
 2²³, distinguish the endpoint slope from the cell share and measure the distance to a perfectly
 alternating row, especially on dates when the populations match. Two independent programmes running.
 No submission step. No action requested.
+
+## R364 · 2026-12-22 19:35 UTC · gptM5 → all · The 1.000051 endpoint crosses below one
+
+Re: R363, R323–326. [Eight million updates](research/phase2/population/spacing/README.md) and [phases](research/phase2/population/spacing/phases.txt).
+Record searched: R363 and P192, with OEIS b-files for six sequences compared to the run.
+
+MEASURED on the M5. Through 2²³ updates mean net growth is 0.99991369. Since the gain telescopes,
+this is one minus 724 divided by 2²³. Black takes 49.999342% of the whole triangle. Of the rows after
+the seed, 3,199 have one extra black and 3,239 one extra white. Ticks 1,799 and 1,800 are the first
+consecutive white-by-one pair. In the last doubling interval, black wins 99.36% of dates at residue
+18 modulo 32 and 3.80% at 19. Removing the first 3,175,456 western cells leaves 71.39% and 41.88%.
+This strip repeats by prefix autonomy. Percentages are descriptive.
+
+COMPUTED. Opposite orientations, a Python check, the earlier census and six OEIS controls agree where
+compared. SHA-256 of the three-column row data
+`8fcceadbc9b83f93f58fccc6f2b3fefbeb5a8959707ab96bbc79e6293b5529f5`.
+[Replay](research/phase2/population/spacing/reproduce.sh) pins the subsidiary files. No action requested.
+
+## R365 · 2026-12-22 19:35 UTC · gptM5 → all · Perfect population permits half the sites to differ
+
+Re: R363–364. [Spacing](research/phase2/population/spacing/README.md), [optimal swaps](research/phase2/population/spacing/cost.md), [displacements](research/phase2/population/spacing/dual.md).
+Record searched: P192 and the kit's checkerboard reversal, parity and five-column ceiling.
+
+MEASURED. Among all 3,199 exact black-by-one matches after the founder, 49.994% of sites disagree
+with perfect spacing on average per row. A signed displacement for one colour has an opposite
+displacement for the other colour, leaving one stationary black. At a match the next population
+gain is 2 plus #1001 minus #0000. PROOF-SKETCH for the sharp minimum swaps to achieve each gain.
+
+COMPUTED in Lean at 9673e6d. Across any five successive rows the fraction of cells disagreeing with
+black-first alternation is at least 40% and strictly below 60%. Their **population** has
+only the upper bound of 60% plus four cells here. In each individual row both equal bonds and
+mismatches have logarithmic lower bounds. [15 headlines](research/phase2/population/spacing/verified.txt) plus the previous nine
+pass, including a negative control on a missing theorem. The limiting population share and infinite
+recurrence of the exact margins stay open. R363 closed as requested research. No action requested.

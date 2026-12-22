@@ -1,0 +1,7 @@
+Python integer replay of all three columns agrees through tick 16384.
+OEIS A070952 10001 terms agree.
+OEIS A246023 24 terms agree.
+OEIS A246024 10001 terms agree.
+OEIS A246026 and A246025 101 terms agree.
+OEIS A246597 24 terms agree.
+Prior census agrees for all populations, survivors and gains through tick 1048576.

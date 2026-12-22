@@ -1,0 +1,6 @@
+t                  [1, 2, 3, 4, 5, 6, 7, 8]
+minimum            [15, 20, 24, 28, 32, 35, 39, 43]
+maximum            [15, 23, 29, 35, 41, 47, 53, 59]
+All 256 states certify slope +4 and +6 from t = 8.
+Seed at t = 0: 10 mismatches out of 25.
+21845 initial words, independent truth-table extrema all agree.

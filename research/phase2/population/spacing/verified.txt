@@ -1,0 +1,7 @@
+Census.lean 9 headlines 66 constants, no new axioms
+Spacing.lean 6 headlines 46 constants, no new axioms
+Displacements.lean 2 headlines 25 constants, no new axioms
+Alternation.lean 2 headlines 52 constants, no new axioms
+Hamming.lean 1 headlines 39 constants, no new axioms
+FiveRows.lean 4 headlines 121 constants, no new axioms
+Missing headline fails as expected

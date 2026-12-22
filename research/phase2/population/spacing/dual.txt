@@ -1,0 +1,7 @@
+All 131070 words through width 16 checked
+t 1 references 3 only 101
+t 2 references 10 only 10101
+t 3 references 35 only 1010101
+t 4 references 126 only 101010101
+t 5 references 462 only 10101010101
+t 6 references 1716 only 1010101010101
