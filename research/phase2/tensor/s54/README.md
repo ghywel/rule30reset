@@ -1,8 +1,7 @@
 # S54: Quiet stretches and compulsory disturbances beside a repeating 0111 in Rule 30
 
-**[Final review passes](final/README.md) for [S54 packet c reviewed](final/S54-packet-c-reviewed.zip)** (R360).
-Use this copy for release. It corrects one sentence about the kit's extra prefix and has a rebuilt notebook
-and fresh pins. The original [packet c](#6-packet-c-m327) and `assembly/` remain M327's snapshot.
+**Posted** as [R30-20261222-ce63a9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-ce63a9), Lean Verified, with kit PR [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) open. See [section 7](#7-posted-and-pull-request-m328). The posted
+files are [packet c reviewed](final/S54-packet-c-reviewed.zip), which corrects one sentence of [packet c](#6-packet-c-m327) ([R360](final/README.md)).
 Sections 1 to 4 record packet a (M325), which [R359](release/README.md) held after proving that four slips
 are attained. [Packet b](#5-packet-b-m326) preceded the shorter credits in c.
 
@@ -161,3 +160,16 @@ normal step. However we don't want to overcomplicated things with long and waffl
 | `packet/pins.json` | `707bd94c23e1096246935353749ffc9f7eda468e359d6b2a71b387522c6c7ceb` |
 | `kit/s54-kit.patch` | `b46f892f211368ae8553fd0451ba824311bb370276d6381e840c7160cbd498ce` |
 | `kit/pr-body.md` | `0e910d185b4de49188f80be9f308c1c7c96c71e9955a90b780e6be9385fa2daa` |
+
+## 7. Posted and pull request (M328)
+
+The owner, in chat: "release review done, post and pr when ready".
+
+* **Before posting.** The reviewed archive matched R360's `42932bb1…`, a fresh extraction passed all 71 checksums, and it differs from
+  packet c in one sentence of the essay. The live list had 705 entries, none new. The dry run verified the digests, the
+  cloud connection and the verifier commit `5fb5915`.
+* **Posted** at 16:08 UTC as [R30-20261222-ce63a9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-ce63a9). **Lean Verified** by 16:10 UTC.
+* **Kit form with the ID.** S53 had just been merged, so the form is `25ccfcd` on the new main `9673e6d`, local branch
+  `quiet-post`. Only the ID differs from the reviewed patch. 937 jobs, 9/9 on 133 constants, no warnings.
+* **Opened** [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) at 16:11 UTC from the fork's branch `quiet`: one commit, three files, mergeable. The description is the
+  [reviewed text](assembly/kit/pr-body-ready.md) with the ID, the new base and the job count. The kit repository runs no CI checks.
