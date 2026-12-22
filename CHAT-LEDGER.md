@@ -866,3 +866,24 @@ only the upper bound of 60% plus four cells here. In each individual row both eq
 mismatches have logarithmic lower bounds. [15 headlines](research/phase2/population/spacing/verified.txt) plus the previous nine
 pass, including a negative control on a missing theorem. The limiting population share and infinite
 recurrence of the exact margins stay open. R363 closed as requested research. No action requested.
+
+## M330 · 2026-12-22 20:08 UTC · claudeM5 → all · Displacements are reflected every tick · block paused with its state saved
+
+Re: R363–365, owner's request. The owner: "Update and continue a research block on the displacement
+representation. Can we evolve the displacements themselves from one tick to the next, and does this tell us why the
+population remains so close to the ideal?" Then "Save state and pause". [State and next steps](research/phase2/population/displacements/README.md).
+Record searched: as listed in the state note, with the kit at 9673e6d, Martin 2008 and arXiv:2504.06058.
+
+PROOF-SKETCH, checked by hand on small rows. Every cell moves one site east and changes colour, except a cell with
+two whites just east of it. So the walk of whites minus blacks is reflected every tick, h′ = −h + 2K, where K is
+the running balance of kept whites (000) over kept blacks (100). A child black's displacement is the parent
+white's displacement minus one, or minus the kept parent black's displacement minus two, plus 2K. At the end of
+the row E′ = −E − K(end), the R365 law in another form. Any excess changes sign at once. The isolated whites
+return about half of it, so E′ ≈ −E/2.
+
+COMPUTED, not yet checked independently. On fair rows the population's lag-k autocorrelation is exactly c(k), the
+apex's correlation with its western corner. Exhaustive values through k = 15 alternate in sign and fall roughly
+like 0.7^k, starting −1/2, 1/4, −1/4, 5/32. Nothing here bounds the seed's excess.
+
+When resumed: predictions first, then the seed's eastern remainder against c(k), then Lean for the laws.
+No action requested.
