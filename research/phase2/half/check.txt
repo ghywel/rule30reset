@@ -1,0 +1,42 @@
+Local guard, coprime p/q through p=48: 711
+Apex black by input weight, t 0 [0, 1]
+Depth, cones, failures of reflection: 0 2 0
+Apex black by input weight, t 1 [0, 3, 1, 0]
+Depth, cones, failures of reflection: 1 8 4
+Apex black by input weight, t 2 [0, 3, 3, 7, 3, 0]
+Depth, cones, failures of reflection: 2 32 8
+Depth, cones, failures of reflection: 3 128 64
+Depth, cones, failures of reflection: 4 512 200
+Depth, cones, failures of reflection: 5 2048 1056
+Depth, cones, failures of reflection: 6 8192 3576
+10101 [4, 2, 2, 4]
+11001 [2, 4, 4, 2]
+1010101 [6, 2, 4, 4, 2, 6]
+1100011 [2, 4, 6, 6, 4, 2]
+1100101 [4, 4, 4, 4, 4, 4]
+1001010100111 [8, 6, 8, 8, 6, 6, 6, 6, 8, 8, 6, 8] 111110101111001 11
+1010110100011 [8, 6, 8, 8, 6, 6, 6, 6, 8, 8, 6, 8] 110101001101101 9
+t, balanced black-ended words, exact mean gain: 1 1 2
+t, balanced black-ended words, exact mean gain: 2 3 8/3
+t, balanced black-ended words, exact mean gain: 3 10 13/5
+t, balanced black-ended words, exact mean gain: 4 35 18/7
+t, balanced black-ended words, exact mean gain: 5 126 23/9
+t, balanced black-ended words, exact mean gain: 6 462 28/11
+t, balanced black-ended words, exact mean gain: 7 1716 33/13
+t, balanced black-ended words, exact mean gain: 8 6435 38/15
+Odd lengths 3 to 17, all words: 174760
+Biased coin, exact in Q[sqrt(2)]: 1/2, 1-1/sqrt(2), sqrt(2)-1
+Centre digit and valuation of the central binomial coefficient through t=7 agree.
+Open copies, width, two child counts: 1 15 13 9
+Complementary rings, width, two child counts: 4 3 3
+Open copies, width, two child counts: 2 31 24 16
+Complementary rings, width, two child counts: 8 4 6
+Open copies, width, two child counts: 3 47 35 23
+Complementary rings, width, two child counts: 12 5 9
+Open copies, width, two child counts: 8 127 90 58
+Complementary rings, width, two child counts: 32 10 24
+Open copies, width, two child counts: 24 383 266 170
+Complementary rings, width, two child counts: 96 26 72
+Ring, start, period, temporal share per column: 1001001010011110 11 6016 95/188
+Ring, start, period, temporal share per column: 1011011010000110 25 40 1/2
+One-tick digit decomposition on all integers 1 to 4096 agrees.

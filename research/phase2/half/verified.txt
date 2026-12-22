@@ -1,0 +1,5 @@
+Finite controls agree
+Packed replay 1001001010011110, transient 11, every column 3040/6016
+Packed replay 1011011010000110, transient 25, every column 20/40
+Carry 3 headlines, 9 constants, no new axioms
+TwoPoint 1 headlines, 9 constants, no new axioms

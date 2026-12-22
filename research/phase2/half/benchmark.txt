@@ -1,0 +1,4 @@
+Fair walk, endpoint 12583168 cut 195112
+Tie at endpoint 0.0002249288
+Last tie at or before cut, finite sum 0.0794799453
+Last tie at or before cut, arcsine approximation 0.0794796414

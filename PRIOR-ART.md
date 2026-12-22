@@ -2625,3 +2625,23 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   Rule30IterateConservation: every integer additive quantity conserved by an iterate is a constant plus a
   coboundary, which gives the remark on exact reversal. Rule30BiasContraction: biased inputs contract the centre
   bias. Rule30UniversalLeftSide and Rule30FourLeftSides describe the western strip. No priority claim or submission.
+
+## P194 · 2026-12-22 · Attaining half, jumping over it and keeping it
+
+- **[R366–369](research/phase2/half/README.md).** COMPUTED. Exact returns on R307 and R364, three integer
+  carry statements and the 16-site pair in Lean, plus independent cycle checks. PROOF-SKETCH for
+  the full threshold, single-cut characterisation, one-step Mellin formula and sharp ring bound.
+- **Project and kit.** P167 and Census give the directional birth pairing. Rule30RightPeriods
+  rows_at_powers_of_two and half_black give the arbitrarily wide two-row rectangles and diagonal
+  windows. P192 and P193 supply spacing and fair-input dynamics. R369 reads M332 against
+  Rule30WalshFourier and Rule30IterateConservation, spelling out the overlap term and the finite
+  vacuum consequence. Prior Mahler coordinates and the pure-tripling comparison describe other
+  samplings. The earlier RH transfer note asks about a proof on the centre orbit. An integral over
+  all positive scales allows no such transfer by itself.
+- **Outside.** See [references at the arguments](research/phase2/half/README.md). Mahler 1968 for
+  one survivor at most per unit interval, Balazard and Saias on fractional parts, Bober on
+  unshifted floor sums, Schneider and Schneider on digit sums, Grimm and Baake on homometry.
+  The count of unlike pairs, the half-turn and finite fair-coin simulation are standard tools.
+  The present examples concern loss of pair information under Rule 30. No priority claim.
+- **Record searched.** R366, additionally homometry, pair correlations, two-point counts, Mellin,
+  Hurwitz, factorials, Sparre Andersen and percolation. Kit at 9673e6d. No submission step.

@@ -1,0 +1,19 @@
+Direct integer update agrees on row and centre, t=0 to 16384.
+First 64 centre bits 1101110011000101100100111010111001110101011000011001010110101011
+centre from t=0, N readings cases 12583168 exact 339
+first up to 12 22 124 126 130 538 540 572 574 576 7914 7916 7920 last up to 3 195092 195102 195112
+direct sign switches 0
+first balanced centre, prefix through first return (capped at 100) 1101110011000101100100
+first/last centre return, black counts 11 97556
+individual rows, t cases 8388609 exact 0
+direct sign switches 5621331
+first switch 3 5 -1
+two consecutive complete rows, starting t cases 8388608 exact 3288
+first up to 12 16 33 50 57 66 97 116 133 144 164 248 262 last up to 3 8374474 8379623 8379630
+direct sign switches 3622366
+first switch 31 2 -2
+pair start, B1, W1, B2, W2 16 15 18 19 16
+pair start, B1, W1, B2, W2 8379630 8380365 8378896 8378897 8380366
+whole pyramid including founder, N rows cases 8388609 exact 0
+direct sign switches 69
+first switch 49109 285 -96
