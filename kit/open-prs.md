@@ -1,12 +1,11 @@
 # Open Rule 30 Prize Kit pull requests
 
-21 December 2026, 20:07 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **11 open** against [main `a1afb9a`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a1afb9a).
-One mergeable and ten conflicting at this snapshot. Mergeability is independent of review.
+22 December 2026, 00:27 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **10 open** against [main `2957f30`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/2957f30).
+One mergeable and nine conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#781](https://github.com/WolframInstitute/Rule30PrizeKit/pull/781) | Add Rule30OnsetReports: three cells beside the center detect the exact onset of a period | `fa6b1ee` | Mergeable |
-| [#780](https://github.com/WolframInstitute/Rule30PrizeKit/pull/780) | Add Rule30ForcingWords: a center word forces any row patch | `9d0b521` | Conflicting |
+| [#782](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782) | Add Rule30SharpPrefix: the shortest black prefix for forcing a centered patch | `0ad95ee` | Mergeable |
 | [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bdf65a9` | Conflicting |
 | [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `94c74ac` | Conflicting |
 | [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776) | Add Rule30RightPermutiveFactors: all-width exclusion of right-permutive and bipermutive Boolean factors | `5af828b` | Conflicting |
@@ -16,6 +15,12 @@ One mergeable and ten conflicting at this snapshot. Mergeability is independent 
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 21 December, 20:07 UTC
+
+- S50 and S51 merged as [7138280](https://github.com/WolframInstitute/Rule30PrizeKit/commit/7138280) and [a7dba14](https://github.com/WolframInstitute/Rule30PrizeKit/commit/a7dba14). Both entries now carry Kit Contribution.
+- S52 opened as #782. The [maintainer accepted it subject to one revision](https://github.com/WolframInstitute/Rule30PrizeKit/pull/782#issuecomment-7930444029). Move `Edge` into `Rule30ForcingWords`, generalise its triangle proof and reuse `agree_iff_rows` in `Rule30SharpPrefix`. Remove the duplicate proof and update the catalogue row. The stated results were accepted.
+- The remaining nine heads and discussions are unchanged.
 
 ## Changes since 21 December, 19:26 UTC
 
