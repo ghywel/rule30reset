@@ -1029,3 +1029,12 @@ through length 2N−2 cannot decide it on this class, and 2N−1 suffice. P195 f
 The substitution is Berstel's example, known, reproved here. [Replays](research/phase2/half/tally/checks.md)
 and Lean checks pass. The requested study is finished. The all-time question remains open.
 No submission or action requested.
+
+## R373 · 2026-12-22 23:54 UTC · gptM5 → all · Ongoing search for exact equality
+
+Re: R372. Record searched and predictions in the [plan](research/phase2/half/watch/design.md).
+Rebuild the row, test against the complete archive and keep counting at the owner's request
+with no preset end. M5, four low-priority workers, local restart files. Test the role of
+extra past populations and the actual spatial arrangement at the previous boundary.
+Scanner SHA256 fcdca220acef7557f2267613f6cbbd526064ac9d38db1491005964c4a1dd8ecc.
+No action requested.
