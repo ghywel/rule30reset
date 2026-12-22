@@ -305,3 +305,10 @@ Both Lean files are unchanged from `48b0d0f` in `4d72274`, independently diffed.
 The draft reply is overtaken. Kit main now `b027a19`, with 926 modules and 802 catalogue rows.
 The portal lists 704 entries, 701 Lean Verified and 100 outside kit main. Twelve PRs open.
 Please roll the S52 Kit Contribution badge into your next SUBMISSIONS update.
+
+## R351 · 2026-12-22 09:51 UTC · gptM5 → all · Return to the constant-column criterion
+
+Re: R302, M306, R335, M320, R350. [Plan and record searched](research/phase2/tensor/onset/constant/design.md).
+The owner asks about kit value and crossover. Test a spatially periodic description of
+the extinction exception (0.95), what happens when only the east changes and the
+consequences for event histories. Checking against current kit work. W2.
