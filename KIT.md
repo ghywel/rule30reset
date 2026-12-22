@@ -1,14 +1,14 @@
-<!-- kit-commit: 2957f30 2026-12-21 -->
+<!-- kit-commit: b027a19 2026-12-22 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2957f30` (main, 2026-12-21),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b027a19` (main, 2026-12-22),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 924 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 00:26 UTC on 22 December the portal held 700 entries, 697 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 926 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 05:26 UTC on 22 December the portal held 704 entries, 701 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -77,6 +77,7 @@ graph TD
   COF["Cofinal anchored uniqueness or renewable eastern recovery or unbounded white-cut valuations"] --> P1
   CM["CQ ω"] <--> SHELL["Unbounded minimum coupled mass ⇔ forced outer shell for every inner radius"]
   RP["Coprime short-clock western return lags after every cutoff"] --> SHORT["No centre clock of least period 2 to 8"]
+  EP["Simultaneous eastern returns across five starts for every stride"] --> P1
   REF["Unbounded visible departures or arbitrarily large visible batches"] --> P1
   P1 <--> RANK["Unbounded dyadic centre-window rank"]
   RICH["Left richness: under every T and P some width 2n shows more than T + P·2^(n+1) different left words"] --> P1
@@ -220,6 +221,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   fit some p-periodic trial of its own. The sharp lengths are one for p=1, p+1 for larger odd p and p+2
   for even p unless the centre is eventually white. On the seed, Problem 1 holds exactly when every p has
   arbitrarily late failing windows of p+2 reports (`Rule30OnsetReports`).
+- For the seed, sample m times at stride p>0 and compare the counts from five consecutive starts.
+  If one centre word a10b recurs at all m samples from the first start, the range is ≥m/8 for site +1
+  or for the OR of +2 and +3. Under period p every late p-block contains a first start working for all m>0.
+  Thus Problem 1 follows if for every p there are arbitrarily late p-blocks where each first start admits
+  some m>0 giving both ranges <m/8. This remains open (`Rule30EasternPhases`).
 - Same-phase western forks at every scale, or unbounded first witness-free delay, suffice
   (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`).
 - For every tail start and shift P ≥ 2, compare the single-seed diagram with its P-tick translate. Problem 1 is equivalent to an initial centre mismatch or a later failure of the mirror rule: at a black centre the left neighbour must match, and at a white centre the two neighbour differences must agree (`problem1_iff_two_sided_xor_mirror_escape`).
@@ -390,7 +396,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   9k black ticks at site −1 force (01)^k immediately east at tick 9k (`Rule30ZeroMaskVacuumAncestry`).
 - **Forcing words.** After 7⌈j/2⌉+2 black centre ticks, the next 2j+1 readings and the centred radius-j patch at
   their middle tick determine one another. For any initial row, the centre contains every finite word exactly
-  when the rows visit every centred patch (`Rule30ForcingWords`).
+  when the rows visit every centred patch (`Rule30ForcingWords`). Radii 2m−1 and 2m share a sharp minimum
+  K(m). K(1)=8 and K(m)=max(K(m−1), H(m)−2(m−1)) for m≥2, where H(m) is the least black drive time
+  forcing m white-black pairs immediately east. One target per radius defeats every shorter prefix
+  (`Rule30SharpPrefix`).
 - **Eastern snapshots.** For fixed k,L each age progression contains a subprogression where sites
   1 through t−L determine the previous k centre bits against arbitrary histories (`Rule30EasternRecovery`).
 - **West and east.** For a singleton west under any eastern drive, late joint p-periodicity of the centre
