@@ -1,31 +1,29 @@
-This adds `Rule30Settling`. Fix a bi-infinite row through a site r and vary everything east of r. The module counts the completions for which some column is eventually constant, and shows that the count is all, one or none. It then moves r along one row and reads off exactly when a leftmost black cell first exists, and how far from the first changed cell it can be.
+Fix a Rule 30 row through site r and uncover one more cell. Can that cell alone rule out every eastern continuation in which even one column eventually stays one colour?
 
-### What it proves
+`Rule30Settling` classifies all continuations of every western half-line. It also gives the exact date, all attainable positions and the inverse count for a leftmost black cell.
 
-- `completions`, `two_easts_iff`: either every completion has a settled column, with one checkerboard phase and one deadline per site for all of them, or exactly one does, or none does. Two different completions that settle, at any sites, dates and colors, already give the first case.
-- `initial_iff`, `unique_iff`: the test at tick 0. Column j settles to b iff the far west is the checkerboard of the matching phase, or b is white and the row is a ring of period 1 or 3·2ⁿ that turns white by tick 2^p−1. Exactly one completion works iff the fixed half repeats a block all the way to r and that block's ring turns white.
-- `cut_profiles`, `cutoff_iff`: along one row, over all cuts r, the count is always all, always one, always none, or one up to d−1 and none from d, where d is the first site at which the row differs from the lost completion.
-- `moving_cut_iff`, `edge_dates`, `edge_iff`: the last case happens iff a leftmost black cell exists at some tick, and the ticks with one are those at which the lost completion is all white. Tick 0 is included, and the row may have infinitely many black cells to the west before that date.
-- `hidden_change`, `edge_window`: one tick moves the first difference from a row of spatial period p at most 2p sites east. So the edge at tick t lies between d−t and d+2pt.
-- `edit_jen`: at most one column of such a row is eventually periodic, even with different periods.
+### Results
 
-### How
-
-- **Necessity.** A black column gives the western checkerboard by `black_tail_sync`. A white one gives it by `white_tail_sync` if its eastern neighbor is ever black again, and otherwise `white_pair_run_forces_gap` makes the whole row white.
-- **Extinction.** The row before the first white one is all black (`white_pair_episode_has_black_slab`). `black_image_ancestry` gives the period and `depth_cap_global` the ring clock. Two periodic rows that agree on a western half are equal, so at most one completion dies.
-- **The edge.** Rewinding a white western half reaches tick 0 or a black half. `black_slab_periodic_ancestry` on longer and longer intervals then gives the periodic background.
-- **The window.** By `pre_agree_left` two adjacent cells and the next row determine everything to their west. Four pairs of parents under one output have at most three western pairs, so among x at s and y at s, s+p and s+2p two histories merge, which contradicts the first difference at s.
+* `completions` and `two_easts_iff` give three possibilities. Either all continuations succeed with one checkerboard phase and a common deadline per site, exactly one succeeds, or none does. Two distinct successes suffice for the first case, even at different sites, dates and colours.
+* `initial_iff` and `unique_iff` identify the unique case. The fixed half repeats all the way to r and the corresponding periodic row becomes all white. Given the repetition, a ring of length p needs at most 2^p−1 ticks to decide extinction.
+* `cut_profiles`, `cutoff_iff` and `moving_cut_iff` show that as r moves east the answer can change only from one to none. This occurs exactly when the actual row ever has a leftmost black cell.
+* `edge_dates` and `edge_iff` identify all dates with such a cell. They are precisely the dates when the lost continuation x is all white. The edited row y can have black cells arbitrarily far west before then. At most one column of y is eventually periodic (`edit_jen`).
+* If d is the first edit and x has spatial period p, `hidden_change` and `edge_window` give the bounds d−t and d+2pt at tick t. The alternative upper bound in `edge_by_age` uses only t. Given extinction by t, `locations_iff` uses the 2t+1 original bits ending at d to compute the exact set of positions over every continuation of the edit.
+* Conversely, `first_edge_count` counts the distinct initial western half-lines through e+t giving a **first** edge at e on tick t ≥ 1. There are exactly 3·4^(t−1). Everything farther east is free.
 
 ### Relation to the catalogue
 
-- `Rule30AlternatingPreimageSync` (arbitrary onset, both colors) and `Rule30MultiStrainHealing` (invasion) supply the two halves of the checkerboard case. `Rule30VacuumGapAncestry`, `Rule30PeriodicRightPreimage` and `Rule30PeriodicPreimageDepth` supply the extinction case, and `Rule30FiniteConfigs` the transfer of Jen's theorem.
-- `hidden_change` extends `Rule30CheckerboardLock.pre_clean_left` from the checkerboard, where 2p = 4, to every spatially periodic row. By `Rule30CheckerboardLock.front_exact` the eastern bound is attained there over any number of ticks. `Rule30HealingBound.front_ge` is a sharper western bound.
-- `Rule30FiniteConfigs` treats rows that start with a leftmost black cell. Here the rows are arbitrary, and the module finds the date from which that applies.
-- Nonconstant eventual periods of the single seed's center remain open.
+`Rule30AlternatingPreimageSync` and `Rule30MultiStrainHealing` give synchronization and invasion. `Rule30VacuumGapAncestry`, `Rule30PeriodicRightPreimage` and `Rule30PeriodicPreimageDepth` give the ancestry and clock for extinction. `Rule30FiniteConfigs` supplies the transfer of Jen's theorem once the edge exists. The count is stated with `Rule30TraceEdge.HasLeftEdge` and uses `hasLeftEdge_evol` and `hasLeftEdge_unique`.
+
+The 2p estimate follows from bair82's `period_predecessor_finite` (using Lowry's `period_predecessor_window`) and `black_predecessor_period_three`. Cappallo's `Rule30CheckerboardLock` treats the sharp checkerboard case.
+
+For positions, test cones from west to east, stopping each branch at the first black output. For the inverse count, move the endpoint one site west per tick. Molina's `scan` gives exactly four parents of each half-line. The edge pattern is fixed, so exactly three immediate parents give a new edge. Each earlier step has four choices. This counts whole half-lines with a first date, distinct from the finite cone counts in `Rule30EntropicBorders`.
+
+Nonconstant eventual periods of the single seed's centre remain open.
 
 ### Checks
 
-On `89a5cce` with core Lean 4.35.0 the module builds with warnings as errors, and the whole catalogue builds with it (`lake build Ruliology`, 936 jobs). Compiled alone it takes about 0.6 s and 0.34 GB on an M5 laptop. The stock partial check passes on 12 headlines (157 constants) with no new axioms. The headlines use `propext`, `Quot.sound` and `Classical.choice`. A planted absent headline fails, and the standalone `leanchecker` passes. A dependency check from the 12 headlines finds only a generated equation outside them. The catalogue count in `Rule30PrizeKit.lean` is left for the merge batch, and the row ends the table *Added in the kit*.
+On kit `89a5cce`, Lean 4.35.0 builds the module with warnings as errors. The full catalogue builds with it (936 jobs, cached dependencies). The partial checker passes 15/15 on 295 constants with no new axioms. The missing-name control fails and `leanchecker` passes. Only generated equations and splitters fall outside the dependencies of the fifteen claims. The compatible portal version passes the same fifteen claims on 611 constants at `5fb5915`. The catalogue count is left for the merge batch.
 
 [Rule 30 Prize entry {PORTAL_ID}](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/{PORTAL_ID}). Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 

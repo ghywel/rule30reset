@@ -3,6 +3,7 @@ import Ruliology.CellularAutomata.Rule30FiniteConfigs
 import Ruliology.CellularAutomata.Rule30Realization
 import Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers
 import Ruliology.CellularAutomata.Rule30LightCone
+import Ruliology.CellularAutomata.Rule30TraceEdge
 import Ruliology.CellularAutomata.Rule30WhiteEnd
 
 /-! Eastern completions. Compatibility version for the older verifier.
@@ -164,28 +165,6 @@ theorem white_tail_sync (x : Int → Bool) (T B m : Nat)
     simp [hs]
   exact rewind x 0 T false 0 B (by simpa only [Nat.zero_add] using h) m (by omega) (by omega)
 end Rule30Submission.Rule30AlternatingPreimageSync
-
-/- Rule30CheckerboardLock (Cappallo), kit 89a5cce, lines ((97, 98), (107, 108), (202, 214)). -/
-namespace Rule30Submission.Rule30CheckerboardLock
-open Ruliology.CellularAutomata.Rule30Jen Ruliology.CellularAutomata.Rule30Realization
-def Pre (B : Int) (x y : Int → Bool) : Prop :=
-  ∀ i, i ≤ B → y i = rule (x (i - 1)) (x i) (x (i + 1))
-theorem rule_left {a b c n : Bool} (h : n = rule a b c) : a = xor n (b || c) := by
-  subst h; cases a <;> cases b <;> cases c <;> rfl
-/-- Two predecessors of one image that agree at two adjacent cells agree to their left. -/
-theorem pre_agree_left (x x' y : Int → Bool) (c : Int) (h : Pre c x y) (h' : Pre c x' y)
-    (h0 : x c = x' c) (h1 : x (c + 1) = x' (c + 1)) :
-    ∀ n : Nat, x (c - n) = x' (c - n) ∧ x (c - n + 1) = x' (c - n + 1)
-  | 0 => by simpa using ⟨h0, h1⟩
-  | n + 1 => by
-    obtain ⟨a, b⟩ := pre_agree_left x x' y c h h' h0 h1 n
-    have e1 : c - ((n + 1 : Nat) : Int) = c - (n : Int) - 1 := by omega
-    have e2 : c - ((n + 1 : Nat) : Int) + 1 = c - (n : Int) := by omega
-    have hr := rule_left (h (c - (n : Int)) (by omega))
-    have hr' := rule_left (h' (c - (n : Int)) (by omega))
-    rw [e2, e1]
-    exact ⟨by rw [hr, hr', a, b], a⟩
-end Rule30Submission.Rule30CheckerboardLock
 
 /- Rule30MultiStrainHealing (Quint), kit 89a5cce, lines ((24, 29), (31, 238)). -/
 namespace Rule30Submission.Rule30MultiStrainHealing
@@ -933,7 +912,9 @@ has a column that settles. In the first case the deadline is per site.
 Slide the cut along a single initial row. The only change possible is
 from one success to none. This happens exactly on the rows which acquire
 a leftmost black. The discarded completion predicts the exact date, and
-its spatial period bounds the place where the new edge can appear.
+the 2t+1 sites ending at the edit give every possible position
+at each all-white date t. At a specified site the initial western
+half-lines giving first appearance at t+1 number exactly 3 times 4^t.
 
 We use the kit's alternating preimage synchronization, checkerboard
 invasion, white pair expansion, periodic right preimages and depth cap.
@@ -1534,27 +1515,9 @@ also depends on the edit. If the background has spatial period p, one
 tick moves the first difference at most 2p sites east, whatever lies
 beyond it. So at each date the position lies in an explicit window. -/
 
-/-- `Rule30CheckerboardLock.pre_agree_left` for a row and a translate. -/
-private theorem west_all (u v : Row) (k s : Int)
-    (h : ∀ i, i ≤ k → evol u 1 i = evol v 1 (i+s))
-    (a : u (k-1) = v (k-1+s)) (b : u k = v (k+s)) : ∀ i, i ≤ k → u i = v (i+s) := by
-  intro i l
-  have w := (Rule30CheckerboardLock.pre_agree_left u (fun i => v (i+s)) (evol u 1) (k-1)
-    (fun _ _ => rfl) (fun i l => by
-      show _ = Rule30Jen.rule (v (i-1+s)) (v (i+s)) (v (i+1+s))
-      rw [h i (by omega),show i-1+s=i+s-1 by omega,show i+1+s=i+s+1 by omega]
-      rfl) a (by simpa only [Int.sub_add_cancel] using b) (k-i).toNat).2
-  rwa [show k-1-((k-i).toNat:Int)+1=i by omega] at w
-
-/-- Under one output, four pairs of parents have at most three western pairs. -/
-private theorem crowded : ∀ c a₁ b₁ a₂ b₂ a₃ b₃ a₄ b₄ : Bool,
-    let f := fun u v : Bool => (xor c (u || v),u)
-    f a₁ b₁=f a₂ b₂ ∨ f a₁ b₁=f a₃ b₃ ∨ f a₁ b₁=f a₄ b₄ ∨ f a₂ b₂=f a₃ b₃ ∨
-      f a₂ b₂=f a₄ b₄ ∨ f a₃ b₃=f a₄ b₄ := by decide
-
-/-- One tick moves the first difference from a row of period p at most
-2p sites east. Nothing is assumed about y beyond its first change. On
-the checkerboard this is the four of `Rule30CheckerboardLock.pre_clean_left`. -/
+/-- The kit's period_predecessor_finite (bair82, using Lowry's
+period_predecessor_window) and black_predecessor_period_three applied
+at the first disagreement. The checkerboard case has bound four. -/
 theorem hidden_change (pos : 0<p) (per : Period x p)
     (a : Agrees x y (d-1)) (ne : y d ≠ x d) :
     ∃ i, i ≤ d+2*(p:Int) ∧ evol y 1 i ≠ evol x 1 i := by
@@ -1563,55 +1526,26 @@ theorem hidden_change (pos : 0<p) (per : Period x p)
   have h (i : Int) (l : i ≤ d+2*(p:Int)) : evol y 1 i = evol x 1 i :=
     Classical.byContradiction fun g => no ⟨i,l,g⟩
   have ex : Period (evol x 1) p := evol_shift_all per 1
-  -- A repeat of y or a match with x carries the first change to the west.
-  have done (n : Nat) (b : 0<n) (w : ∀ i, i ≤ d → x i = y (i+(n:Int)*p) ∨
-      y i = y (i+(n:Int)*p)) : False := by
-    have q : 0 < (n:Int)*p := Int.mul_pos (by omega) (by omega)
-    have v := w (d-(n:Int)*p) (by omega)
-    rw [←a _ (by omega : d-(n:Int)*p ≤ d-1),or_self,Int.sub_add_cancel] at v
-    have z := Rule30PeriodicPreimageDepth.shift_int per n (d-(n:Int)*p)
-    rw [Int.sub_add_cancel] at z
-    exact ne (v.symm.trans z.symm)
-  have im (n : Nat) (b : n ≤ 2) (i : Int) (l : i ≤ d) :
-      evol y 1 (i+(n:Int)*p) = evol x 1 i := by
-    have q : (n:Int)*p ≤ 2*p := Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    exact (h _ (by omega)).trans (Rule30PeriodicPreimageDepth.shift_int ex n i)
-  have e (w : Row) (k : Int) : w (k-1) = xor (evol w 1 k) (w k || w (k+1)) :=
-    Rule30Realization.rule_left _ _ _
-  have c := crowded (evol x 1 d) (x d) (x (d+1)) (y d) (y (d+1))
-    (y (d+(1:Nat)*p)) (y (d+(1:Nat)*p+1)) (y (d+(2:Nat)*p)) (y (d+(2:Nat)*p+1))
-  have f₂ := e y d
-  have f₃ := e y (d+(1:Nat)*p)
-  have f₄ := e y (d+(2:Nat)*p)
-  rw [h d (by omega)] at f₂
-  rw [im 1 (by decide) d (by omega)] at f₃
-  rw [im 2 (by decide) d (by omega)] at f₄
-  dsimp only at c
-  rw [←e x d,←f₂,←f₃,←f₄] at c
-  simp only [Prod.mk.injEq] at c
-  have move (n : Nat) : d+(n:Int)*p-1 = d-1+(n:Int)*p := by omega
-  rw [move 1,move 2] at c
-  rcases c with g|g|g|g|g|g
-  · exact ne g.2.symm
-  · exact done 1 (by decide) fun i l => Or.inl
-      (west_all x y d _ (fun i l => (im 1 (by decide) i l).symm) g.1 g.2 i l)
-  · exact done 2 (by decide) fun i l => Or.inl
-      (west_all x y d _ (fun i l => (im 2 (by decide) i l).symm) g.1 g.2 i l)
-  · exact done 1 (by decide) fun i l => Or.inr
-      (west_all y y d _ (fun i l => (h i (by omega)).trans (im 1 (by decide) i l).symm)
-        g.1 g.2 i l)
-  · exact done 2 (by decide) fun i l => Or.inr
-      (west_all y y d _ (fun i l => (h i (by omega)).trans (im 2 (by decide) i l).symm)
-        g.1 g.2 i l)
-  · refine done 1 (by decide) fun i l => Or.inr ?_
-    have s : d-1+(2:Nat)*(p:Int) = d+(p:Int)-1+(1:Nat)*p := by omega
-    have r : d+(2:Nat)*(p:Int) = d+(p:Int)+(1:Nat)*p := by omega
-    have u : d-1+(1:Nat)*(p:Int) = d+(p:Int)-1 := by omega
-    have v : d+(1:Nat)*(p:Int) = d+(p:Int) := by omega
-    rw [s,r,u,v] at g
-    refine west_all y y (d+p) _ (fun i l => ?_) g.1 g.2 i (by omega)
-    rw [h i (by omega),h _ (by omega)]
-    exact (Rule30PeriodicPreimageDepth.shift_int ex 1 i).symm
+  by_cases q : ∃ j, d-2 ≤ j ∧ j ≤ d ∧ evol y 1 j = false
+  · obtain ⟨j,l,u,b⟩ := q
+    have pe : Rule30VacuumGapAncestry.PeriodOn (evol y 1) (d-2*p) (d+2*p) p := by
+      intro i _ hi
+      rw [h _ hi,h _ (by omega), ex]
+    have v := Rule30VacuumGapAncestry.period_predecessor_finite y pos pe
+      (by omega : d-2*(p:Int) ≤ j) (by omega) b (d-2*p) (by omega) (by omega)
+    rw [show d-2*(p:Int)+((2*p:Nat):Int)=d by omega] at v
+    have t := Rule30PeriodicPreimageDepth.shift_int per 2 (d-2*p)
+    rw [show d-2*(p:Int)+2*p=d by omega] at t
+    exact ne (v.trans ((a _ (by omega)).symm.trans t.symm))
+  have bb : Rule30VacuumGapAncestry.Uniform (evol y 1) (d-2) d true :=
+    fun i l u => Bool.of_not_eq_false (fun b => q ⟨i,l,u,b⟩)
+  have blk : Rule30VacuumGapAncestry.Uniform (evol x 1) (d-2) d true :=
+    fun i l u => (h i (by omega)).symm.trans (bb i l u)
+  have u := Rule30VacuumGapAncestry.black_predecessor_period_three x blk (d-3) (by omega) (by omega)
+  have v := Rule30VacuumGapAncestry.black_predecessor_period_three y bb (d-3) (by omega) (by omega)
+  rw [show d-3+((3:Nat):Int)=d by omega] at u v
+  exact ne (v.trans ((a _ (by omega)).symm.trans u.symm))
+
 
 /-- At each tick a first difference from a row of period p exists. It is
 at most t sites west and at most 2pt sites east of the original one. -/
@@ -1652,5 +1586,454 @@ theorem edge_window (h : Cutoff y d x) (pos : 0<p) (per : Period x p)
   refine ⟨e,?_,fun i a => (b i (by omega)).symm.trans (z i),l,u⟩
   rw [z e] at f
   exact Bool.of_not_eq_false f
+
+end Rule30Submission.Rule30Settling
+
+namespace Rule30Submission.Rule30Settling
+
+open Rule30Realization (evol)
+open Rule30VacuumGapAncestry (white_predecessor black_slab_periodic_ancestry
+  white_pair_episode_has_black_slab)
+open Rule30ZeroBoundaryBarriers (evol_restart)
+
+variable {x y : Row} {d e : Int} {t : Nat}
+
+/-- An eastern bound requiring only the observation tick. -/
+def reach : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n+2 => 2*(3*2^n)-5
+
+private theorem reach_mono (s : Nat) : reach s ≤ reach (s+1) := by
+  match s with
+  | 0 | 1 => decide
+  | n+2 =>
+    rw [reach, show n+2+1=n+1+2 by omega, reach, Nat.pow_succ]
+    omega
+
+/-- If x is black everywhere at t, the whole left half of y to e−2
+is black one tick before its new edge e. -/
+private theorem black_left (a : Agrees x y (d-1)) (b : ∀ i, evol x t i = true)
+    (w : ∀ i < e, evol y (t+1) i=false) : ∀ i ≤ e-2, evol y t i=true := by
+  intro i hi
+  let l := min i (d-1-t)
+  have q := white_predecessor (evol y t) l (e-1) (by unfold l; omega)
+    (fun j _ u => by rw [evol_restart]; exact w _ (by omega))
+  split at q
+  · exact q i (by unfold l; omega) (by omega)
+  have lo := same_left a t l (by unfold l; omega)
+  rw [b, q l (by omega) (by omega)] at lo
+  contradiction
+
+private theorem both_black (a : Agrees x y (d-1)) (ne : y d ≠ x d)
+    (b : ∀ i, evol x t i = true) (c : ∀ i ≤ e-2, evol y t i = true) :
+    e ≤ d + (reach (t+1) : Int) := by
+  cases t with
+  | zero =>
+    change e ≤ d + (1:Nat)
+    apply Classical.byContradiction
+    intro no
+    exact ne ((c d (by omega)).trans (b d).symm)
+  | succ n =>
+    apply Classical.byContradiction
+    intro no
+    let p : Nat := 3*2^n
+    have hp : 3 ≤ p := by unfold p; have := Nat.two_pow_pos n; omega
+    have cap : d ≤ e-2-2*(p:Int)+6 := by
+      change ¬ e ≤ d + ((2*p-5:Nat):Int) at no
+      omega
+    let l := d-(p:Int)-(n+1:Nat)
+    have same (z : Row) (black : ∀ i ≤ e-2, evol z (n+1) i = true) :
+        z d = z (d-p) := by
+      have v := black_slab_periodic_ancestry z (n+1) l (e-2) (fun i _ h => black i h)
+        n (by omega) (by unfold l; unfold p at *; omega)
+        (d-p) (by unfold l; omega) (by unfold p at *; omega)
+      rw [Nat.sub_self, show d-(p:Int)+((3*2^n:Nat):Int)=d by unfold p; omega] at v
+      exact v
+    exact ne ((same y c).trans ((a _ (by omega)).symm.trans (same x (fun i _ => b i)).symm))
+
+/-- A bound for every edge date, with no supplied period or onset. -/
+theorem edge_by_age (h : Cutoff y d x) (b : evol y t e=true)
+    (w : ∀ i < e, evol y t i=false) : d-t ≤ e ∧ e ≤ d+(reach t : Int) := by
+  obtain ⟨_,a,ne⟩ := (cutoff_iff _ _ _).mp h
+  have z := (edge_dates h t).mp ⟨e,b,w⟩
+  constructor
+  · apply Classical.byContradiction
+    intro no
+    have eq := same_left a t e (by omega)
+    rw [b,z] at eq
+    contradiction
+  induction t generalizing e with
+  | zero =>
+    apply Classical.byContradiction
+    intro no
+    exact ne ((w d (by omega)).trans (z d).symm)
+  | succ t ih =>
+    by_cases old : ∀ i, evol x t i = false
+    · obtain ⟨j,k,q⟩ := (edge_dates h t).mpr old
+      have u := ih k q old
+      have v := (Rule30WhiteEnd.edge _ j k q 1).1
+      rw [evol_restart] at v
+      have := reach_mono t
+      apply Classical.byContradiction
+      intro no
+      rw [w _ (by omega)] at v
+      contradiction
+    obtain ⟨i,f⟩ := Classical.not_forall.mp old
+    have dark (j : Int) : evol x t j = true := by
+      have slab := white_pair_episode_has_black_slab x i t ((i-j).toNat+(j-i).toNat)
+        (fun u => f (u i (by omega) (by omega)))
+        (fun s _ l _ _ => white_from z (by omega : t+1 ≤ t+1+s) l)
+      exact slab _ (by omega) (by omega)
+    exact both_black a ne dark (black_left a dark w)
+
+end Rule30Submission.Rule30Settling
+
+namespace Rule30Submission.Rule30Settling
+
+open Rule30Realization (evol)
+open Shifts (shiftConfig evol_shiftConfig)
+
+/-! ### The exact set of edge positions
+
+Read the initial row from west to east. At site d, remember the preceding
+2t bits, nearest first. Reading the next bit b supplies the whole cone for
+the output at d-t. On white we may keep going. On black we must stop. -/
+
+abbrev State (t : Nat) := Fin (2*t) → Bool
+
+def state (t : Nat) (x : Row) (d : Int) : State t :=
+  fun i => x (d-1-i.val)
+
+def push {t : Nat} (w : State t) (b : Bool) : State t :=
+  fun i => if i.val = 0 then b else w ⟨i.val-1, by omega⟩
+
+def fill {t : Nat} (w : State t) (b : Bool) (i : Int) : Bool :=
+  if i = 0 then b else if h : (-1-i).toNat < 2*t then w ⟨(-1-i).toNat,h⟩ else false
+
+def output {t : Nat} (w : State t) (b : Bool) : Bool :=
+  evol (fill w b) t (-(t:Int))
+
+/-- A white path of length h followed by a black edge. The first bit b is prescribed. -/
+def accept {t : Nat} : Nat → State t → Bool → Bool
+  | 0, w, b => output w b
+  | h+1, w, b => !output w b &&
+      (accept h (push w b) false || accept h (push w b) true)
+
+theorem state_push (t : Nat) (x : Row) (d : Int) :
+    push (state t x d) (x d) = state t x (d+1) := by
+  funext i
+  unfold state push
+  split
+  · congr 1; omega
+  · dsimp only; congr 1; omega
+
+theorem output_state (t : Nat) (x : Row) (d : Int) :
+    output (state t x d) (x d) = evol x t (d-t) := by
+  unfold output
+  rw [show d-t = -(t:Int)+d by omega, ←evol_shiftConfig]
+  apply Rule30LightCone.evol_window
+  intro i l u
+  unfold fill state shiftConfig
+  split
+  · congr 1; omega
+  · rw [dite_eq_left (by omega)]
+    congr 1
+    dsimp only
+    omega
+
+private def put (x : Row) (d : Int) (b : Bool) : Row :=
+  fun i => if i=d then b else x i
+
+private theorem put_at (x : Row) (d : Int) (b : Bool) : put x d b d = b :=
+  ite_eq_left rfl
+
+private theorem state_put (t : Nat) (x : Row) (d : Int) (b : Bool) :
+    state t (put x d b) d = state t x d := by
+  funext i
+  unfold put state
+  exact ite_eq_right (by omega)
+
+private theorem put_iff (x y : Row) (d : Int) (b : Bool) :
+    Agrees (put x d b) y d ↔ Agrees x y (d-1) ∧ y d=b := by
+  constructor
+  · intro a
+    refine ⟨fun i l => ?_,(a d (by omega)).symm.trans (put_at x d b)⟩
+    rw [←a i (by omega),put,ite_eq_right (by omega)]
+  rintro ⟨a,e⟩ i l
+  unfold put
+  split
+  · subst i; exact e.symm
+  · exact a i (by omega)
+
+private def segment (y : Row) (t : Nat) (d : Int) (h : Nat) : Prop :=
+  evol y t (d-t+h) = true ∧ ∀ i, d-t ≤ i → i < d-t+h → evol y t i = false
+
+private theorem segment_next (y : Row) (t : Nat) (d : Int) (h : Nat) :
+    segment y t d (h+1) ↔ evol y t (d-t) = false ∧ segment y t (d+1) h := by
+  unfold segment
+  rw [show d-t+((h+1:Nat):Int) = d+1-t+h by omega]
+  constructor
+  · rintro ⟨b,w⟩
+    exact ⟨w _ (by omega) (by omega),b,fun i l u => w i (by omega) u⟩
+  rintro ⟨f,b,w⟩
+  refine ⟨b,fun i l u => ?_⟩
+  by_cases e : i=d-t
+  · rwa [e]
+  exact w i (by omega) u
+
+private theorem accept_correct (t h : Nat) (x : Row) (d : Int) :
+    accept h (state t x d) (x d) = true ↔ ∃ y, Agrees x y d ∧ segment y t d h := by
+  induction h generalizing x d with
+  | zero =>
+    rw [accept,output_state]
+    constructor
+    · intro e
+      exact ⟨x,fun _ _ => rfl,by simpa using e,fun _ _ _ => by omega⟩
+    rintro ⟨y,a,e,_⟩
+    rw [same_left a t _ (by omega)]
+    simpa using e
+  | succ h ih =>
+    rw [accept,Bool.and_eq_true,Bool.or_eq_true,Bool.not_eq_true',output_state,state_push]
+    have next (b : Bool) :
+        accept h (state t x (d+1)) b = true ↔
+        ∃ y, Agrees x y d ∧ y (d+1)=b ∧ segment y t (d+1) h := by
+      have eq := ih (put x (d+1) b) (d+1)
+      rw [state_put,put_at] at eq
+      rw [eq]
+      simp only [put_iff, Int.add_sub_cancel, and_assoc]
+    constructor
+    · rintro ⟨e,yes⟩
+      have v : ∃ b, accept h (state t x (d+1)) b = true :=
+        yes.elim (fun p => ⟨false,p⟩) (fun p => ⟨true,p⟩)
+      obtain ⟨b,ok⟩ := v
+      obtain ⟨y,a,_,q⟩ := (next b).mp ok
+      exact ⟨y,a,(segment_next _ _ _ _).mpr ⟨(same_left a t _ (by omega)).symm.trans e,q⟩⟩
+    rintro ⟨y,a,q⟩
+    obtain ⟨e,w⟩ := (segment_next _ _ _ _).mp q
+    have k := (next (y (d+1))).mpr ⟨y,a,rfl,w⟩
+    refine ⟨(same_left a t _ (by omega)).trans e,?_⟩
+    cases b : y (d+1) <;> rw [b] at k
+    · exact Or.inl k
+    · exact Or.inr k
+
+/-- Exact positions for a fixed discarded completion and first changed site.
+The finite test reads just 2t+1 bits of x. On acceptance a genuine
+continuation exists. Every possible position is of this form, by same_left. -/
+theorem place_iff {x : Row} {t : Nat} (z : ∀ i, evol x t i=false) (d : Int) (h : Nat) :
+    accept h (state t x d) (!x d) = true ↔
+      ∃ y, Cutoff y d x ∧ evol y t (d-t+h)=true ∧
+        ∀ i, i < d-t+h → evol y t i=false := by
+  have eq := accept_correct t h (put x d (!x d)) d
+  rw [state_put,put_at] at eq
+  rw [eq]
+  constructor
+  · rintro ⟨y,a,v,u⟩
+    obtain ⟨w,e⟩ := (put_iff _ _ _ _).mp a
+    refine ⟨y,(cutoff_iff _ _ _).mpr ⟨⟨t,z⟩,w,?_⟩,v,fun i l => ?_⟩
+    · rw [e]
+      exact fun q => (Bool.not_eq_self _).mp q
+    by_cases b : d-t ≤ i
+    · exact u i b l
+    exact (same_left w t _ (by omega)).symm.trans (z i)
+  rintro ⟨y,c,v,u⟩
+  obtain ⟨_,w,e⟩ := (cutoff_iff _ _ _).mp c
+  exact ⟨y,(put_iff _ _ _ _).mpr ⟨w,Bool.eq_not_of_ne e⟩,v,fun i _ l => u i l⟩
+
+
+/-- Offsets from the first edit. Only the given 2t+1 bits are inspected. -/
+def locations (t : Nat) (w : State t) (b : Bool) : List Int :=
+  ((List.range (t + reach t + 1)).filter (fun h => accept h w (!b))).map
+    (fun h : Nat => (h : Int) - t)
+
+/-- The complete list of possible edge positions relative to the edit.
+This includes later dates, even when the edge first appeared before t. -/
+theorem locations_iff {x : Row} {t : Nat} (z : ∀ i, evol x t i=false) (d e : Int) :
+    e-d ∈ locations t (state t x d) (x d) ↔
+      ∃ y, Cutoff y d x ∧ evol y t e=true ∧ ∀ i, i < e → evol y t i=false := by
+  simp only [locations,List.mem_map,List.mem_filter,List.mem_range]
+  constructor
+  · rintro ⟨h,⟨_,ok⟩,he⟩
+    have w := (place_iff z d h).mp ok
+    rwa [show d-t+(h:Int)=e by omega] at w
+  rintro ⟨y,c,b,w⟩
+  obtain ⟨l,r⟩ := edge_by_age c b w
+  let h := (e-d+t).toNat
+  have eq : d-t+(h:Int)=e := by unfold h; omega
+  refine ⟨h,⟨by omega,(place_iff z d h).mpr ?_⟩,by omega⟩
+  rw [eq]
+  exact ⟨y,c,b,w⟩
+
+end Rule30Submission.Rule30Settling
+
+namespace Rule30Submission.Rule30Settling
+
+open Rule30Realization (evol)
+open Rule30AlternatingPreimageSync (scan carry)
+open Rule30TraceEdge (HasLeftEdge hasLeftEdge_evol hasLeftEdge_unique)
+open Rule30ZeroBoundaryBarriers (evol_restart)
+
+/-- The entire initial row through c, read from c westwards. -/
+def westRay (x : Row) (c : Int) (i : Nat) : Bool := x (c-i)
+
+abbrev Ray := Nat → Bool
+
+/-- A tick in coordinates moving west by one site. -/
+def rayStep (r : Ray) : Ray := fun i => Rule30Jen.rule (r (i+2)) (r (i+1)) (r i)
+
+/-- The two rightmost bits choose the parent, in east-to-west order. -/
+def rayParent (y : Ray) (b : Bool × Bool) : Ray := fun i => (scan y b i).1
+
+private theorem rayImage (y : Ray) (b : Bool × Bool) : rayStep (rayParent y b) = y := by
+  funext i
+  change ((y i ^^ ((scan y b i).1 || (scan y b i).2)) ^^
+    ((scan y b i).2 || (scan y b i).1)) = y i
+  cases h : scan y b i with
+  | mk u v => cases u <;> cases v <;> cases y i <;> rfl
+
+private theorem rayRecover (r : Ray) : rayParent (rayStep r) (r 0,r 1) = r := by
+  have h (i : Nat) : scan (rayStep r) (r 0,r 1) i = (r i,r (i+1)) := by
+    induction i with
+    | zero => rfl
+    | succ i ih =>
+      rw [scan, ih]
+      simp only [carry,rayStep,Rule30Jen.rule]
+      cases r (i+2) <;> cases r (i+1) <;> cases r i <;> rfl
+  exact funext fun i => congrArg Prod.fst (h i)
+
+private theorem rayDistinct (y : Ray) {xs : List (Bool × Bool)} (h : xs.Nodup) :
+    (xs.map (rayParent y)).Nodup := by
+  apply List.Pairwise.map _ _ h
+  intro b c ne eq
+  exact ne (congrArg (fun r : Ray => (r 0,r 1)) eq)
+
+def parents (y : Ray) : List Ray :=
+  [(false,false),(false,true),(true,false),(true,true)].map (rayParent y)
+
+private theorem mem_parents (r y : Ray) : r ∈ parents y ↔ rayStep r = y := by
+  constructor
+  · intro h
+    obtain ⟨b,_,rfl⟩ := List.mem_map.mp h
+    exact rayImage y b
+  · rintro rfl
+    exact List.mem_map.mpr ⟨(r 0,r 1),by cases r 0 <;> cases r 1 <;> decide,rayRecover r⟩
+
+private theorem parents_nodup (ys : List Ray) (h : ys.Nodup) :
+    (ys.flatMap parents).Nodup := by
+  apply List.pairwise_flatMap.mpr
+  refine ⟨fun y _ => rayDistinct y (by decide),List.Pairwise.imp ?_ h⟩
+  intro a b ne x hx y hy eq
+  subst y
+  exact ne (((mem_parents x a).mp hx).symm.trans ((mem_parents x b).mp hy))
+
+private theorem parents_length (ys : List Ray) :
+    (ys.flatMap parents).length = ys.length * 4 := by
+  induction ys with
+  | nil => rfl
+  | cons y ys ih =>
+    rw [List.flatMap_cons,List.length_append,ih,List.length_cons,Nat.succ_mul,Nat.add_comm]
+    rfl
+
+def edgeRay : Ray := fun i => decide (i=0)
+
+/-- Initial rays for a new edge after n+1 ticks. The pair (true,false)
+would give the already existing edge, so it is omitted at the final step. -/
+def firstRays : Nat → List Ray
+  | 0 => [(false,false),(false,true),(true,true)].map (rayParent edgeRay)
+  | n+1 => (firstRays n).flatMap parents
+
+private theorem firstRays_size (n : Nat) :
+    (firstRays n).Nodup ∧ (firstRays n).length = 3*4^n := by
+  induction n with
+  | zero => exact ⟨rayDistinct edgeRay (by decide),rfl⟩
+  | succ n ih =>
+    rw [firstRays,parents_length,ih.2,Nat.pow_succ,Nat.mul_assoc]
+    exact ⟨parents_nodup _ ih.1,rfl⟩
+
+private theorem fixed : rayStep edgeRay = edgeRay := by
+  funext i
+  cases i <;> rfl
+
+private theorem mem_base (r : Ray) :
+    r ∈ firstRays 0 ↔ rayStep r = edgeRay ∧ r ≠ edgeRay := by
+  rw [firstRays,List.mem_map]
+  constructor
+  · rintro ⟨b,h,rfl⟩
+    refine ⟨rayImage _ _,fun e => ?_⟩
+    have eq : b = (true,false) := congrArg (fun z : Ray => (z 0,z 1)) e
+    rw [eq] at h
+    exact (by decide : (true,false) ∉ [(false,false),(false,true),(true,true)]) h
+  · rintro ⟨h,ne⟩
+    have v := rayRecover r
+    rw [h] at v
+    refine ⟨(r 0,r 1),?_,v⟩
+    have impossible : (r 0,r 1) ≠ (true,false) := by
+      intro b
+      rw [b] at v
+      have f := rayRecover edgeRay
+      rw [fixed] at f
+      exact ne (v.symm.trans f)
+    cases e : r 0 <;> cases f : r 1 <;> simp_all
+
+private theorem rayStep_west (x : Row) (c : Int) :
+    rayStep (westRay x c) = westRay (evol x 1) (c-1) := by
+  funext i
+  simp only [rayStep, westRay, evol]
+  congr 1 <;> congr 1 <;> omega
+
+private theorem mem_firstRays (x : Row) (e : Int) (n : Nat) :
+    westRay x (e + (n+1 : Nat)) ∈ firstRays n ↔
+      westRay (evol x (n+1)) e = edgeRay ∧ westRay (evol x n) (e+1) ≠ edgeRay := by
+  induction n generalizing x with
+  | zero => rw [mem_base,rayStep_west,show e+((0+1:Nat):Int)-1=e by omega]; rfl
+  | succ n ih =>
+    rw [firstRays,List.mem_flatMap]
+    simp only [mem_parents,rayStep_west,exists_eq_right']
+    have f (k : Nat) : evol (evol x 1) k = evol x (k+1) := by
+      funext i
+      rw [evol_restart,Nat.add_comm]
+    rw [show e+((n+1+1:Nat):Int)-1=e+((n+1:Nat):Int) by omega,ih,f,f]
+
+private theorem rayEdge (x : Row) (t : Nat) (e : Int) :
+    westRay (evol x t) e = edgeRay ↔ HasLeftEdge (evol x t) e := by
+  constructor
+  · intro h
+    refine ⟨by simpa [westRay,edgeRay] using congrFun h 0,fun i l => ?_⟩
+    have g := congrFun h (e-i).toNat
+    simpa only [westRay,edgeRay,show e-((e-i).toNat:Int)=i by omega,
+      decide_eq_false (by omega : (e-i).toNat ≠ 0)] using g
+  · rintro ⟨b,w⟩
+    funext i
+    cases i with
+    | zero => simpa [westRay,edgeRay] using b
+    | succ i => exact w _ (by omega)
+
+/-- The number of distinct initial left rays through e+n+1 giving a first
+leftmost black cell at site e on tick n+1 is exactly 3·4^n. The list is
+constructive. The eastern continuation past the cut may be arbitrary. -/
+theorem first_edge_count (e : Int) (n : Nat) :
+    (firstRays n).Nodup ∧ (firstRays n).length = 3*4^n ∧
+    (∀ r ∈ firstRays n, ∃ x, westRay x (e + (n+1 : Nat)) = r) ∧
+    ∀ x, westRay x (e + (n+1 : Nat)) ∈ firstRays n ↔
+      HasLeftEdge (evol x (n+1)) e ∧ ∀ s, s < n+1 → ∀ i, ¬ HasLeftEdge (evol x s) i := by
+  refine ⟨(firstRays_size n).1,(firstRays_size n).2,?_,fun x => ?_⟩
+  · intro r _
+    refine ⟨fun j => r ((e + (n+1 : Nat)) - j).toNat,?_⟩
+    funext i
+    simp only [westRay]
+    congr 1 <;> omega
+  rw [mem_firstRays,rayEdge,ne_eq,rayEdge]
+  constructor
+  · rintro ⟨b,f⟩
+    refine ⟨b,fun s l i h => ?_⟩
+    have r (a k : Nat) : evol (evol x a) k = evol x (a+k) := funext fun _ => evol_restart ..
+    have p := hasLeftEdge_evol h (n-s)
+    rw [r,show s+(n-s)=n by omega] at p
+    have m := hasLeftEdge_evol p 1
+    rw [r] at m
+    have q := hasLeftEdge_unique m b
+    rw [show i-((n-s:Nat):Int)=e+1 by omega] at p
+    exact f p
+  · exact fun ⟨a,b⟩ => ⟨a,b n (by omega) _⟩
 
 end Rule30Submission.Rule30Settling

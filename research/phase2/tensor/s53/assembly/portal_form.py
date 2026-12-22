@@ -1,9 +1,4 @@
-"""The portal source of S53 from the kit git objects and assembly/Rule30Settling.lean. No network or posting.
-
-This is proposal/portal_form.py (R353) with one more kit excerpt, Cappallo's pre_agree_left. `src` is now this
-directory, so it reads the module with the edge window added.
-usage: python3 -I portal_form.py KIT_CLONE > Rule30Submission.lean
-"""
+"""Derive the portal review source from a kit clone and the revised module."""
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +29,7 @@ import Ruliology.CellularAutomata.Rule30FiniteConfigs
 import Ruliology.CellularAutomata.Rule30Realization
 import Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers
 import Ruliology.CellularAutomata.Rule30LightCone
+import Ruliology.CellularAutomata.Rule30TraceEdge
 import Ruliology.CellularAutomata.Rule30WhiteEnd
 
 /-! Eastern completions. Compatibility version for the older verifier.
@@ -42,8 +38,6 @@ The new classification starts in namespace Rule30Settling. -/
 open Ruliology.CellularAutomata''')
 
 include('AlternatingPreimageSync', 'Molina', (13, 14), (16, 165))
-include('CheckerboardLock', 'Cappallo', (97, 98), (107, 108), (202, 214),
-        opens='open Ruliology.CellularAutomata.Rule30Jen Ruliology.CellularAutomata.Rule30Realization')
 include('MultiStrainHealing', 'Quint', (24, 29), (31, 238))
 include('InverseSpatialPeriod', 'Lowry', (25, 166))
 include('PeriodicPreimageDepth', 'Molina', (14, 133))

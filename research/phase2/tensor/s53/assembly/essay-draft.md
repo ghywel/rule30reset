@@ -6,7 +6,7 @@ Date: 2026-12-22
 Description: The last successful continuation predicts when a leftmost black cell appears.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, eventual constancy, spatial periodicity, checkerboard]
-Sources: ["[David L. Condrey, Finite Configurations Cannot Generate a Constant Trace in Rule 30](https://arxiv.org/abs/2609.09431)", "[Alternating preimage synchronisation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30AlternatingPreimageSync.lean)", "[Checkerboard invasion](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30MultiStrainHealing.lean)", "[White gaps and black slabs](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30VacuumGapAncestry.lean)", "[Periodic preimage depth](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30PeriodicPreimageDepth.lean)", "[Checkerboard lock](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30CheckerboardLock.lean)", "[Healing bound](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30HealingBound.lean)"]
+Sources: ["[David L. Condrey, Finite Configurations Cannot Generate a Constant Trace in Rule 30](https://arxiv.org/abs/2609.09431)", "[Alternating preimage synchronisation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30AlternatingPreimageSync.lean)", "[Checkerboard invasion](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30MultiStrainHealing.lean)", "[White gaps and black slabs](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30VacuumGapAncestry.lean)", "[Periodic preimage depth](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30PeriodicPreimageDepth.lean)", "[Checkerboard lock](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30CheckerboardLock.lean)", "[Finite cone counts](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30EntropicBorders.lean)", "[Healing bound](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30HealingBound.lean)"]
 ---
 
 ## One black cell changes the answer
@@ -15,7 +15,7 @@ Start with the single black seed at site zero, surrounded by white. Cover the se
 
 Yes. Fill them all white. In fact this is the only answer. Now uncover the seed. No choice of the remaining sites will make even one column settle. There is a third possibility on other rows. If the part we see alternates sufficiently far to the west, every choice works.
 
-We will show that these are all the possibilities. We will also show how to read the date when a leftmost black cell comes into existence from the continuation we have just ruled out, and how far from the first changed cell it can be.
+We will show that these are all the possibilities. We will also show how to read the date when a leftmost black cell comes into existence from the continuation we have just ruled out, and how to list all possible positions of that cell.
 
 ## The date can be much later
 
@@ -98,7 +98,7 @@ Two periodic rows agreeing up to any cut agree everywhere. To compare them at a 
 
 ## Uncover the initial row one cell at a time
 
-Fix the actual initial row $y$ and consider every cut $r$, including cuts arbitrarily far west. A completion that survives a new constraint was already available before it. The preceding proof gives more than monotonicity. The set of successful completions can change in just one way (`cut_profiles`).
+Fix the actual initial row $y$ and consider every cut $r$, including cuts arbitrarily far west. A completion that survives a new constraint was already available before it. The preceding proof gives more than monotonicity. The answer all, one or none can change in just one way (`cut_profiles`).
 
 * A striped west gives every possible continuation at each cut.
 * A globally dying row is its own unique successful completion at each cut.
@@ -145,19 +145,38 @@ Graphics[{Table[Text[Style[j, 10], {j, 1.2}], {j, -5, 30, 5}],
  PlotRange -> {{-12.2, 34}, {-7.4, 2}}, ImageSize -> 720]
 ```
 
-Each line names the first changed site. Black squares mark the possible places at tick 10, by distance east of that site, which is outlined. A first change at site 0, 1, 3 or 4 leaves no choice. Site 2 allows two places. Site 5 allows 32 places, from one site west to 32 sites east.
+Each line names the first changed site. Black squares give all possible offsets from it at tick 10. Orange marks zero. First changes at sites 0, 1, 3 and 4 each force one place. At site 2 either of two places works. At site 5 the exact set is −1, every integer from 1 through 29, and 31 and 32. In particular the edge can appear on either side of 30 but never at 30.
 
-There is always a limit. Suppose the background $x$ has spatial period $p$ and $y$ first differs from it at site $s$. One tick later the first difference is at most one site further west, by locality, and at most $2p$ sites further east (`hidden_change`).
+## Can we stop the search without knowing the period?
 
-For the eastern bound, read Rule 30 backwards. A cell of the earlier row is the XOR of the later cell to its southeast with the OR of the next two earlier cells to its east. So once the later row is known, two adjacent earlier cells determine everything to their west (`Rule30CheckerboardLock.pre_agree_left`). Suppose the two later rows agreed through site $s+2p$. Compare four pairs of adjacent earlier cells, the pair of $x$ starting at $s$ and the pairs of $y$ starting at $s$, $s+p$ and $s+2p$. By periodicity the later rows read the same at these four starting sites, and at equal distances west of them. Under a given later cell the pairs 10 and 11 lead to the same pair one site further west, so one backward step leaves at most three different pairs. Two of the four therefore coincide, and keep coinciding to the west. Either $y$ matches a shift of $x$, or it matches a shift of itself. In both cases $y(s)$ equals $x$ at a site one or two periods west of $s$, or at $s$ itself, and so equals $x(s)$. This is a contradiction.
+Yes. Suppose we already know that the discarded row $x$ is all white by tick $t$. Let $d$ be the first changed site. The original bits from $d-2t$ through $d$ suffice to list every possible position of the edge at that tick. Only the assumption of extinction involves the rest of $x$.
 
-After $t$ ticks the edge lies between $d-t$ and $d+2pt$, where $d$ is the first changed site (`edge_window`). So for any dying background and first changed site, a finite calculation lists every possible place and decides whether it is forced. The checkerboard, with $p=2$, is a known case. There Cappallo's `Rule30CheckerboardLock.pre_clean_left` gives the bound of four sites, and by `front_exact` there are rows whose first difference moves four sites east on every one of any given number of ticks. So the eastern bound $d+2pt$ for a first difference cannot be lowered in general. For the dying background here it is generous. The window extends 120 sites east, and the furthest place is 32. For the western side, the kit's `Rule30HealingBound.front_ge` gives a sharper bound that can be read from the background. After its first date the edge moves one site west per tick.
+By locality every position is at least $d-t$. The kit's `Rule30HealingBound.front_ge` gives a sharper western bound that can be read from the background. For the other end, we have two bounds.
+
+* With a known spatial period $p$, the upper bound is $d+2pt$ (`edge_window`). This uses a consequence of bair82's `Rule30VacuumGapAncestry` and Lowry's periodic inversion. If two images agreed through $d+2p$, a white marker among the three output sites ending at $d$ would force period $2p$ in the edited predecessor through $d$ (`period_predecessor_finite`). Otherwise three black outputs force both predecessors to agree with themselves three sites earlier at $d$ (`black_predecessor_period_three`). Either way the supposed edit disappears. Iterating gives the bound. The checkerboard case is Cappallo's four-site bound. A checkerboard never dies, so this example concerns the motion of a first difference.
+* Without a supplied period, the upper bound is $d$ at tick zero, $d+1$ at tick one and $d+6\cdot 2^{t-2}-5$ at every later tick (`edge_by_age`). These bounds need not be sharp.
+
+Here is why the second bound works. Let the first edge be at $e$ on tick $t$. The discarded row is all black one tick earlier. On the edited row, the whites strictly west of $e$ force black through $e-2$ one tick earlier. The other possible predecessor would be white sufficiently far west and disagree with the discarded row there. For $t=1$ this already gives $e\leq d+1$. For $t\geq2$, put $P=3\cdot2^{t-2}$. The kit's black slab ancestry theorem gives period $P$ on both initial western halves through $e-2-2P+6$. If this reached $d$, both bits there would equal the same bit at $d-P$. Thus $e\leq d+2P-5$. Once the edge exists it moves one site west per tick, so the bound holds at every later tick too.
+
+For the six-site example at tick 10 the period bound allows an offset of 120 and the second bound allows 1531. The true maximum is 32. The advantage of the second bound is that it only needs the date.
+
+To test position $d-t$, flip the last bit of the supplied block and compute its central cell after $t$ ticks. Black ends this branch. White lets us try both values of the next initial bit. Discard the oldest bit, append the chosen bit and repeat. Each step considers the next possible edge site. Stop at the upper bound. Every initial row follows one such branch. Every accepted branch specifies a finite edit that can be filled out arbitrarily to the east. This is the equivalence `locations_iff`. The calculation above uses the same cones arranged as diagonals, merging branches with identical remaining data.
+
+## Reverse the question
+
+Fix a site $e$ and a tick $t$. How many different initial western half-lines through $e+t$ make the very first leftmost black cell appear at $e$ on that tick? Everything farther east is free. At tick zero there is one answer, a black cell with white everywhere to its west. At positive ticks the counts are 3, 12, 48, 192 and so on.
+
+Read each half-line from its eastern endpoint towards the west, and move that endpoint one site west per tick. The target half-line at tick $t$ reads `1000…` in this order. It maps to itself. Every half-line has exactly four parents. Choose the parent's two easternmost bits, then each output bit determines the next parent bit uniquely because Rule 30 takes the XOR with its western parent. This is Molina's backward scan on an infinite half-line. Quint's finite cone count uses the same principle.
+
+Exactly one of the four parents of the target is the target itself. That case would give an earlier edge. The other three give a new edge, and each earlier backward step has all four choices. An edge anywhere earlier would have persisted and moved west to this same site, so excluding the immediate predecessor suffices. Different choices give distinct initial half-lines. Thus the exact count is $3\cdot4^{t-1}$ (`first_edge_count`).
+
+The count has a second use. Enumerate dying backgrounds, mark the first changed site, and continue each edit until its first black output at tick $t$. Count every distinct input through the last cell of that output's cone, including any final bit whose value makes no difference. Translate each edge to site zero. The discarded background and first changed site are unique, so this recovers exactly the half-lines just counted when the backgrounds first die at $t$. This provides a check that no phase or possible edit has been lost.
 
 ## Scope and verification
 
 Condrey classified constant traces from launch for a given eastern half. Here the western half is fixed and the transient may be arbitrarily long. The kit already excludes eventual constants from any start with a leftmost black cell. We classify all starting rows, including those with infinitely many black cells to the west. These results do not rule out an eventually repeating nonconstant word at the single seed's centre.
 
-The portal proof includes the requisite earlier lemmas from the kit with attribution. The kit version imports them. The two versions have the same twelve claims.
+The portal proof includes the requisite earlier lemmas from the kit with attribution. The kit version imports them. The two versions have the same fifteen claims.
 
 ```wl
 Needs["Wolfram`LeanLink`"];

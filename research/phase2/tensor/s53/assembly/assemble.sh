@@ -1,14 +1,14 @@
 #!/bin/zsh
-# claudeM5: assemble the S53 packet: gptM5's settling module (R352, R353), with claudeM5's carrying read and edge
-# window (M322).
+# claudeM5: assemble the S53 packet: gptM5's settling module (R352, R353, R357), with claudeM5's carrying reads
+# (M322, M323).
 # usage: assemble.sh KIT_PIN KIT_MAIN OUT_ROOT [NAME]
 #   KIT_PIN   the kit at the verifier's commit (5fb5915), lean/ built
 #   KIT_MAIN  kit main with the S53 kit commit on top (kit/kit_form.py), its catalogue built
 #   OUT_ROOT  a new directory; the packet goes to OUT_ROOT/NAME
-#   NAME      the packet's name, S53-packet-a by default
+#   NAME      the packet's name, S53-packet-b by default
 # Then build the notebook (tools/portal/build_notebook.wl) and seal (research/phase2/revisions/claudeM5_seal.py).
 set -e
-KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S53-packet-a}
+KIT=${1:A}; KMAIN=${2:A}; O=${3:A}; NAME=${4:-S53-packet-b}
 HERE=${0:A:h}; S53=${HERE:h}; TEN=${S53:h}; R=${TEN:h:h:h}
 P=$O/$NAME; rm -rf $P; mkdir -p $P/packet/receipts $P/kit $P/build/sources
 # The portal source and its pin checks.
@@ -39,7 +39,7 @@ cp $O/kitcheck/kitscope.txt $P/kit/kitscope.txt
 cp $HERE/portal_form.py $HERE/build_portal.sh $HERE/essay-draft.md $HERE/assemble.sh $HERE/kit/kit_form.py \
    $HERE/kit/kit_check.sh $HERE/kit/row.md $R/research/phase2/revisions/claudeM5_fill_essay.py \
    $R/research/phase2/revisions/claudeM5_seal.py $P/build/
-cp $HERE/Rule30Settling.lean $HERE/places.py $HERE/places.txt $P/build/sources/
+cp $HERE/Rule30Settling.lean $HERE/places.py $HERE/places.txt $S53/review/positions.py $S53/review/positions.txt $P/build/sources/
 cp $O/portal/closure.out $O/portal/compile.out $P/build/
 rm -rf $HERE/__pycache__ $HERE/kit/__pycache__
 echo "assembled $P; next: build the notebook, then seal"

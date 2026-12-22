@@ -3,7 +3,7 @@
 # usage: kit_check.sh KIT_MAIN OUT
 #   KIT_MAIN  the kit checkout with kit_form.py's files, built
 #   OUT       a directory for kit-row-check.json and the logs
-# The stock partial check runs on the module with the portal entry's 12 headlines under the module's namespace
+# The stock partial check runs on the module with the portal entry's 15 headlines under the module's namespace
 # (Rule30Submission.Rule30Settling becomes Ruliology.CellularAutomata.Rule30Settling); a planted
 # absent name must fail it. leanchecker replays the module, which is then compiled alone, timed, with the
 # peak resident memory.
@@ -34,7 +34,7 @@ LP=$(lake env printenv LEAN_PATH)
 LEAN_PATH="$LP" /usr/bin/time -l lean -DwarningAsError=true -o $O/Rule30Settling.olean \
   Ruliology/CellularAutomata/Rule30Settling.lean > $O/compile.out 2>&1
 echo "Rule30Settling alone: $(grep ' real' $O/compile.out | awk '{print $1}') s, peak $(grep 'maximum resident' $O/compile.out | awk '{printf "%.2f GB", $1/1e9}'), warnings $(grep -c 'warning' $O/compile.out || true)"
-# The dependency check lists the module's declarations outside the closure of the 12 headlines.
+# The dependency check lists the module's declarations outside the closure of the 15 headlines.
 R=${HERE:h:h:h:h:h:h}
 roots=(${H:#--headline})
 LEAN_PATH="$LP" lean --run $R/tools/KitScope.lean $M "${roots[@]}" > $O/kitscope.txt 2>&1 || true

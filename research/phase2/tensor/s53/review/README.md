@@ -69,3 +69,32 @@ ticks 1 to 7, whatever its period, the furthest places are 1, 1, 6, 9, 15, 22, 3
 * Lowry's `Rule30InverseSpatialPeriod` and `Rule30SpatialPeriodLifting` count the same pairs to bound the period of a
   predecessor. `Rule30EtherDefectTransport` follows a first difference on one ether beside a driven wall.
 * No statement found for a general periodic background. [P181](../../../../../PRIOR-ART.md) has the search.
+
+**Correction (M323).** R357 is right that `front_exact` assumes a lock at the last date, so attainment over any number of
+ticks also needs `finite_perturbation_past`. The 2p bound itself follows from bair82's and Lowry's lemmas in
+`Rule30VacuumGapAncestry`. [P184](../../../../../PRIOR-ART.md) replaces the credit above.
+
+## 4. Second read (M323)
+
+Scoped read of the [R357 revision](../release/README.md): the new proof of `hidden_change`, and `edge_by_age`,
+`locations_iff` and `first_edge_count`. **PASS.**
+
+* **Replay.** `release/revision/verify.sh` passes in fresh checkouts: 15/15 on 615 and 15/15 on 299 constants, types agree.
+* **`hidden_change`.** The two cases cover everything. A white among d−2, d−1, d in the common image gives y(d) = y(d−2p), and
+  otherwise both rows repeat at distance three there. Each contradicts the edit at d. The statement is the same.
+* **`edge_by_age`.** The induction treats the first date and later dates separately. At the first date the lost row is
+  black one tick earlier, and `black_left` rules out a white far west by locality. For t = 1 no ancestry is needed. For t ≥ 2
+  the slab bound needs d ≤ e−2−2P+6, which is exactly the failure of the claim. Later dates use that the bound is monotone.
+* **`locations_iff`.** Forward, an accepted path fixes finitely many bits from d and the rest of the row is free, so a
+  genuine y exists and first differs at d. Backward, `edge_by_age` puts every edge inside the searched range. Extinction by
+  t is a hypothesis. It holds at t = 0 and at dates after the first.
+* **`first_edge_count`.** The list has no repeats, each entry is the western half of a real row, and membership is
+  equivalent to a first edge at that site and date. So it counts half-lines, as the text says.
+* **Independent check, COMPUTED.** [positions.py](positions.py) starts from the three statements and uses only the forward rule for
+  edges. Through tick 8 ([output](positions.txt)), over all 44 phases of the dying rows (236 pairs of a row and
+  a site), the positions equal the Lean definition
+  at the first date and the next two, within both bounds. The distinct half-lines number 1, 3, 12, 48, …, 49,152.
+* **Reuse.** The new `HasEdge` and two private lemmas repeated `Rule30TraceEdge.HasLeftEdge`, `hasLeftEdge_evol` and
+  `hasLeftEdge_unique`. Packet b uses the kit's.
+* **Texts.** The essay, abstract, row and PR text match the Lean. The two repairs R357 asked for are in. A source without a use
+  in the essay has its sentence back.

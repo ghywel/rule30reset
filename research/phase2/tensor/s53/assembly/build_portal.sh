@@ -12,8 +12,8 @@ HERE=${0:A:h}; R=${HERE:h:h:h:h:h}; KIT=${1:A}; W=${2:A}; mkdir -p $W
 test "$(git -C $KIT rev-parse HEAD)" = 5fb591588cfa869bfdc47946799b5ddd70a903d1
 git -C $KIT diff --quiet HEAD -- Check.lean lean
 cp $HERE/Rule30Submission.lean $W/Rule30Submission.lean
-echo "afb39f3598a456a45375ce6139eb9a7b9c38e2dd13ee05cf784b176ecd84faad  $W/Rule30Submission.lean" | shasum -a 256 -c - >/dev/null
-echo "portal source: $(wc -c < $W/Rule30Submission.lean | tr -d ' ') bytes, sha256 afb39f35…"
+echo "47aea51a62f561c14849441c037ef4ab324ca2d85121c2dbb1bab6942f70ccdf  $W/Rule30Submission.lean" | shasum -a 256 -c - >/dev/null
+echo "portal source: $(wc -c < $W/Rule30Submission.lean | tr -d ' ') bytes, sha256 47aea51a…"
 cp $HERE/headlines.txt $W/headlines.txt
 export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.35.0
 LP=$(cd $KIT/lean && lake env printenv LEAN_PATH)

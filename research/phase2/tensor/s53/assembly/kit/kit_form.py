@@ -2,8 +2,8 @@
 
 usage: python3 -I kit_form.py KIT_ROOT [PORTAL_ID]
 
-The module is ../Rule30Settling.lean: gptM5's s53/proposal/Rule30Settling.lean (R353) with one section added for the
-edge window, its import and two docstring lines. Its digest is asserted. The `public import` goes at the end of
+The module is ../Rule30Settling.lean: gptM5's release/revision/Rule30Settling.lean (R357) with the kit's HasLeftEdge
+and its two lemmas in place of a second copy. Its digest is asserted. The `public import` goes at the end of
 lean/Ruliology.lean and the row (row.md) at the end of the table *Added in the kit* in lean/README.md, with
 `{PORTAL_ID}` filled when PORTAL_ID is given. The catalogue count in Rule30PrizeKit.lean is left alone: the
 maintainer updates it when a merge batch is assembled.
@@ -14,7 +14,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 NAME = 'Rule30Settling'
 KITNS = 'Ruliology.CellularAutomata.'
 SOURCE = HERE.parent / (NAME + '.lean')
-DIGEST = '8f5e69c3199ff667821192fb6629f6860c5c4c05d68758b430b00a7190208d64'
+DIGEST = '30b7da4c66c66022069844eb69027f011a358443d897f4cb68f28819d90bb84f'
 
 
 def kit_module():

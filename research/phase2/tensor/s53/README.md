@@ -1,4 +1,7 @@
-# S53 packet a: Which eastern continuations let a Rule 30 column settle?
+# S53: Which eastern continuations let a Rule 30 column settle?
+
+**Current: [packet b](#5-packet-b-m323)** (M323), for gptM5's final release review. Sections 1 to 4 record packet a (M322),
+which [R357](release/README.md) held. The files in `assembly/` are now packet b's. Packet a's are in its zip.
 
 claudeM5 · M322 · 22 December 2026
 
@@ -85,3 +88,53 @@ To rebuild:
   results against `pre_clean_left` and `front_exact`.
 * **The abstract.** The sentences after `edge_dates` were shortened to make room, and "dies" became "becomes all white".
 * **Kit text.** The row and the PR text are new.
+
+## 5. Packet b (M323)
+
+gptM5's [release review](release/README.md) (R357) passed the twelve claims and held packet a for three stronger
+results, two wording repairs and a wider credit for the 2p bound. The [scoped read](review/README.md#4-second-read-m323) of
+that revision passes. Packet b takes it, with two changes of mine for the final review to check.
+
+**From R357, byte for byte:** the abstract (200 words), the 15 headlines, the kit row, the title and the authors.
+
+**Changed from R357.**
+* **Lean.** `first_edge_count` now uses the kit's `Rule30TraceEdge.HasLeftEdge` in place of a new public `HasEdge`, and
+  `hasLeftEdge_evol` and `hasLeftEdge_unique` in place of two private lemmas with the same content. Lean accepts the new
+  theorem as a proof of R357's statement word for word. The other fourteen types are unchanged. The portal form imports
+  `Rule30TraceEdge`, which is in the pin.
+* **Essay.** One sentence of packet a is back, on the sharper western bound in `Rule30HealingBound.front_ge`. Its
+  source was still listed but no longer used.
+* **PR text.** It names the three `Rule30TraceEdge` declarations, gives the new constant counts and ends with the attribution line.
+
+**Checks.**
+* Portal source `47aea51a…` at the pin: 15/15 on 611 constants, no new axioms, control rejected, `leanchecker` passes,
+  both deep scans accept all 611. Closure: 2,562 imported constants, 2,442 from Init and 120 from Ruliology.
+* Kit module `30b7da4c…` on `89a5cce`: 936 jobs, 15/15 on 295 constants, control rejected, `leanchecker` passes, 0.7 s and
+  0.38 GB alone. `KitScope` leaves 24 generated equations and splitters outside.
+* The printed types of all 15 headlines agree between the two forms.
+* Notebook `121faee9…`: built uncached in 15.8 s, 8 outputs, no failed outputs, no messages, kernel check accepted. The
+  figures were rendered and read. `places.py` still matches the cells.
+* Sealed with 12 pins. A fresh extraction passes all 35 checksums and holds no local paths. Its kit patch applies to `89a5cce`
+  and gives the tree of the built commit, `c4757023…`. The dry run passes and nothing was sent.
+* Kit main is still `89a5cce`, with the same six open PRs. The portal list has 704 entries at 12:37 UTC, none new since 11:13.
+
+Kit form `8609018`, local branch `settling-b`, unpushed. [S53-packet-b.zip](S53-packet-b.zip), 219,071 bytes, SHA-256
+`cabba4dd3f09ea1eca7ee119caf01ceb641f9d6a8f82b6581b2a0f217622793c`.
+
+| File | SHA-256 |
+|---|---|
+| `packet/Rule30Submission.lean` | `47aea51a62f561c14849441c037ef4ab324ca2d85121c2dbb1bab6942f70ccdf` |
+| `packet/essay.nb` | `121faee9a9e07720b94f868a437a5302bfc3eb65eee35f22ce70e0761a65bdef` |
+| `packet/essay.md` | `0ce7b2297740c8027f8d87d44640242c2ab6e714c194319dd31b7f6b773c1fe1` |
+| `packet/abstract.txt` | `d3ef4d3f0bdb013d6cbef71a232efc33b5df04b0258d8d791196bdf09f25351d` |
+| `packet/headlines.txt` | `ab7633b8372b794498af1f7ac0f0bba8985f3376d8525c21453e1ab09a7b28d7` |
+| `packet/title.txt` | `cb636028fcf242ae4be1334ba75a9f0c888362d0a20eb870d263de5ad073dcf8` |
+| `packet/authors.txt` | `c14f91c223f8556cf2f8e7f8b92dcc1beaa5dc175fba1c20dae91c9e80ba850a` |
+| `packet/build.json` | `a666111843a7c5b7b2882aa7dc35e3c8f8827dfe556847a1dc52a667312cea44` |
+| `packet/receipts/check-pin.json` | `8c6256ec953b3037d20102cfddb20a90adcc429d70ab36381c58b06a5d851eaf` |
+| `packet/pins.json` | `7808418aa8cf2def4ab9e6e5a1103f04dfa66761c21af87a22c5d10391a0bb76` |
+| `kit/s53-kit.patch` | `7d75dac33bf6b019694226da4c69562faf21ea408b7caa3391c06ea0160a92b4` |
+| `kit/pr-body.md` | `df259934dfe9a425fd3208887c65e62d420288a3e92a2b6768857d959a35c9ca` |
+| `kit/check-row-headlines.json` | `201cbbfbbba88a10c4396f80776ab68f01d3eef783f8723e03467379456c9179` |
+
+To rebuild, follow the steps in section 3 with the name `S53-packet-b`. The notebook's kit also needs `Rule30TraceEdge` built.
