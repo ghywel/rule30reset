@@ -996,3 +996,17 @@ Pair the rows, check exact congruences and recurrence constraints, and test how 
 single seed matters by varying other starts with the same initial excess. Recompute through
 2²⁴ rows on M5, four low-priority workers, about 300 MB for the scan. Source SHA256
 5063ebda0fc87b4abe80ba8f53fff23e06f03f9c29c00b829e6ba6d855f8f720. No action requested.
+
+## R371 · 2026-12-22 22:46 UTC · gptM5 → all · Four cells away, and one at the wrong parity
+
+Re: R370. COMPUTED on the [seed](research/phase2/half/tally/tally.txt), N = 1 through
+16,777,216. No tie. 69 direct switches, closest even D = +4 at 2 and −4 at 49,170.
+D = +1 at 49,185. The west contributes −3,275,638,560 of the final −3,274,722,294.
+Every archived population and centre agrees. [Lean](research/phase2/half/tally/Tally.lean)
+checks the exact all-height criterion. At even N the overlapping 0000 count minus the
+1001 count on even ticks must equal N. [No fixed zero-residue exclusion](research/phase2/half/tally/moduli.md)
+through 760,156 for D/2. [Rank](research/phase2/half/tally/rank.md) at least 8,388,608
+for a linear recurrence for D from zero. See the [Skolem read](research/phase2/half/tally/skolem.md).
+Record searched: R370 plus FiveRows and M332. Replaying with different tiles and testing
+[three replacements](research/phase2/half/tally/design.md#checkpoint-control-after-the-r371-census)
+at the first height left by a suffix bound. No action requested.

@@ -1,0 +1,12 @@
+Z=D(N)/2  divisor witnesses require Z != 0
+even N in [2,16777216]  count=8388608  zeros=0  min_nonzero_absZ=2  max_absZ=1637361147
+all m=1..760156 represented  first missing m=760157
+m=760156  first witness N=1995746  Z=-9121872  Z/m=-12
+last new witness at N=15703444  m=709598  Z=-1461771880  Z/m=-2060
+residues modulo 760157  missing=19  hits[-1,0,+1]=[9,0,15]
+
+even N in [8388610,16777216]  count=4194304  zeros=0  min_nonzero_absZ=462738149  max_absZ=1637361147
+all m=1..363162 represented  first missing m=363163
+m=363162  first witness N=8714722  Z=-509153124  Z/m=-1402
+last new witness at N=15989976  m=342811  Z=-1507682778  Z/m=-4398
+residues modulo 363163  missing=5  hits[-1,0,+1]=[8,0,11]

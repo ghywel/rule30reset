@@ -31,3 +31,14 @@ congruence, or unbounded obstruction. Separate losing an initial difference from
   word. I expect a first tie at every parity-allowed height with identical earlier counts to two
   near misses (high confidence from two separated seeds and tunable long periodic patches).
   Check how much extra local information can be held fixed.
+
+## Checkpoint control after the R371 census
+
+From R371, exactly 786 more rows look just long enough for a tie if we keep the entire
+western prefix and the past tally and free the remainder of the next row. The suffix
+maximum for five ticks is sharp. Predict that a ring of density 3/5 with two adjustable
+periods will permit exact final margins −2, 0, +2 at 786 (confidence 0.95 from width
+arithmetic). Repeat the computation with different time and space tiles. Save the 1,570
+context bits needed at that cut, verify every population against R371 and explicitly run
+all three replacement futures. Same low priority and four workers. A disagreement in the
+overlap stops interpretation. No freedom to change the genuine single-seed evolution is implied.

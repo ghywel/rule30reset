@@ -1,0 +1,33 @@
+--- bands.cpp
++++ bands.cpp
+@@ -17,7 +17,14 @@
+ #endif
+ using namespace std;
+ using W=uint64_t;
+-constexpr int S=256,T=1024,H=2*S/64,UNIT=64*T;
++#ifdef SNAPSHOT
++// Separate replay with a different space-time tiling. Save the last
++// 1570 fixed western bits for the 786-row completion experiment.
++constexpr int S=512,T=2048;
++#else
++constexpr int S=256,T=1024;
++#endif
++constexpr int H=2*S/64,UNIT=64*T;
+ struct Stats { unsigned pop[S]{},west[S]{}; };
+ static inline unsigned advance(W* __restrict y,const W* __restrict x){
+ #if defined(__aarch64__) && !defined(SCALAR)
+@@ -125,5 +132,14 @@
+     for(int j=1;j<P;++j)pool.emplace_back(worker);
+     worker();
+     for(auto& th:pool)th.join();
++#ifdef SNAPSHOT
++    assert(N==16777216 && cut>=12695131);
++    FILE* out=fopen("context.bits","wb");
++    if(!out)return 2;
++    for(int j=12695131-1570;j<12695131;j++)
++        fputc('0'+((a[H+j/64]>>(j%64))&1),out);
++    fputc('\n',out);
++    if(fclose(out)!=0)return 2;
++#endif
+     return fflush(stdout)!=0;
+ }
