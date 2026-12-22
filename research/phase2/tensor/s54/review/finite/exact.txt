@@ -1,0 +1,55 @@
+claudeM5 (M325) · exact single-row SAT · kissat 4.0.4 · Apple M5, 22 December 2026
+enc.py WORD OUT.cnf 1 encodes one eastern row beside the 0111 centre over the whole light cone of WORD, with the
+20-cell prefix at every sample in A (exact.sh). UNSAT: no such row reads WORD. SAT: a row exists; each SAT witness
+below was re-simulated directly. W = white sample, Qh = 28 samples black only at 0 and h.
+
+The 20 designated phases of `rejected`, 101 samples each, in Lean order:
+  rejected[0]  UNSAT 38s
+  rejected[1]  UNSAT 5s
+  rejected[2]  UNSAT 5s
+  rejected[3]  UNSAT 6s
+  rejected[4]  UNSAT 6s
+  rejected[5]  UNSAT 4s
+  rejected[6]  UNSAT 17s
+  rejected[7]  UNSAT 92s
+  rejected[8]  UNSAT 21s
+  rejected[9]  UNSAT 17s
+  rejected[10]  UNSAT 15s
+  rejected[11]  UNSAT 10s
+  rejected[12]  UNSAT 3s
+  rejected[13]  UNSAT 5s
+  rejected[14]  UNSAT 5s
+  rejected[15]  UNSAT 5s
+  rejected[16]  UNSAT 4s
+  rejected[17]  UNSAT 6s
+  rejected[18]  UNSAT 11s
+  rejected[19]  UNSAT 11s
+
+The five departures that contain no 28-sample word outside the language (old phase, second change h):
+  phase 6, h = 0  UNSAT 15s
+  phase 6, h = 7  UNSAT 10s
+  phase 6, h = 27  UNSAT 10s
+  phase 16, h = 2  UNSAT 12s
+  phase 16, h = 4  UNSAT 10s
+
+Ends:
+  W^24 1 W^28              UNSAT 1s
+  W^56 Q2 Q2 W, Q2 Q2 Q2    UNSAT 26s, UNSAT 25s
+  W^56 Q3 Q3 W, Q3 Q3 Q3    UNSAT 116s, UNSAT 54s
+  W^22 101 W^76            UNSAT 205s  (a factor of W^84 101 W^84; that word directly: undecided at 240s)
+
+Entry (encD.py D N OUT.cnf 1, prefix in D = P minus A at every sample):
+  32 consecutive samples in D   UNSAT within 100 s. With predecessor closure of D (recount.txt), no genuine row is in D
+                                at sample 31 or later.
+  31 consecutive samples in D   SAT 81s; the witness was re-simulated. 328466612686 is in D at samples 0 to 30 and
+                                enters A at 31.
+
+Controls and shorter flanks (SAT):
+  splice row, 43 samples                     SAT 6s
+  phase 7 of the five-hit word, 60 samples   SAT 34s
+  W^28 101 W^28                              SAT 79s
+  W^22 101 W^40                              SAT 183s
+  W^28 1001 W^28, W^40 1001 W^40, W^60 1001 W^28: ../witness.txt
+
+Undecided after 15 minutes (A at every fourth sample, kissat; cadical 3.0.1 --sat also for 128):
+  W^60 1001 W^60, W^84 1001 W^84, W^128 1001 W^128

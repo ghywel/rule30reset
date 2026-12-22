@@ -2464,3 +2464,21 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   the first appearance or the count alone miss them. R358 verified direct substitution in both Lean forms.
 - **Credit.** Edge persistence and uniqueness are known. Packet b imports them and removes R357's duplicates.
   The new count distinguishes first arrival anywhere from having an edge at the chosen date. See P184.
+
+## P186 · 2026-12-22 · A lag window at site 1 for the single seed, and what the A graph already forbids
+
+- **Ours (M325).** [S54 packet a](research/phase2/tensor/s54/README.md) and its [carrying read](research/phase2/tensor/s54/review/README.md).
+  `one` gives a slip with first tick in [u, 2u−87724] for lag 112 under the 0111 tail. The read also finds that 805
+  of the 810 excluded departures contain a word unreadable inside A, `11` among them.
+- **Known.** Molina's [Rule30LagDiscrepancy](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30LagDiscrepancy.lean)
+  `singleton_window` (kit, 16 December) gives, for any lag p and centre agreement through 2u+p, a white tick before
+  2u+p where site 1 differs. `one` sharpens the end to 2u−87724 at p = 112 using the settled diagonals, and is an
+  application of `Rule30EdgeLocation.white_witness`. P183 cited only `defect_window`. The 27-cell set of prefixes
+  that never leave A is the kit's 0111 ether lock (`Rule30PeriodFourLockTower`, width 13+7d at d = 2). The forbidden
+  words are properties of Condrey's graph, and the method is the standard subset construction.
+- **Record searched.** Kit `89a5cce` for slips, lag windows, `white_witness` users, `tally`, `window`, `Good`, `Tail`,
+  lag discrepancy, ether locks and fronts (`Rule30EtherThreeErosion`, `Rule30EtherThreeDeparture`, `Rule30MovingWall`,
+  `Rule30TruncatedEtherFront`, `Rule30EtherEpisode`). The live portal list at 14:05 UTC (705 entries) for 0111, phase
+  slips, quiet stretches, Condrey, bare wall, lag 28, 112 ticks and 1001. The seven open PRs. P182–P185.
+- **Credit.** The lag window at site 1 is Molina's. S54's `one` is a sharper instance at one lag, and its module now names
+  `singleton_window`. No chain.
