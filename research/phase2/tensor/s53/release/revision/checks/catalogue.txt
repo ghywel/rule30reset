@@ -1,0 +1,40 @@
+warning: Ruliology/CellularAutomata/Rule30ShortTail.lean:76:17: `simp` already closes the goal
+warning: Ruliology/CellularAutomata/Rule30FiveTailReduction.lean:48:17: `simp` already closes the goal
+warning: Ruliology/CellularAutomata/Rule30SixTailReduction.lean:60:17: `simp` already closes the goal
+warning: Ruliology/CellularAutomata/Rule30SixTailSharpened.lean:43:17: `simp` already closes the goal
+warning: Ruliology/CellularAutomata/Rule30PeriodicRestartFailure.lean:464:46: Variable name `hp` is not explicitly referenced.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:308:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:308:43: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:309:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:309:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:310:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PeriodFourCoupledEntry.lean:645:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30GrammarRunsCoupled.lean:163:33: This simp argument is unused:
+warning: Ruliology/CellularAutomata/Rule30GrammarCategoriesCoupled.lean:215:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30GrammarCategoriesCoupled.lean:215:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30GrammarCategoriesCoupled.lean:390:4: exponent 16384 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30GrammarCategoriesCoupled.lean:619:41: exponent 16384 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30WesternPhaseReturns.lean:152:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30WesternPhaseReturns.lean:178:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30WesternPhaseReturns.lean:180:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30CoupledMass.lean:142:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30CoupledMass.lean:142:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:93:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:192:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:192:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:193:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:193:49: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:198:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30PhaseClock001.lean:371:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:342:2: exponent 32768 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:352:9: exponent 32768 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:420:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:426:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:463:4: exponent 32768 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:495:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:496:6: exponent 32768 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Ruliology/CellularAutomata/Rule30Certificates/NegabinaryDecoder.lean:497:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [934/936] Built Ruliology.CellularAutomata.Rule30Settling (764ms)
+✔ [935/936] Built Ruliology (749ms)
+Build completed successfully (936 jobs).

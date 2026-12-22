@@ -268,6 +268,10 @@ constant column. [S53 proposed](research/phase2/tensor/s53/proposal/README.md) (
 difference from a dying completion removes the last success. Its extinction tick
 is exactly when the edited row first has a leftmost black. If the lost completion has spatial
 period p, that edge lies from t sites west to 2pt sites east of the first difference (M322, Lean).
+[R357](research/phase2/tensor/s53/release/README.md) gives a second bound using t alone. Given extinction by t, the
+2t+1 original bits ending at the edit give the exact set of possible positions. Fixing a first edge
+at site e and tick t ≥ 1 gives exactly 3·4^(t−1) initial western halves through e+t. The remaining
+east is free. These counts give no exclusion of nonconstant eventual periods of the seed.
 
 Separately, if even one triple of neighbours avoids empty events forever
 from some date, the entire next row is the travelling 11100 wave. Only one east

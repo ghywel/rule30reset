@@ -1,0 +1,3 @@
+Packet a matches all 33 manifest entries, all 12 posting pins and all 13 release digests.
+pin retains all twelve original types and adds three.
+main retains all twelve original types and adds three.

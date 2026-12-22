@@ -1,0 +1,4 @@
+Rule30Submission: 615 own constants reach 2559 imported constants
+  Init: 2442
+  Ruliology: 117
+outside Init, Std, Lean and Ruliology: 0

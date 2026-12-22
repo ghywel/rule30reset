@@ -1,0 +1,7 @@
+Title 1 original and 1 rebuilt. Matching content {True}
+Author 1 original and 1 rebuilt. Matching content {True}
+Abstract 1 original and 1 rebuilt. Matching content {True}
+Input 8 original and 8 rebuilt. Matching content {True, True, True, True, True, True, True, True}
+Output 8 original and 8 rebuilt. Matching content {True, True, True, True, False, True, True, False}
+Lean environment True, kernel success True, no failure True
+Lean environment True, kernel success True, no failure True

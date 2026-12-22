@@ -1,0 +1,21 @@
+outside Ruliology.CellularAutomata.Rule30Settling.accept.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Settling.accept.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30AlternatingPreimageSync.carry.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.firstRays.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Settling.firstRays.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.firstRays.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Settling.locations.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.accept.eq_def
+outside Ruliology.CellularAutomata.Rule30Settling.edgeRay.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.reach.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.reach.eq_2
+outside Ruliology.CellularAutomata.Rule30Settling.rayStep.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.reach.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Settling.accept.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Settling.firstRays.eq_def
+outside Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.reach.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.westRay.eq_1
+outside Ruliology.CellularAutomata.Rule30Settling.reach.match_1.eq_3
+outside Ruliology.CellularAutomata.Rule30Settling.reach.match_1.splitter
+24 of 299 local constants outside, including generated names

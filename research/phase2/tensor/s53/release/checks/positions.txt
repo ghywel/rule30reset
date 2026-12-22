@@ -1,0 +1,134 @@
+ t    states  all    T      nodes  fix  min  max most   maximal
+  state=3 phase=1 leaves=3 positions: 0 1
+ 1         4    2    1          3    0    0    1    2         3
+  state=2 phase=010 leaves=4 positions: 0
+  state=4 phase=100 leaves=3 positions: -1 0
+  state=9 phase=001 leaves=5 positions: 0 1
+ 2        16    5    3         12    1   -1    1    2         9
+  state=27 phase=011 leaves=31 positions: 0 1 2 3 4 5 6
+  state=45 phase=101 leaves=13 positions: 0 1
+  state=54 phase=110 leaves=4 positions: -1
+ 3        64    8    3         48    1   -1    6    7        27
+  state=20 phase=010100 leaves=11 positions: -1 0
+  state=40 phase=101000 leaves=4 positions: -2
+  state=69 phase=000101 leaves=23 positions: 0 1
+  state=81 phase=010001 leaves=106 positions: 0 2 3 4 5 6 7 8 9
+  state=138 phase=001010 leaves=16 positions: 0
+  state=162 phase=100010 leaves=32 positions: -1 0 1 2 3 4 5
+ 4       256   14    6        192    2   -2    9    9        81
+  state=373 phase=110101 leaves=57 positions: 0 1
+  state=471 phase=010111 leaves=106 positions: -1 2 3 4 5 6 7 8
+  state=698 phase=111010 leaves=126 positions: -1 1 2 3 4 5 6 7 8
+  state=747 phase=101011 leaves=35 positions: 0 1
+  state=861 phase=011101 leaves=432 positions: 0 1 2 3 4 5 6 8 9 10 11 12 13 14 15
+  state=942 phase=101110 leaves=12 positions: -2 -1
+ 5      1024   20    6        768    0   -2   15   15       861
+  state=715 phase=001011 leaves=419 positions: -1 1 2 3 4 5 6 7 8
+  state=1430 phase=010110 leaves=16 positions: -2
+  state=1625 phase=011001 leaves=1185 positions: -1 0 2 3 4 5 6 7 8 9 10 11 12 14 16 17 18 19 20 21 22
+  state=2405 phase=100101 leaves=1285 positions: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+  state=2860 phase=101100 leaves=55 positions: -1 0
+  state=3250 phase=110010 leaves=112 positions: -2 1 2 3 4 5 6 7
+ 6      4096   26    6       3072    1   -2   22   21      1625
+  state=1820 phase=011100 leaves=44 positions: -2 -1
+  state=3640 phase=111000 leaves=102 positions: -3 0 1 2 3 4 5 6
+  state=7281 phase=110001 leaves=505 positions: -1 1 2 3 4 5 6 7 8
+  state=9102 phase=001110 leaves=64 positions: -1
+  state=12743 phase=000111 leaves=99 positions: -1 0
+  state=14563 phase=100011 leaves=11474 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 24 25 26 27 28 29 30
+ 7     16384   32    6      12288    1   -3   30   28     14563
+  state=1040 phase=010000 leaves=52 positions: -3 -2
+  state=2080 phase=100000 leaves=112 positions: -4 -1 0 1 2 3 4 5
+  state=4161 phase=000001 leaves=6290 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+  state=8322 phase=000010 leaves=35130 positions: 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=15603 phase=110011 leaves=140 positions: -1 0
+  state=16644 phase=000100 leaves=88 positions: -2 -1
+  state=31207 phase=100111 leaves=6240 positions: -2 -1 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22
+  state=33288 phase=001000 leaves=64 positions: -2
+  state=40569 phase=111001 leaves=228 positions: -1 0
+  state=53052 phase=111100 leaves=512 positions: -2 1 2 3 4 5 6 7
+  state=59294 phase=011110 leaves=16 positions: -4
+  state=62415 phase=001111 leaves=280 positions: -3 0 1 2 3 4 5 6
+ 8     65536   44   12      49152    2   -4   29   27      8322
+  state=54093 phase=001101 leaves=436 positions: -1 0
+  state=79059 phase=010011 leaves=28335 positions: -1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 25 26
+  state=108186 phase=011010 leaves=256 positions: -1
+  state=128991 phase=011111 leaves=48632 positions: -3 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+  state=158118 phase=100110 leaves=16 positions: -5
+  state=170601 phase=101001 leaves=493 positions: -3 0 1 2 3 4 5 6
+  state=195567 phase=101111 leaves=180 positions: -2 -1
+  state=216372 phase=110100 leaves=128 positions: -2
+  state=228855 phase=110111 leaves=216 positions: -2 -1
+  state=245499 phase=111011 leaves=35841 positions: -1 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=253821 phase=111101 leaves=82027 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 24 25 26 27 28 29 30
+  state=257982 phase=111110 leaves=48 positions: -4 -3
+ 9    262144   56   12     196608    3   -5   30   29    253821
+  state=49932 phase=001100 leaves=352 positions: -2 -1
+  state=76050 phase=100100010010 leaves=55406 positions: -4 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26
+  state=99864 phase=011000 leaves=256 positions: -2
+  state=140578 phase=010100100010 leaves=308 positions: -2 -1
+  state=152101 phase=001000100101 leaves=48723 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+  state=168233 phase=000100101001 leaves=308 positions: -2 -1
+  state=199728 phase=110000 leaves=128 positions: -3
+  state=281156 phase=101001000100 leaves=224 positions: -3 -2
+  state=297288 phase=100101001000 leaves=48 positions: -5 -4
+  state=304202 phase=010001001010 leaves=257095 positions: 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=336466 phase=001001010010 leaves=220 positions: -3 -2
+  state=399457 phase=100001 leaves=117872 positions: -1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 31 32
+  state=549254 phase=000110 leaves=16 positions: -6
+  state=562313 phase=010010001001 leaves=162041 positions: -3 -2 0 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33
+  state=594577 phase=001010010001 leaves=127061 positions: -1 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=608404 phase=100010010100 leaves=15995 positions: -2 -1 0 2 3 4 5 6 7 8 9 10 11 12 13 14
+  state=672932 phase=010010100100 leaves=347 positions: -4 -1 0 1 2 3 5
+  state=798915 phase=000011 leaves=32 positions: -5
+10   1048576   74   18     786432    4   -6   33   34    562313
+  state=62479 phase=010000001111 leaves=305089 positions: -2 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 33 34
+  state=124958 phase=100000011110 leaves=256 positions: -3
+  state=249917 phase=000000111101 leaves=159542 positions: -1 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+  state=499834 phase=000001111010 leaves=7305 positions: 0 1 4 5 6 7 8 9 10
+  state=999668 phase=000011110100 leaves=32 positions: -6
+  state=1064195 phase=110100000011 leaves=736 positions: -6 -1 0
+  state=1502574 phase=110101101110 leaves=316 positions: -5 -2 0 1
+  state=1760685 phase=110110101101 leaves=792 positions: -2 -1
+  state=1815995 phase=010110111011 leaves=158867 positions: -2 -1 0 2 4 5 6 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+  state=1945050 phase=110111011010 leaves=24765 positions: -4 -3 -1 1 2 3 5 6 7 8 9 10 11 14
+  state=1999336 phase=000111101000 leaves=16 positions: -7
+  state=2128391 phase=101000000111 leaves=896 positions: -2 -1
+  state=2629249 phase=111010000001 leaves=64 positions: -5
+  state=2848439 phase=011010110111 leaves=808331 positions: -4 -3 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38
+  state=2977494 phase=111011010110 leaves=130820 positions: -1 0 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 20
+  state=3005149 phase=101011011101 leaves=212891 positions: -1 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=3069677 phase=011011101101 leaves=421604 positions: -3 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32
+  state=3411776 phase=111101000000 leaves=128 positions: -4
+  state=3521371 phase=101101011011 leaves=1212 positions: -3 -2 0 1 2 3 4 6
+  state=3585899 phase=011101101011 leaves=161760 positions: -1 0 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 27 29 30 31 32 33 34 35
+  state=3631990 phase=101101110110 leaves=348 positions: -3 -2
+  state=3803040 phase=011110100000 leaves=256 positions: -3
+  state=3890101 phase=101110110101 leaves=749398 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 22 24 25 26 27 28 29 30
+  state=3998672 phase=001111010000 leaves=304 positions: -3 -2
+11   4194304   98   24    3145728    6   -7   38   39   2848439
+  state=1134869 phase=000100010101 leaves=264815 positions: -2 1 2 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+  state=1380689 phase=000101010001 leaves=1788 positions: -3 -2 0 1 2 3
+  state=2269738 phase=001000101010 leaves=1420968 positions: 0 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 23 24 25 26 27 28 29
+  state=2761378 phase=001010100010 leaves=1111 positions: -4 -1 0 1 2 3 5
+  state=3134205 phase=001011111101 leaves=128 positions: -5
+  state=4478021 phase=010001000101 leaves=1873914 positions: -3 -2 0 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38
+  state=4539476 phase=010001010100 leaves=44543 positions: -2 -1 0 2 3 4 5 8 9 10 11 12 13 14
+  state=4977855 phase=010010111111 leaves=156820 positions: -3 2 3 6 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+  state=5313809 phase=010100010001 leaves=6373530 positions: -2 -1 0 2 3 4 5 6 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47
+  state=5522756 phase=010101000100 leaves=208 positions: -5 -4
+  state=6268410 phase=010111111010 leaves=64 positions: -6
+  state=8296425 phase=011111101001 leaves=1217233 positions: -2 1 3 4 5 6 8 9 10 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 45 46
+  state=8956042 phase=100010001010 leaves=532705 positions: -4 -1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+  state=9078952 phase=100010101000 leaves=39141 positions: -2 -1 1 2 3 4 5 6 7 8 9 10 11 12 13
+  state=9955710 phase=100101111110 leaves=256 positions: -4
+  state=10627618 phase=101000100010 leaves=131473 positions: -3 -2 -1 1 3 4 5 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
+  state=10877535 phase=101001011111 leaves=816 positions: -3 -2
+  state=11045512 phase=101010001000 leaves=220 positions: -6 -3 -1
+  state=12536820 phase=101111110100 leaves=784 positions: -7 -2 -1
+  state=13827375 phase=110100101111 leaves=672 positions: -7 -2 -1
+  state=15302295 phase=111010010111 leaves=64 positions: -6
+  state=16039755 phase=111101001011 leaves=6820 positions: -5 0 1 4 5 6 7 8 9 10
+  state=16408485 phase=111110100101 leaves=495316 positions: -1 1 2 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+  state=16592850 phase=111111010010 leaves=19523 positions: -3 0 2 3 4 6 7 8 9 10 11 12 13 14 15
+12  16777216  122   24   12582912    4   -7   47   48   5313809

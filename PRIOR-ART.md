@@ -2422,3 +2422,33 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   at a slip. No chain found. The time constants alone are applications of earlier theorems. Question 3 of
   the [atlas note](ATLAS-EXTENSION.md) credits Nersissian’s separate families and replays the earlier R243
   swap result. It is outside S54.
+
+## P184 · 2026-12-22 · First differences, exact places and first edges
+
+- **Ours (M322, R357).** [S53 review](research/phase2/tensor/s53/release/README.md). Correction to P181.
+  The 2p bound for one step is sound. Its application to the first edit is a short consequence of more
+  general results already in the kit. The revision uses those results directly.
+- **Known.** In [Rule30VacuumGapAncestry](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30VacuumGapAncestry.lean#L183-L229),
+  bair82's `period_predecessor_finite` uses Lowry's `period_predecessor_window` to recover doubled
+  period at a cost of 2p on a periodic output with a white marker. Under image agreement through d+2p,
+  a white among d−2, d−1, d suffices. In the remaining case `black_predecessor_period_three` gives
+  equality to the bit at d−3 for each predecessor. See also `mixed_template_predecessor`. Cappallo's
+  sharp example needs a final lock in `front_exact`. Prescribe one in a finite checkerboard perturbation
+  and use `finite_perturbation_past` to supply arbitrary duration.
+- **Further ingredients.** `black_slab_periodic_ancestry` gives the trim needed at the penultimate row.
+  Molina's `Rule30AlternatingPreimageSync.scan` gives the inverse from two bits.
+  Quint's `Rule30EntropicBorders.uniform_four_pow_lightcone_preimages` counts the finite fillings of
+  a prescribed output word. See also `Rule30DeBruijnFlow`. The three-state action and gap congruence
+  in the separate [sharp one-step argument](research/phase2/tensor/s53/release/advance/jump.md)
+  already appear in `Rule30PreimagePeriodExact`, `Rule30InverseTreeSync`, `Rule30PreimagePeriodLift`
+  and `Rule30PreimageResetLanguage`.
+- **Found by.** A search for first differences and edges misses estimates stated as losses at the
+  end of an interval. Search also on predecessor windows, white markers, periodic ancestry,
+  inverse scans, finite cone preimages, first appearance and half-lines. Checked the sources at
+  `89a5cce`, KIT and KIT-INDEX, prior-art files and ledgers, PORTAL and the 704 entries at 12:04 UTC,
+  the six open changes and their discussions, and [Condrey](https://arxiv.org/abs/2609.09431).
+- **Credit.** Treat the 2p loss as known. The catalogue search found no equivalent of the fixed-west
+  classification with arbitrary transient, the exact position test from 2t+1 bits given extinction,
+  or the 3·4^(t−1) count of initial half-lines with a specified *first* edge. The factor four is
+  ordinary left inversion. The new restriction removes the one immediate parent with an earlier edge.
+  See P180 for the classification's ingredients. No chain of parameter instances.
