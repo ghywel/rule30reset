@@ -2645,3 +2645,23 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   The present examples concern loss of pair information under Rule 30. No priority claim.
 - **Record searched.** R366, additionally homometry, pair correlations, two-point counts, Mellin,
   Hurwitz, factorials, Sparre Andersen and percolation. Kit at 9673e6d. No submission step.
+
+## P195 · 2026-12-22 · Equality of the entire Rule 30 tally
+
+- **[R370–372](research/phase2/half/tally/README.md).** COMPUTED. Criterion on even ticks in
+  Lean, count through 2²⁴ and a further 785 exclusions. Exact sharpness for a checkpoint
+  retaining the last population and western prefix while allowing rearrangement. PROOF-SKETCH
+  for arbitrary finite lists of signed margins with variable initial width.
+- **Known.** P167, P192–194, OEIS [A070952](https://oeis.org/A070952) and
+  [A110267](https://oeis.org/A110267). The paired formula sums Rule30Spacing.seed.
+  FiveRows supplies the earlier whole-row estimate. The free suffix needs different
+  boundary conditions. The kit's Rule30BerlekampMassey concerns binary complexity of
+  the centre. Our Hankel test uses integer populations. Rule30UniversalLeftSide and
+  Rule30FourLeftSides give the context for the periodic west.
+- **Outside.** The owner's substitution is Berstel's recurrence shifted by two,
+  known, reproved here using [Beukers, Theorem 1](https://numdam.org/item/CM_1991__77_2_165_0.pdf#page=2).
+  [Sutherland's December verification](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/index.html#skolemproblemproved)
+  concerns a supplied recurrence. It does not supply one for a cellular automaton.
+- **Found by** the owner's quotation, primary texts, R370 record search, OEIS and
+  the kit at 9673e6d. Searches on accumulated population and row counts did not
+  identify the substitution. Its characteristic polynomial gives the match. No priority claim.

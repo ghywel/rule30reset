@@ -1,0 +1,10 @@
+Second tiling agrees on all populations and centres, and on both strip fields wherever sampled at the same cut.
+Context length 1570 SHA256 without newline 22796da794b73705632b8959fdd64b398502884548531e70282cffde516bb007
+width 20859302 west -253248 suffix for a tie 3274975542
+base 4712 base margin 168366 allowed -2357214 4320642
+reconstructed parent blacks 12512557 actual 10430468
+copies 4166734 920 10976 suffix lead 3274975540 earlier even max -8329728 final -2
+reconstructed parent blacks 4179089 actual 10430468
+copies 4166734 921 10974 suffix lead 3274975542 earlier even max -8329726 final 0
+reconstructed parent blacks 12512556 actual 10430468
+copies 4166734 922 10972 suffix lead 3274975544 earlier even max -8329724 final 2

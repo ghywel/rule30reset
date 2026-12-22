@@ -1,0 +1,14 @@
+height 1 states 1 first width 1 period 1 gain 1 widths 1 through 1 [1]
+height 2 states 4 first width 1 period 3 gain 2 widths 1 through 3 [4, 4, 4]
+height 3 states 16 first width 3 period 3 gain 3 widths 1 through 5 [5, 8, 9, 8, 11]
+height 4 states 64 first width 6 period 7 gain 6 widths 1 through 12 [10, 10, 10, 10, 12, 12, 14, 14, 16, 16, 16, 18]
+height 5 states 256 first width 10 period 6 gain 6 widths 1 through 15 [11, 12, 15, 16, 17, 18, 17, 20, 21, 22, 23, 24, 25, 26, 27]
+All 35 short suffix maxima agree with independent enumeration.
+base 0 fixed cut 0 known D -3274722294
+first unexcluded even N 16777704 last even bounds [(16777696, -53449974), (16777698, -34275628), (16777700, -24688256), (16777702, -5513906), (16777704, 4073468)]
+largest upper bound at excluded even N -5513906
+largest simple bound for the same even offsets 13660834
+base 16776960 fixed cut 12695131 known D -3274722294
+first unexcluded even N 16778002 last even bounds [(16777994, -26752868), (16777996, -20798114), (16777998, -8879664), (16778000, -2917694), (16778002, 8999230)]
+largest upper bound at excluded even N -2917694
+largest simple bound for the same even offsets -2917606

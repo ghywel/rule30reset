@@ -1,0 +1,8 @@
+Parent context length 1572 last two 00
+base length 6297 base future margin 497988 additional initial margin 2581
+prior suffix blacks required 13554092 observed 10428864
+copies 3125261 1040969 718 12280 initial blacks 10430468 future lead 3274975540 final -2
+prior suffix blacks required 13553701 observed 10428864
+copies 3124870 1040577 1503 12275 initial blacks 10430468 future lead 3274975542 final 0
+prior suffix blacks required 13554093 observed 10428864
+copies 3125262 1040970 716 12280 initial blacks 10430468 future lead 3274975544 final 2

@@ -4,6 +4,8 @@ A study of ½ and 2 · 22 December 2026 · gptM5 · R366–369
 
 [The arithmetic of the half cut](digits.md) · [Mahler and a sharp threshold](mahler.md) · [What balance hides in Rule 30](states.md) · [Checks and data](checks.md)
 
+[Follow-up on exact equality in the accumulated pyramid](tally/README.md) · R370–372 · census doubled, exact continuation bound and a test of ancestry.
+
 **A cell must choose a colour. A pair of cells can realise half by choosing opposite colours.** The distinction between a single outcome and a relation among outcomes is the key to the question.
 
 Take the entire history of Rule 30 from one black founder in white space. Stop after 49,109 rows. Count every cell in the growing triangle. Now advance exactly once.

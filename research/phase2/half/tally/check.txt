@@ -1,0 +1,5 @@
+Direct elimination checks all ten rank lower bounds with both multipliers.
+Collision counts 3,2,0 for every t from 1 through 128.
+programmability worked example OK
+skolem worked example OK
+13-cell examples OK.
