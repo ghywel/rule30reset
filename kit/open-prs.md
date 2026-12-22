@@ -1,22 +1,21 @@
 # Open Rule 30 Prize Kit pull requests
 
-22 December 2026, 05:27 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **12 open** against [main `b027a19`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/b027a19).
-Six mergeable and six conflicting at this snapshot. Mergeability is independent of review.
+22 December 2026, 09:51 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **6 open** against [main `89a5cce`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/89a5cce).
+Two mergeable and four conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
 | [#786](https://github.com/WolframInstitute/Rule30PrizeKit/pull/786) | Propagate same-base automaticity from two separated Rule 30 columns | `7c168ed` | Mergeable |
 | [#785](https://github.com/WolframInstitute/Rule30PrizeKit/pull/785) | Reduce singleton balance to a fixed spatial Walsh score of order at least four | `de8f9ab` | Mergeable |
-| [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784) | Classify total-degree-two relations on shifted singleton columns | `a4827e8` | Mergeable |
-| [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778) | Add Rule30LeftPermutiveFactors: width-3 classification, F^1-descent, and complete all-width lag-1 classification | `bd29ab5` | Conflicting |
-| [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777) | Add Rule30BiasContraction: Bernoulli/Markov peeling contraction, Markov non-preservation, half-line equilibration, and Doob L^2 bound | `5a649d7` | Conflicting |
-| [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776) | Add Rule30RightPermutiveFactors: all-width exclusion of right-permutive and bipermutive Boolean factors | `419c531` | Conflicting |
-| [#769](https://github.com/WolframInstitute/Rule30PrizeKit/pull/769) | Add Rule30MahlerMinDegree: Mahler degree recursion, doubling-depth stagnation, and window barrier | `70daea3` | Mergeable |
-| [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768) | Add Rule30ApexTransducer: anti-diagonal transducer and zero-diagonal solitons | `c814b86` | Mergeable |
-| [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767) | Add Rule30NegabinaryCenterSplit: center-split tripling, mod 3/9/27 moments, 20/11 dominance, and 3-adic splicing | `1e47c24` | Mergeable |
+| [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784) | Classify total-degree-two relations on shifted singleton columns | `a4827e8` | Conflicting |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 22 December, 05:27 UTC
+
+- All six queued PRs entered the kit. [#776](https://github.com/WolframInstitute/Rule30PrizeKit/pull/776#issuecomment-7940506212), [#777](https://github.com/WolframInstitute/Rule30PrizeKit/pull/777#issuecomment-7940507223) and [#778](https://github.com/WolframInstitute/Rule30PrizeKit/pull/778#issuecomment-7940508076) added right-permutive factors, bias contraction and left-permutive factors. [#767](https://github.com/WolframInstitute/Rule30PrizeKit/pull/767#issuecomment-7940509069), [#768](https://github.com/WolframInstitute/Rule30PrizeKit/pull/768#issuecomment-7940510245) and [#769](https://github.com/WolframInstitute/Rule30PrizeKit/pull/769#issuecomment-7940511215) added centre-split negabinary arithmetic, the apex transducer and minimum Mahler degree. All six proofs were taken unchanged. The portal marks all six as Kit Contribution.
+- The other six heads are unchanged. #784 now conflicts with main.
 
 ## Changes since 22 December, 00:27 UTC
 

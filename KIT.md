@@ -1,14 +1,14 @@
-<!-- kit-commit: b027a19 2026-12-22 -->
+<!-- kit-commit: 89a5cce 2026-12-22 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b027a19` (main, 2026-12-22),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `89a5cce` (main, 2026-12-22),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 926 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 05:26 UTC on 22 December the portal held 704 entries, 701 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 932 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:51 UTC on 22 December the portal held 704 entries, 701 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -282,6 +282,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   Only Rule 30 and its colour conjugate Rule 135 occur as nonconstant elementary targets on all
   rows (`Rule30ElementaryFactors`). No minimal-span window of positive width, sampled with positive
   space and time strides on all rows, evolves affinely over an abelian group (`Rule30AffineFactors`).
+  For minimal-span Boolean observations of width w≥2 on all rows, right permutivity excludes
+  any local update at positive lag. Bipermutivity excludes even a nonlocal update
+  (`Rule30RightPermutiveFactors`). Left permutivity with a local one-step update forces
+  w=2t+1 and a shifted t-th iterate up to complement. At width three this holds for every
+  positive lag (`Rule30LeftPermutiveFactors`).
   On each nonempty finite seed, the only adjacent-bit readings
   with fixed local one-tick updates are constants, projections and their complements
   (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
@@ -369,6 +374,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   singleton 2-adic phases (`Rule30ResetDensity`).
 - `Rule30FiniteStateTime` characterises finite-state right-edge time shifts on a cylinder by the signed
   integers. `Rule30WhiteDegree` relates degree L at all widths to Rowland’s first conjecture.
+  A recursion minimizes Mahler degree among nonzero 2^e-periodic indicators supported
+  inside a given nonempty set of residues. A window readout has period 2^m iff it is
+  constant on components of the residue-word graph (`Rule30MahlerMinDegree`).
   `Rule30SubluminalRayComplexity` extends the hardness transfers to moving observers.
 
 - **Coupled windows.** Even with arbitrary east, a leftmost black at −W and a P-periodic centre on
@@ -420,7 +428,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   its horizontal 101s as B. Then X(t+1)=3X(t)−2B(t). Every nine consecutive sites see a
   101 centre arbitrarily late. Every thirteen consecutive sites contain an aperiodic 101 indicator
   (`Rule30NegabinaryTripling`). On the singleton B is negative from tick 17. Every nonzero finite
-  row eventually more than triples its absolute reading each tick (`Rule30NegabinarySignDomination`). Whole 101 maps at ticks 0–5 expose one changed cell and at 0–8
+  row eventually more than triples its absolute reading each tick (`Rule30NegabinarySignDomination`).
+  The tripling identity splits at the centre. For nonzero finite rows at least one of t,t+1
+  satisfies 20·abs(X)≤11·abs(2B) for t≥3. A finite western extension realizes arbitrary
+  (X₀,B₀,B₁) modulo 3^k for k≥1 (`Rule30NegabinaryCenterSplit`). Whole 101 maps at ticks 0–5 expose one changed cell and at 0–8
   fix the row, both sharp; one flip's signed difference triples at most five times (`Rule30SignedDamage`).
 - **Binomial truncation.** Keeping left diagonals through J preserves centre ticks through J.
   The least eventual period is three times the smallest power of two covering both the largest
@@ -552,6 +563,12 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   leftmost black cell at or to its left, its even-time right neighbour excludes every phase of the golden half-circle
   word (`Rule30GoldenHalfCircle.no_eventual_golden_neighbour`).
 - **Algebra.** On varying initial rows the centre after t ≥ 2 steps has degree exactly 2t − 1 over GF(2), and an adaptive decision tree requires at least 2t queries in the worst case (`Rule30AlgebraicDegree`).
+  A four-state anti-diagonal transducer computes adjacent cells. Exactly 2^N prefixes of
+  length 2N−1 have nonzero right-corner second difference for N≥2 (`Rule30ApexTransducer`).
+- **Random rows.** Rule 30 strictly contracts nonzero centre bias on nondegenerate rational
+  Bernoulli inputs at every t≥1. With a fixed east, varying fresh western bits gives a bijection
+  onto the next centre bits with an exact mean-square identity (`Rule30BiasContraction`).
+  The singleton balance problem stays open.
 
 In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the value of the cell two places left two ticks later. This gives exact spatial counts for the temporal triples 110 and 111.
 
