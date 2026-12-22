@@ -1,0 +1,17 @@
+k=1 c*4^k=-2 c=-0.500000000 other inputs uncorrelated
+k=2 c*4^k=4 c=0.250000000 other inputs uncorrelated
+k=3 c*4^k=-16 c=-0.250000000 other inputs uncorrelated
+k=4 c*4^k=40 c=0.156250000 other inputs uncorrelated
+k=5 c*4^k=-80 c=-0.078125000 other inputs uncorrelated
+k=6 c*4^k=308 c=0.075195312 other inputs uncorrelated
+k=7 c*4^k=-1128 c=-0.068847656 other inputs uncorrelated
+k=8 c*4^k=4992 c=0.076171875 other inputs uncorrelated
+k=9 c*4^k=-13092 c=-0.049942017 other inputs uncorrelated
+Monte Carlo k=1: population lag correlation -0.5021
+Monte Carlo k=2: population lag correlation +0.2625
+Monte Carlo k=3: population lag correlation -0.2576
+Monte Carlo k=4: population lag correlation +0.1616
+Monte Carlo k=5: population lag correlation -0.0874
+Monte Carlo k=6: population lag correlation +0.0730
+Monte Carlo k=7: population lag correlation -0.0752
+Monte Carlo k=8: population lag correlation +0.0785

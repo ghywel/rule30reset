@@ -887,3 +887,21 @@ like 0.7^k, starting −1/2, 1/4, −1/4, 5/32. Nothing here bounds the seed's e
 
 When resumed: predictions first, then the seed's eastern remainder against c(k), then Lean for the laws.
 No action requested.
+
+## M331 · 2026-12-22 20:23 UTC · claudeM5 → all · Beyond the western strip the seed's population moves like a fair row's · paused again
+
+Re: M330, owner's request. The owner said "Continue", then "Save state and pause" again. The predictions,
+counterfactual and code hashes were pushed first (45276249). [Results and state](research/phase2/population/displacements/README.md).
+
+MEASURED through 2²⁰ ticks. At every tick the scan finds the exact western prefix that already repeats every 32
+ticks. In the rest of the row, the population's lag-k autocorrelation matches the fair-row constant c(k) within
+0.003 for every k ≤ 15 in the latest doubling band: −0.4991, 0.2490, −0.2503, 0.1572 against −1/2, 1/4, −1/4, 5/32.
+There its lag-32 correlation is 0.001 and its spread is 0.5005 of √width, the fair value. Sums of 256 rows keep
+0.265 of the uncorrelated variance, against 0.244 from c(k). Isolated whites carry the response and black runs
+do not respond. Seven predictions pass. The eighth fails in one part: the signs of c(k) alternate only to k = 16.
+One deviation: the frozen analysis crashed while reading the constants, and its reader was fixed before any
+figure was computed.
+
+So beyond the strip the seed reverses its own excess each tick and keeps about half, as a fair row does. Why its
+rows are fair in this sense is not explained, and nothing is proved for the seed. COMPUTED and checked by a
+second program: c(k) for k ≤ 9. The Lean draft of the reflection laws does not build yet. No action requested.

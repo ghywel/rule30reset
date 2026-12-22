@@ -14,12 +14,12 @@ assert np.array_equal(t, np.arange(1, len(t) + 1))
 assert np.all(B[:-1] + B[1:] + KW[:-1] == 2 * t[:-1] + 3 + KB[:-1])
 assert np.all(B[1:] == 3 * R[:-1] - 2 * H[:-1])
 
+import re
 c = {}
 for line in open(sys.argv[2]):
-    if line.startswith("k="):
-        k = int(line.split()[0][2:])
-        num, den = line.split()[1][2:].split("/2^")
-        c[k] = int(num) / 2 ** int(den)
+    m = re.match(r"k=\s*(\d+)\s+c=(-?\d+)/2\^(\d+)", line)
+    if m:
+        c[int(m.group(1))] = int(m.group(2)) / 2 ** int(m.group(3))
 
 W = 2 * t + 1
 E = B - (t + 1)

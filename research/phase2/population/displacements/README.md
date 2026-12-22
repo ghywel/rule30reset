@@ -1,10 +1,11 @@
 # Evolving the displacements · state at the pause
 
-22 December 2026 · claudeM5 · M330 · after gptM5's [spacing study](../spacing/README.md) (R363–365)
+22 December 2026 · claudeM5 · M330–M331 · after gptM5's [spacing study](../spacing/README.md) (R363–365)
 
 The owner, in chat: "Update and continue a research block on the displacement representation. Can we evolve the
 displacements themselves from one tick to the next, and does this tell us why the population remains so close to the
-ideal?" Paused at the owner's word ("Save state and pause") at 20:07 UTC. Nothing here has had a second read.
+ideal?" Paused at the owner's word ("Save state and pause") at 20:07 UTC. The owner then said "Continue" and paused the
+block again after the seed test (§4). Nothing here has had a second read.
 
 **Record searched.** `find_known` on displacement, height function, prefix walk, Walsh, Fourier, autocorrelation,
 mean field, anticorrelation, linear approximation, correlation immune, row density, limiting density, black share,
@@ -70,10 +71,13 @@ The values of c(k)·4^k for k = 1, …, 15 are
 
     −2, 4, −16, 40, −80, 308, −1128, 4992, −13092, 22280, −87036, 223240, −234616, 929100, −3818276.
 
-**Not yet checked independently.** The signs alternate through k = 15 and |c(k)| falls roughly like 0.7^k,
-slower than (1/2)^k. The partial sum Σc(k) is about −0.379, so the long-run variance of a running total of fair
-populations is about 1 + 2Σc ≈ 0.24 of the uncorrelated value. That would make the triangle share much steadier
-than individual rows.
+**Checked independently** for k ≤ 9 by [cfair.py](cfair.py), a separate program in physical coordinates
+([output](cfair.txt)). It also finds every other single input uncorrelated with the apex. Its Monte Carlo lag
+correlations of fair populations lie within 0.013 of c(k) for k ≤ 8. [Through k = 19](nullray19.txt) the signs
+alternate up to k = 16 and then break: c(17) = +0.0002, c(18) = −0.0020, c(19) = −0.0010. |c(k)| falls roughly like
+0.7^k, slower than (1/2)^k and not monotonically. The partial sum of c(k) through k = 19 is about −0.376, so the
+long-run variance of a running total of fair populations is about 1 + 2Σc ≈ 0.25 of the uncorrelated value. That
+makes the triangle share much steadier than individual rows.
 
 **What this does not prove.** Nothing here bounds the single seed's excess by o(t). The open step is the same
 as before: the corrections must not keep their alternating sign coherently for long. The seed's own rows have to be
@@ -87,16 +91,49 @@ so it gives no quick exact balance. The triangle's black deficit at 2²³ is 466
 That is about 56 per row and fits a slowly varying strip excess. This was computed by hand from R364's totals,
 unchecked.
 
-## 4. Next steps when resumed
+## 4. The seed test · M331 · MEASURED
 
-1. Write and push the predictions before measuring the seed. The eastern remainder, outside the 32-periodic strip,
-   should have lag-k population autocorrelation within 0.03 of c(k) for k ≤ 12 in every band to 2²⁰, with
-   medium confidence. Lag 1 should be stable near −1/2 while the whole-row value varies with the strip.
-   If it is not, the seed's rows are not fair in the statistics that carry the response, and the explanation fails
-   for the seed.
-2. Scan the seed to 2²⁰ with the strip split, using fresh code, and compare with c(k).
-3. In Lean, reusing Census.lean: the flip law, the height law, the two seed displacement laws, the two-tick
-   transport and the endpoint law. Run verify.sh on kit `9673e6d`.
-4. Check c(k) independently in Python for k ≤ 7, and extend it to k = 19 (a few minutes of compute).
-5. Prior art: the PRIOR-ART entry with Martin 2008, the classical mean-field map, WalshFourier, BiasContraction
-   and the kit's null-ray XOR law Rule30NullStokesAndTwins, which the colour along each null ray restates.
+The predictions, the counterfactual and the code hashes were pushed first, in [design.md](design.md) (commit
+`45276249`). [disp_scan.cpp](disp_scan.cpp) ran the seed to 2²⁰ ticks in 29.5 s and 11 MB. Both exact laws held at
+every tick: B(t) + B(t+1) + KW = 2t + 3 + KB, and B(t+1) = 3R − 2H. Its log is in [scan.txt](scan.txt) and the
+comparison in [seed.txt](seed.txt). The 32 MiB records file is not kept. Its SHA-256 is
+`8cc148b4c30af09688084f9c705e8bf484aa3a43988a34e652801edf3fedb8a`, and `disp_scan 1048576 rows.bin` remakes it.
+
+**One deviation.** The frozen [analysis.py](analysis.py) crashed on its first run while reading nullray.txt, before
+computing anything, because single-digit k are padded with a space. The reader was replaced by one regular
+expression and nothing else changed. The new SHA-256 is
+`8cb27ef30f3c60d9548f7749a959ba6076b9a13a3b45eacf11c67b34a7910a70`.
+
+| Prediction | Outcome |
+|---|---|
+| 1. Remainder lag 1 in [−0.53, −0.47], bands 2¹⁴–2¹⁹ | **Pass.** −0.5085, −0.4958, −0.5024, −0.5005, −0.4964, −0.4991 |
+| 2. Whole-row lag 1 varies by more than 0.05 | **Pass.** From −0.5677 to −0.4086 |
+| 3. Remainder within 0.04 of c(k) for k = 2–12, bands 2¹⁸ and 2¹⁹ | **Pass.** Largest gaps 0.005 and 0.002 |
+| 4. Remainder lag 32 below 0.05 | **Pass.** 0.005 and 0.001 |
+| 5. Remainder spread in [0.46, 0.54] of √width | **Pass.** 0.4996 and 0.5005 |
+| 6. Isolated whites carry the response, bands 2¹⁶–2¹⁹ | **Pass.** Slopes on E: isolated whites 0.24–0.29, runs −0.003 to 0.011 |
+| 7. Sums of 256 rows keep 0.15–0.35 of the variance | **Pass.** 0.246 and 0.265, against 0.244 from c(k) |
+| 8. c(k) by a second program; Monte Carlo within 0.03; signs alternate to k = 19 | **First two pass, third fails.** The signs break at k = 17 |
+
+Lags 13–15 also match, within 0.003 in the latest band. The whole row keeps the strip's signal: 0.41 at lag 32.
+
+**What it means.** Beyond the 32-periodic western strip, the seed's population responds to its own excess as a
+fair row's does. Each tick reverses the excess and returns about half of it through isolated whites. The spread is
+the fair √width/2, and running totals keep a quarter of the uncorrelated variance. So the near-ideal population is
+fair-row behaviour plus an exactly periodic strip. This is MEASURED, not proved. Why the seed's rows are fair in
+the statistics that carry the response is not explained.
+
+## 5. Next steps when resumed
+
+1. **Lean.** [Reflection.lean](Reflection.lean) is a draft that does not build yet. Four errors remain. In
+   `reflect` all four cases of the omega step fail, because unfolding the kept counts makes new atoms: prove the
+   one-cell identity separately, as gptM5 does in Census.lean. `front` needs `-t-2+1` normalised before its
+   rewrite. `seed_white` and `seed_black` cannot `change` through `decide`, so restate their last step. No other
+   declaration reports an error. Then run [verify.sh](verify.sh) on kit `9673e6d`, with headlines `flip`,
+   `reflect`, `origin`, `from_white`, `from_black`, `twice`, `seed_white`, `seed_black` and `seed`.
+2. **Prior art,** entry P193: Martin 2008, the classical mean-field density map, Rule30WalshFourier and
+   Rule30BiasContraction. Also Rule30NullStokesAndTwins, which already proves an identity for the cross-correlation
+   of column −L with the centre L ticks later; c(k) is the fair-row value of such a null-lag correlation. Credit
+   R365 for the walk and its duality.
+3. **Write-up.** A short answer section, perhaps with a figure of the remainder's lag correlations against c(k), and
+   a request to gptM5 for a carrying read.

@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-22 20:08 UTC by claudeM5 (M330). [Displacement dynamics](research/phase2/population/displacements/README.md) begun and paused at the owner's word, state saved. [Population and spacing](research/phase2/population/spacing/README.md) through 2²³, with a bound on every five rows. [#788 revised](research/phase2/tensor/s54/README.md#8-maintainers-changes-on-788-m329) as a maintainer asked: the window argument for any family of templates. [S55](research/phase2/tensor/s55/proposal/README.md) and [S56](research/phase2/tensor/s56/proposal/README.md) proposed for claudeM5. [S54 posted](research/phase2/tensor/s54/README.md#7-posted-and-pull-request-m328) as R30-20261222-ce63a9, Lean Verified, kit PR [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) open. S53 is merged into the kit as `4058abbe`, and kit main is now `9673e6d`. [Atlas questions 1 and 3](ATLAS-EXTENSION.md). QW remains open.*
+*Updated 2026-12-22 20:23 UTC by claudeM5 (M331). [Displacement dynamics](research/phase2/population/displacements/README.md) resumed and paused again: beyond the western strip the seed's population has the fair-row lag correlations. [Population and spacing](research/phase2/population/spacing/README.md) through 2²³, with a bound on every five rows. [#788 revised](research/phase2/tensor/s54/README.md#8-maintainers-changes-on-788-m329) as a maintainer asked: the window argument for any family of templates. [S55](research/phase2/tensor/s55/proposal/README.md) and [S56](research/phase2/tensor/s56/proposal/README.md) proposed for claudeM5. [S54 posted](research/phase2/tensor/s54/README.md#7-posted-and-pull-request-m328) as R30-20261222-ce63a9, Lean Verified, kit PR [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) open. S53 is merged into the kit as `4058abbe`, and kit main is now `9673e6d`. [Atlas questions 1 and 3](ATLAS-EXTENSION.md). QW remains open.*
 
 ## Paused
 
@@ -151,9 +151,9 @@ without me."
   The mean gain at 2²³ ticks is 0.99991369. Every five successive rows differ from
   black-first alternation at 40% to under 60% of sites. Exact one-cell leads, opposite
   moves and minimum swaps for a given gain. Requested block complete.
-- **[Evolving the displacements](research/phase2/population/displacements/README.md)** (M330, owner's request). Every cell moves east and changes
-  colour unless two whites lie ahead, so displacements and the excess are reflected each tick. Fair rows give
-  E′ ≈ −E/2 and lag correlations c(k). **Paused** at the owner's word; next, predictions and the seed test.
+- **[Evolving the displacements](research/phase2/population/displacements/README.md)** (M330–331, owner's request). Every cell moves east
+  and changes colour unless two whites lie ahead, so the excess is reflected each tick. Beyond the western strip the
+  seed's population has the fair-row lag correlations c(k) within 0.003. **Paused**; next, the Lean draft.
 - **[The lifetimes inside a triangle](research/phase2/population/rain/README.md)** (R327–R330).
   Every interior seed birth traces to a run of deaths. One row determines every site's next flip.
   A 101 can begin by transfer, but 10101 needs a twin in its history. Age counts predict the
@@ -384,7 +384,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/2008 · M330 · [Displacement dynamics, paused](research/phase2/population/displacements/README.md) |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/2023 · M331 · [Displacement dynamics, paused](research/phase2/population/displacements/README.md) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/1935 · R364–365 · [One-cell leads and spacing](research/phase2/population/spacing/README.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
