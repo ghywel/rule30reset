@@ -33,7 +33,7 @@ print('Local guard, coprime p/q through p=48:', cases)
 
 
 def bit(a,b,c):
-    return int('00011110'[4*a+2*b+c])
+    return (30 >> (4*a+2*b+c)) & 1
 
 
 def step(row):

@@ -35,3 +35,8 @@ different temporal frequencies. Compare the examples with the elementary truth t
 explicit cycle check. Test a complementary pair of rings for the sharp half separation limit.
 Check the one-step arithmetic decomposition, especially the two low bits. A discrepancy there
 would mean that the real-valued digit formula has the wrong boundary convention.
+
+**Replay correction.** The frozen first version passed the guard tests, then failed the very
+first three-bit output check. It indexed the printed string 00011110 from the wrong end.
+The corrected table extracts bit 4a+2b+c of the integer 30 directly. No expected value or
+sample range changed. The first run produced no downstream results.
