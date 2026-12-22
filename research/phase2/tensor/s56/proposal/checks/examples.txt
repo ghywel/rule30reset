@@ -1,0 +1,6 @@
+22022 forces both bounds from genesis, 1202201 forces width six by start 13
+joint 1220202122 [5, 5, 2, 5, 4, 5]
+centre 0110101011 [3, 5, 2, 2, 2, 5]
+Q=28 L=14 starts through 14 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+190992 binary tests meeting the premise through 13 letters
+380 width and deadline examples passed

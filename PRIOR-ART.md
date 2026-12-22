@@ -2548,3 +2548,41 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   results, P183 and P186–188, the 705-entry portal list and seven open PRs with changes and discussions at
   15:58 UTC. No new portal or PR overlap and no chain. The nine kit claims address arbitrary bit streams,
   positive lags and finite intervals. The classification with extra graph inputs stays in the portal essay.
+
+## P190 · 2026-12-22 · Calendar switches and the actual driven limit
+
+- **Known.** P183 and P186–189. [Foltz-Smith](https://un1crom.github.io/rule30/rule30-research-map.html#wall)
+  asks the scheduling question. [Condrey](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md)
+  gives the wall, phases and component. [S54](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788)
+  already recognises its 29 calendars and classifies both shortest joins at width 28. A lag deadline comes
+  from Cappallo’s Rule30EdgeLocation. Pairwise [pattern correlations](https://doi.org/10.1016/0097-3165(81)90005-4)
+  and identification from overlapping samples are prior mathematics.
+- **Proposed in R361.** [S55](research/phase2/tensor/s55/proposal/README.md) locates every internal slip
+  across an optimal switch for arbitrary dictionaries with a common period, constructs all ambiguous
+  joins and transfers a single exclusion to all larger widths. Four matching starts, fourteen failures,
+  four more matches occur on an actual driven east. A fifth preceding match is impossible. In A the
+  limit is two. The exclusions have [separate finite proofs](research/phase2/tensor/s55/proposal/physical/README.md).
+- **Search and chain.** Kit 9673e6d, portal 706 at 16:12 UTC, seven open PRs with changes and discussion,
+  catalogue, index, prior records, headline names and literature in the proposal. Rule30WesternPeriodTwo
+  constrains fall parities. Rule30ForcingSets tests spatial windows. Neither gives this switch law.
+  The width-31 example alone would be an instance. The theorem supplies every width without a new search.
+
+## P191 · 2026-12-22 · Overlap, early returns and simultaneous period failures
+
+- **Known.** [Fine–Wilf](https://doi.org/10.1090/S0002-9939-1965-0174934-9) and the standard
+  [overlap bound for runs](https://doi.org/10.4230/LIPIcs.STACS.2026.36) explain why nearby short periods
+  agree. Cappallo’s Rule30EdgeLocation and Mamaladze’s Rule30MaskedRepeatLags bound repeats. BigOtis’s
+  [joint_early](https://github.com/WolframInstitute/Rule30PrizeKit/blob/9673e6d/lean/Ruliology/CellularAutomata/Rule30Orbit/Returns.lean#L826)
+  already supplies an unbounded additive saving against an early joint repeat. It is inside the
+  Rule30Orbit directory and absent from the headline list. Reindexing that result is an application.
+- **Proposed in R362.** [S56](research/phase2/tensor/s56/proposal/README.md) extends the separate R359
+  candidate in P187. One common interval of mismatches yields L consecutive starts all rejecting
+  every period through Q. Width and the clipped deadline have separate sharp binary examples. For the
+  singleton observation the first start is at most 2a+L. The opening 22022 prevents saving a tick or
+  a letter uniformly. The extra kit proof transfers any fixed repeat saving to simultaneous runs and
+  to eastern sampling on a finite clock of any positive stride.
+- **Search and chain.** Same snapshot as P190. Reread the lag and factor results in P187 and the kit source
+  beyond the index. Rule30QuantitativeMaskedJen supplies a mismatch for each prescribed lag under a periodic
+  centre. Rule30LagDiscrepancy packs eastern differences. Rule30MaskedPacking counts factors. S54 and S55
+  use one common period. No chain of simultaneous consecutive-window assertions found. Numerical savings
+  alone would be instances. No claim of priority for the underlying string overlap lemma.

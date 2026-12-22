@@ -1,0 +1,4 @@
+outside Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch.casesOn
+outside Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch.rec
+outside Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch.recOn
+4 of 139 local constants outside, including generated names

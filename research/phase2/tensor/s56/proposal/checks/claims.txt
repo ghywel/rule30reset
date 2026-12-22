@@ -1,0 +1,129 @@
+Ruliology.CellularAutomata.Rule30WindowPeriods.observed_run_any : ∀ (a : Nat) {Q L : Nat},
+  2 ≤ Q →
+    0 < L →
+      ∃ s,
+        a ≤ s ∧
+          s ≤ 2 * a + L ∧
+            ∀ (j : Nat),
+              s ≤ j →
+                j < s + L →
+                  ∀ (p : Nat),
+                    0 < p →
+                      p ≤ Q →
+                        ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits
+                            Ruliology.CellularAutomata.Rule30EdgeLocation.observed j (2 * Q - 2 + L) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.moving_periods : ∀ {α : Type} (x : Nat → α) {a Q L B : Nat},
+  2 ≤ Q →
+    0 < L →
+      a + L + 2 * Q ≤ B + 3 →
+        (∀ (p : Nat), 0 < p → p ≤ Q → ∃ i, a + L - 1 ≤ i ∧ i + p ≤ B ∧ x i ≠ x (i + p)) →
+          ∃ s,
+            a ≤ s ∧
+              s + L + 2 * Q ≤ B + 3 ∧
+                ∀ (j : Nat),
+                  s ≤ j →
+                    j < s + L →
+                      ∀ (p : Nat),
+                        0 < p →
+                          p ≤ Q →
+                            ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits x j
+                                (Min.min (2 * Q - 2 + L) (B + 1 - j)) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.moving_periods_sharp : ∀ {Q L : Nat},
+  2 ≤ Q →
+    0 < L →
+      ∃ x,
+        (∀ (p : Nat), 0 < p → p ≤ Q → ∃ i, L - 1 ≤ i ∧ i + p ≤ L + 2 * Q - 2 ∧ x i ≠ x (i + p)) ∧
+          ∀ (s : Nat),
+            ∃ j p,
+              s ≤ j ∧
+                j < s + L ∧ 0 < p ∧ p ≤ Q ∧ Ruliology.CellularAutomata.Rule30WindowPeriods.Fits x j (2 * Q - 3 + L) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.moving_deadline_sharp : ∀ {a Q L B : Nat},
+  2 ≤ Q →
+    0 < L →
+      a + L + 2 * Q ≤ B + 3 →
+        ∃ x,
+          (∀ (p : Nat), 0 < p → p ≤ Q → ∃ i, a + L - 1 ≤ i ∧ i + p ≤ B ∧ x i ≠ x (i + p)) ∧
+            ∀ (s : Nat),
+              s + L + 2 * Q < B + 3 → Ruliology.CellularAutomata.Rule30WindowPeriods.Fits x s (2 * Q - 2 + L) 1
+@Ruliology.CellularAutomata.Rule30WindowPeriods.observed_run_of_margin : ∀ {α : Type} (x : Nat → α) {a Q L D : Nat},
+  2 ≤ Q →
+    0 < L →
+      D ≤ a + L →
+        (∀ (p d : Nat),
+            0 < p →
+              p ≤ Q →
+                2 ≤ d → (∀ (k : Nat), k < d → x (a + L - 1 + k) = x (a + L - 1 + p + k)) → d + D ≤ a + L - 1 + p) →
+          ∃ s,
+            a ≤ s ∧
+              s + D ≤ 2 * a + L + 1 ∧
+                ∀ (j : Nat),
+                  s ≤ j →
+                    j < s + L →
+                      ∀ (p : Nat),
+                        0 < p → p ≤ Q → ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits x j (2 * Q - 2 + L) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.observed_run_of_settled : ∀ {a Q L K P S : Nat},
+  Ruliology.CellularAutomata.Rule30EdgeLocation.Settled K P S →
+    0 < P →
+      K ≤ a + L →
+        S ≤ a + L →
+          2 ≤ Q →
+            0 < L →
+              ∃ s,
+                a ≤ s ∧
+                  s + K ≤ 2 * a + L + 2 * P ∧
+                    ∀ (j : Nat),
+                      s ≤ j →
+                        j < s + L →
+                          ∀ (p : Nat),
+                            0 < p →
+                              p ≤ Q →
+                                ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits
+                                    Ruliology.CellularAutomata.Rule30EdgeLocation.observed j (2 * Q - 2 + L) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.eastern_run_of_witness : ∀ {T r a Q L K P S : Nat},
+  Ruliology.CellularAutomata.Rule30WindowPeriods.Witness K P S →
+    0 < P →
+      0 < r →
+        K ≤ T + r * (a + L) →
+          S ≤ T + r * (a + L) →
+            2 ≤ Q →
+              0 < L →
+                (∀ (t : Nat),
+                    T + r * a ≤ t →
+                      t + K + 1 ≤ 2 * (T + r * (a + L - 1) + r * Q) + 2 * P + r * (L - 1) →
+                        (Ruliology.CellularAutomata.Rule30Jen.cell t 0 = Bool.false ↔ ∃ k, t = T + r * k)) →
+                  ∃ s,
+                    a ≤ s ∧
+                      T + r * (s + L - 1) + K + 2 ≤ 2 * (T + r * (a + L)) + 2 * P ∧
+                        ∀ (j : Nat),
+                          s ≤ j →
+                            j < s + L →
+                              ∀ (p : Nat),
+                                0 < p →
+                                  p ≤ Q →
+                                    ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits
+                                        (fun k => Ruliology.CellularAutomata.Rule30Jen.cell (T + r * k) 1) j
+                                        (2 * Q - 2 + L) p
+@Ruliology.CellularAutomata.Rule30WindowPeriods.eastern_run_of_settled : ∀ {T r a Q L K P S : Nat},
+  Ruliology.CellularAutomata.Rule30EdgeLocation.Settled K P S →
+    0 < P →
+      0 < r →
+        K ≤ T + r * (a + L) →
+          S ≤ T + r * (a + L) →
+            2 ≤ Q →
+              0 < L →
+                (∀ (t : Nat),
+                    T + r * a ≤ t →
+                      t + K + 1 ≤ 2 * (T + r * (a + L - 1) + r * Q) + 2 * P + r * (L - 1) →
+                        (Ruliology.CellularAutomata.Rule30Jen.cell t 0 = Bool.false ↔ ∃ k, t = T + r * k)) →
+                  ∃ s,
+                    a ≤ s ∧
+                      T + r * (s + L - 1) + K + 2 ≤ 2 * (T + r * (a + L)) + 2 * P ∧
+                        ∀ (j : Nat),
+                          s ≤ j →
+                            j < s + L →
+                              ∀ (p : Nat),
+                                0 < p →
+                                  p ≤ Q →
+                                    ¬Ruliology.CellularAutomata.Rule30WindowPeriods.Fits
+                                        (fun k => Ruliology.CellularAutomata.Rule30Jen.cell (T + r * k) 1) j
+                                        (2 * Q - 2 + L) p

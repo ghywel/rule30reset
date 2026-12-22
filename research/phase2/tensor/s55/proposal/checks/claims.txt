@@ -1,0 +1,150 @@
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.observed_run : ∀ {p d w : Nat} {C : (Nat → Bool × Bool) → Prop},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic C p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies C d →
+      0 < p →
+        d ≤ p →
+          p ≤ w →
+            d < w →
+              ∀ (a : Nat),
+                ∃ s,
+                  a ≤ s ∧
+                    s + d ≤ 2 * a + (w - d) + 2 * p ∧
+                      Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses C
+                        Ruliology.CellularAutomata.Rule30EdgeLocation.observed w s (w - d)
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.observed_detect : ∀ {p a K P S : Nat},
+  Ruliology.CellularAutomata.Rule30EdgeLocation.Settled K P S →
+    0 < P →
+      0 < p →
+        K ≤ a + p →
+          S ≤ a + p →
+            ∃ k,
+              a ≤ k ∧
+                k + K + 1 ≤ 2 * a + p + 2 * P ∧
+                  Ruliology.CellularAutomata.Rule30EdgeLocation.observed k ≠
+                      Ruliology.CellularAutomata.Rule30EdgeLocation.observed (k + p) ∧
+                    ∀ (C : (Nat → Bool × Bool) → Prop) (r n : Nat),
+                      Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic C p →
+                        Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies C r →
+                          r ≤ p →
+                            p ≤ n →
+                              n - r ≤ a + 1 →
+                                ∃ s,
+                                  k + 1 ≤ s + (n - r) ∧
+                                    s + n ≤ k + p + 1 ∧
+                                      Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses C
+                                        Ruliology.CellularAutomata.Rule30EdgeLocation.observed n s (n - r)
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.detect : ∀ {α : Type} {D : (Nat → α) → Prop} {x : Nat → α}
+  {p d w k : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      d ≤ p →
+        p ≤ w →
+          w - d ≤ k + 1 →
+            x k ≠ x (k + p) →
+              ∃ s,
+                k + 1 ≤ s + (w - d) ∧
+                  s + w ≤ k + p + 1 ∧ Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses D x w s (w - d)
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.alternative : ∀ {α : Type} {D : (Nat → α) → Prop} {x : Nat → α}
+  {p d w k : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ w →
+            w - d ≤ k →
+              x k ≠ x (k + p) →
+                (∃ s,
+                    k ≤ s + (w - d) ∧
+                      s + w ≤ k + p + 1 ∧ Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses D x w s (w - d + 1)) ∨
+                  ∃ u,
+                    u + w - p ≤ k ∧ k ≤ u + w - d ∧ Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D x p d w u
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.trim : ∀ {α : Type} {D : (Nat → α) → Prop} {x : Nat → α}
+  {p d w u b : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ b →
+            b ≤ w →
+              Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D x p d w u →
+                Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D x p d b (u + w - b)
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.longer : ∀ {α : Type} {D : (Nat → α) → Prop} {x : Nat → α}
+  {p d w k b : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ b →
+            b ≤ w →
+              w - d ≤ k →
+                x k ≠ x (k + p) →
+                  (∀ (v : Nat),
+                      v + b - p ≤ k →
+                        k ≤ v + b - d → ¬Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D x p d b v) →
+                    ∃ s,
+                      k ≤ s + (w - d) ∧
+                        s + w ≤ k + p + 1 ∧ Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses D x w s (w - d + 1)
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.between : ∀ {α : Type} {D : (Nat → α) → Prop} {x f g : Nat → α}
+  {d w u v : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+    D f →
+      D g →
+        f ≠ g →
+          Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x f u w →
+            Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x g v w →
+              v + d ≤ u + w + 1 →
+                ∀ (i : Nat), u < i → i < v → ¬Ruliology.CellularAutomata.Rule30CalendarBreaks.Hit D x w i
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.join : ∀ {α : Type} {D : (Nat → α) → Prop} {x f g : Nat → α}
+  {d w u v : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+    D f →
+      D g →
+        Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x f u w →
+          Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x g v w → u ≤ v → v + d ≤ u + w → f = g
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.switch_of_hits : ∀ {α : Type} {D : (Nat → α) → Prop} {x f g : Nat → α}
+  {p d w u : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ w →
+            D f →
+              D g →
+                f ≠ g →
+                  Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x f u w →
+                    Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads x g (u + w - d + 1) w →
+                      Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D x p d w u
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.realize : ∀ {α : Type} {D : (Nat → α) → Prop} {f g : Nat → α}
+  {p d w : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ w →
+            D f →
+              D g →
+                f ≠ g →
+                  ∀ {b : Nat},
+                    Ruliology.CellularAutomata.Rule30CalendarBreaks.Reads f g b (d - 1) →
+                      ∀ (age : Nat),
+                        ∃ y j,
+                          age ≤ j ∧
+                            Ruliology.CellularAutomata.Rule30CalendarBreaks.Switch D y p d w j ∧
+                              (∀ (t : Nat), y t = if t < j + w then f t else g t) ∧
+                                (∀ (t : Nat),
+                                    ¬Ruliology.CellularAutomata.Rule30CalendarBreaks.Hit D y w t ↔
+                                      j < t ∧ t ≤ j + w - d) ∧
+                                  ∀ (t : Nat), y t ≠ y (t + p) ↔ j + w - p ≤ t ∧ t ≤ j + w - d ∧ f t ≠ g t
+@Ruliology.CellularAutomata.Rule30CalendarBreaks.sharp : ∀ {α : Type} {D : (Nat → α) → Prop} {p d w : Nat},
+  Ruliology.CellularAutomata.Rule30CalendarBreaks.Cyclic D p →
+    Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D d →
+      0 < d →
+        d ≤ p →
+          p ≤ w →
+            ¬Ruliology.CellularAutomata.Rule30CalendarBreaks.Identifies D (d - 1) →
+              ∀ (age : Nat),
+                ∃ y k,
+                  age ≤ k ∧
+                    y k ≠ y (k + p) ∧
+                      (∃ s, Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses D y w s (w - d)) ∧
+                        ∀ (s : Nat), ¬Ruliology.CellularAutomata.Rule30CalendarBreaks.Misses D y w s (w - d + 1)

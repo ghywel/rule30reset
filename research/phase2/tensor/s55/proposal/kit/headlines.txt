@@ -1,0 +1,11 @@
+Ruliology.CellularAutomata.Rule30CalendarBreaks.observed_run
+Ruliology.CellularAutomata.Rule30CalendarBreaks.observed_detect
+Ruliology.CellularAutomata.Rule30CalendarBreaks.detect
+Ruliology.CellularAutomata.Rule30CalendarBreaks.alternative
+Ruliology.CellularAutomata.Rule30CalendarBreaks.trim
+Ruliology.CellularAutomata.Rule30CalendarBreaks.longer
+Ruliology.CellularAutomata.Rule30CalendarBreaks.between
+Ruliology.CellularAutomata.Rule30CalendarBreaks.join
+Ruliology.CellularAutomata.Rule30CalendarBreaks.switch_of_hits
+Ruliology.CellularAutomata.Rule30CalendarBreaks.realize
+Ruliology.CellularAutomata.Rule30CalendarBreaks.sharp

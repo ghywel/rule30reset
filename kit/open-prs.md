@@ -1,17 +1,22 @@
 # Open Rule 30 Prize Kit pull requests
 
-22 December 2026, 15:58 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **7 open** against [main `89a5cce`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/89a5cce).
+22 December 2026, 16:12 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **7 open** against [main `9673e6d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/9673e6d).
 Four mergeable and three conflicting at this snapshot. Mergeability is independent of review.
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
-| [#787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787) | Add Rule30Settling for eventual constancy and the first edge | `35a85ac` | Mergeable |
+| [#788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) | Add Rule30Quiet to detect breaks in quiet stretches on finite 0111 intervals | `25ccfcd` | Mergeable |
 | [#786](https://github.com/WolframInstitute/Rule30PrizeKit/pull/786) | Propagate same-base automaticity from two separated Rule 30 columns | `7c168ed` | Mergeable |
 | [#785](https://github.com/WolframInstitute/Rule30PrizeKit/pull/785) | Reduce singleton balance to a fixed spatial Walsh score of order at least four | `de8f9ab` | Mergeable |
 | [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784) | Classify total-degree-two relations on shifted singleton columns | `a4827e8` | Mergeable |
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
+## Changes since 22 December, 15:58 UTC
+
+- [S53 #787](https://github.com/WolframInstitute/Rule30PrizeKit/pull/787#issuecomment-7957980448) closed after Rule30Settling entered main at `4058abbe`. The maintainer edited the docstring of `hidden_change`.
+- [S54 #788](https://github.com/WolframInstitute/Rule30PrizeKit/pull/788) adds the nine reusable Rule30Quiet results. The portal has the extended classification. The other six heads and mergeability states are unchanged.
 
 ## Changes since 22 December, 09:51 UTC
 

@@ -1,14 +1,14 @@
-<!-- kit-commit: 89a5cce 2026-12-22 -->
+<!-- kit-commit: 9673e6d 2026-12-22 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `89a5cce` (main, 2026-12-22),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `9673e6d` (main, 2026-12-22),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 932 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 15:58 UTC on 22 December the portal held 705 entries, 702 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 933 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 16:12 UTC on 22 December the portal held 706 entries, 703 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -544,6 +544,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   their old-clock translates suffice within six, stopping at the next permanently white wheel (`Rule30ClockPhasePairs`).
 - **Right diagonals.** Diagonal j has period 2^B(j) with B(j) = j/2 + O(log* j) (`Rule30RecordCharge`,
   `Rule30RightPeriods`).
+- **Constant columns.** Fix the initial row through site r. All, exactly one or no eastern continuations let some
+  column become constant. In the first case a checkerboard invades. The unique completion in the second case is
+  periodic and dies out. Losing it as r moves east is equivalent to a leftmost black appearing. For a first such
+  edge at e and tick t ≥ 1, exactly 3·4^(t−1) initial western rays through e+t work (`Rule30Settling`).
 - **Damage on a checkerboard.** A checkerboard left half through site −1 forces sites below 2⌊t/9⌋ to agree with the same checkerboard at age t, for every right half (`Rule30MultiStrainHealing`). A rightmost checkerboard defect advances exactly one site per tick (`Rule30CheckerboardDynamics`).
 - **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`). The first N singleton centre ticks contain at least j+1 of each colour when N≥5 and 20·8^j≤5^j(N+19) (`Rule30WhiteCountGrowth`).
 - **Counts at one site.** With C the black ticks at a site and A those with a white right neighbour, a bound
