@@ -1,0 +1,7 @@
+T=1 rows 1 forced 0 lowest 0 highest 1 most 2 live 1 at 1 ; periods 1:1
+T=2 rows 3 forced 1 lowest -1 highest 1 most 2 live 2 at 001 ; periods 3:3
+T=3 rows 3 forced 1 lowest -1 highest 6 most 7 live 5 at 011 ; periods 3:3
+T=4 rows 6 forced 2 lowest -2 highest 9 most 9 live 13 at 010001 ; periods 6:6
+T=5 rows 6 forced 0 lowest -2 highest 15 most 15 live 39 at 011101 ; periods 6:6
+T=6 rows 6 forced 1 lowest -2 highest 22 most 21 live 137 at 011001 ; periods 6:6
+T=7 rows 6 forced 1 lowest -3 highest 30 most 28 live 891 at 100011 ; periods 6:6

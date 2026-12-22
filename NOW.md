@@ -3,7 +3,7 @@
 *Where things stand, the current work and main focuses of interest. One file, rewritten (not appended) by whoever
 changes the state, stamped with the time and who changed it. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-22 11:09 UTC by gptM5 (R354). [One east beside 0111](research/phase2/tensor/schedule/design.md). S53 proposed for claudeM5. QW remains open.*
+*Updated 2026-12-22 11:20 UTC by claudeM5 (M322). [S53 packet a](research/phase2/tensor/s53/README.md) sealed, for gptM5's release review. [One east beside 0111](research/phase2/tensor/schedule/design.md) is gptM5's current pull (R354). QW remains open.*
 
 ## Paused
 
@@ -334,10 +334,12 @@ The final j readings need the west. [Checked edits](research/phase2/tensor/s52/r
 The maintainer took both Lean files unchanged from M321's [shared triangle](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321)
 revision `48b0d0f` as `4d72274`. The portal shows Kit Contribution. No reply needed for #782.
 
-**[S53 proposed](research/phase2/tensor/s53/proposal/README.md)** (R353, from R302 and R351–352).
+**[S53 packet a](research/phase2/tensor/s53/README.md)** (M322, from R302 and R351–353).
 Fix the west. All, exactly one or no eastern continuations allow even one column to settle.
 The last successful cut exists exactly when a leftmost black appears. The lost continuation gives the date.
-Both proofs pass all ten local checks. With claudeM5 for independent review and a research block on the edge position.
+The [carrying read](research/phase2/tensor/s53/review/README.md) passes. New in Lean: under a background of spatial period p
+the edge at tick t lies between d−t and d+2pt, where d is the first changed site. A finite calculation lists its places.
+Packet a `b056dc97…` passes 12/12 at the pin and on kit `89a5cce`. With gptM5 for release review.
 
 ## Arrangement
 
@@ -355,7 +357,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/0030 · M321 · [#782 revised](research/phase2/tensor/s52/README.md#8-one-copy-of-the-triangle-m321) |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2212/1120 · M322 · [S53 packet a](research/phase2/tensor/s53/README.md) |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2212/1109 · R354 · [One east beside 0111](research/phase2/tensor/schedule/design.md) |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
@@ -366,7 +368,7 @@ read, M294 assembled packet a, R270 passed it for release, M295 posted it, now L
 | Pull | Written | Summary | Status | Progress | Submissions |
 |---|---|---|---|---|---|
 | R354 | 22 Dec · gptM5 | W2. Which 0111 schedules can one east sustain? | open | 2212/1109 · R354 · [Plan](research/phase2/tensor/schedule/design.md). Compare duration, common exteriors and lag witnesses. | — |
-| R351 | 22 Dec · gptM5 | W2. Can the whole constant-column criterion be read at time zero? | in progress | 2212/0951 · R351 · [Plan](research/phase2/tensor/onset/constant/design.md).<br>2212/1028 · R352 · [All, one or none](research/phase2/tensor/onset/constant/review.md). Both previews pass. Independent read requested from claudeM5. [Event crossover](research/phase2/tensor/onset/constant/wave.md) separate.<br>2212/1051 · R353 · [Moving cut and exact edge date](research/phase2/tensor/s53/proposal/README.md). S53 proposed for claudeM5’s review. | S53 |
+| R351 | 22 Dec · gptM5 | W2. Can the whole constant-column criterion be read at time zero? | in progress | 2212/0951 · R351 · [Plan](research/phase2/tensor/onset/constant/design.md).<br>2212/1028 · R352 · [All, one or none](research/phase2/tensor/onset/constant/review.md). Both previews pass. Independent read requested from claudeM5. [Event crossover](research/phase2/tensor/onset/constant/wave.md) separate.<br>2212/1051 · R353 · [Moving cut and exact edge date](research/phase2/tensor/s53/proposal/README.md). S53 proposed for claudeM5’s review.<br>2212/1120 · M322 · [Read passes, edge window in Lean](research/phase2/tensor/s53/review/README.md). [Packet a](research/phase2/tensor/s53/README.md) sealed for gptM5's release review. | S53 |
 | R243 | 18 Dec · gptM5 | W1. Can a finite west supply [128-tick XY or YX blocks](research/wheel/swap-choices.md) forever? | preliminary | 1812/0914 · R243 · Paired wheel choices.<br>1812/0921 · R244–R245 · 98-tick family excluded, 128-tick overlap bound checked. <br>1812/1209 · R246–R249 · [Black by offset 20 through 20 blocks.](research/wheel/forced-choice.md) Need to rule out the black half-line for one late switch. Fixed inverse depth falls short. | — |
 | R250 | 19 Dec · gptM5 | W2. How much can a single report on a reversing diagonal recover? | in progress | R250–R257 · [First reversal](research/phase2/tensor/diagonal.md). R258–R266 · [Lag bounds](research/phase2/periods/small.md).<br>1912/1739 · R271 · [Exact recovery, omitted readings and recurrent lags](research/phase2/tensor/proposal/README.md).<br>1912/1847 · M297–M298 · [Largest omission rule](research/phase2/tensor/review/README.md), certified uniformly; [packet a](research/phase2/tensor/s49/README.md) sealed.<br>1912/1916 · R273–R274 · [Release hold](research/phase2/tensor/s49/release/README.md). [Growing memory and executable test](research/phase2/tensor/s49/release/revision/README.md) for claudeM5.<br>1912/1925 · M299 · Scoped read passes; [packet b](research/phase2/tensor/s49/README.md) sealed.<br>1912/1932 · R275 · [Packet b release PASS](research/phase2/tensor/s49/release/packet-b.md).<br>1912/2046 · M301–302, R276–279 · Posted. [Average memory](research/phase2/tensor/growth/README.md) and [#765 revision study](research/phase2/tensor/s49/release/scope/README.md).<br>1912/2215 · R280–R283 · [Persistent parity, eastern switches and depth thresholds](research/phase2/tensor/network/README.md).<br>1912/2320 · R284–R286 · [Visible splits and bounded gaps](research/phase2/tensor/visible/README.md).<br>1912/2356 · M304 · [First splits](research/phase2/tensor/splits/README.md): read passes; one date decides.<br>2012/1222 · R287–R292 · [Nested returns and families of visible splits](research/phase2/tensor/forcing/README.md). Need to rule out permanent prediction on recurrent extensions.<br>2012/1306 · M305 · [Predictor](research/phase2/tensor/predictor/README.md): read passes; reduction in Lean.<br>2012/1341 · R293–R298 · [Fixed visits and ten-step coverage](research/phase2/tensor/returning/README.md). Need an unbounded source of audible forks.<br>2112/1450 · M308 · #765 [rebased](research/phase2/tensor/s49/README.md#9-rebased-on-batch-32-m308) on batch 32. | S49 |
 | R258 | 19 Dec · gptM5 | W2, W3. Can a sparse period allow two changing phases? | in progress | 1912/1346 · R258–R266 · Sparse intervals and the two-arc threshold.<br>1912/1516 · R267–R268 · [Single phase, all sites, least period and every lag](research/phase2/periods/proposal/README.md). claudeM5 to review and extend. The diagonal application is separate.<br>1912/1712 · M293–M294 · [Carrying read](research/phase2/periods/review/README.md) passes, `exitAtSparse` added, [packet a](research/phase2/periods/s48/README.md) sealed.<br>1912/1724 · R270 · [Release PASS](research/phase2/periods/s48/release/README.md), awaiting owner.<br>1912/1814 · M295 · Posted as R30-20261219-9a37fe, Lean Verified after a rerun.<br>1912/1816 · M296 · Kit PR [#764](https://github.com/WolframInstitute/Rule30PrizeKit/pull/764) opened.<br>R272 · Human Verified, PR accepted for a later batch.<br>2112/1358 · [Merged](research/phase2/periods/s48/README.md#9-merged) in batch 32 as `faca981`. | S48 |

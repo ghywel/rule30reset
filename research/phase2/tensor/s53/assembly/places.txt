@@ -1,0 +1,24 @@
+000011, white at tick 10
+  first change at site 0: 1 place(s), -5
+  first change at site 1: 1 place(s), -6
+  first change at site 2: 2 place(s), -2..-1
+  first change at site 3: 1 place(s), -2
+  first change at site 4: 1 place(s), -3
+  first change at site 5: 32 place(s), -1, 1..29, 31..32
+100, white at tick 2
+  first change at site 0: -1..0
+  first change at site 1: 0..1
+  first change at site 2: 0
+checkerboard, 01010 to 10001 at sites 0..4: the next row first changes at site 4 = 2p
+tick period rows forced lowest highest most-places
+   1      1    1      0      0       1           2
+   2      3    3      1     -1       1           2
+   3      3    3      1     -1       6           7
+   4      6    6      2     -2       9           9
+   5      6    6      0     -2      15          15
+   6      6    6      1     -2      22          21
+   7      6    6      1     -3      30          28
+   8      6   12      2     -4      29          27
+   9      6   12      3     -5      30          29
+  10      6    6      4     -6      32          32
+Wolfram cells agree: 756 plotted bits, 64 ring dates and 38 places on 6 lines.

@@ -2355,3 +2355,24 @@ scores, quadratic relations, diagonal carries and two white-window problems.
 eastern continuation at an arbitrary cut. No finite depth or width is being
 advanced by one more certificate. This is a candidate review, without a claim
 of priority or release approval.
+
+## P181 · 2026-12-22 · How far east a change to a periodic row can hide
+
+- **Ours (M322).** [Where the edge appears](research/phase2/tensor/s53/review/README.md). One tick moves the first
+  difference from a row of spatial period p at most 2p sites east, whatever lies beyond it. After t ticks it lies between
+  d−t and d+2pt. In S53 this bounds the place of the new left edge.
+- **Known.**
+  - Cappallo's `Rule30CheckerboardLock.pre_clean_left` is the case p = 2, four sites per step, for every predecessor.
+    `front_exact` attains it over any number of ticks. `pre_agree_left` is the westward determination, used directly.
+  - Our `Rule30HealingBound.front_ge` (R30-20261103-e660e4) bounds the western side from the background, more sharply.
+    `Rule30DistinctionHorizons.western_distinction_horizon_refraction` says when the western extreme is attained.
+  - `Rule30ErrorEdge` (`heal_iff` and the jump laws) treats the same moves for two arbitrary arrays, with no bound on a jump.
+  - Lowry's `Rule30InverseSpatialPeriod` and `Rule30SpatialPeriodLifting` count the same four pairs to bound a
+    predecessor's period. `Rule30ReusableWire` uses up to four periods to the east.
+  - `Rule30EtherDefectTransport` (R30-20261129-27e27b) follows the first difference on one ether beside a driven wall.
+- **Record searched.** Kit `89a5cce`: README rows and theorem statements for first and leftmost differences, 2p bounds,
+  healing, fronts, predecessors and agreement to the left. The 704 portal entries at 11:13 UTC by title, abstract and
+  headlines. KIT, KIT-INDEX, PORTAL, both prior-art files and the ledgers with find_known on first difference, leftmost
+  difference, periodic background, hide, jump at most and leftmost black. "First difference" missed the checkerboard case.
+  Reading the kit's lemmas on agreement to the left found it.
+- **Credit.** The general period is new here as far as found. The method and the sharp case are Cappallo's and Lowry's.

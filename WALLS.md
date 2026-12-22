@@ -253,7 +253,8 @@ The known recurrences leave open the specific events and growth rates that would
 Holding any initial western half fixed, all, one or no easts give an eventually
 constant column. [S53 proposed](research/phase2/tensor/s53/proposal/README.md) (R353). Revealing the first
 difference from a dying completion removes the last success. Its extinction tick
-is exactly when the edited row first has a leftmost black.
+is exactly when the edited row first has a leftmost black. If the lost completion has spatial
+period p, that edge lies from t sites west to 2pt sites east of the first difference (M322, Lean).
 
 Separately, if even one triple of neighbours avoids empty events forever
 from some date, the entire next row is the travelling 11100 wave. Only one east
