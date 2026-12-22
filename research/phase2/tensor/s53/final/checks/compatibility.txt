@@ -1,0 +1,2 @@
+main accepts first_edge_count at the R357 type without conversion lemmas.
+pin accepts first_edge_count at the R357 type without conversion lemmas.

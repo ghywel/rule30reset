@@ -1,0 +1,151 @@
+Ruliology.CellularAutomata.Rule30Settling.completions : ∀ (x : Ruliology.CellularAutomata.Rule30Settling.Row) (r : Int),
+  (∃ k,
+      Ruliology.CellularAutomata.Rule30Settling.Striped x k ∧
+        ∀ (j : Int),
+          ∃ T,
+            ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row),
+              Ruliology.CellularAutomata.Rule30Settling.Agrees x y r →
+                ∀ (t : Nat),
+                  T ≤ t →
+                    Ruliology.CellularAutomata.Rule30Realization.evol y t j =
+                      Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ (j + k)) ∨
+    (∃ y p,
+        Ruliology.CellularAutomata.Rule30Settling.Agrees x y r ∧
+          Ruliology.CellularAutomata.Rule30Settling.Ring y p ∧
+            ∀ (z : Ruliology.CellularAutomata.Rule30Settling.Row),
+              Ruliology.CellularAutomata.Rule30Settling.Agrees x z r →
+                (Ruliology.CellularAutomata.Rule30Settling.HasConstant z ↔ z = y)) ∨
+      ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row),
+        Ruliology.CellularAutomata.Rule30Settling.Agrees x y r →
+          ¬Ruliology.CellularAutomata.Rule30Settling.HasConstant y
+Ruliology.CellularAutomata.Rule30Settling.two_easts_iff : ∀ (x : Ruliology.CellularAutomata.Rule30Settling.Row)
+  (r : Int),
+  (∃ y z,
+      Ruliology.CellularAutomata.Rule30Settling.Agrees x y r ∧
+        Ruliology.CellularAutomata.Rule30Settling.Agrees x z r ∧
+          y ≠ z ∧
+            Ruliology.CellularAutomata.Rule30Settling.HasConstant y ∧
+              Ruliology.CellularAutomata.Rule30Settling.HasConstant z) ↔
+    ∃ k, Ruliology.CellularAutomata.Rule30Settling.Striped x k
+Ruliology.CellularAutomata.Rule30Settling.initial_iff : ∀ (x : Ruliology.CellularAutomata.Rule30Settling.Row) (j : Int)
+  (b : Bool),
+  Ruliology.CellularAutomata.Rule30Settling.Settles x j b ↔
+    (∃ k,
+        Ruliology.CellularAutomata.Rule30Settling.Striped x k ∧
+          Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ (j + k) = b) ∨
+      b = Bool.false ∧
+        (Ruliology.CellularAutomata.Rule30Settling.Ring x 1 ∨
+          ∃ n, Ruliology.CellularAutomata.Rule30Settling.Ring x (3 * 2 ^ n))
+Ruliology.CellularAutomata.Rule30Settling.unique_iff : ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row) (r : Int),
+  (∃ x,
+      ∀ (z : Ruliology.CellularAutomata.Rule30Settling.Row),
+        Ruliology.CellularAutomata.Rule30Settling.Agrees y z r ∧
+            Ruliology.CellularAutomata.Rule30Settling.HasConstant z ↔
+          z = x) ↔
+    ∃ p,
+      Ruliology.CellularAutomata.Rule30Settling.Agrees y (Ruliology.CellularAutomata.Rule30Settling.repeatWest y r p)
+          r ∧
+        Ruliology.CellularAutomata.Rule30Settling.Ring (Ruliology.CellularAutomata.Rule30Settling.repeatWest y r p) p
+Ruliology.CellularAutomata.Rule30Settling.cut_profiles : ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row),
+  (∃ k,
+      Ruliology.CellularAutomata.Rule30Settling.Striped y k ∧
+        ∀ (r : Int) (z : Ruliology.CellularAutomata.Rule30Settling.Row),
+          Ruliology.CellularAutomata.Rule30Settling.Agrees y z r →
+            Ruliology.CellularAutomata.Rule30Settling.HasConstant z) ∨
+    (Ruliology.CellularAutomata.Rule30Settling.Dies y ∧
+        ∀ (r : Int) (z : Ruliology.CellularAutomata.Rule30Settling.Row),
+          Ruliology.CellularAutomata.Rule30Settling.Agrees y z r ∧
+              Ruliology.CellularAutomata.Rule30Settling.HasConstant z ↔
+            z = y) ∨
+      (∃ d x, Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x) ∨
+        ∀ (r : Int) (z : Ruliology.CellularAutomata.Rule30Settling.Row),
+          Ruliology.CellularAutomata.Rule30Settling.Agrees y z r →
+            ¬Ruliology.CellularAutomata.Rule30Settling.HasConstant z
+Ruliology.CellularAutomata.Rule30Settling.cutoff_iff : ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row) (d : Int)
+  (x : Ruliology.CellularAutomata.Rule30Settling.Row),
+  Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x ↔
+    Ruliology.CellularAutomata.Rule30Settling.Dies x ∧
+      Ruliology.CellularAutomata.Rule30Settling.Agrees x y (d - 1) ∧ y d ≠ x d
+Ruliology.CellularAutomata.Rule30Settling.moving_cut_iff : ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row),
+  (∃ d x, Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x) ↔
+    ∃ t e,
+      Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true ∧
+        ∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false
+@Ruliology.CellularAutomata.Rule30Settling.edge_dates : ∀ {x y : Ruliology.CellularAutomata.Rule30Settling.Row}
+  {d : Int},
+  Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x →
+    ∀ (t : Nat),
+      (∃ e,
+          Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true ∧
+            ∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false) ↔
+        ∀ (i : Int), Ruliology.CellularAutomata.Rule30Realization.evol x t i = Bool.false
+Ruliology.CellularAutomata.Rule30Settling.edge_iff : ∀ (y : Ruliology.CellularAutomata.Rule30Settling.Row) (t : Nat),
+  (∃ e,
+      Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true ∧
+        ∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false) ↔
+    ∃ x r,
+      Ruliology.CellularAutomata.Rule30Settling.Agrees x y r ∧
+        y ≠ x ∧ ∀ (i : Int), Ruliology.CellularAutomata.Rule30Realization.evol x t i = Bool.false
+@Ruliology.CellularAutomata.Rule30Settling.edit_jen : ∀ {x y : Ruliology.CellularAutomata.Rule30Settling.Row} {r : Int},
+  Ruliology.CellularAutomata.Rule30Settling.Dies x →
+    Ruliology.CellularAutomata.Rule30Settling.Agrees x y r →
+      y ≠ x →
+        ∀ (j k : Int),
+          (Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic fun t =>
+              Ruliology.CellularAutomata.Rule30Realization.evol y t j) →
+            (Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic fun t =>
+                Ruliology.CellularAutomata.Rule30Realization.evol y t k) →
+              j = k
+@Ruliology.CellularAutomata.Rule30Settling.hidden_change : ∀ {x y : Ruliology.CellularAutomata.Rule30Settling.Row}
+  {p : Nat} {d : Int},
+  0 < p →
+    Ruliology.CellularAutomata.Rule30InverseSpatialPeriod.Period x p →
+      Ruliology.CellularAutomata.Rule30Settling.Agrees x y (d - 1) →
+        y d ≠ x d →
+          ∃ i,
+            i ≤ d + 2 * ↑p ∧
+              Ruliology.CellularAutomata.Rule30Realization.evol y 1 i ≠
+                Ruliology.CellularAutomata.Rule30Realization.evol x 1 i
+@Ruliology.CellularAutomata.Rule30Settling.edge_window : ∀ {x y : Ruliology.CellularAutomata.Rule30Settling.Row}
+  {t p : Nat} {d : Int},
+  Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x →
+    0 < p →
+      Ruliology.CellularAutomata.Rule30InverseSpatialPeriod.Period x p →
+        (∀ (i : Int), Ruliology.CellularAutomata.Rule30Realization.evol x t i = Bool.false) →
+          ∃ e,
+            Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true ∧
+              (∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false) ∧
+                d - ↑t ≤ e ∧ e ≤ d + 2 * ↑p * ↑t
+@Ruliology.CellularAutomata.Rule30Settling.edge_by_age : ∀ {x y : Ruliology.CellularAutomata.Rule30Settling.Row}
+  {d e : Int} {t : Nat},
+  Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x →
+    Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true →
+      (∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false) →
+        d - ↑t ≤ e ∧ e ≤ d + ↑(Ruliology.CellularAutomata.Rule30Settling.reach t)
+@Ruliology.CellularAutomata.Rule30Settling.locations_iff : ∀ {x : Ruliology.CellularAutomata.Rule30Settling.Row}
+  {t : Nat},
+  (∀ (i : Int), Ruliology.CellularAutomata.Rule30Realization.evol x t i = Bool.false) →
+    ∀ (d e : Int),
+      e - d ∈
+          Ruliology.CellularAutomata.Rule30Settling.locations t (Ruliology.CellularAutomata.Rule30Settling.state t x d)
+            (x d) ↔
+        ∃ y,
+          Ruliology.CellularAutomata.Rule30Settling.Cutoff y d x ∧
+            Ruliology.CellularAutomata.Rule30Realization.evol y t e = Bool.true ∧
+              ∀ (i : Int), i < e → Ruliology.CellularAutomata.Rule30Realization.evol y t i = Bool.false
+Ruliology.CellularAutomata.Rule30Settling.first_edge_count : ∀ (e : Int) (n : Nat),
+  (Ruliology.CellularAutomata.Rule30Settling.firstRays n).Nodup ∧
+    (Ruliology.CellularAutomata.Rule30Settling.firstRays n).length = 3 * 4 ^ n ∧
+      (∀ (r : Ruliology.CellularAutomata.Rule30Settling.Ray),
+          r ∈ Ruliology.CellularAutomata.Rule30Settling.firstRays n →
+            ∃ x, Ruliology.CellularAutomata.Rule30Settling.westRay x (e + ↑(n + 1)) = r) ∧
+        ∀ (x : Ruliology.CellularAutomata.Rule30Settling.Row),
+          Ruliology.CellularAutomata.Rule30Settling.westRay x (e + ↑(n + 1)) ∈
+              Ruliology.CellularAutomata.Rule30Settling.firstRays n ↔
+            Ruliology.CellularAutomata.Rule30TraceEdge.HasLeftEdge
+                (Ruliology.CellularAutomata.Rule30Realization.evol x (n + 1)) e ∧
+              ∀ (s : Nat),
+                s < n + 1 →
+                  ∀ (i : Int),
+                    ¬Ruliology.CellularAutomata.Rule30TraceEdge.HasLeftEdge
+                        (Ruliology.CellularAutomata.Rule30Realization.evol x s) i

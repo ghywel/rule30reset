@@ -1,0 +1,19 @@
+verified: digests, cloud connection, verifier commit 5fb5915
+title: Which eastern continuations let a Rule 30 column settle?
+headlines: Rule30Submission.Rule30Settling.completions
+Rule30Submission.Rule30Settling.two_easts_iff
+Rule30Submission.Rule30Settling.initial_iff
+Rule30Submission.Rule30Settling.unique_iff
+Rule30Submission.Rule30Settling.cut_profiles
+Rule30Submission.Rule30Settling.cutoff_iff
+Rule30Submission.Rule30Settling.moving_cut_iff
+Rule30Submission.Rule30Settling.edge_dates
+Rule30Submission.Rule30Settling.edge_iff
+Rule30Submission.Rule30Settling.edit_jen
+Rule30Submission.Rule30Settling.hidden_change
+Rule30Submission.Rule30Settling.edge_window
+Rule30Submission.Rule30Settling.edge_by_age
+Rule30Submission.Rule30Settling.locations_iff
+Rule30Submission.Rule30Settling.first_edge_count
+abstract words: 200
+DRY RUN: nothing sent

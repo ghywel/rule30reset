@@ -2452,3 +2452,15 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   or the 3·4^(t−1) count of initial half-lines with a specified *first* edge. The factor four is
   ordinary left inversion. The new restriction removes the one immediate parent with an earlier edge.
   See P180 for the classification's ingredients. No chain of parameter instances.
+
+## P185 · 2026-12-22 · One edge, one trajectory
+
+- **Ours (M323, R358).** S53's [inverse count](research/phase2/tensor/s53/final/README.md)
+  counts initial western half-lines giving a specified first leftmost black cell.
+- **Known.** [Rule30TraceEdge](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30TraceEdge.lean#L28-L39)
+  supplies `HasLeftEdge`, `hasLeftEdge_evol` and [`hasLeftEdge_unique`](https://github.com/WolframInstitute/Rule30PrizeKit/blob/89a5cce/lean/Ruliology/CellularAutomata/Rule30TraceEdge.lean#L95-L102).
+  These are unconditional on both the pin and main. The nearby open observability hypothesis is separate.
+- **Found by.** M323 searched for the underlying edge predicate and propagation lemmas. Searches for
+  the first appearance or the count alone miss them. R358 verified direct substitution in both Lean forms.
+- **Credit.** Edge persistence and uniqueness are known. Packet b imports them and removes R357's duplicates.
+  The new count distinguishes first arrival anywhere from having an edge at the chosen date. See P184.

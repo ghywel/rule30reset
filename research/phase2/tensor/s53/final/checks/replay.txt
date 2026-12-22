@@ -1,0 +1,20 @@
+pin 15 headlines 611 constants, missing name rejected
+Rule30Submission at maxRecDepth 0: 611 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 611 constants, 0 rejected
+Rule30Submission: 611 own constants reach 2562 imported constants
+  Init: 2442
+  Ruliology: 120
+outside Init, Std, Lean and Ruliology: 0
+main 15 headlines 295 constants, missing name rejected
+24 of 295 local constants outside, including generated names
+Same fifteen headline names in the two namespaces.
+All headline types agree after namespace and whitespace alignment.
+main accepts first_edge_count at the R357 type without conversion lemmas.
+pin accepts first_edge_count at the R357 type without conversion lemmas.
+Packet b cabba4dd3f09ea1eca7ee119caf01ceb641f9d6a8f82b6581b2a0f217622793c
+35 checksums, 12 posting pins, 13 release digests and full archive inventory agree.
+Title, byline, abstract, headlines and kit row unchanged from R357. Full essay regenerated exactly.
+Both full checker receipts match the sealed JSON. First fourteen types unchanged from R357.
+Patched tree c4757023f7c051964100f04ddca24ba83743a50d
+Revised PR body differs only in the scope sentence 03868a8d9ef0813f64710c08968bfec40b80f304aae73f163848486df7a23a9a
+Scope agrees on 20 printed declarations and 4 hidden compiler helpers.

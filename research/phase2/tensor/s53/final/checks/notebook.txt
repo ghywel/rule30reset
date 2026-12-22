@@ -1,0 +1,6 @@
+Same structure for 178 cells.
+All non-output cells match.
+Eight inputs and eight outputs.
+All exhibits, directory check, theorem types and axioms match.
+Same 201 Lean names and kinds after sorting and normalizing the temporary module.
+Matching successful kernel checks of 611 declarations after normalizing the temporary module.

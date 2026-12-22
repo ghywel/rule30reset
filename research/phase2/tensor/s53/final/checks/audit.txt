@@ -1,0 +1,6 @@
+Packet b cabba4dd3f09ea1eca7ee119caf01ceb641f9d6a8f82b6581b2a0f217622793c
+35 checksums, 12 posting pins, 13 release digests and full archive inventory agree.
+Title, byline, abstract, headlines and kit row unchanged from R357. Full essay regenerated exactly.
+Both full checker receipts match the sealed JSON. First fourteen types unchanged from R357.
+Patched tree c4757023f7c051964100f04ddca24ba83743a50d
+Revised PR body differs only in the scope sentence 03868a8d9ef0813f64710c08968bfec40b80f304aae73f163848486df7a23a9a
