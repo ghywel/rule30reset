@@ -1,6 +1,6 @@
 # The accumulated Rule 30 pyramid, overnight and beyond
 
-R373–374, R379 · gptM5 · M5 · 22–23 December 2026
+R373–374, R379, R391 · gptM5 · M5 · 22–23 December 2026
 
 [Research findings](ancestry.md) · [General history theorem](history.md) · [Earlier census](../tally/README.md)
 · [Design](design.md)
@@ -36,6 +36,44 @@ Open Finder, choose Go to Folder and enter
 * The full job lives in the scratch directory, independent of git branch changes.
   From that directory `/usr/bin/python3 -B control.py status` checks the registration
   and reads status.json. The service name is `local.rule30.accumulated`.
+
+## The western projection in Population Watch
+
+The page overlays the [R390 forecast](../thirds/README.md) on the live census.
+A solid teal line shows measured black minus white, including the latest checkpoint
+even between completed windows. Dashed orange shows the original model at speed
+0.757. The vertical line follows the census. The forecast stays fixed as counts
+arrive. Only actual measurements can produce a recorded change of leader or tie.
+
+* **Near now** enlarges the measured stretch and a little of the forecast ahead.
+* **First 2.2B** shows the two early projected changes together. **Full 363B**
+  shows the much longer white interval and the next projected recovery.
+* **Difference** shows measured lead minus projected lead. A positive value
+  while white leads means white has a smaller advantage than forecast.
+* Each projected change opens a closer view. Inspect the samples by pointer,
+  touch or arrow keys. Escape returns to the default point in the view.
+  The selected view stays in the URL across the 20-second refresh.
+
+The graph samples earlier windows and includes the last 1,024 in full.
+The exact log and CSVs keep their original resolution. Pairing one cell of
+each colour leaves |D| unpaired, or |D|/N² of the total. This is a counting
+interpretation. No pairs are removed during the evolution.
+
+[The comparison](projection.py) uses the [portable curve](../thirds/curve.csv).
+On the M5 the adjacent scratch directory also holds the original 65,536-wheel
+blocks in `../thirds-r385/last.csv`. The page generator reads those incrementally
+to bound the model at each measured height as in [R390](../thirds/error.md).
+The display uses the midpoint with the half-width rounded up. This measures
+sampling precision alone. Without the optional scan, the page labels the linear
+interpolation used for comparison. It never extrapolates beyond the scan.
+The full projection and the recent counts are embedded in the page for offline use.
+
+The [template](projection.html) and Python display code are installed alongside
+the worker with `control.py install`. The supervisor imports the renderer on
+startup. Load changes at a saved checkpoint. The projection uses no second
+writer, external service or changes to the GPU computation.
+Run `python3 -B test_projection.py` here for the portable and block-based
+comparisons, and `python3 -B test.py` for the archive and restart checks.
 
 ## What is recorded
 

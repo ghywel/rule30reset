@@ -28,9 +28,12 @@ def install():
                     '-o',str(ROOT/'scan-metal.new')],check=True)
     (ROOT/'scan.new').replace(ROOT/'scan')
     (ROOT/'scan-metal.new').replace(ROOT/'scan-metal')
-    for name in ['watch.py','control.py','dashboard.py']:
+    for name in ['watch.py','control.py','dashboard.py','projection.py','projection.html']:
         if (ROOT/name).resolve()!=(HERE/name).resolve():
             shutil.copyfile(HERE/name,ROOT/name)
+    curve = HERE.parent / 'thirds' / 'curve.csv'
+    if HERE != ROOT:
+        shutil.copyfile(curve,ROOT/'curve.csv')
     for name,cmd in [('Start or resume','start'),('Pause','pause'),('Stop','stop')]:
         f=ROOT/(name+'.command')
         f.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\nexec /usr/bin/python3 -B control.py '+cmd+'\n')

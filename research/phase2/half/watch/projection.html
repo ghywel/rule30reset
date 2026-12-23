@@ -1,0 +1,279 @@
+<section id="projection" aria-labelledby="projection-title">
+<style>
+#projection{--sea:#07695f;--model:#ac531a;--gap:#694c9a;--label:#506467;--border:#dce4e0;margin-top:14px}
+#projection .views{display:flex;gap:3px;border-radius:9px;padding:3px;background:#eef2ef;flex-wrap:wrap}
+#projection button{cursor:pointer;color:inherit;font:inherit}
+#projection .views button{border:none;background:none;border-radius:6px;padding:7px 12px;font-size:14px;font-weight:550}
+#projection .views button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 1px 4px #083c3324}
+#projection button:focus-visible,#projection svg:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+#projection .key{margin-top:12px;justify-content:flex-start;gap:7px 18px;color:var(--label);font-size:13px}
+#projection .key span:before{content:"";display:inline-block;margin-right:6px;width:24px;border-top:3px solid var(--sea);vertical-align:middle}
+#projection .key .future:before{border-top:2px dashed var(--model)}
+#projection .key .delta:before{border-color:var(--gap)}
+#projection .key small{font-size:13px;margin-left:auto}
+#projection svg{display:block;width:100%;height:286px;touch-action:pan-y;cursor:crosshair;font-size:12px;fill:var(--label);overflow:visible}
+#projection .reading{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:12px;background:#f4f7f5;border-radius:9px;padding:12px 16px}
+#projection .reading small{font-size:13px}
+#projection .reading b{display:block;font-size:17px;font-weight:620;line-height:1.4;white-space:nowrap}
+#projection .reading div:nth-child(2) b{color:var(--sea)}
+#projection .reading div:nth-child(3) b{color:var(--model)}
+#projection .reading div:last-child b{color:var(--gap)}
+#projection .guide{font-size:13px;margin:9px 0 0}
+#projection .turns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:9px 0 0}
+#projection .turns button{text-align:left;background:white;border:1px solid var(--border);border-radius:9px;padding:10px 13px;display:flex;flex-direction:column;gap:1px}
+#projection .turns button:hover,#projection .turns button[aria-pressed=true]{border-color:#c48356;background:#fdf8f2}
+#projection .turns button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--model)}
+#projection .turns b{font-weight:620}
+#projection .turns small{font-size:13px}
+#projection .turns b:after{content:" ↗";color:var(--model)}
+#projection details{margin-top:13px;color:var(--label);font-size:14px}
+#projection summary{cursor:pointer;width:fit-content}
+#projection .eyebrow{font-size:13px;font-weight:600;margin-top:15px;letter-spacing:.015em}
+#projection [hidden]{display:none}
+@media(max-width:800px){
+#projection .reading{grid-template-columns:1fr 1fr;gap:10px}
+#projection .views{width:100%}
+#projection .views button{flex:auto}
+#projection .turns{gap:6px}
+#projection .turns button{padding:9px}
+#projection .key small{margin-left:0}
+}
+@media(max-width:580px){
+#projection .views{display:grid;grid-template-columns:1fr 1fr}
+#projection .views button{padding:9px 5px}
+#projection .reading{padding:10px;gap:8px}
+#projection .reading b{font-size:15px}
+#projection .turns{grid-template-columns:1fr}
+#projection .turns button{padding:9px 11px;flex-direction:row;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+#projection svg{height:250px;font-size:11px}
+#projection .key{gap:6px 11px}
+}
+@media(max-width:380px){#projection .reading b{font-size:13px}}
+</style>
+<div class="line">
+  <h2 id="projection-title">Census and western projection</h2>
+  <div class="views" role="group" aria-label="Chart view">
+    <button type="button" data-view="now">Near now</button>
+    <button type="button" data-view="first">First 2.2B</button>
+    <button type="button" data-view="full">Full 363B</button>
+    <button type="button" data-view="gap">Difference</button>
+  </div>
+</div>
+<div class="line key">
+  <span>Counted</span><span class="future">Projected</span><span class="delta" hidden>Counted minus projected</span>
+  <small id="axis-note">Black leads above zero · White leads below zero</small>
+</div>
+<svg id="outlook" tabindex="0" role="slider" aria-label="Inspect the cumulative cell lead by height" aria-describedby="inspect-help"></svg>
+<div class="reading">
+  <div><small id="height-label">Latest row count</small><b id="out-height"></b></div>
+  <div><small>Counted lead</small><b id="out-real"></b></div>
+  <div><small>Projected lead</small><b id="out-model"></b></div>
+  <div><small>Difference</small><b id="out-gap"></b></div>
+</div>
+<p class="guide" id="read-note"></p>
+<div class="eyebrow">Projected changes of leader</div>
+<div class="turns" role="group" aria-label="Focus on a projected change of leader"></div>
+<details><summary>How to read the projection</summary>
+<p id="inspect-help">Move over the line, tap or use the arrow keys to inspect samples. Press Escape to return to the latest count. Select a predicted change to look closer. In the full view, the two early crossings are too close to mark separately. Your view stays selected across refreshes.</p>
+<p>Each value is the accumulated number of black cells minus white cells. A positive difference means more black cells relative to the forecast, even when white still leads. The Difference view magnifies that gap up to the latest checkpoint.</p>
+<p>The R390 western model adds the average lead of each settled strip as it grows at 0.757 sites per tick. It assumes that the rest balances. The forecast is fixed as the census advances. A crossing can skip zero. Only actual counts enter the event tables.</p>
+<p id="sampling-note"></p>
+<p>The horizontal axis counts rows from the founder. The vertical axis counts cells. M, B, T and Q denote millions, billions, trillions and quadrillions. The curves join samples. Estimates are rounded, and the row numbers identify model samples rather than precise dates. The projected changes near 1.55B and 1.99B are sensitive to the assumptions. With wider assumptions on growth and the rest of the pyramid, even the first black interval is uncertain. The later return to black could move across roughly 213–253 billion rows under that test. These are conditional estimates.</p>
+</details>
+<noscript><p>Enable JavaScript for the interactive comparison. The fixed model projects changes near 1.547B, 1.994B and 230.28B rows. The measured history is below.</p></noscript>
+<script>
+(()=>{
+"use strict";
+const data=/*DATA*/;
+const root=document.getElementById("projection"), find=s=>root.querySelector(s);
+const chart=find("#outlook"), actual=data.measured, now=data.now, model=data.curve;
+const end=model[model.length-1][0], turns=data.turns, peaks=data.peaks;
+const sea="#07695f", orange="#ac531a", purple="#694c9a", grid="#dee6e1";
+const fmt=n=>n.toLocaleString("en-US");
+function number(n,digits=4){
+  const v=Math.abs(n);
+  if(v<10000)return fmt(Math.round(v));
+  for(const [scale,unit] of [[1e15,"Q"],[1e12,"T"],[1e9,"B"],[1e6,"M"],[1e3,"k"]]){
+    if(v>=scale)return String(+(v/scale).toPrecision(digits))+unit;
+  }
+  return fmt(Math.round(v));
+}
+const signed=(n,p=4)=>(n<0?"−":n>0?"+":"")+number(n,p);
+const label=(n,p=5)=>n==null?"—":n===0?"Equal":(n>0?"Black ":"White ")+number(n,p);
+function nearest(rows,n){
+  let a=0,b=rows.length-1;
+  while(a<b){const m=(a+b)>>1;if(rows[m][0]<n)a=m+1;else b=m;}
+  if(a&&n-rows[a-1][0]<rows[a][0]-n)return a-1;
+  return a;
+}
+const title=["Black","White","Black"];
+const turnBox=find(".turns");
+turns.forEach((n,i)=>{
+  const b=document.createElement("button");
+  b.type="button"; b.dataset.view="turn"+i;
+  b.innerHTML="<b>"+title[i]+" near "+number(n,i===2?5:4)+"</b><small>"+
+    (n>now?"In about "+number(n-now,3)+" rows":"Past model date")+"</small>";
+  turnBox.appendChild(b);
+});
+const controls=[...root.querySelectorAll("[data-view]")];
+const fallback=now>2.2e9?"now":"first";
+const valid=v=>controls.some(b=>b.dataset.view===v)?v:fallback;
+let mode=valid(location.hash.slice(1)), active=null, index=0, samples=[], transform;
+find("#sampling-note").textContent=data.precise?
+  "At a measured height the projected figure uses the midpoint of bounds from 65,536-wheel blocks. The ± value describes sampling precision only. The uncertainty in the model itself can be much larger.":
+  "The detailed western blocks are unavailable. Projected values at census heights are linearly interpolated from the sampled curve. Differences include interpolation error.";
+function steps(from,to,count){
+  const step=(to-from)/count, base=10**Math.floor(Math.log10(step));
+  const nice=([1,2,2.5,5,10].find(v=>v*base>=step)||10)*base;
+  const out=[];
+  for(let i=Math.ceil(from/nice);i<=Math.floor(to/nice);++i)out.push(i*nice);
+  return out;
+}
+function draw(){
+  const gap=mode==="gap", close=mode==="now", full=mode==="full", focus=mode.startsWith("turn");
+  const width=Math.max(220,chart.clientWidth), h=chart.clientHeight, mobile=width<570;
+  const left=mobile?58:74,right=width-(mobile?12:18),top=26,bottom=h-31;
+  let lo=0,hi=2.2e9;
+  if(full)hi=end;
+  if(close){const span=Math.max(1e8,now*.10);lo=Math.max(0,now-span*.75);hi=now+span*.25;}
+  if(focus){const i=+mode.slice(-1),span=i===2?4e10:2e8;lo=turns[i]-span;hi=turns[i]+span;}
+  if(gap)hi=Math.max(1,Math.min(now,end));
+  const inRange=r=>r[0]>=lo&&r[0]<=hi;
+  const counted=actual.filter(inRange);
+  // Model points at the live heights prevent a displaced endpoint at the join.
+  const past=counted.filter(p=>p[2]!=null).map(p=>[p[0],p[2]]);
+  const future=model.filter(p=>p[0]>now&&inRange(p));
+  const forecast=[...past,...future];
+  samples=[...counted,...future.map(p=>[p[0],null,p[1],0])];
+  if(gap)samples=counted.filter(r=>r[2]!=null);
+  const error=gap?samples.map(r=>[r[0],r[1]-r[2]]):[];
+  const ys=gap?error.map(r=>r[1]):[...counted,...forecast].map(r=>r[1]);
+  if(!close)ys.push(0);
+  let low=ys.length?Math.min(...ys):0,high=ys.length?Math.max(...ys):1;
+  const pad=Math.max(1,(high-low)*.09);
+  low-=pad;high+=pad;
+  const x=n=>left+(n-lo)/(hi-lo)*(right-left),y=v=>bottom-(v-low)/(high-low)*(bottom-top);
+  const f=v=>v.toFixed(2),line=(x1,y1,x2,y2,c,rest="")=>
+    '<line x1="'+f(x1)+'" x2="'+f(x2)+'" y1="'+f(y1)+'" y2="'+f(y2)+'" stroke="'+c+'" '+rest+'/>';
+  const text=(u,v,t,anchor="middle",c="#506467")=>
+    '<text x="'+f(u)+'" y="'+f(v)+'" text-anchor="'+anchor+'" fill="'+c+'">'+t+'</text>';
+  const path=rows=>rows.map(([n,v],i)=>(i?"L":"M")+f(x(n))+","+f(y(v))).join("");
+  const dot=(u,v,c,r=4)=>'<circle cx="'+f(u)+'" cy="'+f(v)+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.8"/>';
+  let html=text(left-8,14,"Cells","end");
+  for(const v of steps(low,high,6)){
+    html+=line(left,y(v),right,y(v),v?grid:"#839691",v?'':'stroke-width="1.35"');
+    html+=text(left-8,y(v)+4,signed(v,4),"end");
+  }
+  const ticks=steps(lo,hi,Math.max(3,Math.floor((right-left)/80)));
+  html+=text(left-8,h-8,"Rows","end");
+  for(const n of ticks){
+    const anchor=right-x(n)<23?"end":x(n)-left<12?"start":"middle";
+    html+=text(x(n),h-8,number(n,6),anchor);
+  }
+  const drawLine=(series,colour,weight,style="")=>series.length>1?
+    '<path fill="none" stroke="'+colour+'" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round" '+style+' d="'+path(series)+'"/>':"";
+  if(gap)html+=drawLine(error,purple,1.9);
+  else{
+    if(counted.length>1&&low<=0&&high>=0){
+      const base=y(0);
+      html+='<path fill="#167966" opacity=".07" d="'+path(counted)+'L'+f(x(counted[counted.length-1][0]))+','+f(base)+'H'+f(x(counted[0][0]))+'Z"/>';
+    }
+    html+=drawLine(counted,sea,3.3)+drawLine(forecast,orange,2,'stroke-dasharray="6 5"');
+    for(const n of turns){
+      if(full&&n<1e10)continue;
+      if(n>=lo&&n<=hi&&low<=0&&high>=0)html+=dot(x(n),y(0),orange,4.5);
+    }
+    if(!mobile&&!close&&!focus){
+      for(const n of peaks){
+        if(n<lo||n>hi||(full&&n<1e10))continue;
+        const v=model[nearest(model,n)][1],u=x(n);
+        html+=text(u,y(v)+(v>0?-10:17),label(v,4),u>right-80?"end":"middle",orange);
+      }
+    }
+  }
+  if(now>=lo&&now<=hi&&samples.length&&now){
+    const p=actual[actual.length-1],color=gap?purple:sea;
+    const here=x(now),a=here-left<60?"start":right-here<60?"end":"middle";
+    html+=line(here,top-5,here,bottom,color,'stroke-dasharray="3 4" opacity=".65"');
+    html+=text(here,13,"Now · "+number(now,4),a,color);
+    if(!gap&&p[2]!=null&&Math.abs(y(p[2])-y(p[1]))>7)html+=dot(here,y(p[2]),orange);
+    html+=dot(here,y(gap?p[1]-p[2]:p[1]),color,5.4);
+  }
+  if(!samples.length)html+=text((left+right)/2,h/2,"Waiting for samples");
+  chart.innerHTML=html+'<g id="cursor"></g>';
+  chart.setAttribute("aria-valuemin",0);
+  chart.setAttribute("aria-valuemax",Math.max(0,samples.length-1));
+  transform={x,y,line,dot,top,bottom,lo,hi,left,right,gap};
+  controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===mode)));
+  root.querySelectorAll(".key span").forEach(s=>s.hidden=gap!==s.classList.contains("delta"));
+  find("#axis-note").textContent=gap?"Above zero, the count favours black more than projected":"Above zero, black leads · Below zero, white leads";
+  show(active);
+}
+function show(n){
+  const g=find("#cursor"),t=transform;
+  g.innerHTML="";
+  if(!samples.length){
+    for(const k of ["height","real","model","gap"])find("#out-"+k).textContent="—";
+    find("#read-note").textContent="The comparison starts with the first checkpoint.";
+    return;
+  }
+  index=nearest(samples,n??(mode.startsWith("turn")?turns[+mode.slice(-1)]:now));
+  const [r,d,m,e]=samples[index],diff=d==null||m==null?null:d-m;
+  const live=r===now&&d!=null;
+  find("#height-label").textContent=live?"Latest row count":"Rows";
+  find("#out-height").textContent=fmt(r);
+  find("#out-real").textContent=label(d,6);
+  find("#out-model").textContent=label(m,6);
+  find("#out-gap").textContent=diff==null?"—":signed(diff,4);
+  let note;
+  if(d==null)note=(turns.includes(r)?"Projected change of leader. ":"Projected only. ")+
+    "The count has reached "+fmt(now)+" rows.";
+  else if(m==null)note="The count has passed the end of the western projection.";
+  else{
+    if(e!=null&&Math.abs(diff)<=e)note="The count is within the plot’s sampling range.";
+    else if(Math.sign(d)===Math.sign(m)&&d!==0&&diff!==0){
+      const pct=100*Math.abs(diff/m);
+      const direction=Math.abs(d)>Math.abs(m)?"more":"fewer";
+      note=(d<0?"White":"Black")+" leads by about "+number(diff,3)+" "+direction+" cells than projected";
+      if(pct<100)note+=" ("+Number(pct.toPrecision(3))+"% of the projected lead)";
+      note+=".";
+    }else note="Counted "+fmt(d)+" · Projected ≈ "+fmt(m);
+    if(e)note+=" Sampling precision ±"+number(e,3)+" cells.";
+    if(e===null)note+=" Interpolated estimate.";
+  }
+  find("#read-note").textContent=note;
+  chart.setAttribute("aria-valuenow",index);
+  chart.setAttribute("aria-valuetext",fmt(r)+" rows. "+note);
+  if(!live){
+    const u=t.x(r),v=t.gap?diff:(d??m),c=t.gap?purple:d==null?orange:sea;
+    g.innerHTML=t.line(u,t.top,u,t.bottom,"#819490",'stroke-dasharray="3 3"')+t.dot(u,t.y(v),c,5);
+    if(!t.gap&&m!=null&&Math.abs(t.y(v)-t.y(m))>7)g.innerHTML+=t.dot(u,t.y(m),orange);
+  }
+}
+function inspect(event){
+  const t=transform,dx=event.clientX-chart.getBoundingClientRect().left;
+  active=t.lo+(dx-t.left)*(t.hi-t.lo)/(t.right-t.left);
+  show(active);
+}
+chart.addEventListener("pointermove",inspect);
+chart.addEventListener("pointerdown",inspect);
+chart.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"){active=null;show(null);}});
+chart.addEventListener("keydown",e=>{
+  if(!samples.length)return;
+  const step=e.shiftKey?10:1;
+  const moves={ArrowLeft:index-step,ArrowRight:index+step,ArrowUp:index+step,ArrowDown:index-step,Home:0,End:samples.length-1,Escape:null};
+  if(!(e.key in moves))return;
+  e.preventDefault();
+  active=moves[e.key]==null?null:samples[Math.max(0,Math.min(samples.length-1,moves[e.key]))][0];
+  show(active);
+});
+controls.forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.view;active=null;
+  try{history.replaceState(null,"","#"+mode);}catch(_){location.hash=mode;}
+  draw();
+}));
+draw();
+new ResizeObserver(draw).observe(chart);
+})();
+</script>
+</section>

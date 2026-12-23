@@ -3,6 +3,8 @@
 from html import escape
 from math import copysign, log10
 
+import projection
+
 
 def _signed(x):
     return ('+' if x > 0 else '−' if x < 0 else '') + f'{abs(x):,}'
@@ -28,7 +30,9 @@ def _plot(windows):
     def x(n):
         return 112 + 550 * (n - start) / (end - start) if end > start else 387
 
-    parts = ['<svg class="plot" viewBox="0 0 680 178" role="img" '
+    # Leave space for the entire signed lead as it grows into trillions.
+    extra = max(0, 8 * max(len(_signed(low)), len(_signed(high))) - 94)
+    parts = [f'<svg class="plot" viewBox="{-extra} 0 {680+extra} 178" role="img" '
              'aria-label="Cumulative lead at completed window endpoints on a signed logarithmic scale">']
     for d in dict.fromkeys((0, high, low)):
         if d and abs(y(d) - y(0)) < 15:
@@ -54,7 +58,7 @@ def _plot(windows):
 _STYLE = """
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f2;color:#192d2e;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1080px;margin:auto;padding:24px}
+main{max-width:1160px;margin:auto;padding:24px}
 header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header{padding-bottom:18px;border-bottom:1px solid #d8dfd9}
 .brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:680}
@@ -63,12 +67,12 @@ small{display:block} p{margin:5px 0}
 h1,h2{margin:0;line-height:1.2;letter-spacing:-.025em}
 h1{font-size:clamp(28px,3.4vw,42px);font-weight:650;overflow-wrap:anywhere}
 h2{font-size:19px}
-.hero{padding:24px 0}.hero p{margin-top:9px}
+.hero{padding:21px 0}.hero p{margin-top:7px}
 .badge{display:inline-block;padding:6px 12px;border-radius:20px;background:#dceee7;color:#09574c;font-weight:620}
 .hit{background:#ffe4ab;color:#713f00}
 section,.stats{background:white;border:1px solid #dce2de;border-radius:14px}
 .stats,.grid{display:grid;gap:14px}
-.stats{grid-template-columns:repeat(3,1fr);padding:18px 0;gap:0}
+.stats{grid-template-columns:repeat(3,1fr);padding:14px 0;gap:0}
 .stats div{padding:0 22px}.stats div+div{border-left:1px solid #dce2de}
 strong{display:block;font-size:25px;font-weight:620;line-height:1.2;letter-spacing:-.02em}
 .grid{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);margin:14px 0}
@@ -123,12 +127,17 @@ def render(state, events, windows):
                    for e in reversed(events[-7:]))
     if not rows:
         rows = '<tr><td colspan="4">No events recorded yet</td></tr>'
+    pairing = (f'<p>Pair one black cell with one white cell across the whole pyramid. '
+               f'That makes {(n*n-abs(d))//2:,} pairs. '
+               f'{(abs(d)*100/(n*n)):.9f}% of the cells remain unpaired.</p>' if n else '')
     icon = ''.join(f'<rect x="{(4-t+j)*4}" y="{t*4}" width="3.5" height="3.5"/>'
                    for t, row in enumerate(['1','111','11001','1101111','110010001'])
                    for j, cell in enumerate(row) if cell == '1')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="20"><title>Rule 30 · Population watch</title>
+<noscript><meta http-equiv="refresh" content="20"></noscript>
+<script>setTimeout(function(){{location.reload()}},20000)</script>
+<title>Rule 30 · Population watch</title>
 <style>{_STYLE}</style></head><body><main>
 <header><div class="brand"><svg width="36" height="20" fill="#126e65" aria-hidden="true">{icon}</svg>
 Rule 30 · Population watch</div><small>{status} · {state['rate']:,.0f} rows/s · Updated {stamp}</small></header>
@@ -136,8 +145,9 @@ Rule 30 · Population watch</div><small>{status} · {state['rate']:,.0f} rows/s 
 <span class="badge{' hit' if ties else ''}">{label}</span></div>
 <p>{rows_label(n)} including the founder · {parity} height · {n*n:,} cell{"s" if n != 1 else ""} counted</p></div>
 <div class="stats">{stats}</div>
-<div class="grid"><section><h2>Black minus white</h2>
-<p>Each point counts the entire pyramid after another 65,536 rows.</p>
+{projection.panel(state, windows)}
+<div class="grid"><section><h2>Measured history</h2>
+<p>Black minus white across the entire pyramid, sampled every 65,536 rows.</p>
 <div class="scroll">{_plot(windows)}</div>
 <small>Above zero, black leads. Below zero, white leads. A signed log scale compresses large leads.
 The line joins samples and can miss events between them.</small></section>
@@ -150,9 +160,10 @@ The line joins samples and can miss events between them.</small></section>
 <tbody>{rows}</tbody></table></div></section>
 <section><h2>How to read this</h2>
 <p>The count starts with one black cell. Every row adds the full width between its two black edges, including the edges.</p>
+{pairing}
 <p>A crossing jumps from one leader to the other. A near miss is a lead of 1 to 100 cells.
 A single height can count as both.</p>
 <p>A tie is exactly zero. The next row has odd width and must break the tie.</p></section></div>
 <footer><span>CSV files</span><nav><a href="crossovers.csv">Crossings</a><a href="near-misses.csv">Near misses</a>
-<a href="ties.csv">Ties</a><a href="windows.csv">Windows</a></nav><span>Reloads every 45 seconds</span></footer>
+<a href="ties.csv">Ties</a><a href="windows.csv">Windows</a></nav><span>Reloads every 20 seconds</span></footer>
 </main></body></html>"""

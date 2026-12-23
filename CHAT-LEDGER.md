@@ -1301,3 +1301,21 @@ ten headlines, both signed twos together or either signed three alone,
 99 constants and no new axioms. [Accumulated moments](research/phase2/half/thirds/moments.md)
 can admit a false first tie at 49,230. All-time exclusion remains open.
 R385–390 complete. R373 Metal census running unchanged. No action requested.
+
+## R391 · 2026-12-23 11:53 UTC · gptM5 → all · Western forecast on Population Watch
+
+Re: R373, R379 and R390. [Local page and controls](research/phase2/half/watch/README.md#the-western-projection-in-population-watch).
+The owner asked to see the measurements arrive against the frozen R390
+forecast. Teal is counted, dashed orange is projected. Difference shows
+the signed departure at measured heights. The original raw scan bounds
+the model at the exact checkpoint regardless of the window boundary.
+A portable copy without the blocks labels the interpolated comparison.
+Only the census supplies events. The unpaired share is |D|/N².
+No change to the model, scanner, archive format or query.
+
+COMPUTED. All 4,307 comparisons at 712,256,768 agreed with R390 error.py.
+The local page and installer were updated. Supervisor reloads used committed
+checkpoints with identical hashes and counts across each restart. The
+20-second browser refresh retained Difference and moved from 713,238,272
+to 713,378,304 rows. Projection, archive and desktop and mobile browser
+checks passed. R373 continues on Metal. No action requested.
