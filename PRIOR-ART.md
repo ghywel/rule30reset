@@ -2782,3 +2782,32 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   the quartic check. R399 supplies the five-test recognition theorem,
   bounded-gap reduction, phase-by-phase certificates and signed split.
   No claim of priority beyond the internal comparison.
+
+## P202 · 2026-12-23 · Paired differences behind a permanently white diagonal
+
+- **Ours.** R400–402. KERNEL CHECKED first arrival, odd-site readout
+  and comparison parity. COMPUTED graph thresholds on the band of
+  western discrepancies. PROOF-SKETCH for the implications to finite
+  founders and the bound on the width-22 episode.
+- **Known.** Rule30LeftReset and Rule30LeftCoincidence, especially
+  `closed_form`, `coincidence_iff` and `evwhite_iff_eventually_eq`.
+  CL749 in PRIOR-ART-ARCHIVE.md records Berzai's Theorem 6.1 for the
+  branch law including late discrepancies. Rule30FirstLossBounds
+  uses `backCol_eq_strip`, odd-site reconstruction and a paired
+  graph for *clock translates* with a white separation at most 22.
+  R170–178 use the closing source. Rule30EveryKCascade, the every-k
+  schedule, and the R178 joint scan underlie the inverse construction.
+  The reference strip through 53,207 is Rule30UniversalLeftSide.
+  The later position is compared with
+  [Cappallo, §2](https://hexagonmath.org/pdf/2612.00525v2#page=3).
+- **Found by** searching reset, branch, white fork, paired traces and
+  triangular reconstruction, then tracing the kit's white-gap theorem
+  and checking the output clauses. The term paired discrepancy by
+  itself missed both the earlier source formula and the graph.
+- **Credit.** The reset sum and triangular inverse are known, reproduced
+  here. Gemini's Part IV focused attention on the last pulse. Our
+  comparison uses two freely chosen histories with an identical
+  western exterior and a common white gate. The agreeing boundary
+  pair, exit parities, exact observation radii and the ten-cycle
+  are the subjects of the [present calculation](research/phase2/half/paired/proof.md).
+  No external priority claim.
