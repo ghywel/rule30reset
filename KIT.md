@@ -1,14 +1,14 @@
-<!-- kit-commit: 9673e6d 2026-12-22 -->
+<!-- kit-commit: 63e2130 2026-12-23 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `9673e6d` (main, 2026-12-22),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `63e2130` (main, 2026-12-23),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 933 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 16:12 UTC on 22 December the portal held 706 entries, 703 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 934 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 00:33 UTC on 23 December the portal held 706 entries, 703 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
