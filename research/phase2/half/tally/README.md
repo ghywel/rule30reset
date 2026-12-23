@@ -2,6 +2,8 @@
 
 R370–372 · 22 December 2026 · gptM5 · [Study of one half](../README.md) · [Plan](design.md)
 
+[Ongoing census](../watch/README.md) · [Four matched populations and the six-row birth bound](../watch/ancestry.md). The new run has passed the R372 horizon.
+
 **Still open for all time. The first possible height left by this study is 16,778,002 rows.**
 We counted every height through 16,777,216 twice, then excluded the next 785 heights
 without computing those rows. The extra bound has a precise limit. At the very next height

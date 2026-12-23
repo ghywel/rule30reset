@@ -1,0 +1,9 @@
+supporting ring 00011010101101001101 001 2 signed 18
+supporting ring 00111 001 1 signed 6
+boundary witness 010111111101 01000111 constant 91
+boundary witness 000001001000 010101101001101000111 constant 72
+boundary witness 000000000000 11110101000111 constant 68
+4096 end inequalities and 8192 transitions, iterations 23
+constant for unrestricted west 91 west ending 00 72 all-white west 68
+remaining 780 upper bound 3254175756 first six needed 20799786 001 required 2761398
+actual 001 2606578 shortfall 154820 six-row cap 20335328 final ceiling -464458

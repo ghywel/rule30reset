@@ -1,0 +1,121 @@
+# The accumulated Rule 30 pyramid, overnight and beyond
+
+R373–374 · gptM5 · M5 · 22–23 December 2026
+
+[Research findings](ancestry.md) · [General history theorem](history.md) · [Earlier census](../tally/README.md)
+· [Design](design.md)
+
+**Running locally with no preset end height.** The job is independent of the chat.
+It advances the actual single seed and never substitutes experimental rows. At positive height
+N we count ticks 0 through N−1. The width of tick t is 2t+1. With B(t) black cells in that
+footprint the cumulative lead is D(N) = 2∑ B(t) − N². Negative means white leads.
+Only even heights can tie. Nothing here proves the absence of a tie for all time.
+
+## Watch or control it on the M5
+
+Open Finder, choose Go to Folder and enter
+
+```text
+~/np-scratch-int/rule30tools/population/accumulated
+```
+
+* **index.html** is the local view. It refreshes every 45 seconds. Data change only on a
+  successful checkpoint, typically every minute or two at launch. Check the update time.
+* **Pause.command** requests a pause and releases the sleep assertion. An unfinished
+  batch is discarded. **Start or resume.command** continues from the last committed row.
+  **Stop.command** unloads the job while keeping its files. Start also works after a stop,
+  logout or reboot. These controls can be opened directly in Finder.
+* The user-session LaunchAgent runs at low priority with four CPU workers. Keep the laptop
+  plugged in and the lid open. The screen may turn off. The worker uses an AC-only
+  `caffeinate -s` assertion, pauses on battery, macOS memory pressure or under 5 GiB free,
+  and retries after those conditions clear. No system power preferences were changed.
+  The agent is loaded from the scratch folder. It is not installed as a permanent login item.
+  A crash or logout can leave a stale last status. Check the timestamp and errors.log.
+* The full job lives in the scratch directory, independent of git branch changes.
+  From that directory `/usr/bin/python3 -B control.py status` checks the registration
+  and reads status.json. The service name is `local.rule30.accumulated`.
+
+## What is recorded
+
+| File | Meaning |
+|---|---|
+| crossovers.csv | Every direct positive-to-negative or negative-to-positive step. Landing on zero has a separate record. |
+| ties.csv | Every exact tie at positive height. The search continues. |
+| near-misses.csv | Every nonzero lead of at most 100 cells in absolute value. Odd and even heights are labelled. |
+| windows.csv | Each completed 65,536-row interval's final cumulative lead and closest even and odd heights. These minima include zero. |
+| census.sqlite3 | Compressed populations for every tick, events, window minima and committed checkpoint metadata. |
+| row-*.bin | Two most recent complete packed restart rows, bit zero at the west. |
+| status.json | Last published height, lead, counts, closest nonzero approaches, checkpoint hash and worker status. |
+
+The first three CSV files give the ending height, zero-based tick, lead before and after,
+and exact black and white counts. A crossover can also be a near miss. Tied minima
+use the earliest height within a window and the latest height on the dashboard.
+The 100-cell cutoff is a viewing convention. Read any other radius, including zero,
+from the saved archive. For example, to list every lead of at most four in magnitude
+through height one million, run this in the scratch directory.
+
+```sh
+/usr/bin/python3 -B watch.py query 1 1000000 4
+```
+
+The arguments are first height, last height (both inclusive), and absolute lead limit.
+The query includes exact ties. It uses a read-only transaction. The tables include
+the historical prefix, so a new night of data can also be examined using just its
+own range. The raw files grow with height. Only compact code and findings go into git.
+
+## Computation and checks
+
+[scan.cpp](scan.cpp) computes a finite batch from a complete packed row. The supervisor
+chooses batches in units of 256 ticks. There is no chosen last batch. Its checkpoint at
+N stores row t=N, the next row to be counted, plus D(N) and the partial window. The
+native code uses unsigned 64-bit widths and per-row populations. Python integers hold
+cumulative totals and areas. SQLite stores the signed totals as decimal text.
+The prefix of period 32 is detected afresh after each restart. One complete block
+recreates the phase counts. Tiles are skipped only when entirely known to repeat at
+block entry. See [the original tiling](../tally/checks.md).
+
+[watch.py](watch.py) writes a new row to disk before publishing its checksum, compressed
+counts and event records in one SQLite transaction. No CSV is the source of truth.
+Restarting verifies the current row and regenerates the views. A checksum failure
+halts the worker for inspection. The previous generation is retained. The file lock
+rejects an overlapping writer. [test.py](test.py) checks direct integer evolution,
+scalar execution without tile reuse, five restarted slices, an interruption, a corrupt
+checkpoint, a range crossing a window boundary and a synthetic tie.
+
+The first live run restored the **entire** state from the founder. All 16,777,216
+populations matched R371 before import. The last counted row gave the stored start
+row by a separate Python integer update. The first new million rows were committed,
+then a live pause and resume confirmed that the checkpoint and counts survived and
+the sleep assertion was released. The next checkpoint was at 18,874,368 rows with
+lead −4,106,487,226. The compressed archive totals were checked independently.
+The job continues. These are snapshots, not the end of the experiment.
+
+| File at setup | SHA-256 |
+|---|---|
+| scan.cpp | `fcdca220acef7557f2267613f6cbbd526064ac9d38db1491005964c4a1dd8ecc` |
+| initial.row | `e2c1847a7034dbd7d53a22ee448cd5f7f0f76b409ebe2f9b47c29a184d309801` |
+| prior.row | `3ff110754787e9c4936a0aa5c9ba8ebaee3fb4a73515f57ea9ff15c379cbdcb9` |
+| initial.counts | `b0dbe93e8f7dcf2a4666429f67f3357e2d56a514adc4352dbb3946e95bc8b37d` |
+
+## Replay
+
+For checks in this source directory, Python 3.10+ and a C++17 compiler suffice.
+The solver used to discover the examples is unnecessary. The two last checks
+require prior.row, available in the M5 scratch folder. To regenerate it elsewhere
+run the last two shell commands in a fresh directory with the source available.
+
+```sh
+python3 -B test.py
+python3 -B four.py
+python3 -B motif.py /path/to/prior.row
+python3 -B six.py /path/to/prior.row
+
+c++ -O3 -pthread -std=c++17 scan.cpp -o scan
+./scan 0 16777216 4 - initial.row initial.counts prior.row
+```
+
+On an M5 with no installed job, [control.py](control.py) takes `install` to copy the
+standalone worker and compile the scanner. Then `start` can run from the seed. To
+reproduce the verified import instead, put initial.row and initial.counts in the
+scratch directory first, run `/usr/bin/python3 -B watch.py import /path/to/R371/bands.bin`
+there once, then use Start. Never import over a running job.

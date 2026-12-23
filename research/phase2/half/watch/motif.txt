@@ -1,0 +1,8 @@
+All 32 local words and 2,044 short cases verified.
+Minimum C needed for a tie 1460140
+Unpadded 000 count 2607083
+Window counts {'10000': 651129, '01101': 651900, '01110': 652243, '01111': 651574, '00000': 651998, '11101': 651749, '11110': 651574, '11111': 652491, '0111': 1303817, '1111': 1304065}
+C -966 four-count upper bound 1302781
+Upper bound on D(N+786) from C -2922212
+Upper bound from four counts -314718
+Excluded by C
