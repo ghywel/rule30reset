@@ -1,0 +1,8 @@
+Original signed minors 738127396 142191329
+columns 22 j 4 to 25 det 738127396 gcd 738127396
+columns 22 j 5 to 26 det -197272510 gcd 2
+columns 22 j 8 to 29 det 142191329 gcd 1
+columns 24 j 4 to 27 det 172227701037 gcd 172227701037
+columns 24 j 5 to 28 det 237343476146 gcd 7
+columns 24 j 6 to 29 det -665788950356 gcd 1
+isolated change of A, all other coordinates exactly zero

@@ -1,0 +1,6 @@
+Census.lean 9 headlines 66 constants, no new axioms
+Spacing.lean 6 headlines 46 constants, no new axioms
+Tally.lean 11 headlines 53 constants, no new axioms
+Missing headline fails as expected
+Dual.lean 7 headlines 16 constants, no new axioms
+Unit.lean 3 headlines 32 constants, no new axioms

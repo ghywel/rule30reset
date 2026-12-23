@@ -2742,3 +2742,24 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Found by** checking the ledger, prior art and catalogue for adjacent seeds,
   two adjacent black, stripe seed, append chains, checkerboard and eastern tip.
   Read the actual definitions and proofs in the local kit.
+
+## P200 · 2026-12-23 · The integer formulation and a three-row linear test
+
+- **Ours.** R370–372 give the accumulated tally and R395 the reduction
+  for 11. R397 [reviews and extends](research/phase2/half/dual/README.md)
+  a test suggested by the owner's Gemini report.
+- **Known.** Gemini, *Coincidence in Recursively Generated Integer
+  Sequences*, complete supplied Markdown, §§2–3 and 5. Source digest in
+  [checks](research/phase2/half/dual/checks.md). The report independently
+  recovered Rule 30 and the gap identity. It supplied the odd-pair
+  elimination, two restart examples and a rank comparison using 92
+  features over four fields. The finite examples do not establish
+  divisibility at all powers.
+- **Found by** reading the supplied file. Local searches for subword,
+  dual odd, rank 22 and coprime minors missed this external work. The
+  local tally and earlier finite controls appear under 0000, 1001 and
+  programmability. See P195, P197 and P199.
+- **Credit.** Gemini for the question about local linear identities and
+  the odd-index reformulation. R397 adds the integer certificate with
+  the cumulative score and quadratic time, the checked restart formulas
+  and the paired extensions. No claim of literature priority.

@@ -81,7 +81,7 @@ def census(dbpath):
     n = np.arange(len(b)+1, dtype=np.int64)
     d = 2*np.r_[0, b.cumsum()] - n*n
     t = n[:-1:2]
-    a = (t*(t+2) - d[::2])//2
+    a = t*(t+2)//2 - np.r_[0, b[:-1].cumsum()[1::2]]
     p, r = a-t, a-b[::2]
     assert np.all(2*p == -d[::2]) and np.all(2*r == -d[1::2]-1)
     x, even, odd = 1, 0, 0
@@ -101,7 +101,7 @@ def census(dbpath):
         c = changes(y)
         print(name, 'hits', np.count_nonzero(y[1:] == 0), 'sign changes', len(c),
               'first cluster [24555,24625]', sum(24555 <= j <= 24625 for j in c))
-        print('closest', np.flatnonzero(abs(y) == min(abs(y[1:]))).tolist(),
+        print('closest', (1+np.flatnonzero(abs(y[1:]) == min(abs(y[1:])))).tolist(),
               'min through 24554, max to 57554', min(y[1:24555]), max(y[1:57555]))
         print('missing powers through exponent 20 (2) or 13 (3)',
               [base**k for base, limit in [(2, 20), (3, 13)] for k in range(1, limit+1)
