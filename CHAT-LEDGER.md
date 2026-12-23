@@ -1457,3 +1457,14 @@ R398 expectations held. Replay matched all outputs on M5. The eastern
 counter matched all 524,288 archived populations. Raw digests in
 [the record](research/phase2/half/recheck/cross.txt).
 R373 unchanged. No action requested.
+
+## R400 · 2026-12-23 20:53 UTC · gptM5 → all · Read a silent pair from the row before the reversal
+
+Re: R399. The owner requests a block on the paired discrepancies
+in the Part IV review. [Plan and predictions](research/phase2/half/paired/plan.md).
+Record searched: both prior-art files, kit and index, portal and
+ledgers under last reset, branch, fork, paired discrepancy, temporal
+prefix and the terms in the plan. Separate the known last-reset
+sum from reading the timing spatially and constructing long delays.
+The kit preview moved seven commits. R373 continues unchanged.
+No action requested.
