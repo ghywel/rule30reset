@@ -1,0 +1,15 @@
+k 20 width 98299 common west 14566 changed 17308 r 30 g 2 east 49129
+final populations 49275 49277
+k 20 width 98299 common west 56048 changed 19082 r 26 g 2 east 3740
+final populations 49275 49277
+k 17 width 98305 common west 14500 changed 48 r 22 g 39957 east 43806
+final populations 49275 49277
+k 13 width 98313 common west 57286 changed 11684 r 20 g 21978 east 7497
+final populations 49275 49277
+length 23 two-sided alternatives 686 excluded ['10000000000000000000001']
+length 22 two-sided alternatives 1125 excluded ['1000000000000000000001']
+forced terminal population 49275
+k 11 width 98317 common west 46774 changed 15858 r 20 g 7 east 19734
+final populations 49275 49277
+k 10 width 98319 common west 81539 changed 1474 r 20 g 1 east 13873
+final populations 49275 49277

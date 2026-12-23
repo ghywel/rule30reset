@@ -1,0 +1,5 @@
+ties 1173300 distinct separations 94828 largest 98291
+every modulus through 58408 has a multiple among these separations
+delete 96821 insert 31285 separation 65536 D 0
+delete 98324 insert 33 separation 98291 D 0
+coefficient range and local decoding checked

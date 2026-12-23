@@ -1,0 +1,2 @@
+TwoBases.lean 5 headlines 56 constants, no new axioms
+Missing headline fails as expected
