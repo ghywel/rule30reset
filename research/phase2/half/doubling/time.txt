@@ -1,0 +1,53 @@
+Tick 0 is the founder. Gain = B(t) minus B(t-1). Score = total black minus white.
+Outside the footprint is white. Wheel 8 settles at t=2 before reaching the footprint at t=4.
+Initial clocks. t is first return of prefix [0,j) after p, with flip at j.
+depth j, old p, t, gain at t, score [t-p,t), score [t,t+p), score [t+p,t+2p)
+3 1 2 0 3 1 5
+8 2 2 0 4 6 6
+29 4 31 8 24 2 24
+400 8 501 -27 46 46 -34
+87867 16 117324 -201 686 502 1076
+Before [t-h,t), after [t,t+h). Controls t+2hi for i=-16 through +16, including t.
+Absolute rank counts magnitudes at least as large as the central one.
+t, h, before score, after score, change, absolute rank /33, gain, absolute rank /33, positive changes /33
+Arrival T of the 32 clock. Also show depth as time (a distinct date).
+117324 32 -298 1578 1876 7 -201 23 20
+117324 256 2478 9578 7100 4 -201 19 15
+117324 1024 19144 28908 9764 9 -201 21 22
+87867 32 494 -164 -658 22 38 32 16
+87867 256 1276 6606 5330 4 38 27 23
+87867 1024 8512 14458 5946 17 38 25 13
+Western contributions near T. Each block uses its own certified cut.
+Using only complete 256-row blocks with their recorded moving cuts.
+start tick, cut width, west per 32, whole score per 256, rest per 256
+116736 87384 640 6214 1094
+116992 87583 648 3956 -1228
+117248 87777 656 10300 5052
+117504 87969 646 6466 1298
+117760 88160 670 190 -5170
+Powers of two, window fixed 256
+16384 256 -3126 -3878 -752 24 29 28 17
+32768 256 2996 -2198 -5194 3 53 24 16
+65536 256 -2564 -8858 -6294 4 350 7 9
+131072 256 3084 4522 1438 24 421 11 22
+262144 256 8226 9460 1234 28 -53 31 18
+524288 256 9628 -1186 -10814 8 -339 19 22
+1048576 256 -7572 5248 12820 8 780 22 22
+2097152 256 2494 -2492 -4986 24 -62 32 19
+4194304 256 -18412 -5946 12466 21 2534 5 20
+8388608 256 -75278 -109408 -34130 13 3414 10 19
+Positive changes, largest absolute changes, positive gains, largest absolute gains
+4 0 7 0
+Powers of two, window scaled t/256
+16384 64 -1096 -1104 -8 33 29 32 12
+32768 128 1666 -1500 -3166 2 53 26 16
+65536 256 -2564 -8858 -6294 4 350 7 9
+131072 512 9378 8870 -508 30 421 10 21
+262144 1024 49636 42090 -7546 23 -53 32 15
+524288 2048 -6324 -30810 -24486 11 -339 20 19
+1048576 4096 -29786 5148 34934 15 780 16 16
+2097152 8192 -168764 -122712 46052 26 -62 32 16
+4194304 16384 -2546146 -2488346 57800 26 2534 11 22
+8388608 32768 -9475518 -9752490 -276972 22 3414 13 17
+Positive changes, largest absolute changes, positive gains, largest absolute gains
+3 0 7 0

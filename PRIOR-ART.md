@@ -2665,3 +2665,20 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Found by** the owner's quotation, primary texts, R370 record search, OEIS and
   the kit at 9673e6d. Searches on accumulated population and row counts did not
   identify the substitution. Its characteristic polynomial gives the match. No priority claim.
+
+## P196 · 2026-12-23 · The period-32 fork, the period-64 phase and their settling dates
+
+- **Ours.** R375–378 use settled labels to count population. The six early doubling
+  locations and the two deep labels are prior results. The cycle recurrence is known,
+  reproved here to explain the scan. No claim to have computed the late transient.
+- **Known.** P9–10 and P12 cover the criterion, inversion and earlier references.
+  [Cappallo v2, Lemma 1, Theorem 2 and Corollary 3](https://hexagonmath.org/pdf/2612.00525v2#page=3)
+  reports the single founder's choice 6cbda353 at wheel 1,420,878,969 and the phase
+  b6e14797491eb868 at 2,107,985,255 with settling times 1,877,349,410 and
+  2,785,259,785 respectively. This goes beyond the lower bound in P9. The preprint
+  credits prior recursion work, including Berzai, and describes a separate check
+  in progress. Our sign bounds to 2.56 billion rows allow either branch at the fork.
+- **Found by** searching the exact depth with and without commas, the author and the
+  paper identifier. The old internal entries on population and doubling did not
+  identify this update. Credit the paper for the new input data and P9–12 for the
+  underlying structure. No priority claim for the population analysis.
