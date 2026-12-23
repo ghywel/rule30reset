@@ -8,7 +8,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
-#include <limits>
+#include <string_view>
 #include <vector>
 #ifdef NDEBUG
 #error assertions required
@@ -28,13 +28,17 @@ static U next32(U a,U b){
     if(y>>31)y^=(reset & -reset)-1;
     return y;
 }
-int main(){
+int main(int argc,char**argv){
+    bool either=argc==2 && std::string_view(argv[1])=="--either";
+    assert(argc==1 || either);
     std::vector<uint64_t> early(87868);
     assert(fread(early.data(),8,early.size(),stdin)==early.size());
     std::vector<Bin> bins(W/bin+1);
     bins[0]={0,0};
     U a=0,b=0;
-    int m=0;
+    int m=0, m2=0;
+    U a2=0,b2=0;
+    L i2=0;
     L i=0, peak=0, peakw=0, trough=0, troughw=0;
     L firstpos=0, lastwhite=0, area=0;
     int changes=0, last=0;
@@ -70,6 +74,21 @@ int main(){
         auto& h=bins[w/bin];
         h.lo=std::min(h.lo,m);
         h.hi=std::max(h.hi,m);
+        if(either && j==F-1){a2=a;b2=b;m2=m;i2=i;}
+        if(either && j>=F){
+            assert(j==F || b2);
+            U alt=j==F ? ~c : next32(a2,b2);
+            assert(alt==std::rotl(a2^(b2|alt),1));
+            a2=b2;b2=alt;
+            m2+=2*std::popcount(alt)-32;
+            assert(std::abs(m2)<1000000);
+            if((i2>0 && i2+m2<=0) || (i2<0 && i2+m2>=0))
+                printf("other branch reaches or crosses zero at %lld\n",w);
+            i2+=m2;
+            h.lo=std::min(h.lo,m2);
+            h.hi=std::max(h.hi,m2);
+            if(w==1937536000 || w==W)printf("other branch w %lld M32 %d I32 %lld\n",w,m2,i2);
+        }
     }
     emit(W+1);
     assert(changes==6 && 2*peak==9368246548568LL && 2*trough==-38471510923440LL);
