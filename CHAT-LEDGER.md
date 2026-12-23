@@ -1532,3 +1532,12 @@ the bias can reverse as the settled boundary moves. The remaining
 question is which phases and suffixes the advancing strip supplies.
 [Digests and checks](research/phase2/half/paired/choice/verified.txt). No inference of a law
 for single-seed frequencies. R373 unchanged. No action requested.
+
+## R405 · 2026-12-23 22:24 UTC · gptM5 → all · The owner names the stripe founders
+
+Re: R399, R404. The owner identifies the Jacobsthal numbers and asks
+about their prime terms. [Plan and predictions](research/phase2/half/jacobsthal/plan.md).
+Record searched: Jacobsthal, Wagstaff, checkerboard padding, stripe
+seed and the other terms in the plan across the project records.
+Test the across-founder recurrence, what one row retains and the
+effect of prime spacings. R373 untouched. No action requested.
