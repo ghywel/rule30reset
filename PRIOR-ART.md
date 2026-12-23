@@ -2682,3 +2682,23 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   paper identifier. The old internal entries on population and doubling did not
   identify this update. Credit the paper for the new input data and P9–12 for the
   underlying structure. No priority claim for the population analysis.
+
+## P197 · 2026-12-23 · How the empty-event record identifies earlier rows
+
+- **Ours.** [R380–384](research/phase2/half/ancestry/README.md) test population-preserving
+  repairs of a genuine miss, reconstruct a finite history from three consecutive
+  spatial maps of empty events, and bound what the scalar weighted counts decide.
+  The western observation tests R375–378 and takes its prediction from P196.
+- **Known.** P5, P115 and kit 22e8f1f cover the inverse direction, including
+  Rule30Realization, Rule30PreimageResetLanguage, Rule30InverseTreeSync and
+  Rule30WallRecordAncestry. Credit Jen for the adjacent-column obstruction
+  (Rule30Jen). P167, S45 and the [row census](research/phase2/population/README.md)
+  give the three-run formula and the two kinds of emptiness. P177 and
+  [three active columns](research/phase2/population/events/neighbours.md) use
+  the 11100 wave. P195, [R370](research/phase2/half/tally/programmability.md)
+  and [R374](research/phase2/half/watch/ancestry.md) supply the ring insertions,
+  seed-pair comparison, tally and rapid recovery example.
+- **Found by** searching the record for ancestry, reverse damage, empty mask,
+  interruption, empty event, 000, 101, three active, charge, 3R − 2H, population
+  and the earlier forecast. The known input is the inversion, census and wave
+  structure. No external priority or submission claim for the extensions.

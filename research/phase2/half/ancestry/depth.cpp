@@ -15,6 +15,15 @@ using Word=uint16_t;
 using Row=array<Word,(W+15)/16>;
 static Word revtab[4][65536];
 int bit(const Row& row,int i){ return (row[i>>4]>>(i&15))&1; }
+void forward_check(const Row& earlier,const Row& later,int child_width){
+    unsigned prev=0;
+    for(int j=0;16*j<child_width;j++){
+        unsigned p=earlier[j];
+        unsigned child=p^((p<<1)|(p<<2)|(prev>>15)|(prev>>14));
+        assert(Word(child)==later[j]);
+        prev=p;
+    }
+}
 int parent(Row& x,int width){
     int state=0,n=0;
     for(int i=0;i*16<width;i++){
@@ -100,6 +109,7 @@ int main(){
         for(auto& p:tests){
             int tag=id++;
             if(p.failed)continue;
+            Row later=p.current;
             int b=parent(p.current,w);
             if(b<0){
                 assert(!p.common);
@@ -107,6 +117,7 @@ int main(){
                     tag,d,bit(p.current,w-1),bit(p.current,w-2),bit(p.current,w-3));
                 p.failed=true;continue;
             }
+            forward_check(p.current,later,w);
             p.valid=d;
             int j=w-3;
             for(;j>=0;j--)if(bit(genuine,j)!=bit(p.current,j))break;

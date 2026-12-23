@@ -165,6 +165,29 @@ on [i−5,i+3] verify this directly. Thus the three masks determine the
 charge of the third transition and of every later transition locally,
 without finding the row of black cells.
 
+## A consequence for the founder's event words
+
+PROOF-SKETCH. In **every seven consecutive physical columns** of the
+single-seed evolution, at least one record of empty interruptions is
+not eventually periodic. The indicators alone suffice. This does not
+identify the centre or claim that seven is sharp.
+
+Suppose the seven indicator streams are eventually periodic. Use their
+common period after their common start, numbering the sites 0 through 6.
+At each tick keep the six actual bits on sites 1 through 6 and the phase.
+The rule gives the next bits on sites 2 through 5. If bit 6 is black
+its next value is the complement of bit 5. If white its next value is
+the complement of the current empty mark at 6. Thus we have the next
+bits on 2 through 6. Use the decoder reading from the east, now at the
+next tick with j=1. Its marks on 0 through 3 for the next three transitions
+are known from the phase. This recovers the missing next bit at 1.
+
+For a common period p this is a deterministic update on at most
+64p states. The six actual columns would eventually repeat together,
+contradicting [Jen's theorem in the kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/22e8f1f/lean/Ruliology/CellularAutomata/Rule30Jen.lean).
+The argument uses the five-bit eastern decoder checked below, separately
+from the western decoder in the Lean file.
+
 ## A sparse record of any ancestry leading to a rapid tie
 
 Use the coordinates and the charge K of [the companion argument](empty.md).

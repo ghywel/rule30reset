@@ -109,9 +109,9 @@ lead keeps a fixed positive multiple of N√N in magnitude must eventually
 have the correct sign. A sustained change from one such sign to the other
 forces a change of leader or a tie. It gives no guarantee of hitting zero.
 
-The whole-pyramid black share is then ½+O(1/√N). The converse is false
-as an inference from that rate alone. A different signed lead of the same
-order could also satisfy the rate.
+The whole-pyramid black share is then ½+O(1/√N). The rate alone
+would allow positive and negative leads of the same order. It does not
+identify when the leader changes.
 
 **Approaching half needs much less.** Suppose only that Tₖ=k/v+o(k) and
 P(N)+R(N)=o(N²). Then the whole-pyramid share tends to half **if and
