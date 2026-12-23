@@ -1,0 +1,4 @@
+degree 2 pairings with A [172227701037, -300778057399] gcd 1
+degree 4 pairings with A [-32309221124605954, -10467211198996711] gcd 1
+number of consecutive minors needed per pair phase, r=4..35 [3, 10, 2, 10, 8, 7, 4, 2, 5, 2, 2, 8, 11, 2, 2, 9, 2, 4, 5, 2, 3, 3, 7, 10, 8, 3, 15, 4, 2, 4, 5, 6]
+32 phases, j from 4 to 1283, final tick 2568

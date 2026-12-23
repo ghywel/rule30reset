@@ -2763,3 +2763,22 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   the odd-index reformulation. R397 adds the integer certificate with
   the cumulative score and quadratic time, the checked restart formulas
   and the paired extensions. No claim of literature priority.
+
+## P201 · 2026-12-23 · Separating the two gap counts in Gemini Part II
+
+- **Ours.** R399 [five tests](research/phase2/half/recheck/README.md)
+  and [three regions at the crossings](research/phase2/half/recheck/audit.md).
+- **Known.** The owner's Gemini Part II, §§2–4, digest in the audit,
+  extends P200's calculation to a quartic and restates the periodic
+  reset and alternating founders. P196, R375–378 and R385 give the
+  earlier western projection. P199 and kit 22e8f1f give the append law
+  and the checkerboard normal form. R370 gives finite imitation by wide
+  founders, and R397 compares the two gap counts after an extension.
+- **Found by** reading Part II and checking the kit, prior art and
+  ledger under constant offset, same imbalance, checkerboard padding,
+  settled width, moving cut and both four-letter words. The word
+  isodiscrepant alone misses the existing append results.
+- **Credit.** Gemini for posing uniqueness from the signed totals and
+  the quartic check. R399 supplies the five-test recognition theorem,
+  bounded-gap reduction, phase-by-phase certificates and signed split.
+  No claim of priority beyond the internal comparison.

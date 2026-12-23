@@ -1,0 +1,49 @@
+bands 7e11f9943b1bb8f172aef7b0deeb70ba6b597aa06f9157a094300803e7fc257d
+east 524288 0a223215e3af75f00db21bab4c1ff362c4816d81b5e5c77961d230f0379c8e23
+tick intervals begin at 0, height N excludes tick N
+N D west mean*32 phase*32 remaining_west strict_east
+switches, first, last 37 49110 49249
+min and max by component incl last row before start
+D -1086 883
+settled -14540 -12780
+middle -2760 -1472
+east 14908 16490
+outside 12334 14568
+49110 -96 -13010 -412224 -4096 -2341 15255
+49170 -4 -13446 -431976 1704 -2301 15743
+49185 1 -13483 -436116 4660 -2386 15870
+49249 -89 -14035 -453780 4660 -1512 15458
+endpoint sign disagreements dropping one region, settled/middle/east [19, 19, 18]
+switches with contribution directed against full step, settled/middle/east [6, 12, 3]
+switches, first, last 11 115110 115135
+min and max by component incl last row before start
+D -1286 683
+settled -25864 -24698
+middle -8645 -7684
+east 32149 34367
+outside 24116 25962
+115110 112 -25850 -829184 1984 -8405 34367
+115135 683 -24918 -806784 9408 -7684 33285
+endpoint sign disagreements dropping one region, settled/middle/east [5, 5, 6]
+switches with contribution directed against full step, settled/middle/east [5, 6, 0]
+switches, first, last 21 424302 424351
+min and max by component incl last row before start
+D -2202 1356
+settled -146730 -142590
+middle -23464 -22352
+east 164816 169758
+outside 142177 147249
+424302 -22 -143578 -4567240 -27256 -23009 166565
+424351 -521 -146152 -4664260 -12604 -22844 168475
+endpoint sign disagreements dropping one region, settled/middle/east [11, 11, 10]
+switches with contribution directed against full step, settled/middle/east [1, 10, 2]
+strict east step aligned, zero, opposed across all switches
+64 0 5
+two-row contributions 10000:100000, population variance per nonoverlapping block
+1 90000 1.01192 0.51371 0.50139 0.38954 0.12649 0.62580
+4 22500 0.55758 0.24944 0.31370 0.17149 0.07834 0.39116
+16 5625 0.42661 0.14654 0.27006 0.08378 0.06441 0.34084
+64 1406 0.65944 0.39329 0.25467 0.33474 0.06453 0.31636
+256 351 1.68547 1.38515 0.23826 1.33574 0.06755 0.30827
+1024 87 5.75457 5.30080 0.23350 5.28639 0.08164 0.33538
+4096 21 20.96693 19.88177 0.19041 19.88234 0.08773 0.38416

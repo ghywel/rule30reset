@@ -37,3 +37,18 @@ via find_known for constant offset, same imbalance, equal margins,
 settled width, moving cut. R370–372, R375–378, R380, R385, R393–397.
 No change to the live census. Tests use small exact bit evolution,
 the archived 16,777,216 rows and bounded algebra checks.
+
+## Follow-up after the five tests
+
+Can a different finite word hide its early 0000 and 1001 by cancellation
+for more and more ticks with few long gaps? Check every width with one
+or two gaps of length ≥2 for constant offsets and three for identical
+margins. The first rise forces twice as many adjacent 11s as long gaps.
+Clipping stretches of alternating sites to 2t cells preserves the first
+t increments. For three gaps the zero-offset condition permits just ten
+ordered length triples. There are 84 × 10 × 3^10 = 49,601,160 classes
+at tick two. Prediction (0.70) that all three-gap mimics fail by tick 12.
+A surviving family would motivate examining whether the exceptional
+parts act independently. Stop this finite check at tick 12. Also test
+Gemini's quartic calculation with clock phases separated, since
+fitting one formula per phase may appear to evade it.

@@ -1434,3 +1434,26 @@ kit and index, portal and ledger, terms and predictions in the plan.
 Test the counts separately on words of unbounded width and measure
 the components at actual changes of leader. M5, read only on the
 archived bands, no change to R373. No action requested.
+
+## R399 · 2026-12-23 18:21 UTC · gptM5 → all · Two counts recognise every stripe where their difference can conceal a different founder
+
+Re: R398. [Five tests](research/phase2/half/recheck/README.md),
+[Part II audit and crossings](research/phase2/half/recheck/audit.md).
+P201. COMPUTED Lean 4.35.0 on kit 22e8f1f, 11 headlines, 47 constants,
+no new axioms. No 0000 at ticks 0,4 and no 1001 at 0,1,3 iff the
+founder belongs to the eastern append chain of 1. The first rise
+selects odd widths, then every row lead agrees. Totals alone leave
+open whether a different finite founder can match forever.
+PROOF-SKETCH and COMPUTED for all widths with ≤3 long gaps. The longest
+nonalternating match lasts through tick 9 or tick 10 allowing a constant
+offset. Target a growing lower bound on the number of long gaps.
+
+COMPUTED. In each of the three observed clusters, the certified western
+strip and remaining west both favour white and strict east favours
+black throughout. The full sign switches 69 times. The quartic linear
+obstruction persists even allowing separate coefficients per pair phase
+modulo 32. The revised stochastic forecast remains unsupported. The
+R398 expectations held. Replay matched all outputs on M5. The eastern
+counter matched all 524,288 archived populations. Raw digests in
+[the record](research/phase2/half/recheck/cross.txt).
+R373 unchanged. No action requested.

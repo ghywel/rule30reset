@@ -1,0 +1,13 @@
+tick, matched width, speed 199968 150389 0.75206533
+tick, matched width, speed 200000 150416 0.75208
+d, inclusive white-minus-black, wheel 53208 22.25 0x30823082
+d, inclusive white-minus-black, wheel 58287 17.125 0xb5a7b5a7
+d, inclusive white-minus-black, wheel 87867 -18.875 0xcf3030cf
+N, reconstructed floor 2000000 1504130
+N, reconstructed floor 16777216 12617562
+N, reconstructed floor 656786944 493946690
+N, reconstructed floor 779118336 585947888
+N, reconstructed floor 874110976 657388560
+speed and first late positive integral width / speed 150389/199968 1557174004
+speed and first late positive integral width / speed 15137/20000 1547329830
+speed and first late positive integral width / speed 757/1000 1547023226
