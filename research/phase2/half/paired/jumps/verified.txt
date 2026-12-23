@@ -1,0 +1,46 @@
+7efaa1cda38c80bbc50e118e96ab3b9c8eff5916adb86ffc232c72bab22feec9  Jumps.lean
+b73fd453c2d24f8a306c4a46b38a39363a3edfd6936c230c22d2e300cbbe54b9  check.py
+909ec81efbc0f49c98b5f830033f7f7840d5f07bcdcec9f1acee26130bbd23f7  seed.py
+d571e7f4904fe9615f9b3fc33a6d3e89b3209bddcd9b835574cfc91a201f7741  verify.sh
+Jumps.lean 15 headlines 192 constants, no new axioms
+post-edge, reference low bits west first, origins 2 100 [1, 2]
+post-edge, reference low bits west first, origins 4 10100 [1, 3, 4]
+pairs 1396052 run checks 12304 largest branching 3
+fork 53207 checkpoint 71109 origins count 1,2,3 [93, 27667, 43349] positive jump [93, 9867, 19032] jump >=2 [92, 9085, 9373]
+unique origins, first five and last (tick, from, to, jump) [(1, 1, 2, 1), (284, 215, 220, 5), (385, 290, 295, 5), (396, 306, 311, 5), (406, 321, 327, 6)] (70996, 53110, 53115, 5)
+forced five by 110001 74 unique jumps >5 18 longest (11818, 8866, 8875, 9)
+tick, from, to, possible origins
+71102 53195 53201 [53195, 53201]
+71103 53201 53201 [53191, 53201]
+71104 53201 53201 [53197, 53199, 53201]
+71105 53201 53201 [53195, 53200, 53201]
+71106 53201 53203 [53189, 53201, 53202]
+71107 53203 53203 [53198, 53203]
+71108 53203 53203 [53195, 53199, 53203]
+71109 53203 53204 [53181, 53203, 53204]
+fork 58286 checkpoint 77905 origins count 1,2,3 [101, 30330, 47474] positive jump [101, 10828, 20827] jump >=2 [100, 9976, 10260]
+unique origins, first five and last (tick, from, to, jump) [(1, 1, 2, 1), (284, 215, 220, 5), (385, 290, 295, 5), (396, 306, 311, 5), (406, 321, 327, 6)] (77275, 57808, 57813, 5)
+forced five by 110001 80 unique jumps >5 20 longest (11818, 8866, 8875, 9)
+tick, from, to, possible origins
+77898 58278 58278 [58271, 58273, 58278]
+77899 58278 58280 [58274, 58278]
+77900 58280 58280 [58266, 58280]
+77901 58280 58280 [58276, 58278, 58280]
+77902 58280 58280 [58260, 58279, 58280]
+77903 58280 58282 [58277, 58280, 58281]
+77904 58282 58282 [58273, 58282]
+77905 58282 58283 [58272, 58282, 58283]
+arrival.py 1ed48e642637ad044e7bd154e2586775f70c7c801f74745e73986ddcaf74ab46
+53207 first checkpoint 71109 edge 53204 origins, full antecedents [(53181, 1), (53203, 2), (53204, 1)]
+from 53181 jump 23 counts from depth 1 [1, 4, 16, 64, 256, 1024, 4096, 16384, 65536] cap
+from 53203 jump 1 counts from depth 1 [2, 8, 32, 128, 512, 2048, 8192, 32768, 131072] cap
+58286 first checkpoint 77905 edge 58283 origins, full antecedents [(58272, 1), (58282, 2), (58283, 1)]
+from 58272 jump 11 counts from depth 1 [1, 4, 16, 64, 256, 1024, 4096, 16384, 65536] cap
+from 58282 jump 1 counts from depth 1 [2, 8, 32, 128, 512, 2048, 8192, 32768, 131072] cap
+witness.py 3cf1dc5666e42ce1e226c0ae88cbf687b2fdf1da1ffd11bc91a8965bef1a9466
+checkpoint 71109 depth 1024 origin 53203 first difference at start 45459 start SHA256 901e2750ac89b2aafec5e66ac2ba078e92c00dc761180948b817c36fed7bd45d
+checkpoint 71109 depth 1024 origin 53203 first difference at start 46122 start SHA256 be006fb6c4946db5ba4c9878fabd3f4d3d2aeb78494e501b67233a053200812a
+checkpoint 71109 depth 1024 origin 53181 first difference at start 46010 start SHA256 82e3423bb8a5e1721730cda2541b2aa05cf1dc0f41cd20b0c4bf08669b553a7b
+checkpoint 77905 depth 1024 origin 58282 first difference at start 50610 start SHA256 eaf91537e7d4982d45ed791477292150a8bc8c37c0db0511bdeb914b7b4658c0
+checkpoint 77905 depth 1024 origin 58282 first difference at start 50610 start SHA256 cad8699452af6014a6bd2b7fa4ecfde3f1b60ca4e24328bba333e9d38da2f902
+checkpoint 77905 depth 1024 origin 58272 first difference at start 50709 start SHA256 49b4fc322f24bb0a32496b1fdc0c6728abce2b4544bb901062c79b9a8355b3fb

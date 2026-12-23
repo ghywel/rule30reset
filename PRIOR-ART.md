@@ -2856,3 +2856,32 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Credit.** The append law and preserved depth are known. Apply
   them to whole rows and use elementary divisibility and roots of
   unity over a prime field. No external priority claim.
+
+## P205 · 2026-12-23 · Reaching a white run from the settled edge
+
+- **Known.** Antipov’s [PR 504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504)
+  and R30-20261201-3d4388 already transfer a common eventual clock
+  to every-column white-run bounds, including a 28/5 logarithmic
+  subtraction. The earlier Rule30WhiteRunLogMargin gives 6/5.
+  Dyer et al. give the basic column bound. Benboubakeur et al.
+  give the front walk for the white-wall half-line. The kit’s
+  white_run_bound_single_pair with seed_white_black_176968 and
+  seed_D87868_early already yields L+87,864 ≤ a from 177,578.
+- **Found by** [R407–R409](research/phase2/half/paired/front/proposal.md)
+  under first loss, reach, barrier, reset, clocks and age. The
+  initial 23/5 target was weaker than the open PR.
+- **Credit.** The gap checks at 24 and 26 are Antipov’s. R409 uses
+  the earlier reset and location lemmas on two parts of the same
+  row with black witnesses at different dates. The pair transfer
+  works at every k independently of the colours or the next wheel.
+
+## P206 · 2026-12-23 · Jumps of the first disagreement
+
+- **Known.** Herbert et al., Rule30ErrorEdge, on agreement, healing
+  and consequences of jumps through length seven. The three inverse
+  classes and reset runs occur in Rule30PreimagePeriodExact and
+  Rule30PreimageResetLanguage. See also M38 and the S53 jump note.
+- **Found by** [R408](research/phase2/half/paired/jumps/README.md)
+  under jump, predecessor, heal and reset. The new tests here fix a
+  reference row and allow any jump length. The three possible prior
+  positions refer to a specified endpoint. No priority claim.
