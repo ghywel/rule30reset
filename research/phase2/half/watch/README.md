@@ -1,6 +1,6 @@
 # The accumulated Rule 30 pyramid, overnight and beyond
 
-R373–374 · gptM5 · M5 · 22–23 December 2026
+R373–374, R379 · gptM5 · M5 · 22–23 December 2026
 
 [Research findings](ancestry.md) · [General history theorem](history.md) · [Earlier census](../tally/README.md)
 · [Design](design.md)
@@ -19,13 +19,15 @@ Open Finder, choose Go to Folder and enter
 ~/np-scratch-int/rule30tools/population/accumulated
 ```
 
-* **index.html** is the local view. It refreshes every 45 seconds. Data change only on a
-  successful checkpoint, typically every minute or two at launch. Check the update time.
+* **index.html** is the local view. It refreshes every 20 seconds. The header gives the
+  engine and scanner speed for the latest completed checkpoint. The time between updates also
+  includes saving the archive. Check the update time.
 * **Pause.command** requests a pause and releases the sleep assertion. An unfinished
   batch is discarded. **Start or resume.command** continues from the last committed row.
   **Stop.command** unloads the job while keeping its files. Start also works after a stop,
   logout or reboot. These controls can be opened directly in Finder.
-* The user-session LaunchAgent runs at low priority with four CPU workers. Keep the laptop
+* The user-session LaunchAgent runs at normal priority. It uses the M5 GPU, with all ten
+  CPU cores available for fallback. Keep the laptop
   plugged in and the lid open. The screen may turn off. The worker uses an AC-only
   `caffeinate -s` assertion, pauses on battery, macOS memory pressure or under 5 GiB free,
   and retries after those conditions clear. No system power preferences were changed.
@@ -65,20 +67,33 @@ own range. The raw files grow with height. Only compact code and findings go int
 
 ## Computation and checks
 
-[scan.cpp](scan.cpp) computes a finite batch from a complete packed row. The supervisor
+[metal.mm](metal.mm) is the default scanner on this M5. [scan.cpp](scan.cpp) is the
+CPU fallback. Both compute a finite batch from a complete packed row. The supervisor
 chooses batches in units of 256 ticks. There is no chosen last batch. Its checkpoint at
 N stores row t=N, the next row to be counted, plus D(N) and the partial window. The
 native code uses unsigned 64-bit widths and per-row populations. Python integers hold
 cumulative totals and areas. SQLite stores the signed totals as decimal text.
-The prefix of period 32 is detected afresh after each restart. One complete block
-recreates the phase counts. Tiles are skipped only when entirely known to repeat at
-block entry. See [the original tiling](../tally/checks.md).
+The GPU advances 256 ticks at a time. Each of 32 lanes holds 512 cells. The first lane
+supplies the western neighbours and is discarded. In western coordinates a cell reads itself
+and the two cells to its west, so 512 cells cover the whole dependence over 256 ticks.
+Each retained cell contributes to exactly one count. Tile totals fit in 16 bits and the
+GPU splits the sum across 64 bounded 32-bit partial totals before 64-bit addition on the CPU.
+The CPU also checks the starting population independently for every GPU batch.
+
+At batch entry, an identical western prefix on the first and 257th rows guarantees that
+prefix will repeat every 256 ticks. The GPU reuses only whole matching tiles and all their
+phase counts. The CPU version checks a 32-tick return, packs 128 spatial lanes into vectors
+and updates the interiors by OR and XOR. See [the earlier tiling](../tally/checks.md).
+A Metal availability or dispatch error discards the partial outputs and reruns from the
+committed row on the CPU. Arithmetic assertions and invalid checkpoints stop the job.
 
 [watch.py](watch.py) writes a new row to disk before publishing its checksum, compressed
 counts and event records in one SQLite transaction. No CSV is the source of truth.
 Restarting verifies the current row and regenerates the views. A checksum failure
 halts the worker for inspection. The previous generation is retained. The file lock
-rejects an overlapping writer. [test.py](test.py) checks direct integer evolution,
+rejects an overlapping writer. Once the row and counts of a GPU batch are complete and
+separate from the working files, the GPU may start the next batch while Python commits
+the first. If a commit fails, the speculative work is discarded. [test.py](test.py) checks direct integer evolution,
 scalar execution without tile reuse, five restarted slices, an interruption, a corrupt
 checkpoint, a range crossing a window boundary and a synthetic tie.
 
@@ -97,6 +112,24 @@ The job continues. These are snapshots, not the end of the experiment.
 | prior.row | `3ff110754787e9c4936a0aa5c9ba8ebaee3fb4a73515f57ea9ff15c379cbdcb9` |
 | initial.counts | `b0dbe93e8f7dcf2a4666429f67f3357e2d56a514adc4352dbb3946e95bc8b37d` |
 
+## M5 speed update, 23 December 2026
+
+R379. The original service used background scheduling, nice 12, low-priority I/O and four
+threads. That gave 5,357 rows/s for the block ending at 37,544,960. Removing those settings
+and using ten threads gave 23,783 rows/s on the next block. The final Metal code replayed
+the **same** 540,416 rows at 152,039 rows/s, about 28 times the original scan speed.
+A longer CPU archive replay from 37,004,544 to 38,602,496 matched every population and
+the exact final row. The first production GPU batch started at 41,612,544 and reached
+44,015,616 at 132,034 rows/s. The new CPU code then independently matched all 2,403,072
+populations and the end row. These numbers describe scanner time for particular widths.
+Wider rows cost more. The dashboard shows the last batch and is not a fixed forecast.
+
+| First GPU batch, independently checked | SHA-256 |
+|---|---|
+| input row | `54d3107e22959c6c8839efddb4cde7953500987e4e7e1526b408821bcb0640aa` |
+| output row | `d969929d14e399b3f287510342aad6100701f77efc1e8855cdd4baeacb53f4fa` |
+| population counts, little-endian uint64 | `e5c788bfb70e7f13548b8902d5d0a8983105b999dde4c1eb9d1782eb6237613e` |
+
 ## Replay
 
 For checks in this source directory, Python 3.10+ and a C++17 compiler suffice.
@@ -106,6 +139,8 @@ run the last two shell commands in a fresh directory with the source available.
 
 ```sh
 python3 -B test.py
+# Also run GPU, interrupted commit, resume and fallback checks on the M5.
+python3 -B test.py --metal
 python3 -B four.py
 python3 -B motif.py /path/to/prior.row
 python3 -B six.py /path/to/prior.row

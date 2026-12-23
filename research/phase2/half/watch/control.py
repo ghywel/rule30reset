@@ -21,19 +21,23 @@ def loaded():
 def install():
     if loaded(): raise SystemExit('Stop the loaded job before replacing its files.')
     ROOT.mkdir(parents=True,exist_ok=True)
+    subprocess.run(['c++','-std=c++17','-O3','-Wall','-Wextra','-Werror','-pthread','-mcpu=native',
+                    str(HERE/'scan.cpp'),'-o',str(ROOT/'scan.new')],check=True)
+    subprocess.run(['c++','-std=c++17','-O3','-Wall','-Wextra','-Werror','-fobjc-arc',
+                    '-framework','Foundation','-framework','Metal',str(HERE/'metal.mm'),
+                    '-o',str(ROOT/'scan-metal.new')],check=True)
+    (ROOT/'scan.new').replace(ROOT/'scan')
+    (ROOT/'scan-metal.new').replace(ROOT/'scan-metal')
     for name in ['watch.py','control.py','dashboard.py']:
         if (ROOT/name).resolve()!=(HERE/name).resolve():
             shutil.copyfile(HERE/name,ROOT/name)
-    subprocess.run(['c++','-std=c++17','-O3','-Wall','-Wextra','-Werror','-pthread',
-                    str(HERE/'scan.cpp'),'-o',str(ROOT/'scan.new')],check=True)
-    (ROOT/'scan.new').replace(ROOT/'scan')
     for name,cmd in [('Start or resume','start'),('Pause','pause'),('Stop','stop')]:
         f=ROOT/(name+'.command')
         f.write_text('#!/bin/bash\ncd "$(dirname "$0")" || exit 1\nexec /usr/bin/python3 -B control.py '+cmd+'\n')
         f.chmod(0o755)
     PLIST.write_bytes(plistlib.dumps(dict(Label=LABEL,RunAtLoad=True,
         ProgramArguments=['/usr/bin/python3','-B',str(ROOT/'watch.py'),'run'],
-        WorkingDirectory=str(ROOT),Nice=12,LowPriorityIO=True,ProcessType='Background',
+        WorkingDirectory=str(ROOT),ProcessType='Standard',
         StandardErrorPath=str(ROOT/'errors.log'),StandardOutPath=str(ROOT/'worker.log'),
         ExitTimeOut=45)))
     print('Installed in',ROOT)

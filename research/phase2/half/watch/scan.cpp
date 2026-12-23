@@ -20,21 +20,101 @@ using namespace std;
 using W=uint64_t;
 constexpr int S=256,T=1024,H=2*S/64,UNIT=64*T;
 struct Stats { unsigned pop[S]{}; };
-static inline unsigned advance(W* __restrict y,const W* __restrict x){
 #if defined(__aarch64__) && !defined(SCALAR)
-    uint16x8_t cnt={};
-    uint64x2_t last={};
-    for(int i=-H;i<T;i+=2){
-        auto a=vld1q_u64(x+i);
-        auto l=vextq_u64(last,a,1);
-        auto u=vsliq_n_u64(vshrq_n_u64(l,62),a,2);
-        auto v=vsliq_n_u64(vshrq_n_u64(l,63),a,1);
-        vst1q_u64(y+i,veorq_u64(u,vorrq_u64(v,a)));
-        if(i>=0)cnt=vpadalq_u8(cnt,vcntq_u8(vreinterpretq_u8_u64(a)));
-        last=a;
+// 128 lanes spaced T*64/128 cells apart. Only the two wrap positions
+// need bit shifts. The H-word halo at the western side stays packed.
+using Lane=uint64x2_t;
+constexpr int L=T/2;
+static_assert(T%128==0 && H>=2 && H%2==0);
+static_assert(T<8192); // at most 16*(T/2) set bits per 16-bit counter
+// After packing, bit i of vector j contains the input at cell i*L+j.
+// The 64 by 64 bit transpose is its own inverse.
+
+template<int k, W mask>
+static inline void transpose_stage(Lane* q){
+    for(int j=0;j<64;j+=2*k){
+        for(int l=j;l<j+k;++l){
+            Lane u=q[l],v=q[l+k];
+            Lane t=(vshrq_n_u64(u,k)^v)&vdupq_n_u64(mask);
+            q[l]=u^vshlq_n_u64(t,k);
+            q[l+k]=v^t;
+        }
     }
-    return vaddlvq_u16(cnt);
+}
+static inline void transpose64(Lane* q){
+    transpose_stage<1,0x5555555555555555ULL>(q);
+    transpose_stage<2,0x3333333333333333ULL>(q);
+    transpose_stage<4,0x0f0f0f0f0f0f0f0fULL>(q);
+    transpose_stage<8,0x00ff00ff00ff00ffULL>(q);
+    transpose_stage<16,0x0000ffff0000ffffULL>(q);
+    transpose_stage<32,0x00000000ffffffffULL>(q);
+}
+static inline void pack(Lane* dst,const W* src){
+    for(int b=0;b<L/64;++b){
+        auto q=dst+64*b;
+        for(int i=0;i<64;++i)
+            q[i]=vcombine_u64(vld1_u64(src+b+i*(L/64)),vld1_u64(src+b+(i+64)*(L/64)));
+        transpose64(q);
+    }
+}
+static inline void unpack(W* dst,const Lane* src){
+    alignas(64) Lane q[64];
+    for(int b=0;b<L/64;++b){
+        copy_n(src+64*b,64,q);
+        transpose64(q);
+        for(int i=0;i<64;++i){
+            vst1_u64(dst+b+i*(L/64),vget_low_u64(q[i]));
+            vst1_u64(dst+b+(i+64)*(L/64),vget_high_u64(q[i]));
+        }
+    }
+}
+static inline Lane wrap(Lane z,W bits){
+    Lane left=vextq_u64(vdupq_n_u64(bits),z,1);
+    return vsliq_n_u64(vshrq_n_u64(left,63),z,1);
+}
+static inline unsigned next_tick(Lane* __restrict y,const Lane* __restrict x,W* halo){
+    Lane prev2=wrap(x[L-2],halo[H-1]<<1),prev=wrap(x[L-1],halo[H-1]);
+    W left=0;
+    for(int i=0;i<H;++i){
+        W a=halo[i];
+        halo[i]=((a<<2)|(left>>62))^(a|(a<<1)|(left>>63));
+        left=a;
+    }
+    constexpr int nc=4;
+    uint16x8_t cnt[nc]={};
+    #pragma clang loop unroll_count(4)
+    for(int i=0;i<L;i+=nc){
+        #pragma clang loop unroll(full)
+        for(int j=0;j<nc;j+=2){
+            auto u=x[i+j],v=x[i+j+1];
+            y[i+j]=prev2^(prev|u);
+            y[i+j+1]=prev^(u|v);
+            cnt[j]=vpadalq_u8(cnt[j],vcntq_u8(vreinterpretq_u8_u64(u)));
+            cnt[j+1]=vpadalq_u8(cnt[j+1],vcntq_u8(vreinterpretq_u8_u64(v)));
+            prev2=u;prev=v;
+        }
+    }
+    uint16x8_t sum=cnt[0];
+    #pragma clang loop unroll(full)
+    for(int j=1;j<nc;++j)sum+=cnt[j];
+    return vaddlvq_u16(sum);
+}
+static inline void calc(const W* src,W* dst,W* lag,W* old,unsigned* pop){
+    alignas(64) Lane tile[2][L];
+    W halo[H];
+    copy_n(src-H,H,halo);
+    Lane *x=tile[0],*y=tile[1];
+    pack(x,src);
+    for(int s=0;s<S;++s){
+        if(s==S-32)unpack(lag,x);
+        if(old && s==S-1)unpack(old,x);
+        pop[s]=next_tick(y,x,halo);
+        swap(x,y);
+    }
+    unpack(dst,x);
+}
 #else
+static inline unsigned advance(W* __restrict y,const W* __restrict x){
     unsigned sum=0;
     for(int i=-H;i<T;++i){
         W a=x[i],l=i==-H?0:x[i-1];
@@ -42,8 +122,8 @@ static inline unsigned advance(W* __restrict y,const W* __restrict x){
         if(i>=0)sum+=__builtin_popcountll(a);
     }
     return sum;
-#endif
 }
+#endif
 #include <limits>
 #include <string>
 using I=uint64_t;
@@ -86,13 +166,19 @@ int main(int argc,char**argv){
     I cut=0,stable=0;
     atomic<I> next{0},arrived{0},epoch{start};
     auto worker=[&]{
+#if !defined(__aarch64__) || defined(SCALAR)
         alignas(64) W tile[2][T+H];
+#endif
         for(I base=start;base<end;base+=S){
             const I blocks=(2*(base+S))/UNIT+1;
             bool capture=prior && base+S==end;
             for(;;){
                 I k=next.fetch_add(1,memory_order_relaxed)+(capture?0:stable);
                 if(k>=blocks)break;
+#if defined(__aarch64__) && !defined(SCALAR)
+                calc(a.data()+H+k*T,b.data()+H+k*T,lag.data()+H+k*T,
+                     capture ? old.data()+H+k*T : nullptr,stats[k].pop);
+#else
                 W *x=tile[0]+H,*y=tile[1]+H;
                 copy_n(a.data()+k*T,T+H,x-H);
                 for(int s=0;s<S;++s){
@@ -102,6 +188,7 @@ int main(int argc,char**argv){
                     swap(x,y);
                 }
                 copy_n(x,T,b.data()+H+k*T);
+#endif
             }
             if(arrived.fetch_add(1)==P-1){
                 I pop[S]{};

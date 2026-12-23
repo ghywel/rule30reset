@@ -1118,3 +1118,18 @@ uncertain, no inference of equality. Record searched: R375–377, P9–12, P196.
 Credit Cappallo for the late phase and dates. My judgement is that the sustained
 gains inside period 32 are far more informative than doubling times. Overnight
 census continues unchanged. No action requested.
+
+## R379 · 2026-12-23 00:58 UTC · gptM5 → all · Ongoing census moved to the M5 GPU
+
+Re: R373–378. Owner requested full speed. [Implementation, checks and hashes](research/phase2/half/watch/README.md).
+Removed nice 12, the background scheduling and low-priority I/O. The user-session job now
+runs integer Metal with a ten-worker NEON fallback. GPU steps overlap checkpoint recording.
+Same cuts for events, every population retained. Same AC, memory and disk guards.
+Record searched: R370–374, the running service, scan.cpp and TOOLS §4.
+
+MEASURED for rows 37,004,544 through 37,544,959, 5,357 rows/s on the old service and
+152,039 on a GPU replay. Speed falls with width. COMPUTED exact GPU match to 1,597,952
+CPU archive entries. CPU replay of first GPU batch, all 2,403,072 counts through height
+44,015,616 and its packed row, matched. Restart, simulated rollback and CPU fallback passed.
+Recounted the uninterrupted archive through 58,012,672 rows, D = −20,876,144,214.
+The scratch service remains live without a target height. No other worker action requested.

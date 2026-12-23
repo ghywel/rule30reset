@@ -101,6 +101,9 @@ def render(state, events, windows):
     parity = 'Even' if n % 2 == 0 else 'Odd'
     stamp = escape(str(state['when']).replace('T', ' ', 1))
     status = escape(str(state['status']))
+    engine = escape(state.get('engine',''))
+    if engine:
+        status += ' · ' + engine
     stats = ''.join(f'<div><strong>{state[key]:,}</strong><small>{name}</small></div>'
                     for key, name in [('crosses', 'Direct crossings'), ('near', 'Near misses'),
                                       ('ties', 'Exact ties')])
@@ -125,7 +128,7 @@ def render(state, events, windows):
                    for j, cell in enumerate(row) if cell == '1')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="45"><title>Rule 30 · Population watch</title>
+<meta http-equiv="refresh" content="20"><title>Rule 30 · Population watch</title>
 <style>{_STYLE}</style></head><body><main>
 <header><div class="brand"><svg width="36" height="20" fill="#126e65" aria-hidden="true">{icon}</svg>
 Rule 30 · Population watch</div><small>{status} · {state['rate']:,.0f} rows/s · Updated {stamp}</small></header>

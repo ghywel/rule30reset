@@ -25,6 +25,7 @@ RADIUS = 100
 BASE = 1 << 24
 REF = '7e11f9943b1bb8f172aef7b0deeb70ba6b597aa06f9157a094300803e7fc257d'
 HALT = False
+WORKERS = min(10, os.cpu_count() or 1)
 
 def stamp():
     return datetime.now().astimezone().isoformat(timespec='seconds')
@@ -111,7 +112,7 @@ def observe(db,s,pop):
     db.executemany('INSERT INTO windows VALUES(?,?,?,?,?,?)',windows)
     s.update(n=n,d=d,even=local[0],odd=local[1],best_even=best[0],best_odd=best[1])
 
-def commit(root,db,old,row,counts,end,reference=None,elapsed=0):
+def commit(root,db,old,row,counts,end,reference=None,elapsed=0,on_sealed=None):
     """Install immutable row before publishing its pointer and all events in one transaction."""
     s=dict(old)
     assert counts.stat().st_size==8*(end-s['n']) and end>s['n']
@@ -126,6 +127,10 @@ def commit(root,db,old,row,counts,end,reference=None,elapsed=0):
         os.fsync(f.fileno())
     digest=sha(tmp)
     tmp.replace(root/filename)
+    if on_sealed:
+        # Both completed files are now separate from the next scan's outputs.
+        # Only the main loop can commit a batch, in sequence, after a clean exit.
+        on_sealed(end, filename)
     with db,counts.open('rb') as stream:
         source=reference.open('rb') if reference else None
         try:
@@ -210,17 +215,46 @@ def shutdown(*_):
     global HALT
     HALT=True
 
+def scan_plan(n,metal):
+    # Scale the number of rows between checkpoints with the changing row width.
+    # Both scanners accept exactly the same restart files and multiples of 256.
+    work = 100_000_000_000_000 if metal else 20_000_000_000_000
+    size = max(256,min(1<<22,(work//max(n,1))//256*256))
+    end = n+size
+    prog = './scan-metal' if metal else './scan'
+    return end, [prog,str(n),str(end),str(WORKERS)]
+
 def supervise(root,db):
     signal.signal(signal.SIGTERM,shutdown)
     signal.signal(signal.SIGINT,shutdown)
     s=resume(root,db)
+    metal=os.access(root/'scan-metal',os.X_OK)
     running=None
     wake=None
     last_status=None
+    end=started=None
+
+    def launch(n,filename):
+        nonlocal running,started,end
+        assert running is None
+        end,args=scan_plan(n,metal)
+        args.extend([filename or '-','next.bin','counts.tmp'])
+        started=time.monotonic()
+        running=subprocess.Popen(args,cwd=root)
+
+    def overlap(n,filename):
+        if metal and not HALT and not gate(root):
+            launch(n,filename)
+
     try:
         while not HALT:
             wait=gate(root)
             status=wait or 'Running'
+            if wait and running is not None:
+                if running.poll() is None:
+                    running.terminate()
+                    running.wait()
+                running=None
             if wait and wake:
                 wake.terminate()
                 wake.wait()
@@ -234,12 +268,8 @@ def supervise(root,db):
             if not wake:
                 wake=subprocess.Popen(['/usr/bin/caffeinate','-s','-w',str(os.getpid())])
             n=s['n']
-            # Aim for roughly 40 s of work, in multiples of the 256-tick tile.
-            size=max(256,min(1<<20,(20_000_000_000_000//max(n,1))//256*256))
-            end=n+size
-            args=['./scan',str(n),str(end),'4',s['checkpoint'] or '-','next.bin','counts.tmp']
-            started=time.monotonic()
-            running=subprocess.Popen(args,cwd=root)
+            if running is None:
+                launch(n,s['checkpoint'])
             interrupted=False
             while running.poll() is None:
                 if HALT or gate(root):
@@ -249,9 +279,22 @@ def supervise(root,db):
                     break
                 try: running.wait(timeout=5)
                 except subprocess.TimeoutExpired: pass
+            code=running.returncode
+            running=None
             if interrupted:continue
-            if running.returncode:raise RuntimeError('scanner failed, exit %d'%running.returncode)
-            s=commit(root,db,s,root/'next.bin',root/'counts.tmp',end,elapsed=time.monotonic()-started)
+            if metal and code==2:
+                # Unavailable device or failed command. Discard the whole partial
+                # batch. The CPU overwrites both temporaries from the same row.
+                print('Metal unavailable at row %d, continuing on CPU'%n, file=sys.stderr,flush=True)
+                metal=False
+                continue
+            if code:raise RuntimeError('scanner failed, exit %d'%code)
+            s['engine']='Metal GPU' if metal else 'CPU · %d workers'%WORKERS
+            sealed=root/'committing.tmp'
+            (root/'counts.tmp').replace(sealed)
+            s=commit(root,db,s,root/'next.bin',sealed,end,
+                     elapsed=time.monotonic()-started,on_sealed=overlap)
+            sealed.unlink()
             publish(root,db,s,'Running')
     finally:
         for p in (running,wake):
