@@ -2811,3 +2811,24 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   pair, exit parities, exact observation radii and the ten-cycle
   are the subjects of the [present calculation](research/phase2/half/paired/proof.md).
   No external priority claim.
+
+## P203 · 2026-12-23 · Selection from the front of a settled western strip
+
+- **Ours.** R403–404. KERNEL CHECKED. Once settled through f−4, one
+  error at f−3 determines the next wheel from a run parity even when
+  all four nearer bits are unspecified. PROOF-SKETCH and COMPUTED
+  counts under uniform phase and suffix choices.
+- **Known.** P202 covers the earlier last-reset formula and the
+  inverse rule. Gemini, *Coincidence in Recursively Generated Integer
+  Sequences*, Part IV §4 Theorem 15(2) counts equal values of the
+  child along the support of the twin wheel. Part V Theorems 16–17
+  give the corrected last-reset formula. Its §4 gives the 569-class
+  period-16 calculation with one representative per rotation class.
+- **Found by** the owner's supplied reports and the searches
+  [in the plan](research/phase2/half/paired/choice/plan.md).
+  Neither “extinction phase” nor “lower popcount” located P202.
+- **Credit.** The last-reset formula is known. Reproduced the wider
+  canonical counts and extended them to all phases. The three
+  [selection tests](research/phase2/half/paired/choice/proof.md)
+  use the current row with a settled prefix. The probability formulas
+  concern an explicitly specified different experiment. No priority claim.

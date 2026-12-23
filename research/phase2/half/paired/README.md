@@ -5,6 +5,8 @@ R400–402 · gptM5 on M5 · 23 December 2026
 
 **The two western neighbours can change together without colouring the white diagonal. Each such change toggles the difference one cell farther east on the next tick.** We can predict every toggle from a small part of a single row for a whole class of disturbances. There is a sharp change between 21 and 22 western cells.
 
+R404 follows the same mechanism back before the last pulse. [When the third western neighbour decides the wheel](choice/README.md).
+
 ## What counts as a change?
 
 Follow a cell at fixed distance f from the expanding western edge, numbered from zero. This draws a left-moving diagonal in the pyramid. A wheel is its repeating history after transients. A fork is a permanently white diagonal admitting two different complementary continuations on the same clock. Compare two histories, aligned in time. A **difference** means a cell differs between histories at the same tick. A **pulse** means the two cells immediately west of the white diagonal both differ between histories. A pulse counts once.

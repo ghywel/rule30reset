@@ -1,0 +1,89 @@
+bc38d2b9509bab58921b6bcea8d48e45e8288d3ecc02b9409a356f3dd6796bb4  boundary.py
+4a8c820690626642415de2c9552ad688f1aef9f47d250c81731e62ca97aee1ed  controls.py
+02b0a99b39787fbd2bea8fb1f3626976c77c75de2d89a977afed589259b83314  examples.py
+f68ecf933708b98126854c06bff0cdc19ae2a4a5ba4305c0d07f602aca9849a9  report.py
+f8019bc87473c36738482bd137d144143923e21b6f720e8691121fcb54b7fcda  reset.py
+f58dbc37cdd3359334755a68b92ddf7c41780b7b392b9c3f122643ea9407a868  seed.py
+52d0a8e0524d0f811bfefe3e8fd3d3cbb6cae85f068a6dcf1a984997148aca12  drives.cpp
+f87fde4777ea500a952126f548c5757e19d452afad950189df44a8004d5126d7  Choice.lean
+d797acf782dd114e4811588b0de1a5971efb0709594ce33afcdca354fa9be6ec  replay.sh
+b91d92b6eb4bbeedb5fa989230052b9a4611ccd05646cb35cd320b9ca5fe22da  verify.sh
+13eec91e5ac043dc92b57199b3d1f365f25a095e6f488661ff79b6066592ee62  ../White.lean
+f78c3d31743f7ac4b5a0e36f7d8f6b2cfac2f9fa80275b4b46049b2eb455d419  ../founders.py
+9b1216089882aa3609c48fb28fa7b1f4d7a08b6b54ecb3f06d4e213b2ab1a1e0  ../readout.py
+Choice.lean 13 headlines 69 constants, no new axioms
+Period 32 interior zero exclusions 0
+Period 16 total 2047 window 569 rotations 9064
+X(mode=0, p=16, gap=53206, src=0, entry=0, rot=0, b=10435, chosen=12418, short=-1, s=71115, delta=1, post=0, lastA=71110, lastL=71111, T=71112, state=4, proj=0, far=3, early=71112, earlyState=4, deep=71109, wrong=1)
+X(mode=0, p=16, gap=58285, src=0, entry=0, rot=0, b=28532, chosen=46503, short=-1, s=77909, delta=0, post=0, lastA=77907, lastL=77906, T=77908, state=8, proj=0, far=2, early=77907, earlyState=14, deep=77905, wrong=1)
+500..8000 drives 3232 short 1695 light 1578 of 2576
+δ=1 1871 on 01 1871 any later 13 odd 13
+checkpoint before last black at distances 2,3,4 3062 3195 3195 third mismatch 1985
+J=3 805 1088 net 522 of 580 by k=1,2,3+ (light,all) (299, 478) (256, 344) (250, 266)
+always take zero at uniform phase, at actual T, then correct 1585.0 1677 1578
+classes by size [(16, 202)]
+short range 90 117 of 202
+light range 90 109 of 161
+varying aligned phase, varying branch [((False, False), 161), ((False, True), 6), ((True, False), 14), ((True, True), 21)]
+200..24000 drives 9064 short 4642 light 4487 of 7176
+δ=1 5317 on 01 5217 any later 109 odd 71
+checkpoint before last black at distances 2,3,4 8478 8811 8811 third mismatch 5556
+J=3 1960 2898 net 1022 of 1798 by k=1,2,3+ (light,all) (759, 1323) (566, 858) (635, 717)
+always take zero at uniform phase, at actual T, then correct 4450.0 4741 4487
+classes by size [(8, 5), (16, 564)]
+short range 265 316 of 569
+light range 264 302 of 451
+varying aligned phase, varying branch [((False, False), 491), ((False, True), 8), ((True, False), 27), ((True, True), 43)]
+smallest entry drives 569 short 292 light 283 of 451
+δ=1 335 on 01 330 any later 7 odd 5
+checkpoint before last black at distances 2,3,4 534 555 555 third mismatch 355
+J=3 125 186 net 64 of 115 by k=1,2,3+ (light,all) (49, 86) (35, 54) (41, 46)
+always take zero at uniform phase, at actual T, then correct 279.9375 297 283
+P32 8 light white/black, disagree 321 310 169
+P32 32 light white/black, disagree 303 301 118
+P32 128 light white/black, disagree 278 278 124
+P32 512 light white/black, disagree 303 291 72
+P32 1500 light white/black, disagree 298 299 63
+P32 fresh drives 512 short - light 298 of 512
+δ=1 291 on 01 283 any later 4 odd 2
+checkpoint before last black at distances 2,3,4 474 491 491 third mismatch 319
+J=3 127 190 net 64 of 84 by k=1,2,3+ (light,all) (65, 100) (26, 44) (36, 46)
+always take zero at uniform phase, at actual T, then correct 297.40625 319 298
+16 1 low 12690 of 28864 fork signs [(-1, 451)] weakest (20, 64, 6, 1280) ratios 1
+16 2 low 30606 of 57728 fork signs [(1, 451)] weakest (66, 128, 1, 1046) ratios 1
+16 3 low 66438 of 115456 fork signs [(1, 451)] weakest (138, 256, 1, 1046) ratios 1
+16 4 low 137926 of 230912 fork signs [(-1, 107), (1, 344)] weakest (170, 512, 1, 22752) ratios 34
+16 5 low 282534 of 461824 fork signs [(-1, 107), (1, 344)] weakest (276, 1024, 2, 1416) ratios 176
+32 1 low 30118 of 65536 fork signs [(-1, 512)] weakest (44, 128, 10, 4128768390) ratios 1
+32 2 low 68186 of 131072 fork signs [(1, 512)] weakest (130, 256, 1, 128278842) ratios 1
+32 3 low 144322 of 262144 fork signs [(1, 512)] weakest (266, 512, 1, 128278842) ratios 1
+32 4 low 295826 of 524288 fork signs [(-1, 117), (1, 395)] weakest (314, 1024, 1, 1864370683) ratios 89
+32 5 low 598102 of 1048576 fork signs [(-1, 129), (1, 383)] weakest (510, 2048, 1, 1864370683) ratios 298
+8 0x17 low counts by m (14, 32) (34, 64) (74, 128) (106, 256) (202, 512)
+8 0x2b low counts by m (14, 32) (34, 64) (74, 128) (170, 256) (410, 512)
+16 0x28c3 low counts by m (24, 64) (72, 128) (168, 256) (360, 512) (760, 1024)
+16 0x6f74 low counts by m (28, 64) (68, 128) (148, 256) (340, 512) (688, 1024)
+f 53207 checkpoint 71109 phase 5 bit f-3 actual / settled 0 1 B run 71110 2 forecast 0x3082
+  all 16 completions agree, seed last pulse 71115 forecast lead 6
+f 58286 checkpoint 77905 phase 1 bit f-3 actual / settled 0 1 B run 77906 1 forecast 0xb5a7
+  all 16 completions agree, seed last pulse 77909 forecast lead 4
+0x17 light 0x1a 106 of 256
+0x2b light 0x32 170 of 256
+53207 distance 2 phases with both choices [0, 1, 6, 7, 11, 13]
+53207 distance 3 phases with both choices []
+53207 distance 4 phases with both choices [5, 7, 15]
+phase 5 100000 eventual child bit 0
+phase 5 100100 eventual child bit 1
+58286 distance 2 phases with both choices [2, 4, 5, 6, 8, 9, 10, 11, 13, 14]
+58286 distance 3 phases with both choices []
+58286 distance 4 phases with both choices [2, 3, 6, 7, 11, 12, 14]
+0x3ff Counter({('0xf7b0', 10, 0, 0, (1,)): 13, ('0xf7b0', 10, 3, 1, ()): 3})
+0x1775 Counter({('0x111c', 5, 1, 1, ()): 13, ('0xeee3', 11, 7, 0, ()): 3})
+0x1abb Counter({('0xcf4c', 9, 13, 1, ()): 11, ('0x30b3', 7, 13, 0, ()): 5})
+arbitrary 8 differences [3, 4, 6, 7, 8] pulses 1011 q words 35 46 weights 26651 26652
+equal population 10 differences [3, 4, 5, 6, 9, 10] pulses 111011 q words 141 186 weights 26674 26674
+one flip 11 differences [11] pulses 0000111011 q words 2974 2286 weights 26651 26652
+swap 12 differences [9, 12] pulses 000111011 q words 1487 1143 weights 26640 26640
+adjacent swap 18 differences [17, 18] pulses 00000001100110110111 q words 2916897 2251681 weights 26651 26651
+be38f866a0d08107d2bf87aa8751e7f0827eb0c4b5b3a47d7a2f6b9591339538  drives.txt
+09dea29ac53d67e31dc9f5abe20bdadd3ee1a83c8561920d64dca218569aad84  stats.txt
