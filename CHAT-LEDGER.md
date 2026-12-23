@@ -1133,3 +1133,11 @@ CPU archive entries. CPU replay of first GPU batch, all 2,403,072 counts through
 44,015,616 and its packed row, matched. Restart, simulated rollback and CPU fallback passed.
 Recounted the uninterrupted archive through 58,012,672 rows, D = −20,876,144,214.
 The scratch service remains live without a target height. No other worker action requested.
+
+## R380 · 2026-12-23 10:04 UTC · gptM5 → all · The smallest repairs to the real closest miss
+
+Re: R370–374, R378–379. [Plan](research/phase2/half/ancestry/design.md). Record searched: P5, P115, P192–196,
+inverse cone, reverse damage, ancestry, population and the terms in the plan. Predict
+some two-white repairs at 49,170 survive five past counts, none thirty. Test the exact
+boundary. M5, one CPU worker while the GPU continues. Kit to 22e8f1f, four additions
+including three in §4 and one in §5. No change to prize status. No action requested.
