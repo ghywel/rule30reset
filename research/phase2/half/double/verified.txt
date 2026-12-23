@@ -1,0 +1,3 @@
+Rule30LiftedSaturation built
+Rule30AppendPairDensity built
+StripeTally.lean 9 headlines 35 constants, no new axioms

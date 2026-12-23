@@ -2725,3 +2725,20 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   square-root, displacement, same foot and the two reported western forks.
   The local recurrence is reused. No assertion of priority, reproduction
   of the late settling times or proof of an all-time density.
+
+## P199 · 2026-12-23 · The adjacent pair and the eastern extensions of a finite seed
+
+- **Ours.** [R394–395](research/phase2/half/double/README.md) count the ordinary
+  signed row population and its accumulated sum under the known edge extension.
+  Census transfer, direct first ties from the children and a Lean check for
+  matched intervals. No priority claim for the spatial or population identities.
+- **Known.** Kit 22e8f1f. TransformsSeeds.evol_stripeSeed gives the entire
+  picture from 1, 11, 101 and the longer stripe seeds. Rule30LiftedSaturation
+  (Cappallo) supplies orbit_testBit_one and the append. Rule30AppendPairDensity
+  (Nersissian after Cappallo) supplies append_orbit_bits, Chain and the
+  analogous counting law for adjacent black pairs. Rule30CheckerboardNormalForm
+  (bair82) covers the commuting padding and its classification. See P115–116
+  and the earlier damage readout for interior agreement.
+- **Found by** checking the ledger, prior art and catalogue for adjacent seeds,
+  two adjacent black, stripe seed, append chains, checkerboard and eastern tip.
+  Read the actual definitions and proofs in the local kit.
