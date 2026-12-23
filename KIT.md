@@ -1,13 +1,13 @@
-<!-- kit-commit: 22e8f1f 2026-12-23 -->
+<!-- kit-commit: a7c9e3c 2026-12-23 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `22e8f1f` (main, 2026-12-23),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a7c9e3c` (main, 2026-12-23),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 938 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 957 modules under `lean/Ruliology/` (182 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:01 UTC on 23 December the portal held 711 entries, 708 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -144,6 +144,14 @@ graph TD
   successive gaps after a kick are one of nine pairs, and no right half kicks once in four for ever (`Rule30UniformEntry`,
   `Rule30AlternatingArrivals`). If the centre alternates, Lowry's net, shell and odd kicks are aperiodic on each phase.
   An alternating singleton tail has arbitrarily late returns in both white phases modulo four (`Rule30EventReturns`).
+
+**Consequences on the actual eastern slice.** Under period two or least period four the singleton
+must avoid every aligned rung of its corresponding lock tower at every depth
+(`Rule30SingletonTowerAvoidance`). Period three would force an aperiodic phase at +2.
+Aligned 0011 forces one at +2 phase 3. Aligned 0001 forces one at +2 phase 0 and +3 phase 3
+(`Rule30XorBoundaryBasinCollapse`). For period three, emptiness of the core left by repeatedly
+removing vertices with no incoming or no outgoing edge descends from depth D to positive depths
+below it on each skeleton (`Rule30PeriodThreeBiPeelDescent`).
 
 For any fixed stack of inverse ticks, a synchronizing segment makes all four possible input states agree.
 If each reference driver has such segments arbitrarily deep, one common depth works for all competing initial
@@ -291,7 +299,18 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   with fixed local one-tick updates are constants, projections and their complements
   (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
   fixed-radius updates arbitrarily deep inside the seed cone (`Rule30DeepPairProjection`).
+  Every nonconstant exact unit-stride Boolean factor of width w at positive lag is onto.
+  Each nonempty output word has exactly 2^(w−1) preimages at the corresponding input width
+  (`Rule30FactorBalanceAndSurjectivity`).
   The language of two adjacent columns over arbitrary rows is nonregular (`Rule30TwoColumnNotRegular`).
+  At length L≥2 its size lies in [3·2^L−2,4^L), compared with (L+1)·2^L for rule 210.
+  Strict separation from 210 for all L≥5 is conditional (`Rule30TwoColumnSpectrum`,
+  `Rule30MaskedClasses`). No fixed sitewise background flips translate rule 210's defect
+  evolution to rule 30's (`Rule30DefectClusterComparison`).
+- **Coupled clocks.** For 0011, adjacent-depth pure future injectivity holds exactly through
+  depth five (`Rule30XorBoundaryDefectSlabs`). For 0001 at positive depth d,
+  two-sided tail injectivity holds exactly through depth eleven
+  (`Rule30PeriodFourEtherCoreAndRelays`).
 - **The sharp G mass floor fails.** Galindo constructs arbitrarily late G words with H = 7A + 9 and even H = 7A + 8. Any natural-coefficient G floor H ≤ qA + d needs q ≥ 7, with d ≥ 9 at slope seven. `Rule30MassCounterexamples`.
 - **Irreducible controls for Q01.** Beside either eventually constant wall, every nonzero finite left start has column −1 word complexity p(n)−n → ∞ (`Rule30ConstantWallComplexity`). An irreducible radius-two automaton reproduces that dynamics on even depths and has immortal finite starts. An irreducible 2-adic control emits the same trace while surviving forever (`Rule30CABarriers`).
 - **Settled left edge.** No spatially and temporally periodic full-line history can agree with a sufficiently old singleton left edge over the explicit interval in `Rule30EffectiveCyclicStrips`. Both the age and width depend on the tested periods.
@@ -392,6 +411,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30PeriodThreeCoupled001`, `Rule30PeriodFourCoupled0011`, `Rule30PeriodFourCoupledEntry`).
   Isolated blacks can be erased from passing periodic restarts, while a fixed residue table cannot
   decide late double-pulse first returns (`Rule30PeriodicRestartFailure`, `Rule30DoublePulseWindows`).
+- **Returns and delays.** Length-n failure-free prefixes with every black burst of length
+  at least two number at most 113560·(259/200)^n (`Rule30ReturnCoalescenceAndGrowth`).
+  For j≥3 the minimum bit count for white-return coalescence lies between (2j+5)/9 and
+  2j+3 (`Rule30CoalescenceDivergence`). A tick-one match of the first 20+7k cells of
+  `etherRow 3 0` forces the oddness pattern for gate samples i<24k+35 (`Rule30EtherDelaySlope`).
 - **Western tails.** Three consecutive reset-free western tails force the first eventually constant
   or repeating 00111 up to phase. Two white left-moving rays 2m+1 apart force eventual periods ≤2^m
   between them (`Rule30RayEntropyAndDryCollapse`).
