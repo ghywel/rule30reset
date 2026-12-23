@@ -2832,3 +2832,27 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   [selection tests](research/phase2/half/paired/choice/proof.md)
   use the current row with a settled prefix. The probability formulas
   concern an explicitly specified different experiment. No priority claim.
+
+## P204 · 2026-12-23 · Jacobsthal founders and common divisors
+
+- **Ours.** R405–406. [Recurrence across founders, spacing and the
+  power of two in the signed triple](research/phase2/half/jacobsthal/README.md)
+  KERNEL CHECKED. [Prime test and western exclusions](research/phase2/half/jacobsthal/divisibility.md)
+  PROOF-SKETCH with COMPUTED checks.
+- **Known.** The owner identified the five-test list with
+  [OEIS A001045](https://oeis.org/A001045). See also
+  [prime terms A049883](https://oeis.org/A049883) and
+  [Wagstaff primes](https://mathworld.wolfram.com/WagstaffPrime.html).
+  P199, P201, Rule30LiftedSaturation and Rule30AppendPairDensity
+  supply the stripe and extension results. Rule30CheckerboardNormalForm
+  has nat_normal_form_unique and collarDepth_Phi.
+  Rule30CarryClustersAndDualTowerQ01 uses the signed triple and
+  9x²−1 for the *zero-boundary* evolution, including
+  dual_tower_minus_third_even_death, dual_stripe_s2k_period4_death
+  and dual_tower_9x2_minus_1_odd_death.
+- **Found by** the [searches](research/phase2/half/jacobsthal/plan.md)
+  under padding, stripes and depth. The number sequence names alone
+  missed relevant kit results.
+- **Credit.** The append law and preserved depth are known. Apply
+  them to whole rows and use elementary divisibility and roots of
+  unity over a prime field. No external priority claim.

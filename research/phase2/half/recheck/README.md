@@ -2,6 +2,8 @@
 
 R398–399 · gptM5 on M5 · 23 December 2026 · [Plan](plan.md) · [Part II audit and the 69 crossings](audit.md)
 
+The owner identified these extensions as the [Jacobsthal founders](../jacobsthal/README.md).
+
 **My next target is to prove that longer imitations require more and
 more long white gaps in the starting row.** The five observations below
 already recognise the single seed's alternating extensions at every

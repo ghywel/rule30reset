@@ -27,3 +27,28 @@ integer. If false, distinguish the founder itself from the other
 members. Compare at most 128 ticks, indices 2..320 and all
 spacings 3..320. Use the known append and five-test proofs as
 the base for formal verification. No population census access.
+
+## Western prefix certificate
+
+The small-index argument led to a stronger check. A factor at
+k=2t−c would put the scaled leading bits of 3 times the singleton
+near an integer plus or minus one power of two. Check all eight
+western phases at width 64 with c=0..55 and all earlier ticks
+from 32. Expected sharp result k≤2t−56. Also test 32 phases
+through position 87,867 with a 32-bit window, at most 32×87,836
+tests. Prediction (0.85) that all these windows exclude such a
+factor once that western prefix is periodic. A failure would
+give only a shorter uniform bound, never proof of a factor.
+Recompute the western rows independently of the live job.
+
+## Outcome
+
+R406. All three predictions held. [Lean](Jacobsthal.lean) checks
+the recurrence, spacing, greatest common divisor and index.
+The [western calculation](west.py) found no ambiguous windows.
+Rechecking the small sharp case by evolving 21 corrected an
+initial scratch index. The residue of n at tick 32 and gap 8
+is 6, not 1. The [prime test](divisibility.md#a-test-using-only-the-singleton)
+then exposed an instructive failure at gap eight and tick two.
+The factors pick out incompatible classes. The short arithmetic
+proofs and western deductions await an independent reader.

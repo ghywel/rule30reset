@@ -1,0 +1,40 @@
+460f9726d43c01d66fddf21eafa893ae1e01221cddaf65043686528b9c0f6cb6  Jacobsthal.lean
+c1a60e2a7eb73a6b0386525f9dccc22af61bd51fbcdc1bbbfce1dd3610fc99fc  check.py
+d712be8641c352d0374d3f53300861f3a1babde7f8a829e885a370a0e9b539e4  west.py
+0a28c2ccca3db5ae103035afc4fb6611e4332df1ac9cff645f4e8eb43d144234  verify.sh
+962cea07bf7ec4886c1da3120e78bf1e083b7e6639eea270ecd1e0c88424906a  ../recheck/Five.lean
+0320560c5c468cd66e95b50fda096ca05f3a8c496868c50ce36f4be378d102fe  ../double/StripeTally.lean
+Rule30LiftedSaturation built
+Rule30AppendPairDensity built
+StripeTally.lean 9 headlines 35 constants, no new axioms
+Five.lean 11 headlines 47 constants, no new axioms
+Jacobsthal.lean 15 headlines 69 constants, no new axioms
+n, J_n, binary, first even tick white in zero-boundary half
+2 1 1 2
+3 3 11 6
+4 5 101 4
+5 11 1011 6
+6 21 10101 6
+7 43 101011 10
+8 85 1010101 8
+9 171 10101011 10
+10 341 101010101 10
+11 683 1010101011 14
+tick 0 rows [1, 3, 5, 11, 21, 43, 85, 171] gcd for index 2 and 7 1
+tick 1 rows [7, 13, 27, 53, 107, 213, 427, 853] gcd for index 2 and 7 1
+tick 2 rows [25, 51, 101, 203, 405, 811, 1621, 3243] gcd for index 2 and 7 1
+tick 3 rows [111, 221, 443, 885, 1771, 3541, 7083, 14165] gcd for index 2 and 7 1
+prime test across 129 ticks at gaps [3, 4, 5, 7, 11, 13, 17, 19, 23, 31]
+gap 8 tick 2 pairs (index, gcd) [(2, 5), (3, 17), (4, 1), (5, 1), (6, 5), (7, 1), (8, 1), (9, 1)]
+first positive tick and index modulo k through tick 128 [(3, (1, 1)), (4, (2, 2)), (5, (3, 1)), (6, (7, 5)), (7, (11, 2)), (8, (8, 1)), (9, (28, 0)), (10, (11, 9)), (11, (92, 2))]
+k 3 t 1 indices 4 7 rows 27 213 gcd 3
+k 4 t 2 indices 2 6 rows 25 405 gcd 5
+k 5 t 3 indices 6 11 rows 1771 56661 gcd 11
+k 7 t 11 indices 2 9 rows 7287855 932845397 gcd 43
+k 11 t 92 indices 2 13 rows 38485661988447257626456059573189089575775919828113628753 78818635752339983618982010005891255451189083807976711686827 gcd 683
+All identities, leads and width exclusions checked.
+width 64 period return 91 99 3P digest 67243f903161b0f4ef1efe999afedbefe87b03ec5fbe5a4c7657b833391321ce
+small minimum distance 6
+equality cases from 32 through 90 (tick, gap, index class) [(32, 8, 6)]
+width 87868 period return 131072 131104 3P digest 6738feea371627941620c442394cb194776c850e7013df1649f9e78156decfac
+large windows 2810752 ambiguous 0 first []
