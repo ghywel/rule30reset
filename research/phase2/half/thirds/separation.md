@@ -51,10 +51,13 @@ Indeed after division by two only even powers remain. It must be zero.
 Remove it and divide by z. Both readings still vanish. Repeat to exhaust
 the finite word. Conversely the genuine update has F identically zero.
 
-COMPUTED. [Five Lean headlines](verified.txt) verify the bounded coefficient
-argument, the local equivalence and the induction on east-first lists in
-[TwoBases.lean](TwoBases.lean). The identification with the polynomial
-of proposed rows above is a hand derivation. The proof does not claim a
+COMPUTED. [Ten Lean headlines](verified.txt) verify the bounded coefficient
+argument, the local equivalence, the induction on east-first lists and
+the polynomial identification in [TwoBases.lean](TwoBases.lean).
+The theorem binary_iff uses the two integer readings directly. In fact
+either **+3 or −3 alone** suffices, as verified in ternary_iff. The first
+nonzero coefficient would have to be divisible by three. See the
+[smallest single-base test and its limits](periodic.md). The proof does not claim a
 computational saving. The two full integers retain positional information.
 
 ## How the seed can fool even a large periodic check

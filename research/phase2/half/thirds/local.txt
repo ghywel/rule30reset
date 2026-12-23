@@ -1,0 +1,4 @@
+width 1171096582 previous I64 -42264 new I64 48540
+width 1509772168 previous I64 75200 new I64 -4668
+width 174320038907 previous I64 -449296 new I64 771756
+Ray sample agrees

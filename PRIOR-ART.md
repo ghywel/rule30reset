@@ -2702,3 +2702,26 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   interruption, empty event, 000, 101, three active, charge, 3R − 2H, population
   and the earlier forecast. The known input is the inversion, census and wave
   structure. No external priority or submission claim for the extensions.
+
+## P198 · 2026-12-23 · The shared multiplier, authenticating an update and the western integral
+
+- **Ours.** [R385–390](research/phase2/half/thirds/README.md) eliminate the
+  adjacent-pair count in the weighted row identity. The resulting multiplier
+  is −3/2 exactly at 1 and −2. Two checks with signed bases, or one ternary
+  check, authenticate a proposed transition with its empty tags. False first
+  ties show limits of aggregated observations. The extended western integral,
+  position effect and correlation measurement are conditional on the inputs
+  and assumptions described there.
+- **Known.** R200, S45 and [the damage calculation §4](research/phase2/representation/damage-pyramid/README.md)
+  already contain the moving-edge tripling and its change of origin.
+  P167 and R384 give the counts and weighted emptiness, P195 and P197
+  the earlier tally and ancestry tests. P196 credits the western rule and
+  [Cappallo's two phase inputs](https://hexagonmath.org/pdf/2612.00525v2#page=3).
+  R375 gives the integrated forecast. P166, R319 and P193, especially
+  [M332](research/phase2/population/displacements/README.md), supply the
+  independent-row comparison and the 19 exact correlations.
+- **Found by** searching the record for tripling, negabinary, fixed frame,
+  −3/2, empty charge, crossover, settled contribution, population,
+  square-root, displacement, same foot and the two reported western forks.
+  The local recurrence is reused. No assertion of priority, reproduction
+  of the late settling times or proof of an all-time density.

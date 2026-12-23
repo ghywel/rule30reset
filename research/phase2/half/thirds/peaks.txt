@@ -1,0 +1,16 @@
+w 497613141 64I -38471510923440 64M -16 next 12
+black share - 1/2 -2.511991539226654e-10
+mean index white minus black -2415.7527485231744
+black minus white, reversed order 793914075156.2087
+w 1329772468 64I 9368246548568 64M 4 next 0
+black share - 1/2 2.3500260948401587e-11
+mean index white minus black 220.0937385202635
+black minus white, reversed order -193257254348.8276
+w 113617093183 64I -40755130396928308 64M -8 next 2
+black share - 1/2 -5.500932848135177e-13
+mean index white minus black -11209.436776524768
+black minus white, reversed order 841195125911964.1
+w 269038418696 64I 73107915998346548 64M 20 next -4
+black share - 1/2 5.80772072469526e-13
+mean index white minus black 8491.494677657547
+black minus white, reversed order -1508886542890782.0

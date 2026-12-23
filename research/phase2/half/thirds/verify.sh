@@ -29,7 +29,7 @@ print(mod+".lean", len(x["headlines"]), "headlines",
       x["replay"]["constants"], "constants, no new axioms")
 PY
 }
-check TwoBases both bounds site decode authenticate
+check TwoBases both bounds site decode authenticate expand polynomial binary_iff honest ternary_iff
 lean --run "$kit/Check.lean" TwoBases --claim partial \
   --headline Ruliology.CellularAutomata.Rule30TwoBases.noSuchHeadline > control.log 2>&1 || true
 python3 -I - <<'PY'

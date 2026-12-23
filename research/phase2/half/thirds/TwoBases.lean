@@ -106,4 +106,86 @@ theorem authenticate (xs : List Slot) (ok : tagged false xs) :
         simp [readAt, h.1, ih h.2]
     exact fun h => ⟨all _ _ h,all _ _ h⟩
 
+/-- The parent is zero at the final two places. -/
+def padded (a b : Bool) : List Slot → Prop
+  | [] => a = false ∧ b = false
+  | (c,_,_)::xs => padded b c xs
+
+def val (z : Int) (f : Slot → Bool) : List Slot → Int
+  | [] => 0
+  | s::xs => bit (f s) + z * val z f xs
+
+def X (z : Int) := val z (fun s => s.1)
+def Y (z : Int) := val z (fun s => s.2.1)
+def H (z : Int) := val z (fun s => s.2.2)
+
+/-- P − U at the current and later sites. -/
+def marked (z : Int) (b : Bool) : List Slot → Int
+  | [] => 0
+  | (c,y,h)::xs => bit (b || y || h) + z * marked z c xs
+
+def error (z : Int) (b : Bool) (xs : List Slot) : Int :=
+  (1+z) * Y z xs + (1+z+z*z) * X z xs - (2+z) * marked z b xs + z * H z xs
+
+theorem join (b y h : Bool) (ok : h = true → b = false ∧ y = false) :
+    bit (b || y || h) = bit b + bit y + bit h - bit b * bit y := by
+  cases b <;> cases y <;> cases h <;> simp_all [bit]
+
+theorem expand (z : Int) (xs : List Slot) (a b v : Bool)
+    (ok : tagged b xs) (p : padded a b xs) :
+    readAt z (residual a b v xs) = error z b xs + (1+z)*bit b + bit a*bit v := by
+  induction xs generalizing a b v with
+  | nil =>
+    rcases p with ⟨rfl,rfl⟩
+    simp [residual,readAt,error,X,Y,H,val,marked,bit]
+  | cons s xs ih =>
+    obtain ⟨c,y,h⟩ := s
+    rw [tagged] at ok
+    rw [padded] at p
+    rw [residual,readAt,ih b c y ok.2 p]
+    simp only [coeff,error,X,Y,H,val,marked,join b y h ok.1]
+    grind
+
+theorem polynomial (xs : List Slot) (ok : tagged false xs) (p : padded false false xs)
+    (z : Int) : readAt z (residual false false false xs) = error z false xs := by
+  simpa [bit] using expand z xs false false false ok p
+
+theorem binary_iff (xs : List Slot) (ok : tagged false xs) (p : padded false false xs) :
+    (3*Y 2 xs + 7*X 2 xs - 4*marked 2 false xs + 2*H 2 xs = 0 ∧
+     Y (-2) xs = 3*X (-2) xs - 2*H (-2) xs) ↔ correct false false xs := by
+  have eq := authenticate xs ok
+  dsimp only at eq
+  rw [polynomial xs ok p, polynomial xs ok p] at eq
+  simp only [error] at eq
+  rw [← eq]
+  omega
+
+theorem honest (xs : List Slot) (ok : tagged false xs) (p : padded false false xs)
+    (right : correct false false xs) (z : Int) : error z false xs = 0 := by
+  rw [← polynomial xs ok p]
+  have all (w : List Int) (h : ∀ a ∈ w, a = 0) : readAt z w = 0 := by
+    induction w with
+    | nil => rfl
+    | cons a w ih =>
+      rw [List.forall_mem_cons] at h
+      simp [readAt,h.1,ih h.2]
+  exact all _ ((decode false false false xs).mpr right)
+
+theorem ternary_iff (xs : List Slot) (ok : tagged false xs) (p : padded false false xs)
+    (z : Int) (choice : z = 3 ∨ z = -3) :
+    error z false xs = 0 ↔ correct false false xs := by
+  refine ⟨?_,fun r => honest xs ok p r z⟩
+  rw [← polynomial xs ok p, ← decode false]
+  have lim (w : List Int) (smallw : small w) (e : readAt z w = 0) :
+      ∀ i ∈ w, i = 0 := by
+    induction w with
+    | nil => simp
+    | cons a w ih =>
+      have ab := smallw a (by simp)
+      rw [readAt] at e
+      have pair : a = 0 ∧ readAt z w = 0 := by rcases choice with rfl|rfl <;> omega
+      rw [List.forall_mem_cons]
+      exact ⟨pair.1,ih (fun i hi => smallw i (by simp [hi])) pair.2⟩
+  exact lim _ (bounds false false false xs ok)
+
 end Ruliology.CellularAutomata.Rule30TwoBases

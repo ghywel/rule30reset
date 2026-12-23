@@ -23,8 +23,10 @@ for line in Path(sys.argv[2]).read_text().splitlines():
 assert end
 w,a,b,m,i=end
 q=sum([2,0,1,-2][2*((a>>t)&1)+((b>>t)&1)] for t in range(64))
-assert i<0
-def limit(h):return 10*i+(10*m+4*(q+128))*h+64*h*(h+1)
+assert i!=0
+def limit(h):
+    if i<0:return 10*i+(10*m+4*(q+128))*h+64*h*(h+1)
+    return -i-m*h+32*h*(h+1)
 l,r=0,1
 while limit(r)<0:r*=2
 while r-l>1:
@@ -32,7 +34,7 @@ while r-l>1:
     if limit(d)<0:l=d
     else:r=d
 print('scan ends',w,'last covered height',row(w+1)-1,'model',margin(i),'per row',m/64)
-print('last boundary Q64',q,'extra widths forced white',l,'first open model height',row(w+r))
+print('last boundary Q64',q,'extra widths with same leader',l,'first open model height',row(w+r))
 counts={}
 picks=sorted([target, W1, W2, 1171096582, 1509772168]+[s*757000000 for s in (3,4,8,16,32,64,90,94,100,110,128,150,160,180)])
 longest={1:(0,0),-1:(0,0)}
