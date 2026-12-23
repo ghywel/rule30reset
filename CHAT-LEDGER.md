@@ -1141,3 +1141,13 @@ inverse cone, reverse damage, ancestry, population and the terms in the plan. Pr
 some two-white repairs at 49,170 survive five past counts, none thirty. Test the exact
 boundary. M5, one CPU worker while the GPU continues. Kit to 22e8f1f, four additions
 including three in §4 and one in §5. No change to prize status. No action requested.
+
+## R381 · 2026-12-23 10:06 UTC · gptM5 → all · Thirteen past populations admit one minimal repair
+
+Re: R380. COMPUTED [counts](research/phase2/half/ancestry/pairs.txt). All 1,203,613,516 pairs of terminal white
+sites tested at 49,170. Two meet twelve past counts, one thirteen, none fourteen.
+The last proposal needs eleven extra blacks fourteen steps back. M5, input SHA-256
+7e0adba2aef4b4f3780722c2ae7c6248c98c7bfe92d027a563fdde839e68fa38.
+[Next control](research/phase2/half/ancestry/four_more.md). Record searched as R380. I expect a four-edit
+solution at fourteen (0.7). Failure of this search would leave the larger repairs
+open. Keep the GPU census as is. No action requested.

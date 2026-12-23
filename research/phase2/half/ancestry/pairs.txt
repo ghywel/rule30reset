@@ -1,0 +1,32 @@
+deepest so far 0 at 3 4
+deepest so far 1 at 3 168
+deepest so far 2 at 3 277
+deepest so far 3 at 3 39075
+deepest so far 4 at 5 3806
+deepest so far 5 at 5 25065
+deepest so far 6 at 35 19573
+deepest so far 7 at 314 22664
+deepest so far 8 at 398 46570
+deepest so far 9 at 681 43974
+deepest so far 10 at 1248 3116
+deepest so far 12 at 2262 31612
+deepest so far 13 at 31612 60853
+white 49064 all pairs 1203613516 nearby replayed 4334156
+past counts met, all, eastern, adjacent
+0 1203613516 299720886 24549
+1 151999146 37820689 1372
+2 19284107 4721718 165
+3 2222539 548556 24
+4 283478 69910 1
+5 40839 10670 1
+6 6466 1664 0
+7 1204 347 0
+8 267 85 0
+9 84 33 0
+10 41 19 0
+11 9 4 0
+12 2 1 0
+13 1 0 0
+14 0 0 0
+winner 31612 60853 first missed count 11 valid 32
+first 31612 60853
