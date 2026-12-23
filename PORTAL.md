@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-23 00:33 UTC, 706 entries, 94 portal-only -->
+<!-- portal-list: 2026-12-23 10:01 UTC, 711 entries, 97 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-23 00:33 UTC (706 entries)
-and kit main `63e2130`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-23 10:01 UTC (711 entries)
+and kit main `22e8f1f`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 706 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 711 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 94 of the 706 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 97 of the 711 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 14 |
 | Port | 5 |
-| Pending | 5 |
+| Pending | 8 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 94, of them 17 ours |
+| All | 97, of them 17 ours |
 
 ## Missed (14)
 
@@ -68,12 +68,15 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (5)
+## Pending (8)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261223-7cf466](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261223-7cf466) | 2026-12-23 | Mateo Molina with Gemini (Google) | Lean Verified, Human Verified | An arbitrary minimal-span width-w map after m Rule 30 updates has span w+2m. One-step fibre sizes vary on bi-infinite rows. Reversing composition for eight specified width-four tables fails fibre invariance at every positive lag. | [Kit PR #798](https://github.com/WolframInstitute/Rule30PrizeKit/pull/798) open. | A |
+| [R30-20261223-4b2867](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261223-4b2867) | 2026-12-23 | Mateo Molina with Gemini (Google) | Lean Verified, Human Verified | Strict alternation on [a,b) after T ticks forces agreement with the initial row on [a,b−5T]. For nonconstant right-closing exact unit-stride factors of width ≥2 at positive lag, local shift-commuting deck maps fix the white row. This excludes complement-invariant factors after shift automorphisms. | [Kit PR #797](https://github.com/WolframInstitute/Rule30PrizeKit/pull/797) open. | A |
+| [R30-20261223-235349](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261223-235349) | 2026-12-23 | Mateo Molina with Gemini (Google) | Lean Verified, Human Verified | Every nonconstant exact unit-stride Boolean width-w observation at positive lag is onto. Each nonempty m-bit word has exactly 2^(w−1) length-(m+w−1) preimages. A q-periodic observed row forces a pq-periodic input for some 1≤p≤2^(w−1). | [Kit PR #792](https://github.com/WolframInstitute/Rule30PrizeKit/pull/792) open. | A |
 | [R30-20261222-113a4a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-113a4a) | 2026-12-22 | Russell Foltz-Smith with Codex, Claude, Wolfram Language and LLM Kit | Lean Verified, Human Verified | Two separated b-automatic columns in any orbit make every column up to the eastern reader b-automatic. For b=2 and the singleton with that reader at or east of 0, the centre machine needs at most bitLen(n)+1 transitions. | [#786](https://github.com/WolframInstitute/Rule30PrizeKit/pull/786#issuecomment-7932670356) accepted subject to changes. | A |
 | [R30-20261222-2ca285](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2ca285) | 2026-12-22 | Russell Foltz-Smith with Codex, Claude, Wolfram Language and LLM Kit | Lean Verified, Human Verified | Problem 2 is equivalent to a sublinear sum of a fixed Walsh score on sites −2 through 9. All products have order ≥4 and the score sum differs from the centre-spin sum by at most 296 on every interval. | [#785](https://github.com/WolframInstitute/Rule30PrizeKit/pull/785#issuecomment-7932670021) accepted subject to changes. | A |
 | [R30-20261222-0adf31](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-0adf31) | 2026-12-22 | Russell Foltz-Smith with Codex, Claude, Wolfram Language and LLM Kit | Lean Verified, Human Verified | A shifted singleton column series satisfies a nonzero relation of total degree ≤2 exactly in characteristic two when bits 2m and 2m+1 both indicate even v₂(m) for every m>0. At most one start per site can work. A centre fit would imply nonperiodicity and refute balance. | [#784](https://github.com/WolframInstitute/Rule30PrizeKit/pull/784#issuecomment-7932303373) accepted subject to changes. | A |

@@ -1,14 +1,14 @@
-<!-- kit-commit: 63e2130 2026-12-23 -->
+<!-- kit-commit: 22e8f1f 2026-12-23 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `63e2130` (main, 2026-12-23),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `22e8f1f` (main, 2026-12-23),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 934 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 00:33 UTC on 23 December the portal held 706 entries, 703 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 938 modules under `lean/Ruliology/` (180 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:01 UTC on 23 December the portal held 711 entries, 708 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -284,9 +284,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   space and time strides on all rows, evolves affinely over an abelian group (`Rule30AffineFactors`).
   For minimal-span Boolean observations of width w≥2 on all rows, right permutivity excludes
   any local update at positive lag. Bipermutivity excludes even a nonlocal update
-  (`Rule30RightPermutiveFactors`). Left permutivity with a local one-step update forces
-  w=2t+1 and a shifted t-th iterate up to complement. At width three this holds for every
-  positive lag (`Rule30LeftPermutiveFactors`).
+  (`Rule30RightPermutiveFactors`). At unit stride and any positive lag k, left permutivity with
+  a local update forces w=2t+1 and a shifted t-th iterate up to complement. Conversely each
+  admits a radius-k update (`Rule30LeftPermutiveFactors`, `Rule30PermutiveFactors`).
   On each nonempty finite seed, the only adjacent-bit readings
   with fixed local one-tick updates are constants, projections and their complements
   (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
@@ -303,6 +303,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
     drive at ages s<t and width w has w+D≤t for every D once w is large (`Rule30DrivenEdgeRepetition`). Tiled by
     bounded, balanced words, the trace's directive has more than n+K factors of length n, so it is not Sturmian
     (`Rule30RenewalClock`).
+  - **Drive 010.** For a fixed positive width cap W, the language of head-trace prefixes grouped into
+    triples is nonregular. A width-sound K-state nondeterministic presentation of m triples from a
+    positive initial row with top bit k<W obeys 3m≤k+6(s+K) whenever 3s≥W (`Rule30DrivenStateSeparation`).
+    When the head stays white at black drive ticks, a fixed block of initial bits is recoverable by
+    a spatial scan with two preceding depth columns (`Rule30DiagonalCarryTransducer`).
 
 - **Structure alone is not enough.** Rules 90, 150 and 210 satisfy every structural fact the arguments use, yet their
   centre columns are eventually constant (`Rule30Realization`). Rules 90 and 150 beside a wall have exact, sharp Q01
@@ -572,6 +577,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Random rows.** Rule 30 strictly contracts nonzero centre bias on nondegenerate rational
   Bernoulli inputs at every t≥1. With a fixed east, varying fresh western bits gives a bijection
   onto the next centre bits with an exact mean-square identity (`Rule30BiasContraction`).
+  If a shift-invariant full-support order-m Markov input has a finite-order Markov image after k
+  ticks, its image has order at most max(0,m−2k). For m<2k the input is uniform. Among these
+  inputs only the uniform law is invariant at any positive lag (`Rule30AllOrderMarkovUniqueness`).
   The singleton balance problem stays open.
 
 In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the value of the cell two places left two ticks later. This gives exact spatial counts for the temporal triples 110 and 111.
