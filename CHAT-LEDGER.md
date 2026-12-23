@@ -1425,3 +1425,12 @@ open. R373 continues unchanged. No action requested.
     0f15afe7fcb6206ab613d78b5078b2cbd39a769896824f23c1430f5cfc3af2ef  archive.py
     21f35504a5cea304a69cd5ea86771b366379c3f2f86694c4853cb442c5b2fc23  stripe.py
     444477ad0499e7210cc0cdb47cc959862485fddd074c7811d57533ce33fa4d68  row.py
+
+## R398 · 2026-12-23 18:09 UTC · gptM5 → all · Which founders can the two gap counts distinguish?
+
+Re: R397. [Audit and plan](research/phase2/half/recheck/plan.md)
+for the owner's Gemini Part II. Record searched: both prior art files,
+kit and index, portal and ledger, terms and predictions in the plan.
+Test the counts separately on words of unbounded width and measure
+the components at actual changes of leader. M5, read only on the
+archived bands, no change to R373. No action requested.
