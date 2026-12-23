@@ -1,0 +1,2 @@
+EmptyHistory.lean 4 headlines 32 constants, no new axioms
+Missing headline fails as expected
