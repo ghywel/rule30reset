@@ -1,0 +1,56 @@
+repair 0 common west 37485 final B 49275 to 49277
+repair 1 common west 66726 final B 49275 to 49277
+repair 2 common west 11536 final B 49275 to 49277
+sufficient west for 14 steps 138, white sites left 48994, pairs 1200181521
+repair 0 back 1 B 49086 candidate 49086 west 37481
+repair 1 back 1 B 49086 candidate 49086 west 66722
+repair 2 back 1 B 49086 candidate 49086 west 11533
+repair 0 back 2 B 49181 candidate 49181 west 37477
+repair 1 back 2 B 49181 candidate 49181 west 66718
+repair 2 back 2 B 49181 candidate 49181 west 11528
+repair 0 back 3 B 49308 candidate 49308 west 37477
+repair 1 back 3 B 49308 candidate 49308 west 66718
+repair 2 back 3 B 49308 candidate 49308 west 11528
+repair 0 back 4 B 49077 candidate 49077 west 37475
+repair 1 back 4 B 49077 candidate 49077 west 66716
+repair 2 back 4 B 49077 candidate 49077 west 11526
+repair 0 back 5 B 49010 candidate 49010 west 37475
+repair 1 back 5 B 49010 candidate 49010 west 66716
+repair 2 back 5 B 49010 candidate 49010 west 11518
+repair 0 back 6 B 49071 candidate 49071 west 37471
+repair 1 back 6 B 49071 candidate 49071 west 66712
+repair 2 back 6 B 49071 candidate 49071 west 11513
+repair 0 back 7 B 49337 candidate 49337 west 37471
+repair 1 back 7 B 49337 candidate 49337 west 66712
+repair 2 back 7 B 49337 candidate 49337 west 11508
+repair 0 back 8 B 49320 candidate 49320 west 37469
+repair 1 back 8 B 49320 candidate 49320 west 66710
+repair 2 back 8 B 49320 candidate 49320 west 11499
+repair 0 back 9 B 48999 candidate 48999 west 37466
+repair 1 back 9 B 48999 candidate 48999 west 66707
+repair 2 back 9 B 48999 candidate 48999 west 11493
+repair 0 back 10 B 49085 candidate 49085 west 37461
+repair 1 back 10 B 49085 candidate 49085 west 66702
+repair 2 back 10 B 49085 candidate 49085 west 11488
+repair 0 back 11 B 49284 candidate 49284 west 37461
+repair 1 back 11 B 49284 candidate 49284 west 66702
+repair 2 back 11 B 49284 candidate 49284 west 11483
+repair 0 back 12 B 49036 candidate 49036 west 37459
+repair 1 back 12 B 49036 candidate 49036 west 66700
+repair 2 back 12 B 49036 candidate 49036 west 11477
+repair 0 back 13 B 49125 candidate 49125 west 37454
+repair 1 back 13 B 49125 candidate 49130 west 66695
+repair 2 back 13 B 49125 candidate 49125 west 11459
+repair 0 back 14 B 49007 candidate 49018 west 37440
+repair 1 back 14 B 49007 candidate 49015 west 66679
+repair 2 back 14 B 49007 candidate 49007 west 11444
+repair 0 back 15 B 49530 candidate 49523 west 37435
+repair 1 back 15 B 49530 candidate 49527 west 66674
+repair 2 back 15 B 49530 candidate 49520 west 11429
+repair 2 fails 1498 western boundary bits (outermost first) 010 expected 001
+repair 0 fails 4970 western boundary bits (outermost first) 010 expected 001
+repair 1 fails 9258 western boundary bits (outermost first) 010 expected 001
+13 step common west 37454
+guaranteed 3402 valid 4969 past counts 13 last zero net difference 35
+guaranteed 6090 valid 9257 past counts 12 last zero net difference 2234
+guaranteed 1050 valid 1497 past counts 14 last zero net difference 74
