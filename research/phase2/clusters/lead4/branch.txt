@@ -1,0 +1,4 @@
+3fe5d shift 12 | wheel 53,208: seed branch | wheel 87,866 white: True | wheel 87,867 = seed period-32 word: True
+3fd5d shift 12 | wheel 53,208: seed branch | wheel 87,866 white: True | wheel 87,867 = seed period-32 word: True
+2e9ff shift 15 | wheel 53,208: seed branch | wheel 87,866 white: True | wheel 87,867 = seed period-32 word: True
+2eaff shift 11 | wheel 53,208: seed branch | wheel 87,866 white: True | wheel 87,867 = seed period-32 word: True

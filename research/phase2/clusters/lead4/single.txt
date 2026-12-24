@@ -1,0 +1,4 @@
+odd x < 2^18 with one carry cluster: 6764
+lead's printed form holds for: 0
+corrected form (2^(w+2)) holds for: 6764
+F(x) = (2^(w+1) - 1) xor (x >> 1) holds for: 6764

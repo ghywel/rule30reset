@@ -3017,3 +3017,19 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   this repository for each new number. Only 6,343 appears elsewhere, as an unrelated centre period in
   `research/phase2/periods/data/census.txt`.
 - **Open.** An even-gap bound b − a ≥ c·e + c₀ for every e. The width-by-width test stops at 88.
+
+## P216 · 2026-12-24 · Twin defects at a white wheel, and carry clusters for `Q01`
+
+- **Ours.** [K152](research/phase2/clusters/lead4/README.md), COMPUTED. Single-cluster starts (4^k − 1)/3 survive
+  exactly k double steps, so bounded carry clusters cannot bound `Q01` survival. Single-cluster 2-adic prefixes that
+  stay odd grow about 1.15 times per bit to 37 bits. For an odd single-cluster x, F(x) = (2^(w+1) − 1) xor (x >> 1).
+  Lead 4's founder rows `0x3fe5d` and `0x3fd5d` both follow the seed through wheels 53,208 and 87,867.
+- **Known.** At kit `daab813`: `Rule30CarryClustersAndDualTowerQ01` (`G_carry_identity`, `K_three_sparse`, the
+  dual-tower death laws around −1/3 and +1/3 ↔ −2/3, switches 41/3 and 343/3). `Rule30FirstLossBounds.backCol_explicit_two_to_five`
+  and `Rule30UniversalLeftSide.child_white` give the twin and C-or-¬C facts. `Rule30ZeroBoundaryWidth52.q01_width_le_52`
+  covers every start of width at most 52. `Rule30PeriodTwoMass.S_upto_90` and `Rule30ZeroCoastBridge` (`NoMass`,
+  `massDiverges_iff_Q01Gap`), with portal R30-20261115-fdf6a3 (`NoMass 37 102`, `NoMass 38 111`), bound survival by
+  weight at any width. `Rule30PeriodThreeCoupledArithmetic` has the period-three cluster bounds. Open PR #799
+  counts finite preimages of rows.
+- **Found by** K152, checking the owner's Lead 4 against kit `daab813`, #799 and the portal record.
+- **Open.** `Q01` for every start with no two adjacent zeros, at every width.
