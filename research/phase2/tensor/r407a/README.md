@@ -73,3 +73,26 @@ Written after slab16.cpp had printed p ≤ 13 and settle.cpp p ≤ 6, before any
   changes. SHA-256 `3354401b3390f335373af187c52837cf37109b32d035188f157e6832a6b6a1ac`. Run `./slab16v3 13 16 8`,
   where p = 13 and 14 must repeat the earlier lines. Written after slab16v2.cpp had printed p ≤ 14, which repeated
   slab16.cpp's lines exactly, node counts included.
+
+## Second addendum: a bound from the words alone
+
+Written while slab16v3.cpp ran p = 15 and 16, after slab16.cpp, slab16v2.cpp and settle.cpp had finished, and before
+[cycle.cpp](cycle.cpp) was run.
+
+**The argument.** When the front is at site j, sites 0…j are p-periodic from then on, so their values from then on are
+those of the p-periodic solution on the cycle of p phases. Given d₀ and d₁ that solution is unique up to the first
+all-white diagonal: a black phase f₀ of d_{j+1} forces d_{j+2}(f₀+1), and the rule then fixes every other phase. The
+front stops for good at an all-white diagonal. A front at site j at time t leaves at the first black of d_j at or after
+t, and is at site j+1 or beyond one tick later. Arriving earlier never arrives later at a later site, so jumps only
+help. So the greedy path G(x,y) on the periodic solution, from site 1 at time 0 with steps of one site, ends no earlier
+than the front of any start. Hence σ(p) ≤ G*(p) = max G(x,y), and W(p) < G*(p). G* depends on the two words alone, and
+a bound G*(p) ≤ C·p·log₂ p would bound the slab wait.
+
+**Predictions.** Run `./cycle 13 2`. SHA-256 `fdee0a94723dff4d259f5eb7638238b1a030009ca9c4f85efdb3fc92e4a79ae6`.
+7. G*(p) ≥ σ(p) for p = 1…8 and G*(p) > W(p) for p = 1…13. This checks the argument. Confidence 95%.
+8. G*(p) = σ(p) for every p = 1…8: some start realises the greedy path. Confidence 55%.
+9. G*(p)/(p·log₂ p) ≤ 2.5 for p = 4…13. Confidence 65%.
+
+**If they fail.** If prediction 7 fails, the argument has an error. If prediction 8 fails with G* > σ, then jumps or
+transients shorten the worst case, and the periodic bound is loose by that much. If prediction 9 fails with a rising
+ratio, the reduction to the cycle loses the order of growth.
