@@ -1,3 +1,4 @@
-Rule30WesternCut: pass, 14/14, replay {'constants': 214, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext']
-Rule30AntitheticGreenAndTauberian: pass, 7/7, replay {'constants': 313, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext']
-Rule30LeftAntiPeriod: pass, 4/4, replay {'constants': 5601, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext']
+Rule30AntitheticGreenAndTauberian: pass, 8/8, replay {'constants': 313, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30WesternCut: pass, 14/14, replay {'constants': 220, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30ClockReach: pass, 5/5, replay {'constants': 261, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30LeftAntiPeriod: pass, 8/8, replay {'constants': 5603, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0

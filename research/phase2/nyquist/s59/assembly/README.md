@@ -1,6 +1,6 @@
 # S59 assembly
 
-M341, M342, M344 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-d3b325](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)
+M341, M342, M344, M345 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-d3b325](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)
 from [packet c](../S59-packet-c.zip), Lean Verified. Kit pull request [#806](https://github.com/WolframInstitute/Rule30PrizeKit/pull/806)
 is open.** Problem 2, partial, with an equivalence for Problem 1.
 
@@ -74,6 +74,29 @@ place, so whichever merges second needs a rebase.
 - `Rule30LeftAntiPeriod` takes about five minutes to compile and as long to replay, because of its older tables. The
   change to it is small.
 - [rows.py](kit/rows.py) writes the catalogue rows, and [pr-body-ready.md](kit/pr-body-ready.md) is the text used.
+
+## Revision of #806 (M345)
+
+A maintainer read `bcf995b` in full, found no problems, and suggested a better date for a doubling. Both parts are done
+in a second commit, `109f474`.
+
+| Posted entry | Kit after the revision |
+|---|---|
+| A doubling of wheel J holds from tick 2^(J+1), for clocks 2^(r+1) | From tick **J·p**, for every clock p ≥ 1 (`doubling_early`) |
+| Cuts J(n) with 2^J(n) = o(n) | Cuts with **J(n)·p(n) = o(n)**, for any positive even clocks (`balance_slow`, `problem2_iff_beyond`) |
+
+If wheel J is white and wheel J+1 is complemented every p ticks, the recurrence run backwards gives every wheel up to J
+the period p. Run forwards, each wheel takes that period up within p ticks of the one before.
+
+Both steps were nearly in the kit. `Rule30ClockReach.periodStep` is the forward one and is now public. The backward one,
+`Rule30LeftAntiPeriod.per_down_all`, was there for the single seed only. It is now stated for any solution of the
+recurrence, and `D_per_down_all` follows from it.
+
+- `lake build Ruliology` succeeds (970 jobs). [Checks](kit/kit-checks.txt): all four modules pass and replay.
+- The Lean code merges cleanly with #805. The README row and the import line conflict, and the maintainer resolves those.
+- The maintainer adds that S57's `boundary` may let the cut go about 28 log₂ n wheels deep. That is not proved here.
+- The posted entry keeps its statements. The new ones cover them if J·p ≤ 2^J, which the maintainer argues from doublings
+  being at least four wheels apart. That is not proved in Lean here. The [patch](kit/s59-kit.patch) now holds both commits.
 
 ## Portal form
 

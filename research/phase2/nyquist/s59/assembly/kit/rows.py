@@ -11,7 +11,7 @@ row = ('| `Rule30WesternCut` | 2026-12-24 | What the settled western wheels leav
  'the summed rest, where A is a diagonal\'s alternating sum over one period. The sum is bounded exactly when A_J = A_{J+1}. '
  'If diagonal J settles to white and diagonal J+1 is complemented every p ticks, p positive and even, the cuts at J, J+1 '
  'and J+2 leave at most p+1 over every later window of every column, and the count between two such cuts is at most (p+q+2)/2. Every row '
- 'with a leftmost black cell has such J beyond any depth. For such rows, along any choice with 2^J(n) = o(n), half density '
+ 'with a leftmost black cell has such J beyond any depth. A doubling at clock p holds from tick J·p. For such rows, along any choice with J(n)·p(n) = o(n), half density '
  'is equivalent to o(n) charge beyond the cut. After every J, a column is eventually periodic exactly when its '
  'tick-by-tick count is. For the single seed these are equivalent forms of Problems 2 and 1, which remain open. Contributed '
  'by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission '
@@ -28,5 +28,5 @@ assert s.count(a) == 1
 s = s.replace(a, a[:-2] + ', `spin_step`, `spin_ray` |')
 a = '`seventh_white_diagonal_four_way_classification` |'
 assert s.count(a) == 1
-s = s.replace(a, a[:-2] + ', `post_white_complement` |')
+s = s.replace(a, a[:-2] + ', `post_white_complement`, `per_down_all` |')
 print('row', len(row)); open(f, 'w', encoding='utf-8').write(s)
