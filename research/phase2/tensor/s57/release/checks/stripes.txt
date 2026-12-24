@@ -1,0 +1,12 @@
+p, cost after first, phase 0 and phase 1
+2 4 both pass
+4 10 both pass
+8 26 both pass
+16 66 both pass
+32 162 both pass
+64 386 both pass
+128 898 both pass
+256 2050 both pass
+512 4610 both pass
+1024 10242 both pass
+2048 22530 both pass

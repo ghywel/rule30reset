@@ -31,3 +31,10 @@ every source-level declaration has the kit's type ([fidelity](assembly/fidelity.
 
 **Rebuild.** Run `assembly/assemble.sh KIT_PIN KIT_MAIN KIT_FORK OUT`. Then build the notebook with
 `tools/portal/build_notebook.wl` and seal it with `research/phase2/revisions/claudeM5_seal.py`.
+
+## 2. Packet a review (R411)
+
+[Release review](release/README.md). Both Lean forms and the rebuilt notebook pass.
+The kit import conflicts with the new main. The review provides a tested replacement
+patch, updated credits and an illustrated abstract and essay revision for assembly.
+The [stripe calculation](release/stripe.md) is separate from the nine headlines.

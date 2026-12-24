@@ -1,0 +1,23 @@
+Build completed successfully (27 jobs).
+portal source: 119334 bytes, sha256 71a5d9c0…, regenerated identically
+compile at the pin: exit 0 in 38 s, warnings 0, peak 3.24 GB
+stock check run in 33 s, peak 3.06 GB
+stock check pass {'constants': 759, 'ok': True} new axioms [] importsStatements True 9 of 9 headlines ok
+headline axioms ['Classical.choice', 'Quot.sound', 'propext']
+missing-headline control "verdict":"fail"
+leanchecker exit 0
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+closure exit 0
+Rule30Submission: 759 own constants reach 2880 imported constants
+  Init: 2211
+  Ruliology: 669
+Packet a with the import relocated after Rule30BiclosingFactors at 2c7ae5e
+Build completed successfully (967 jobs).
+catalogue built, Ruliology imports Ruliology.CellularAutomata.Rule30ClockReach
+row check pass {'constants': 292, 'ok': True} new axioms [] 9 of 9 headlines ok
+missing-headline control "verdict":"fail"
+leanchecker exit 0
+Rule30ClockReach alone: 32.36 s, peak 2.68 GB, warnings 0
+4 of 292 local constants outside, including generated names

@@ -1,0 +1,11 @@
+ 582  auxiliary (compiler-generated)
+   1  identical (ctor)
+  54  identical (def)
+   1  identical (induct)
+  58  identical (thm)
+  59  same type and references; value differs only in auxiliaries (thm)
+   4  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.clock
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.flip
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.least
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.white

@@ -2885,3 +2885,16 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   under jump, predecessor, heal and reset. The new tests here fix a
   reference row and allow any jump length. The three possible prior
   positions refer to a specified endpoint. No priority claim.
+
+## P207 · 2026-12-24 · Shared intermediate steps in clock bounds
+
+- **Known.** Antipov's [PR 504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504)
+  also gives pred_white (the white predecessor), recurrent_copy
+  (the coherent recurrent strip) and gap_ge28. Its private rewind
+  transfers eventual periods on a cycle back to zero. PR 502 has
+  pred_white too. Rule30VacuumGapAncestry.white_predecessor is the
+  related physical-coordinate result in the kit.
+- **Found by** [R411](research/phase2/tensor/s57/release/README.md)
+  comparing proofs and hypotheses in the open patches after P205.
+  Reuse any public versions merged before S57 goes to the kit. The
+  independent contribution is the two-date transfer at a given pair.

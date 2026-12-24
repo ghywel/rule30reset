@@ -1,0 +1,6 @@
+Archive, 60 manifest digests, source snapshot and 16 posting pins match.
+pin replay matches all 9 headlines and 759 constants
+kit replay matches all 9 headlines and 292 constants
+Same Lean source in the essay, notebooks and both versions of the kit patch, respective namespaces.
+Verified 283 white starts, example at ticks 8, 10 and 31–33.
+Six measured returns and 12 slab maxima with multiplicities match M334.

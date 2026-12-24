@@ -1,0 +1,20 @@
+{
+	"built":true,
+	"build_seconds":6.31e1,
+	"notebook_sha256":"4a9ae2977444c0b538751498d9be3fc725c78039d96cb33bde54e8701c20f15a",
+	"notebook_bytes":395919,
+	"iconized":true,
+	"source_sha256":"71a5d9c072dd6f6f4d1eb2c96e76fa9b9b6293581aff49a8892e23d02a3a03e7",
+	"embedded_source_sha256":[
+		"71a5d9c072dd6f6f4d1eb2c96e76fa9b9b6293581aff49a8892e23d02a3a03e7"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":8,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.2"
+}

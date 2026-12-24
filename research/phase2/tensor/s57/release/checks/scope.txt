@@ -1,0 +1,5 @@
+outside Ruliology.CellularAutomata.Rule30ClockReach.halvingPlanes.eq_1
+outside Ruliology.CellularAutomata.Rule30ClockReach.view.eq_1
+outside Ruliology.CellularAutomata.Rule30FirstLossBounds.runPlanesNat.eq_1
+outside Ruliology.CellularAutomata.Rule30CenterRuns.preRow.eq_1
+4 of 292 local constants outside, including generated names
