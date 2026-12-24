@@ -1,13 +1,13 @@
-<!-- kit-commit: f7e50ff 2026-12-24 -->
+<!-- kit-commit: f1a4616 2026-12-24 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `f7e50ff` (main, 2026-12-24),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `f1a4616` (main, 2026-12-24),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 971 modules under `lean/Ruliology/` (184 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 972 modules under `lean/Ruliology/` (184 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:14 UTC on 24 December the portal held 721 entries, 718 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -674,7 +674,8 @@ supercell rule, in the sense of Israeli and Goldenfeld, is one-to-one or constan
 On any positive-width spacetime rectangle the XOR of all OR-shields equals its boundary parity. For each width
 this expresses Problem 2 as half density of the corrected western boundary signal (`Rule30SpacetimeCirculation`).
 The centre discrepancy through N ticks equals twice the signed western cone charge plus a remainder
-in [0, 2] (`Rule30AntitheticGreenAndTauberian`).
+in [0, 2] (`Rule30AntitheticGreenAndTauberian`). At any depth some doubling of the left diagonals, at clock p, cuts
+the settled west out of that balance with a rest of at most p + 1 over every later window of every column (`Rule30WesternCut`).
 
 For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
 gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.
