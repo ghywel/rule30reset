@@ -56,3 +56,15 @@ No finite value settles the growth law (R411). These runs test the predictions a
 **Code frozen before the run:** slab16.cpp SHA-256 `1e5e0cd212ba2de706765704e44276e76f307e55d81f6644eaa91158a313589c`,
 settle.cpp `bdbdb775189a2b27326b27186da7c1b68f4718c055e1c675d97d33da5a5f2b7c`. Build with
 `clang++ -O3 -std=c++17 -pthread`; run `./slab16 1 16 8` and `./settle 6 8`.
+
+## Addendum before the remaining runs
+
+Written after slab16.cpp had printed p ≤ 13 and settle.cpp p ≤ 6, before any other run.
+- slab16.cpp would need about 45 minutes for p = 15 and 16, since the search tree grows about sevenfold at odd p.
+  [slab16v2.cpp](slab16v2.cpp) is the same search with a faster inversion: 16 sites per table lookup, and the four
+  predecessors of a node computed together. It must reproduce slab16.cpp's lines for every p that slab16.cpp
+  finishes. SHA-256 `90c150899cfcfbf3efb6c53640dbc7b0ea92afc3a5e448d93382792e4de23c2c`. Run `./slab16v2 1 16 8`.
+- settle.cpp, unchanged, is also run for p = 7 and 8: `./settle 8 8`.
+- **Prediction 6.** σ(p) ≤ W(p) + p for p = 7 and 8. For p = 1…6 the differences σ − W were 1, 1, 2, 3, 4 and 6.
+  Confidence 60%. If it fails with σ much larger, the general settling time outgrows the slab wait after all, and the
+  target row matters to a proof.
