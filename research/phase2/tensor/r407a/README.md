@@ -114,3 +114,82 @@ Run `./cycle2 13 2`.
 
 **Prediction 10.** G′*(p) = G*(p) for every p = 1…13. Confidence 70%. If it fails, the worst case passes an all-white
 diagonal, and the bound to prove is G′*.
+
+## Result
+
+Run on 24 December, after the pushes of `c19e46e8`, `d5c5b86d`, `ef3a2b67`, `f84c1afd` and `9e5dabbc`. Outputs:
+[slab16.txt](slab16.txt) (p ≤ 14, then stopped), [slab16v2.txt](slab16v2.txt) (p ≤ 14, then stopped),
+[slab16v3.txt](slab16v3.txt), [settle.txt](settle.txt), [cycle.txt](cycle.txt) and [cycle2.txt](cycle2.txt).
+
+| p | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|
+| W(p) | 71 | 78 | 85 | 95 |
+| W/(p·log₂ p) | 1.476 | 1.463 | 1.450 | 1.484 |
+| maximising word pairs | 1 | 2 | 1 | 1 |
+
+| p | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| σ(p), latest settling of the front | 2 | 6 | 11 | 16 | 23 | 30 | 38 | 47 |
+| W(p)+1 | 2 | 6 | 10 | 14 | 20 | 25 | 29 | 37 |
+| σ/(p·log₂ p) | | 3.00 | 2.31 | 2.00 | 1.98 | 1.93 | 1.93 | 1.96 |
+
+| p | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| G*(p) = G′*(p), the periodic bound | 2 | 6 | 12 | 21 | 30 | 40 | 49 | 60 | 74 | 85 | 98 | 111 | 126 |
+| G*/(p·log₂ p) | | 3.00 | 2.52 | 2.63 | 2.58 | 2.58 | 2.49 | 2.50 | 2.59 | 2.56 | 2.58 | 2.58 | 2.62 |
+
+**COMPUTED**, exact for each p.
+1. Prediction 1 holds: W(16) = 95, a ratio of 1.484.
+2. Prediction 2 holds: the ratios at p = 13, 14 and 15 are 1.476, 1.463 and 1.450.
+3. Prediction 3 holds. slab16.cpp gives W(1…12) and the maximiser counts of M334 and R411. slab16v2.cpp repeats its
+   lines for p ≤ 14 exactly, node counts included. slab16v3.cpp repeats p = 13 and 14. Its node counts are lower by
+   exactly 349,184 each, the rows at depths 5 to 9, which it enumerates before the counted search.
+4. Prediction 4 holds, and more sharply than predicted. For every maximising pair and every p ≤ 16, the front at the
+   target is at site 2p−1 or 2p.
+5. Prediction 5 fails. σ(p) is only a little above W(p)+1, never twice W.
+6. Prediction 6 fails. σ − W is 10 at p = 7 and 11 at p = 8, more than p. But σ/W stays between 1.20 and 1.36 for
+   p = 2…8, and σ/(p·log₂ p) stays near 1.95 from p = 4.
+7. Prediction 7 holds: G* ≥ σ for p ≤ 8 and G* > W for p ≤ 13, as the argument requires. The argument itself had
+   a gap, found before cycle2.cpp ran (third addendum), so this check alone did not prove it.
+8. Prediction 8 fails. G* exceeds σ from p = 3, by 28% at p = 8 (60 against 47). Jumps or transients shorten the
+   worst case.
+9. Prediction 9 fails narrowly. G*/(p·log₂ p) lies between 2.49 and 2.63 for p = 4…13, mostly above 2.5. But it does
+   not rise. One pair, or two, reaches G* at each p.
+10. Prediction 10 holds. G′* = G* at every p ≤ 13, with the same counts. So the repaired bound, a proof sketch,
+    has the same values.
+
+**What it says.**
+- **The slab is the front's last moment.** At the latest target the front is one or two sites from the end. Every
+  case is a front about to settle.
+- **The target can be dropped.** The front moves at W, so W(p) < σ(p) always (the argument above). σ, the latest
+  settling time with no target at all, is larger only by a factor of about 1.3 up to p = 8, and both look like
+  p·log₂ p. So a proof can forget the target. With B(p) = σ(p), R411's argument gives the wait σ(p)+ep+3p+3.
+- **The lemma to prove, in a periodic form.** The repaired argument of the third addendum shows
+  W(p) < σ(p) ≤ G′*(p). This is a PROOF-SKETCH, not yet checked by a second model or in Lean.
+  - G′* depends on the two words alone, through the p-periodic solution on the cycle. That solution is unique up to an
+    all-white diagonal, and has at most two continuations past each one.
+  - The statement to prove is now G′*(p) ≤ C·p·log₂ p for p = 2ᵉ. In the periodic solution driven by any two
+    p-periodic words, the greedy path from site 1 must cross 2p+1 sites within C·p·log₂ p ticks, or reach an
+    all-white diagonal with no continuation that takes longer.
+  - With B(p) = G′*(p), R411's argument gives S57 the wait G′*(p)+ep+3p+3. Up to p = 13 the constant is about 2.6.
+- **A local law for the waits.** PROOF-SKETCH, found after the runs.
+  - Suppose the front leaves site j at phase ψ, so d_j(ψ) = 1. Then d_{j+1}(ψ+1) = d_{j−1}(ψ) XOR d_j(ψ).
+  - While d_{j+1} stays white, the rule gives d_{j+1}(f+1) = d_{j−1}(f) XOR d_j(f). So d_{j+1} copies the bond word
+    d_{j−1} XOR d_j one tick later, until its first black.
+  - Hence the wait at site j+1 is exactly the number of consecutive phases, from ψ, at which d_{j−1} and d_j agree.
+  - Checked by hand on the first four sites of the p = 5 worst case of G*. There the waits are 1, 2 and 4: they are
+    the zero runs of d₀ XOR d₁, d₁ XOR d₂ and d₂ XOR d₃.
+  - In a row, d_{j−1}(t) and d_j(t) are neighbouring cells. So the front is slow exactly where neighbouring cells
+    near the edge stay equal along their diagonal. A proof of G′* = O(p·log p) would have to bound how long such runs
+    of agreement can be, one after another.
+- **Where the time goes.** These observations are exploratory and were made after the runs.
+  - In the traced worst cases of σ ([trace.cpp](trace.cpp), [trace.txt](trace.txt)), the front waits nearly a whole
+    period at two or three sites, and in between moves one or two sites a tick. For p = 5 the waits are 4, 0, 0, 4,
+    2, 2 and 4.
+  - In the maximising words of G* for p = 4…8, the long waits sit on diagonals of the periodic solution that are
+    nearly white, with one black phase or a short run. The last seven or so sites repeat one pattern of waits,
+    p−1, x, 0, p−1, 1, 0, p−1.
+  - A proof would have to show that the periodic solution has few such diagonals within 2p+1 sites: O(log p) of
+    them, or waits totalling O(p·log p).
+- **What it does not settle.** Values to p = 16 cannot fix the growth law, as R411 says. A power such as p^1.5 fits
+  the same numbers. Any bound C·p^α with α < 2 would still raise S57's coefficient, to 28/α.

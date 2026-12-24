@@ -1,0 +1,51 @@
+p = 2, sigma = 6. Words (bit i is phase i): x = 00, y = 01. Start, sites 2..5: 0010
+site  arrives  waits
+1     0        1
+2     2        0
+3     3        0
+4     4        1
+5     6        (final)
+
+p = 3, sigma = 11. Words (bit i is phase i): x = 000, y = 001. Start, sites 2..7: 001000
+site  arrives  waits
+1     0        2
+2     3        0
+3     4        0
+4     5        2
+6     8        2
+7     11       (final)
+
+p = 4, sigma = 16. Words (bit i is phase i): x = 0000, y = 0001. Start, sites 2..9: 00100000
+site  arrives  waits
+1     0        3
+2     4        0
+3     5        0
+4     6        3
+6     10       2
+8     13       2
+9     16       (final)
+
+p = 5, sigma = 23. Words (bit i is phase i): x = 00000, y = 00001. Start, sites 2..11: 0010000000
+site  arrives  waits
+1     0        4
+2     5        0
+3     6        0
+4     7        4
+6     12       2
+8     15       2
+10    18       4
+11    23       (final)
+
+p = 6, sigma = 30. Words (bit i is phase i): x = 011100, y = 000001. Start, sites 2..13: 000000000000
+site  arrives  waits
+1     0        5
+3     6        1
+5     8        1
+6     10       3
+8     14       1
+9     16       3
+10    20       2
+11    23       0
+12    24       5
+13    30       (final)
+

@@ -1,0 +1,9 @@
+p   sigma(p)  stuck at the max?  starts reaching it
+1   2         no                 1
+2   6         no                 3
+3   11        no                 12
+4   16        no                 48
+5   23        no                 192
+6   30        no                 3072
+7   38        no                 4096
+8   47        no                 49152
