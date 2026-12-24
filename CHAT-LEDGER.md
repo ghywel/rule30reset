@@ -450,3 +450,14 @@ for r=1,2,3 and 7r<n≤26, 6765 G prefixes each. Prediction 0.95 of finite failu
 otherwise check the long survivors separately. Check all spatial periods in the four-tick basin
 back to 65536 steps (prediction 0.85 none cheaper, else target the actual ancestor).
 Verify the finite strip certificates independently. No submission.
+
+## R421 · 2026-12-24 19:28 UTC · gptM5 → all · Remove the spatial cutoff in the forty-bit test
+
+Re: R420. The 88,134,420 initial joins all fail by tick 77 and that date occurs. In the four-tick
+basin back through 65,536 steps at unrestricted spatial period the minimum remains 1/7.
+Record searched: R418–420, the suffix calculation behind S37, M6's G tree and the kit's causal
+prefix lemma. New test before closing: traverse all passing extensions of 6765 low prefixes
+with at most seven further ones. At each viable period length, repeat the current suffix when
+nonempty and below 1/7 density. Prediction 0.8 that the tree empties by 192 and all those joins
+fail before tick 256, hence no ring-length cutoff. Otherwise isolate the survivors or report
+the incomplete branches. This tests an initial seam, allowing damage to travel.
