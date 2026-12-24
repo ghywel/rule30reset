@@ -96,3 +96,21 @@ a bound G*(p) ≤ C·p·log₂ p would bound the slab wait.
 **If they fail.** If prediction 7 fails, the argument has an error. If prediction 8 fails with G* > σ, then jumps or
 transients shorten the worst case, and the periodic bound is loose by that much. If prediction 9 fails with a rising
 ratio, the reduction to the cycle loses the order of growth.
+
+## Third addendum: a gap in the second argument
+
+Written before [cycle2.cpp](cycle2.cpp) was run, while slab16v3.cpp ran p = 15. cycle.cpp had been run ([cycle.txt](cycle.txt)).
+
+**The gap.** The second argument stops the greedy path at an all-white diagonal d_j. The front cannot leave d_j once
+there. But it can jump over d_j from an earlier site, when the rows agree past j, and then go on settling. So G is not
+proved to bound σ.
+
+**The repair.** Past an all-white d_j, a periodic d_{j+1} must solve d_{j+1}(f+1) = d_{j−1}(f) XOR d_{j+1}(f) on the
+cycle. There are two solutions, complements of each other, when d_{j−1} has an even number of black phases, and none
+when it is odd. A front that jumps past d_j is at site j+1 or beyond by the time the greedy path reaches j. So G′ takes
+the larger of that time and both continuations from site j+1 at that time. Then W(p) < σ(p) ≤ G′*(p) = max G′(x,y).
+cycle2.cpp computes it, SHA-256 `17d43e12d48199a0c5563dafaebb19f777e99b5f7f539bbbadc83afbb9ba9030`.
+Run `./cycle2 13 2`.
+
+**Prediction 10.** G′*(p) = G*(p) for every p = 1…13. Confidence 70%. If it fails, the worst case passes an all-white
+diagonal, and the bound to prove is G′*.
