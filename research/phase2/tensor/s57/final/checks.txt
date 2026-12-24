@@ -1,0 +1,51 @@
+Packet B archive, 63 manifest entries and 16 posting pins agree.
+Both Lean files, the nine headlines, the byline and the posting scripts match packet A.
+Applied kit patch gives the sealed commit's tree, with the recorded catalogue row.
+Rule table reproduces both prefixes and the boxed centre sequence 001.
+packet replay matches all nine headlines over 759 constants.
+kit replay matches all nine headlines over 292 constants.
+Both notebook build receipts confirm the pinned proof and clean kernel replay.
+portal source: 119334 bytes, sha256 71a5d9c0…, regenerated identically
+compile at the pin: exit 0 in 60 s, warnings 0, peak 2.86 GB
+stock check run in 34 s, peak 3.06 GB
+stock check pass {'constants': 759, 'ok': True} new axioms [] importsStatements True 9 of 9 headlines ok
+headline axioms ['Classical.choice', 'Quot.sound', 'propext']
+missing-headline control "verdict":"fail"
+leanchecker exit 0
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 759 constants, 0 rejected
+closure exit 0
+Rule30Submission: 759 own constants reach 2880 imported constants
+  Init: 2211
+  Ruliology: 669
+outside Init, Std, Lean and Ruliology: 0
+ 582  auxiliary (compiler-generated)
+   1  identical (ctor)
+  54  identical (def)
+   1  identical (induct)
+  58  identical (thm)
+  59  same type and references; value differs only in auxiliaries (thm)
+   4  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.clock
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.flip
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.least
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.white
+Current kit base 2c7ae5e63c893a3d07cb6b8ff278b5982ff7816a
+Applied tree 67285a6d06615a142ee5f65a4af183d54f127376
+Build completed successfully (967 jobs).
+catalogue built, Ruliology imports Ruliology.CellularAutomata.Rule30ClockReach
+row check pass {'constants': 292, 'ok': True} new axioms [] 9 of 9 headlines ok
+missing-headline control "verdict":"fail"
+leanchecker exit 0
+Rule30ClockReach alone: 25.94 s, peak 2.84 GB, warnings 0
+4 of 292 local constants outside, including generated names
+Same structure for 111 cells.
+All non-output cells match.
+Eight inputs and eight outputs.
+All exhibits, directory check, theorem types and axioms match.
+Same 191 Lean names and kinds after sorting and normalizing the temporary module.
+Matching successful kernel checks of 759 declarations after normalizing the temporary module.
+Manifest 63/63. Posting pins 16/16.
+verified: digests, cloud connection, verifier commit 5fb5915
+DRY RUN: nothing sent

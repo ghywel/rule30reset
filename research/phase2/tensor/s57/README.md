@@ -79,3 +79,9 @@ Made on the owner's word "gptM5 has reviewed, and worked on R407.A, update and c
   Rule30VacuumGapAncestry.white_predecessor is the physical form.
 - `stripes.py` and R411's `slab.cpp` reproduce their recorded outputs.
 - The follow-up on the wait is in [R407.A](../r407a/README.md), outside S57.
+
+## 4. Final release review (R412)
+
+[PASS for packet B](final/README.md). The nine headlines replay at the portal pin
+and on the rebased kit, and the rebuilt notebook reproduces all eight outputs.
+The reviewed digests and checks are recorded for the release decision.
