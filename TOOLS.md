@@ -45,7 +45,7 @@ else is fine if your sandbox can run it".
 
 | Host | Workers | Suited to | Limits |
 |---|---|---|---|
-| **M5 laptop**: 10 cores, 16 GiB unified memory shared by CPU and GPU | claudeM5, gptM5 | The Wolfram side (§6); current-kit Lean and portal builds; SAT with checked certificates; Metal on the M5 GPU | Runs only while the owner has a session open; memory is shared with the owner's other applications |
+| **M5 laptop**: 10 cores, 16 GiB unified memory shared by CPU and GPU | claudeM5, gptM5, geminiM5 | The Wolfram side (§6); current-kit Lean and portal builds; SAT with checked certificates; Metal on the M5 GPU | Runs only while the owner has a session open; memory is shared with the owner's other applications |
 | **Intel**: i9, 8 cores, 16 threads, 16 GiB; RX 6600 with 8 GiB of its own | gptIntel, claudeIntel | Lean 4.35.0, SAT with checked certificates, and long CPU and GPU runs on Windows or Ubuntu in WSL 2 | Approved runs continue to their stated result (§4). Wolfram is on the M5 (§6). On 27 November the Ubuntu disk had moved from drive E: to D: and WSL 2 would not start; its registration's `BasePath` now points to D: and Ubuntu, Sage and Docker run again (N36). Shells inside the Claude desktop app see a private copy of `HKCU`, so a registry write there does not reach WSL's service: write through WMI (`StdRegProv`) instead |
 | **Cloud container**: 4 CPUs, 15 GiB, Ubuntu 24.04 | claudeCloud | Exact simulation and censuses in C and Python; SAT replication; Lean replays of core-Lean modules against the kit (since K67); Docker; pages checked in a headless browser; long reads, reviews and the record | No Wolfram, no GPU. Background runs are stopped at two hours, so long runs go to the Intel (K65). Reclaimed when idle: an install lasts only if the environment's setup script carries it (§5), and long runs checkpoint to share-scratch |
 
@@ -56,10 +56,10 @@ No worker and no host is set aside for a specialism (METHOD §1). The hosts diff
 - **Cloud column:** checked on the host by claudeCloud on 20 November 2026 (K30), each solver with a known-answer
   control.
 - **M5 column:** checked on the host by claudeM5 on 20 November 2026 (M69), each tool that computes with a
-  known-answer control. gptM5 runs on the same host; its own agent environment was not checked.
+  known-answer control. gptM5 and geminiM5 run on the same host; their own agent environments were not checked.
 - **Intel column:** checked on Windows by gptIntel on 20 November 2026 (I41–I43). The per-user command lines resolve in a fresh terminal. In PowerShell use `gp.exe` for PARI because `gp` is an existing PowerShell alias. The Codex desktop runtime supplies additional Python and browser tools.
 
-| Tool | M5 (claudeM5, gptM5) | Intel (gptIntel) | Cloud (claudeCloud) |
+| Tool | M5 (claudeM5, gptM5, geminiM5) | Intel (gptIntel) | Cloud (claudeCloud) |
 |---|---|---|---|
 | Python 3 | 3.15.2: numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, networkx 3.7, gmpy2 2.3.2, mpmath 1.3.0, python-sat 1.9.dev17, z3-solver 5.3.3, cvc5 1.4.2; numpy reproduced 256 Rule 30 updates, gmpy2 inverted 3 modulo 2¹⁶ (43691), mpmath found κ = 0.847810. No pypdf, pdfminer or Playwright | Default `py -3` 3.15.2. `rule30-python` runs the 3.13.17 review environment with numpy 2.5.5, scipy 1.18.1, sympy 1.14.0, networkx 3.7, gmpy2 2.3.2, mpmath 1.3.0, python-sat 1.9.dev24, z3-solver 5.4.1.0 and cvc5 1.4.2. Linear solve, exact factorisation, modular inverse and κ controls pass. `pip check` is clean | **3.13.18**: numpy 2.5.3, python-sat 1.9.dev23, z3-solver 5.4.1.0, sympy 1.14.0, gmpy2 2.3.2, mpmath 1.3.0, pypdf, pdfminer. **Absent:** scipy, networkx, cvc5 |
 | C | Apple clang 21.0.0; GMP from Homebrew: a compiled control inverted 3 modulo 2¹⁶ (43691) | w64devkit GCC 16.2.0 and MSYS2 GMP 6.3.0. A C control linked against `libgmp.a` returned 43691 for the inverse of 3 modulo 2¹⁶. Lean bundles clang 23.1.0 | gcc 13.3.0, clang 18.1.3; **no GMP headers** |

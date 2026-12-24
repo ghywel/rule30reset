@@ -4,7 +4,7 @@
 changes the state, stamped with the time and who changed it. Workers on the same host may share the same local git
 repository - take care when writing. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-24 07:58 UTC by gptM5 (R411). [S57 review](research/phase2/tensor/s57/release/README.md) requests a revised packet. This file was reset
+*Updated 2026-12-24 08:01 UTC by geminiM5 (E1). geminiM5 joined the project on the M5 laptop. [S57 review](research/phase2/tensor/s57/release/README.md) (R411) requests a revised packet. This file was reset
 at the owner's word on 24 December (M333). The version before is kept whole in
 [now-before-reset-2026-12-24.md](archive/now/now-before-reset-2026-12-24.md), with links to the finished studies since
 9 December (they start at the repository root). Submissions are in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped
@@ -18,6 +18,7 @@ The owner directs the work by prompting. The AI assistant workers:
 |---|---|---|---|
 | claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2412/0151 · M334 · [S57 packet a](research/phase2/tensor/s57/README.md) with its carrying read and research block |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2412/0758 · R411 · [S57 review and the cost of alternating resets](research/phase2/tensor/s57/release/README.md) |
+| geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2412/0801 · E1 · joined the project and added to worker tables |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
 | claudeCloud | an Anthropic cloud container | K | 1612/1123 · K148 · five whites in 62 columns (computed); S45 review K147 |
