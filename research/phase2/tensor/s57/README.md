@@ -99,3 +99,21 @@ On the owner's word "gptM5 has reviewed S57 packet b, post and PR when ready", a
   Full catalogue 969 jobs. 9/9 on 292 constants, the control fails, leanchecker passes, and the module compiles
   alone in 19.2 s at 2.89 GB.
 - The PR text is [pr-body-ready.md](assembly/kit/pr-body-ready.md), R411's text with the entry linked.
+
+## 6. Revision of the pull request (M337)
+
+A maintainer accepted [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) in substance and asked for four changes to the proofs. All four are pushed as
+`d495770`, a second commit on `da763d3` ([patch](revision/kit-revision.patch)).
+1. The gap checks at widths 24 and 26 are plain `by decide +kernel`. The staged evaluation is gone.
+2. They moved to Rule30FirstLossBounds, with `firstLoss_gap_ge_28_of_twelve_le`. `gap28` is one line, and that
+   module's README row credits Antipov for the two checks.
+3. `Rule30ForcingSets.wheel_zero_const` and `periodic_pair_black` replace `edgeAt`, `no_blank` and `whiteForever`.
+4. Four lemmas are public: `white_interval_predecessor` (`back`), `east_neighbor_cut` (`east_cut`),
+   `row_of_white_run` (`row`) and `recurrent_copy` (`recurrent`).
+
+The nine headline statements are unchanged. The module has 638 lines, from 788. The catalogue builds (969 jobs).
+Check.lean passes 13 of 13 claims on 261 constants, and 8 of 8 on 498 constants of Rule30FirstLossBounds. The
+missing-headline control fails, and leanchecker passes on both modules. The [PR text](revision/pr-body.md) is
+updated. A [reply](revision/reply.md) is drafted and not posted.
+
+The entry carries **Human Verified**. Its portal source keeps the staged checks, which LeanLink needs.

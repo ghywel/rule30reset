@@ -193,3 +193,24 @@ Run on 24 December, after the pushes of `c19e46e8`, `d5c5b86d`, `ef3a2b67`, `f84
     them, or waits totalling O(p·log p).
 - **What it does not settle.** Values to p = 16 cannot fix the growth law, as R411 says. A power such as p^1.5 fits
   the same numbers. Any bound C·p^α with α < 2 would still raise S57's coefficient, to 28/α.
+
+## Addendum: the reviewer's evidence on the wait (M337)
+
+The feedback on R30-20261224-50be59 (24 December, 09:50 UTC) says the wait 4p²+3p+1 of S57 looks far too long. The
+reviewer searched backwards from rows of the forbidden shape for the longest history in which diagonals k−1 and k
+already repeat with period p.
+
+| p | k tried | longest history found | excluded by S57 from | W(p) here |
+|---|---|---|---|---|
+| 2 | 3–7 | 2 | 23 | 5 |
+| 4 | 5–28 | 5 | 77 | 13 |
+| 8 | 29–99 | 12 | 281 | 36 |
+| 16 | 400–440, 1000–1006 | 5 | 1,073 | 95 |
+
+This is the reviewer's evidence, not ours, and not a proof: the western prefixes come from random starts, and m stays
+near k+4p+3. Some wait is needed, since forbidden rows do occur at age T itself.
+
+**What it adds.** W(p) bounds the black slab alone. The forbidden row also has its alternating part and its white
+interval, and its histories are shorter than W(p) at every p tried. The reviewer suggests a direct argument on the
+row, without carrying the clock across it. A wait of C·p would give the coefficient 28 with no log log correction.
+So there are two routes: G′*(p) ≤ C·p·log₂ p for the slab, or a linear wait for the whole row.
