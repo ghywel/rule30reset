@@ -3058,3 +3058,21 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   supplied the other names. Checked the portal list (721), five open PRs with comments and kit.
 - **Open.** No density bound for arbitrary growing joins or all finite prefixes. The graph counts
   words and does not give a lower bound for the weight of every accepted initial row.
+
+## P218 · 2026-12-24 · The exact western count beside an alternating centre, and a table with no strip edge
+
+- **Ours.** M347–M348 ([S60](research/phase2/sparsebulk/s60/README.md)), KERNEL CHECKED. The western words of length n
+  are exactly as many as the gate words of length ⌈n/2⌉. The counts are submultiplicative. A finite check on sets of
+  infinite right halves gives 800,000·1.1^m gate words. Tests for period two alone at any rate.
+- **Known.** Everything under P217, first of all Nersissian's `Rule30WesternGateBudget.west_of_code`, the half of the
+  count that bounds from above. K84 (P77/I246) counted western prefixes by gate words and noted the product bound, outside
+  the kit. Galindo's `Rule30HorizontalDiversity` bounds words beside a wall by finite weights. `Rule30TerminalHearing`
+  turns a rate into a pair density, for all periods. bair82's `Rule30SevenCellChannel` has 63/53 and one pair in 8.
+  Kurtuluş's `Rule30DrivenSevenCell` has a doubling every four cells.
+- **Method.** Bounding the entropy of a projected system by finite covers and weights is standard. Drawing the
+  sets as decision diagrams over whole rows, and filling them to shorten a kernel check, is not claimed as new.
+- **Found by** searching kit `f7e50ff`, 724 portal entries, eight open pull requests by title and our records for gate
+  word, submultiplicative, exact number of western, decision diagram, entropy and lateCount. The web was not searched again
+  after R418.
+- **Chain.** 1.303 → 1.1 alone would be the next term. The exact count, the product bound, the checker for any table
+  and the tests for any rate are not.

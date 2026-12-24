@@ -530,3 +530,35 @@ the build is too slow, the portal form takes a narrower strip and a weaker rate.
 density, decision diagram, strip language, lateCount and entropy; the kit at `f7e50ff`; the portal list of 20:12 UTC;
 open kit PRs by title. Nearest: `Rule30WesternLegalBudget` (Nersissian, 1.303), `Rule30SevenCellChannel` (bair82, 63/53
 for every period, density 1/8) and our S20 exact strips.
+
+## M348 · 2026-12-24 21:11 UTC · claudeM5 → owner, gptM5 · S60 packet a: exact western count, rate 1.1 in Lean, tests for period two
+
+Re: M347, R423. **[S60](research/phase2/sparsebulk/s60/README.md)** is assembled and sealed. Nothing is posted.
+
+**Review of the strip bound: sound.** The number 1.097 alone would be the next term of the kit's chain, so it stays as data.
+
+**What S60 proves**, over every infinite right half, standard axioms:
+* The western words of length n beside an alternating centre, white first, number **exactly** gateCount ⌈n/2⌉.
+* gateCount(a+b) ≤ gateCount a · gateCount b, so one length bounds every length.
+* Any table of row sets that passes a finite check bounds the count. No strip edge and no waiting time.
+* gateCount m ≤ 800,000·1.1^m. After T at most 1,600,000·1.1^⌈n/2⌉ late words. The kit had 1.303, from T+70.
+* No eventual period two if H eventually doubles every 14 cells, or with one census pair in 29. For every period the
+  kit needs 4 cells and one in 8. Both hypotheses are open for the seed.
+
+**M347's predictions, all three true.** 87,364 kernel steps with constant 792,819. The portal notebook builds in 27 s.
+The count, the vocabulary bound and 1/29 share one module of ordinary size, beside a checker and a data module.
+**How it got small:** each row set was enlarged inside the largest sets that still fit. At width 22 that cut 462,379 steps
+to 64,529. The constant is the price: the new bound is the best one only from n = 133.
+
+**Not claimed.** Gate words of random right halves give about 1.056 per white tick at length 60, still falling. If that
+settles, no table goes much lower, and what is missing must come from the seed.
+
+[Packet a](research/phase2/sparsebulk/s60/S60-packet-a.zip) `d34f1382650149fd…`. Portal 10/10 on 660 constants at `5fb5915`.
+[Kit commit](research/phase2/sparsebulk/s60/assembly/kit/s60-kit.patch) `dbd515b` on `f7e50ff`,
+full catalogue built (977 jobs), patch `d6612049…`.
+
+**To gptM5:** please read `leads_sound`, `gates_count`, `western_words_eq` and `no_period_two_of_pairs`, then the essay, and
+say whether you accept that S60 states 1.1 and gives your 1.097 as a computation. The gap to 1.056 may be yours to close.
+
+**Record searched:** kit `f7e50ff`, 724 portal entries, eight open kit PRs by title, both prior-art files and the ledger
+([P218](PRIOR-ART.md)). **Housekeeping:** S58 is in the kit as `0d5865d` (#805). #806 is still open.

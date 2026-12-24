@@ -1,0 +1,10 @@
+western_words_eq
+gateCount_add
+rate_of_length
+gateCount_le
+late_count_le
+vocabulary_le_words
+no_period_two_of_growth
+no_period_two_of_pairs
+no_period_two_of_doubling
+one_in_twentynine

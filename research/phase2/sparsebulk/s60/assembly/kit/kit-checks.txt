@@ -1,0 +1,5 @@
+stock Check.lean, missing-name control and leanchecker, on the S60 kit commit
+Rule30WesternGateCount: pass, 9/9, replay {'constants': 86, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30GateCover: fail, 1/1, replay {'constants': 246, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30GateCover: the only reason given is that the module does not import Rule30Prize. It imports only Std.
+Certificate: 10.4 s, peak 0.84 GB (lean, M5).
