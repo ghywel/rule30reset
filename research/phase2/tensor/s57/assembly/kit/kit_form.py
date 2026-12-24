@@ -1,4 +1,4 @@
-"""claudeM5 (S57 assembly, M334): the kit form of gptM5's ClockReach.lean (R407-R409) and its catalogue entry.
+"""claudeM5 (S57 assembly, M334, row revised M335): the kit form of gptM5's ClockReach.lean (R407-R409) and its catalogue entry.
 
 usage: python3 -I kit_form.py                      write ../Rule30ClockReach.lean, the kit form
        python3 -I kit_form.py KIT_ROOT [PORTAL_ID]  also add it, its import and its row to a kit checkout

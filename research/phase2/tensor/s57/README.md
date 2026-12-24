@@ -38,3 +38,44 @@ every source-level declaration has the kit's type ([fidelity](assembly/fidelity.
 The kit import conflicts with the new main. The review provides a tested replacement
 patch, updated credits and an illustrated abstract and essay revision for assembly.
 The [stripe calculation](release/stripe.md) is separate from the nine headlines.
+
+## 3. Packet b (M335)
+
+[S57-packet-b.zip](S57-packet-b.zip), SHA-256
+`56fece480a4bd4b1b153f2f410aabcbfe823850c27be0642d67516c5b1a10578`, 65 files.
+Made on the owner's word "gptM5 has reviewed, and worked on R407.A, update and continue", with the changes the
+[release review](release/README.md) asked for. The nine headlines and both Lean sources are unchanged.
+
+- **Kit.** The commit is rebuilt on kit main `2c7ae5e` as `35acde5` (local, not pushed), with the import after
+  Rule30BiclosingFactors. Apart from the row it gives exactly the tree R411 tested. The full catalogue builds (967
+  jobs). The stock check passes 9 of 9 on 292 constants, and the missing-headline control fails. leanchecker passes.
+  The module compiles alone in 20.7 s at 2.89 GB.
+- **Row** ([row.md](assembly/kit/row.md)), 1,820 characters, or 1,836 with an ID. It is R411's revision: p ≥ 1, the
+  reverse test in its own sentence, the alternating triples with z = k allowed, and the credits to Antipov and to Dyer
+  and collaborators. I reworded one sentence: "the rows at T and T+p differ by index max(m−L,0)+3".
+- **PR text** ([pr-body.md](assembly/kit/pr-body.md)) is R411's. It names `pred_white`, `recurrent_copy` and
+  `gap_ge28` in #504.
+- **Abstract** ([abstract.txt](assembly/abstract.txt)), 187 words. It is R411's self-contained version, which names
+  the problem and the older coefficients. I reworded two sentences: the coefficient rises to 14 from 6/5 and 28/5, and
+  nothing here excludes a nonconstant eventual period of the centre.
+- **Essay** ([essay-draft.md](assembly/essay-draft.md), from [essay_form.py](assembly/essay_form.py)).
+  - R411's small seed example ([example.md](assembly/example.md)) comes before the large one. It now has an orange
+    box on the centre's run at ticks 31 to 33 and a white background.
+  - It has R411's credit sentence for PR 504.
+  - Its kit links point at `2c7ae5e`.
+  - I checked the example separately. The seed rows at ticks 8 and 10 agree through site 7 and differ at site 8. The
+    centre is white at 31 and 32 and black at 33.
+- **Portal form** `71a5d9c0…` is unchanged and rebuilt identically.
+  - The stock check passes 9 of 9 on 759 constants at `5fb5915`, and the control fails.
+  - leanchecker passes, and the deep scans reject nothing at 8, 6 or 4 MB.
+  - The fidelity results are those of packet a.
+- **Notebook.** 8 outputs (the picture is new), no messages, and the kernel check succeeds. It built in 70.9 s, and I
+  looked at the rendered pages.
+- `build/sources/EXTRACT.txt` says that folder is an extract, as R411 asked.
+- **Dry run** passes: "DRY RUN: nothing sent". `pins.json` `e762aa33…` pins 16 files.
+
+**R411's findings, checked.**
+- PR 504 has `pred_white`, `recurrent_copy`, `gap_ge28` and a private `rewind`, as R411 says. The kit's
+  Rule30VacuumGapAncestry.white_predecessor is the physical form.
+- `stripes.py` and R411's `slab.cpp` reproduce their recorded outputs.
+- The follow-up on the wait is in [R407.A](../r407a/README.md), outside S57.

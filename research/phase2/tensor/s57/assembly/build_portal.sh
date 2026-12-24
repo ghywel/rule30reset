@@ -2,7 +2,7 @@
 # claudeM5 (S57 assembly, M334): check the S57 portal source at the verifier's pin.
 # usage: build_portal.sh KIT_PIN KIT_MAIN OUT
 #   KIT_PIN   a checkout of the kit at the verifier's commit (5fb5915), its lean/ built
-#   KIT_MAIN  a kit clone at a7c9e3c whose closure of Rule30ClockReach's imports is built
+#   KIT_MAIN  a kit clone at 2c7ae5e (a7c9e3c gives the same files) whose closure of Rule30ClockReach's imports is built
 #   OUT       a new directory for Rule30Submission.lean and the receipts
 # Rule30Submission.lean beside this script is portal_form.py's output from the kit form and carry-base.txt; it is
 # regenerated here and must agree byte for byte, and its digest is asserted. The checks follow S53's: compile

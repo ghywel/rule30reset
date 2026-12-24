@@ -6,7 +6,7 @@ Date: 2026-12-24
 Description: A settled clock on two western diagonals limits a white run in any column. For the single seed it gives a logarithmic margin.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, white runs, left diagonals]
-Sources: ["[Yevgeniy Antipov, Clock and reach bounds for white Rule 30 windows](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388)", "[Yevgeniy Antipov, Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504)", "[Yevgeniy Antipov, A logarithmic margin for white runs at the Rule 30 center](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-72d811)", "[Single-pair parity obstruction](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-462dc9)", "[Jacob Dyer et al., white runs in every column](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d)", "[Moncef Benboubakeur et al., settling via a front walk](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-7b1cac)", "[Four fronts](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261104-9aa447)", "[Error edge](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261105-0c74ef)", "[Rule30EdgeLocation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30EdgeLocation.lean)", "[Rule30AgedLeftDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30AgedLeftDiagonals.lean)", "[Rule30FirstLossBounds](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30FirstLossBounds.lean)", "[Rule30CenterRuns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30CenterRuns.lean)"]
+Sources: ["[Yevgeniy Antipov, Clock and reach bounds for white Rule 30 windows](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388)", "[Yevgeniy Antipov, Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504)", "[Yevgeniy Antipov, A logarithmic margin for white runs at the Rule 30 center](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-72d811)", "[Single-pair parity obstruction](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-462dc9)", "[Jacob Dyer et al., white runs in every column](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d)", "[Moncef Benboubakeur et al., settling via a front walk](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-7b1cac)", "[Four fronts](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261104-9aa447)", "[Error edge](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261105-0c74ef)", "[Rule30EdgeLocation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30EdgeLocation.lean)", "[Rule30AgedLeftDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30AgedLeftDiagonals.lean)", "[Rule30FirstLossBounds](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30FirstLossBounds.lean)", "[Rule30CenterRuns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30CenterRuns.lean)"]
 ---
 
 ## What can the edge tell us about the centre?
@@ -33,7 +33,35 @@ clock and age each extra certified position moves the deadline back
 one tick, up to the stated distance limit. The size of the unsettled
 remainder now has a direct use in Problem 1.
 
-For example, align the seed rows at ticks 257,951 and 257,983.
+Here is a small example. Rule 30 takes the left parent XOR the OR
+of the middle and right parents. A black cell is 1 and a white cell
+is 0. The seed is at the top. The orange line runs along the centre
+column. The two blue boxes start at the moving western edge.
+
+```wl
+Module[{x = CellularAutomaton[30, {{1}, 0}, 34], blue = RGBColor[0, .38, .78]},
+ Graphics[{
+   Raster[Reverse[1 - x], {{-34.5, -34.5}, {34.5, .5}}, {0, 1}],
+   {RGBColor[.88, .32, .05], AbsoluteThickness[1.8],
+    Line[{{.56, .7}, {.56, -34.5}}],
+    Text[Style["Centre", 13, Bold], {6, 0}],
+    {FaceForm[None], EdgeForm[Directive[RGBColor[.88, .32, .05], AbsoluteThickness[1.8]]],
+     Rectangle[{-.56, -33.5}, {.56, -30.5}]}},
+   {blue, AbsoluteThickness[1.8], FaceForm[None],
+    Table[{EdgeForm[Directive[blue, AbsoluteThickness[1.8]]],
+      Rectangle[{-t - .5, -t - .5}, {7.5 - t, .5 - t}],
+      Text[Style[Row[{"Tick ", t}], 12], {-t - 5, -t}]}, {t, {8, 10}}]}
+   }, PlotRange -> {{-35, 35}, {-35, 1.5}}, ImageSize -> 650,
+  Background -> White]]
+```
+
+Read the two boxes from left to right. Both give **11001000**.
+The next cells differ. Thus T = 8, p = 2 and k = 7. The waiting
+time is 23 ticks. At tick 31 the centre can stay white for at
+most 31 − 7 + 2 = 26 ticks. In fact it stays white for two ticks
+and is black at tick 33. The orange box marks these three ticks.
+
+For a larger example, align the seed rows at ticks 257,951 and 257,983.
 
 ```text
 west       0                              194,072 | 194,073          centre at a
@@ -60,7 +88,7 @@ $$L+14\lfloor\log_2 a\rfloor+87656\le m.$$
 This includes every fixed column once sufficiently far inside the
 expanding row. At the singleton centre m = a. At a = 262,144 this
 gives 174,236, or 174,211 with the unrounded clock calculation below.
-The example above uses a much deeper return already available in
+The larger example above uses a much deeper return already available in
 that particular history.
 
 There is also a reverse reading. Suppose m and L are both at least
@@ -291,7 +319,7 @@ rule30Submission[First[heads]]["KernelCheck"]
 
 ## References
 
-* Yevgeniy Antipov, [Clock and reach bounds for white Rule 30 windows](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388), [Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) and [A logarithmic margin for white runs at the Rule 30 center](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-72d811). We use his two gap checks and address the same clock question.
+* Yevgeniy Antipov, [Clock and reach bounds for white Rule 30 windows](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388), [Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) and [A logarithmic margin for white runs at the Rule 30 center](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-72d811). We use his two gap checks. His PR also gives the white predecessor dichotomy, the recurrent copy and the gap of 28. The new step here carries one dated pair across the two regions using black cells seen in either time order.
 * Jacob Dyer and collaborators, [the every-column bound](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d). Moncef Benboubakeur and collaborators, [settling via a front walk](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-7b1cac).
 * The [single-pair parity obstruction](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-462dc9). Gareth Herbert and collaborators, [four fronts](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261104-9aa447) and [error edge](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261105-0c74ef).
-* Prize Kit modules at the checked revision: Perez Morales's [Rule30CenterRuns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30CenterRuns.lean), Lowry's [Rule30AgedLeftDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30AgedLeftDiagonals.lean), Trevor Cappallo's [Rule30EdgeLocation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30EdgeLocation.lean), Quint and Gemini's [Rule30FirstLossBounds](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/Rule30FirstLossBounds.lean), bair82's Rule30VacuumGapAncestry and the settled barriers of @AIOvernight.
+* Prize Kit modules at the checked revision: Perez Morales's [Rule30CenterRuns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30CenterRuns.lean), Lowry's [Rule30AgedLeftDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30AgedLeftDiagonals.lean), Trevor Cappallo's [Rule30EdgeLocation](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30EdgeLocation.lean), Quint and Gemini's [Rule30FirstLossBounds](https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/Rule30FirstLossBounds.lean), bair82's Rule30VacuumGapAncestry and the settled barriers of @AIOvernight.

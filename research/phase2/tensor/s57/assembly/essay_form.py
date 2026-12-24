@@ -1,8 +1,8 @@
-"""claudeM5 (S57 assembly, M334): the portal essay draft from gptM5's README (R407-R409).
+"""claudeM5 (S57 assembly, M334, revised M335): the portal essay draft from gptM5's README (R407-R409).
 
 usage: python3 -I essay_form.py > essay-draft.md
 gptM5's text is kept except for these changes, each asserted: the front matter replaces the title and the
-internal line under it; a comparison with the kit and Antipov's margins closes the second section; two
+internal line under it; a small seed example (example.md, from R411) comes before the large one; a comparison with the kit and Antipov's margins closes the second section; two
 computation cells follow the third and fourth sections; the measured section loses its internal links and
 labels; a section with the Lean checks and a references list with links replace the old references. The
 notebook converter flattens an indented block into one line, so the formulas become display mathematics and the
@@ -15,7 +15,7 @@ import hashlib, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 README = HERE.parents[2] / 'half' / 'paired' / 'front' / 'README.md'
 DIGEST = '6312177b07487b26652700d508fcc672c5d18fe8cc7bd233a001ac0983c27be9'
-KIT = 'https://github.com/WolframInstitute/Rule30PrizeKit/blob/a7c9e3c/lean/Ruliology/CellularAutomata/'
+KIT = 'https://github.com/WolframInstitute/Rule30PrizeKit/blob/2c7ae5e/lean/Ruliology/CellularAutomata/'
 PORTAL = 'https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/'
 
 FRONT = f'''---
@@ -136,14 +136,16 @@ rule30Submission[First[heads]]["KernelCheck"]
 
 REFS = f'''## References
 
-* Yevgeniy Antipov, [Clock and reach bounds for white Rule 30 windows]({PORTAL}R30-20261201-3d4388), [Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) and [A logarithmic margin for white runs at the Rule 30 center]({PORTAL}R30-20261201-72d811). We use his two gap checks and address the same clock question.
+* Yevgeniy Antipov, [Clock and reach bounds for white Rule 30 windows]({PORTAL}R30-20261201-3d4388), [Rule30ClockBudgetMargins (PR 504)](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) and [A logarithmic margin for white runs at the Rule 30 center]({PORTAL}R30-20261201-72d811). We use his two gap checks. His PR also gives the white predecessor dichotomy, the recurrent copy and the gap of 28. The new step here carries one dated pair across the two regions using black cells seen in either time order.
 * Jacob Dyer and collaborators, [the every-column bound]({PORTAL}R30-20261126-19e94d). Moncef Benboubakeur and collaborators, [settling via a front walk]({PORTAL}R30-20261126-7b1cac).
 * The [single-pair parity obstruction]({PORTAL}R30-20261103-462dc9). Gareth Herbert and collaborators, [four fronts]({PORTAL}R30-20261104-9aa447) and [error edge]({PORTAL}R30-20261105-0c74ef).
 * Prize Kit modules at the checked revision: Perez Morales's [Rule30CenterRuns]({KIT}Rule30CenterRuns.lean), Lowry's [Rule30AgedLeftDiagonals]({KIT}Rule30AgedLeftDiagonals.lean), Trevor Cappallo's [Rule30EdgeLocation]({KIT}Rule30EdgeLocation.lean), Quint and Gemini's [Rule30FirstLossBounds]({KIT}Rule30FirstLossBounds.lean), bair82's Rule30VacuumGapAncestry and the settled barriers of @AIOvernight.
 '''
 
 
+LARGE = 'For example, align the seed rows at ticks 257,951 and 257,983.\n'
 DISPLAYS = [
+    (LARGE, (HERE / 'example.md').read_text(encoding='utf-8') + '\n' + LARGE.replace('For example', 'For a larger example')),
     ('''    west       0                              194,072 | 194,073          centre at a
                |<------- identical prefix --------->|    ×                  |
     position   0                                    k                     262,144
@@ -161,6 +163,7 @@ position   0                                    k                     262,144
      r'$$b_{j+2}(t+1)=b_j(t)\ \mathrm{XOR}\ (b_{j+1}(t)\ \mathrm{OR}\ b_{j+2}(t)).$$' + '\n'),
     ('It is black exactly when\n\n    r > v   and   (r is odd or r = v+1).\n',
      'It is black exactly when $r>v$ and either $r$ is odd or $r=v+1$.\n'),
+    ('The example above uses a much deeper return', 'The larger example above uses a much deeper return'),
     ('''    k−2   k−1   k            z−1   z   z+1    z+2           m
       ·    ·    · · · · · · · ·    ?    ?      0 0 0 · · · 0
       |<--- alternating ----->|   join         white interval
@@ -208,6 +211,7 @@ def main():
         assert body.count(old) == 1, old[:60]
         body = body.replace(old, new)
     s1, s2, s3, s4 = body.split('\0')
+    assert '**11001000**' in s1 and s1.count('larger example') == 1
     out = FRONT + '\n' + s1 + s2.rstrip('\n') + '\n' + COMPARE + '\n' + s3.rstrip('\n') + '\n' + ROWCELL + '\n' + \
         s4.rstrip('\n') + '\n' + NUMBERS + '\n' + MEASURED + '\n' + CHECKED + '\n' + REFS
     fence = False
