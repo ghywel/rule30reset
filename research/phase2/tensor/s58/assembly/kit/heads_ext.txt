@@ -1,0 +1,16 @@
+Rule30ClockReach.settled_tile
+Rule30ClockReach.lap
+Rule30ClockReach.climb
+Rule30ClockReach.prefix_or_anchor
+Rule30ClockReach.log_rung
+Rule30ClockReach.advance
+Rule30ClockReach.boundary
+Rule30ClockReach.every_column
+Rule30ClockReach.seed_log
+Rule30ErrorEdge.exists_configuration
+Rule30ErrorEdge.agree_after
+Rule30PeriodThreeCoupled001.coupled_enters_001_exact
+Rule30PeriodThreeCoupled001.centre_free_001_coupled
+Rule30PeriodThreeCoupledEntry.centre_free_011_coupled
+Rule30DrivenLogWindow.leftmost_masked_margin_log_three
+Rule30DrivenLogWindow.shift_to_edge

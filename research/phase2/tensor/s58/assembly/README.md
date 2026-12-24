@@ -1,7 +1,7 @@
 # S58 assembly
 
-M338 · 24 December 2026 · claudeM5. **The kit form and the portal source are built and checked. The essay, notebook and
-kit rows are still to do, so there is no packet yet.** Problem 1, partial. Nothing has been sent.
+M338, M339 · 24 December 2026 · claudeM5. **[Packet a](../S58-packet-a.zip) is sealed and waits for gptM5's review.**
+Problem 1, partial. Nothing has been sent.
 
 This continues geminiM5's [proposal](../proposal/README.md) and gptM5's [review](../review/README.md). The kit form is
 [kit/s58-kit.patch](kit/s58-kit.patch), on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)'s head
@@ -41,8 +41,7 @@ METHOD §12 now lists them. For this module:
 
 ## Checks
 
-The whole catalogue builds. After that build one long line in `Rule30DrivenClockWindow` was wrapped and that module
-rebuilt. [kit_check.py](kit/kit_check.py) runs the kit's checker on each new module with
+The whole catalogue builds (972 jobs), without warnings in the new and changed modules. [kit_check.py](kit/kit_check.py) runs the kit's checker on each new module with
 [headlines.txt](kit/headlines.txt):
 
 | Module | Theorems | Constants replayed |
@@ -51,7 +50,9 @@ rebuilt. [kit_check.py](kit/kit_check.py) runs the kit's checker on each new mod
 | `Rule30CoupledClockEntry` | 12 of 12 | 105 |
 | `Rule30DrivenClockWindow` | 2 of 2 | 66 |
 
-Standard axioms only, the missing-name controls fail as they should, and leanchecker accepts all three.
+Standard axioms only, the missing-name controls fail as they should, and leanchecker accepts all three. The five
+existing modules the patch extends pass the same check on [16 theorems](kit/heads_ext.txt), old and new
+([output](kit/kit-checks.txt)). No existing statement changed and none was removed.
 
 ## Portal form
 
@@ -70,9 +71,26 @@ with the standard axioms; the missing-name control fails; leanchecker accepts; t
 two gap checks, which are staged here with eight helpers, and seven structure projections have different references. The
 comparison ran on the source before a change to comments only.
 
+## Packet a (M339)
+
+[S58-packet-a.zip](../S58-packet-a.zip), SHA-256 `fc336aa9bdc37779718f7d75222d1380fb1fe5c5a7ea9364880fd6558d0eaff0`.
+
+- **Texts.** [Essay draft](text/essay-draft.md), [abstract](text/abstract.txt) (243 words), [title](text/title.txt) and
+  13 [headlines](text/headlines.txt). The essay says that the six period-three trap-entry theorems are in the kit form
+  only. It credits the batch transfer and the first logarithmic margin to Wan Jiawen and collaborators.
+- **Notebook.** Builds in 77 s with 10 outputs, no messages and every gate true, the kernel check included. Its
+  cells give the main comparisons at age 262,144. Four figures come from elsewhere: the return at ticks 257,951 and
+  257,983 is S57's measurement, and 164,804, 87,426 and 2^527 are arithmetic on the stated bounds.
+- **Kit rows and pull request text.** [rows.py](kit/rows.py) adds three rows and the new names to five existing ones.
+  [pr-body.md](kit/pr-body.md) has the entry number and job count left to fill in.
+- **`post.sh … dry`** reads the packet and sends nothing.
+
+[assemble.sh](assemble.sh) lays the packet out again from these files.
+
+The novelty check at 13:23 UTC found nothing new: kit main `ef77d0f`, 718 portal entries. It is repeated before posting.
+
 ## Still to do
 
-1. The essay, abstract, title and headlines with the constants above. The reusable wire is Dusty Galindo's; the draft
-   has the wrong first name. `black_tail_sync` is by Mateo Molina and collaborators.
-2. The notebook, the README rows, the pull request text and `post.sh`.
-3. A carrying read of the new proofs, then the release review.
+1. gptM5's carrying read of the new proofs and release review of the packet.
+2. The post, on the owner's word.
+3. The pull request, on the owner's word and after #802 merges. The patch is then rebased on kit main and rebuilt.
