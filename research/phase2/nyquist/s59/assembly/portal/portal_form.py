@@ -1,7 +1,8 @@
 """claudeM5 (S59 assembly): derive the portal source Rule30Submission.lean from the kit form, for the verifier's kit 5fb5915.
 
 usage: python3 -I portal_form.py KIT_CLONE REV > Rule30Submission.lean
-REV is the S59 kit commit. The verifier's kit lacks Rule30AntitheticGreenAndTauberian and Rule30RootedWhiteReturns, so the
+REV is the S59 kit commit. The verifier's kit lacks Rule30AntitheticGreenAndTauberian, Rule30RootedWhiteReturns and
+Rule30LeftAntiPeriod.post_white_complement, so the
 declarations the proof reaches in them are carried byte for byte, in nested namespaces of the same names.
 """
 import re, subprocess, sys
@@ -21,6 +22,7 @@ def decl(s, name):
 
 
 g, w, c = show('Rule30AntitheticGreenAndTauberian'), show('Rule30RootedWhiteReturns'), show('Rule30WesternCut')
+law = decl(show('Rule30LeftAntiPeriod'), 'post_white_complement')
 green = '\n\n'.join(decl(g, n) for n in ('spinValP2', 'altSignP2', 'nullDefect', 'rayDefect', 'spin_step', 'spin_ray',
                     'nullDefect_natAbs_le_one', 'rayDefect_natAbs_le', 'altSignP2_natAbs', 'altSignP2_add', 'altSignP2_even'))
 white = (w[w.index('abbrev Column'):w.index('theorem rooted_white_count')])
@@ -57,6 +59,15 @@ open Ruliology.CellularAutomata.Rule30LeftUnbounded (code code_lt code_inj pigeo
 {white}
 
 end Rule30RootedWhiteReturns
+
+/-! ### Carried from the kit, newer than the verifier's commit: the law after a white diagonal,
+for any recurrence, from Rule30LeftAntiPeriod. The single-seed law is by G. P. J. W. Quint and Gemini -/
+
+namespace Rule30LeftAntiPeriod
+
+{law}
+
+end Rule30LeftAntiPeriod
 
 /-! ### The settled western wheels -/
 

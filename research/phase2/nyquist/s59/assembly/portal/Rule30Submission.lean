@@ -14,12 +14,12 @@ a leftmost black cell. Here the rays are cut at a wheel `J`: `eastCharge x e J c
 count on wheels after `J`, and `rest` is what it leaves of the column's balance.
 
 * `prefix_drift`: if wheels `J` and `J + 1` repeat every `P` ticks, `P` even, then in every column
-  the rest grows by exactly `±(altSum J - altSum (J + 1))` every `2 * P` ticks, where `altSum` is
-  the wheel's alternating sum over one period. No left edge is needed.
-* `rest_bounded_iff`: the rest is bounded exactly when the two alternating sums are equal.
-* `doubling_window`: where wheel `J` settles to white and wheel `J + 1` then changes colour every
-  `p` ticks, `p` even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1` over every later
-  window of every column. `doubling_total` bounds what they leave from the start. By
+  the rests add up to exactly `±(altSum J - altSum (J + 1))` over every later `2 * P` ticks, where
+  `altSum` is the wheel's alternating sum over one period. No left edge is needed.
+* `rest_bounded_iff`: their running sum is bounded exactly when the two alternating sums are equal.
+* `doubling_window`: where wheel `J` settles to white and wheel `J + 1` is then complemented every
+  `p` ticks, `p` positive and even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1` over
+  every later window of every column. `doubling_total` bounds what they leave from the start. By
   `strip_window` the charge on the wheels between two doublings is bounded over every later window.
 * `exists_doubling`: every row with a leftmost black cell has such wheels beyond any depth, and
   `doubling_early` dates them: wheel `J` doubles by tick `2 ^ (J + 1)`, with `p ≤ 2 ^ J`.
@@ -229,6 +229,38 @@ theorem escapes_clock {d : Nat → Column} (hd : Recurrence d) (h0 : d 0 0=true)
 
 end Rule30RootedWhiteReturns
 
+/-! ### Carried from the kit, newer than the verifier's commit: the law after a white diagonal,
+for any recurrence, from Rule30LeftAntiPeriod. The single-seed law is by G. P. J. W. Quint and Gemini -/
+
+namespace Rule30LeftAntiPeriod
+
+/-- A sequence `c` driven by a white `a` and a `b` that is complemented every `p` ticks turns black
+within `p + 1` ticks and stays black. The next sequence `d` is then `b` complemented, one tick later. -/
+theorem post_white_complement {a b c d : Nat → Bool} {s p : Nat}
+    (hc : ∀ t, c (t + 1) = xor (a t) (b t || c t)) (hd : ∀ t, d (t + 1) = xor (b t) (c t || d t))
+    (white : ∀ t, s ≤ t → a t = false) (anti : ∀ t, s ≤ t → b (t + p) = !b t) :
+    ∀ t, s + p + 1 ≤ t → c t = true ∧ d (t + 1) = !b t := by
+  have hit : ∃ r, s ≤ r ∧ r ≤ s + p ∧ b r = true := by
+    cases h : b s with
+    | true => exact ⟨s, by omega, by omega, h⟩
+    | false => exact ⟨s + p, by omega, by omega, by rw [anti s (by omega), h]; rfl⟩
+  obtain ⟨r, lo, hi, black⟩ := hit
+  have stay : ∀ n, c (r + 1 + n) = true := by
+    intro n
+    induction n with
+    | zero => rw [Nat.add_zero, hc, white r lo, black]; rfl
+    | succ n ih =>
+      rw [show r + 1 + (n + 1) = r + 1 + n + 1 by omega, hc, white _ (by omega), ih]
+      cases b (r + 1 + n) <;> rfl
+  intro t ht
+  have solid := stay (t - (r + 1))
+  rw [show r + 1 + (t - (r + 1)) = t by omega] at solid
+  refine ⟨solid, ?_⟩
+  rw [hd, solid]
+  cases b t <;> rfl
+
+end Rule30LeftAntiPeriod
+
 /-! ### The settled western wheels -/
 
 open Ruliology.CellularAutomata
@@ -236,9 +268,10 @@ open Rule30Jen Rule30Prize Rule30Realization Rule30FiniteDiagonals
 open Rule30AgedLeftDiagonals (Recurrence PeriodFrom period_mono period_mul uniform_period Ld_recurrence)
 open Rule30AntitheticGreenAndTauberian (spinValP2 altSignP2 altSignP2_natAbs altSignP2_add
   altSignP2_even rayDefect rayDefect_natAbs_le spin_ray)
-open Rule30P2Bridge (sumTo sumTo_add sumTo_congr sumTo_mul_left natAbs_sumTo_le)
+open Rule30P2Bridge (sumTo sumTo_add sumTo_congr sumTo_mul_left natAbs_sumTo_le z sign ones
+  signedSum_eq blackCountFor_eq_ones)
 open Rule30LeftReset (reset_periodic)
-open Rule30LeftAntiPeriod (white_period_or_antiperiodic blackCountFor blackCountFor_succ
+open Rule30LeftAntiPeriod (white_period_or_antiperiodic post_white_complement blackCountFor
   HalfDensity halfDensity_center_iff)
 
 /-! ### Sums and signs -/
@@ -476,8 +509,8 @@ theorem rest_period (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 =
   · rw [now _ j, site _ j, h1 _ (by unfold steps at hm; omega)]
 
 /-- The drift law: let wheels `J` and `J + 1` of any row repeat every `P` ticks from tick `S`,
-with `P` even. In every column, from an explicit tick, each `2 * P` ticks leave the same rest: the
-difference of the two alternating sums. -/
+with `P` even. In every column, from an explicit tick, the rests over each `2 * P` ticks add up
+to the same amount: up to sign, the difference of the two alternating sums. -/
 theorem prefix_drift (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
     (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P)
     (a : Nat) (ha : 2 * S + J + (c - e).natAbs ≤ a) (n : Nat) :
@@ -508,7 +541,8 @@ theorem prefix_drift (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 
     reading_total even h0 _ (by omega), reading_total even h1 _ (by omega), sgn, sgn']
   rw [Int.mul_sub, Int.mul_sub, Int.neg_mul, Int.mul_neg]; omega
 
-/-- A cut leaves a bounded rest exactly when its two wheels have the same alternating sum. -/
+/-- The rests of a cut have a bounded running sum exactly when its two wheels have the same
+alternating sum. -/
 theorem rest_bounded_iff (x : Int → Bool) (e c : Int) {J S P : Nat} (hP : 0 < P)
     (even : P % 2 = 0) (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) :
     (∃ C, ∀ n, (sumTo (rest x e J c) n).natAbs ≤ C) ↔
@@ -555,7 +589,7 @@ theorem rest_bounded_iff (x : Int → Bool) (e c : Int) {J S P : Nat} (hP : 0 < 
 
 /-! ### Period doublings -/
 
-/-- Wheel `J` stays white from tick `S` and wheel `J + 1` changes colour every `p` ticks. -/
+/-- Wheel `J` stays white from tick `S` and wheel `J + 1` is complemented every `p` ticks. -/
 def Doubles (x : Int → Bool) (e : Int) (J S p : Nat) : Prop :=
   (∀ t, S ≤ t → Ld x e J t = false) ∧ ∀ t, S ≤ t → Ld x e (J + 1) (t + p) = !Ld x e (J + 1) t
 
@@ -579,25 +613,8 @@ wheel in the opposite colour, one tick later. -/
 theorem after_doubling {x : Int → Bool} {e : Int} {J S p : Nat} (h : Doubles x e J S p) :
     (∀ t, S + p + 1 ≤ t → Ld x e (J + 2) t = true) ∧
     (∀ t, S + p + 1 ≤ t → Ld x e (J + 3) (t + 1) = !Ld x e (J + 1) t) := by
-  obtain ⟨white, anti⟩ := h
-  have hit : ∃ t, S ≤ t ∧ t ≤ S + p ∧ Ld x e (J + 1) t = true := by
-    cases b : Ld x e (J + 1) S with
-    | true => exact ⟨S, by omega, by omega, b⟩
-    | false => exact ⟨S + p, by omega, by omega, by rw [anti S (by omega), b]; rfl⟩
-  obtain ⟨s, lo, hi, black⟩ := hit
-  have stay : ∀ n, Ld x e (J + 2) (s + 1 + n) = true := by
-    intro n
-    induction n with
-    | zero => rw [Nat.add_zero, Ld_step, white s lo, black]; rfl
-    | succ n ih =>
-      rw [show s + 1 + (n + 1) = s + 1 + n + 1 by omega, Ld_step, white _ (by omega), ih]
-      cases Ld x e (J + 1) (s + 1 + n) <;> rfl
-  have solid : ∀ t, S + p + 1 ≤ t → Ld x e (J + 2) t = true := fun t ht => by
-    have := stay (t - (s + 1))
-    rwa [show s + 1 + (t - (s + 1)) = t by omega] at this
-  refine ⟨solid, fun t ht => ?_⟩
-  rw [show J + 3 = J + 1 + 2 by omega, Ld_step, solid t ht]
-  cases Ld x e (J + 1) t <;> rfl
+  have law := post_white_complement (Ld_step (x := x) (lo := e) J) (Ld_step (J + 1)) h.1 h.2
+  exact ⟨fun t ht => (law t ht).1, fun t ht => (law t ht).2⟩
 
 /-- The rest over a window is at most the sum of what its two wheels can leave. -/
 theorem window_bound (x : Int → Bool) (e c : Int) {J T A B : Nat}
@@ -758,11 +775,10 @@ theorem doubling_early {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p
 
 theorem black_total (f : Nat → Bool) (n : Nat) :
     2 * (blackCountFor f n : Int) - n = sumTo (fun t => spinValP2 (f t)) n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [blackCountFor_succ]; simp only [sumTo]; rw [← ih]
-    cases f n <;> simp [spinValP2] <;> omega
+  have flip : sumTo (fun t => spinValP2 (f t)) n = sumTo (fun t => (-1) * z f t) n :=
+    sumTo_congr _ _ _ fun i _ => by unfold z sign spinValP2; cases f i <;> decide
+  have count : sumTo (z f) n = n - 2 * (ones f n : Int) := signedSum_eq f n
+  rw [flip, sumTo_mul_left, count, blackCountFor_eq_ones]; omega
 
 theorem rest_total (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (n : Nat) :
     sumTo (rest x e J c) n =

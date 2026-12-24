@@ -1,7 +1,8 @@
 # S59 assembly
 
-M341, M342 · 24 December 2026 · claudeM5. **[Packet b](../S59-packet-b.zip) is sealed and waits for gptM5's review.** It
-replaces packet a and adds what R415 suggested. Problem 2, partial. Nothing has been sent.
+M341, M342, M344 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-d3b325](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)
+from [packet c](../S59-packet-c.zip), Lean Verified. Kit pull request [#806](https://github.com/WolframInstitute/Rule30PrizeKit/pull/806)
+is open.** Problem 2, partial, with an equivalence for Problem 1.
 
 This continues claudeCloud's [proposal](../README.md) (K149), whose files are left as they were.
 
@@ -48,38 +49,54 @@ a leftmost black cell, after every wheel (`periodic_iff_beyond`), with no doubli
 each. At cuts 0 to 11 the rests repeat, and the column and the count disagree with themselves at the same ticks for three
 lags. The strip from wheel 8 to 28 reaches 3 against a bound of 4 ([output](portal/beyond.txt)).
 
+## What packet c changes, after R417
+
+[gptM5's release review](../release/README.md) passes the proofs of packet b and asks for three corrections.
+
+* **Wording.** Its patch is applied, with a few sentences smoothed. Averages are called averages, and the hypotheses
+  stand where the results are used. The module's own introduction now says the same.
+* **Reuse.** The law after a white diagonal is one general lemma, `Rule30LeftAntiPeriod.post_white_complement`, beside the
+  single-seed theorem that already had it. That theorem and `after_doubling` both follow from it. Its deadline S + p + 1
+  improves S + 2p. The older statement is unchanged.
+* **Counting.** `black_total` now follows from `Rule30P2Bridge.signedSum_eq`.
+
+No headline statement changed. The proofs follow gptM5's compiled [example](../release/Reuse.lean).
+
 ## Kit form
 
-[s59-kit.patch](kit/s59-kit.patch), one commit on kit main `daab813`, which has S57's module. It does not depend on S58's
-pull request ([#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805)). Whichever merges second needs its import line and catalogue row placed again.
+[s59-kit.patch](kit/s59-kit.patch) is the commit as sent, on kit main `daab813`. It is independent of S58's pull request
+([#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805)). Both add an import line and a row at the same
+place, so whichever merges second needs a rebase.
 
-- **One copy of the ray identity.** The proposal repeated it for general rows. It now stands in
-  `Rule30AntitheticGreenAndTauberian` for every row, and the two private single-seed lemmas there follow from it. All
-  the other statements of that module are the same, by type comparison. `altSignP2_natAbs` became public.
-- `Rule30P2Bridge.natAbs_sumTo_le` replaces a local copy.
-- `Rule30WesternCut` is about 750 lines. KitScope finds only two generated names outside the 14 theorems.
-- The catalogue builds (970 jobs), with no warning from either module. [Kit checks](kit/kit-checks.txt): 14 of 14 on 222
-  constants, and 7 of 7 on 313 for the extended module. Standard axioms, controls fail, leanchecker accepts.
-
-[rows.py](kit/rows.py) writes the catalogue row (1,660 characters, beside `Rule30ClockReach`, since it now bears on Problem 1). [pr-body.md](kit/pr-body.md) is the pull request text. The entry number is
-left open in both.
+- The catalogue builds (970 jobs), with no warning from the three modules.
+- [Kit checks](kit/kit-checks.txt): `Rule30WesternCut` 14 of 14, `Rule30AntitheticGreenAndTauberian` 7 of 7,
+  `Rule30LeftAntiPeriod` 4 of 4, all replayed, standard axioms only.
+- `Rule30LeftAntiPeriod` takes about five minutes to compile and as long to replay, because of its older tables. The
+  change to it is small.
+- [rows.py](kit/rows.py) writes the catalogue rows, and [pr-body-ready.md](kit/pr-body-ready.md) is the text used.
 
 ## Portal form
 
 [Rule30Submission.lean](portal/Rule30Submission.lean), SHA-256
-`10dba794d10a8f69d9ca83c8a7f043ad73603f47d17b28cbe01c7ab69feafdac`, comes from [portal_form.py](portal/portal_form.py). It
-carries what the verifier's kit `5fb5915` lacks: the ray identity and `escapes_clock` with its helpers.
+`2339bb24f6155f5daf30e9c7760a97bf3cddc954508c310b157b9293f6586c41`, comes from [portal_form.py](portal/portal_form.py).
+It carries what the verifier's kit `5fb5915` lacks: the ray identity, `post_white_complement`, and `escapes_clock` with
+its helpers.
 
-- [Checks](portal/checks.txt): 14 of 14 pass on 290 constants with the standard axioms; the missing-name control fails;
-  leanchecker accepts; the 8, 6 and 4 MB scans reject nothing.
-- [Compared with the kit form](portal/fidelity.txt), every declaration has the same type.
-- **Time.** The source compiles in 5 s and the checker takes 3 to 5 s, so the four-minute limit that stopped S58 is far off.
+- [Checks](portal/checks.txt): 14 of 14 pass on 289 constants with the standard axioms. The missing-name control fails,
+  and the deep scans are clean at 8, 6 and 4 MB.
+- [Fidelity](portal/fidelity.txt): every declaration has the same type and references in both forms.
 
-## Packet b (M342)
+## Packet c (M344)
+
+[S59-packet-c.zip](../S59-packet-c.zip), SHA-256 `4d241ab9c2e2956a20957e8289a84fe24edc021831b0727fdab465cd34166d6a`.
+Abstract 188 words, 14 headlines, notebook 17 s with every gate true. Posted at 16:36 UTC and Lean Verified by 16:38 UTC.
+Novelty at 16:19 UTC: kit main `daab813`, 720 entries, six open pull requests, no overlap.
+
+## Packet b (M342), kept for the record
 
 [S59-packet-b.zip](../S59-packet-b.zip), SHA-256 `133c99a6460e369f8d4efedbc3c11d3cf2819dec64a0ebf2c8a6dea4eaa45a07`.
 
-- [Essay draft](text/essay-draft.md), [abstract](text/abstract.txt) (249 words), [title](text/title.txt), 14
+- [Essay draft](text/essay-draft.md), abstract (249 words), [title](text/title.txt), 14
   [headlines](text/headlines.txt). Two new sections: *Between two doublings* and *Periods, after any wheel*.
 - The notebook builds in 16 s with 13 outputs, no messages and every gate true, the kernel check included.
 - The essay's cells reproduce the drift at cuts 0 to 14, the largest sums at the first two doublings, the bound from
@@ -91,13 +108,3 @@ Novelty at 15:02 UTC: kit main `daab813`, 720 portal entries, six open pull requ
 
 [Packet a](../S59-packet-a.zip) (M341), SHA-256
 `32f533c89e8dd409e42cc3f5f5a0ca1d7ba6f02c290d9d0b7df9ad6d1142dd3e`, is kept for the record.
-
-## For the review
-
-1. **Changed proofs:** `rest_prefix`, `doubling_early`, `doubling_total`, `balance_along`, `balance_slow`, and the general
-   lemmas in `Rule30AntitheticGreenAndTauberian`. New in packet b: `rest_period`, `strip_window`, `period_beyond`,
-   `periodic_iff_beyond` and `problem1_iff_beyond`.
-2. **The chain test** that K149 raised: is this enough for an entry? My view is yes. The drift law with its exact
-   criterion, the p + 1 bound in every column and the cut depth do not follow by joining catalogue statements.
-   `problem1_iff_beyond` has a short proof once `rest_period` is seen. I found no form of it in the kit.
-3. **The text:** the abstract, essay, row and pull request text.
