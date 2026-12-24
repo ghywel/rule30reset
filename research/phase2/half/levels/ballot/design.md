@@ -22,3 +22,19 @@ sliding maximum, monotone envelope, isolated black and isolated white. Read W2, 
 Rule30TemporalPairs, Rule30Realization, K149 and R415. The literature search covered
 Dyck factors, abelian borders and the centre first-return problem.
 [strip.py](strip.py) SHA-256 `fc6f6635b8e947dc910c5f1a108e2ea52bb074b7139fe5285281209e19f83972`.
+
+The first test exhausted the masks at width 10. Second test, before running
+`extend.py`. Requiring up to eight extra unconstrained eastern sites on every
+subband should cut that width to 9 or less (0.55). If unchanged, one-sided
+extension is a poor way of removing the survivors. At B=6 I expect some masks
+left at width 16 (0.7), with or without four extra eastern sites. Earlier extinction
+would give a stronger theorem for this family. At B=8 I expect to exceed the
+budget before exclusion (0.85). Reversal would justify a larger search.
+Stop each run after width 24 or 300,000 survivors, and stop adding eastern
+padding once a single mask has over 15,000 rows. Independent verification of
+exclusions should agree (0.99), else withhold that conclusion.
+
+Record searched: same as above, plus the modulus-two and temporal-pair
+certificates for free exteriors. CPU only, single process on M5.
+
+SHA-256 of [extend.py](extend.py) `b8ac572e4bc8a864ec1a2b4293b084138d6d0a6d68bee9a0c9a3bffa210a9048`.
