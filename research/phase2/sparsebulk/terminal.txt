@@ -1,0 +1,3 @@
+span 15 clock 7 cut types 15 no join through 20 unforced cuts [11, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+span 135 clock 9 cut types 15 no join through 20 unforced cuts [9, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+span 90 clock 10 cut types 18 no join through 20 unforced cuts [14, 7, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 2, 2]

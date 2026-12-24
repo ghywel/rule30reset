@@ -3033,3 +3033,28 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   counts finite preimages of rows.
 - **Found by** K152, checking the owner's Lead 4 against kit `daab813`, #799 and the portal record.
 - **Open.** `Q01` for every start with no two adjacent zeros, at every width.
+
+<a id="p217"></a>
+## P217 · 2026-12-24 · G mass, periodic joins and the western count
+
+- **Here.** [R418–R423](research/phase2/sparsebulk/README.md). COMPUTED and PROOF-SKETCH. Fixed-width
+  exclusion for the named sparse orbits, forced penetration in a long match, and the restricted
+  four-tick escape from the short clocks. A separate enumeration allows arbitrary penetration,
+  all spacings, at most 40 initial boundary bits and seven spikes. The 24-site strip gives
+  782·1.097^⌈n/2⌉ for the physical western count from T+70 under alternation.
+- **Known.** Kit `f7e50ff`. AIOvernight, `Rule30PeriodTwoMass`, defines G and the sufficient floor.
+  Galindo, `Rule30MassCounterexamples`, realizes the seven-ring. S37, `Rule30SevenSpacedSpike`, already
+  raises the intercept to 23. `Rule30PeriodTwoNoFloor` changes the centre driver. Lowry,
+  `Rule30SpatialPeriodLifting`, and Molina, `Rule30PreimagePeriodExact`, give the spatial period law,
+  known and reproved here in the mixed cyclic case. M6/M15 counted shorter trace clocks.
+  `Rule30EtherThreeErosion` and [R5](research/r5/README.md) study a front against a prescribed ether.
+  Tigran Nersissian with Claude, `Rule30WesternGateBudget.west_of_code` and
+  `Rule30WesternLegalBudget.late_count_le_legal`, give the parity transfer and 1.303 rate.
+  [P61](research/k50_2/finite-left.md), [P77/I246](research/rule4/k84/gptIntel-k84-continuation.md)
+  and [R349–350](research/phase2/population/events/choice/gaps/proof.md) already beat 1.303
+  with physical constraints. I246 gives 1.11 by overlapping words. K47 uses the narrower trap.
+- **Found by** R418–R420. GWord alone mostly matched ForcingWords. MassFloor, 1/7, GapBudget,
+  1.303, sparse ring, spatial period, periodic preimage, and the gate growth and entropy records
+  supplied the other names. Checked the portal list (721), five open PRs with comments and kit.
+- **Open.** No density bound for arbitrary growing joins or all finite prefixes. The graph counts
+  words and does not give a lower bound for the weight of every accepted initial row.

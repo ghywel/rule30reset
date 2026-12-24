@@ -1,0 +1,3 @@
+supersolution power of I+A 1100
+482 words 9346812515624571933246
+domination 575 PASS

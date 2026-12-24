@@ -42,6 +42,9 @@ int main(){
         int w=__builtin_popcountll(x)/(W/p);
         s.weight=min(s.weight,w);
         s.atMost+=(7*w<=p);
+        if(p==56&&w<=8&&x==min({x,rotateW(x,7),rotateW(x,14),rotateW(x,21),rotateW(x,28),
+                                rotateW(x,35),rotateW(x,42),rotateW(x,49)}))
+            cout<<"tie "<<x<<" transient "<<d<<"\n";
         for(unsigned e=0;e<4;e++){
             unsigned h=e;
             U y=0;

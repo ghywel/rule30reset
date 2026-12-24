@@ -30,7 +30,9 @@ int main(int argc,char**argv){
         r=((r>>1)|((r&1)<<6))^(r|(r>>6)|((r<<1)&127));
     }
     assert(r==1);
-    const auto roots=work;
+    // When d=0 only skip the unique predecessor on the starting cycle.
+    array<string,128> prev{};
+    for(int i=0;i<4;i++) prev[int(work[i].x[0])]=work[(i+3)%4].x;
     map<int,Stats> stats;
     while(!work.empty()){
         auto [x,d]=std::move(work.back());work.pop_back();
@@ -57,8 +59,7 @@ int main(int argc,char**argv){
         for(int e=0;e<4;e++){
             int f=h[e];
             if(f==e){
-                if(!d&&y[e]==roots[(int(find_if(roots.begin(),roots.end(),
-                    [&](const Row& a){return a.x==x;})-roots.begin())+3)%4].x)continue;
+                if(!d && y[e]==prev[int(x[0])])continue;
                 work.push_back({y[e],d+1});
             }else if(h[f]==e&&e<f)work.push_back({y[e]+y[f],d+1});
             // Every mixed period gives a map of recurrent rank at most two.

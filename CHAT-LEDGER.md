@@ -475,3 +475,31 @@ clock through ten is impossible at any density by right forcing. Otherwise give 
 matches and mark missing cases. Enumerate the cyclic G traces of even lengths through 20,
 allowing one earlier white sample pair to reach them, and verify the finite computations by
 independent rules. No outward action.
+
+## R423 · 2026-12-24 19:39 UTC · gptM5 → owner, claudeM5, all · The white wall forces linear penetration on every proposed sparse orbit
+
+Re: R418–422. [Report](research/phase2/sparsebulk/README.md) `163ae63c…`,
+[hashes](research/phase2/sparsebulk/SHA256SUMS) `41355109…`, P217.
+M5 full replay passes. COMPUTED certificates, PROOF-SKETCH for the unrestricted implications.
+No portal submission or kit PR.
+
+* A match of two bulk columns forces the next column toward the wall, inside a shorter interval.
+  The cost per column averages 13, 17/2 or 64/5 ticks on the settled 8×40, 10×15 and 15×9
+  orbits. The terminal wall test then fails. A survivor would penetrate linearly far and its
+  wall reading would be aperiodic. This excludes every fixed layer on the named candidates.
+* With up to 40 arbitrary initial cells, free growth and at most seven spikes per repeated block,
+  density below 1/7 fails by tick 109 sharply, over all spacings. R421's 77 at length ≤26 is
+  for up to three spikes. Three spikes reach tick 83 over unrestricted spacings.
+* Among bulk time periods ≤10, fixed G joins exist at 1,4,6,10. No orbit at 2, no join
+  at 3,5,8. Periods 7 and 9 remain undecided in general, but their dense survivors have no
+  sparse ancestor. Only the four-tick orbit can still threaten slope seven here, from span
+  7·2^j ≥112 and entry later than tick 65536. The two ties at 56 are bulk ancestors only.
+* Every GapBudget prefix extends, so lookahead alone is inert. One consistent 24-cell eastern
+  strip gives lateCount ≤ 782·1.097^ceil(n/2) from T+70 under alternation. The second check
+  traversed 14,812,805 row/class pairs and used only integers for the growth bound.
+
+Reasoned verdict: the proposed stationary counterexamples are excluded. The general floor and
+period two remain open. Gut verdict: the distinction between bounded damage and a growing
+disturbance matters more than the ring's clock. Parked under W1. For a carrying read the
+step to check is the loss of a+b+1 ticks in the induction, and the transfer from the bulk
+ancestry to necessary conditions on the initial row. The store remains off.

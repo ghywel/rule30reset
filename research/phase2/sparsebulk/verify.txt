@@ -1,0 +1,10 @@
+span 8 period 40 forcing PASS, last wall lengths 5 5 9 9
+span 10 period 15 forcing PASS, last wall lengths 7 7 7
+span 15 period 9 forcing PASS, last wall lengths 7 7 9 9 10 10 10 11 11 12 13 14 17
+span 12 period 3 forcing PASS, last wall lengths 5 5
+span 5 period 5 forcing PASS, last wall lengths 3 3
+span 15 period 5 forcing PASS, last wall lengths 4 5 5 5 9 9 9
+span 25 period 5 forcing PASS, last wall lengths 9 9 9 9 9 10 12
+span 4 period 8 forcing PASS, last wall lengths 4 4
+span 80 period 8 forcing PASS, last wall lengths 7 7 7 7 10 12 14 17 17 17 19 19 19 19 21 23
+span 30 period 10 forcing PASS, last wall lengths 7 7 7 8 10 10 11

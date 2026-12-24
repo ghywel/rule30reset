@@ -41,6 +41,12 @@ of gate words each decoded cell is white half the time (K88, measured). After th
 by white cells, that is by the row's own past, and an all-width survival law is missing. The kit digest has it in one line: the
 fair-coin laws are exact at the start and unproved after a finite row's support ends.
 
+**[Sparse periodic tails at the white wall](research/phase2/sparsebulk/README.md)** (R418–423, 24 December).
+A G trace over the proposed sparse 8-, 15-, 16- or 20-site rings requires disturbance to penetrate linearly
+far into the ring. With at most 40 arbitrary initial cells and a repeated block of density below 1/7 with
+at most seven ones, even a moving join fails by tick 109, sharply. Separately, under alternation from T the
+western word count from T+70 is at most 782·1.097^⌈n/2⌉. Computed certificates, hand implications awaiting review.
+
 **[A test with the centre covered](research/phase2/wall4-front/bridges/period-links.md) (R187, 14 December).**
 On the single seed, period two is equivalent to passing every sufficiently late 19-tick window
 at sites −2 and +2. Both phases are tested. A failure forces a repeated centre colour in the
@@ -226,6 +232,7 @@ ones nobody has proved:
 
 | Pull | Where it stopped | Reopens with |
 |---|---|---|
+| R418–423 | [Sparse G joins](research/phase2/sparsebulk/README.md). Below 1/7 with bounded disturbance and bulk time period ≤10, only ancestors of the four-tick orbit with span 7·2^j ≥112 and entry after tick 65536 remain. | A mass estimate covering the long inverse branches, or control of a growing disturbance from G alone. |
 | K92.3 (parked at the owner's word, N33) | every finite east through support 24 certifies by tick 5,539 (I286). The long waits are partial seven-locks that end at one support-independent rate, so T(D) is linear by counting and the white far field gives no argument (I288–I293, N32) | a bound, linear in the support, on how long a partial seven-lock lasts before it breaks or completes; records growing faster than linearly; or a finite right half with unboundedly many rhythm breaks outside the trap (RD's own question, on K50.1's line) |
 | I295.1 (parked at the owner's word, M219) | two submissions. S30 (R30-20261127-9b429e, in the kit as `Rule30SevenNineReset`): any safe gap list that carries Galindo's F into E is excluded, with the ten-gap motif certified (I299, N34). S31 (R30-20261127-20bf8c, kit pull request #457): every cyclic 7/9 word with no 7,7,7 and no 7,9,7,9 is excluded at every length by one 13-cell certificate (N35). Words with 7,9,7,9 but no 7,7,7 settle on 17 cells by computation, with a certificate some sixteen times larger (K93, K94, N35); words with 7,7,7 settle on no strip up to 20 cells (K94) | a 17-cell certificate for "no 7,7,7" small enough for a portal entry, or any method that excludes a word containing 7,7,7 other than pure sevens (N35) |
 | I295.2 (parked at the owner's word, M223) | S32 (R30-20261127-157e8c, kit pull request #458): for every modulus m ≥ 3, one of any six consecutive columns of the single seed falls at two residues, each for ever, by a strip with free exterior cells, a fixed deletion and 918 rank certificates (I312, K97). Computed: three residues in one of every 24 columns modulo 3 (K96). The strip cannot place the column: a realized 011 centre keeps columns −6, −3, 0 and 1 to one residue, the centre alone escapes at widths 3 to 9, and every neighbouring pair escapes to width 11 (K97). At modulus two a four-row loop defeats the method (`not_good_parity`) | a fact about the single seed beyond Jen that a strip can use; or a proof that the centre's triples 000, 001, 011, 111 cannot align for ever; or both residues inside the same dyadic shell at arbitrarily late ages (K97) |
