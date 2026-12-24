@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-24 22:49 UTC, 724 entries, 96 portal-only -->
+<!-- portal-list: 2026-12-24 23:04 UTC, 725 entries, 97 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 22:49 UTC (724 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 23:04 UTC (725 entries)
 and kit main `f1a4616`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 724 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 725 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 96 of the 724 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 97 of the 725 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 15 |
 | Port | 5 |
-| Pending | 6 |
+| Pending | 7 |
 | Check | 27 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 96, of them 17 ours |
+| All | 97, of them 18 ours |
 
 ## Missed (15)
 
@@ -69,12 +69,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (6)
+## Pending (7)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261224-c2b913](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-c2b913) | 2026-12-24 | ours | Lean Verified | The western words beside an alternating centre are exactly as many as the gate words of half the length, at most 121,000,000·1.0968^m of them. Tests for period two: vocabulary doubling every 15 cells, or one census pair in 30 (`western_words_eq`, `gateCount_le`, `no_period_two_of_doubling`, `one_in_thirty`). | S60, [Kit PR #810](https://github.com/WolframInstitute/Rule30PrizeKit/pull/810) (open). | L |
 | [R30-20261224-5a1cc7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-5a1cc7) | 2026-12-24 | Trevor Cappallo with OpenAI Codex | Lean Verified, Human Verified | For a radius-one binary rule with 000 ↦ 0 and 100, 001 ↦ 1, the square of radius 1 ≤ N ≤ t about any occupied site at t contains at least 3^(⌊log₂ N⌋−21) black cells. Extends exposed-tip packing to any occupied site (`black_mass`). | [Kit PR #809](https://github.com/WolframInstitute/Rule30PrizeKit/pull/809) (open). | A |
 | [R30-20261224-769ae6](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-769ae6) | 2026-12-24 | Dusty Galindo with OpenAI Codex | Lean Verified, Human Verified | For every initial row, 211+8n white readings on two rays certify a white interval of length 267471+87867n exactly. 423+16n readings pin the singleton diamond (`sparse_iff`, `triangle`). Improves `Rule30ForcingSets`. | [Kit PR #808](https://github.com/WolframInstitute/Rule30PrizeKit/pull/808) (open). | A |
 | [R30-20261224-ac53ad](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-ac53ad) | 2026-12-24 | Oncu Kayalar with Antigravity | Lean Verified, Human Verified | Finite-input apex machine lower bounds through horizon N, including ⌊(N+1)/2⌋ states for parity and unambiguous NFAs, S(S+1) ≥ ⌊(N+1)/2⌋ for NFAs and a bound for two-way crossing machines (`apex_machine_bounds_all_N`). | [Kit PR #807](https://github.com/WolframInstitute/Rule30PrizeKit/pull/807) (open). | A |

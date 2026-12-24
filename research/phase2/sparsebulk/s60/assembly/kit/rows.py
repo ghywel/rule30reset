@@ -25,7 +25,7 @@ count = ('| `Rule30WesternGateCount` | 2026-12-24 | How many western words an al
  'thirty positions at unbounded widths. The tests for every period need four cells (`Rule30DrivenSevenCell`) and one pair '
  'per eight (`Rule30SevenCellChannel`). Neither hypothesis is proved for the seed. The gate reading of the west is Tigran '
  'Nersissian\'s (`Rule30WesternGateBudget`). ' + BY + '`western_words_eq`, `gateCount_add`, `rate_of_length`, `gateCount_le`, '
- '`late_count_le`, `vocabulary_le_words`, `no_period_two_of_growth`, `no_period_two_of_pairs`, `no_period_two_of_doubling`, '
+ '`late_count_le_words`, `late_count_le`, `vocabulary_le_words`, `no_period_two_of_growth`, `no_period_two_of_pairs`, `no_period_two_of_doubling`, '
  '`one_in_thirty` |')
 data = ('| `GateCover` | `Rule30WesternGateCount` | A table for `Rule30GateCover` at rate `1371/1250`: 662 states and one shared '
  'decision diagram of 31,072 nodes over the first 25 cells, with integer weights. |')

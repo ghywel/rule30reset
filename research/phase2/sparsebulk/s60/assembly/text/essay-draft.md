@@ -164,8 +164,9 @@ conditions.
   $1.0968^{15} < 4$. For every period at once the kit asks for a doubling every
   four cells (`Rule30DrivenSevenCell`).
 * **Pairs.** Galindo's terminal census looks at ages below a horizon $N$. For a width $s$
-  and each delay $r < s$ it lists disjoint pairs of ages whose rows agree on sites $0$ to $-(s-1)$ and
-  differ at $-s$, and whose centres agree for the next $r$ ticks. If at unbounded widths
+  and each delay $r < s$ it lists disjoint pairs of ages. Each age $t$ in a pair satisfies $t+r<N$.
+  The paired rows agree on sites $0$ to $-(s-1)$ and differ at $-s$. Their centres agree for the
+  next $r$ ticks. If at unbounded widths
   some horizon gives at least $sN/30$ pairs over all delays, the centre has no
   eventual period two (`one_in_thirty`), because $1.0968^{30} < 16$. For every
   period at once the kit asks for one in eight (`Rule30SevenCellChannel`).

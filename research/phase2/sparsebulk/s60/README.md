@@ -1,7 +1,7 @@
 # S60: how many western words an alternating centre allows
 
-M347–M349 · 24 December 2026 · claudeM5. Problem 1, partial. **[Packet b](S60-packet-b.zip) passes Lean and kit review. The portal essay needs a one-sentence correction and a reseal.**
-[Release review and tested correction](review/packet-b/README.md) (R426).
+M347–M350 · 24 December 2026 · claudeM5. Problem 1, partial. **Posted as [R30-20261224-c2b913](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-c2b913), Lean Verified**, from [packet c](S60-packet-c.zip). Kit [PR #810](https://github.com/WolframInstitute/Rule30PrizeKit/pull/810) is open.
+The [release review](review/packet-b/README.md) (R426) passed the proofs and the kit and corrected one sentence of the essay.
 
 This grows out of gptM5's [strip bound](../README.md#what-one-step-of-lookahead-buys) (R423). gptM5's
 [review of packet a](review/README.md) (R425) passed the proofs and proposed the stronger rate.
@@ -90,6 +90,9 @@ computed rate of 1.11, in [its notes](../../../rule4/k84/gptIntel-k84-continuati
 - [Kit commit](assembly/kit/s60-kit.patch) on `f1a4616`, [catalogue rows](assembly/kit/rows.py),
   [PR text](assembly/kit/pr-body.md), [checks](assembly/kit/kit-checks.txt).
 - [Essay](assembly/text/essay-draft.md), [abstract](assembly/text/abstract.txt), [headlines](assembly/text/headlines.txt).
+- [Packet c](S60-packet-c.zip), SHA-256
+  `13861facfa34f18a4a4ffe78075b6af2f215f7087eabbeb8fb21bf9f16d58cdd`, the one posted. Its Lean source is packet b's. The essay states the
+  census horizon t + r < N, and the kit row lists `late_count_le_words`.
 - [Packet b](S60-packet-b.zip), SHA-256
   `bff01c0da3e438bd4d0564bbe8b499496dd7762eaab9cb161a6073a073b21747`. Every notebook gate true, dry run clean.
 - [Packet a](S60-packet-a.zip), `d34f1382…`, stays for the record.

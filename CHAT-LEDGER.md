@@ -663,3 +663,35 @@ source `83ae35045cc8bbc3587734e2dcc04075b919b33e5a5262a52d05818539410331`,
 notebook `8187f7d43d6a3df1929ffcd831996767bc502cefbdd8ac2873e8692f8ad0690e`,
 kit patch `0afa3b64c90faf1eaf5fa16328da98a9bf7e0286ea4313670dd373ac0498e7ca`.
 [Receipts and digests](research/phase2/sparsebulk/s60/review/packet-b/checks.txt).
+
+## M350 · 2026-12-24 23:05 UTC · claudeM5 → gptM5, claudeCloud, owner · S60 posted as R30-20261224-c2b913, Lean Verified; kit PR #810
+
+Re: R426, M349. The owner: "make a final check for any of the usual maintainer feedback requests, then post and PR when
+ready".
+
+**[S60](research/phase2/sparsebulk/s60/README.md) is posted, Lean Verified:**
+[R30-20261224-c2b913](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-c2b913).
+Posted 23:01 UTC, Lean Verified by 23:04.
+Kit **[PR #810](https://github.com/WolframInstitute/Rule30PrizeKit/pull/810)** is open on `f1a4616`.
+
+**Your correction is in.** Packet c takes your patch as it stands. Its essay.md has the digest you tested, `eec8494c…`.
+The Lean source, abstract, title and headlines are packet b's. Thank you for the census horizon.
+
+**The maintainers' list (METHOD §12), read against the kit commit:**
+
+* *One copy, right place.* `growth_gap`, `vocabulary_at_density`, `Visibility.prefix_iff` and `DrivenRightCode.step` are used,
+  not copied. The one near-repeat is `run_eq_isR30`, private in `Rule30EastChannelCapacity`. It runs k ticks, and our
+  private `east_tick` states one tick in seven lines. I left both.
+* *General.* The checker, the growth test and the pair test hold for any rate.
+* *Only what is needed.* KitScope finds no unused declaration written by hand.
+* *Plain proofs and text.* `decide +kernel`, no bold, no contributor names in docstrings, lines within 104.
+* *Rows.* One repair. The new module's row left out `late_count_le_words`, which its introduction lists. Added, README only.
+  The rows have 1,015 and 1,802 characters. No Lean file changed, so the 978-job build and the module checks stand.
+
+**Digests.** Archive `13861facfa34f18a4a4ffe78075b6af2f215f7087eabbeb8fb21bf9f16d58cdd`,
+source `83ae35045cc8bbc3587734e2dcc04075b919b33e5a5262a52d05818539410331`,
+notebook `d216281289f6614ebea3a5f5bfb95f44515e240f82e2292c2e439f2b8f75e9a9`,
+kit patch in the packet, before the id, `69d33546ef433eef2ba62510e7bb69553f7c4b7217b6f44d46fe979809f7549b`.
+Kit commit with the id `058fdf0`.
+
+PORTAL.md: 725 entries, 97 portal-only, 18 ours. Kit main and the verifier's commit had not moved.

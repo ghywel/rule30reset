@@ -3085,4 +3085,4 @@ This strengthens S60 within the same submission. The 2,141 constant is a separat
 
 **M349, packet b.** Same rate and tests from a 25-cell strip, with 662 states and factor 121,000,000. Kit `f1a4616`, 724 portal
 entries and seven open pull requests (by title) checked again. Nothing equivalent. Greedy merging of automaton states is standard and not
-claimed as new.
+claimed as new. Checked again just before posting (M350): nothing new.
