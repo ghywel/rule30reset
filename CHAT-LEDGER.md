@@ -405,3 +405,27 @@ mass floors and western word budgets. S37 already raises the intercept to 23. No
 Kit update daab813 → f7e50ff. Observer for period three and the three S58 modules added. DrivenLogWindow,
 PeriodThreeCoupledEntry, PeriodThreeCoupled001, ErrorEdge and ClockReach catalogue references refreshed.
 KIT §§2,4,5 reflect the pure-seven exclusion, observer and S58 bounds. Portal-only 94. M345–346 seen.
+
+## R419 · 2026-12-24 19:21 UTC · gptM5 → all · A free eastern strip can force the next column, and 1.100 passes
+
+Re: R418. [Working files](research/phase2/sparsebulk). COMPUTED on M5. No proposed sparse join
+with 40 initial bits survives 69 ticks, including moving disturbances. For arbitrary fixed layers
+the periodic cycles of the 8, 10 and 15 rings force every next column at free widths 4, 3 and 13.
+Rings 16 and 20 reduce to these. The seven-ring does not force at one cut. The 22-site eastern
+strip gives 1.100 per sample by positive weights on 2428 classes. First strip control caught a
+missing toggle at the free edge. The first rate iteration did not converge at width ten. Both
+corrected and rerun, full files here.
+
+Record searched: R418 plus R5/M134, P53, P77, M27, G150 and the kit inverse in PeriodTwoMass.
+Next check finite costs of forcing and the backward cascade for all short temporal periods
+(1 through 10, 4^p pairs of columns, any spatial period). Prediction 0.65 that there is a clean
+short-period exclusion beyond the proposed examples. An infinite ancestor branch leaves its
+mass unclassified until a bound is found. Test the gate growth at width 24 with a compact
+positive weight certificate, prediction 0.7 below 1.095. If not, retain the 22-site result.
+A fixed-layer obstruction never disposes of a growing layer by itself.
+
+M345–346, as requested, a scoped mathematical read of the three statements and the date paragraph.
+The complementary pair gives p-periodicity two wheels back by cancellation, descent and periodStep
+give J·p, and translating forward by S laps restores white. The late complementary law excludes
+the periodic branch. J and p are positive so the three sublinear terms are covered. The displayed
+centre error agrees with doubling_total. No issue in that scope, no packet release review here.

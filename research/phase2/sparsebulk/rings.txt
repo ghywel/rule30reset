@@ -1,0 +1,20 @@
+7 1 pre/P 0 4 cases 47355 maxG 196 ties 2 first (2, 69260574998)
+forced cuts at widths 1,2,4,6,8,10 7 1 [4, 6, 6, 6, 6, 6]
+15 9 pre/P 7 9 cases 101475 maxG 68 ties 5 first (144, 553794388774)
+forced cuts at widths 1,2,4,6,8,10 15 9 [3, 9, 9, 9, 9, 12]
+20 1025 pre/P 7 15 cases 67650 maxG 63 ties 7 first (8200, 908158878502)
+forced cuts at widths 1,2,4,6,8,10 20 1025 [0, 10, 20, 20, 20, 20]
+8 1 pre/P 1 40 cases 54120 maxG 60 ties 2 first (16, 710657016614)
+forced cuts at widths 1,2,4,6,8,10 8 1 [0, 0, 8, 8, 8, 8]
+16 3 pre/P 28 40 cases 108240 maxG 67 ties 1 first (6, 629412032790)
+forced cuts at widths 1,2,4,6,8,10 16 3 [0, 0, 16, 16, 16, 16]
+16 5 pre/P 15 40 cases 108240 maxG 66 ties 3 first (40960, 1097513403174)
+forced cuts at widths 1,2,4,6,8,10 16 5 [0, 0, 16, 16, 16, 16]
+16 257 pre/P 1 40 cases 54120 maxG 60 ties 2 first (4112, 710657016614)
+forced cuts at widths 1,2,4,6,8,10 16 257 [0, 0, 16, 16, 16, 16]
+three 22 anchored/necklaces/short 210 70 0
+three 23 anchored/necklaces/short 231 77 0
+24 65793 pre/P 1 40 cases 54120 maxG 60 ties 2 first (1052688, 710657016614)
+three 24 anchored/necklaces/short 253 85 1
+three 25 anchored/necklaces/short 276 92 0
+three 26 anchored/necklaces/short 300 100 0

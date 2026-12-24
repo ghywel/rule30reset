@@ -1,0 +1,8 @@
+w 6 at35 36 subsets 28 saved 336 work 457 classes 28
+w 10 at35 345 subsets 110 saved 6148 work 7671 classes 103
+w 12 at35 986 subsets 314 saved 29604 work 35749 classes 272
+w 14 at35 2436 subsets 546 saved 87605 work 103870 classes 472
+w 16 at35 6432 subsets 1287 saved 329349 work 383532 classes 838
+w 18 at35 15130 subsets 2825 saved 1246400 work 1417353 classes 1522
+w 20 at35 36095 subsets 4299 saved 3496171 work 3888617 classes 1505
+w 22 at35 88028 subsets 8020 saved 13150403 work 14420888 classes 2428
