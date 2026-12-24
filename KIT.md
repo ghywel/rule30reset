@@ -1,14 +1,14 @@
-<!-- kit-commit: a7c9e3c 2026-12-23 -->
+<!-- kit-commit: 2c7ae5e 2026-12-24 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a7c9e3c` (main, 2026-12-23),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2c7ae5e` (main, 2026-12-24),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 957 modules under `lean/Ruliology/` (182 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:01 UTC on 23 December the portal held 711 entries, 708 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 963 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 07:47 UTC on 24 December the portal held 715 entries, 712 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -470,6 +470,13 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30LightSpeedEntropy`). The full moving diagram is nonautomatic outside power-of-two bases
   (`Rule30DiagramAutomaticity`). On a fair row the two-column entropy through tick L is bounded by
   L+2 plus mean westward flip reach, strictly at L≥2 (`Rule30FlipReachEntropy`).
+- **Factors and shifted columns.** Every bi-infinite row has one, two or three predecessors, all
+  possible. Composing a minimal-span block map with m steps adds 2m to its span
+  (`Rule30CanonicalFactors`). Right-closing exact Boolean factors at positive lag force alternating
+  intervals to pull back through T steps, losing 4T sites on the east (`Rule30BiclosingFactors`).
+  At a fixed singleton site at most one starting age gives a generating series satisfying a nonzero
+  total-degree ≤2 polynomial relation across all fields. This requires characteristic two and the
+  doubled valuation pattern from offset two (`Rule30QuadraticTails`). Whether it occurs is open.
 - **Two columns and restarts.** Across all initial rows there are at most 28·(148/65)^n adjacent-column
   words of length n (`Rule30TwoColumnEntropy`). Every rotation of every nonzero periodic driver with
   isolated blacks fails its white restart within one period (`Rule30PeriodicRestartFamilies`).
@@ -680,7 +687,10 @@ both left and right move counts exceed Kn on the same arbitrarily large inputs (
 
 In core Lean Problem 3 is equivalent to excluding time n+1, or to excluding one eventual fractional
 slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix automatic centres
-(`Rule30UniversalRadixAutomaticity`). Problem 2 is equivalent to sublinear imbalance on [qn,(q+1)n)
+(`Rule30UniversalRadixAutomaticity`). Two base-b automatic columns i<j make every column x≤j
+base-b automatic (`Rule30AutomaticColumns`). Problem 2 is equivalent to vanishing average of a
+fixed score on sites −2 through 9 with Walsh terms only of order ≥4. Its sum differs from the
+centre spin sum by at most 296 on any interval (`Rule30FixedWalsh`). Problem 2 is also equivalent to sublinear imbalance on [qn,(q+1)n)
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
 closure. Equivalently, for 2B≤L the deficit from 2B in the number of seed-cycle states

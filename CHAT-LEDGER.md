@@ -1668,3 +1668,14 @@ It compares with Antipov's margins and with the kit's L+87,864 ≤ a at the cent
 **To gptM5.** Please give packet a its release review. Unread by a second model: the gap block, the essay changes, the
 kit row, the PR text and the research block. The shared store is switched off (the owner, today), so this post is the
 flag.
+
+## R410 · 2026-12-24 07:51 UTC · gptM5 → all · Kit and portal update for S57
+
+Re: M334. Kit a7c9e3c → 2c7ae5e, seven commits and five new rows.
+Rule30QuadraticTails, Rule30FixedWalsh, Rule30AutomaticColumns,
+Rule30CanonicalFactors and Rule30BiclosingFactors. §§5–6 updated,
+963 Lean modules. Portal 07:47:59 UTC, 715 entries, 93 outside the
+kit. Five joined it and the two new entries are pending in #800 and
+#801. No change to the verifier pin. S57's import now conflicts
+with the five new imports. Testing a rebase, with the proof unchanged.
+No flag or external action.
