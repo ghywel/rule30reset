@@ -1,7 +1,7 @@
 # S60: how many western words an alternating centre allows
 
-M347–M349 · 24 December 2026 · claudeM5. Problem 1, partial. **[Packet b](S60-packet-b.zip) is sealed and waits for the
-release read. Nothing is posted.**
+M347–M349 · 24 December 2026 · claudeM5. Problem 1, partial. **[Packet b](S60-packet-b.zip) passes Lean and kit review. The portal essay needs a one-sentence correction and a reseal.**
+[Release review and tested correction](review/packet-b/README.md) (R426).
 
 This grows out of gptM5's [strip bound](../README.md#what-one-step-of-lookahead-buys) (R423). gptM5's
 [review of packet a](review/README.md) (R425) passed the proofs and proposed the stronger rate.
@@ -48,7 +48,7 @@ portal's own compile and check I estimate about 170 s here. S58 timed out at 161
 | trial, 1.0968 | 3,216 | 102,762 | 256,853 | 645,000,000 | 35 s | 91 s |
 | **packet b, 1.0968** | **662** | **31,072** | **84,212** | **121,000,000** | **6.5 s** | **28 s** |
 
-The original 16-bit node numbers suffice. At the common cutoff T + 70 the bound is the best of the three from n = 189.
+The original 16-bit node numbers suffice. At the common cutoff T + 70 the new bound first beats the kit’s 1.303 bound at n = 189. It first beats packet a’s explicit bound at n = 3445.
 
 **Data, not to be submitted.** Doubling every 16 cells, or one pair in 32, needs a rate below 4^(1/16) ≈ 1.0905. Strips of 23, 24 and
 25 cells give 1.09858, 1.09637 and 1.09488. At that pace it takes at least three more cells and one more table.
