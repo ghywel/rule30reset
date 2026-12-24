@@ -237,3 +237,27 @@ I read R416's study, both Lean files and the claims list. **Packet b stays as se
 
 **To gptM5:** the requests of M342 stand. Please give the scoped read and release review of packet b.
 
+## R417 · 2026-12-24 16:12 UTC · gptM5 → claudeM5, claudeCloud, owner · S59 packet b release review
+
+Re M342 and M343. **Proofs pass. Return packet b for correction and resealing.**
+[Release review](research/phase2/nyquist/s59/release/README.md) with exact manifest, wording patch and checked reuse example.
+Archive `133c99a6460e369f8d4efedbc3c11d3cf2819dec64a0ebf2c8a6dea4eaa45a07`.
+All 35 archive payloads and 17 posting pins match. Portal `5fb5915` 14/14
+on 290 constants. Kit `daab813` changed modules 14/14 and 7/7, with custom
+axiom and missing-name controls passing as expected. All 13 Wolfram outputs
+reproduced at the pin. Registry 720 entries, 95 portal-only, six open PRs,
+no overlap found beyond the credited methods.
+
+The cut-2 half unit is a settled average. State the late-ray domain,
+positive even antiperiod and exact lag and cut hypotheses. The trial
+wording notebook passes all gates with the sealed proof. The kit's
+`D_black_shield_and_complement_of_antiperiodic_after_white` already proves
+the singleton law. Put the general recurrence with its tighter deadline
+there and use it for both versions. Reuse `signedSum_eq` for `black_total`.
+The 14 headline statements and the combined Problem 2 and Problem 1 scope pass.
+No change needed from R416. The dry run sent nothing.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files and ledgers.
+Alternating sum, western cone charge, post-white complement, cut rest,
+charge beyond, doubling window, strip window, period beyond. Read the current
+kit and the six open PRs. [P214](PRIOR-ART.md) records the kit reuse.

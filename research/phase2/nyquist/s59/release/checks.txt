@@ -1,0 +1,52 @@
+35 archive payloads and 17 posting pins match.
+Portal registry at 2026-12-24 16:02:11 UTC: 720 entries, 95 portal-only, six open kit PRs.
+Verifier 5fb591588cfa869bfdc47946799b5ddd70a903d1. Kit main daab8135ef6b0f04458ae2cb29d910da87a30b06.
+Exact kit patch applies and yields tree d0037ba63df750bf22ed36f7dc1598c58c53aca3.
+Dry run accepted the live verifier pin and sent nothing.
+
+stock check pass 14/14 replay {'constants': 290, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 27 s
+leanchecker exit 0, 13 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 290 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 290 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 290 constants, 0 rejected
+closure
+Rule30Submission: 290 own constants reach 1929 imported constants
+  Init: 1784
+  Ruliology: 145
+outside Init, Std, Lean and Ruliology: 0
+
+
+Rule30WesternCut: 14/14, 222 constants, standard axioms, leanchecker passed and missing-name control failed.
+Rule30AntitheticGreenAndTauberian: 7/7, 313 constants, standard axioms, leanchecker passed and missing-name control failed.
+
+ 222  auxiliary (compiler-generated)
+  17  identical (def)
+  16  identical (thm)
+  35  same type and references; value differs only in auxiliaries (thm)
+All old public Antithetic types equal. The previously private lemma altSignP2_natAbs moved to a public name.
+outside Ruliology.CellularAutomata.Rule30Realization.seed.eq_1
+outside Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian.spinValP2.eq_1
+2 of 222 local constants outside, including generated names
+
+Sealed notebook replay: 180.2 s, 13 outputs and all gates passed.
+Same structure for 213 cells.
+All non-output cell contents agree.
+Thirteen inputs and thirteen outputs.
+Output 1 agrees exactly.
+Output 2 agrees exactly.
+Output 3 agrees exactly.
+Output 4 agrees exactly.
+Output 5 agrees exactly.
+Output 6 agrees exactly.
+Output 7 agrees exactly.
+Output 8 agrees exactly.
+Output 9 agrees exactly.
+Matching 77 Lean names and kinds in output 10
+Output 11 agrees exactly.
+Output 12 agrees exactly.
+Matching successful kernel check of 290 declarations.
+
+Proposed wording replay: 15.4 s, 13 outputs and all gates passed.
+Rebuilt abstract: 188 words. Catalogue row with representative ID: 1683 characters.
+Reuse.lean: compilation with warnings as errors and leanchecker passed.

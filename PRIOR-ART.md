@@ -2985,3 +2985,19 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   ballot, isolated colours, bounded returns and seed perturbation. Drawup and maximum drawdown
   missed the kit's oscillating discrepancy, located through R415 and the equivalents catalogue.
   No priority claim. The codebook is regenerated from the pinned upstream file.
+
+## P214 · 2026-12-24 · Post-white complement and the signed count in S59
+
+- **Ours.** [R417](research/phase2/nyquist/s59/release/README.md) reviews the
+  `after_doubling` and `black_total` helpers in S59. The portal and kit
+  statements passed. The release review supplies a checked reuse example.
+- **Known.** `Rule30LeftAntiPeriod.D_post_white_complement` and
+  `D_black_shield_and_complement_of_antiperiodic_after_white` at `daab813`
+  give the same two single-seed conclusions with the latter's deadline
+  $S+2p$. S59 generalises the recurrence and gives deadline $S+p+1$.
+  `Rule30P2Bridge.signedSum_eq` and `blackCountFor_eq_ones` give S59's
+  count identity by reversing the sign convention. P210 covers the ray
+  identity and clock escape.
+- **Found by** reading the supporting modules and searching for complement,
+  shield, black after white, counting and the signed sum. The cut law and
+  equivalences use more than these intermediates.

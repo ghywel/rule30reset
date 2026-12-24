@@ -1,0 +1,99 @@
+--- a/research/phase2/nyquist/s59/assembly/text/essay-draft.md
++++ b/research/phase2/nyquist/s59/assembly/text/essay-draft.md
+@@ -12 +12 @@
+-## A left side full of bias, and a centre that shows none
++## Biased western wheels and the balance of the centre
+@@ -20,4 +20,3 @@
+-The centre column reads wheel $t$ at tick $t$, and each of those cells is
+-built from the wheels to its west. Counts of the column show no lasting
+-excess of either colour, though nobody has proved that there is none. That
+-is Problem 2. So where does the bias of the settled wheels go?
++The centre column reads wheel $t$ at tick $t$. Problem 2 asks whether the
++fraction of black cells in this column tends to one half. What contribution
++do the settled western wheels make to that fraction?
+@@ -51 +50 @@
+-earlier. Each step moves two wheels west, so a ray from the centre at tick
++earlier. Each step moves two wheels west, so for $t\ge J$, a ray from the centre at tick
+@@ -91 +90 @@
+-For the first cuts of the single seed, the rest gained per tick is:
++For the first cuts of the single seed, the average drift per tick after settling is:
+@@ -98,2 +97,3 @@
+-A cut at wheel 2 leaves half a unit at every tick. The wheels after it must
+-supply the opposite if the centre is balanced. The law was compared with
++The rest at cut 2 gains half a unit per tick on average once settled.
++If the centre has limiting density one half, twice the charge beyond
++that cut must average minus half a unit per tick. The law was compared with
+@@ -114,2 +114,3 @@
+-wheel $J+1$ then changes colour every $p$ ticks. This is how the period
+-of the left side doubles, as Rowland described. Three things follow.
++the bit on wheel $J+1$ at each later tick is complemented $p$ ticks
++afterwards. The period doubling of the left side goes back to Rowland.
++Three things follow.
+@@ -126 +127,3 @@
+-size. In direct simulation the largest sum is exactly 3 at the doubling with
++size. If the doubling holds
++from tick $S$ and the column is $D$ sites from the reference edge, one
++sufficient window start is $2(S+p+3)+J+D$. In direct simulation the largest sum is exactly 3 at the doubling with
+@@ -220 +223 @@
+-$J$, the column is eventually periodic exactly when $q_J$ is
++$J$, the pair of wheels has a common even period. Then the column is eventually periodic exactly when $q_J$ is
+@@ -223,2 +226,2 @@
+-$q_J$ is not eventually periodic (`problem1_iff_beyond`). The settled wheels
+-up to $J$ make no difference to it.
++$q_J$ is not eventually periodic (`problem1_iff_beyond`). The periodic rest up to $J$ preserves whether an eventual period exists.
++For an individual lag the theorem compares only multiples of $2P$.
+@@ -236,9 +239,8 @@
+-## What this does not show
+-
+-The equivalences move the questions. They do not answer them. The count
+-beyond the cut has no bound here, and by the inequality above it equals half
+-the column's own balance up to a bounded error. Nor do we show that $q_J$
+-never repeats. What is gained is a
+-location. No bias of the centre can come from the settled western wheels,
+-taken as a block up to a doubling, and they cannot decide whether it repeats.
+-Any proof along these rays has to control the wheels beyond the cut.
++## What remains open
++
++At a fixed doubling, the signed count beyond the cut equals half the
++column's imbalance up to a bounded error. For the moving cuts in
++`balance_slow`, the error is sublinear in the number of ticks. Thus the
++settled block contributes zero to the limiting density through this
++identity. Problems 1 and 2 remain open. Their equivalents concern the
++periodicity and cumulative size of the count beyond the cut.
+@@ -281 +283 @@
+-* G. P. J. W. Quint and Gemini, [Left-Diagonal Anti-Periodicity and Unbounded Asymptotic Density-1/2 Diagonals](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261101-5da074) (kit module `Rule30LeftAntiPeriod`), for the period or colour-reversal alternative after a white diagonal.
++* G. P. J. W. Quint and Gemini, [Left-Diagonal Anti-Periodicity and Unbounded Asymptotic Density-1/2 Diagonals](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261101-5da074) (kit module `Rule30LeftAntiPeriod`), for the period or colour-reversal alternative and the single-seed black and shifted-complement law (here extended to a timed bound on arbitrary rows).
+--- a/research/phase2/nyquist/s59/assembly/kit/pr-body.md
++++ b/research/phase2/nyquist/s59/assembly/kit/pr-body.md
+@@ -3 +3 @@
+-Write black as +1 and white as −1. That module turns the balance of the single seed's centre column into a signed count of `100` and `000` on backward rays. Here the rays start in any column of any row and stop at a moving diagonal J or J+1. The *rest* is what the count on the diagonals after J leaves of the column.
++Write black as +1 and white as −1. That module turns the balance of the single seed's centre column into a signed count of `100` and `000` on backward rays. The rays start in any column of any row. At sufficiently late ticks they reach moving diagonal J or J+1. The *rest* is what the count on the diagonals after J leaves of the column.
+@@ -8 +8 @@
+-- `doubling_window`: if diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column. `doubling_total` gives an explicit bound from tick 0. `strip_window`: between two doublings with clocks p and q the count is at most (p+q+2)/2 over every later window.
++- `doubling_window`: if diagonal J settles to white and the bit on diagonal J+1 is complemented p ticks later at each settled tick, p positive and even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column. `doubling_total` gives an explicit bound from tick 0. `strip_window`: between two doublings with clocks p and q the count is at most (p+q+2)/2 over every later window.
+@@ -10,2 +10,2 @@
+-- `balance_along`, `balance_slow`: along any choice of them with 2^J(n) = o(n), constant or growing, a column has density one half exactly when its count after the cut is o(n).
+-- `period_beyond`, `periodic_iff_beyond`: after every J, doubling or not, a column of such a row is eventually periodic exactly when its tick-by-tick count after the cut is.
++- `balance_along`, `balance_slow`: for arbitrary rows with doubling dates, clocks and indices jointly o(n), half density in a fixed column is equivalent to o(n) charge beyond the cuts. With white to the left of the reference site, 2^J(n) = o(n) suffices for the dyadic clocks.
++- `period_beyond`, `periodic_iff_beyond`: for a settled pair with common even period P, the column and the tick-by-tick count agree on lags divisible by 2P. For a row with a leftmost black cell, existence of an eventual period is equivalent for the two sequences at every fixed cut J.
+@@ -19 +19 @@
+-The proofs use `Rule30LeftAntiPeriod.white_period_or_antiperiodic` (G. P. J. W. Quint and Gemini), `Rule30RootedWhiteReturns.escapes_clock` and `Rule30AgedLeftDiagonals.uniform_period`.
++The proofs use `Rule30LeftAntiPeriod.white_period_or_antiperiodic` (G. P. J. W. Quint and Gemini), whose single-seed black and shifted-complement law is generalised here with an explicit deadline, `Rule30RootedWhiteReturns.escapes_clock` and `Rule30AgedLeftDiagonals.uniform_period`.
+--- a/research/phase2/nyquist/s59/assembly/kit/rows.py
++++ b/research/phase2/nyquist/s59/assembly/kit/rows.py
+@@ -8 +8 @@
+- 'as +1 and white as −1. On any row each cell of a column is twice a signed count of `100` and `000` on the backward ray of '
++ 'as +1 and white as −1. On any row, late enough, a cell is twice a signed count of `100` and `000` on the backward ray of '
+@@ -12 +12 @@
+- 'If diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave '
++ 'If diagonal J settles to white and diagonal J+1 is complemented p ticks later, p positive and even, the cuts at J, J+1 and J+2 leave '
+@@ -14,2 +14,2 @@
+- 'with a leftmost black cell has such J beyond any depth. Along any choice of them with 2^J(n) = o(n), a column has density '
+- 'one half exactly when its count after the cut is o(n). After every J, a column is eventually periodic exactly when its '
++ 'with a leftmost black cell has such J beyond any depth. For such rows, along any choice with 2^J(n) = o(n), half density '
++ 'is equivalent to o(n) charge beyond the cut. After every J, a column is eventually periodic exactly when its '
+--- a/research/phase2/nyquist/s59/assembly/text/abstract.txt
++++ b/research/phase2/nyquist/s59/assembly/text/abstract.txt
+@@ -1 +1 @@
+-Write black as +1 and white as −1. `Rule30AntitheticGreenAndTauberian` (Quint and Gemini) turns the balance of the centre column into a signed count of `100` and `000` on rays running back into the western cone, where the moving diagonals settle to periodic words. We compute what those diagonals leave, on any row. If diagonals J and J+1 repeat every P ticks, P even, everything up to J adds a drift fixed by their alternating sums (`prefix_drift`). Where diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column (`doubling_window`), and the count between two such cuts is bounded by their clocks alone (`strip_window`). Along any cuts J(n) of this kind with log₂ n − J(n) → ∞, the single seed satisfies Problem 2 exactly when the count beyond the cut is o(n) (`problem2_iff_beyond`). After every diagonal J, doubling or not, Problem 1 holds exactly when the tick-by-tick count beyond J is not eventually periodic (`problem1_iff_beyond`). Both hold for every column of every row with a leftmost black cell. `Rule30LeftAntiPeriod` and `Rule30RootedWhiteReturns` had the doublings and the next colours. The drift law, balanced cuts and two equivalences are new. The proof pairs successive ray endpoints on two diagonals, where the settled readings repeat with their signs. These are equivalences. They do not bound the count beyond the cut or exclude its periods, and both problems stay open.
++Write black as +1 and white as −1. Quint and Gemini's signed ray identity counts `100` and `000` with alternating signs. Stopping the ray at a western diagonal gives a signed count beyond the cut and a remainder. If neighbouring diagonals J and J+1 repeat with an even period P, the remainder accumulates a drift given by their alternating sums (`prefix_drift`). At an even-clock doubling, diagonal J is settled white and the bit on diagonal J+1 is complemented p ticks later. For positive even p, the remainder has magnitude at most p+1 when summed over any sufficiently late window in any fixed column, at each of three successive cuts (`doubling_window`). Between two such cuts the signed count is bounded by their two clocks (`strip_window`). For the single seed, any choice of these doublings with 2^J(n) = o(n) makes Problem 2 equivalent to sublinear cumulative charge beyond the cut (`problem2_iff_beyond`). At any fixed cut, the tick-by-tick count is eventually periodic exactly when the column is (`problem1_iff_beyond` for the centre). These equivalences extend to each fixed column of a row with a leftmost black cell. Both prize problems remain open.
