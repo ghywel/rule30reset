@@ -1,0 +1,9 @@
+Rule30Submission.Rule30ClockReach.forbidden_row
+Rule30Submission.Rule30ClockReach.white_run_of_pair
+Rule30Submission.Rule30ClockReach.white_run_of_return
+Rule30Submission.Rule30ClockReach.forced_disagreement
+Rule30Submission.Rule30ClockReach.advance
+Rule30Submission.Rule30ClockReach.boundary
+Rule30Submission.Rule30ClockReach.run_at
+Rule30Submission.Rule30ClockReach.every_column
+Rule30Submission.Rule30ClockReach.seed_log

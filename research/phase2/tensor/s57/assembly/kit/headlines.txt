@@ -1,0 +1,9 @@
+Ruliology.CellularAutomata.Rule30ClockReach.forbidden_row
+Ruliology.CellularAutomata.Rule30ClockReach.white_run_of_pair
+Ruliology.CellularAutomata.Rule30ClockReach.white_run_of_return
+Ruliology.CellularAutomata.Rule30ClockReach.forced_disagreement
+Ruliology.CellularAutomata.Rule30ClockReach.advance
+Ruliology.CellularAutomata.Rule30ClockReach.boundary
+Ruliology.CellularAutomata.Rule30ClockReach.run_at
+Ruliology.CellularAutomata.Rule30ClockReach.every_column
+Ruliology.CellularAutomata.Rule30ClockReach.seed_log

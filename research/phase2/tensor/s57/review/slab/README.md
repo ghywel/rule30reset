@@ -31,3 +31,29 @@ This is the finite strip beside two western diagonals. No exact values or linear
 
 **Code frozen before the run:** slab.cpp SHA-256 `33088c3a151484cbc05c32eabab7c6748c03ee5fc9f779ab748309b91741f374`,
 check.py `42dd5b8e44c3d7c2cfa65e45707946a10f431345bb94c7f64b6f160792d88bf4`.
+
+## Result
+
+Run on 24 December after the push of `45f979f3`. [slab.txt](slab.txt), [check.txt](check.txt).
+
+| p | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W(p) | 1 | 5 | 9 | 13 | 19 | 24 | 28 | 36 | 41 | 50 | 54 | 65 |
+| PR 504's bound | 5 | 14 | 27 | 35 | 54 | 77 | 89 | 118 | 151 | 167 | 206 | 249 |
+
+**COMPUTED**, exact for each p.
+1. Prediction 1 holds by its test: W(12)/W(6) = 2.71. But the growth is not quite linear. W(p)/p climbs from 3.25 at
+   p = 4 to 5.42 at p = 12, while W(p)/(p·log₂ p) stays between 1.41 and 1.64.
+2. Prediction 2 holds: the largest W(p)/p is 5.42.
+3. Prediction 3 holds: the forward runs give 1, 5, 9 and 13. An extra forward check, written afterwards, agrees
+   for p = 5 and 6 as well ([check_wide.py](check_wide.py), [output](check_wide.txt)).
+
+**What it says.** Up to p = 12 the wait looks like 1.5·p·log₂ p, far below the quadratic bounds. So the quadratic wait
+seems to be a limit of the proofs and not of the system. The alternating stretch already costs only p·log₂ p+2, and the
+rewind costs 2p+1. If W(p) ≤ C·p·log₂ p were proved for all p, S57's wait would be of that order, and its coefficient
+would rise from 14 to 28, less 28·log₂ log₂ a.
+
+**A way to try it.** Let F be the first site where the rows at t and t+p differ. F moves east at every tick when the
+site just west of it is black. One period before the interval, the settled sites are solid black too, because they
+repeat. If F at least gained a fixed fraction each period, about log p periods would cross the 2p sites. Twelve values
+of p prove nothing for larger ones.
