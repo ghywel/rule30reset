@@ -1,14 +1,19 @@
 # Open Rule 30 Prize Kit pull requests
 
-24 December 2026, 12:25 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **5 open** against [main `ef77d0f`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ef77d0f).
+24 December 2026, 13:40 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **6 open** against [main `ef77d0f`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ef77d0f).
 
 | PR | Subject | Head |
 |---|---|---|
+| [#804](https://github.com/WolframInstitute/Rule30PrizeKit/pull/804) | Characterise eventual period-three centre clocks by two fixed western observers | `9fc935c` |
 | [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) | Add Rule30ClockReach for white runs limited by a settled western clock | `d495770` |
 | [#799](https://github.com/WolframInstitute/Rule30PrizeKit/pull/799) | Add Rule30FinitePreimageCounts | `fd3a560` |
 | [#789](https://github.com/WolframInstitute/Rule30PrizeKit/pull/789) | Show every cell of the light cone can change the centre | `80465b1` |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` |
+
+## Changes since 24 December, 12:25 UTC
+
+- [#804](https://github.com/WolframInstitute/Rule30PrizeKit/pull/804) adds two characterisations of an eventual `001` or `011` centre clock via fixed western observers. The five earlier PR heads and kit main are unchanged.
 
 ## Changes since 22 December, 16:12 UTC
 

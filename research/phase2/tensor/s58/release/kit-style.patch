@@ -1,0 +1,13 @@
+--- a/research/phase2/tensor/s58/assembly/kit/Rule30CoupledClockEntry.lean
++++ b/research/phase2/tensor/s58/assembly/kit/Rule30CoupledClockEntry.lean
+@@ -172 +172 @@
+-    ∃ r : Fin 6, ether (j.val+7-r.val) (u.val+r.val)=true := by decide
++    ∃ r : Fin 6, ether (j.val+7-r.val) (u.val+r.val)=true := by decide +kernel
+@@ -182,2 +182,2 @@
+-/-- If the centre follows `0011` for N ticks from age T ≥ 262144, column 1 or column 2 is black at
+-T+N, with N smaller than the depth of the western edge by the logarithmic budget. -/
++/-- If the centre follows `0011` on [T,T+N] with T ≥ 262144 and N is a multiple of four at least the
++western depth minus the logarithmic budget, then column 1 or column 2 is black at T+N. -/
+@@ -240 +240 @@
+-    ∃ r : Fin 4, ether3 (j.val+12-r.val) (u.val+r.val)=true := by decide
++    ∃ r : Fin 4, ether3 (j.val+12-r.val) (u.val+r.val)=true := by decide +kernel

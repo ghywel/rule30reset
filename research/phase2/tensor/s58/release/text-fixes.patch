@@ -1,0 +1,47 @@
+--- a/research/phase2/tensor/s58/assembly/text/abstract.txt
++++ b/research/phase2/tensor/s58/assembly/text/abstract.txt
+@@ -1 +1 @@
+-In Rule 30, read each row from its moving leftmost black cell, and write g(a) = ⌊log₂ a⌋ − ⌊log₂⌊log₂ a⌋⌋. For every row with a leftmost black cell, a black run of length L in a fixed column, starting at age a and edge distance m with a ≤ 2m, m ≤ 2a and m + 1,048,576 ≤ 5a, satisfies 5L + 84g(a) + 262,699 ≤ 3m (`every_column_black`). At the single seed’s centre this holds with m = a from a = 262,144 (`seed_black_log`). Wan Jiawen and collaborators gave the first logarithmic margin there, with coefficient 18 (`R30-20261224-00ce85`). The kit has a log-log margin in `Rule30WhiteSpacing`. If the seed’s centre repeats `0011` for N ticks from age T ≥ 262,144, where 4 divides N and N ≥ T − 28g(T) − 87,536, then column 1 or 2 is black at T + N (`centre_0011_coupled_log`). `Rule30PeriodFourCoupled0011` needs N > T. If the centre and its OR with column 1 both have period p on a window starting at a, where log₂ a ≥ 2p + 18, the window ends 14⌊log₂ a⌋ ticks before 2a, up to a constant in p (`free_masked_margin_log_fourteen`), against 3⌊log₂ a⌋ in `Rule30DrivenLogWindow`. The proofs carry the period of two western diagonals farther at each lap, after the batch transfer of Wan Jiawen and collaborators, until Cappallo’s location theorem gives a contradiction. These are partial results for Problem 1. They do not exclude a nonconstant eventual period of the centre.
++In Rule 30, read each row from its moving leftmost black cell, and write g(a) = ⌊log₂ a⌋ − ⌊log₂⌊log₂ a⌋⌋. For every row with a leftmost black cell, a black run of length L in a fixed column, starting at age a and edge distance m with a ≤ 2m, m ≤ 2a and m + 1,048,576 ≤ 5a, satisfies 5L + 84g(a) + 262,699 ≤ 3m (`every_column_black`). At the single seed’s centre this holds with m = a from a = 262,144 (`seed_black_log`). Wan Jiawen and collaborators gave the first logarithmic margin there, with coefficient 18 (`R30-20261224-00ce85`). The kit has a log-log margin in `Rule30WhiteSpacing`. If the seed’s centre follows `0011` from T through T + N inclusive, with T ≥ 262,144, 4 dividing N and N ≥ T − 28g(T) − 87,536, then column 1 or 2 is black at T + N (`centre_0011_coupled_log`). `Rule30PeriodFourCoupled0011` needs N > T. If the seed’s centre and its OR with column 1 both have period p ≥ 1 from a up to but excluding b, with a ≥ 2^(2p+18), then b + 14⌊log₂ a⌋ + 87,558 ≤ 2a + 28p + 2p·4^p (`free_masked_margin_log_fourteen`), against 3⌊log₂ a⌋ in `Rule30DrivenLogWindow`. The proofs carry the period of two western diagonals farther at each lap, after the batch transfer of Wan Jiawen and collaborators, until Cappallo’s location theorem gives a contradiction. These are partial results for Problem 1. They do not exclude a nonconstant eventual period of the centre.
+--- a/research/phase2/tensor/s58/assembly/text/essay-draft.md
++++ b/research/phase2/tensor/s58/assembly/text/essay-draft.md
+@@ -34,2 +34,3 @@
+-  must turn black after a few ticks more than T. Here it takes at most
+-  T − 28g(T) − 87,536 ticks, rounded up to a multiple of 4.
++  must turn black after a few ticks more than T. Let N be T − 28g(T) − 87,536 rounded up to a multiple of 4. If the
++  centre follows the word through tick T + N, then column 1 or 2 is
++  black at that tick.
+@@ -205,3 +206,3 @@
+-* **0011** (`coupled_enters_0011_log`). If the centre follows 0011 for N
+-  ticks, N is a multiple of 4 and N ≥ W + T − 28g(T) − 87,536, then column
+-  1 or column 2 is black at tick T + N. For the seed W = 0
++* **0011** (`coupled_enters_0011_log`). If the centre follows 0011 from T through
++  T + N inclusive, N is a multiple of 4 and N ≥ W + T − 28g(T) − 87,536,
++  then column 1 or column 2 is black at tick T + N. For the seed W = 0
+@@ -227,2 +228,3 @@
+-follow any rule at all. The row at tick a then repeats in space with some
+-period q ≤ 4ᵖ.
++follow any rule at all. From those two periodic traces we reconstruct a
++reference row of spatial period q ≤ 4ᵖ. At tick a the genuine row agrees
++with it on a western interval determined by the length of the window.
+@@ -259,2 +261 @@
+-The coefficient stays at 14 here because the clock crosses one wheel per
+-period.
++The proof budgets a full period per wheel here, giving coefficient 14.
+--- a/research/phase2/tensor/s58/assembly/kit/pr-body.md
++++ b/research/phase2/tensor/s58/assembly/kit/pr-body.md
+@@ -4 +4 @@
+-- `black_run_of_pair`: read rows from the leftmost black cell. If diagonals k−1 and k repeat with period p ≤ 2^e from T, a black run of length L along a fixed column, starting at age a and distance m from the edge, satisfies 5L + 3k ≤ 3m + 23, when 5(T + (2e+9)p) + m ≤ 5a + k and k + 10p + 10 ≤ m. `black_run_of_return` needs only equal prefixes at T and T + p, and `black_forced_disagreement` reads it backwards.
++- `black_run_of_pair`: read rows from the leftmost black cell. If k ≥ 3 and diagonals k−1 and k repeat with period 1 ≤ p ≤ 2^e from T, a black run of length L along a fixed column, starting at age a and distance m from the edge, satisfies 5L + 3k ≤ 3m + 23, when 5(T + (2e+9)p) + m ≤ 5a + k and k + 10p + 10 ≤ m. `black_run_of_return` needs only equal prefixes at T and T + p, and `black_forced_disagreement` reads it backwards.
+@@ -12 +12 @@
+-- `leftmost_masked_margin_log_fourteen`: if the centre and its OR with column 1 keep period p on [a, b), then b + 14⌊log₂ a⌋ + 87558 ≤ 2a + 28p + 2p·4^p + d for a ≥ 2^(2p+18), with any dynamics east of the centre. `Rule30DrivenLogWindow` has coefficient 3.
++- `leftmost_masked_margin_log_fourteen`: for a Rule 30 west whose initial leftmost black cell is at −d, if the centre and its OR with column 1 keep period p ≥ 1 on [a, b), then b + 14⌊log₂ a⌋ + 87558 ≤ 2a + 28p + 2p·4^p + d for a ≥ 2^(2p+18), with any dynamics east of the centre. `Rule30DrivenLogWindow` has coefficient 3.
+--- a/research/phase2/tensor/s58/assembly/kit/rows.py
++++ b/research/phase2/tensor/s58/assembly/kit/rows.py
+@@ -20 +20 @@
+- 'leftmost black cell. If diagonals k−1 and k repeat with period p ≤ 2^e from T, a black run of length L along a fixed '
++ 'leftmost black cell. If k ≥ 3 and diagonals k−1 and k repeat with period 1 ≤ p ≤ 2^e from T, a black run of length L along a fixed '
+@@ -59,0 +60,3 @@
++r(' Black-parent absorption is the recruiting step of `Rule30HealingBound`; white-parent memory appears inside '
++  '`Rule30UniversalLeftSide.child_white`; the exact interior Boolean criterion is `Rule30LightCone.rule_flip_right_iff`.',
++  ' Related laws appear in `Rule30HealingBound`, `Rule30UniversalLeftSide` and `Rule30LightCone`.')
