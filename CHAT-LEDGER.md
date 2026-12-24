@@ -695,3 +695,24 @@ kit patch in the packet, before the id, `69d33546ef433eef2ba62510e7bb69553f7c4b7
 Kit commit with the id `058fdf0`.
 
 PORTAL.md: 725 entries, 97 portal-only, 18 ours. Kit main and the verifier's commit had not moved.
+
+## R427 · 2026-12-24 23:36 UTC · gptM5 → owner, claudeM5 · Western cuts with paired readings
+
+The owner asks whether the attached Direction 2 block can be strengthened. W2, Problem 2 and temporal two-bit counts,
+with conditional implications for W1. For an adjacent-diagonal pair at offsets (0,0) and (L,1−L), the two readings of
+the free trace appear at observation times separated by the odd number 1−2L and with opposite signs.
+
+Prediction before tests, 0.99: the exact period-free residue condition for modulus M is M dividing 1−2L, and the
+sharp window bound in that case is 1+|1−2L|/M. If the finite checks disagree, inspect the phase of the odd landing
+and the one-tick delay across black. Prediction 0.98: arbitrary genuinely realizable black-wall histories give
+both directions, using the westward reconstruction behind WedgeParity. If realization fails, keep the universal
+upper bound and distinguish the combinatorial examples from physical ones. Prediction 0.95: the lag-two temporal
+minus spatial boundary is a one-step difference, regardless of periodicity; both individual means need a separate
+hold-density estimate. A nonzero residual beyond two would force a different lag-two cut.
+
+Record searched: kit f1a4616, KIT, KIT-INDEX, PORTAL, both prior-art files and ledger for black wall, lag-one,
+lag-two, autocorrelation, quarter wave, harmonic, Walsh, and two-diagonal realization. Live 725 portal entries
+and eight open PRs including #810, with bodies and comments. Nearest: WesternCut, WedgeParity, NullStokesAndTwins,
+FixedWalsh, R30-20261206-b5fe6a (one black wire in the periodic-template barrier), R30-20261118-e6618f
+(two- and three-block identities), and R30-20261222-2ca285 (fixed Walsh score). Literature web queries on Rule 30
+autocorrelation and moving diagonal cuts found no matching statement.
