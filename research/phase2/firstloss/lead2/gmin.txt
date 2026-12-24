@@ -1,0 +1,8 @@
+e=0 cap=100000000: words 2, smallest gap 5 (y=2), above cap 0
+  distinct gaps: 5(x2)
+e=1 cap=100000000: words 4, smallest gap 21 (y=c), above cap 0
+  distinct gaps: 21(x4)
+e=2 cap=100000000: words 16, smallest gap 88 (y=f0), above cap 0
+  distinct gaps: 88(x8) 371(x8)
+e=3 cap=100000000: words 256, smallest gap 6343 (y=eb14), above cap 0
+  distinct gaps: 6343(x16) 18826(x16) 26356(x16) 29167(x16) 34854(x16) 40804(x16) 44841(x16) 49732(x16) 52808(x16) 62791(x16) 72473(x16) 93358(x16) 114129(x16) 125209(x16) 171541(x16) 214006(x16)

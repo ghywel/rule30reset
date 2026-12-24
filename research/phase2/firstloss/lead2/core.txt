@@ -1,0 +1,52 @@
+K= 3 R= 1 ok windows          2 of          4  |S1|=     2 edges=     2 maxout=1  |P2|=2
+K= 4 R= 1 ok windows          3 of          4  |S1|=     2 edges=     3 maxout=2  |P2|=0
+K= 5 R= 2 ok windows          4 of          8  |S1|=     4 edges=     4 maxout=1  |P2|=2
+K= 6 R= 2 ok windows          3 of          8  |S1|=     2 edges=     2 maxout=1  |P2|=0
+K= 7 R= 3 ok windows          8 of         16  |S1|=     6 edges=     6 maxout=1  |P2|=0
+K= 8 R= 3 ok windows         11 of         16  |S1|=     6 edges=     8 maxout=2  |P2|=8
+K= 9 R= 4 ok windows         16 of         32  |S1|=     4 edges=     4 maxout=1  |P2|=0
+K=10 R= 4 ok windows         17 of         32  |S1|=     4 edges=     4 maxout=1  |P2|=0
+K=11 R= 5 ok windows         32 of         64  |S1|=    15 edges=    15 maxout=1  |P2|=0
+K=12 R= 5 ok windows         31 of         64  |S1|=    11 edges=    13 maxout=2  |P2|=0
+K=13 R= 6 ok windows         64 of        128  |S1|=    12 edges=    12 maxout=1  |P2|=0
+K=14 R= 6 ok windows         63 of        128  |S1|=    12 edges=    13 maxout=2  |P2|=0
+K=15 R= 7 ok windows        128 of        256  |S1|=    24 edges=    24 maxout=1  |P2|=0
+K=16 R= 7 ok windows        139 of        256  |S1|=    27 edges=    34 maxout=2  |P2|=0
+K=17 R= 8 ok windows        256 of        512  |S1|=    16 edges=    16 maxout=1  |P2|=0
+K=18 R= 8 ok windows        259 of        512  |S1|=     4 edges=     4 maxout=1  |P2|=0
+K=19 R= 9 ok windows        512 of       1024  |S1|=     9 edges=     9 maxout=1  |P2|=0
+K=20 R= 9 ok windows        519 of       1024  |S1|=     7 edges=     7 maxout=1  |P2|=0
+K=21 R=10 ok windows       1024 of       2048  |S1|=    30 edges=    30 maxout=1  |P2|=4
+K=22 R=10 ok windows        931 of       2048  |S1|=     4 edges=     4 maxout=1  |P2|=0
+K=23 R=11 ok windows       2048 of       4096  |S1|=    26 edges=    26 maxout=1  |P2|=10
+K=24 R=11 ok windows       2201 of       4096  |S1|=    12 edges=    12 maxout=1  |P2|=0
+K=25 R=12 ok windows       4096 of       8192  |S1|=    41 edges=    41 maxout=1  |P2|=0
+K=26 R=12 ok windows       3777 of       8192  |S1|=     8 edges=     8 maxout=1  |P2|=8
+K=27 R=13 ok windows       8192 of      16384  |S1|=    18 edges=    18 maxout=1  |P2|=0
+K=28 R=13 ok windows       8563 of      16384  |S1|=    15 edges=    15 maxout=1  |P2|=0
+K=29 R=14 ok windows      16384 of      32768  |S1|=    42 edges=    42 maxout=1  |P2|=32
+K=30 R=14 ok windows      15917 of      32768  |S1|=    17 edges=    17 maxout=1  |P2|=0
+K=31 R=15 ok windows      32768 of      65536  |S1|=    62 edges=    62 maxout=1  |P2|=0
+K=32 R=15 ok windows      33707 of      65536  |S1|=   128 edges=   141 maxout=2  |P2|=0
+K=33 R=16 ok windows      65536 of     131072  |S1|=   111 edges=   111 maxout=1  |P2|=0
+K=34 R=16 ok windows      65397 of     131072  |S1|=     8 edges=     8 maxout=1  |P2|=0
+K=35 R=17 ok windows     131072 of     262144  |S1|=   145 edges=   145 maxout=1  |P2|=0
+K=36 R=17 ok windows     131347 of     262144  |S1|=    45 edges=    45 maxout=1  |P2|=0
+K=37 R=18 ok windows     262144 of     524288  |S1|=    23 edges=    23 maxout=1  |P2|=0
+K=38 R=18 ok windows     258223 of     524288  |S1|=    22 edges=    22 maxout=1  |P2|=0
+K=39 R=19 ok windows     524288 of    1048576  |S1|=   209 edges=   209 maxout=1  |P2|=0
+K=40 R=19 ok windows     532979 of    1048576  |S1|=    23 edges=    23 maxout=1  |P2|=0
+K=41 R=20 ok windows    1048576 of    2097152  |S1|=    70 edges=    70 maxout=1  |P2|=0
+K=42 R=20 ok windows    1033107 of    2097152  |S1|=    25 edges=    25 maxout=1  |P2|=0
+K=43 R=21 ok windows    2097152 of    4194304  |S1|=   186 edges=   186 maxout=1  |P2|=0
+K=44 R=21 ok windows    2117129 of    4194304  |S1|=   254 edges=   259 maxout=2  |P2|=0
+K=45 R=22 ok windows    4194304 of    8388608  |S1|=    93 edges=    93 maxout=1  |P2|=0
+K=46 R=22 ok windows    4179693 of    8388608  |S1|=    18 edges=    18 maxout=1  |P2|=0
+K=47 R=23 ok windows    8388608 of   16777216  |S1|=   593 edges=   593 maxout=1  |P2|=0
+K=48 R=23 ok windows    8403439 of   16777216  |S1|=   301 edges=   323 maxout=2  |P2|=0
+K=49 R=24 ok windows   16777216 of   33554432  |S1|=   262 edges=   262 maxout=1  |P2|=0
+K=50 R=24 ok windows   16771103 of   33554432  |S1|=    71 edges=    72 maxout=2  |P2|=0
+K=51 R=25 ok windows   33554432 of   67108864  |S1|=   172 edges=   172 maxout=1  |P2|=0
+K=52 R=25 ok windows   33536527 of   67108864  |S1|=    18 edges=    18 maxout=1  |P2|=0
+K=53 R=26 ok windows   67108864 of  134217728  |S1|=   206 edges=   206 maxout=1  |P2|=0
+K=54 R=26 ok windows   66936167 of  134217728  |S1|=    46 edges=    46 maxout=1  |P2|=0

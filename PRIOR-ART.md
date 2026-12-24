@@ -3001,3 +3001,19 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Found by** reading the supporting modules and searching for complement,
   shield, black after white, counting and the signed sum. The cut law and
   equivalences use more than these intermediates.
+
+## P215 · 2026-12-24 · First-loss gaps: exact minima, even widths to 60, and the black-wheel graph
+
+- **Ours.** [K151](research/phase2/firstloss/lead2/README.md), COMPUTED. The least gap at each exponent, over every
+  word on wheel a + 1: 5, 21, 88, 6,343 and 414,989 for e = 0 to 4. The seed's gaps 52,808 and 1,420,791,102 are
+  confirmed. Every width from 22 to 60 is impossible for e ≥ 2. For even widths, the black-wheel graph is a union of
+  cycles except at 8, 14, 16, 32, 44 and 48 (to 54).
+- **Known.** `Rule30FirstLossBounds` at kit `daab813`: `odd_gap_ge_two_mul_add_five`, `pairedGapExclude_sound`, the
+  widths to 22, and Antipov's 24 and 26 (#504) for `gap28`. `Rule30RelaxedWindows.firstLoss_cascade_and_immediate_catch`
+  gives wheel a + 2 black. `canonStrip_sharp_five_and_twenty_one` reaches 5 and 21. `Rule30DoublingLanes` already
+  runs every word for e ≤ 4 through up to 70 wheels (`check_e0` to `check_e4`), for catches, not gaps. The seed's 87,866 is
+  `Rule30FourLeftSides`. Lead 2's own cores (to width 48) agree with ours.
+- **Found by** K151, checking the owner's Lead 2 against kit `daab813`, with a word-boundary search of the kit and
+  this repository for each new number. Only 6,343 appears elsewhere, as an unrelated centre period in
+  `research/phase2/periods/data/census.txt`.
+- **Open.** An even-gap bound b − a ≥ c·e + c₀ for every e. The width-by-width test stops at 88.

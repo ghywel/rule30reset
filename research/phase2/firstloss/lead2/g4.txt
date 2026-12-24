@@ -1,0 +1,2 @@
+e=4 cap=1000000: rotation classes 2048, smallest gap 414989 (y=1632e9cd), classes above cap 2047
+  gaps by power of two (2^b <= g < 2^(b+1)): b18:1

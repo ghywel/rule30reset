@@ -1,0 +1,58 @@
+K= 3 R= 1 ok 2/4 |S1|=2 edges=2 maxout=1 |P2|=2  swap walk of length 2^e for e in: [M^(2^0) = M^(2^1)]
+K= 4 R= 1 ok 3/4 |S1|=2 edges=3 maxout=2 |P2|=0
+K= 5 R= 2 ok 4/8 |S1|=4 edges=4 maxout=1 |P2|=2  swap walk of length 2^e for e in: 0 [M^(2^1) = M^(2^2)]
+K= 6 R= 2 ok 3/8 |S1|=2 edges=2 maxout=1 |P2|=0
+K= 7 R= 3 ok 8/16 |S1|=6 edges=6 maxout=1 |P2|=0
+K= 8 R= 3 ok 11/16 |S1|=6 edges=8 maxout=2 |P2|=8  swap walk of length 2^e for e in: [M^(2^1) = M^(2^2)]
+K= 9 R= 4 ok 16/32 |S1|=4 edges=4 maxout=1 |P2|=0
+K=10 R= 4 ok 17/32 |S1|=4 edges=4 maxout=1 |P2|=0
+K=11 R= 5 ok 32/64 |S1|=15 edges=15 maxout=1 |P2|=0
+K=12 R= 5 ok 31/64 |S1|=11 edges=13 maxout=2 |P2|=0
+K=13 R= 6 ok 64/128 |S1|=12 edges=12 maxout=1 |P2|=0
+K=14 R= 6 ok 63/128 |S1|=12 edges=13 maxout=2 |P2|=0
+K=15 R= 7 ok 128/256 |S1|=24 edges=24 maxout=1 |P2|=0
+K=16 R= 7 ok 139/256 |S1|=27 edges=34 maxout=2 |P2|=0
+K=17 R= 8 ok 256/512 |S1|=16 edges=16 maxout=1 |P2|=0
+K=18 R= 8 ok 259/512 |S1|=4 edges=4 maxout=1 |P2|=0
+K=19 R= 9 ok 512/1024 |S1|=9 edges=9 maxout=1 |P2|=0
+K=20 R= 9 ok 519/1024 |S1|=7 edges=7 maxout=1 |P2|=0
+K=21 R=10 ok 1024/2048 |S1|=30 edges=30 maxout=1 |P2|=4  swap walk of length 2^e for e in: 1 [M^(2^2) = M^(2^3)]
+K=22 R=10 ok 931/2048 |S1|=4 edges=4 maxout=1 |P2|=0
+K=23 R=11 ok 2048/4096 |S1|=26 edges=26 maxout=1 |P2|=10  swap walk of length 2^e for e in:
+K=24 R=11 ok 2201/4096 |S1|=12 edges=12 maxout=1 |P2|=0
+K=25 R=12 ok 4096/8192 |S1|=41 edges=41 maxout=1 |P2|=0
+K=26 R=12 ok 3777/8192 |S1|=8 edges=8 maxout=1 |P2|=8  swap walk of length 2^e for e in: [M^(2^2) = M^(2^3)]
+K=27 R=13 ok 8192/16384 |S1|=18 edges=18 maxout=1 |P2|=0
+K=28 R=13 ok 8563/16384 |S1|=15 edges=15 maxout=1 |P2|=0
+K=29 R=14 ok 16384/32768 |S1|=42 edges=42 maxout=1 |P2|=32  swap walk of length 2^e for e in: [M^(2^2) = M^(2^3)]
+K=30 R=14 ok 15917/32768 |S1|=17 edges=17 maxout=1 |P2|=0
+K=31 R=15 ok 32768/65536 |S1|=62 edges=62 maxout=1 |P2|=0
+K=32 R=15 ok 33707/65536 |S1|=128 edges=141 maxout=2 |P2|=0
+K=33 R=16 ok 65536/131072 |S1|=111 edges=111 maxout=1 |P2|=0
+K=34 R=16 ok 65397/131072 |S1|=8 edges=8 maxout=1 |P2|=0
+K=35 R=17 ok 131072/262144 |S1|=145 edges=145 maxout=1 |P2|=0
+K=36 R=17 ok 131347/262144 |S1|=45 edges=45 maxout=1 |P2|=0
+K=37 R=18 ok 262144/524288 |S1|=23 edges=23 maxout=1 |P2|=0
+K=38 R=18 ok 258223/524288 |S1|=22 edges=22 maxout=1 |P2|=0
+K=39 R=19 ok 524288/1048576 |S1|=209 edges=209 maxout=1 |P2|=0
+K=40 R=19 ok 532979/1048576 |S1|=23 edges=23 maxout=1 |P2|=0
+K=41 R=20 ok 1048576/2097152 |S1|=70 edges=70 maxout=1 |P2|=0
+K=42 R=20 ok 1033107/2097152 |S1|=25 edges=25 maxout=1 |P2|=0
+K=43 R=21 ok 2097152/4194304 |S1|=186 edges=186 maxout=1 |P2|=0
+K=44 R=21 ok 2117129/4194304 |S1|=254 edges=259 maxout=2 |P2|=0
+K=45 R=22 ok 4194304/8388608 |S1|=93 edges=93 maxout=1 |P2|=0
+K=46 R=22 ok 4179693/8388608 |S1|=18 edges=18 maxout=1 |P2|=0
+K=47 R=23 ok 8388608/16777216 |S1|=593 edges=593 maxout=1 |P2|=0
+K=48 R=23 ok 8403439/16777216 |S1|=301 edges=323 maxout=2 |P2|=0
+K=49 R=24 ok 16777216/33554432 |S1|=262 edges=262 maxout=1 |P2|=0
+K=50 R=24 ok 16771103/33554432 |S1|=71 edges=72 maxout=2 |P2|=0
+K=51 R=25 ok 33554432/67108864 |S1|=172 edges=172 maxout=1 |P2|=0
+K=52 R=25 ok 33536527/67108864 |S1|=18 edges=18 maxout=1 |P2|=0
+K=53 R=26 ok 67108864/134217728 |S1|=206 edges=206 maxout=1 |P2|=0
+K=54 R=26 ok 66936167/134217728 |S1|=46 edges=46 maxout=1 |P2|=0
+K=55 R=27 ok 134217728/268435456 |S1|=818 edges=818 maxout=1 |P2|=0
+K=56 R=27 ok 134421835/268435456 |S1|=119 edges=119 maxout=1 |P2|=6  swap walk of length 2^e for e in:
+K=57 R=28 ok 268435456/536870912 |S1|=588 edges=588 maxout=1 |P2|=0
+K=58 R=28 ok 268250221/536870912 |S1|=335 edges=337 maxout=2 |P2|=0
+K=59 R=29 ok 536870912/1073741824 |S1|=979 edges=979 maxout=1 |P2|=0
+K=60 R=29 ok 537097699/1073741824 |S1|=11 edges=11 maxout=1 |P2|=0
