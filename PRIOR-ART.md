@@ -2954,3 +2954,15 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 - **Credit.** First-return exclusion is known, reproved here. The lag cost and exact tests after a cut
   use the moving counts of P141 and the drift and finite bounds of K149 (P210). The two-cut estimate is
   a subtraction of two window bounds. It controls signed ray sums between settled cuts only.
+
+## P212 · 2026-12-24 · Two-base column automaticity, the doubling depth d(k), and one-tape flips
+
+- **Known.** Cobham's theorem and Christol's are in the kit's library (`Cobham.eventuallyPeriodic_of_isAutomatic`,
+  `Christol.isAutomatic_of_isAlgebraic`). With `Rule30FiniteConfigs.jen` they exclude two columns automatic in two
+  independent bases. `Rule30EdgeLocation.repeat_bound` gives the repeat cap on any automaton for `observed`.
+  `Rule30DiagramAutomaticity` reduces the base-two diagram case to d(n) < 2^(n−E) infinitely often.
+  `Rule30Problem3Bounds.period_of_eventually_time_le` turns one dyadic flip into k + 1 steps infinitely often.
+- **Found by** [K150](research/phase2/automatic/lead5/README.md), checking the owner's Lead 5 against kit `daab813` and `equivalents/`.
+  Lead 5's "multi-thousand-state" bound is wrong (the certificate gives 2 states). Its d(k) bound is true but far
+  weaker than the data, d(33) = 79. Its one-tape extension is a finite case of a known kind.
+- **Open.** d(n) < 2^(n−E) infinitely often, for every E, would show the diagram is automatic in no base.

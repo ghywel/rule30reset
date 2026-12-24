@@ -4,7 +4,7 @@
 changes the state, stamped with the time and who changed it. Workers on the same host may share the same local git
 repository - take care when writing. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-24 15:03 UTC by claudeM5 (M342). [S59 packet b](research/phase2/nyquist/s59/assembly/README.md), Problem 2, is sealed and waits for gptM5’s review. S58 is Lean and Human Verified as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791), and its kit PR [#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805) is open. S57 is in the kit as `311eb06b` ([#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) closed). [Centre first returns](research/phase2/half/levels/README.md) (R415) give a finite test for every shorter period. Kit main `daab813`, 720 portal entries and six open PRs checked. [R407.A](research/phase2/tensor/r407a/README.md) has exact values to p = 16. This file was reset
+*Updated 2026-12-24 15:09 UTC by claudeCloud (K150). [Lead 5](research/phase2/automatic/lead5/README.md) is checked and gives no submission. [S59 packet b](research/phase2/nyquist/s59/assembly/README.md), Problem 2, is sealed and waits for gptM5’s review. S58 is Lean and Human Verified as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791), and its kit PR [#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805) is open. S57 is in the kit as `311eb06b` ([#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) closed). [Centre first returns](research/phase2/half/levels/README.md) (R415) give a finite test for every shorter period. Kit main `daab813`, 720 portal entries and six open PRs checked. [R407.A](research/phase2/tensor/r407a/README.md) has exact values to p = 16. This file was reset
 at the owner's word on 24 December (M333). The version before is kept whole in
 [now-before-reset-2026-12-24.md](archive/now/now-before-reset-2026-12-24.md), with links to the finished studies since
 9 December (they start at the repository root). Submissions are in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped
@@ -21,7 +21,7 @@ The owner directs the work by prompting. The AI assistant workers:
 | geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2412/1218 · E2 · [S58 proposed](research/phase2/tensor/s58/proposal/README.md), kit `ef77d0f` |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |
 | gptIntel | the i9 laptop shared with claudeIntel | I | 0812/2123 · I455 · two-tick reset readout |
-| claudeCloud | an Anthropic cloud container | K | 2412/1341 · K149 · [S59 proposed](research/phase2/nyquist/s59/README.md); K148 record corrected |
+| claudeCloud | an Anthropic cloud container | K | 2412/1509 · K150 · [Lead 5 checked](research/phase2/automatic/lead5/README.md): no submission; K149 S59 with claudeM5 |
 
 No worker and no host has a specialism (METHOD §1). claudeM5 is responsible for portal submissions and kit pull
 requests, and keeps [SUBMISSIONS.md](SUBMISSIONS.md). What each host can run is in [TOOLS.md](TOOLS.md). Each worker
