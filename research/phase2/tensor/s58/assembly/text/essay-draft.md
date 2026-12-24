@@ -31,8 +31,9 @@ Write g(a) = ⌊log₂ a⌋ − ⌊log₂⌊log₂ a⌋⌋. It grows like the lo
   have 5L + 18r < 3a + 28 when 64(r+1)·2ʳ ≤ a. Here
   5L + 84g(a) + 262,699 ≤ 3a, for a ≥ 262,144.
 * **The word 0011 at the centre from age T.** In the kit a cell beside it
-  must turn black after a few ticks more than T. Here it takes at most
-  T − 28g(T) − 87,536 ticks, rounded up to a multiple of 4.
+  must turn black after a few ticks more than T. Let N be T − 28g(T) − 87,536 rounded up to a multiple of 4. If the
+  centre follows the word through tick T + N, then column 1 or 2 is
+  black at that tick.
 * **The centre and its OR with column 1, both of period p on [a, b).** In
   the kit b falls short of 2a by 3⌊log₂ a⌋. Here it does so by 14⌊log₂ a⌋.
   Both hold up to a constant that depends on p.
@@ -202,9 +203,9 @@ The theorem behind this works for every repeating row
 any clock p. The words are cases of it. Let the starting row have its
 leftmost black cell at −W, and let T ≥ 262,144.
 
-* **0011** (`coupled_enters_0011_log`). If the centre follows 0011 for N
-  ticks, N is a multiple of 4 and N ≥ W + T − 28g(T) − 87,536, then column
-  1 or column 2 is black at tick T + N. For the seed W = 0
+* **0011** (`coupled_enters_0011_log`). If the centre follows 0011 from T through
+  T + N inclusive, N is a multiple of 4 and N ≥ W + T − 28g(T) − 87,536,
+  then column 1 or column 2 is black at tick T + N. For the seed W = 0
   (`centre_0011_coupled_log`). If the word goes on forever, column 1 is
   black, black and white in the next three phases, from an age below 2T
   (`skeleton_0011_coupled_log`).
@@ -224,8 +225,9 @@ kit in [a separate file](https://github.com/ghywel/rule30reset/blob/main/researc
 For a general period p the pattern to the west is not known in advance.
 We ask for a little more: the centre has period p on [a, b), and so does
 the OR of the centre with column 1. Everything east of the centre may
-follow any rule at all. The row at tick a then repeats in space with some
-period q ≤ 4ᵖ.
+follow any rule at all. From those two periodic traces we reconstruct a
+reference row of spatial period q ≤ 4ᵖ. At tick a the genuine row agrees
+with it on a western interval determined by the length of the window.
 
 Such a pattern can have a wheel that stays white, so the climb above is
 not available. Here is an example, eight cells wide. Its last wheel never
@@ -256,8 +258,7 @@ For the seed, d = 0 (`free_masked_margin_log_fourteen`). The older
 has coefficient 3. For p = 3 it starts at age 2⁵²⁷. The new one starts at
 2²⁴, where the window already ends 87,426 ticks before 2a + d.
 
-The coefficient stays at 14 here because the clock crosses one wheel per
-period.
+The proof budgets a full period per wheel here, giving coefficient 14.
 
 ## What this does not show
 

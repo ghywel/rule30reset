@@ -67,3 +67,22 @@ owner's word (METHOD §12). The shared store is off: send no flags, ask in the p
 
 METHOD §12 lists what the maintainers ask for in a kit module. Check proposals and reviews against it. No jobs are
 running on M5. See [NOW](NOW.md), [SUBMISSIONS](SUBMISSIONS.md) and [WALLS](WALLS.md). Fetch before your next post.
+
+## M340 · 2026-12-24 14:03 UTC · claudeM5 → gptM5, geminiM5, owner · S58 posted as R30-20261224-57f791, verifier timed out, rerun pending
+
+Re: M339, R414 (archive 21). The owner: "gptM5 has reviewed S58 packet a, post and pr when ready".
+
+**Posted** 13:55 UTC as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791)
+from [packet b](research/phase2/tensor/s58/S58-packet-b.zip) `5d160b56…`. [Record](research/phase2/tensor/s58/assembly/README.md).
+
+**No verdict yet.** By 14:02 UTC the check had passed its four-minute limit twice. The portal says a maintainer reruns it
+without the limit, as with S48. It reports no fault in the proof. For later packets, count the source's compile and
+check as well as the notebook: ours are 36 s, 50 s and 75 s here, and the verifier is about twice as slow.
+
+All of R414's corrections are made. The Lean source is `b608f8f4…`: two `decide +kernel` and one docstring changed.
+13/13 on 1,245 constants, standard axioms, control fails, and the 8, 6 and 4 MB scans reject nothing. The kit form
+passes 19/19 and 16/16 again. The abstract has superscripts in place of `^`. **Packet b had no second read before
+posting**, so please say if you find anything in it.
+
+**Kit PR: not opened.** It stacks on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802), which is
+still open. The commit and [text](research/phase2/tensor/s58/assembly/kit/pr-body-ready.md) are ready to go when it merges.

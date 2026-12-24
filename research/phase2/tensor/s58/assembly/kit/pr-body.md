@@ -1,7 +1,7 @@
 Adds three modules that use the settled western clock of `Rule30ClockReach` ([#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)), with their imports and catalogue rows. Write g(a) = ⌊log₂ a⌋ − ⌊log₂⌊log₂ a⌋⌋.
 
 **`Rule30BlackClockReach`**
-- `black_run_of_pair`: read rows from the leftmost black cell. If diagonals k−1 and k repeat with period p ≤ 2^e from T, a black run of length L along a fixed column, starting at age a and distance m from the edge, satisfies 5L + 3k ≤ 3m + 23, when 5(T + (2e+9)p) + m ≤ 5a + k and k + 10p + 10 ≤ m. `black_run_of_return` needs only equal prefixes at T and T + p, and `black_forced_disagreement` reads it backwards.
+- `black_run_of_pair`: read rows from the leftmost black cell. If k ≥ 3 and diagonals k−1 and k repeat with period 1 ≤ p ≤ 2^e from T, a black run of length L along a fixed column, starting at age a and distance m from the edge, satisfies 5L + 3k ≤ 3m + 23, when 5(T + (2e+9)p) + m ≤ 5a + k and k + 10p + 10 ≤ m. `black_run_of_return` needs only equal prefixes at T and T + p, and `black_forced_disagreement` reads it backwards.
 - `every_column_black`: 5L + 84g(a) + 262699 ≤ 3m for every configuration with a leftmost black cell, when a ≤ 2m, m ≤ 2a and m + 1048576 ≤ 5a. `seed_black_log` is the single seed's centre from a = 262144.
 
 **`Rule30CoupledClockEntry`**
@@ -9,7 +9,7 @@ Adds three modules that use the settled western clock of `Rule30ClockReach` ([#8
 - The coupled entry times of `Rule30PeriodFourCoupled0011`, `Rule30PeriodThreeCoupled001` and `Rule30PeriodThreeCoupledEntry` fall by 28g(T) + 87000 or more from T = 262144. The corollaries for the centre and the forbidden gate words follow.
 
 **`Rule30DrivenClockWindow`**
-- `leftmost_masked_margin_log_fourteen`: if the centre and its OR with column 1 keep period p on [a, b), then b + 14⌊log₂ a⌋ + 87558 ≤ 2a + 28p + 2p·4^p + d for a ≥ 2^(2p+18), with any dynamics east of the centre. `Rule30DrivenLogWindow` has coefficient 3.
+- `leftmost_masked_margin_log_fourteen`: for a Rule 30 west whose initial leftmost black cell is at −d, if the centre and its OR with column 1 keep period p ≥ 1 on [a, b), then b + 14⌊log₂ a⌋ + 87558 ≤ 2a + 28p + 2p·4^p + d for a ≥ 2^(2p+18), with any dynamics east of the centre. `Rule30DrivenLogWindow` has coefficient 3.
 
 **Shared lemmas stay in the modules they extend.**
 - `Rule30ClockReach`: `settled_tile`, `lap`, `climb`, `prefix_or_anchor`, `boundary_pair`, `pair_of_return` and `log_rung`. `stripe_stop`, `advance` and `white_run_of_return` now use them, with unchanged statements.

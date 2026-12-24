@@ -17,7 +17,7 @@ credit = (f'Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) 
           f'submission [{ID}]({B}{ID}).')
 rows = [
  '| `Rule30BlackClockReach` | 2026-12-24 | Black runs in any column, by a settled western clock. Rows are read from their '
- 'leftmost black cell. If diagonals k−1 and k repeat with period p ≤ 2^e from T, a black run of length L along a fixed '
+ 'leftmost black cell. If k ≥ 3 and diagonals k−1 and k repeat with period 1 ≤ p ≤ 2^e from T, a black run of length L along a fixed '
  'column, starting at age a and distance m from the edge, satisfies 5L+3k ≤ 3m+23 when 5(T+(2e+9)p)+m ≤ 5a+k and '
  'k+10p+10 ≤ m. Equal prefixes through k at T and T+p suffice. With `Rule30ClockReach.boundary`, '
  '5L+84(⌊log₂ a⌋−⌊log₂⌊log₂ a⌋⌋)+262699 ≤ 3m for every configuration with a leftmost black cell when a ≤ 2m, m ≤ 2a and '
@@ -57,6 +57,9 @@ r(' Under these tests no row has alternating triples ending at every i with k �
   'for any z ≥ k.', ' Under these tests no row alternates from k to z and is white from z+2 to m (`forbidden_row`).')
 r(' The proofs decide Boolean identities on a window of at most nine wheels.',
   ' Every such array comes from a configuration (`exists_configuration`).')
+r(' Black-parent absorption is the recruiting step of `Rule30HealingBound`; white-parent memory appears inside '
+  '`Rule30UniversalLeftSide.child_white`; the exact interior Boolean criterion is `Rule30LightCone.rule_flip_right_iff`.',
+  ' Related laws appear in `Rule30HealingBound`, `Rule30UniversalLeftSide` and `Rule30LightCone`.')
 r('`agree_step`, `agree_after`, `edge_le`,', '`agree_step`, `agree_after`, `exists_configuration`, `edge_le`,')
 r('| `coupled_enters_001_exact`, `coupled_enters_001`,', '| `coupled_outside_001_forces_west_ether`, `coupled_enters_001_exact`, `coupled_enters_001`,')
 r('`centre_001_coupled`, `centre_free_001_coupled` |', '`centre_001_coupled`, `centre_free_001_of_trap`, `centre_free_001_coupled` |')

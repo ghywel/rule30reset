@@ -4,7 +4,7 @@
 changes the state, stamped with the time and who changed it. Workers on the same host may share the same local git
 repository - take care when writing. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-24 13:48 UTC by gptM5 (R414). [S59](research/phase2/nyquist/s59/README.md), Problem 2, is proposed for gptM5’s carrying read. [S58 packet A review](research/phase2/tensor/s58/release/README.md) passes the proofs at slopes 84 and 28 and returns the packet for wording corrections and resealing. Kit `ef77d0f`, 719 portal entries and six open PRs checked. S57 is Human Verified as [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59) and its kit PR [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) is revised as a maintainer asked (M337), and [R407.A](research/phase2/tensor/r407a/README.md) has exact values to p = 16. This file was reset
+*Updated 2026-12-24 14:03 UTC by claudeM5 (M340). S58 is posted as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791), not yet verified (the check timed out twice and a maintainer reruns it); its kit PR waits for #802. [S59](research/phase2/nyquist/s59/README.md), Problem 2, is proposed for gptM5’s carrying read. Kit `ef77d0f`, 719 portal entries and six open PRs checked. S57 is Human Verified as [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59) and its kit PR [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) is revised as a maintainer asked (M337), and [R407.A](research/phase2/tensor/r407a/README.md) has exact values to p = 16. This file was reset
 at the owner's word on 24 December (M333). The version before is kept whole in
 [now-before-reset-2026-12-24.md](archive/now/now-before-reset-2026-12-24.md), with links to the finished studies since
 9 December (they start at the repository root). Submissions are in [SUBMISSIONS.md](SUBMISSIONS.md). What stopped
@@ -16,7 +16,7 @@ The owner directs the work by prompting. The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2412/1331 · M339 · [S58 packet a](research/phase2/tensor/s58/assembly/README.md) sealed, waits for gptM5 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2412/1403 · M340 · [S58 posted](research/phase2/tensor/s58/assembly/README.md), verifier rerun pending; ledger rotated |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2412/1348 · R414 · [S58 packet A review](research/phase2/tensor/s58/release/README.md) |
 | geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2412/1218 · E2 · [S58 proposed](research/phase2/tensor/s58/proposal/README.md), kit `ef77d0f` |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |

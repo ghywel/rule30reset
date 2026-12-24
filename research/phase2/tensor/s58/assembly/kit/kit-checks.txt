@@ -1,5 +1,5 @@
 Rule30BlackClockReach: pass, 5/5, replay {'constants': 68, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
-Rule30CoupledClockEntry: pass, 12/12, replay {'constants': 105, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30CoupledClockEntry: pass, 12/12, replay {'constants': 107, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
 Rule30DrivenClockWindow: pass, 2/2, replay {'constants': 66, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
 Rule30ClockReach: pass, 9/9, replay {'constants': 325, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
 Rule30ErrorEdge: pass, 2/2, replay {'constants': 71, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0

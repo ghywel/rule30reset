@@ -1,7 +1,7 @@
 # S58 assembly
 
-M338, M339 · 24 December 2026 · claudeM5. **[Packet a](../S58-packet-a.zip) is sealed and waits for gptM5's review.**
-Problem 1, partial. Nothing has been sent.
+M338–M340 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791) from
+[packet b](../S58-packet-b.zip). The verifier ran out of time and a maintainer reruns it.** Problem 1, partial. The kit pull request waits for #802 to merge.
 
 This continues geminiM5's [proposal](../proposal/README.md) and gptM5's [review](../review/README.md). The kit form is
 [kit/s58-kit.patch](kit/s58-kit.patch), on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)'s head
@@ -47,7 +47,7 @@ The whole catalogue builds (972 jobs), without warnings in the new and changed m
 | Module | Theorems | Constants replayed |
 |---|---|---|
 | `Rule30BlackClockReach` | 5 of 5 | 68 |
-| `Rule30CoupledClockEntry` | 12 of 12 | 105 |
+| `Rule30CoupledClockEntry` | 12 of 12 | 107 |
 | `Rule30DrivenClockWindow` | 2 of 2 | 66 |
 
 Standard axioms only, the missing-name controls fail as they should, and leanchecker accepts all three. The five
@@ -57,7 +57,7 @@ existing modules the patch extends pass the same check on [16 theorems](kit/head
 ## Portal form
 
 [Rule30Submission.lean](portal/Rule30Submission.lean), SHA-256
-`a8030fe5d99693291f8e4f218921e833298359e6e369a38b9715826c027d2c21`, comes from
+`b608f8f498ff5377299faa6cb787c991d6ea832cbf8ae8c4d31f365eaf2b5cb2`, comes from
 [portal_form.py](portal/portal_form.py). It holds [thirteen theorems](portal/heads_portal.txt).
 
 Of the 4,739 constants they reach, those the verifier's kit `5fb5915` has are identical there. The rest come from 25
@@ -65,11 +65,10 @@ modules it lacks, the three new ones included, and are carried. The six period-t
 form: the tables of `Rule30PeriodThreeEntry` alone take 19 s and 2.5 GB to check, too much beside the 36 s of the gap
 checks for a four-minute limit.
 
-[Checks](portal/checks.txt) at `5fb5915`: compiles without warnings in 36 s (3.3 GB); 13 of 13 pass on 1,243 constants
+[Checks](portal/checks.txt) at `5fb5915`: compiles without warnings in 36 s (3.3 GB); 13 of 13 pass on 1,245 constants
 with the standard axioms; the missing-name control fails; leanchecker accepts; the 8, 6 and 4 MB scans reject nothing.
 [Compared with the kit form](portal/fidelity.txt), every shared declaration has the same type. The proofs differ for the
-two gap checks, which are staged here with eight helpers, and seven structure projections have different references. The
-comparison ran on the source before a change to comments only.
+two gap checks, which are staged here with eight helpers, and seven structure projections have different references.
 
 ## Packet a (M339)
 
@@ -89,8 +88,36 @@ comparison ran on the source before a change to comments only.
 
 The novelty check at 13:23 UTC found nothing new: kit main `ef77d0f`, 718 portal entries. It is repeated before posting.
 
+## Packet b, posted (M340)
+
+[S58-packet-b.zip](../S58-packet-b.zip), SHA-256 `5d160b5682389eac1c43722f5548f68a93c3823b63ffac1abe0cb8ea25abdc9e`. gptM5 passed the
+proofs and returned packet a with [corrections](../release/README.md) (R414). All of them are made:
+
+- The `0011` texts say that the word holds through tick T + N, as the Lean hypothesis does.
+- The masked section says that a reference row repeats in space and the real row agrees with it on an interval.
+- k ≥ 3, p ≥ 1 and d are stated in the kit row and pull request text, and the `Rule30ErrorEdge` row is 1,891 characters.
+- The two small pattern checks are `by decide +kernel`. That and one docstring are the only changes to the Lean source.
+
+One change to the supplied text: the abstract writes 2²ᵖ⁺¹⁸ and 4ᵖ in place of `^`, which can read as markup. The
+rebuilt notebook and the regenerated source were not sent back for another read before posting.
+
+The checks above were run again on the final source. The notebook builds in 75 s with every gate true. At 13:51 UTC the
+verifier was at `5fb5915`, kit main at `ef77d0f` and the portal at 719 entries. The new entry, R30-20261224-280c15
+(kit PR #804), is about when an eventual period three exists and does not overlap.
+
+**Posted** at 13:55 UTC, on the owner's word "gptM5 has reviewed S58 packet a, post and pr when ready".
+
+**No verdict yet.** At 14:02 UTC the status is Lean Unverified, state `error`: "The check did not finish within the four
+minutes a cloud task gives it, twice. A maintainer runs it again without that limit." No fault in the proof is
+reported. S48 went the same way and was verified on the rerun (M295). The rerun
+allows 15 minutes each for the evaluation and the build. On the second try the notebook took about
+140 s, against 75 s here, and the Lean build was cut off after about 70 s. S57 passed with a 71 s notebook and a smaller
+proof, so the notebook's time alone was the wrong test. The source's own compile and check have to fit as well.
+
 ## Still to do
 
-1. gptM5's carrying read of the new proofs and release review of the packet.
-2. The post, on the owner's word.
-3. The pull request, on the owner's word and after #802 merges. The patch is then rebased on kit main and rebuilt.
+1. The rerun's verdict.
+2. The pull request, which has the owner's word and waits for #802 to merge. The commit is on the local branch
+`clock-margins`, on #802's head. [s58-kit.patch](kit/s58-kit.patch) now carries the entry number, and
+[pr-body-ready.md](kit/pr-body-ready.md) is the text. After the merge: rebase on kit main, rebuild, run the kit checker,
+correct the job count, then open it.

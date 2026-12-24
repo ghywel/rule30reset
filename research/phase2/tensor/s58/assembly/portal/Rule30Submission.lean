@@ -3710,7 +3710,7 @@ theorem reference_period (p : Int) : reference (p+(7:Nat))=reference p :=
   ether_congr (by omega) rfl
 
 private theorem ether_wait : ∀ (j : Fin 7) (u : Fin 4),
-    ∃ r : Fin 6, ether (j.val+7-r.val) (u.val+r.val)=true := by decide
+    ∃ r : Fin 6, ether (j.val+7-r.val) (u.val+r.val)=true := by decide +kernel
 
 theorem reference_waits : Waits reference 5 := by
   intro t p
@@ -3720,8 +3720,8 @@ theorem reference_waits : Waits reference 5 := by
   have := r.isLt
   exact ether_congr (by dsimp only; omega) (by dsimp only; omega)
 
-/-- If the centre follows `0011` for N ticks from age T ≥ 262144, column 1 or column 2 is black at
-T+N, with N smaller than the depth of the western edge by the logarithmic budget. -/
+/-- If the centre follows `0011` on [T,T+N] with T ≥ 262144 and N is a multiple of four at least the
+western depth minus the logarithmic budget, then column 1 or column 2 is black at T+N. -/
 theorem coupled_enters_0011_log {c : Int → Bool} {W T N : Nat}
     (white : ∀ p, p < -(W:Int) → c p=false) (black : c (-(W:Int))=true) (old : 262144 ≤ T)
     (phase : N%4=0) (late : W+T ≤ N+28*(T.log2-T.log2.log2)+87536)
@@ -3775,7 +3775,7 @@ section
 open Rule30Ether Rule30EtherThree
 open Rule30PeriodThreeCoupledEntry
 private theorem ether3_wait : ∀ (j : Fin 12) (u : Fin 3),
-    ∃ r : Fin 4, ether3 (j.val+12-r.val) (u.val+r.val)=true := by decide
+    ∃ r : Fin 4, ether3 (j.val+12-r.val) (u.val+r.val)=true := by decide +kernel
 
 theorem etherConf_period (j s : Nat) (p : Int) :
     evol (etherConf j) s (p+(12:Nat))=evol (etherConf j) s p := by
