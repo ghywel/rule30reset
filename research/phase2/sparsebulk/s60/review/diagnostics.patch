@@ -1,0 +1,30 @@
+--- a/build/gatef.cpp
++++ b/build/gatef.cpp
+@@ -34,6 +34,7 @@
+         if(seen[t]!=0){seen[t]=0;core.push_back(t);}
+     }
+     if(!wf.empty()){ifstream f(wf);vector<char> ok(4096,0);int x;while(f>>x)ok[x]=1;core.clear();for(int r=0;r<n;r++)if(ok[r&4095])core.push_back(r);}
++    if (ages < 0) {core.resize(n);iota(core.begin(),core.end(),0);}
+     int turn=0;
+     for(int age=1;age<=ages;age++){
+         Rows dst;
+@@ -55,7 +56,7 @@
+     };
+     add(core);
+     for(size_t i=0;i<states.size();i++){
+-        if(saved>200000000||states.size()>1500000) {
++        if(saved>400000000||states.size()>1500000) {
+             cout<<" UNKNOWN subsets "<<states.size()<<" saved "<<saved<<endl;
+             return 2;
+         }
+--- a/build/typical.cpp
++++ b/build/typical.cpp
+@@ -16,7 +16,7 @@
+   seqs.push_back(o);}
+  double prev=0;for(int m=1;m<=60;m+=(m<8?1:4)){unordered_map<string,int>h;long tot=0;for(auto&o:seqs)for(size_t i=0;i+m<=o.size();i++){h[o.substr(i,m)]++;tot++;}
+   double H=0;for(auto&[k,x]:h){double p=double(x)/tot;H-=p*log(p);}
+-  printf("m %d distinct %zu of %ld H/m-rate %.4f\n",m,h.size(),tot,exp((H-prev)/(m<=8?1:4)));prev=H;}
++  printf("exp(H/m) %.7f ",exp(H/m));printf("m %d distinct %zu of %ld H/m-rate %.4f\n",m,h.size(),tot,exp((H-prev)/(m<=8?1:4)));prev=H;}
+  // gap statistics
+  map<int,long>gp;for(auto&o:seqs){int last=-1;for(size_t i=0;i<o.size();i++)if(o[i]=='1'){if(last>=0)gp[i-last]++;last=i;}}
+  for(auto&[a,b]:gp)printf("gap %d: %ld  ",a,b);puts("");}

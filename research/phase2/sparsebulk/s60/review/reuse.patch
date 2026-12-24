@@ -1,0 +1,209 @@
+--- a/lean/Ruliology/CellularAutomata/Rule30GateCover.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30GateCover.lean
+@@ -1,6 +1,7 @@
+ module
+
+ public import Std
++public import Ruliology.CellularAutomata.Rule30DrivenRightCode
+
+ @[expose] public section
+
+@@ -29,12 +30,10 @@
+
+ /-! ## Rows beside the alternating wall -/
+
+-/-- One tick of the cells east of a wall that shows `wall`. The cell at site `i + 1` is `r i`. -/
+-def tick (wall : Bool) (r : Nat → Bool) (i : Nat) : Bool :=
+-  (match i with | 0 => wall | j + 1 => r j) ^^ (r i || r (i + 1))
+-
+-/-- From one white tick of the wall to the next: a white tick, then a black one. -/
+-def round (r : Nat → Bool) : Nat → Bool := tick true (tick false r)
++open Rule30DrivenRightCode (step)
++
++/-- From one white tick of the wall to the next: a white step, then a black one. -/
++def round (r : Nat → Bool) : Nat → Bool := step true (step false r)
+
+ /-! ## Numbered sets of rows -/
+
+@@ -215,13 +214,13 @@
+       exact inner_sound leads_sound k x hx
+
+ private theorem out_round (r : Nat → Bool) : ∀ j k : Nat,
+-    out (r (k + 1)) (r k) (tick false r k) (match k with | 0 => true | i + 1 => tick false r i)
++    out (r (k + 1)) (r k) (step false r k) (match k with | 0 => true | i + 1 => step false r i)
+       (fun i => r (k + 2 + i)) j = round r (k + j)
+   | 0, k => by cases k <;> rfl
+   | j + 1, k => by
+     have h := out_round r j (k + 1)
+     rw [show k + (j + 1) = k + 1 + j by omega, ← h]
+-    simp only [out, tick, show ∀ i, k + 2 + (i + 1) = k + 1 + 2 + i by omega, Nat.add_zero]
++    simp only [out, step, show ∀ i, k + 2 + (i + 1) = k + 1 + 2 + i by omega, Nat.add_zero]
+
+ /-! ## The finite check -/
+
+@@ -265,7 +264,7 @@
+     have k := out_round r j 0
+     simp only [Nat.zero_add] at k
+     rw [← k]
+-    simp [tick, Nat.add_comm]
++    simp [step, Nat.add_comm]
+   rw [e]
+   apply sat_succ
+   apply sat_succ
+--- a/lean/Ruliology/CellularAutomata/Rule30WesternGateBudget.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30WesternGateBudget.lean
+@@ -138,10 +138,9 @@
+   simp only [List.getElem?_map, List.getElem?_range hi, Option.map_some, Option.some.injEq] at q
+   rw [hk', ← Nat.add_assoc, ← Nat.add_assoc, q, off]
+
+-/-- Under eventual alternation, at most `2^(1 + (n+1)/2)` western words of length `n` occur at ages
+-`≥ T`. -/
+-theorem late_count_le_gate {T A : Nat} (alt : AltCenter T) (hA : T ≤ A) (n : Nat) :
+-    lateCount A n ≤ 2^(1 + (n+1)/2) := by
++/-- Any list covering the parity and gate codes from age A bounds the late western vocabulary. -/
++theorem late_count_le_codes {T A : Nat} (alt : AltCenter T) (hA : T ≤ A) (n : Nat)
++    (K : List (List Bool)) (cover : ∀ t ≥ A, code T n t ∈ K) : lateCount A n ≤ K.length := by
+   classical
+   obtain ⟨L, nd, len, mem⟩ := lateCount_spec A n
+   rw [← len]
+@@ -152,12 +151,7 @@
+     have := Classical.choose_spec (late_iff.mp h)
+     simp only [age, h, ↓reduceDIte]
+     exact this
+-  let K := (traces (build (fun _ => true) (1 + (n+1)/2))).map Prod.fst
+-  have hK : K.length ≤ 2^(1 + (n+1)/2) := by
+-    have := mass_build_le_pow (fun _ => true) (1 + (n+1)/2)
+-    simp only [K, List.length_map, ← mass_traces]
+-    exact this
+-  refine Nat.le_trans (length_le_of_inj (fun w => code T n (age w)) L K nd ?_ ?_) hK
++  apply length_le_of_inj (fun w => code T n (age w)) L K nd
+   · intro x hx y hy e
+     obtain ⟨lx, nx⟩ := mem x |>.mp hx
+     obtain ⟨ly, ny⟩ := mem y |>.mp hy
+@@ -169,8 +163,21 @@
+     by_cases hj : j < n
+     · rw [sx j (by omega), sy j (by omega), w j hj]
+     · rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
+-  · intro x _
+-    exact (words_exact _ _ _).mpr ⟨rfl, code_length T n _⟩
++  · intro x hx
++    exact cover _ (age_spec x ((mem x).mp hx).1).1
++
++/-- Under eventual alternation, at most `2^(1 + (n+1)/2)` western words of length `n` occur at ages
++`≥ T`. -/
++theorem late_count_le_gate {T A : Nat} (alt : AltCenter T) (hA : T ≤ A) (n : Nat) :
++    lateCount A n ≤ 2^(1 + (n+1)/2) := by
++  let K := (traces (build (fun _ => true) (1 + (n+1)/2))).map Prod.fst
++  have hK : K.length ≤ 2^(1 + (n+1)/2) := by
++    have := mass_build_le_pow (fun _ => true) (1 + (n+1)/2)
++    simp only [K, List.length_map, ← mass_traces]
++    exact this
++  refine Nat.le_trans (late_count_le_codes alt hA n K ?_) hK
++  intro t _
++  exact (words_exact _ _ _).mpr ⟨rfl, code_length T n _⟩
+
+ /-- Enough distinct late western words, after every cutoff, exclude an eventually alternating
+ centre. -/
+--- a/lean/Ruliology/CellularAutomata/Rule30WesternLegalBudget.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30WesternLegalBudget.lean
+@@ -181,43 +181,20 @@
+ western words of length `n` occur: rate `√1.303 ≈ 1.1415` per cell. -/
+ theorem late_count_le_legal {T A : Nat} (alt : AltCenter T) (hA : T+70 ≤ A) (n : Nat) :
+     27918 * 1000^((n+1)/2) * lateCount A n ≤ 2 * 277332 * 1303^((n+1)/2) := by
+-  classical
+-  obtain ⟨L, nd, len, mem⟩ := lateCount_spec A n
+-  rw [← len]
+-  let age : List Bool → Nat := fun w =>
+-    if h : late A w = true then Classical.choose (late_iff.mp h) else 0
+-  have age_spec (w : List Bool) (h : late A w = true) :
+-      age w ≥ A ∧ ∀ j < w.length, w[j]? = some (west (age w) j) := by
+-    have := Classical.choose_spec (late_iff.mp h)
+-    simp only [age, h, ↓reduceDIte]
+-    exact this
+   let m := (n+1)/2
+   let K := (traces (build legalCode (m+1))).map Prod.fst
+   have hK : K.length = count (0, 0) m + count (0, 0) m := by
+     simp only [K, List.length_map, ← mass_traces, build, mass]
+     rfl
+-  have inj : L.length ≤ K.length := by
+-    refine length_le_of_inj (fun w => code T n (age w)) L K nd ?_ ?_
+-    · intro x hx y hy e
+-      obtain ⟨lx, nx⟩ := mem x |>.mp hx
+-      obtain ⟨ly, ny⟩ := mem y |>.mp hy
+-      obtain ⟨ax, sx⟩ := age_spec x lx
+-      obtain ⟨ay, sy⟩ := age_spec y ly
+-      have w := west_of_code alt (by omega) (by omega) e
+-      apply List.ext_getElem?
+-      intro j
+-      by_cases hj : j < n
+-      · rw [sx j (by omega), sy j (by omega), w j hj]
+-      · rw [List.getElem?_eq_none (by omega), List.getElem?_eq_none (by omega)]
+-    · intro x hx
+-      obtain ⟨lx, _⟩ := mem x |>.mp hx
+-      obtain ⟨ax, _⟩ := age_spec x lx
+-      refine (words_exact _ _ _).mpr ⟨code_legal alt (by omega), ?_⟩
+-      rw [code_length, Nat.add_comm]
++  have inj : lateCount A n ≤ K.length := by
++    apply late_count_le_codes alt (by omega) n K
++    intro t ht
++    refine (words_exact _ _ _).mpr ⟨code_legal alt (by omega), ?_⟩
++    rw [code_length, Nat.add_comm]
+   have c := legal_count_le m (0, 0)
+   have w0 : weight (0, 0) = 277332 := by decide
+   rw [w0] at c
+-  calc 27918 * 1000^m * L.length ≤ 27918 * 1000^m * K.length := Nat.mul_le_mul_left _ inj
++  calc 27918 * 1000^m * lateCount A n ≤ 27918 * 1000^m * K.length := Nat.mul_le_mul_left _ inj
+     _ = 2 * (27918 * 1000^m * count (0, 0) m) := by rw [hK, Nat.mul_add, Nat.two_mul]
+     _ ≤ 2 * (277332 * 1303^m) := Nat.mul_le_mul_left _ c
+     _ = 2 * 277332 * 1303^m := by rw [Nat.mul_assoc]
+--- a/lean/Ruliology/CellularAutomata/Rule30WesternGateCount.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30WesternGateCount.lean
+@@ -61,13 +61,13 @@
+   rwa [show t+2*(k+1) = t+2+2*k by omega] at a
+
+ private theorem east_tick {x : Film} (hx : IsR30 x) (t : Nat) :
+-    east x (t+1) = tick (x t 0) (east x t) := by
++    east x (t+1) = Rule30DrivenRightCode.step (x t 0) (east x t) := by
+   funext i
+   unfold east
+   rw [isR30_iff.1 hx]
+   cases i with
+   | zero => rfl
+-  | succ i => simp only [tick, show ((i+1 : Nat) : Int)+1-1 = (i:Int)+1 by omega]; rfl
++  | succ i => simp only [Rule30DrivenRightCode.step, show ((i+1 : Nat) : Int)+1-1 = (i:Int)+1 by omega]; rfl
+
+ theorem east_round {x : Film} (hx : IsR30 x) {t : Nat} (h : WhiteFrom x t) :
+     east x (t+2) = round (east x t) := by
+@@ -272,30 +272,9 @@
+ then on as there are gate words of length `(n+1)/2`. -/
+ theorem late_count_le_words {T A : Nat} (alt : AltCenter T) (hA : T ≤ A) (n : Nat) :
+     lateCount A n ≤ 2 * gateCount ((n+1)/2) := by
+-  classical
+-  obtain ⟨L, nd, len, mem⟩ := lateCount_spec A n
+   obtain ⟨K, lk, mk⟩ := codes n
+-  rw [← len, ← lk]
+-  have ex (w : List Bool) (h : w ∈ L) : ∃ t ≥ A, ∀ j < n, w[j]? = some (west t j) := by
+-    have a := (mem w).mp h
+-    simpa [a.2] using late_iff.mp a.1
+-  let age : List Bool → Nat := fun w => if h : w ∈ L then Classical.choose (ex w h) else 0
+-  have spec (w : List Bool) (h : w ∈ L) :
+-      age w ≥ A ∧ ∀ j < n, w[j]? = some (west (age w) j) := by
+-    have := Classical.choose_spec (ex w h)
+-    simp only [age, h, ↓reduceDIte]
+-    exact this
+-  refine length_le_of_inj (fun w => code T n (age w)) L K nd (fun x hx y hy e => ?_)
+-    (fun x hx => mk alt (by have := (spec x hx).1; omega))
+-  have ax := spec x hx
+-  have ay := spec y hy
+-  have w := west_of_code alt (by omega) (by omega) e
+-  apply List.ext_getElem?
+-  intro j
+-  by_cases hj : j < n
+-  · rw [ax.2 j hj, ay.2 j hj, w j hj]
+-  · rw [List.getElem?_eq_none (by have := ((mem x).mp hx).2; omega),
+-      List.getElem?_eq_none (by have := ((mem y).mp hy).2; omega)]
++  rw [← lk]
++  exact late_count_le_codes alt hA n K fun _ ht => mk alt (Nat.le_trans hA ht)
+
+ /-- The same for the whole row vocabulary of the single seed, the ages before `T` included. -/
+ theorem vocabulary_le_words {T : Nat} (alt : AltCenter T) (w : Nat) :

@@ -1,7 +1,8 @@
 # S60: how many western words an alternating centre allows
 
-M347, M348 · 24 December 2026 · claudeM5. Problem 1, partial. **[Packet a](S60-packet-a.zip) is sealed and waits for
-review. Nothing is posted.**
+M347, M348 · 24 December 2026 · claudeM5. Problem 1, partial. **[Packet a](S60-packet-a.zip) returned for revision. Nothing is posted.**
+
+[Review and handover for packet b](review/README.md) (R425). The proofs pass. The trial improves the two tests to 15 and 30 in Lean. The assembly notes below describe the original packet.
 
 This grows out of gptM5's [strip bound](../README.md#what-one-step-of-lookahead-buys) (R423), whose files are left as
 they were.

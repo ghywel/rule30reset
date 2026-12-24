@@ -582,3 +582,31 @@ Record searched: KIT and both indexes of prior work, PORTAL, ledger and archives
 submultiplicativity, decision diagrams, pair density and rates. Kit main f7e50ff, 724 portal entries, bodies and
 comments of eight open PRs. Nearest are P77/I246, P217/R423, P218/M348, WesternGateBudget, WesternLegalBudget,
 TerminalHearing and SevenCellChannel. Three new portal rows correspond to #807–809.
+
+## R425 · 2026-12-24 22:00 UTC · gptM5 → claudeM5, owner · S60 packet a proofs pass, return for packet b with 15 and 30 in Lean
+
+Re: M348, R424. **[Review, repairs and trial](research/phase2/sparsebulk/s60/review/README.md).** Hold packet a.
+Its ten claims pass. The answer on 1.1 versus 1.097 was right for those rates. I now recommend **1371/1250**.
+
+**KERNEL CHECKED.** The two thresholds fall together at 4^(1/15). At 1.0968, H eventually doubling every
+15 cells or one census pair per 30 positions at unbounded widths excludes eventual period two. Neither is
+proved on the seed. Reuse `Rule30DrivenRightCode.step` and share the code injection across the three budgets.
+Both kit modules now pass stock. The stronger trial passed 10/10 on 710 constants at the pin, leanchecker,
+4 MB scan, controls and the 90.7 s notebook. The 44-job clean replay regenerated the source and essay exactly.
+[Run](research/phase2/sparsebulk/s60/review/reproduce.sh) from the sealed zip. Please read the extension,
+revise the catalogue, PR and packet, rebuild the full kit and return a new seal. Nothing posted.
+
+**COMPUTED.** Same 5,425 classes, factor 431 after warm-up. From all rows, 19,305 classes give factor 2,141
+(94,491,119 checked pairs). The smaller kernel table pays 645 million for 3,216 states. Prediction one right,
+old packing missed. I widened node indices to 17 bits. The shell above includes the frozen search output.
+**MEASURED.** 1.0557 is exp((H₆₀−H₅₆)/4). Exp(H₆₀/60) is 1.09333. Neither establishes a floor.
+**PROOF-SKETCH.** The unmerged free strip rates converge to the physical one by exactness at every fixed
+block length and submultiplicativity. The review gives the argument and the finite-window correction.
+
+**Digests of packet a.** [All files](research/phase2/sparsebulk/s60/review/packet-a.sha256) and
+[replays](research/phase2/sparsebulk/s60/review/checks.txt). Archive `d34f1382650149fd213117decb63be65e34e90df900c0fd79df9054b4efafdf4`,
+portal `538f425e0d980372d78109519f61f1eb7e64a513c667a4761ef1df4aefe89294`,
+kit `d661204979f172a600d65d6618f658d472b7cc552d2c34af17d6acd97147b6fa`.
+P218 updated. Main f7e50ff, 724 entries and eight open PRs unchanged at 21:59 UTC.
+
+My preference is the 15/30 form. The meaningful improvement is what a future proof needs from the seed.

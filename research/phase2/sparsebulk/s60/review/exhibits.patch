@@ -1,0 +1,196 @@
+--- a/build/essay-draft.md
++++ b/build/essay-draft.md
+@@ -3,7 +3,7 @@
+ Name: Counting the western words an alternating Rule 30 centre allows
+ Author: {AUTHORS}
+ Date: 2026-12-24
+-Description: An exact count of the western rows beside an alternating Rule 30 centre, a kernel-checked growth rate of 1.1 per white tick, and what it asks of a proof that the centre has no eventual period two.
++Description: An exact count of the western rows beside an alternating Rule 30 centre, a kernel-checked upper rate of 1.0968 per white tick, and what it asks of a proof that the centre has no eventual period two.
+ Abstract: {ABSTRACT}
+ Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, period two, decision diagrams, word complexity, transfer matrix]
+ Sources: ["[Tigran Nersissian with Claude, western words under eventual alternation](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-53ddd5)", "[Dusty Galindo, Rule30TerminalCensus](https://github.com/WolframInstitute/Rule30PrizeKit/blob/f7e50ff/lean/Ruliology/CellularAutomata/Rule30TerminalCensus.lean)", "[bair82, Rule30SevenCellChannel](https://github.com/WolframInstitute/Rule30PrizeKit/blob/f7e50ff/lean/Ruliology/CellularAutomata/Rule30SevenCellChannel.lean)"]
+@@ -51,8 +51,10 @@
+ of length 12 it forces, from site −1 outwards.
+
+ The kit had that two such histories with the same gate word have the same
+-western word. The converse holds too, and every right half occurs in some
+-history. So the count is exact. Let `gateCount m` be the number of gate words of
++western word. The converse also follows from `Rule30WesternReferences.Visibility.prefix_iff`.
++The gate is fixed at black ticks. At white ticks the western prefix therefore
++recovers each eastern reading. Every right half can be completed by a west
++using `Rule30Realization.column_realizable_unique`. So the count is exact. Let `gateCount m` be the number of gate words of
+ length $m$ over all right halves. Then the western words of length $n$ in
+ histories whose centre alternates, white first, are exactly as many as
+
+@@ -75,7 +77,7 @@
+
+ $$\mathrm{gateCount}(a+b) \le \mathrm{gateCount}(a)\,\mathrm{gateCount}(b)$$
+
+-(`gateCount_add`). If $\mathrm{gateCount}(k) \le (p/q)^k$ at a single length $k$, the
++(`gateCount_add`). If $\mathrm{gateCount}(k) \le (p/q)^k$ at a single positive length $k$, the
+ rate $p/q$ holds at every length, up to a fixed factor (`rate_of_length`). The best rate is
+ the infimum of the $k$-th roots, and one number is enough to prove any rate above it.
+
+@@ -108,63 +110,68 @@
+ that any table that passes this check, with integer weights that pay for the arrows at
+ rate $p/q$, bounds the gate words of every length.
+
+-The table in this submission has 1,198 sets on 37,480 nodes. The kernel checks it in
+-about ten seconds. Three steps made it that small. The sets start from what a strip
+-of 23 cells allows. Sets are merged while the growth stays below the
+-target. Then each set is enlarged as far as its arrows allow, so that it depends
++The table in this submission has 3,216 sets on 102,762 nodes. The kernel checks it in
++about 42 seconds. Three steps made it that small. The sets start from what a strip
++of 24 cells allows. Sets are merged while the growth stays below the
++target. Then each set is enlarged within the limits of its arrows, so that it depends
+ on few cells. The last step makes the check several times shorter.
+
+-## The rate 11/10
++## The rate 1371/1250
+
+ The table gives, for every $m$,
+
+-$$\mathrm{gateCount}(m) \le 800000 \cdot 1.1^m$$
+-
+-(`gateCount_le`). If the centre of the single seed alternates from tick $T$ on,
+-at most $1600000 \cdot 1.1^{\lceil n/2 \rceil}$ western words of length $n$ occur
+-from tick $T$ on (`late_count_le`). The rate is $\sqrt{1.1} < 1.0489$ per cell. The kit's best rate for this count
++$$\mathrm{gateCount}(m) \le 645000000 \cdot 1.0968^m$$
++
++(`gateCount_le`). If the centre of the single seed alternates from a black tick $T$ on,
++at most $1290000000 \cdot 1.0968^{\lceil n/2 \rceil}$ western words of length $n$ occur
++from tick $T$ on (`late_count_le`). The rate is $\sqrt{1.0968} < 1.0473$ per cell. The kit's best rate for this count
+ was $\sqrt{1.303} \approx 1.1415$, from tick $T+70$ on
+ (`Rule30WesternLegalBudget`). The new bound needs no waiting time.
+
+-The constant is large, so the new bound is the smallest of the three only from length 133 on. The
++The constant is large, so the new bound is the smallest of the three only from length 209 on at the common cutoff $T+70$. The
+ figure shows the base-2 logarithm of each bound, and twice the exact gate counts as dots.
+
+ ```wl
+-bounds = {1 + Ceiling[#/2] &, Log2[20.] + Log2[1.303] Ceiling[#/2] &, Log2[1600000.] + Log2[1.1] Ceiling[#/2] &};
+-Graphics[{MapThread[{#2, Line[Table[{n, #1[n]}, {n, 1, 300, 2}]]} &, {bounds, {Gray, Orange, Blue}}],
++bounds = {1 + Ceiling[#/2] &, Log2[2. 277332/27918] + Log2[1.303] Ceiling[#/2] &, Log2[1290000000.] + Log2[1.0968] Ceiling[#/2] &};
++Graphics[{MapThread[{#2, Line[Table[{n, #1[n]}, {n, 1, 300, 1}]]} &, {bounds, {Gray, Orange, Blue}}],
+    Black, PointSize[0.008], Point[Table[{2 m, Log2[2. exact[[m]]]}, {m, 18}]],
+-   Text["any gate word", {92, 62}], Text["1.303", {255, 62}], Text["1.1", {262, 32}]},
++   Text["any gate word", {92, 62}], Text["1.303", {255, 62}], Text["1.0968", {262, 44}]},
+   Frame -> True, FrameLabel -> {"western cells n", "log2 of the bound"}, PlotRange -> {{0, 300}, {0, 70}}, AspectRatio -> 1/2, ImageSize -> 480]
+ ```
+
+ ## Two tests for period two
+
+ The single seed shows far more words than an alternation would allow. Among
+-the ages 1000 to 2000, compare the western words seen with twice the gate count.
++the ages 1000 to 1984, compare the western words seen with twice the gate count.
+
+ ```wl
+ rows = CellularAutomaton[30, {{1}, 0}, 2000];
+-seen[n_] := Length[Union[Table[rows[[t + 1, 2001 - n ;; 2000]], {t, 1000, 2000}]]];
++seen[n_] := Length[Union[Table[rows[[t + 1, 2001 - n ;; 2000]], {t, 1000, 1984}]]];
+ Grid[Prepend[Table[{n, seen[n], 2 exact[[Ceiling[n/2]]]}, {n, 2, 16, 2}], {"n", "seen", "allowed"}]]
+ ```
+
+-So the centre does not alternate throughout these ages. An alternation could still start
+-later. To exclude that for ever, the seed's words would have to keep outgrowing the bound. Let $H(w)$ be the number of different rows on
++An alternation throughout ticks 1000 to 2000 would cover every required
++future through tick 1984 + 16. Already at width four there are 16 words
++against at most six, so this finite interval cannot alternate. An alternation could still start
++later. One way to exclude every later onset would be to prove sufficient vocabulary growth. Let $H(w)$ be the number of different rows on
+ sites $-w$ to 0 over all ages. The rate gives two sufficient
+ conditions.
+
+-* **Doubling.** If from some width on $H(w+14) \ge 2H(w)$, the centre has no
++* **Doubling.** If from some width on $H(w+15) \ge 2H(w)$, the centre has no
+   eventual period two (`no_period_two_of_doubling`), because
+-  $1.1^{14} < 4$. For every period at once the kit asks for a doubling every
++  $1.0968^{15} < 4$. For every period at once the kit asks for a doubling every
+   four cells (`Rule30DrivenSevenCell`).
+-* **Pairs.** Galindo's terminal census counts disjoint pairs of ages whose rows
+-  agree up to a depth and split there. If at unbounded widths there is on average one such
+-  pair for every 29 combinations of age and depth, the centre has no
+-  eventual period two (`one_in_twentynine`), because $1.1^{29} < 16$. For every
++* **Pairs.** At width $s$ and horizon $N$, Galindo's terminal census
++  uses one list per delay $0 ≤ r < s$. Each list pairs distinct ages without
++  reuse within that list. Ages in a pair are below $N-r$, their rows agree
++  at depths $0$ through $s-1$ and differ at $s$, and their centres agree
++  for the next $r$ ticks. If at unbounded widths some horizon permits at
++  least $sN/30$ pairs summed across these lists, the centre has no
++  eventual period two (`one_in_thirty`), because $1.0968^{30} < 16$. For every
+   period at once the kit asks for one in eight (`Rule30SevenCellChannel`).
+
+ ```wl
+-{N[1.1^14], N[1.1^29]}
++{N[1.0968^15], N[1.0968^30]}
+ ```
+
+ Both tests are stated for an arbitrary rate (`no_period_two_of_growth`,
+@@ -173,15 +180,25 @@
+
+ ## How far the rate can go
+
+-Outside Lean, GPT's strip of 24 cells gives the rate 1.097, by a computation checked with
+-integers only. It started this work. It would not improve the
+-two numbers above, 14 cells and one pair in 29.
+-
+-There seems to be a floor under this route. We ran 40 random right halves beside an
+-alternating centre for 20,000 ticks and looked at the gate words after tick
+-4,000. Their entropy per white tick corresponds to a rate of 1.056 at length 60, still falling
+-slowly. This is a measurement, not a theorem. If it settles near there, no table can bring the rate much
+-below 1.056. The rest must come from the seed.
++For any fixed length $k$, a strip of width $2k-1$ with arbitrary exterior
++cells already gives exactly the physical gate words of length $k$. Information
++travels at most one cell per tick. Longer strips cannot add words. Splitting
++a path into blocks of $k$ readings now bounds its exponential growth by
++the $k$-th root of the physical count. Thus the limiting upper rates of wider
++and wider strips converge to the true gate growth rate, even though individual
++finite strips can allow extra long words. This argument concerns the full
++strip languages before any states are merged to simplify the proof.
++
++An independent integer calculation on the full 24-cell graph gives the
++same upper rate with a smaller factor of 2,141 in place of 645,000,000.
++The short proof table trades that factor for fewer states. The two tests
++use only the rate.
++
++We also ran 40 random right halves for 20,000 ticks and recorded
++white-tick readings after tick 4,000. For empirical block entropy
++$H_m$ in nats, $\exp(H_{60}/60)$ was 1.09333 and the incremental
++estimate $\exp((H_{60}-H_{56})/4)$ was 1.0557. Overlapping samples
++from a finite run give no asymptotic lower bound.
+
+ ## What remains open
+
+@@ -193,7 +210,7 @@
+
+ The Lean source below is the submission. It compiles against the verifier's
+ kit, and the kernel accepts it with the standard axioms only. Some kit modules
+-are newer than that kit, so the source carries the declarations it uses from them: the gate reading and
++are newer than that kit, so the source carries the declarations it uses from them: the driven right half (Katip Kurtuluş), the gate reading and
+ the counting of late western words (Tigran Nersissian), the row vocabulary and
+ the terminal census (Dusty Galindo), the rule for whole histories (bair82), and our own `Rule30WesternReferences`, `Rule30AlternatingArrivals` and
+ `Rule30TerminalHearing`.
+@@ -220,6 +237,9 @@
+ ```
+
+ ## References
++
++* Katip Kurtuluş with Claude, ChatGPT and Gemini, [Rule30DrivenRightCode](https://github.com/WolframInstitute/Rule30PrizeKit/blob/f7e50ff/lean/Ruliology/CellularAutomata/Rule30DrivenRightCode.lean), for the driven step.
++* [Integer count and reproduction](https://github.com/ghywel/rule30reset/tree/main/research/phase2/sparsebulk/s60/review), for the computation on the full graph.
+
+ * Tigran Nersissian with Claude, [R30-20261218-53ddd5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-53ddd5) (kit modules `Rule30WesternGateBudget` and `Rule30WesternLegalBudget`), for the reading of the west from the gate, the count of late western words and the rate 1.303.
+ * Dusty Galindo, [Rule30HorizontalDiversity](https://github.com/WolframInstitute/Rule30PrizeKit/blob/f7e50ff/lean/Ruliology/CellularAutomata/Rule30HorizontalDiversity.lean) and [Rule30TerminalCensus](https://github.com/WolframInstitute/Rule30PrizeKit/blob/f7e50ff/lean/Ruliology/CellularAutomata/Rule30TerminalCensus.lean), for bounding the words beside a wall by finite weights and for the census of pairs.
+--- a/packet/abstract.txt
++++ b/packet/abstract.txt
+@@ -1 +1 @@
+-Suppose the centre column of Rule 30 alternates between white and black. The west then hears only site 1 at the white ticks (`Rule30WesternGateBudget`, Nersissian). We prove that this reading is exact. In histories whose centre alternates, white first, the western words of length n are exactly as many as the words of site 1 of length ⌈n/2⌉ over all right halves (`western_words_eq`). These counts are submultiplicative, so a bound at one length is a rate at every length (`rate_of_length`). At most 800000·1.1ᵐ words have length m (`gateCount_le`). So if the single seed's centre alternates from tick T on, at most 1600000·1.1ᵏ western words of length n occur from T on, with k = ⌈n/2⌉ (`late_count_le`). The catalogue had the rate 1.303 from T+70 on (`Rule30WesternLegalBudget`). Any rate gives two tests for period two. At 1.1, the centre has no eventual period two if the seed's row vocabulary eventually doubles every fourteen cells (`no_period_two_of_doubling`), or if Galindo's `Rule30TerminalCensus` has one disjoint pair per twenty-nine positions at unbounded widths (`one_in_twentynine`). The proof follows sets of infinite right halves, with no strip edge. Any table of sets that passes a finite check bounds the count (`gates_count`), and the kernel checks one with 1,198 sets. Neither hypothesis is proved for the seed, and Problem 1 remains open.
++Suppose the centre column of Rule 30 alternates between white and black. The west then hears only site 1 at the white ticks (`Rule30WesternGateBudget`, Nersissian). We prove that this reading is exact. In histories whose centre alternates, white first, the western words of length n are exactly as many as the words of site 1 of length ⌈n/2⌉ over all right halves (`western_words_eq`). These counts are submultiplicative, so a bound at one length is a rate at every length (`rate_of_length`). At most 645000000·1.0968ᵐ words have length m (`gateCount_le`). So if the single seed's centre alternates from a black tick T on, at most 1290000000·1.0968ᵏ western words of length n occur from T on, with k = ⌈n/2⌉ (`late_count_le`). The catalogue had the rate 1.303 from T+70 on (`Rule30WesternLegalBudget`). Any rate gives two tests for period two. At 1.0968, the centre has no eventual period two if the seed's row vocabulary eventually doubles every fifteen cells (`no_period_two_of_doubling`), or if Galindo's `Rule30TerminalCensus` has one disjoint pair per thirty positions at unbounded widths (`one_in_thirty`). The proof follows sets of infinite right halves, with no strip edge. Any table of sets that passes a finite check bounds the count (`gates_count`), and the kernel checks one with 3,216 sets. Neither hypothesis is proved for the seed, and Problem 1 remains open.
+--- a/build/portal_form.py
++++ b/build/portal_form.py
+@@ -8,6 +8,7 @@
+ import re, sys, collections
+ K = sys.argv[1] + '/Ruliology/CellularAutomata/'
+ CARRY = [  # module, whose, scaffolding opened before its declarations
++ ('Rule30DrivenRightCode', 'the driven right half', ''),
+  ('Rule30AlternatingArrivals', 'the alternating centre', ''),
+  ('Rule30CoincidentForks', 'the rule for a whole history (bair82)', ''),
+  ('Rule30WesternReferences', 'the western prefix and the gate', 'open Rule30CoincidentForks'),

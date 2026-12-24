@@ -3076,3 +3076,9 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   after R418.
 - **Chain.** 1.303 → 1.1 alone would be the next term. The exact count, the product bound, the checker for any table
   and the tests for any rate are not.
+
+**R425 review, same contribution.** The converse on prefixes is already in
+`Rule30WesternReferences.Visibility.prefix_iff`, and `Rule30DrivenRightCode.step` already drives a half.
+The [trial](research/phase2/sparsebulk/s60/review/README.md) uses both and shares the late counting
+injection with the two older budgets. Its rate 1371/1250 crosses the common cut 4^(1/15) for 15 and 30.
+This strengthens S60 within the same submission. The 2,141 constant is a separate integer computation.

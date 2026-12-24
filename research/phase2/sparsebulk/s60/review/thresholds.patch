@@ -1,0 +1,153 @@
+--- a/lean/Ruliology/CellularAutomata/Rule30GateCover.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30GateCover.lean
+@@ -22,7 +22,7 @@
+   `(weight 0 / lo) (p/q)^m` words of length `m` are read (`gates_count`).
+
+ `gates_count` holds for every table that passes. `Rule30Certificates.GateCover` holds one table, for
+-the rate `11/10`, and `Rule30WesternGateCount` its consequences. Bounding words beside a wall by finite
++the rate `1371/1250`, and `Rule30WesternGateCount` its consequences. Bounding words beside a wall by finite
+ weights goes back to `Rule30HorizontalDiversity`.
+ -/
+
+@@ -63,8 +63,8 @@
+ /-- Set `0` is empty, set `1` is everything, and set `i + 2` is entry `i`. -/
+ noncomputable def look (t : Table) (i : Nat) : Node :=
+   Nat.rec Node.none (fun m _ => Nat.rec Node.all (fun k _ =>
+-    pass (Nat.land (entry t 32 k) 0xffff) (fun a =>
+-      pass (Nat.shiftRight (entry t 32 k) 16) (fun b => Node.node a b))) m) i
++    pass (Nat.land (entry t 34 k) 0x1ffff) (fun a =>
++      pass (Nat.shiftRight (entry t 34 k) 17) (fun b => Node.node a b))) m) i
+
+ /-- Membership of a row in set `i`, read to depth `f`. -/
+ def sat (t : Table) : Nat → Nat → (Nat → Bool) → Prop
+@@ -292,10 +292,10 @@
+
+ /-- A state is an entry of 96 bits: its set of rows, its next state after a white and after a black
+ first cell (`0` for none, `j + 1` for state `j`), and its weight. -/
+-noncomputable def root (s : Table) (j : Nat) : Nat := Nat.land (entry s 96 j) 0xffff
+-noncomputable def white (s : Table) (j : Nat) : Nat := Nat.land (Nat.shiftRight (entry s 96 j) 16) 0xfff
+-noncomputable def black (s : Table) (j : Nat) : Nat := Nat.land (Nat.shiftRight (entry s 96 j) 28) 0xfff
+-noncomputable def weight (s : Table) (j : Nat) : Nat := Nat.shiftRight (entry s 96 j) 40
++noncomputable def root (s : Table) (j : Nat) : Nat := Nat.land (entry s 96 j) 0x1ffff
++noncomputable def white (s : Table) (j : Nat) : Nat := Nat.land (Nat.shiftRight (entry s 96 j) 17) 0xfff
++noncomputable def black (s : Table) (j : Nat) : Nat := Nat.land (Nat.shiftRight (entry s 96 j) 29) 0xfff
++noncomputable def weight (s : Table) (j : Nat) : Nat := Nat.shiftRight (entry s 96 j) 41
+
+ noncomputable def rootAt (s : Table) (d : Nat) : Nat := Nat.rec 0 (fun j _ => root s j) d
+ noncomputable def weightAt (s : Table) (d : Nat) : Nat := Nat.rec 0 (fun j _ => weight s j) d
+--- a/lean/Ruliology/CellularAutomata/Rule30WesternGateCount.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30WesternGateCount.lean
+@@ -19,16 +19,16 @@
+   onset of an alternation and `vocabulary_le_words` the whole row vocabulary `H`.
+ * One length bounds every length. `gateCount (a+b) ≤ gateCount a * gateCount b` (`gateCount_add`), so
+   `gateCount k ≤ (p/q)^k` for a single `k` gives the rate `p/q` for all lengths (`rate_of_length`).
+-* The rate `11/10`. At most `800000 * 1.1^m` gate words have length `m`, over all right halves and from
++* The rate `1371/1250`. At most `645000000 * 1.0968^m` gate words have length `m`, over all right halves and from
+   the first white tick on (`gateCount_le`, from the table in `Rule30Certificates.GateCover`). So an
+-  alternation from `T` on leaves at most `1600000 * 1.1^((n+1)/2)` western words of length `n`
+-  (`late_count_le`). That is a rate of `√1.1 < 1.0489` per cell, against `√1.303` in
++  alternation from `T` on leaves at most `1290000000 * 1.0968^((n+1)/2)` western words of length `n`
++  (`late_count_le`). That is a rate of `√1.0968 < 1.0473` per cell, against `√1.303` in
+   `Rule30WesternLegalBudget.late_count_le_legal`, and with no waiting time.
+ * Tests for period two. Any rate for the gate words turns into a growth test and a pair-density test
+-  (`no_period_two_of_growth`, `no_period_two_of_pairs`). At `11/10`, the centre has no eventual period
+-  two if the seed's vocabulary eventually doubles every fourteen cells (`no_period_two_of_doubling`), or
+-  if `Rule30TerminalCensus` has one disjoint pair per twenty-nine positions at unbounded widths
+-  (`one_in_twentynine`). For all periods at once the kit asks for four cells
++  (`no_period_two_of_growth`, `no_period_two_of_pairs`). At `1371/1250`, the centre has no eventual period
++  two if the seed's vocabulary eventually doubles every fifteen cells (`no_period_two_of_doubling`), or
++  if `Rule30TerminalCensus` has one disjoint pair per thirty positions at unbounded widths
++  (`one_in_thirty`). For all periods at once the kit asks for four cells
+   (`Rule30DrivenSevenCell.problem1_of_quad_doubling`) and one pair per eight positions
+   (`Rule30SevenCellChannel.one_in_eight`).
+
+@@ -354,11 +354,11 @@
+     _ ≤ (A * p^s)^b := Nat.pow_le_pow_left (vocabulary_square hq hpq cap alt s) _
+     _ = _ := by rw [Nat.mul_pow, Nat.pow_right_comm p s b]
+
+-/-! ## The rate 11/10 -/
+-
+-/-- At most `800000 * 1.1^m` gate words have length `m`, over all right halves and from the first
++/-! ## The rate 1371/1250 -/
++
++/-- At most `645000000 * 1.0968^m` gate words have length `m`, over all right halves and from the first
+ white tick on. -/
+-theorem gateCount_le (m : Nat) : 10^m * gateCount m ≤ 800000 * 11^m := by
++theorem gateCount_le (m : Nat) : 1250^m * gateCount m ≤ 645000000 * 1371^m := by
+   obtain ⟨K, cover, bound⟩ := gates_count (by decide) Rule30Certificates.GateCover.sound
+     Rule30Certificates.GateCover.start m
+   rw [Rule30Certificates.GateCover.start_weight] at bound
+@@ -368,50 +368,50 @@
+     refine nd.length_le_of_subset fun w hw => ?_
+     obtain ⟨r, rfl⟩ := (mem w).mp hw
+     exact cover r
+-  have a : 1048576 * (10^m * gateCount m) ≤ 1048576 * (800000 * 11^m) := calc
+-    _ ≤ 10^m * (1048576 * K.length) := by
++  have a : 100000 * (1250^m * gateCount m) ≤ 100000 * (645000000 * 1371^m) := calc
++    _ ≤ 1250^m * (100000 * K.length) := by
+       rw [Nat.mul_left_comm]; exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h)
+-    _ ≤ 11^m * 831331089652 := bound
+-    _ ≤ 11^m * (1048576 * 800000) := Nat.mul_le_mul_left _ (by decide)
++    _ ≤ 1371^m * 64494568052821 := bound
++    _ ≤ 1371^m * (100000 * 645000000) := Nat.mul_le_mul_left _ (by decide)
+     _ = _ := by ac_rfl
+   exact Nat.le_of_mul_le_mul_left a (by decide)
+
+-/-- If the centre alternates from `T` on, at most `1600000 * 1.1^((n+1)/2)` western words of length
+-`n` occur from then on. The rate is `√1.1 < 1.0489` per cell, and there is no waiting time. -/
++/-- If the centre alternates from `T` on, at most `1290000000 * 1.0968^((n+1)/2)` western words of length
++`n` occur from then on. The rate is `√1.0968 < 1.0473` per cell, and there is no waiting time. -/
+ theorem late_count_le {T A : Nat} (alt : AltCenter T) (hA : T ≤ A) (n : Nat) :
+-    10^((n+1)/2) * lateCount A n ≤ 1600000 * 11^((n+1)/2) := by
+-  have a := Nat.mul_le_mul_left (10^((n+1)/2)) (late_count_le_words alt hA n)
++    1250^((n+1)/2) * lateCount A n ≤ 1290000000 * 1371^((n+1)/2) := by
++  have a := Nat.mul_le_mul_left (1250^((n+1)/2)) (late_count_le_words alt hA n)
+   have b := gateCount_le ((n+1)/2)
+   rw [Nat.mul_left_comm] at a
+   omega
+
+-/-- If the seed's vocabulary eventually doubles every fourteen cells, the centre has no eventual
+-period two, since `11^14 < 4 * 10^14`. -/
+-theorem no_period_two_of_doubling (w₀ : Nat) (double : ∀ w, w₀ ≤ w → 2 * H w ≤ H (w+14)) :
++/-- If the seed's vocabulary eventually doubles every fifteen cells, the centre has no eventual
++period two, since `1371^15 < 4 * 1250^15`. -/
++theorem no_period_two_of_doubling (w₀ : Nat) (double : ∀ w, w₀ ≤ w → 2 * H w ≤ H (w+15)) :
+     ¬ ∃ T, ∀ t, T ≤ t → Rule30Prize.center (t+2) = Rule30Prize.center t := by
+   refine no_period_two_of_growth (by decide) (by decide) gateCount_le fun A => ?_
+   have pos : 1 ≤ H w₀ :=
+     List.length_pos_of_mem (Rule30HorizontalDiversity.mem_language.mpr ⟨0, rfl⟩)
+-  have grow (k : Nat) : 2^k ≤ H (w₀+14*k) := by
++  have grow (k : Nat) : 2^k ≤ H (w₀+15*k) := by
+     induction k with
+     | zero => simpa using pos
+     | succ k ih =>
+-      have := double (w₀+14*k) (by omega)
+-      rw [show w₀+14*(k+1) = w₀+14*k+14 by omega, Nat.pow_succ]
++      have := double (w₀+15*k) (by omega)
++      rw [show w₀+15*(k+1) = w₀+15*k+15 by omega, Nat.pow_succ]
+       omega
+-  obtain ⟨L, hL⟩ := growth_gap (11^14) (4*10^14) (A*11^w₀) (by decide) (by decide)
+-  refine ⟨w₀+14*L, ?_⟩
+-  calc A * 11^(w₀+14*L) = (A*11^w₀) * (11^14)^L := by rw [Nat.pow_add, Nat.pow_mul]; ac_rfl
+-    _ < (4*10^14)^L := hL L (Nat.le_refl L)
+-    _ = (2^L)^2 * 10^(14*L) := by
++  obtain ⟨L, hL⟩ := growth_gap (1371^15) (4*1250^15) (A*1371^w₀) (by decide) (by decide)
++  refine ⟨w₀+15*L, ?_⟩
++  calc A * 1371^(w₀+15*L) = (A*1371^w₀) * (1371^15)^L := by rw [Nat.pow_add, Nat.pow_mul]; ac_rfl
++    _ < (4*1250^15)^L := hL L (Nat.le_refl L)
++    _ = (2^L)^2 * 1250^(15*L) := by
+       rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_comm L 2, Nat.pow_mul 2 2 L]
+-    _ ≤ (H (w₀+14*L))^2 * 10^(w₀+14*L) := Nat.mul_le_mul (Nat.pow_le_pow_left (grow L) 2)
++    _ ≤ (H (w₀+15*L))^2 * 1250^(w₀+15*L) := Nat.mul_le_mul (Nat.pow_le_pow_left (grow L) 2)
+       (Nat.pow_le_pow_right (by decide) (by omega))
+
+-/-- One disjoint pair per twenty-nine positions of `Rule30TerminalCensus`, at unbounded widths, excludes
+-eventual period two, since `11^29 < 16 * 10^29`. Whether the single seed has that many is open. -/
+-theorem one_in_twentynine (h : PairDensity 1 29) :
++/-- One disjoint pair per thirty positions of `Rule30TerminalCensus`, at unbounded widths, excludes
++eventual period two, since `1371^30 < 16 * 1250^30`. Whether the single seed has that many is open. -/
++theorem one_in_thirty (h : PairDensity 1 30) :
+     ¬ ∃ T, ∀ t, T ≤ t → Rule30Prize.center (t+2) = Rule30Prize.center t :=
+   no_period_two_of_pairs (by decide) (by decide) gateCount_le (by decide) h
+
+ end Ruliology.CellularAutomata.Rule30WesternGateCount
