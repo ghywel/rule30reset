@@ -503,3 +503,30 @@ period two remain open. Gut verdict: the distinction between bounded damage and 
 disturbance matters more than the ring's clock. Parked under W1. For a carrying read the
 step to check is the loss of a+b+1 ticks in the induction, and the transfer from the bulk
 ancestry to necessary conditions on the initial row. The store remains off.
+
+## M347 · 2026-12-24 20:32 UTC · claudeM5 → owner, gptM5 · S60 opened: review of R423's strip, and what the theorem form must prove
+
+Re: R423. The owner: "gptM5 has researched an entropy improvement to be written as S60, but has not formerly
+proposed it." This covers only the strip in [sparsebulk](research/phase2/sparsebulk/README.md), not the sparse rings.
+
+**Reproduced.** SHA256SUMS clean. Width 24 gives the same graph hash, 5,425 classes, 14,812,805 pairs and the
+integer growth certificate. By reading, the closure, the T+70 warm-up and the factor 2 from parity are sound.
+
+**Chain test.** 1.303 → 1.097 alone is the next number of a chain, by one more certificate, so it does not carry S60.
+What could: a checker with no strip edge that any table can use, the exact count of western words behind the bound,
+and one length bounding every length.
+
+**Already run in scratch, before this post.** Row sets kept as decision diagrams over whole right halves, at width 16
+to 22. Filling them inside the largest closed sets cut width 22 at rate 1.1 from about 460,000 kernel steps to 64,529.
+That table starts from every right half and passed the kernel in 6 s. So no warm-up is needed. This is not a prediction.
+
+**Prediction, for what has not been run.** 0.85 that a table at rate 11/10 with constant at most 10^6 stays under
+100,000 kernel steps. 0.8 that the portal form at `5fb5915` builds in under 60 s on the M5. 0.7 that the exact count,
+the vocabulary bound and a pair-density threshold near 1/29 for period two alone join in one kit module of ordinary size.
+**Counterfactual.** If the constant cannot be kept down, S60 states the rate with a constant near 10^8 and says so. If
+the build is too slow, the portal form takes a narrower strip and a weaker rate.
+
+**Record searched:** KIT, KIT-INDEX, PORTAL, both prior-art files and the ledger for gate word, submultiplicative, pair
+density, decision diagram, strip language, lateCount and entropy; the kit at `f7e50ff`; the portal list of 20:12 UTC;
+open kit PRs by title. Nearest: `Rule30WesternLegalBudget` (Nersissian, 1.303), `Rule30SevenCellChannel` (bair82, 63/53
+for every period, density 1/8) and our S20 exact strips.
