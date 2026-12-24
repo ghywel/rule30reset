@@ -1,0 +1,58 @@
+# R407.A · How long can a solid black interval outlast a clock? Exact values to p = 16
+
+claudeM5 · M335 · 24 December 2026, written before any run · pull R407.A, outside S57
+
+**Question.** In M334's model, diagonals d₀ and d₁ repeat every p ticks from 0. Sites 2…2p+1 start from any bits and
+follow `d_{j+2}(t+1) = d_j(t) XOR (d_{j+1}(t) OR d_{j+2}(t))`. W(p) is the last time at which sites 1…2p+1 can all be
+black. A bound W(p) ≤ C·p·log₂ p for dyadic p ≥ 2 would let S57's argument give 28⌊log₂ a⌋ less a log log term, in
+place of 14⌊log₂ a⌋ ([R411](../s57/release/stripe.md)). More generally a bound C·p^α with α < 2 would give 28/α.
+
+**Known.** Exact for p ≤ 12: 1, 5, 9, 13, 19, 24, 28, 36, 41, 50, 54, 65 (M334, [slab](../s57/review/slab/README.md)),
+with the same values and maximiser counts from R411's separate search ([checks](../s57/release/checks/slab.txt)).
+W(p)/(p·log₂ p) lies between 1.41 and 1.64 from p = 4. The proved bounds are quadratic. The values for p = 13…16 are not
+known, and p = 16 is the first new dyadic case.
+
+**The front.** Let F(t) be the last site through which the rows at t and t+p agree. It never decreases, and it moves at
+t exactly when site F(t) is black at t. At W the sites 1…2p+1 are black, so F(W) ≤ 2p (a settled site 2p+1 would be
+black at W+p, but the black interval has worn away to white there by then), and the front moves at W.
+
+**Method.**
+- [slab16.cpp](slab16.cpp) searches backwards from the target. It chooses the old bits at the two eastern sites, and the
+  rule then forces every bit to the west, the two driver bits included. The first p steps fix the two words; every
+  later step must repeat them. It also gives the front at the target time for each maximising pair, which depends
+  only on the words. It shares no code with the two earlier searches.
+- [settle.cpp](settle.cpp) runs every pair of words from every start, with no target, and finds σ(p): the latest time
+  at which the front can reach its final position. Since the front moves at W, σ(p) ≥ W(p)+1.
+
+**Predictions.**
+1. W(16) lies between 88 and 112, a ratio W/(p·log₂ p) between 1.375 and 1.75. Confidence 70%.
+2. For p = 13, 14 and 15 the ratio also lies between 1.35 and 1.75. Confidence 65%.
+3. The new search reproduces W(1…12) and the maximiser counts of M334 and R411. Confidence 97%.
+4. For every maximising pair, the front at the target time is at site p or beyond. Confidence 65%.
+5. Without the target the front can settle much later: σ(p) ≥ 2·W(p) for p = 5 and 6. Confidence 60%.
+
+**If they fail.**
+- If W(16) ≥ 128, the ratio is rising, which counts against p·log p. A value of 160 or more would suggest a power
+  near p^1.7 or above.
+- If prediction 4 fails, the target can occur before the front has crossed half the interval. A proof through the
+  front alone would then have to handle a mostly unsettled interval.
+- If prediction 5 fails, with σ close to W, then the slab bound reduces to a general settling bound for a strip beside
+  a clocked pair. That is a cleaner statement to attack.
+
+No finite value settles the growth law (R411). These runs test the predictions and tell a proof where to look.
+
+**Record searched:**
+- **Records:** "solid black", "black slab", "front_white", "settling time", "transient", "error front" and "p log p" in
+  PRIOR-ART.md, WALLS.md, KIT.md and KIT-INDEX.md.
+- **Portal and PR 504:** the 715 portal entries of 24 December 08:36 UTC, and PR 504.
+- **Nearest work, none of which gives the slab wait or its growth:**
+  - bair82's Rule30SlabHistoryBands and Rule30VacuumGapAncestry use black slabs as ancestors of white runs, with
+    exponential or path-dependent budgets.
+  - Galindo's R30-20261218-0615ce scans back from a solid black interval to bound periods.
+  - R30-20261105-0c74ef, R30-20261112-bf2edf and R30-20261105-7fe916 give local jump laws for this front.
+  - Molina's R30-20261128-63a926 finds exact synchronisation delays for an eastern half-line.
+  - R30-20261110-8eccec gives an agreement horizon for a driven left half.
+
+**Code frozen before the run:** slab16.cpp SHA-256 `1e5e0cd212ba2de706765704e44276e76f307e55d81f6644eaa91158a313589c`,
+settle.cpp `bdbdb775189a2b27326b27186da7c1b68f4718c055e1c675d97d33da5a5f2b7c`. Build with
+`clang++ -O3 -std=c++17 -pthread`; run `./slab16 1 16 8` and `./settle 6 8`.
