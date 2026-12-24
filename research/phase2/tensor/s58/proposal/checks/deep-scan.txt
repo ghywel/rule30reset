@@ -1,0 +1,3 @@
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected

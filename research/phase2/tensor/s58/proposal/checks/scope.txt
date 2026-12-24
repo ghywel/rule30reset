@@ -1,0 +1,17 @@
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.eq_3
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.eq_4
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.mov.eq_1
+outside Ruliology.CellularAutomata.Rule30FirstLossBounds.runPlanesNat.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.view.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.evolveRow.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.evolveRow.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.evolveRow.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.evolveRow.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.halvingPlanes.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.evolveRow.eq_def
+outside Ruliology.CellularAutomata.Rule30Realization.seed.eq_1
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.match_1.eq_4
+outside Ruliology.CellularAutomata.Rule30BlackClockReach.extDiag.match_1.eq_3
+21 of 680 local constants outside, including generated names

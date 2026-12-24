@@ -1,14 +1,14 @@
-<!-- kit-commit: 2c7ae5e 2026-12-24 -->
+<!-- kit-commit: ef77d0f 2026-12-24 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2c7ae5e` (main, 2026-12-24),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ef77d0f` (main, 2026-12-24),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 963 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 07:47 UTC on 24 December the portal held 715 entries, 712 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 965 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:30 UTC on 24 December the portal held 716 entries, 713 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -295,6 +295,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30RightPermutiveFactors`). At unit stride and any positive lag k, left permutivity with
   a local update forces w=2t+1 and a shifted t-th iterate up to complement. Conversely each
   admits a radius-k update (`Rule30LeftPermutiveFactors`, `Rule30PermutiveFactors`).
+  Minimal-span ANF degree-≤2 factors at any positive lag reduce to projections or one-step
+  iterates up to complement (`Rule30QuadraticFactors`).
   On each nonempty finite seed, the only adjacent-bit readings
   with fixed local one-tick updates are constants, projections and their complements
   (`Rule30PairReadings`). The adjacent-black indicator defeats even time-dependent uniform
@@ -711,7 +713,7 @@ classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)…
 k-automatic for some k ≥ 2; not both 2- and 3-automatic; Σ c(t)X^t transcendental over F₂(X) or F₃(X); Σ c(t)z^t with
 the unit circle as natural boundary; not P-recursive, not D-finite; black times not Presburger- or MSO-definable;
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
-135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`). Problem 2 has equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
+135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`), which in core Lean also forces transcendence of the centre series over F₂ (`Rule30ChristolTranscendence`). Problem 2 has equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
 2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
 `Rule30DeBruijnFlow`; density ½ of column −L XOR a lightlike OR-shield sum, at any depth L, `Rule30NullStokesAndTwins`).
 In `Rule30AntitheticGreenAndTauberian`, Problem 2 is equivalent to any one of sublinear western cone charge,

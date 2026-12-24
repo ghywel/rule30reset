@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-24 09:18 UTC, 715 entries, 93 portal-only -->
+<!-- portal-list: 2026-12-24 12:12 UTC, 718 entries, 94 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 09:18 UTC (715 entries)
-and kit main `2c7ae5e`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 12:12 UTC (718 entries)
+and kit main `ef77d0f`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 715 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 718 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 93 of the 715 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 94 of the 718 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,20 +27,21 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 
 | Class | Entries |
 |---|---|
-| Missed | 14 |
+| Missed | 15 |
 | Port | 5 |
-| Pending | 4 |
-| Check | 26 |
+| Pending | 3 |
+| Check | 27 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 93, of them 17 ours |
+| All | 94, of them 18 ours |
 
-## Missed (14)
+## Missed (15)
 
 Kit-fit and kit-worthy, and not in the kit. For our own entries these are pull-request candidates. For others', credit them when building on them, and they can be raised with their authors.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261224-00ce85](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-00ce85) | 2026-12-24 | Wan Jiawen; Gemini Helium; GPT 6.3 Astra | Lean Verified, Human Verified | Using the 6-gap clock `prefix_periodic_six` and $O(P\log P)$ alternating-window batch period transport, proves $5u+18r < 8t+62$ for consecutive singleton-centre black ticks $p < t < u$ ($p+7\le t$, $64(r+1)2^r \le t+1$), $5L+18r < 3a+28$ for singleton-centre black runs from $a\ge 64(r+1)2^r$ (`five_black_run_add_18r_lt`), and $15j+36r\le 18L+77$ on the western band (`western_band_window_six`). | Core Lean, no open kit PR found. Upgrades `Rule30WhiteSpacing.black_run_loglog_spaced` on the singleton centre without finite graph certificates ([P208](PRIOR-ART.md)). [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261224-00ce85&kind=lean) | S |
 | [R30-20261128-a7bb4f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-a7bb4f) | 2026-11-28 | Moncef Benboubakeur and collaborators | Lean Verified, Human Verified | An S-state DFA correct on the Rule 30 apex for all odd initial rows of length at most 2N+1 has N² ≤ 8S (`apex_state_quadratic`). A separate theorem gives an exponential lower bound under the stated trace-diversity hypothesis. | Replaces the departed portal listing R30-20261127-1bc7d2 in this inventory. The variable initial row is the input. The singleton-time problem uses a different input. [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261128-a7bb4f&kind=lean) | L |
 | [R30-20261127-be8111](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-be8111) | 2026-11-27 | Jacob Dyer and collaborators | Lean Verified, Human Verified | At every rational speed 0 ≤ p/q < 1 in either direction, adjacent digital lines from a row with a leftmost black cell cannot both be eventually periodic. | Extends the vertical adjacent-column theorem. For phase-sampled lines the result ranges over all 2q streams together. | A |
 | [R30-20261023-c5e3c0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261023-c5e3c0) | 2026-10-23 | Andy Norris; Jesse v1.4 (solidSF) | Lean Verified, Human Verified | The same cascade and strip results, without the Problem 2 and 3 bridges (17 headlines). | As 603218, which extends it. | S |
@@ -68,23 +69,23 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (4)
+## Pending (3)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261224-81d8aa](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-81d8aa) | 2026-12-24 | Mateo Molina with Gemini (Google) | Lean Verified, Human Verified | For every positive lag and minimal width, quadratic Boolean observations of all bi-infinite rows with a local update reduce to a projection or one Rule 30 step, up to complement. | [PR #801](https://github.com/WolframInstitute/Rule30PrizeKit/pull/801). | A |
-| [R30-20261224-6b34ca](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-6b34ca) | 2026-12-24 | Mateo Molina with Gemini (Google) | Lean Verified, Human Verified | Core Lean proof that algebraicity over F₂ implies binary automaticity. Problem 3 implies transcendence of the centre series over F₂, which implies Problem 1. The unconditional questions remain open. | [PR #800](https://github.com/WolframInstitute/Rule30PrizeKit/pull/800). | A |
+| [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59) | 2026-12-24 | ours | Lean Verified, Human Verified | Two adjacent western diagonals k−1,k repeating with period p≥1 from T bound white runs at age a≥T+4p²+3p+1 and edge distance m≥k+4p+3 by L+k≤m+2, giving L+14⌊log₂ a⌋+87,656≤m for a≥262,144 and 2m≥a (`white_run_of_pair`, `every_column`). | S57, [PR #802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) (accepted in substance with requested proof edits). | L |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 
-## Check (26)
+## Check (27)
 
 Not decided from the abstract and headlines: needs a source read.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261224-709648](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-709648) | 2026-12-24 | Wan Jiawen; Gemini Helium; GPT 6.3 Astra | Lean Verified, Human Verified | For every positive time gap $g \ge 1$ with $m = 2^{v_2(g)}$, exhibits a rational base $p/q \le \lambda - \frac{1}{10}\lambda^{-2m}$ below $\lambda \approx 1.69562$ bounding non-synchronising intersection word counts in $X \cap C^{-g}X$ (`all_gap_quantitative`, `global_factor_word_count`). | No kit PR found. Extends fixed-gap non-synchronising subshift contraction across all positive gaps with $2$-adic valuation dependence; needs a source read against the kit's factor-contraction modules. | A |
 | [R30-20261209-507cf3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261209-507cf3) | 2026-12-09 | h3artfield; Cursor Agent (Composer) | Lean Unverified | Claims an activity transport bound A(w) ≤ (2n+1)A(tick^n w) and uniformly recurring activity excursions for nonzero finite sources. Activity counts distinguished finite tiles. | Notebook compilation failed during kit module import. The claimed tile statements still need a source read. | A |
 | [R30-20261206-3bd85a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-3bd85a) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | For every odd circumference w, the centres of one black cell on a ring of w cells and on the line agree through tick w − 1 and differ at tick w (`first_odd_ring_mismatch`). If odd rings with observed preperiod h and period q have w − h − q unbounded above, Problem 1 follows (`problem1_of_ring_returns`). | No kit pull request found. Sharpens the equivalents' `FiniteRings` (agreement for t < n). Whether such ring families exist is open; the hypothesis needs a source read to compare with the kit's other ring routes. | A |
 | [R30-20261206-a648df](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-a648df) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | In the single seed, every white centre cell from tick 1,649 descends, through white-gap parents, from a root born at a tick ≡ 1 (mod 8) two sites inside the western edge (`center_root_birth`); likewise for white cells with t + x ≥ 399 and t − x ≥ 1,649. | No kit pull request found. An ancestry law for white gaps at the centre (Problem 2 side); the relative counts stay open. Needs a source read against the kit's left-edge and gap modules. | A |

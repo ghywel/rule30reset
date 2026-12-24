@@ -1,0 +1,3 @@
+seed checks: T=8,p=2,k=7 return verified (a=29 run=2 <= 16); 277 black runs and 311 rewinds match altAt
+ethers: 28 states of 7x4 (max wait 5, min density 13/28); 12 primitive states of 12x3 (+2 stationary stripes, max wait 3, min density 3/12); minimal white-wheel moving carpet is q=8, P=5
+numbers at 2^18: black-run cap 104552 vs 157282 (saves 52730); coupled entry N={0011:174232, 001:174286, 011:174684}; p=3 masked deficit at 2^25 is 87426

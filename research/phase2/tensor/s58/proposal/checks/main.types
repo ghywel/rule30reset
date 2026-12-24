@@ -1,0 +1,146 @@
+@Ruliology.CellularAutomata.Rule30BlackClockReach.tile_stop : ∀ {b : Nat → Nat → Bool},
+  Ruliology.CellularAutomata.Rule30AgedLeftDiagonals.Recurrence b →
+    b 0 0 = Bool.true →
+      ∀ {k T p q a : Nat},
+        1 ≤ k →
+          0 < p →
+            0 < q →
+              Ruliology.CellularAutomata.Rule30BlackClockReach.Pair b k T p →
+                T + (2 * p + q - 1) * p ≤ a →
+                  (∀ (i : Nat), k ≤ i → i < k + 2 * p + q - 1 → ∃ t, a ≤ t ∧ b i t = Bool.true) →
+                    (∀ (i : Nat), k ≤ i → i + q ≤ k + 2 * p + q - 1 → b i a = b (i + q) a) → False
+@Ruliology.CellularAutomata.Rule30BlackClockReach.prefix_or_anchor : ∀ {b : Nat → Nat → Bool},
+  Ruliology.CellularAutomata.Rule30AgedLeftDiagonals.Recurrence b →
+    b 0 0 = Bool.true →
+      ∀ {k T p : Nat},
+        1 ≤ k →
+          0 < p →
+            Ruliology.CellularAutomata.Rule30BlackClockReach.Prefix b k T p →
+              ∀ (n : Nat),
+                Ruliology.CellularAutomata.Rule30BlackClockReach.Prefix b (k + n) (T + n * p) p ∨
+                  ∃ w,
+                    k ≤ w ∧
+                      w < k + n ∧
+                        (∀ (t : Nat), T + (w - k) * p ≤ t → b w t = Bool.false) ∧
+                          ∀ (t : Nat), T + (w - k + 4) * p ≤ t → b (w + 2) t = Bool.true
+@Ruliology.CellularAutomata.Rule30BlackClockReach.black_run_of_prefix : ∀ {b : Nat → Nat → Bool},
+  Ruliology.CellularAutomata.Rule30AgedLeftDiagonals.Recurrence b →
+    b 0 0 = Bool.true →
+      ∀ {k T p a m L : Nat},
+        1 ≤ k →
+          0 < p →
+            Ruliology.CellularAutomata.Rule30BlackClockReach.Prefix b k T p →
+              5 * (T + 4 * p * p) + m ≤ 5 * a + k →
+                k + 4 * p ≤ m → (∀ (t : Nat), t < L → b (m + t) (a + t) = Bool.true) → 5 * L + 3 * k ≤ 3 * m + 16
+@Ruliology.CellularAutomata.Rule30BlackClockReach.black_run_of_return : ∀ {b : Nat → Nat → Bool},
+  Ruliology.CellularAutomata.Rule30AgedLeftDiagonals.Recurrence b →
+    b 0 0 = Bool.true →
+      ∀ {k T p a m L : Nat},
+        1 ≤ k →
+          0 < p →
+            (∀ (j : Nat), j ≤ k → b j (T + p) = b j T) →
+              5 * (T + 4 * p * p) + m ≤ 5 * a + k →
+                k + 4 * p ≤ m → (∀ (t : Nat), t < L → b (m + t) (a + t) = Bool.true) → 5 * L + 3 * k ≤ 3 * m + 16
+@Ruliology.CellularAutomata.Rule30BlackClockReach.black_forced_disagreement : ∀ {b : Nat → Nat → Bool},
+  Ruliology.CellularAutomata.Rule30AgedLeftDiagonals.Recurrence b →
+    b 0 0 = Bool.true →
+      ∀ {k T p a m L : Nat},
+        1 ≤ k →
+          0 < p →
+            5 * (T + 4 * p * p) + m ≤ 5 * a + k →
+              k + 4 * p ≤ m →
+                (∀ (t : Nat), t < L → b (m + t) (a + t) = Bool.true) →
+                  3 * m + 16 < 5 * L + 3 * k → ∃ j, j ≤ k ∧ b j (T + p) ≠ b j T
+@Ruliology.CellularAutomata.Rule30BlackClockReach.every_column_black : ∀ {x : Int → Bool} {lo i : Int},
+  (∀ (j : Int), j < lo → x j = Bool.false) →
+    x lo = Bool.true →
+      ∀ {a m L : Nat},
+        ↑m = ↑a + i - lo →
+          a ≤ 2 * m →
+            262144 ≤ a ∧ m ≤ a ∨ 300000 ≤ a ∧ m ≤ 2 * a →
+              (∀ (t : Nat), t < L → Ruliology.CellularAutomata.Rule30Realization.evol x (a + t) i = Bool.true) →
+                5 * L + 42 * a.log2 + 262916 ≤ 3 * m
+@Ruliology.CellularAutomata.Rule30BlackClockReach.seed_black_log : ∀ {a L : Nat},
+  262144 ≤ a →
+    (∀ (i : Nat), i < L → Ruliology.CellularAutomata.Rule30Prize.center (a + i) = Bool.true) →
+      5 * L + 42 * a.log2 + 262916 ≤ 3 * a
+@Ruliology.CellularAutomata.Rule30BlackClockReach.coupled_enters_0011_log : ∀ {c : Int → Bool} {W T N : Nat},
+  (∀ (p : Int), p < -↑W → c p = Bool.false) →
+    c (-↑W) = Bool.true →
+      262144 ≤ T →
+        N % 4 = 0 →
+          W + T ≤ N + 14 * T.log2 + 87662 →
+            (∀ (j : Nat),
+                j ≤ N → Ruliology.CellularAutomata.Rule30Realization.evol c (T + j) 0 = Decidable.decide (2 ≤ j % 4)) →
+              (Ruliology.CellularAutomata.Rule30Realization.evol c (T + N) 1 ||
+                  Ruliology.CellularAutomata.Rule30Realization.evol c (T + N) 2) =
+                Bool.true
+@Ruliology.CellularAutomata.Rule30BlackClockReach.centre_0011_coupled_log : ∀ {T N : Nat},
+  262144 ≤ T →
+    N % 4 = 0 →
+      T ≤ N + 14 * T.log2 + 87662 →
+        (∀ (j : Nat), j ≤ N → Ruliology.CellularAutomata.Rule30Jen.cell (T + j) 0 = Decidable.decide (2 ≤ j % 4)) →
+          (Ruliology.CellularAutomata.Rule30Jen.cell (T + N) 1 || Ruliology.CellularAutomata.Rule30Jen.cell (T + N) 2) =
+            Bool.true
+@Ruliology.CellularAutomata.Rule30BlackClockReach.skeleton_0011_coupled_log : ∀ {T : Nat},
+  262144 ≤ T →
+    (∀ (t : Nat),
+        T ≤ t →
+          Ruliology.CellularAutomata.Rule30Jen.cell t 0 =
+            Ruliology.CellularAutomata.Rule30PeriodFourSkeleton.K0011.wAt ((t - T) % 4)) →
+      ∀ (t : Nat),
+        2 * T ≤ t + 14 * T.log2 + 87659 →
+          ((t - T) % 4 = 1 → Ruliology.CellularAutomata.Rule30Jen.cell t 1 = Bool.true) ∧
+            ((t - T) % 4 = 2 → Ruliology.CellularAutomata.Rule30Jen.cell t 1 = Bool.true) ∧
+              ((t - T) % 4 = 3 → Ruliology.CellularAutomata.Rule30Jen.cell t 1 = Bool.false)
+@Ruliology.CellularAutomata.Rule30BlackClockReach.constant_gate_011_log : ∀ {c : Int → Bool} {W T r : Nat} {g : Bool},
+  (∀ (p : Int), p < -↑W → c p = Bool.false) →
+    c (-↑W) = Bool.true →
+      262144 ≤ T →
+        (∀ (j : Nat),
+            j ≤ 3 * r →
+              Ruliology.CellularAutomata.Rule30Realization.evol c (T + j) 0 =
+                Ruliology.CellularAutomata.Rule30EtherThree.wordAt3 Ruliology.CellularAutomata.Rule30EtherThree.w011
+                  j) →
+          (∀ (k : Nat), k < r → Ruliology.CellularAutomata.Rule30Realization.evol c (T + 3 * k) 1 = g) →
+            3 * r + 14 * T.log2 + 87667 ≤ W + T
+@Ruliology.CellularAutomata.Rule30BlackClockReach.outside_001_log : ∀ {c : Int → Bool} {W T N q : Nat} {g : Bool},
+  (∀ (p : Int), p < -↑W → c p = Bool.false) →
+    c (-↑W) = Bool.true →
+      262144 ≤ T →
+        N = 49 + 3 * q →
+          W + T ≤ N + 14 * T.log2 + 87606 →
+            (∀ (j : Nat),
+                j < N →
+                  Ruliology.CellularAutomata.Rule30Realization.evol c (T + j) 0 =
+                    Ruliology.CellularAutomata.Rule30EtherThree.wordAt3 Ruliology.CellularAutomata.Rule30EtherThree.w001
+                      j) →
+              ¬∀ (i : Nat),
+                  i ≤ q →
+                    ∀ (p : Nat),
+                      1 ≤ p →
+                        p ≤ 14 →
+                          Ruliology.CellularAutomata.Rule30Realization.evol c (T + 25 + 3 * i) ↑p =
+                            Ruliology.CellularAutomata.Rule30EtherThree.ether3 ((if g = Bool.true then 1 else 0) + p) 1
+@Ruliology.CellularAutomata.Rule30BlackClockReach.leftmost_masked_margin_log_fourteen : ∀
+  {h : Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet.History},
+  Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet.West h →
+    ∀ {d : Nat},
+      Ruliology.CellularAutomata.Rule30DrivenLogWindow.LeftmostAt h 0 (-↑d) →
+        ∀ {p a b : Nat},
+          0 < p →
+            2 ^ (2 * p + p.log2 + 18) ≤ a →
+              Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet.Window h 0 a b p →
+                (∀ (t : Nat), a ≤ t → t + p < b → (h (t + p) 0 || h (t + p) 1) = (h t 0 || h t 1)) →
+                  b + 14 * a.log2 + 87810 ≤ 2 * a + 14 * (2 * p + p.log2 + 18) + 2 * p * 4 ^ p + d
+@Ruliology.CellularAutomata.Rule30BlackClockReach.free_masked_margin_log_fourteen : ∀ {p a b : Nat},
+  0 < p →
+    2 ^ (2 * p + p.log2 + 18) ≤ a →
+      Ruliology.CellularAutomata.Rule30DrivenWindow.Carpet.Window Ruliology.CellularAutomata.Rule30Jen.cell 0 a b p →
+        (∀ (t : Nat),
+            a ≤ t →
+              t + p < b →
+                (Ruliology.CellularAutomata.Rule30Jen.cell (t + p) 0 ||
+                    Ruliology.CellularAutomata.Rule30Jen.cell (t + p) 1) =
+                  (Ruliology.CellularAutomata.Rule30Jen.cell t 0 || Ruliology.CellularAutomata.Rule30Jen.cell t 1)) →
+          b + 14 * a.log2 + 87810 ≤ 2 * a + 14 * (2 * p + p.log2 + 18) + 2 * p * 4 ^ p

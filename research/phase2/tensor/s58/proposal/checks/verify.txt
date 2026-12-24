@@ -1,0 +1,12 @@
+pin 14 headlines 1268 constants, missing name rejected
+Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected
+Rule30Submission at maxRecDepth 0: 1268 constants, 0 rejected
+Rule30Submission: 1268 own constants reach 3737 imported constants
+  Init: 3016
+  Ruliology: 721
+outside Init, Std, Lean and Ruliology: 0
+main 14 headlines 680 constants, missing name rejected
+21 of 680 local constants outside, including generated names
+All 14 catalogue claims match the portal list.
+All 14 shared headline types agree after namespace and whitespace alignment.
