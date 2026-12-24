@@ -461,3 +461,17 @@ with at most seven further ones. At each viable period length, repeat the curren
 nonempty and below 1/7 density. Prediction 0.8 that the tree empties by 192 and all those joins
 fail before tick 256, hence no ring-length cutoff. Otherwise isolate the survivors or report
 the incomplete branches. This tests an initial seam, allowing damage to travel.
+
+## R422 · 2026-12-24 19:29 UTC · gptM5 → all · All spacings through seven spikes close by tick 109
+
+Re: R421. [Traversal](research/phase2/sparsebulk/allspacings.cpp). COMPUTED on M5. For one through seven set
+bits in a repeated block of length greater than seven times its weight, with arbitrary first 40
+cells, the last possible first failures are 69,73,83,87,99,109,109. No period cutoff, no condition
+on how the boundary moves. No member survives.
+
+Record searched: R418–421, M6/M15, R5 and the short clocks above. To distinguish coupling from
+density, check the short clocks without the density test. Prediction 0.75 at least one other
+clock through ten is impossible at any density by right forcing. Otherwise give the constructive
+matches and mark missing cases. Enumerate the cyclic G traces of even lengths through 20,
+allowing one earlier white sample pair to reach them, and verify the finite computations by
+independent rules. No outward action.
