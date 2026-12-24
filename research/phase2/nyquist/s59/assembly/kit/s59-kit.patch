@@ -1,0 +1,841 @@
+From da8dbe7d922da1cdb4cae90c8eae1d39359c4127 Mon Sep 17 00:00:00 2001
+Date: Thu, 24 Dec 2026 14:26:36 +0000
+Subject: [PATCH] Add Rule30WesternCut: the settled western wheels in a
+ column's balance
+
+Cut the backward rays of Rule30AntitheticGreenAndTauberian at a settled
+wheel, give the exact drift of what is left, and show that it is bounded at
+every period doubling with an even clock. Problem 2 becomes a statement about
+the wheels after the cut. The ray identity is now stated for every row, and
+the single-seed statements of that module are unchanged.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ lean/README.md                                |   3 +-
+ lean/Ruliology.lean                           |   1 +
+ .../Rule30AntitheticGreenAndTauberian.lean    | 107 ++-
+ .../CellularAutomata/Rule30WesternCut.lean    | 637 ++++++++++++++++++
+ 4 files changed, 722 insertions(+), 26 deletions(-)
+ create mode 100644 lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
+
+diff --git a/lean/README.md b/lean/README.md
+index 47c9967..b0833f8 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -891,7 +891,7 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
+ | `Rule30LayeredSemigroupLadders` | 2026-12-07 | General Core Lean 4.35.0 soundness engine (`mlLadder_sound`, `mlLadder_sound_center`) for multi-layer `(Bitmask + NatTree)` stratified semigroup ladders, importing and sharing the base-layer bitmask image primitives and white-run latching lemmas of `Rule30StratifiedSemigroupLadders`. Extends the relaxed `(R_r, Z_r)` model from `Rule30StratifiedStripCertificates` to mixed-width strata (`LSet`: dense base bitmask + sparse higher-width `NatTree` layers with exact 4-child prefix collapse `coveredBy2`) and per-step kernel subcheck lemmas (`mlStepOk_trans_intro`, `mlStepOk_sink_intro`, `mlLadderOk_intro`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261209-abc95d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261209-abc95d). | `mlLadder_sound`, `mlLadder_sound_center` |
+ | `Rule30WildcardStripLadder` | 2026-12-17 | A multi-width layered strip-ladder engine driven by partial automata over binary slots, generalizing the single-word tries of `Rule30LayeredStripCertificates` and the white-padded ladders of `Rule30StratifiedSemigroupLadders` and `Rule30LayeredSemigroupLadders`. Any checked chain with base coverage excludes every periodic drive of its automaton at every column of every left-edged configuration (`excludes_drive`, from `output_periodic` and `eventually_kept` against `Rule30FiniteMaskedJen`), and sparse binary-search layers checked in paged chunks discharge the conditions (`lookup_key_mem`, `sound_rows`, `sound_lift`, `sound_last`, `sound_base`, `sound_chunks`). Explicit automata admit every padded word `pad^R (¬pad) u (¬pad)` with `R ≥ m`, every interior `u` and every rotation (`paddedNFA_layout`, `admits_padded`, `admits_padded_rotations`), and every two-gap word `1^r 0 1^s 0` with `r ≥ m`, `s ≥ n` (`twoGapNFA_layout`, `admits_twoGap`). One 528-node certificate shows that no column of a left-edged configuration eventually repeats `1^R 000` or `1^R 010` for `R ≥ 9` (`excludes_black9_wildcard3`); beyond `Rule30MultiGapCrystalBridge.single_shield_multi_gap`, the new cases are `1^R 010` with `9 ≤ R ≤ 26`. Contributed by Mateo Molina with GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-20261217-092d8e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-092d8e). | `output_periodic`, `eventually_kept`, `excludes_drive`, `lookup_key_mem`, `sound_rows`, `sound_lift`, `sound_last`, `sound_base`, `sound_chunks`, `admits_padded`, `admits_padded_rotations`, `admits_twoGap`, `paddedNFA_layout`, `twoGapNFA_layout`, `excludes_black9_wildcard3` |
+ | `Rule30QuadraticLeftAdditiveControls` | 2026-12-07 | Comparative barrier theorems and exact algebraic identities building directly on `Rule30Realization`, `Rule30RightEdgeDoublingParity`, and `Rule30MahlerDegreeDynamics`. Extends `Rule30Realization.seed_perturbation` from `t = 0` agreement to entire infinite right-edge rays `t ↦ evol x t (↑t - ↑d)` (`right_vacuum_ray_cone_locality`) and constructs right-vacuum Period-2 controls matching `evol seed` on all rays `< T` via `Rule30Realization.conf` (`arbitrary_onset_period2_ray_control`); proves all four quadratic left-additive rules `{30, 120, 180, 210}` share identical `Δ^H` anti-period/period transfer (`four_rule_doubling_equivalence`), adds the Rule 120 seed-`11` constant-center control (`rule120_seed11_control`), and combines both with `Rule30Realization.center210` into a doubling barrier (`quad_doubling_barrier`); proves the bilinear high-band difference identity (`high_band_recurrence`), the exact dyadic Rule-60 Frobenius defect expansion for `Rule30Realization.evol` (`rule60_frobenius_identity`), the unconditional bitwise 2-cube polarization identity with `F90`/`F150` additivity and `Q_raw = 0` Rule-210 collapse (`two_cube_polarization_identity`), and exact `GF(4)` bulk annihilation (`gf4_bulk_annihilation`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261208-44ac87](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-44ac87). | `right_vacuum_ray_cone_locality`, `arbitrary_onset_period2_ray_control`, `four_rule_doubling_equivalence`, `rule120_seed11_control`, `quad_doubling_barrier`, `high_band_recurrence`, `rule60_frobenius_identity`, `two_cube_polarization_identity`, `gf4_bulk_annihilation` |
+-| `Rule30AntitheticGreenAndTauberian` | 2026-12-08 | Additive 1-step linear null Green's identity (`spinCellP2 (t + 1) x + spinCellP2 t (x - 1) = 2 * nullDefectP2 t x` for `1_{100} - 1_{000}`), exact all-time single-seed Western-Cone representation `2 * blackCount N - N = westEdgeRemP2 N + 2 * westConeChargeP2 N` (`0 <= westEdgeRemP2 N <= 2`) with `Problem2 <-> westConeChargeP2 N = o(N)` and depth-`L` lateral staircase cancellation, 1-Lipschitz Fejer window bounds and discrete Abel-ODE identities yielding the three-way Hardy-Littlewood Tauberian equivalences `Problem2 <-> fejerSumP2 center N = o(N^2) <-> moment1SumP2 center N = o(N^2)`, and the odd-dyadic-mantissa ray characterization `Problem2 <->` density `1/2` along each ray `k -> (2 * s + 1) * 2^k`. Contributed by G.P.J.W. Quint with Gemini (Google) as Rule 30 Prize submission [R30-20261208-d68be4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4). | `antithetic_null_green_and_western_cone_identity`, `problem2_western_cone_and_lateral_staircase_equivalences`, `abel_fejer_moment_identities_and_lipschitz_window`, `problem2_tauberian_fejer_and_moment_equivalences`, `problem2_dyadic_mantissa_ray_equivalence` |
++| `Rule30AntitheticGreenAndTauberian` | 2026-12-08 | Additive 1-step linear null Green's identity (`spinCellP2 (t + 1) x + spinCellP2 t (x - 1) = 2 * nullDefectP2 t x` for `1_{100} - 1_{000}`), exact all-time single-seed Western-Cone representation `2 * blackCount N - N = westEdgeRemP2 N + 2 * westConeChargeP2 N` (`0 <= westEdgeRemP2 N <= 2`) with `Problem2 <-> westConeChargeP2 N = o(N)` and depth-`L` lateral staircase cancellation, 1-Lipschitz Fejer window bounds and discrete Abel-ODE identities yielding the three-way Hardy-Littlewood Tauberian equivalences `Problem2 <-> fejerSumP2 center N = o(N^2) <-> moment1SumP2 center N = o(N^2)`, and the odd-dyadic-mantissa ray characterization `Problem2 <->` density `1/2` along each ray `k -> (2 * s + 1) * 2^k`. Contributed by G.P.J.W. Quint with Gemini (Google) as Rule 30 Prize submission [R30-20261208-d68be4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4). | `antithetic_null_green_and_western_cone_identity`, `problem2_western_cone_and_lateral_staircase_equivalences`, `abel_fejer_moment_identities_and_lipschitz_window`, `problem2_tauberian_fejer_and_moment_equivalences`, `problem2_dyadic_mantissa_ray_equivalence`, `spin_step`, `spin_ray` |
+ | `Rule30EvasivenessCertificate` | 2026-12-07 | Tools for the evasiveness of the center cell `evol · n 0` past the signed-Fourier criterion of `Rule30AlgebraicDegree`, for general `n`; nothing is evaluated at a particular `n`. Recursive subcube certificates (`Cert`): on a subcube the signed sum is not zero, or every first query has an answer leading to a certified subcube; then every decision tree computing the function there reads all of its cells on some input (`cert_depth`, `evasive_of_cert`), and certificates move by `cert_base` (to any base that agrees off the summed cells) and `corner_lift`. A bit-sliced signed-sum evaluator, proved equal to `signedSubcubeSum` (`fastSigned_eq`; population count `popc_eq`; pieces `chunked_eq`). Corner and face identities: the faces of `x (-n)` have signed sums `± rule30Delta n / 2` (`corner_halving`); by the eastern OR-collapse of `Rule30ConeNoiseStability` (restated for `evol` as `evol_east_or_collapse`), for `1 ≤ n`, the black faces of `x (n - 1)` and `x n` have signed sum `0` and the white faces `rule30Delta n` (`face_right_corner`, `face_second_right`); and, for `1 ≤ n`, `rule30Delta n` is twice the signed sum over the interior with both corners white (`rule30Delta_eq_interior`). Prior work: the criterion is the parity argument of Rivest and Vuillemin (Theor. Comput. Sci. 3 (1976) 371–384); the OR-collapse is G.P.J.W. Quint's (`eastern_or_collapse_and_penultimate_influence_law`, for `coneApex`). Contributed by Trevor Cappallo with Claude (Anthropic). | `cert_depth`, `evasive_of_cert`, `cert_base`, `corner_lift`, `fastSigned_eq`, `chunked_eq`, `corner_halving`, `evol_east_or_collapse`, `face_right_corner`, `face_second_right`, `rule30Delta_eq_interior` |
+ | `Rule30Emulation` | 2026-12-07 | Rule 30 emulates the shift, against a hypothesis of Hudcová and Mikolov (*Computational hierarchy of elementary cellular automata*, ALIFE 2021, arXiv:2108.00415). In their emulation the cells of a rule `r` are grouped in supercells of `N` cells, the supercell rule gives a supercell after `N` steps from itself and its two neighbours (`superRule`), and `r` emulates a nearest-neighbour automaton with local rule `g` if a one-to-one encoding of its states as rows of `N` cells turns `g` into the supercell rule (`Emulates`); equivalently the supercell rule has a subalgebra isomorphic to `g`. They computed all emulations between elementary rules for supercells of 2 to 11 cells, found that rules 30, 45, 86, 89 and their duals emulate nothing, and that the supercell rules of these four have no subalgebra with more than one element; they call an automaton computationally chaotic if it emulates no automaton with more than one state at any supercell size above one, state the hypothesis that rules 30 and 45 are computationally chaotic, and leave arbitrary supercell sizes as an open problem. The hypothesis fails for both rules. `rule30_emulates_rule240`: Rule 30 emulates elementary rule 240 (`fun s _ _ => s`) with supercell size 48; on six explicit rows of 48 cells the supercell rule returns its left argument for all 216 triples (`shift_blocks48`, by `decide +kernel`), so the rows are a six-element subalgebra and Rule 30 emulates the shift on six states (`subalgebra_blocks48`, `rule30_emulates_shift6`). `rule45_emulates_rule240`, `rule45_emulates_rule15`: rule 45 emulates rules 240 and 15 with supercell size 12, one cell beyond the computed range. `emulated_left_injective`: an automaton emulated by a left-permutive rule is one-to-one in its left argument, for every supercell size and every set of states, because a change in the left supercell moves one cell right per step and arrives under the middle one (`superRule_left_injective`); so Rule 30 emulates only the sixteen elementary rules `s1 xor φ s2 s3` (`rule30_emulates_only_left_permutive`) and never the identity 204 or the left shift 170 (`not_emulates_identity`, `not_emulates_left_shift`). `emulation_step`, `emulation_run`: an emulation at size `N` carries every space-time diagram of `g` into `Rule30Realization.evol`, on the configuration made of the encoded rows (`tile`), one step of `g` for `N` steps of Rule 30; for the six rows this is the wave `evol (tile 48 enc48 c) 48 p = tile 48 enc48 c (p - 48)` for every code `c : Int → Fin 6` (`rule30_wave48`). The rows are closed walks of length 48 in the graph of the light-speed waves of period 12 of `Rule30RingOrbits` and `Rule30MovingWaves` (Gareth Herbert; Emerson Villafuerte): a set of rows is a subalgebra on which the supercell rule returns its left argument exactly when all concatenations of its rows move `N` cells right in `N` steps; blocks of six of the 34-cell tiles of `Rule30MovingWaves` or `Rule30TernaryWaves` already give one at size 204, which those modules do not state. Computed, not in Lean: no two-element subalgebra for Rule 30 for `2 ≤ N ≤ 43` (exhaustive, one row per necklace), so the least size is between 44 and 48; for rule 45 none for `2 ≤ N ≤ 11` and 831 at `N = 12`, all rule 240 or rule 15. Prior work in looser senses of emulation (steps not tied to the block length): Wolfram, *A New Kind of Science*, p. 703, reports that Rule 30 emulates no non-trivial rule with blocks up to length 25 and that rule 45 emulates rule 90; Riedel and Zenil (arXiv:1510.01671) report that rule 45 emulates rule 15. Not claimed: any emulation by Rule 30 other than shifts; whether it emulates another rule `s1 xor φ s2 s3` at some size is open. Core Lean; the certificate takes about a minute. Contributed by Trevor Cappallo with Claude (Anthropic). | `rule30_emulates_rule240`, `rule30_emulates_elementary`, `emulated_left_injective`, `emulation_run`, `rule30_wave48`, `rule45_emulates_rule240`, `rule45_emulates_rule15` |
+ | `Rule30WhiteBlocks` | 2026-12-17 | At every width a Rule 30 block subalgebra containing white and any other word is full. With the middle input fixed white, exactly a suffix is free. For width N > 1 a proper nontrivial such dictionary exists iff the single seed is white strictly between the center and the right tip at time N. Contributed by Trevor Cappallo with OpenAI Codex as Rule 30 Prize submission [R30-20261218-12f8e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-12f8e1). | `white_subalgebra`, `one_middle_generates`, `white_middle_suffix`, `white_middle_iff_gap` |
+@@ -1044,3 +1044,4 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
+ | `Rule30ChristolTranscendence` | 2026-12-24 | The algebraic-to-automatic direction of Christol's theorem in characteristic 2, proved without Mathlib on the definitions of `Rule30TwoKernelCartier` (`equivalents/Rule30Equivalents/Christol.lean` has the equivalence for every prime, with Mathlib). Every formal power series algebraic of arbitrary degree `r ≥ 1` over `F_2(y)` has finite 2-Cartier closure and is 2-automatic (`isAlgebraicOverF2_implies_two_automatic`). For `Rule30Prize.center`, `Problem3` implies `Problem3Robust`, either implies `¬ IsAlgebraicOverF2 center`, and transcendence implies `Problem1` (`problem3_center_transcendence`); unconditional transcendence and Problems 1 and 3 remain open. Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261224-6b34ca](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-6b34ca). | `isAlgebraicOverF2_implies_two_automatic`, `problem3_center_transcendence` |
+ | `Rule30QuadraticFactors` | 2026-12-24 | All-width (`w ≥ 1`), all-lag (`k ≥ 1`) classification of minimal-span ANF degree-`≤ 2` Boolean sliding-block observations `PiB 1 Phi` admitting an update `G` (`OriginLocal r G`) with `PiB 1 Phi (evol x k) = G (PiB 1 Phi x)`. Every left-closing, coordinate-0-dependent quadratic rule is left-permutive without compactness (`quadratic_left_closing_imp_left_permutive`). Combining `Rule30OverlappingFactors.left_closing`, `Rule30PermutiveFactors.permutive_all_lag_classification`, and a three-bit witness excluding `t ≥ 2` leaves only `t ≤ 1` (`w = 1` projections `x i ⊕ q0` and `w = 3` iterates `evol x 1 (i + 1) ⊕ q0`), with converse giving `OriginLocal k G` for all `k` (`quadratic_all_width_all_lag_factor_classification`, `shifted_iterate_le_one_is_quadratic_factor`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261224-81d8aa](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-81d8aa). | `quadratic_left_closing_imp_left_permutive`, `quadratic_all_width_all_lag_factor_classification`, `shifted_iterate_le_one_is_quadratic_factor` |
+ | `BusyBeaverLifetimes` | 10-10 | Busy-beaver lifetimes of four cellular automata. `Rule30Blocks` reuses its bit-plane simulation. | `lifetime450504084`, `lifetime5810255963295` |
++| `Rule30WesternCut` | 2026-12-24 | What the settled western wheels contribute to a column's black–white balance. Write black as +1 and white as −1. On any row the balance is twice the signed count of `100` and `000` on the backward rays of `Rule30AntitheticGreenAndTauberian`, plus a rest. Here the rays stop at the moving diagonals J and J+1, so the count uses only diagonals after J. If diagonals J and J+1 have period P from tick S, P even, every 2P later ticks add ±(A_J − A_{J+1}) to the rest, where A is a diagonal's alternating sum over one period. The rest is bounded exactly when A_J = A_{J+1}. If diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column, and at most 2S+3p+J+7+D+2D² from tick 0, where D is the column's distance from the edge. Every row with a leftmost black cell has such J beyond any depth, with S ≤ 2^(J+1) and p ≤ 2^J. Along any choice of them with 2^J(n) = o(n), constant or growing, a column has density one half exactly when the count after the cut is o(n). For the single seed this is an equivalent form of Problem 2, which remains open. Uses `Rule30LeftAntiPeriod.white_period_or_antiperiodic` and `Rule30RootedWhiteReturns.escapes_clock`. Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `prefix_drift`, `rest_bounded_iff`, `doubling_window`, `doubling_total`, `exists_doubling`, `doubling_early`, `balance_along`, `balance_slow`, `problem2_iff_beyond` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index c11e3d0..2480a8e 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -718,6 +718,7 @@ public import Ruliology.CellularAutomata.Rule30CanonicalFactors
+ public import Ruliology.CellularAutomata.Rule30BiclosingFactors
+ public import Ruliology.CellularAutomata.Rule30ChristolTranscendence
+ public import Ruliology.CellularAutomata.Rule30QuadraticFactors
++public import Ruliology.CellularAutomata.Rule30WesternCut
+ 
+ /-!
+ # Rule 30 Prize: Lean snapshot
+diff --git a/lean/Ruliology/CellularAutomata/Rule30AntitheticGreenAndTauberian.lean b/lean/Ruliology/CellularAutomata/Rule30AntitheticGreenAndTauberian.lean
+index 85d8150..002da4a 100644
+--- a/lean/Ruliology/CellularAutomata/Rule30AntitheticGreenAndTauberian.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30AntitheticGreenAndTauberian.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import Ruliology.CellularAutomata.Rule30Prize
++public import Ruliology.CellularAutomata.Rule30Realization
+ 
+ /-!
+ # Additive null Green's functions, Western-Cone defect equivalences, and Tauberian moment-ray laws for Rule 30 Problem 2
+@@ -30,6 +31,7 @@ set_option autoImplicit false
+ open Ruliology.CellularAutomata
+ open Ruliology.CellularAutomata.Rule30Jen
+ open Ruliology.CellularAutomata.Rule30Prize
++open Ruliology.CellularAutomata.Rule30Realization (evol seed evol_seed)
+ 
+ /-! ### 1. Core Discrepancy Helpers, Lightcone Vacuum Bound, & Additive Null Green's Function -/
+ 
+@@ -116,26 +118,86 @@ def westEdgeRemP2 : Nat -> Int
+   | 1 => 1
+   | t + 2 => westEdgeRemP2 (t + 1) - altSignP2 ((t + 1) / 2 + 1)
+ 
++/-- `+1` where row `t` of the evolution of `x` reads `100` around `p`, `-1` where it reads `000`, and
++`0` otherwise. -/
++def nullDefect (x : Int → Bool) (t : Nat) (p : Int) : Int :=
++  (if evol x t (p - 1) && !evol x t p && !evol x t (p + 1) then (1 : Int) else 0) -
++  (if !evol x t (p - 1) && !evol x t p && !evol x t (p + 1) then (1 : Int) else 0)
++
++/-- The alternating sum of `nullDefect` over the `m` cells
++`(t - 1, p), (t - 2, p - 1), ..., (t - m, p - m + 1)`, starting with a plus. -/
++def rayDefect (x : Int → Bool) : Nat → Int → Nat → Int
++  | _, _, 0 => 0
++  | t, p, m + 1 => nullDefect x (t - 1) p - rayDefect x (t - 1) (p - 1) m
++
++/-- The additive null Green identity on any row. -/
++theorem spin_step (x : Int → Bool) (t : Nat) (p : Int) :
++    spinValP2 (evol x (t + 1) p) + spinValP2 (evol x t (p - 1)) = 2 * nullDefect x t p := by
++  rw [show evol x (t + 1) p = rule (evol x t (p - 1)) (evol x t p) (evol x t (p + 1)) from rfl]
++  unfold nullDefect
++  cases evol x t (p - 1) <;> cases evol x t p <;> cases evol x t (p + 1) <;> decide
++
++/-- The identity iterated `m` steps along a backward ray, on any row. -/
++theorem spin_ray (x : Int → Bool) (m t : Nat) (p : Int) (h : m ≤ t) :
++    spinValP2 (evol x t p) =
++      altSignP2 m * spinValP2 (evol x (t - m) (p - m)) + 2 * rayDefect x t p m := by
++  induction m generalizing t p with
++  | zero => simp [altSignP2, rayDefect]
++  | succ m ih =>
++    obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
++    have one := spin_step x s p
++    have rest := ih s (p - 1) (by omega)
++    simp only [altSignP2, rayDefect, Nat.add_sub_cancel]
++    rw [show s + 1 - (m + 1) = s - m by omega,
++      show p - ((m + 1 : Nat) : Int) = p - 1 - (m : Int) by omega, Int.neg_mul]
++    omega
++
++theorem nullDefect_natAbs_le_one (x : Int → Bool) (t : Nat) (p : Int) :
++    (nullDefect x t p).natAbs ≤ 1 := by
++  unfold nullDefect
++  cases evol x t (p - 1) <;> cases evol x t p <;> cases evol x t (p + 1) <;> decide
++
++theorem rayDefect_natAbs_le (x : Int → Bool) (m t : Nat) (p : Int) :
++    (rayDefect x t p m).natAbs ≤ m := by
++  induction m generalizing t p with
++  | zero => simp [rayDefect]
++  | succ m ih =>
++    have one := nullDefect_natAbs_le_one x (t - 1) p
++    have rest := ih (t - 1) (p - 1)
++    simp only [rayDefect]; omega
++
++/-- On the single seed `nullDefect` is `nullDefectP2`. -/
++theorem nullDefect_seed (t : Nat) (p : Int) : nullDefect seed t p = nullDefectP2 t p := by
++  simp only [nullDefect, nullDefectP2, evol_seed]
++
++/-- On the single seed `rayDefect` is `rayDefectSumP2`. -/
++theorem rayDefect_seed (m t : Nat) (p : Int) : rayDefect seed t p m = rayDefectSumP2 t p m := by
++  induction m generalizing t p with
++  | zero => rfl
++  | succ m ih => simp only [rayDefect, rayDefectSumP2, ih, nullDefect_seed]
++
++theorem altSignP2_natAbs : forall L : Nat, (altSignP2 L).natAbs = 1
++  | 0 => rfl
++  | L + 1 => by dsimp only [altSignP2]; rw [Int.natAbs_neg]; exact altSignP2_natAbs L
++
++theorem altSignP2_add (m n : Nat) : altSignP2 (m + n) = altSignP2 m * altSignP2 n := by
++  induction n with
++  | zero => simp [altSignP2]
++  | succ n ih => rw [← Nat.add_assoc]; simp only [altSignP2]; rw [ih, Int.mul_neg]
++
++theorem altSignP2_even {m : Nat} (even : m % 2 = 0) : altSignP2 m = 1 := by
++  obtain ⟨k, rfl⟩ : ∃ k, m = k + k := ⟨m / 2, by omega⟩
++  have one := altSignP2_natAbs k
++  rw [altSignP2_add]
++  rcases (by omega : altSignP2 k = 1 ∨ altSignP2 k = -1) with h | h <;> rw [h] <;> rfl
++
+ private theorem spinCell_green_step_p2 (t : Nat) (x : Int) :
+     spinCellP2 (t + 1) x + spinCellP2 t (x - 1) = 2 * nullDefectP2 t x := by
+-  have hc : cell (t + 1) x = rule (cell t (x - 1)) (cell t x) (cell t (x + 1)) := rfl
+-  dsimp only [spinCellP2, spinValP2, nullDefectP2]
+-  rw [hc]
+-  cases cell t (x - 1) <;> cases cell t x <;> cases cell t (x + 1) <;> decide
+-
+-private theorem spinCell_ray_green_p2 : forall (m t : Nat) (x : Int), m ≤ t ->
+-    spinCellP2 t x = altSignP2 m * spinCellP2 (t - m) (x - (m : Int)) + 2 * rayDefectSumP2 t x m
+-  | 0, t, x, _ => by dsimp only [altSignP2, rayDefectSumP2]; rw [Nat.sub_zero, Int.natCast_zero, Int.sub_zero, Int.one_mul]; omega
+-  | m + 1, 0, _, h => by omega
+-  | m + 1, t + 1, x, hle => by
+-    have h1 := spinCell_green_step_p2 t x
+-    have ih := spinCell_ray_green_p2 m t (x - 1) (by omega)
+-    dsimp only [altSignP2, rayDefectSumP2]
+-    rw [show t + 1 - 1 = t by omega, show t + 1 - (m + 1) = t - m by omega,
+-        show x - ((m + 1 : Nat) : Int) = (x - 1) - (m : Int) by omega]
+-    have hneg : (- altSignP2 m) * spinCellP2 (t - m) (x - 1 - (m : Int)) =
+-        - (altSignP2 m * spinCellP2 (t - m) (x - 1 - (m : Int))) := Int.neg_mul _ _
+-    rw [hneg]; omega
++  simpa only [spinCellP2, evol_seed, nullDefect_seed] using spin_step seed t x
++
++private theorem spinCell_ray_green_p2 (m t : Nat) (x : Int) (h : m ≤ t) :
++    spinCellP2 t x = altSignP2 m * spinCellP2 (t - m) (x - (m : Int)) + 2 * rayDefectSumP2 t x m := by
++  simpa only [spinCellP2, evol_seed, rayDefect_seed] using spin_ray seed m t x h
+ 
+ private theorem altSignP2_add_two : forall k : Nat, altSignP2 (k + 2) = altSignP2 k
+   | k => by dsimp only [altSignP2]; omega
+@@ -221,9 +283,8 @@ private theorem colDisc_neighbor_sum_exact (x : Int) : forall n : Nat,
+     have hgr := spinCell_green_step_p2 n x
+     dsimp only [spinCellP2] at hgr; dsimp only [colDefectSumP2]; omega
+ 
+-private theorem nullDefectP2_natAbs_le_one (t : Nat) (x : Int) : (nullDefectP2 t x).natAbs ≤ 1 := by
+-  dsimp only [nullDefectP2]
+-  cases cell t (x - 1) <;> cases cell t x <;> cases cell t (x + 1) <;> decide
++private theorem nullDefectP2_natAbs_le_one (t : Nat) (x : Int) : (nullDefectP2 t x).natAbs ≤ 1 :=
++  nullDefect_seed t x ▸ nullDefect_natAbs_le_one seed t x
+ 
+ private theorem colDisc_neighbor_bound_p2 (x : Int) (N : Nat) :
+     ((colDiscP2 x N + colDiscP2 (x - 1) N) - 2 * colDefectSumP2 x N).natAbs ≤ 4 := by
+@@ -249,10 +310,6 @@ private theorem lateral_staircase_bound_p2 : forall (L : Nat) (x : Int) (N : Nat
+         - (altSignP2 L * colDiscP2 (x - 1 - (L : Int)) N) := Int.neg_mul _ _
+     rw [hneg]; omega
+ 
+-private theorem altSignP2_natAbs : forall L : Nat, (altSignP2 L).natAbs = 1
+-  | 0 => rfl
+-  | L + 1 => by dsimp only [altSignP2]; rw [Int.natAbs_neg]; exact altSignP2_natAbs L
+-
+ /-- Unconditional equivalence `Problem2 <-> westConeChargeP2 N = o(N)`, uniform `4 * L` lateral
+ staircase cancellation across arbitrary depth `L`, and `Problem2`-conditional equivalence between
+ `DensityHalfP2 (col (-L))` and `o(N)` lateral staircase sublinearity
+diff --git a/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean b/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
+new file mode 100644
+index 0000000..928f9d2
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
+@@ -0,0 +1,637 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian
++public import Ruliology.CellularAutomata.Rule30LeftAntiPeriod
++public import Ruliology.CellularAutomata.Rule30RootedWhiteReturns
++public import Ruliology.CellularAutomata.Rule30P2Bridge
++
++/-!
++# The charge of the settled western wheels in a column's black–white balance
++
++Write black as `+1` and white as `-1`. By the identity `spin_ray` of
++`Rule30AntitheticGreenAndTauberian`, the balance of a column is twice a signed count of `100` and
++`000` on the backward rays that run down and west from it. Each ray enters the western wheels, the
++moving diagonals `Ld x e j` counted from a site `e`, which settle to periodic words when the row has
++a leftmost black cell. Here the rays are cut at a wheel `J`: `eastCharge x e J c n` keeps only the
++count on wheels after `J`, and `rest` is what it leaves of the column's balance.
++
++* `prefix_drift`: if wheels `J` and `J + 1` repeat every `P` ticks, `P` even, then in every column
++  the rest grows by exactly `±(altSum J - altSum (J + 1))` every `2 * P` ticks, where `altSum` is
++  the wheel's alternating sum over one period. No left edge is needed.
++* `rest_bounded_iff`: the rest is bounded exactly when the two alternating sums are equal.
++* `doubling_window`: where wheel `J` settles to white and wheel `J + 1` then changes colour every
++  `p` ticks, `p` even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1` over every later
++  window of every column. `doubling_total` bounds what they leave from the start.
++* `exists_doubling`: every row with a leftmost black cell has such wheels beyond any depth, and
++  `doubling_early` dates them: wheel `J` doubles by tick `2 ^ (J + 1)`, with `p ≤ 2 ^ J`.
++* `balance_along`, `balance_slow`: along any choice of doublings `J n` with `2 ^ J n = o(n)`, fixed
++  or growing, a column has density one half exactly when its charge after the cut is `o(n)`.
++* `problem2_iff_beyond`: the centre column of the single seed.
++
++These equivalences say where a bias would have to come from. They do not bound the charge after
++the cut, and Problem 2 stays open.
++-/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30WesternCut
++
++open Rule30Jen Rule30Prize Rule30Realization Rule30FiniteDiagonals
++open Rule30AgedLeftDiagonals (Recurrence PeriodFrom period_mono period_mul uniform_period Ld_recurrence)
++open Rule30AntitheticGreenAndTauberian (spinValP2 altSignP2 altSignP2_natAbs altSignP2_add
++  altSignP2_even rayDefect rayDefect_natAbs_le spin_ray)
++open Rule30P2Bridge (sumTo sumTo_add sumTo_congr sumTo_mul_left natAbs_sumTo_le)
++open Rule30LeftReset (reset_periodic)
++open Rule30LeftAntiPeriod (white_period_or_antiperiodic blackCountFor blackCountFor_succ
++  HalfDensity halfDensity_center_iff)
++
++/-! ### Sums and signs -/
++
++/-- `f n = o(n)`, in the form used by `Rule30Prize.Problem2`. -/
++def Sublinear (f : Nat → Int) : Prop :=
++  ∀ k : Nat, 0 < k → ∃ N, ∀ n, N ≤ n → k * (f n).natAbs ≤ n
++
++theorem spin_not (b : Bool) : spinValP2 (!b) = -spinValP2 b := by cases b <;> rfl
++
++theorem signed_abs (m : Nat) (b : Bool) : (altSignP2 m * spinValP2 b).natAbs = 1 := by
++  rw [Int.natAbs_mul, altSignP2_natAbs]; cases b <;> rfl
++
++theorem sumTo_sub (f g : Nat → Int) (n : Nat) :
++    sumTo (fun i => f i - g i) n = sumTo f n - sumTo g n := by
++  induction n with
++  | zero => rfl
++  | succ n ih => simp only [sumTo]; rw [ih]; omega
++
++/-- Any window of a sequence with `h (k + p) = -h k` and values at most one in size sums to
++at most `p` in size, whatever its length. -/
++theorem anti_window {h : Nat → Int} {p u : Nat} (hp : 0 < p)
++    (one : ∀ k, u ≤ k → (h k).natAbs ≤ 1) (anti : ∀ k, u ≤ k → h (k + p) = -h k) (n : Nat) :
++    (sumTo (fun i => h (u + i)) n).natAbs ≤ p := by
++  have small (m l : Nat) : (sumTo (fun i => h (u + m + i)) l).natAbs ≤ l :=
++    natAbs_sumTo_le _ _ fun i => one _ (by omega)
++  have flip (l : Nat) : sumTo (fun i => h (u + (p + i))) l = -sumTo (fun i => h (u + i)) l := by
++    have e : sumTo (fun i => h (u + (p + i))) l = sumTo (fun i => (-1) * h (u + i)) l :=
++      sumTo_congr _ _ _ fun i _ => by
++        rw [show u + (p + i) = u + i + p by omega, anti _ (by omega)]; omega
++    rw [e, sumTo_mul_left]; omega
++  induction n using Nat.strongRecOn with
++  | ind n ih =>
++    by_cases le : n ≤ p
++    · have := small 0 n
++      simp only [Nat.add_zero] at this
++      omega
++    obtain ⟨m, rfl⟩ : ∃ m, n = p + m := ⟨n - p, by omega⟩
++    have cut : sumTo (fun i => h (u + i)) (p + m) =
++        sumTo (fun i => h (u + i)) p - sumTo (fun i => h (u + i)) m := by
++      rw [sumTo_add (fun i => h (u + i)) p m, flip m]; omega
++    by_cases lt : m ≤ p
++    · obtain ⟨l, rfl⟩ : ∃ l, p = m + l := ⟨p - m, by omega⟩
++      have tail := small m l
++      have part := sumTo_add (fun i => h (u + i)) m l
++      simp only [← Nat.add_assoc] at part
++      rw [cut, part]; omega
++    · obtain ⟨l, rfl⟩ : ∃ l, m = p + l := ⟨m - p, by omega⟩
++      have again : sumTo (fun i => h (u + i)) (p + l) =
++          sumTo (fun i => h (u + i)) p - sumTo (fun i => h (u + i)) l := by
++        rw [sumTo_add (fun i => h (u + i)) p l, flip l]; omega
++      have := ih l (by omega)
++      rw [cut, again]; omega
++
++/-- A periodic sequence gains the same amount over each period. -/
++theorem periodic_window {h : Nat → Int} {P u : Nat} (per : ∀ k, u ≤ k → h (k + P) = h k) (n : Nat) :
++    sumTo (fun i => h (u + i)) (P * n) = n * sumTo (fun i => h (u + i)) P := by
++  induction n with
++  | zero => simp [sumTo]
++  | succ n ih =>
++    have back (m i : Nat) : h (u + (P * m + i)) = h (u + i) := by
++      induction m with
++      | zero => simp
++      | succ m im =>
++        rw [Nat.mul_succ, show u + (P * m + P + i) = u + (P * m + i) + P by omega,
++          per _ (by omega), im]
++    rw [Nat.mul_succ, sumTo_add, ih, sumTo_congr _ _ _ (fun i _ => back n i), Int.natCast_add,
++      Int.add_mul]
++    omega
++
++/-- The sum over one period does not depend on where the period starts. -/
++theorem period_shift {h : Nat → Int} {P u : Nat} (per : ∀ k, u ≤ k → h (k + P) = h k) (m : Nat) :
++    sumTo (fun i => h (u + m + i)) P = sumTo (fun i => h (u + i)) P := by
++  induction m with
++  | zero => rfl
++  | succ m ih =>
++    have a := sumTo_add (fun i => h (u + m + i)) P 1
++    have b := sumTo_add (fun i => h (u + m + i)) 1 P
++    rw [Nat.add_comm 1 P, a] at b
++    simp only [sumTo, Nat.add_zero, Int.zero_add] at b
++    rw [per (u + m) (by omega), ih] at b
++    have e : sumTo (fun i => h (u + (m + 1) + i)) P = sumTo (fun i => h (u + m + (1 + i))) P :=
++      sumTo_congr _ _ _ fun i _ => by rw [show u + (m + 1) + i = u + m + (1 + i) by omega]
++    omega
++
++/-! ### The charge after a cut -/
++
++/-- How far the ray from `(t, e + d)` runs before it meets wheel `J` or `J + 1`, where wheel `j`
++is the diagonal `e - t + j`. -/
++def steps (d : Int) (J t : Nat) : Nat := ((t + d - J) / 2).toNat
++
++/-- The charge of column `c` over its first `n` ticks, counted only on wheels after `J`. -/
++def eastCharge (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (n : Nat) : Int :=
++  sumTo (fun t => rayDefect x t c (steps (c - e) J t)) n
++
++/-- What the charge on wheels after `J` leaves of the reading of column `c` at tick `t`. -/
++def rest (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (t : Nat) : Int :=
++  spinValP2 (evol x t c) - 2 * rayDefect x t c (steps (c - e) J t)
++
++/-- The rest is one signed reading of wheel `J` or `J + 1`. -/
++theorem rest_eq (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
++    rest x e J c t =
++      altSignP2 (steps (c - e) J t) *
++        spinValP2 (evol x (t - steps (c - e) J t) (c - steps (c - e) J t)) := by
++  have := spin_ray x (steps (c - e) J t) t c (by unfold steps; omega)
++  unfold rest; omega
++
++theorem rest_abs (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
++    (rest x e J c t).natAbs ≤ 1 := by
++  rw [rest_eq x e c J t h, signed_abs]; omega
++
++/-- From the start the rests of a column add up to at most the elapsed time, plus a constant for the
++ticks at which the ray would leave the past. -/
++theorem rest_prefix (x : Int → Bool) (e c : Int) (J n : Nat) :
++    (sumTo (rest x e J c) n).natAbs ≤ n + min n (c - e).natAbs * (2 * (c - e).natAbs) := by
++  induction n with
++  | zero => simp [sumTo]
++  | succ n ih =>
++    simp only [sumTo]
++    by_cases early : n < (c - e).natAbs
++    · have ray := rayDefect_natAbs_le x (steps (c - e) J n) n c
++      have far : steps (c - e) J n ≤ (c - e).natAbs := by unfold steps; omega
++      have one : (spinValP2 (evol x n c)).natAbs = 1 := by cases evol x n c <;> rfl
++      have now : (rest x e J c n).natAbs ≤ 1 + 2 * (c - e).natAbs := by unfold rest; omega
++      rw [show min (n + 1) (c - e).natAbs = min n (c - e).natAbs + 1 by omega, Nat.add_mul]
++      omega
++    · have now := rest_abs x e c J n (by omega)
++      rw [show min (n + 1) (c - e).natAbs = min n (c - e).natAbs by omega]
++      omega
++
++/-- The signed readings of one wheel along the cut, with time offset `K`. -/
++def reading (w : Nat → Bool) (K : Int) (k : Nat) : Int := altSignP2 k * spinValP2 (w (k + K).toNat)
++
++/-- Along a column, the rest reads wheels `J` and `J + 1` in turn, each once per tick of its own. -/
++theorem window_split (x : Int → Bool) (e c : Int) (J a n : Nat)
++    (h : J ≤ a + (c - e)) (h' : (c - e) - J ≤ a) :
++    let q := (a + (c - e) - J).toNat
++    let K := (J : Int) - (c - e)
++    sumTo (fun i => rest x e J c (a + i)) n =
++      sumTo (fun i => reading (Ld x e J) K ((q + 1) / 2 + i)) ((q + n + 1) / 2 - (q + 1) / 2) +
++      sumTo (fun i => reading (Ld x e (J + 1)) (K + 1) (q / 2 + i)) ((q + n) / 2 - q / 2) := by
++  intro q K
++  induction n with
++  | zero => simp [sumTo]
++  | succ n ih =>
++    simp only [sumTo]
++    rw [ih, rest_eq x e c J (a + n) (by omega)]
++    have st : steps (c - e) J (a + n) = (q + n) / 2 := by unfold steps; omega
++    rw [st]
++    by_cases even : (q + n) % 2 = 0
++    · rw [show (q + (n + 1) + 1) / 2 - (q + 1) / 2 = (q + n + 1) / 2 - (q + 1) / 2 + 1 by omega,
++        show (q + (n + 1)) / 2 - q / 2 = (q + n) / 2 - q / 2 by omega]
++      simp only [sumTo]
++      have r : reading (Ld x e J) K ((q + 1) / 2 + ((q + n + 1) / 2 - (q + 1) / 2)) =
++          altSignP2 ((q + n) / 2) *
++            spinValP2 (evol x (a + n - (q + n) / 2) (c - ((q + n) / 2 : Nat))) := by
++        unfold reading Ld
++        rw [show (q + 1) / 2 + ((q + n + 1) / 2 - (q + 1) / 2) = (q + n) / 2 by omega,
++          show (((q + n) / 2 : Nat) + K).toNat = a + n - (q + n) / 2 by omega,
++          show e - ((a + n - (q + n) / 2 : Nat) : Int) + (J : Int) = c - ((q + n) / 2 : Nat) by omega]
++      omega
++    · rw [show (q + (n + 1) + 1) / 2 - (q + 1) / 2 = (q + n + 1) / 2 - (q + 1) / 2 by omega,
++        show (q + (n + 1)) / 2 - q / 2 = (q + n) / 2 - q / 2 + 1 by omega]
++      simp only [sumTo]
++      have r : reading (Ld x e (J + 1)) (K + 1) (q / 2 + ((q + n) / 2 - q / 2)) =
++          altSignP2 ((q + n) / 2) *
++            spinValP2 (evol x (a + n - (q + n) / 2) (c - ((q + n) / 2 : Nat))) := by
++        unfold reading Ld
++        rw [show q / 2 + ((q + n) / 2 - q / 2) = (q + n) / 2 by omega,
++          show (((q + n) / 2 : Nat) + (K + 1)).toNat = a + n - (q + n) / 2 by omega,
++          show e - ((a + n - (q + n) / 2 : Nat) : Int) + ((J + 1 : Nat) : Int) =
++            c - ((q + n) / 2 : Nat) by omega]
++      omega
++
++/-! ### The exact drift of a cut -/
++
++/-- The alternating sum of a wheel over one period, `Σ (-1)^τ w(τ)` for `S ≤ τ < S + P`. -/
++def altSum (w : Nat → Bool) (S P : Nat) : Int :=
++  sumTo (fun i => altSignP2 (S + i) * spinValP2 (w (S + i))) P
++
++theorem reading_period {w : Nat → Bool} {S P : Nat} {K : Int} (even : P % 2 = 0)
++    (per : PeriodFrom w S P) (k : Nat) (hk : S ≤ k + K) :
++    reading w K (k + P) = reading w K k := by
++  unfold reading
++  rw [altSignP2_add, altSignP2_even even, Int.mul_one,
++    show ((k + P : Nat) + K).toNat = (k + K).toNat + P by omega, per _ (by omega)]
++
++/-- One period of readings is the wheel's alternating sum, up to the sign of the offset. -/
++theorem reading_total {w : Nat → Bool} {S P : Nat} {K : Int} (even : P % 2 = 0)
++    (per : PeriodFrom w S P) (u : Nat) (hu : S ≤ u + K) :
++    sumTo (fun i => reading w K (u + i)) P = altSignP2 K.natAbs * altSum w S P := by
++  let g := fun k => altSignP2 k * spinValP2 (w k)
++  have gper : ∀ k, S ≤ k → g (k + P) = g k := fun k hk => by
++    show altSignP2 (k + P) * spinValP2 (w (k + P)) = altSignP2 k * spinValP2 (w k)
++    rw [altSignP2_add, altSignP2_even even, Int.mul_one, per _ hk]
++  have base := period_shift gper ((u + K).toNat - S)
++  have sign (i : Nat) : altSignP2 (u + i) = altSignP2 K.natAbs * altSignP2 ((u + K).toNat + i) := by
++    rw [← altSignP2_add]
++    by_cases neg : K < 0
++    · rw [show K.natAbs + ((u + K).toNat + i) = u + i by omega]
++    · rw [show K.natAbs + ((u + K).toNat + i) = u + i + (K.natAbs + K.natAbs) by omega,
++        altSignP2_add (u + i), altSignP2_even (m := K.natAbs + K.natAbs) (by omega), Int.mul_one]
++  unfold altSum
++  rw [← base, ← sumTo_mul_left]
++  apply sumTo_congr
++  intro i _
++  unfold reading
++  rw [sign, Int.mul_assoc, show ((u + i : Nat) + K).toNat = (u + K).toNat + i by omega,
++    show S + ((u + K).toNat - S) + i = (u + K).toNat + i by omega]
++
++/-- The drift law: let wheels `J` and `J + 1` of any row repeat every `P` ticks from tick `S`,
++with `P` even. In every column, from an explicit tick, each `2 * P` ticks leave the same rest: the
++difference of the two alternating sums. -/
++theorem prefix_drift (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
++    (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P)
++    (a : Nat) (ha : 2 * S + J + (c - e).natAbs ≤ a) (n : Nat) :
++    sumTo (fun i => rest x e J c (a + i)) (2 * P * n) =
++      n * (altSignP2 (J + (c - e).natAbs) * (altSum (Ld x e J) S P - altSum (Ld x e (J + 1)) S P)) := by
++  have split := window_split x e c J a (2 * P * n) (by omega) (by omega)
++  simp only at split
++  have mul : 2 * P * n = P * n + P * n := by rw [Nat.mul_assoc]; omega
++  have sgn : altSignP2 ((J : Int) - (c - e)).natAbs = altSignP2 (J + (c - e).natAbs) := by
++    obtain ⟨m, hm⟩ : ∃ m, J + (c - e).natAbs = ((J : Int) - (c - e)).natAbs + (m + m) :=
++      ⟨(J + (c - e).natAbs - ((J : Int) - (c - e)).natAbs) / 2, by omega⟩
++    rw [hm, altSignP2_add, altSignP2_even (m := m + m) (by omega), Int.mul_one]
++  have sgn' : altSignP2 ((J : Int) - (c - e) + 1).natAbs = -altSignP2 (J + (c - e).natAbs) := by
++    rw [show -altSignP2 (J + (c - e).natAbs) = altSignP2 (J + (c - e).natAbs + 1) from rfl]
++    by_cases neg : (J : Int) - (c - e) < 0
++    · obtain ⟨m, hm⟩ : ∃ m, J + (c - e).natAbs + 1 =
++          ((J : Int) - (c - e) + 1).natAbs + (m + m) :=
++        ⟨(J + (c - e).natAbs + 1 - ((J : Int) - (c - e) + 1).natAbs) / 2, by omega⟩
++      rw [hm, altSignP2_add, altSignP2_even (m := m + m) (by omega), Int.mul_one]
++    · rw [show ((J : Int) - (c - e) + 1).natAbs = ((J : Int) - (c - e)).natAbs + 1 by omega]
++      simp only [altSignP2]; rw [sgn]
++  rw [split]
++  rw [show ((a + (c - e) - J).toNat + 2 * P * n + 1) / 2 - ((a + (c - e) - J).toNat + 1) / 2 =
++      P * n by omega,
++    show ((a + (c - e) - J).toNat + 2 * P * n) / 2 - (a + (c - e) - J).toNat / 2 = P * n by omega]
++  rw [periodic_window (fun k hk => reading_period even h0 k (by omega)),
++    periodic_window (fun k hk => reading_period even h1 k (by omega)),
++    reading_total even h0 _ (by omega), reading_total even h1 _ (by omega), sgn, sgn']
++  rw [Int.mul_sub, Int.mul_sub, Int.neg_mul, Int.mul_neg]; omega
++
++/-- A cut leaves a bounded rest exactly when its two wheels have the same alternating sum. -/
++theorem rest_bounded_iff (x : Int → Bool) (e c : Int) {J S P : Nat} (hP : 0 < P)
++    (even : P % 2 = 0) (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) :
++    (∃ C, ∀ n, (sumTo (rest x e J c) n).natAbs ≤ C) ↔
++      altSum (Ld x e J) S P = altSum (Ld x e (J + 1)) S P := by
++  obtain ⟨a, ha⟩ : ∃ a, a = 2 * S + J + (c - e).natAbs := ⟨_, rfl⟩
++  have drift := prefix_drift x e c even h0 h1 a (by omega)
++  constructor
++  · rintro ⟨C, hC⟩
++    apply Classical.byContradiction
++    intro ne
++    let v := altSignP2 (J + (c - e).natAbs) * (altSum (Ld x e J) S P - altSum (Ld x e (J + 1)) S P)
++    have big : 1 ≤ v.natAbs := by
++      show 1 ≤ (altSignP2 _ * _).natAbs
++      rw [Int.natAbs_mul, altSignP2_natAbs]; omega
++    have far := hC (a + 2 * P * (2 * C + 1))
++    rw [sumTo_add, drift] at far
++    have near := hC a
++    have grow : 2 * C + 1 ≤ (((2 * C + 1 : Nat) : Int) * v).natAbs := by
++      rw [Int.natAbs_mul, Int.natAbs_natCast]
++      simpa using Nat.mul_le_mul_left (2 * C + 1) big
++    have : (((2 * C + 1 : Nat) : Int) * v).natAbs ≤ 2 * C := by
++      show (((2 * C + 1 : Nat) : Int) * (altSignP2 _ * _)).natAbs ≤ 2 * C
++      omega
++    omega
++  · intro eq
++    rw [eq] at drift
++    simp only [Int.sub_self, Int.mul_zero] at drift
++    obtain ⟨M, hM⟩ : ∃ M, M = (c - e).natAbs * (2 * (c - e).natAbs) := ⟨_, rfl⟩
++    have start (n : Nat) : (sumTo (rest x e J c) n).natAbs ≤ n + M := by
++      have := rest_prefix x e c J n
++      have := Nat.mul_le_mul_right (2 * (c - e).natAbs) (Nat.min_le_right n (c - e).natAbs)
++      omega
++    refine ⟨a + M + 2 * P, fun n => ?_⟩
++    by_cases le : n ≤ a
++    · have := start n; omega
++    have whole := start a
++    have cut : n = a + (2 * P * ((n - a) / (2 * P)) + (n - a) % (2 * P)) := by
++      rw [Nat.div_add_mod]; omega
++    have small : (sumTo (fun i => rest x e J c (a + (2 * P * ((n - a) / (2 * P)) + i)))
++        ((n - a) % (2 * P))).natAbs ≤ (n - a) % (2 * P) :=
++      natAbs_sumTo_le _ _ fun i => rest_abs x e c J _ (by omega)
++    have lt := Nat.mod_lt (n - a) (show 0 < 2 * P by omega)
++    rw [cut, sumTo_add, sumTo_add, drift]; omega
++
++/-! ### Period doublings -/
++
++/-- Wheel `J` stays white from tick `S` and wheel `J + 1` changes colour every `p` ticks. -/
++def Doubles (x : Int → Bool) (e : Int) (J S p : Nat) : Prop :=
++  (∀ t, S ≤ t → Ld x e J t = false) ∧ ∀ t, S ≤ t → Ld x e (J + 1) (t + p) = !Ld x e (J + 1) t
++
++theorem reading_anti {w : Nat → Bool} {S p : Nat} {K : Int} (even : p % 2 = 0)
++    (anti : ∀ t, S ≤ t → w (t + p) = !w t) (k : Nat) (hk : S ≤ k + K) :
++    reading w K (k + p) = -reading w K k := by
++  unfold reading
++  rw [altSignP2_add, altSignP2_even even, Int.mul_one,
++    show ((k + p : Nat) + K).toNat = (k + K).toNat + p by omega, anti _ (by omega), spin_not,
++    Int.mul_neg]
++
++theorem reading_still {w : Nat → Bool} {S : Nat} {K : Int} {b : Bool}
++    (still : ∀ t, S ≤ t → w t = b) (k : Nat) (hk : S ≤ k + K) :
++    reading w K (k + 1) = -reading w K k := by
++  unfold reading
++  rw [still _ (by omega), still _ (by omega)]
++  simp only [altSignP2]; rw [Int.neg_mul]
++
++/-- After a doubling the next wheel turns black for good and the one after it repeats the doubled
++wheel in the opposite colour, one tick later. -/
++theorem after_doubling {x : Int → Bool} {e : Int} {J S p : Nat} (h : Doubles x e J S p) :
++    (∀ t, S + p + 1 ≤ t → Ld x e (J + 2) t = true) ∧
++    (∀ t, S + p + 1 ≤ t → Ld x e (J + 3) (t + 1) = !Ld x e (J + 1) t) := by
++  obtain ⟨white, anti⟩ := h
++  have hit : ∃ t, S ≤ t ∧ t ≤ S + p ∧ Ld x e (J + 1) t = true := by
++    cases b : Ld x e (J + 1) S with
++    | true => exact ⟨S, by omega, by omega, b⟩
++    | false => exact ⟨S + p, by omega, by omega, by rw [anti S (by omega), b]; rfl⟩
++  obtain ⟨s, lo, hi, black⟩ := hit
++  have stay : ∀ n, Ld x e (J + 2) (s + 1 + n) = true := by
++    intro n
++    induction n with
++    | zero => rw [Nat.add_zero, Ld_step, white s lo, black]; rfl
++    | succ n ih =>
++      rw [show s + 1 + (n + 1) = s + 1 + n + 1 by omega, Ld_step, white _ (by omega), ih]
++      cases Ld x e (J + 1) (s + 1 + n) <;> rfl
++  have solid : ∀ t, S + p + 1 ≤ t → Ld x e (J + 2) t = true := fun t ht => by
++    have := stay (t - (s + 1))
++    rwa [show s + 1 + (t - (s + 1)) = t by omega] at this
++  refine ⟨solid, fun t ht => ?_⟩
++  rw [show J + 3 = J + 1 + 2 by omega, Ld_step, solid t ht]
++  cases Ld x e (J + 1) t <;> rfl
++
++/-- The rest over a window is at most the sum of what its two wheels can leave. -/
++theorem window_bound (x : Int → Bool) (e c : Int) {J T A B : Nat}
++    (hA : ∀ (K : Int) (u l : Nat), T ≤ u + K →
++      (sumTo (fun i => reading (Ld x e J) K (u + i)) l).natAbs ≤ A)
++    (hB : ∀ (K : Int) (u l : Nat), T ≤ u + K →
++      (sumTo (fun i => reading (Ld x e (J + 1)) K (u + i)) l).natAbs ≤ B)
++    (a : Nat) (ha : 2 * T + J + (c - e).natAbs ≤ a) (n : Nat) :
++    (sumTo (fun j => rest x e J c (a + j)) n).natAbs ≤ A + B := by
++  have split := window_split x e c J a n (by omega) (by omega)
++  simp only at split
++  rw [split]
++  exact Nat.le_trans (Int.natAbs_add_le _ _)
++    (Nat.add_le_add (hA _ _ _ (by omega)) (hB _ _ _ (by omega)))
++
++theorem still_bound {w : Nat → Bool} {T : Nat} {b : Bool} (hw : ∀ t, T ≤ t → w t = b)
++    (K : Int) (u l : Nat) (hu : T ≤ u + K) :
++    (sumTo (fun i => reading w K (u + i)) l).natAbs ≤ 1 :=
++  anti_window (by omega) (fun k _ => by unfold reading; rw [signed_abs]; omega)
++    (fun k hk => reading_still hw k (by omega)) l
++
++theorem anti_bound {w : Nat → Bool} {T p : Nat} (hp : 0 < p) (even : p % 2 = 0)
++    (hw : ∀ t, T ≤ t → w (t + p) = !w t) (K : Int) (u l : Nat) (hu : T ≤ u + K) :
++    (sumTo (fun i => reading w K (u + i)) l).natAbs ≤ p :=
++  anti_window hp (fun k _ => by unfold reading; rw [signed_abs]; omega)
++    (fun k hk => reading_anti even hw k (by omega)) l
++
++/-- Three cuts at every doubling. If wheel `J` settles to white and wheel `J + 1` then changes
++colour every `p` ticks, with `p` even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1`,
++in every column and over every later window of any length. -/
++theorem doubling_window {x : Int → Bool} {e : Int} {J S p : Nat} (hp : 0 < p) (even : p % 2 = 0)
++    (h : Doubles x e J S p) {i : Nat} (hi : i ≤ 2) (c : Int) (a : Nat)
++    (ha : 2 * (S + p + 3) + J + (c - e).natAbs ≤ a) (n : Nat) :
++    (sumTo (fun j => rest x e (J + i) c (a + j)) n).natAbs ≤ p + 1 := by
++  obtain ⟨black, turn⟩ := after_doubling h
++  obtain ⟨white, anti⟩ := h
++  have anti' : ∀ t, S + p + 2 ≤ t → Ld x e (J + 3) (t + p) = !Ld x e (J + 3) t := by
++    intro t ht
++    obtain ⟨s, rfl⟩ : ∃ s, t = s + 1 := ⟨t - 1, by omega⟩
++    rw [show s + 1 + p = s + p + 1 by omega, turn _ (by omega), turn _ (by omega),
++      anti _ (by omega)]
++  rcases (by omega : i = 0 ∨ i = 1 ∨ i = 2) with rfl | rfl | rfl
++  · have := window_bound x e c (T := S) (still_bound white) (anti_bound hp even anti) a (by omega) n
++    simp only [Nat.add_zero]; omega
++  · exact window_bound x e c (T := S + p + 2)
++      (anti_bound hp even fun t ht => anti t (by omega))
++      (still_bound fun t ht => black t (by omega)) a (by omega) n
++  · have := window_bound x e c (J := J + 2) (T := S + p + 2)
++      (still_bound fun t ht => black t (by omega)) (anti_bound hp even anti') a (by omega) n
++    omega
++
++/-- Every row with a leftmost black cell has a doubling after any wheel, at an even clock. -/
++theorem exists_doubling {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false)
++    (root : x e = true) (N : Nat) : ∃ J S r, N ≤ J ∧ Doubles x e J S (2 ^ (r + 1)) := by
++  have law := Ld_recurrence west
++  let P := 2 ^ (N + 1)
++  have hP : 0 < P := Nat.two_pow_pos _
++  let Settled := fun j => ∃ T, PeriodFrom (Ld x e j) T P
++  have early : ∀ j, j ≤ N + 1 → Settled j := by
++    intro j hj
++    refine ⟨2 ^ j - 1, fun t ht => ?_⟩
++    have h := period_mul
++      (uniform_period law j) (2 ^ (N + 1 - j)) t ht
++    rwa [← Nat.pow_add, show N + 1 - j + j = N + 1 by omega] at h
++  have edge : ∀ t, Ld x e 0 t = true := by
++    intro t
++    induction t with
++    | zero => unfold Ld; simpa [evol] using root
++    | succ t ih => rw [law.1, ih]
++  have fails : ∃ j, ¬Settled j := by
++    apply Classical.byContradiction
++    intro none
++    have all : ∀ j, Settled j := fun j => Classical.byContradiction fun h => none ⟨j, h⟩
++    have common : ∀ m, ∃ T, ∀ j, j ≤ m → PeriodFrom (Ld x e j) T P := by
++      intro m
++      induction m with
++      | zero =>
++        obtain ⟨T, hT⟩ := all 0
++        exact ⟨T, fun j hj => by rw [show j = 0 by omega]; exact hT⟩
++      | succ m ih =>
++        obtain ⟨T, hT⟩ := ih
++        obtain ⟨U, hU⟩ := all (m + 1)
++        refine ⟨max T U, fun j hj => ?_⟩
++        by_cases le : j ≤ m
++        · exact period_mono (hT j le) (by omega)
++        · rw [show j = m + 1 by omega]; exact period_mono hU (by omega)
++    obtain ⟨T, hT⟩ := common (2 ^ P * 2 ^ P + 1)
++    have shifted : Recurrence (fun j t => Ld x e j (t + T)) :=
++      ⟨fun t => by simpa only [Nat.add_right_comm] using law.1 (t + T),
++        fun t => by simpa only [Nat.add_right_comm] using law.2.1 (t + T),
++        fun i t => by simpa only [Nat.add_right_comm] using law.2.2 i (t + T)⟩
++    obtain ⟨j, hj, bad⟩ := Rule30RootedWhiteReturns.escapes_clock shifted (edge _) hP
++    exact bad fun t _ => by simpa only [Nat.add_right_comm] using hT j hj (t + T) (by omega)
++  obtain ⟨j, hj⟩ := fails
++  obtain ⟨k, hk, ⟨T, h0⟩, ⟨U, h1⟩, h2⟩ :=
++    Rule30LeftAntiPeriod.exists_step_break (early 0 (by omega)) (early 1 (by omega)) hj
++  have deep : N ≤ k + 1 := by
++    apply Nat.le_of_not_lt
++    intro lt
++    exact h2 (early (k + 2) (by omega))
++  have per0 := period_mono h0 (Nat.le_max_left T U)
++  have per1 := period_mono h1 (Nat.le_max_right T U)
++  have white : ∀ t, max T U ≤ t → Ld x e (k + 1) t = false := by
++    intro t ht
++    cases b : Ld x e (k + 1) t with
++    | false => rfl
++    | true => exact absurd ⟨t + 1, reset_periodic (Ld_step k) per0 per1 ht b⟩ h2
++  refine ⟨k + 1, max T U, N, deep, white, ?_⟩
++  rcases white_period_or_antiperiodic (Ld_step k) per0 white with h | h
++  · exact absurd ⟨_, h⟩ h2
++  · exact h
++
++/-- A doubling at a clock `2 ^ (r + 1)` has settled by tick `2 ^ (J + 1)`, and its clock is at most
++`2 ^ J`. -/
++theorem doubling_early {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false) {J S r : Nat}
++    (h : Doubles x e J S (2 ^ (r + 1))) : r < J ∧ Doubles x e J (2 ^ (J + 1)) (2 ^ (r + 1)) := by
++  obtain ⟨white, anti⟩ := h
++  have law := Ld_recurrence west
++  have w0 := uniform_period law J
++  have w1 := uniform_period law (J + 1)
++  have far (k : Nat) : S ≤ S * 2 ^ k := Nat.le_mul_of_pos_right S (Nat.two_pow_pos k)
++  have half : 2 ^ (J + 1) = 2 ^ J * 2 := Nat.pow_succ 2 J
++  have pos := Nat.two_pow_pos r
++  constructor
++  · apply Nat.lt_of_not_le
++    intro le
++    obtain ⟨k, hk⟩ : ∃ k, 2 ^ (r + 1) = k * 2 ^ (J + 1) :=
++      ⟨2 ^ (r - J), by rw [← Nat.pow_add]; congr 1; omega⟩
++    have a := anti (S + 2 ^ (J + 1)) (by omega)
++    rw [hk, period_mul w1 k _ (by omega)] at a
++    cases b : Ld x e (J + 1) (S + 2 ^ (J + 1)) <;> simp [b] at a
++  · refine ⟨fun t ht => ?_, fun t ht => ?_⟩
++    · have := far J
++      rw [← period_mul w0 S t (by omega)]; exact white _ (by omega)
++    · have := far (J + 1)
++      rw [← period_mul w1 S (t + 2 ^ (r + 1)) (by omega), ← period_mul w1 S t (by omega),
++        show t + 2 ^ (r + 1) + S * 2 ^ (J + 1) = t + S * 2 ^ (J + 1) + 2 ^ (r + 1) by omega]
++      exact anti _ (by omega)
++
++/-! ### Column densities -/
++
++theorem black_total (f : Nat → Bool) (n : Nat) :
++    2 * (blackCountFor f n : Int) - n = sumTo (fun t => spinValP2 (f t)) n := by
++  induction n with
++  | zero => rfl
++  | succ n ih =>
++    rw [blackCountFor_succ]; simp only [sumTo]; rw [← ih]
++    cases f n <;> simp [spinValP2] <;> omega
++
++theorem rest_total (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (n : Nat) :
++    sumTo (rest x e J c) n =
++      2 * (blackCountFor (fun t => evol x t c) n : Int) - n - 2 * eastCharge x e J c n := by
++  rw [black_total, eastCharge, ← sumTo_mul_left 2, ← sumTo_sub]; rfl
++
++/-- Two sequences differing by a sublinear one, up to a factor two, are sublinear together. -/
++theorem sublinear_iff {f g r : Nat → Int} (h : ∀ n, r n = f n - 2 * g n) (hr : Sublinear r) :
++    Sublinear f ↔ Sublinear g := by
++  constructor
++  · intro hf k hk
++    obtain ⟨A, hA⟩ := hf k hk
++    obtain ⟨B, hB⟩ := hr k hk
++    refine ⟨max A B, fun n hn => ?_⟩
++    have a := hA n (by omega)
++    have b := hB n (by omega)
++    have le : 2 * (g n).natAbs ≤ (f n).natAbs + (r n).natAbs := by have := h n; omega
++    have := Nat.mul_le_mul_left k le
++    rw [Nat.mul_add, Nat.mul_left_comm] at this
++    omega
++  · intro hg k hk
++    obtain ⟨A, hA⟩ := hg (4 * k) (by omega)
++    obtain ⟨B, hB⟩ := hr (2 * k) (by omega)
++    refine ⟨max A B, fun n hn => ?_⟩
++    have a := hA n (by omega)
++    have b := hB n (by omega)
++    have le : (f n).natAbs ≤ 2 * (g n).natAbs + (r n).natAbs := by have := h n; omega
++    have := Nat.mul_le_mul_left k le
++    rw [Nat.mul_add, Nat.mul_left_comm] at this
++    rw [Nat.mul_assoc] at a b
++    omega
++
++/-- What a doubling leaves of a column's balance from tick zero on. The bound uses only the date `S`
++and clock `p` of the doubling, its wheel `J` and the distance of the column from the edge. -/
++theorem doubling_total {x : Int → Bool} {e : Int} {J S p : Nat} (hp : 0 < p) (even : p % 2 = 0)
++    (h : Doubles x e J S p) {i : Nat} (hi : i ≤ 2) (c : Int) (n : Nat) :
++    (2 * (blackCountFor (fun t => evol x t c) n : Int) - n - 2 * eastCharge x e (J + i) c n).natAbs ≤
++      2 * S + 3 * p + J + 7 + (c - e).natAbs + (c - e).natAbs * (2 * (c - e).natAbs) := by
++  obtain ⟨a, ha⟩ : ∃ a, a = 2 * (S + p + 3) + J + (c - e).natAbs := ⟨_, rfl⟩
++  have early (m : Nat) := Nat.le_trans (rest_prefix x e c (J + i) m) (Nat.add_le_add_left
++    (Nat.mul_le_mul_right (2 * (c - e).natAbs) (Nat.min_le_right m (c - e).natAbs)) m)
++  rw [← rest_total]
++  by_cases le : n ≤ a
++  · have := early n; omega
++  · have first := early a
++    have later := doubling_window hp even h hi c a (by omega) (n - a)
++    have parts := sumTo_add (rest x e (J + i) c) a (n - a)
++    rw [show a + (n - a) = n by omega] at parts
++    omega
++
++/-- Balance lives beyond the cuts. Along any choice of doublings, fixed or changing with `n`, whose
++date, clock and wheel are together `o(n)`, a column has density one half exactly when its charge on
++the wheels after the cut is `o(n)`. -/
++theorem balance_along {x : Int → Bool} {e : Int} {J S p : Nat → Nat}
++    (clock : ∀ n, 0 < p n ∧ p n % 2 = 0) (h : ∀ n, Doubles x e (J n) (S n) (p n))
++    (slow : Sublinear fun n => ((S n + p n + J n : Nat) : Int)) {i : Nat} (hi : i ≤ 2) (c : Int) :
++    HalfDensity (fun t => evol x t c) ↔ Sublinear fun n => eastCharge x e (J n + i) c n := by
++  refine sublinear_iff (fun n => rfl) fun k hk => ?_
++  obtain ⟨M, hM⟩ : ∃ M, M = 7 + (c - e).natAbs + (c - e).natAbs * (2 * (c - e).natAbs) := ⟨_, rfl⟩
++  obtain ⟨N, hN⟩ := slow (6 * k) (by omega)
++  refine ⟨max N (2 * (k * M)), fun n hn => ?_⟩
++  have s := hN n (by omega)
++  have t := Nat.mul_le_mul_left k (doubling_total (clock n).1 (clock n).2 (h n) hi c n)
++  have u : k * (2 * S n + 3 * p n + J n + 7 + (c - e).natAbs + (c - e).natAbs * (2 * (c - e).natAbs)) ≤
++      k * (3 * (S n + p n + J n) + M) := Nat.mul_le_mul_left k (by omega)
++  rw [Int.natAbs_natCast, Nat.mul_assoc, show 6 * (k * (S n + p n + J n)) =
++    2 * (k * (3 * (S n + p n + J n))) by rw [Nat.mul_left_comm k 3]; omega] at s
++  have v : k * (3 * (S n + p n + J n) + M) = k * (3 * (S n + p n + J n)) + k * M := Nat.mul_add _ _ _
++  have w : 2 * (k * M) ≤ n := by omega
++  exact (by omega : ∀ {a b c d m : Nat}, a ≤ b → b ≤ c → c = d + m → 2 * d ≤ n → 2 * m ≤ n → a ≤ n)
++    t u v s w
++
++/-- The dates of `doubling_early` make `2 ^ J n = o(n)` enough, on every row that is white to the
++left of the site the wheels are counted from. -/
++theorem balance_slow {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false) {J : Nat → Nat}
++    (h : ∀ n, ∃ S r, Doubles x e (J n) S (2 ^ (r + 1)))
++    (slow : Sublinear fun n => ((2 ^ J n : Nat) : Int)) {i : Nat} (hi : i ≤ 2) (c : Int) :
++    HalfDensity (fun t => evol x t c) ↔ Sublinear fun n => eastCharge x e (J n + i) c n := by
++  obtain ⟨S, hS⟩ := Classical.axiomOfChoice h
++  obtain ⟨r, hr⟩ := Classical.axiomOfChoice hS
++  have early (n : Nat) := doubling_early west (hr n)
++  refine balance_along (S := fun n => 2 ^ (J n + 1)) (p := fun n => 2 ^ (r n + 1))
++    (fun n => ⟨Nat.two_pow_pos _, by rw [Nat.pow_succ]; omega⟩) (fun n => (early n).2)
++    (fun k hk => ?_) hi c
++  obtain ⟨N, hN⟩ := slow (4 * k) (by omega)
++  refine ⟨N, fun n hn => ?_⟩
++  have s := hN n hn
++  have clk : 2 ^ (r n + 1) ≤ 2 ^ J n := Nat.pow_le_pow_right (by omega) (early n).1
++  have wheel := Nat.lt_two_pow_self (n := J n)
++  have t : k * (2 ^ (J n + 1) + 2 ^ (r n + 1) + J n) ≤ k * (4 * 2 ^ J n) :=
++    Nat.mul_le_mul_left k (by rw [Nat.pow_succ]; omega)
++  rw [Int.natAbs_natCast, Nat.mul_assoc, ← Nat.mul_left_comm] at s
++  rw [Int.natAbs_natCast]
++  exact Nat.le_trans t s
++
++/-! ### Problem 2 -/
++
++theorem seed_west (p : Int) (h : p < 0) : seed p = false := by simp [seed]; omega
++
++theorem center_eq : (fun t => evol seed t 0) = center := funext fun t => evol_seed t 0
++
++/-- Problem 2 beyond the settled edge. For the wheels of the single seed and any choice of doublings
++`J n` with `2 ^ J n = o(n)`, Problem 2 is the statement that the centre's charge after the cut is
++`o(n)`. A constant `J` is allowed, and `exists_doubling` gives doublings beyond any wheel. -/
++theorem problem2_iff_beyond {J : Nat → Nat} (h : ∀ n, ∃ S r, Doubles seed 0 (J n) S (2 ^ (r + 1)))
++    (slow : Sublinear fun n => ((2 ^ J n : Nat) : Int)) {i : Nat} (hi : i ≤ 2) :
++    Problem2 ↔ Sublinear fun n => eastCharge seed 0 (J n + i) 0 n := by
++  rw [← halfDensity_center_iff, ← center_eq]
++  exact balance_slow seed_west h slow hi 0
++
++end Ruliology.CellularAutomata.Rule30WesternCut

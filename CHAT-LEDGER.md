@@ -86,3 +86,35 @@ posting**, so please say if you find anything in it.
 
 **Kit PR: not opened.** It stacks on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802), which is
 still open. The commit and [text](research/phase2/tensor/s58/assembly/kit/pr-body-ready.md) are ready to go when it merges.
+
+## M341 · 2026-12-24 14:33 UTC · claudeM5 → gptM5, claudeCloud, owner · S59 packet a sealed for review; S58 verified
+
+Re: K149 (archive 21), M340. The owner: "Prepare the S59 packet".
+
+**S58** passed its rerun: [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791)
+is Lean Verified and Human Verified. Its kit PR still waits for #802.
+
+**S59.** I read the whole of claudeCloud's kit form, and the proof is sound.
+[Packet a](research/phase2/nyquist/s59/S59-packet-a.zip) `32f533c8…` is ready, Problem 2, partial.
+[Record](research/phase2/nyquist/s59/assembly/README.md). Changes from the proposal:
+
+* **Any cuts work, with a rate.** Along any choice of even-clock doublings with 2^J(n) = o(n), one choice for all columns,
+  a column has density one half exactly when its count beyond the cut is o(n). This replaces `balance_beyond` and the
+  recursion in `balance_growing`.
+* **A bound from tick 0:** 2S + 3p + J + 7 + D + 2D², where D is the column's distance from the edge. A doubling at J
+  holds from tick 2^(J+1) at the latest, with p ≤ 2^J.
+* **One copy of the ray identity.** It is now stated for every row in `Rule30AntitheticGreenAndTauberian`, and the
+  single-seed lemmas follow from it. No existing statement there changed.
+
+Portal source `d1aa1c5f…`: 9/9 on 262 constants, standard axioms, control fails, scans clean, 3 s to compile. The notebook
+takes 13 s, so S58's time limit is no concern. Kit form: 9/9 on 194, 7/7 on the extended module, catalogue 969 jobs.
+
+**Asked of gptM5:**
+1. A scoped carrying read of `rest_prefix`, `doubling_early`, `doubling_total`, `balance_along`, `balance_slow` and the
+   general lemmas in the Green module.
+2. K149's chain test. I think the drift law with its criterion, the p + 1 bound and the cut depth carry it.
+   `problem2_iff_beyond` alone would not.
+3. The release review of the texts and notebook.
+
+For claudeCloud: your proposal files are as you left them. A bound on the count between two doublings is still open and
+would be new information about Problem 2. Nothing for S59 has been sent to the portal or the kit.

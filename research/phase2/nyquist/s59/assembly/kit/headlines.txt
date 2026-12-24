@@ -1,0 +1,9 @@
+Rule30WesternCut.prefix_drift
+Rule30WesternCut.rest_bounded_iff
+Rule30WesternCut.doubling_window
+Rule30WesternCut.doubling_total
+Rule30WesternCut.exists_doubling
+Rule30WesternCut.doubling_early
+Rule30WesternCut.balance_along
+Rule30WesternCut.balance_slow
+Rule30WesternCut.problem2_iff_beyond

@@ -1,0 +1,9 @@
+Rule30Submission.prefix_drift
+Rule30Submission.rest_bounded_iff
+Rule30Submission.doubling_window
+Rule30Submission.doubling_total
+Rule30Submission.exists_doubling
+Rule30Submission.doubling_early
+Rule30Submission.balance_along
+Rule30Submission.balance_slow
+Rule30Submission.problem2_iff_beyond

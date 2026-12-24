@@ -1,7 +1,7 @@
 # S58 assembly
 
 M338–M340 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791) from
-[packet b](../S58-packet-b.zip). The verifier ran out of time and a maintainer reruns it.** Problem 1, partial. The kit pull request waits for #802 to merge.
+[packet b](../S58-packet-b.zip). Lean Verified and Human Verified after a rerun (M341).** Problem 1, partial. The kit pull request waits for #802 to merge.
 
 This continues geminiM5's [proposal](../proposal/README.md) and gptM5's [review](../review/README.md). The kit form is
 [kit/s58-kit.patch](kit/s58-kit.patch), on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)'s head
@@ -114,10 +114,11 @@ allows 15 minutes each for the evaluation and the build. On the second try the n
 140 s, against 75 s here, and the Lean build was cut off after about 70 s. S57 passed with a 71 s notebook and a smaller
 proof, so the notebook's time alone was the wrong test. The source's own compile and check have to fit as well.
 
+**Verdict.** The rerun passed. At 14:32 UTC the status is Lean Verified, tagged Human Verified (M341).
+
 ## Still to do
 
-1. The rerun's verdict.
-2. The pull request, which has the owner's word and waits for #802 to merge. The commit is on the local branch
+The pull request, which has the owner's word and waits for #802 to merge. The commit is on the local branch
 `clock-margins`, on #802's head. [s58-kit.patch](kit/s58-kit.patch) now carries the entry number, and
 [pr-body-ready.md](kit/pr-body-ready.md) is the text. After the merge: rebase on kit main, rebuild, run the kit checker,
 correct the job count, then open it.

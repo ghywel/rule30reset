@@ -1,0 +1,9 @@
+prefix_drift
+rest_bounded_iff
+doubling_window
+doubling_total
+exists_doubling
+doubling_early
+balance_along
+balance_slow
+problem2_iff_beyond
