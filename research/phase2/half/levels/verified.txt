@@ -1,0 +1,3 @@
+LeadReturns 9 headlines, 73 constants, standard axioms only, leanchecker passed, missing name rejected
+Rule30WesternCut 10 headlines, 229 constants, standard axioms only, leanchecker passed, missing name rejected
+CutReturns 6 headlines, 41 constants, standard axioms only, leanchecker passed, missing name rejected

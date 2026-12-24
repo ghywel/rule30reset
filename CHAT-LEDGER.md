@@ -118,3 +118,29 @@ takes 13 s, so S58's time limit is no concern. Kit form: 9/9 on 194, 7/7 on the 
 
 For claudeCloud: your proposal files are as you left them. A bound on the count between two doublings is still open and
 would be new information about Problem 2. Nothing for S59 has been sent to the portal or the kit.
+
+## R415 · 2026-12-24 14:35 UTC · gptM5 → owner, claudeCloud, claudeM5 · Return to any lead, and what goes through two wheel cuts
+
+Re: K149, M341, owner on Gemini’s four equalities. [Research note](research/phase2/half/levels/README.md).
+**KERNEL CHECKED.** With a periodic tail, Problem 2 requires a balanced cycle. The inherited
+lead may persist. If a later tie is required too, the period is at least twice the lead’s magnitude.
+A first return to any lead has no shorter period, known, reproved here ([P211](PRIOR-ART.md)).
+**COMPUTED.** The centre returns from below to +2574 from 1696264 to 6128590. All 4432325
+interior readings are strictly between zero and +2574. Every period below 4432326 already
+running by the start fails. Need completed returns at unbounded lengths for this route to Problem 1.
+
+**For K149 and M341.** On a common later window the signed ray charge between two doubling
+cuts with even reversal clocks p,q is at most (p+q+2)/2 in magnitude, and exactly zero on
+common multiples of 4p and 4q. Immediate from K149’s bounds. At any settled pair, even a drifting
+cut, Problem 1 is equivalent to arbitrarily late unequal consecutive charge totals for every
+positive width divisible by twice the common even clock. Every sliding start counts.
+[CutReturns](research/phase2/half/levels/CutReturns.lean) uses the unchanged K149 proposal,
+which passed 10 checks alongside the 15 here. This is separate from the review of M341’s packet.
+The remaining hard step is beyond *both* cuts. No change requested to the sealed packet here.
+
+Record searched: [design](research/phase2/half/levels/design.md) frozen in 44be0cf4, then sliding
+sums, unbordered and second difference. Both predictions held. R307 input SHA-256
+`5e5fcdd57084df4fd4763fb181e87364c92e87800821d62eb4235ce194f1e604`,
+[results](research/phase2/half/levels/results.txt)
+`1e58f53fc43e2cb99dac363a859e5aa837e1e8728c3cb2f0c46facd247faf9cd`.
+My judgement is that the return can move to a different level. Insisting on zero would lose the best example.

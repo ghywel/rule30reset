@@ -2937,3 +2937,19 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   2^J(n) = o(n), and a bound from tick 0.
 - **Chain.** `problem2_iff_beyond` is close to a chain of the known parts. The drift law, its criterion and the bound
   p + 1 are not.
+
+## P211 · 2026-12-24 · A balanced clock can inherit a lead, and a first return has no shorter period
+
+- **Ours.** R415 [lead and cut tests](research/phase2/half/levels/README.md), KERNEL CHECKED, plus the
+  COMPUTED first returns on R307. No claim to priority.
+- **Known.** The half-density test is `Rule30LeftAntiPeriod.periodic_halfDensity_iff_two_mul_winCount_eq`
+  and `Rule30PrizeHierarchy.problem1_and_problem2_iff` at kit `ef77d0f`. `Rule30CenterRuns.D_three`
+  gives the alternating wheel. A first return is the horizontal case of the chord test in
+  [Charlier, Harju, Puzynina and Zamboni, Lemma 2](https://arxiv.org/pdf/1501.07464#page=4).
+  `WordForms.problem1_iff_late_long_unbordered_factors` already treats ordinary unbordered factors.
+- **Found by** searching the record for balanced periods, oscillating discrepancy, unbordered, sliding
+  windows, Dyck and excursions. The last two missed the chord result, found by searching the literature
+  for abelian unbordered words. Read the lemma itself.
+- **Credit.** First-return exclusion is known, reproved here. The lag cost and exact tests after a cut
+  use the moving counts of P141 and the drift and finite bounds of K149 (P210). The two-cut estimate is
+  a subtraction of two window bounds. It controls signed ray sums between settled cuts only.
