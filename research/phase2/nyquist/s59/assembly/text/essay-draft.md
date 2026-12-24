@@ -170,21 +170,26 @@ a settled strip can be run backwards from two neighbouring wheels, so only
 finitely many wheels can share one period. The first wheel to break a period
 comes straight after a white one.
 
-The kit also dates every wheel: wheel $j$ has period $2^j$ from tick
-$2^j - 1$. So a doubling at $J$ holds from tick $2^{J+1}$ at the latest,
-with $p \le 2^J$ (`doubling_early`). For the centre of the single seed
-$D = 0$, and the bound is at most $7\cdot 2^J + J + 7$.
+A doubling also dates itself. Suppose that from some tick on wheel $J$ is
+white and wheel $J+1$ is complemented every $p$ ticks. Run backwards, the rule
+gives every wheel up to $J$ the period $p$. Run forwards, each of these wheels
+takes up that period within $p$ ticks of the one before. So the doubling holds
+from tick $J\cdot p$ at the latest (`doubling_early`), on every row that is white to
+the left of the reference edge. A reviewer of the first version of this entry
+suggested the argument. For the centre of the single seed $D = 0$, and the
+bound is at most $2Jp + 3p + J + 7$.
 
-The cut may therefore move as $n$ grows. Choose doublings $J(n)$ in any way
-with $2^{J(n)} = o(n)$. A column has density one half exactly when its
-count beyond the cut is $o(n)$ (`balance_slow`). A fixed $J$ is allowed. So
-is the deepest doubling with $4^J \le n$, or $J = 7$ while $n$ is too small for
-one, and this choice grows without limit. For the
+The cut may therefore move as $n$ grows. Choose doublings $J(n)$ with even
+clocks $p(n)$ in any way with $J(n)\,p(n) = o(n)$. A column has density one half
+exactly when its count beyond the cut is $o(n)$ (`balance_slow`). A fixed $J$
+is allowed. So is the deepest doubling with $(Jp)^2 \le n$, or $J = 7$ while $n$
+is too small for one, and this choice grows without limit. For the
 centre column of the single seed the left side of this equivalence is
 Problem 2 (`problem2_iff_beyond`). `balance_along` is the same statement with
 the dates and clocks left free, so an earlier date for a doubling lets the cut go deeper.
 
-The two doublings at wheels 7 and 28 hold from ticks 2 and 31. The list gives the largest
+The two doublings at wheels 7 and 28 hold from ticks 2 and 31, within the
+dates 14 and 112 that $J\cdot p$ gives. The list gives the largest
 value of the left side for $n \le 400$ at each cut, and the bound at $J$.
 
 ```wl
@@ -255,11 +260,15 @@ simply be dropped. At 306 of the first 401 cuts the drift is not zero.
 ## Checked statements
 
 The Lean source below is the submission. It compiles against the verifier's
-kit, and the kernel accepts it with the standard axioms only. Three pieces are
+kit, and the kernel accepts it with the standard axioms only. Four pieces are
 newer than that kit, so the source carries them: the ray identity of
-`Rule30AntitheticGreenAndTauberian`, stated here for every row, the law after a
-white diagonal of `Rule30LeftAntiPeriod`, stated here for any recurrence, and
-the counting lemma of `Rule30RootedWhiteReturns`.
+`Rule30AntitheticGreenAndTauberian`, stated here for every row, the descent of
+periods and the law after a white diagonal of `Rule30LeftAntiPeriod`, stated
+here for any recurrence, the counting lemma of `Rule30RootedWhiteReturns`, and
+the step by which a clock crosses one wheel in `Rule30ClockReach`.
+
+This version replaces R30-20261224-d3b325, which dated a doubling by
+$2^{J+1}$ and asked for $2^{J(n)} = o(n)$.
 
 ```wl
 Needs["Wolfram`LeanLink`"];
@@ -285,7 +294,8 @@ rule30Submission[First[heads]]["KernelCheck"]
 ## References
 
 * G. P. J. W. Quint and Gemini, [Additive Null Green's Functions, Western-Cone Defect Equivalences, and Tauberian Moment-Ray Laws for Rule 30 Problem 2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4), for the signed identity, its iteration along a ray and the uncut equivalence.
-* G. P. J. W. Quint and Gemini, [Left-Diagonal Anti-Periodicity and Unbounded Asymptotic Density-1/2 Diagonals](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261101-5da074) (kit module `Rule30LeftAntiPeriod`), for the period or colour-reversal alternative and the single-seed black and shifted-complement law (here extended to a timed bound on arbitrary rows).
+* G. P. J. W. Quint and Gemini, [Left-Diagonal Anti-Periodicity and Unbounded Asymptotic Density-1/2 Diagonals](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261101-5da074) (kit module `Rule30LeftAntiPeriod`), for the period or colour-reversal alternative, the descent of a period to earlier diagonals and the single-seed black and shifted-complement law (the last two extended here to arbitrary rows).
 * Gareth Herbert, Claude and GPT, [Rule30RootedWhiteReturns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ef77d0f/lean/Ruliology/CellularAutomata/Rule30RootedWhiteReturns.lean), for the escape from any fixed clock and the black diagonal two after a white one.
+* Gareth Herbert, Claude and GPT, [Rule30ClockReach](https://github.com/WolframInstitute/Rule30PrizeKit/blob/daab813/lean/Ruliology/CellularAutomata/Rule30ClockReach.lean), for how a settled clock crosses one more diagonal.
 * Troy Lowry, [Rule30AgedLeftDiagonals](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ef77d0f/lean/Ruliology/CellularAutomata/Rule30AgedLeftDiagonals.lean), for the recurrence and its clocks on every row.
 * Eric S. Rowland, [Local Nested Structure in Rule 30](https://www.complex-systems.com/abstracts/v16_i03_a04/), Complex Systems 16 (2006), for the doubling of the left diagonals' periods.

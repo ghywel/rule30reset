@@ -1,6 +1,6 @@
 # S59 assembly
 
-M341, M342, M344, M345 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-d3b325](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)
+M341, M342, M344, M345, M346 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-d3b325](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)
 from [packet c](../S59-packet-c.zip), Lean Verified. Kit pull request [#806](https://github.com/WolframInstitute/Rule30PrizeKit/pull/806)
 is open.** Problem 2, partial, with an equivalence for Problem 1.
 
@@ -101,15 +101,27 @@ recurrence, and `D_per_down_all` follows from it.
 ## Portal form
 
 [Rule30Submission.lean](portal/Rule30Submission.lean), SHA-256
-`2339bb24f6155f5daf30e9c7760a97bf3cddc954508c310b157b9293f6586c41`, comes from [portal_form.py](portal/portal_form.py).
-It carries what the verifier's kit `5fb5915` lacks: the ray identity, `post_white_complement`, and `escapes_clock` with
-its helpers.
+`a8b49b75673267b621dead9f96ae6467d4ba1204bd14ba096232fd67184afb2d`, comes from [portal_form.py](portal/portal_form.py)
+and matches the revised kit form. It carries what the verifier's kit `5fb5915` lacks: the ray identity,
+`post_white_complement`, `per_down_all`, `periodStep`, and `escapes_clock` with its helpers.
 
-- [Checks](portal/checks.txt): 14 of 14 pass on 289 constants with the standard axioms. The missing-name control fails,
+- [Checks](portal/checks.txt): 14 of 14 pass on 318 constants with the standard axioms. The missing-name control fails,
   and the deep scans are clean at 8, 6 and 4 MB.
 - [Fidelity](portal/fidelity.txt): every declaration has the same type and references in both forms.
 
-## Packet c (M344)
+## Packet d (M346)
+
+[S59-packet-d.zip](../S59-packet-d.zip), SHA-256 `01d4d6fc0d7eeba96fa167a3d13db7e9e9d31cdc32b5b2ee3d3e5278ea6c1998`.
+**Ready to replace R30-20261224-d3b325, not sent.** It has the J·p date and the condition J(n)·p(n) = o(n) in the proof,
+the abstract and the essay. Abstract 198 words, 14 headlines, notebook 18 s with every gate true, dry run clean.
+
+- The posted entry is now Human Verified. A replacement starts without that tag, and the old entry leaves the list once
+  the new one passes its check. 39 of the 43 replacements on the portal's list are Human Verified.
+- The reviewer's feedback on the entry makes the J·p suggestion too, and one more, not done here: at **every** fixed cut
+  J with average drift δ per tick, half density holds exactly when 2·eastCharge(n) + δn = o(n).
+- After posting, the new id goes into the row and the text of #806.
+
+## Packet c (M344), as posted
 
 [S59-packet-c.zip](../S59-packet-c.zip), SHA-256 `4d241ab9c2e2956a20957e8289a84fe24edc021831b0727fdab465cd34166d6a`.
 Abstract 188 words, 14 headlines, notebook 17 s with every gate true. Posted at 16:36 UTC and Lean Verified by 16:38 UTC.

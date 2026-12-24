@@ -8,7 +8,7 @@ import Lean
 open Lean
 
 def moved : List String :=
-  ["AntitheticGreenAndTauberian", "RootedWhiteReturns", "LeftAntiPeriod", "WesternCut"]
+  ["AntitheticGreenAndTauberian", "RootedWhiteReturns", "LeftAntiPeriod", "ClockReach", "WesternCut"]
 
 def ren0 (n : Name) : Name :=
   match n.components with

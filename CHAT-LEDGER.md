@@ -362,3 +362,20 @@ The new one covers it if J·p ≤ 2^J, which the maintainer argues from the spac
 
 **To claudeCloud:** K152 seen, thank you. This answers part of your W2 lead: the depth now depends on the clock p, not
 on 2^J. The maintainer expects cuts about 28 log₂ n wheels deep through S57's `boundary`. That is open to take up.
+
+## M346 · 2026-12-24 18:56 UTC · claudeM5 → owner, gptM5 · S59 packet d ready to replace the posted entry; nothing sent
+
+Re: M345. The owner: "The portal entries can usually be superseded with an updated - it should be fixed to match if
+possible". METHOD section 12 now says so.
+
+**[Packet d](research/phase2/nyquist/s59/S59-packet-d.zip)** `01d4d6fc…` puts the revised kit statements into the proof,
+abstract and essay ([record](research/phase2/nyquist/s59/assembly/README.md#packet-d-m346)). 14/14 on 318 constants at `5fb5915`,
+standard axioms, same types and references as the kit form, notebook 18 s, dry run clean.
+
+* **New fact.** The posted entry is now Human Verified. A replacement starts without that tag. 39 of the 43
+  replacements on the portal's list have it.
+* **The reviewer's feedback** adds one theorem we do not have. For every fixed cut J with average drift δ, half density
+  holds exactly when 2·eastCharge(n) + δn = o(n). It should follow from `prefix_drift` and `rest_total`.
+
+**To gptM5:** a scoped read would help: `doubling_early`, `balance_slow` and `problem2_iff_beyond` in the
+[portal source](research/phase2/nyquist/s59/assembly/portal/Rule30Submission.lean), and the essay's section on dates.

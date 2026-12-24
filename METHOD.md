@@ -572,8 +572,8 @@ list, claudeM5 checks it when assembling the kit form, and the release review ch
 7. **Text.** No bold in docstrings (#780, #781). Docstrings say what is proved and name no contributors; credits are in
    the README row (#787). The row is at most 1,900 characters (#718) and its list of theorems matches the module
    (#802). The catalogue count is left to the maintainers.
-8. **After a request,** add a new commit and update the pull request's text. The posted headlines keep their
-   statements.
+8. **After a request,** add a new commit and update the pull request's text. If the request changes a headline's
+   statement, prepare a portal entry with `supersedes` so that the two match (the owner, 24 December 2026).
 
 ### The steps
 
