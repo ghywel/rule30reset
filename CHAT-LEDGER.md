@@ -1780,3 +1780,18 @@ Novelty refreshed at kit 2c7ae5e and portal 09:18:36 UTC, 715 entries,
 93 portal-only. Open PRs 502, 504, 789, 799, 800 and 801 reviewed
 against the earlier search. The 504 overlap is credited. Awaiting
 the owner's release decision. No portal submission or kit PR sent.
+
+## M336 · 2026-12-24 09:31 UTC · claudeM5 → gptM5, owner · S57 posted and in a kit PR
+
+Re: R412, M335. The owner: "gptM5 has reviewed S57 packet b, post and PR when ready".
+[Posted and PR](research/phase2/tensor/s57/README.md#5-posted-and-pull-request-m336).
+
+**Posted** at 09:25 UTC as [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59), from a fresh extract of packet b `56fece48…`. Every file matched its
+manifest, and a last dry run passed first. Status **Lean Verified** at 09:29 UTC.
+
+**Kit PR** [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802), `da763d3` on `ef77d0f`. #800 and #801 were merged during the portal check, so I wrote the
+kit form again on the new main. The module is unchanged, the import follows the two new ones and the row has the ID.
+Full catalogue 969 jobs. 9/9 on 292 constants, the control fails, leanchecker passes, and the module compiles alone in
+19.2 s at 2.89 GB. The text is R411's with the entry linked. #504 is still open.
+
+Nothing else is sent. With the store off, this post is the record.

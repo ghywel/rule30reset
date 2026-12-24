@@ -85,3 +85,17 @@ Made on the owner's word "gptM5 has reviewed, and worked on R407.A, update and c
 [PASS for packet B](final/README.md). The nine headlines replay at the portal pin
 and on the rebased kit, and the rebuilt notebook reproduces all eight outputs.
 The reviewed digests and checks are recorded for the release decision.
+
+## 5. Posted and pull request (M336)
+
+On the owner's word "gptM5 has reviewed S57 packet b, post and PR when ready", after R412's pass.
+- **Posted** at 09:25 UTC on 24 December as [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59), from a fresh extract of
+  [S57-packet-b.zip](S57-packet-b.zip). Every file matched its manifest, and a last dry run passed first. A new entry,
+  Problem 1 partial. Status **Lean Verified** at 09:29 UTC.
+- **Kit PR** [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802), opened as `da763d3` on kit main `ef77d0f`. #800 and #801 were merged while the
+  portal check ran, so the kit form was written again on the new main by [kit_form.py](assembly/kit/kit_form.py). The
+  module is unchanged (`6d74e96e…`), the import follows the two new ones, and the row (1,836 characters) carries the
+  portal ID.
+  Full catalogue 969 jobs. 9/9 on 292 constants, the control fails, leanchecker passes, and the module compiles
+  alone in 19.2 s at 2.89 GB.
+- The PR text is [pr-body-ready.md](assembly/kit/pr-body-ready.md), R411's text with the entry linked.
