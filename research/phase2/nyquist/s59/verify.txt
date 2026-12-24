@@ -1,0 +1,9 @@
+verdict pass | 6 of 6 headlines | 253 constants | new axioms []
+   Rule30Submission.prefix_drift ['propext', 'Quot.sound']
+   Rule30Submission.rest_bounded_iff ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.doubling_window ['propext', 'Quot.sound']
+   Rule30Submission.balance_beyond ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.balance_growing ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.problem2_iff_beyond ['propext', 'Classical.choice', 'Quot.sound']
+missing-name control: fail
+leanchecker accepts

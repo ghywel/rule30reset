@@ -2918,3 +2918,20 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   2^527 for p = 1, 2 and 3, not 2^(6·4^p−115). The reusable wire is Dusty Galindo's.
 - **Found by** the repeat check at 13:23 UTC: kit main `ef77d0f`, 718 portal entries, open pull requests #802, #799,
   #789, #504 and #502. Nothing new. No chain: every statement is uniform in its parameters.
+
+## P210 · 2026-12-24 · What the settled western wheels leave of a column's balance
+
+- **Ours.** K149 ([S59 proposal](research/phase2/nyquist/s59/README.md)), KERNEL CHECKED. The drift law for the wheels up to a
+  cut, its exact criterion, and three balanced cuts at every even period doubling, on every row with a leftmost black
+  cell and in every column.
+- **Known.** Quint and Gemini's `Rule30AntitheticGreenAndTauberian`
+  ([R30-20261208-d68be4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4)) has the
+  signed identity, its iteration along a ray and the uncut equivalence with Problem 2, for the single seed. Their
+  `Rule30LeftAntiPeriod` has the period or colour-reversal alternative after a white diagonal.
+  `Rule30RootedWhiteReturns` has the escape from a clock and the black wheel two after a white one. Rowland (2006)
+  describes the doubling. `Rule30SpacetimeCirculation` and `Rule30NullStokesAndTwins` hold other Problem 2 equivalences.
+- **Found by** searching kit `ef77d0f` (965 modules), 718 portal entries, the Lean in open pull requests #802, #799,
+  #789, #504 and #502, and our records, under Nyquist, alternating sum, Green, cone charge, null defect, telescoping,
+  antiperiod and discrepancy. Web papers were read by abstract only.
+- **Chain.** `problem2_iff_beyond` is close to a chain of the known parts. The drift law, its criterion and the bound
+  p + 1 are not.

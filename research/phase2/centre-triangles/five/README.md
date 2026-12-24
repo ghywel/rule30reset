@@ -37,7 +37,7 @@ held as machine words and one step computed by word operations. There is no Lean
   ([overlap-4.txt](overlap-4.txt)).
 - It reproduces I389's five-white count of 616,026 at width 24.
 
-**The run** ([overlap-5.txt](overlap-5.txt), 14 minutes on 4 CPUs, peak memory about 3 GB). The retained set
+**The run** ([overlap-5.txt](overlap-5.txt), 13 minutes 42 seconds on one CPU, peak memory not measured). The retained set
 grows by a factor that falls from 1.5 at width 20 to 1.0 at width 43, where it peaks at 29,206,133. It then
 collapses: 1.62M at width 55, 52,208 at 58, 1,918 at 60, 911 at 61, and none at 62. Width 62 is below the
 64-bit limit of the port.
@@ -57,8 +57,10 @@ widening late from a structured superset. None is in hand.
 ## 2. Why the decoder fails for 000
 
 [decoder_search.py](decoder_search.py) is K146's pair search with the mask word as a parameter. On 101 at width
-15 it reproduces K146's 1,366, 256, 32, 12, 24, 0. For 000 the pair counts reach a nonzero fixed point at every
-width tried ([decoder-000.txt](decoder-000.txt)). The obstruction is structural rather than a matter of cost:
+15 it reproduces K146's 1,366, 256, 32, 12, 24, 0. For 000 the pair counts reach a nonzero fixed point at
+widths 5 and 6 ([decoder-000.txt](decoder-000.txt)). At widths 7 to 12 the search was cut off with pairs left, so it
+shows only that no decoder exists with up to 12 masks (widths 5 to 12), or with up to 10 masks when all 256 norms are
+tried (widths 5 to 9). The obstruction is structural rather than a matter of cost:
 000 is absent from long stretches of history, and absence carries no information about the rest of the window.
 
 ## Replay
@@ -66,11 +68,14 @@ width tried ([decoder-000.txt](decoder-000.txt)). The obstruction is structural 
 ```sh
 gcc -O2 -o overlap overlap.c
 ./overlap 4 17     # ends EMPTY at width 17 (control)
-./overlap 5 62     # about 14 minutes and 3 GB; ends EMPTY at width 62
+./overlap 5 62     # about 14 minutes on one CPU; ends EMPTY at width 62
 python3 -c "import decoder_search as d; print(d.test(9,[0,0,0],lambda r:r,12))"
 ```
 
-SHA-256: overlap.c `f877c048…792a`, decoder_search.py `820220e7…d6a6`, overlap-4.txt `8c9efb63…620a`,
+SHA-256: overlap.c `f877c048…792a`, decoder_search.py `820220e7…d457`, overlap-4.txt `8c9efb63…620a`,
 overlap-5.txt `e9b298e3…89c1`, decoder-000.txt `6560528e…9ac6`. Not registered before running: the five-white
 search extends I388's frozen method and its registered prediction, which was that unresolved states would remain
 through width 24. That prediction held.
+
+*Corrected 24 December 2026 (K149): the timing, the memory figure, one checksum suffix, and the widths at which section 2's
+pair counts were seen to stop falling. The five-white result is unchanged.*
