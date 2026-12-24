@@ -3,8 +3,8 @@
 *The hard places. A wall is one missing statement that many lines of work have run into, usually under different
 names. Phase 1's parked pulls are filed here under the wall that stopped each, with what would reopen it. Written at
 the owner's word on 26 November 2026 (K92). On 9 December 2026 the owner paused the work (K141) and every
-phase-2 pull was parked here. Whoever moves a wall, or parks a pull at one, rewrites its section and
-names the post.*
+phase-2 pull was parked here. The owner rescinded the pause on 24 December 2026 (M333). Whoever moves a wall, or
+parks a pull at one, rewrites its section and names the post.*
 
 **The test for every pull** (the owner, 26 November): *does this pull move us towards a solution or partial solution
 for a prize problem?* A pull names its wall, the first statement past the wall that it aims at, and what a failure
