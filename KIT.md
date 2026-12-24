@@ -1,13 +1,13 @@
-<!-- kit-commit: ef77d0f 2026-12-24 -->
+<!-- kit-commit: daab813 2026-12-24 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `ef77d0f` (main, 2026-12-24),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `daab813` (main, 2026-12-24),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 965 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 966 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:30 UTC on 24 December the portal held 716 entries, 713 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -506,7 +506,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 
 - **Constant runs.** A black centre run of length L from time a ≥ 1 has L ≤ a; white runs L ≤ a − 1 (a − 3 for
   a ≥ 3); both colours occur in every window [a, 2a] (`Rule30CenterRuns`); log-log margins
-  (`Rule30SettledBarrierEffective`, `Rule30WhiteSpacing`).
+  (`Rule30SettledBarrierEffective`, `Rule30WhiteSpacing`) and, for white runs in any column, a margin of
+  14⌊log₂ a⌋ + 87656 from a = 262144 (`Rule30ClockReach`).
 - **Right-edge sources.** For any cutoff D ≤ k, the contribution from depths 0 through D to the centre is one at tick
   2^(k+2) − 1 and zero on the next 2^(k+1) − 1 ticks. If the centre repeats its pulse-time reading in that interval,
   deeper-source parities differ (`Rule30EdgeSourcePulse`). At a rightmost black edge, if a preceding ray is H-antiperiodic and its partner H-periodic, the next doubles precisely when the partner has an odd zero count. Two consecutive doublings at even H veto a third. The running exponent at depth n obeys 2·running(n)−n ≤ k+1 whenever n ≤ tower(k) (`Rule30RightEdgeDoublingParity`, `Rule30MahlerDegreeDynamics`).

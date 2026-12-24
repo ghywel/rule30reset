@@ -1,9 +1,14 @@
 prefix_drift
 rest_bounded_iff
+rest_period
 doubling_window
 doubling_total
+strip_window
 exists_doubling
 doubling_early
 balance_along
 balance_slow
+period_beyond
+periodic_iff_beyond
+problem1_iff_beyond
 problem2_iff_beyond

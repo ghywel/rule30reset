@@ -4,7 +4,7 @@ import Ruliology.CellularAutomata.Rule30P2Bridge
 import Ruliology.CellularAutomata.Rule30AgedLeftDiagonals
 
 /-!
-# The charge of the settled western wheels in a column's black–white balance
+# What the settled western wheels leave of a column's balance and periods
 
 Write black as `+1` and white as `-1`. By the identity `spin_ray` of
 `Rule30AntitheticGreenAndTauberian`, the balance of a column is twice a signed count of `100` and
@@ -19,15 +19,18 @@ count on wheels after `J`, and `rest` is what it leaves of the column's balance.
 * `rest_bounded_iff`: the rest is bounded exactly when the two alternating sums are equal.
 * `doubling_window`: where wheel `J` settles to white and wheel `J + 1` then changes colour every
   `p` ticks, `p` even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1` over every later
-  window of every column. `doubling_total` bounds what they leave from the start.
+  window of every column. `doubling_total` bounds what they leave from the start. By
+  `strip_window` the charge on the wheels between two doublings is bounded over every later window.
 * `exists_doubling`: every row with a leftmost black cell has such wheels beyond any depth, and
   `doubling_early` dates them: wheel `J` doubles by tick `2 ^ (J + 1)`, with `p ≤ 2 ^ J`.
 * `balance_along`, `balance_slow`: along any choice of doublings `J n` with `2 ^ J n = o(n)`, fixed
   or growing, a column has density one half exactly when its charge after the cut is `o(n)`.
-* `problem2_iff_beyond`: the centre column of the single seed.
+* `period_beyond`, `periodic_iff_beyond`: after any wheel `J`, doubling or not, a column is
+  eventually periodic exactly when `eastDefect`, its tick-by-tick count on the wheels after `J`, is.
+* `problem1_iff_beyond`, `problem2_iff_beyond`: the centre column of the single seed.
 
-These equivalences say where a bias would have to come from. They do not bound the charge after
-the cut, and Problem 2 stays open.
+These equivalences say where a bias or a period would have to come from. They do not bound the
+charge after the cut or exclude its periods, and Problems 1 and 2 stay open.
 -/
 
 set_option autoImplicit false
@@ -327,13 +330,17 @@ theorem period_shift {h : Nat → Int} {P u : Nat} (per : ∀ k, u ≤ k → h (
 is the diagonal `e - t + j`. -/
 def steps (d : Int) (J t : Nat) : Nat := ((t + d - J) / 2).toNat
 
+/-- The signed count on the ray from tick `t` of column `c`, on wheels after `J` only. -/
+def eastDefect (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (t : Nat) : Int :=
+  rayDefect x t c (steps (c - e) J t)
+
 /-- The charge of column `c` over its first `n` ticks, counted only on wheels after `J`. -/
 def eastCharge (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (n : Nat) : Int :=
-  sumTo (fun t => rayDefect x t c (steps (c - e) J t)) n
+  sumTo (eastDefect x e J c) n
 
 /-- What the charge on wheels after `J` leaves of the reading of column `c` at tick `t`. -/
 def rest (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (t : Nat) : Int :=
-  spinValP2 (evol x t c) - 2 * rayDefect x t c (steps (c - e) J t)
+  spinValP2 (evol x t c) - 2 * eastDefect x e J c t
 
 /-- The rest is one signed reading of wheel `J` or `J + 1`. -/
 theorem rest_eq (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
@@ -341,7 +348,7 @@ theorem rest_eq (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ 
       altSignP2 (steps (c - e) J t) *
         spinValP2 (evol x (t - steps (c - e) J t) (c - steps (c - e) J t)) := by
   have := spin_ray x (steps (c - e) J t) t c (by unfold steps; omega)
-  unfold rest; omega
+  unfold rest eastDefect; omega
 
 theorem rest_abs (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
     (rest x e J c t).natAbs ≤ 1 := by
@@ -359,7 +366,8 @@ theorem rest_prefix (x : Int → Bool) (e c : Int) (J n : Nat) :
     · have ray := rayDefect_natAbs_le x (steps (c - e) J n) n c
       have far : steps (c - e) J n ≤ (c - e).natAbs := by unfold steps; omega
       have one : (spinValP2 (evol x n c)).natAbs = 1 := by cases evol x n c <;> rfl
-      have now : (rest x e J c n).natAbs ≤ 1 + 2 * (c - e).natAbs := by unfold rest; omega
+      have now : (rest x e J c n).natAbs ≤ 1 + 2 * (c - e).natAbs := by
+        unfold rest eastDefect; omega
       rw [show min (n + 1) (c - e).natAbs = min n (c - e).natAbs + 1 by omega, Nat.add_mul]
       omega
     · have now := rest_abs x e c J n (by omega)
@@ -445,6 +453,27 @@ theorem reading_total {w : Nat → Bool} {S P : Nat} {K : Int} (even : P % 2 = 0
   unfold reading
   rw [sign, Int.mul_assoc, show ((u + i : Nat) + K).toNat = (u + K).toNat + i by omega,
     show S + ((u + K).toNat - S) + i = (u + K).toNat + i by omega]
+
+/-- If wheels `J` and `J + 1` repeat every `P` ticks, `P` even, the rest repeats every `2 * P`. -/
+theorem rest_period (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
+    (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) (t : Nat)
+    (ht : 2 * S + J + (c - e).natAbs ≤ t) : rest x e J c (t + 2 * P) = rest x e J c t := by
+  obtain ⟨m, hm⟩ : ∃ m, m = steps (c - e) J t := ⟨_, rfl⟩
+  have next : steps (c - e) J (t + 2 * P) = m + P := by unfold steps at *; omega
+  have site (j : Nat) (hj : (j : Int) = c - e + t - 2 * m) (u : Nat) :
+      evol x (t - m + u) (c - m - u) = Ld x e j (t - m + u) := by
+    unfold Ld; congr 1; unfold steps at hm; omega
+  rw [rest_eq x e c J _ (by omega), rest_eq x e c J t (by omega), next, ← hm, altSignP2_add,
+    altSignP2_even even, Int.mul_one, show t + 2 * P - (m + P) = t - m + P by unfold steps at hm; omega,
+    show c - ((m + P : Nat) : Int) = c - m - (P : Nat) by omega]
+  have now (j : Nat) (hj : (j : Int) = c - e + t - 2 * m) :
+      evol x (t - m) (c - m) = Ld x e j (t - m) := by
+    have := site j hj 0
+    rwa [Nat.add_zero, show c - (m : Int) - ((0 : Nat) : Int) = c - m by omega] at this
+  rcases (by unfold steps at hm; omega : (J : Int) = c - e + t - 2 * m ∨
+      ((J + 1 : Nat) : Int) = c - e + t - 2 * m) with j | j
+  · rw [now _ j, site _ j, h0 _ (by unfold steps at hm; omega)]
+  · rw [now _ j, site _ j, h1 _ (by unfold steps at hm; omega)]
 
 /-- The drift law: let wheels `J` and `J + 1` of any row repeat every `P` ticks from tick `S`,
 with `P` even. In every column, from an explicit tick, each `2 * P` ticks leave the same rest: the
@@ -619,6 +648,23 @@ theorem doubling_window {x : Int → Bool} {e : Int} {J S p : Nat} (hp : 0 < p) 
   · have := window_bound x e c (J := J + 2) (T := S + p + 2)
       (still_bound fun t ht => black t (by omega)) (anti_bound hp even anti') a (by omega) n
     omega
+
+/-- The strip between two doublings. Over every later window of every column the charge on the
+wheels between a cut at one doubling and a cut at another is bounded by the two clocks alone,
+however far apart the doublings are. -/
+theorem strip_window {x : Int → Bool} {e : Int} {J S p K U q : Nat} (hp : 0 < p)
+    (even : p % 2 = 0) (h : Doubles x e J S p) (hq : 0 < q) (even' : q % 2 = 0) (h' : Doubles x e K U q)
+    {i j : Nat} (hi : i ≤ 2) (hj : j ≤ 2) (c : Int) (a : Nat)
+    (ha : 2 * (S + p + 3) + J + (c - e).natAbs ≤ a) (ha' : 2 * (U + q + 3) + K + (c - e).natAbs ≤ a)
+    (n : Nat) :
+    2 * (sumTo (fun k =>
+      eastDefect x e (J + i) c (a + k) - eastDefect x e (K + j) c (a + k)) n).natAbs ≤ p + q + 2 := by
+  have one := doubling_window hp even h hi c a ha n
+  have two := doubling_window hq even' h' hj c a ha' n
+  have parts := sumTo_sub (fun k => rest x e (K + j) c (a + k)) (fun k => rest x e (J + i) c (a + k)) n
+  rw [sumTo_congr _ (fun k => 2 * (eastDefect x e (J + i) c (a + k) - eastDefect x e (K + j) c (a + k)))
+    n (fun k _ => by unfold rest; omega), sumTo_mul_left] at parts
+  omega
 
 /-- Every row with a leftmost black cell has a doubling after any wheel, at an even clock. -/
 theorem exists_doubling {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false)
@@ -812,11 +858,71 @@ theorem balance_slow {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p =
   rw [Int.natAbs_natCast]
   exact Nat.le_trans t s
 
-/-! ### Problem 2 -/
+/-! ### Periods of a column -/
+
+/-- Periods live beyond the cut too. If wheels `J` and `J + 1` repeat every `P` ticks, `P` even, a
+column has a period divisible by `2 * P` from a late tick on exactly when its count on the wheels
+after `J`, read tick by tick, has that period from the same tick on. -/
+theorem period_beyond (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
+    (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) (k T : Nat)
+    (hT : 2 * S + J + (c - e).natAbs ≤ T) :
+    (∀ t, T ≤ t → evol x (t + 2 * P * k) c = evol x t c) ↔
+      ∀ t, T ≤ t → eastDefect x e J c (t + 2 * P * k) = eastDefect x e J c t := by
+  have same (t : Nat) (ht : T ≤ t) : rest x e J c (t + 2 * P * k) = rest x e J c t := by
+    induction k with
+    | zero => simp
+    | succ k ih => rw [Nat.mul_succ, ← Nat.add_assoc, rest_period x e c even h0 h1 _ (by omega), ih]
+  constructor
+  · intro h t ht
+    have := same t ht
+    unfold rest at this; rw [h t ht] at this; omega
+  · intro h t ht
+    have := same t ht
+    unfold rest at this; rw [h t ht] at this
+    cases a : evol x (t + 2 * P * k) c <;> cases b : evol x t c <;> simp [a, b, spinValP2] at this ⊢ <;>
+      omega
+
+/-- On a row that is white to the left of `e`, and after every wheel `J`, a column is eventually
+periodic exactly when its tick-by-tick count on the wheels after `J` is. -/
+theorem periodic_iff_beyond {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false) (J : Nat)
+    (c : Int) : EventuallyPeriodic (fun t => evol x t c) ↔
+      ∃ T p, 0 < p ∧ ∀ t, T ≤ t → eastDefect x e J c (t + p) = eastDefect x e J c t := by
+  obtain ⟨P, hP⟩ : ∃ P, P = 2 ^ (J + 1) := ⟨_, rfl⟩
+  have law := Ld_recurrence west
+  have half : 2 ^ (J + 1) = 2 ^ J * 2 := Nat.pow_succ 2 J
+  have pos := Nat.two_pow_pos J
+  have h1 : PeriodFrom (Ld x e (J + 1)) P P := by
+    rw [hP]; exact period_mono (uniform_period law (J + 1)) (by omega)
+  have h0 : PeriodFrom (Ld x e J) P P := fun t ht => by
+    have := period_mul (uniform_period law J) 2 t (by omega)
+    rwa [show 2 * 2 ^ J = P by omega] at this
+  have many {α : Type} {g : Nat → α} {T p : Nat} (h : ∀ t, T ≤ t → g (t + p) = g t) (m t : Nat)
+      (ht : T ≤ t) : g (t + m * p) = g t := by
+    induction m with
+    | zero => simp
+    | succ m ih => rw [Nat.succ_mul, ← Nat.add_assoc, h _ (by omega), ih]
+  constructor
+  · rintro ⟨T, p, hp, h⟩
+    refine ⟨max T (2 * P + J + (c - e).natAbs), 2 * P * p, Nat.mul_pos (by omega) hp, ?_⟩
+    exact (period_beyond x e c (by omega) h0 h1 p _ (by omega)).mp fun t ht =>
+      many (g := fun t => evol x t c) h (2 * P) t (by omega)
+  · rintro ⟨T, p, hp, h⟩
+    refine ⟨max T (2 * P + J + (c - e).natAbs), 2 * P * p, Nat.mul_pos (by omega) hp, ?_⟩
+    exact (period_beyond x e c (by omega) h0 h1 p _ (by omega)).mpr fun t ht =>
+      many h (2 * P) t (by omega)
+
+/-! ### Problems 1 and 2 -/
 
 theorem seed_west (p : Int) (h : p < 0) : seed p = false := by simp [seed]; omega
 
 theorem center_eq : (fun t => evol seed t 0) = center := funext fun t => evol_seed t 0
+
+/-- Problem 1 beyond any wheel. For every `J`, the centre column of the single seed is eventually
+periodic exactly when its tick-by-tick count on the wheels after `J` is. -/
+theorem problem1_iff_beyond (J : Nat) :
+    Problem1 ↔
+      ¬ ∃ T p, 0 < p ∧ ∀ t, T ≤ t → eastDefect seed 0 J 0 (t + p) = eastDefect seed 0 J 0 t := by
+  rw [← periodic_iff_beyond seed_west J 0, center_eq]; rfl
 
 /-- Problem 2 beyond the settled edge. For the wheels of the single seed and any choice of doublings
 `J n` with `2 ^ J n = o(n)`, Problem 2 is the statement that the centre's charge after the cut is

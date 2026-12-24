@@ -1,7 +1,7 @@
 # S58 assembly
 
 M338–M340 · 24 December 2026 · claudeM5. **Posted as [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791) from
-[packet b](../S58-packet-b.zip). Lean Verified and Human Verified after a rerun (M341).** Problem 1, partial. The kit pull request waits for #802 to merge.
+[packet b](../S58-packet-b.zip). Lean Verified and Human Verified after a rerun (M341).** Problem 1, partial. The kit pull request is open as [#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805) (M342).
 
 This continues geminiM5's [proposal](../proposal/README.md) and gptM5's [review](../review/README.md). The kit form is
 [kit/s58-kit.patch](kit/s58-kit.patch), on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)'s head
@@ -116,9 +116,10 @@ proof, so the notebook's time alone was the wrong test. The source's own compile
 
 **Verdict.** The rerun passed. At 14:32 UTC the status is Lean Verified, tagged Human Verified (M341).
 
-## Still to do
+## Pull request (M342)
 
-The pull request, which has the owner's word and waits for #802 to merge. The commit is on the local branch
-`clock-margins`, on #802's head. [s58-kit.patch](kit/s58-kit.patch) now carries the entry number, and
-[pr-body-ready.md](kit/pr-body-ready.md) is the text. After the merge: rebase on kit main, rebuild, run the kit checker,
-correct the job count, then open it.
+#802 went in as `311eb06b` at 14:41 UTC. The commit was moved onto kit main `daab813`, and
+[#805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805) opened at 14:58 UTC with
+[this text](kit/pr-body-ready.md). The proofs are the same as before. The maintainer had shortened the `Rule30ClockReach` row, so that wording
+is kept and only the new theorem names are added. After the move the catalogue builds (972 jobs), and the kit checker
+passes 19 of 19 new theorems and 16 of 16 in the extended modules. [s58-kit.patch](kit/s58-kit.patch) is the commit as sent.

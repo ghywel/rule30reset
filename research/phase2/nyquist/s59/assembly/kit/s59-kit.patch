@@ -1,28 +1,37 @@
-From da8dbe7d922da1cdb4cae90c8eae1d39359c4127 Mon Sep 17 00:00:00 2001
-Date: Thu, 24 Dec 2026 14:26:36 +0000
+From d2a7fa96f2c77209f6a92960dd184e6bbe7287e2 Mon Sep 17 00:00:00 2001
+Date: Thu, 24 Dec 2026 14:59:30 +0000
 Subject: [PATCH] Add Rule30WesternCut: the settled western wheels in a
  column's balance
 
 Cut the backward rays of Rule30AntitheticGreenAndTauberian at a settled
 wheel, give the exact drift of what is left, and show that it is bounded at
 every period doubling with an even clock. Problem 2 becomes a statement about
-the wheels after the cut. The ray identity is now stated for every row, and
-the single-seed statements of that module are unchanged.
+the wheels after such a cut, and Problem 1 about the wheels after any cut. The
+ray identity is now stated for every row, and the single-seed statements of
+that module are unchanged.
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
  lean/README.md                                |   3 +-
  lean/Ruliology.lean                           |   1 +
  .../Rule30AntitheticGreenAndTauberian.lean    | 107 ++-
- .../CellularAutomata/Rule30WesternCut.lean    | 637 ++++++++++++++++++
- 4 files changed, 722 insertions(+), 26 deletions(-)
+ .../CellularAutomata/Rule30WesternCut.lean    | 743 ++++++++++++++++++
+ 4 files changed, 828 insertions(+), 26 deletions(-)
  create mode 100644 lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
 
 diff --git a/lean/README.md b/lean/README.md
-index 47c9967..b0833f8 100644
+index 83b1b40..b60f205 100644
 --- a/lean/README.md
 +++ b/lean/README.md
-@@ -891,7 +891,7 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
+@@ -635,6 +635,7 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
+ | `Rule30SparseEscape` | 2026-12-18 | Pointwise escape of finite seeds is equivalent to uniform escape at each bounded weight. For prefix-closed local tests implying GValid this proves the converse of the Width13 mass-function criterion. Applied to GE2. Neither escape hypothesis is proved. Contributed by Tigran Nersissian with Claude (Anthropic) as Rule 30 Prize submission [R30-20261218-53ddd5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-53ddd5). | `fresh`, `noSeed_iff_uniform`, `noSeed_iff_lifetime`, `GE2_iff_mass` |
+ | `Rule30DyadicSeparation` | 2026-12-18 | Problem 1 is equivalent to unbounded binary rank on overlapping windows with entries center(H+i+u), H a power of two, 0 ≤ i ≤ 2^w and 0 ≤ u < 2H, testing rank > w arbitrarily late for every w. A hypothetical center period forces simultaneous flips of both neighbours at a white witness for each pair of same-phase starts on a common window. Rank growth for Rule 30 remains open. Contributed by Tigran Nersissian with Claude (Anthropic) as Rule 30 Prize submission [R30-20261218-53ddd5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-53ddd5). | `problem1_iff_rank`, `mirrored_windows`, `transport` |
+ | `Rule30ClockReach` | 2026-12-24 | Read rows from their leftmost black cell. If diagonals k−1 and k repeat with period p ≥ 1 from T, a white run of length L in a fixed column, starting at distance m from the edge at age a, satisfies L+k ≤ m+2 whenever k ≥ 3, m ≥ k+4p+3 and a ≥ T+4p²+3p+1. Equal prefixes through k at T and T+p suffice. For every row with a leftmost black cell, the prefix through 87866+23n+5·max(n−8,0) repeats with period 2^(4+n) from 176679+56·2^(4+n). Hence L+14⌊log₂ a⌋+87656 ≤ m in every column when a ≥ 262144 and a ≤ 2m, and with m = a at the center of the single seed. The white predecessor and the recurrent copy also occur in Yevgeniy Antipov's [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388), and the question for every column comes from [R30-20261126-19e94d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261126-19e94d) by Jacob Dyer and collaborators. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59). | `forbidden_row`, `white_run_of_pair`, `white_run_of_return`, `forced_disagreement`, `advance`, `boundary`, `run_at`, `every_column`, `seed_log`, `white_interval_predecessor`, `east_neighbor_cut`, `row_of_white_run`, `recurrent_copy` |
++| `Rule30WesternCut` | 2026-12-24 | What the settled western wheels leave of a column's balance and periods. Write black as +1 and white as −1. On any row each cell of a column is twice a signed count of `100` and `000` on the backward ray of `Rule30AntitheticGreenAndTauberian`, plus a rest. Here the ray stops at moving diagonal J or J+1, so the count uses only diagonals after J. If diagonals J and J+1 have period P from tick S, P even, every 2P later ticks add ±(A_J − A_{J+1}) to the summed rest, where A is a diagonal's alternating sum over one period. The sum is bounded exactly when A_J = A_{J+1}. If diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column, and the count between two such cuts is at most (p+q+2)/2. Every row with a leftmost black cell has such J beyond any depth. Along any choice of them with 2^J(n) = o(n), a column has density one half exactly when its count after the cut is o(n). After every J, a column is eventually periodic exactly when its tick-by-tick count is. For the single seed these are equivalent forms of Problems 2 and 1, which remain open. Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `prefix_drift`, `rest_bounded_iff`, `rest_period`, `doubling_window`, `doubling_total`, `strip_window`, `exists_doubling`, `doubling_early`, `balance_along`, `balance_slow`, `period_beyond`, `periodic_iff_beyond`, `problem1_iff_beyond`, `problem2_iff_beyond` |
+ 
+ ## Certificate data
+ 
+@@ -892,7 +893,7 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
  | `Rule30LayeredSemigroupLadders` | 2026-12-07 | General Core Lean 4.35.0 soundness engine (`mlLadder_sound`, `mlLadder_sound_center`) for multi-layer `(Bitmask + NatTree)` stratified semigroup ladders, importing and sharing the base-layer bitmask image primitives and white-run latching lemmas of `Rule30StratifiedSemigroupLadders`. Extends the relaxed `(R_r, Z_r)` model from `Rule30StratifiedStripCertificates` to mixed-width strata (`LSet`: dense base bitmask + sparse higher-width `NatTree` layers with exact 4-child prefix collapse `coveredBy2`) and per-step kernel subcheck lemmas (`mlStepOk_trans_intro`, `mlStepOk_sink_intro`, `mlLadderOk_intro`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261209-abc95d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261209-abc95d). | `mlLadder_sound`, `mlLadder_sound_center` |
  | `Rule30WildcardStripLadder` | 2026-12-17 | A multi-width layered strip-ladder engine driven by partial automata over binary slots, generalizing the single-word tries of `Rule30LayeredStripCertificates` and the white-padded ladders of `Rule30StratifiedSemigroupLadders` and `Rule30LayeredSemigroupLadders`. Any checked chain with base coverage excludes every periodic drive of its automaton at every column of every left-edged configuration (`excludes_drive`, from `output_periodic` and `eventually_kept` against `Rule30FiniteMaskedJen`), and sparse binary-search layers checked in paged chunks discharge the conditions (`lookup_key_mem`, `sound_rows`, `sound_lift`, `sound_last`, `sound_base`, `sound_chunks`). Explicit automata admit every padded word `pad^R (¬pad) u (¬pad)` with `R ≥ m`, every interior `u` and every rotation (`paddedNFA_layout`, `admits_padded`, `admits_padded_rotations`), and every two-gap word `1^r 0 1^s 0` with `r ≥ m`, `s ≥ n` (`twoGapNFA_layout`, `admits_twoGap`). One 528-node certificate shows that no column of a left-edged configuration eventually repeats `1^R 000` or `1^R 010` for `R ≥ 9` (`excludes_black9_wildcard3`); beyond `Rule30MultiGapCrystalBridge.single_shield_multi_gap`, the new cases are `1^R 010` with `9 ≤ R ≤ 26`. Contributed by Mateo Molina with GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-20261217-092d8e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261217-092d8e). | `output_periodic`, `eventually_kept`, `excludes_drive`, `lookup_key_mem`, `sound_rows`, `sound_lift`, `sound_last`, `sound_base`, `sound_chunks`, `admits_padded`, `admits_padded_rotations`, `admits_twoGap`, `paddedNFA_layout`, `twoGapNFA_layout`, `excludes_black9_wildcard3` |
  | `Rule30QuadraticLeftAdditiveControls` | 2026-12-07 | Comparative barrier theorems and exact algebraic identities building directly on `Rule30Realization`, `Rule30RightEdgeDoublingParity`, and `Rule30MahlerDegreeDynamics`. Extends `Rule30Realization.seed_perturbation` from `t = 0` agreement to entire infinite right-edge rays `t ↦ evol x t (↑t - ↑d)` (`right_vacuum_ray_cone_locality`) and constructs right-vacuum Period-2 controls matching `evol seed` on all rays `< T` via `Rule30Realization.conf` (`arbitrary_onset_period2_ray_control`); proves all four quadratic left-additive rules `{30, 120, 180, 210}` share identical `Δ^H` anti-period/period transfer (`four_rule_doubling_equivalence`), adds the Rule 120 seed-`11` constant-center control (`rule120_seed11_control`), and combines both with `Rule30Realization.center210` into a doubling barrier (`quad_doubling_barrier`); proves the bilinear high-band difference identity (`high_band_recurrence`), the exact dyadic Rule-60 Frobenius defect expansion for `Rule30Realization.evol` (`rule60_frobenius_identity`), the unconditional bitwise 2-cube polarization identity with `F90`/`F150` additivity and `Q_raw = 0` Rule-210 collapse (`two_cube_polarization_identity`), and exact `GF(4)` bulk annihilation (`gf4_bulk_annihilation`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261208-44ac87](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-44ac87). | `right_vacuum_ray_cone_locality`, `arbitrary_onset_period2_ray_control`, `four_rule_doubling_equivalence`, `rule120_seed11_control`, `quad_doubling_barrier`, `high_band_recurrence`, `rule60_frobenius_identity`, `two_cube_polarization_identity`, `gf4_bulk_annihilation` |
@@ -31,19 +40,14 @@ index 47c9967..b0833f8 100644
  | `Rule30EvasivenessCertificate` | 2026-12-07 | Tools for the evasiveness of the center cell `evol · n 0` past the signed-Fourier criterion of `Rule30AlgebraicDegree`, for general `n`; nothing is evaluated at a particular `n`. Recursive subcube certificates (`Cert`): on a subcube the signed sum is not zero, or every first query has an answer leading to a certified subcube; then every decision tree computing the function there reads all of its cells on some input (`cert_depth`, `evasive_of_cert`), and certificates move by `cert_base` (to any base that agrees off the summed cells) and `corner_lift`. A bit-sliced signed-sum evaluator, proved equal to `signedSubcubeSum` (`fastSigned_eq`; population count `popc_eq`; pieces `chunked_eq`). Corner and face identities: the faces of `x (-n)` have signed sums `± rule30Delta n / 2` (`corner_halving`); by the eastern OR-collapse of `Rule30ConeNoiseStability` (restated for `evol` as `evol_east_or_collapse`), for `1 ≤ n`, the black faces of `x (n - 1)` and `x n` have signed sum `0` and the white faces `rule30Delta n` (`face_right_corner`, `face_second_right`); and, for `1 ≤ n`, `rule30Delta n` is twice the signed sum over the interior with both corners white (`rule30Delta_eq_interior`). Prior work: the criterion is the parity argument of Rivest and Vuillemin (Theor. Comput. Sci. 3 (1976) 371–384); the OR-collapse is G.P.J.W. Quint's (`eastern_or_collapse_and_penultimate_influence_law`, for `coneApex`). Contributed by Trevor Cappallo with Claude (Anthropic). | `cert_depth`, `evasive_of_cert`, `cert_base`, `corner_lift`, `fastSigned_eq`, `chunked_eq`, `corner_halving`, `evol_east_or_collapse`, `face_right_corner`, `face_second_right`, `rule30Delta_eq_interior` |
  | `Rule30Emulation` | 2026-12-07 | Rule 30 emulates the shift, against a hypothesis of Hudcová and Mikolov (*Computational hierarchy of elementary cellular automata*, ALIFE 2021, arXiv:2108.00415). In their emulation the cells of a rule `r` are grouped in supercells of `N` cells, the supercell rule gives a supercell after `N` steps from itself and its two neighbours (`superRule`), and `r` emulates a nearest-neighbour automaton with local rule `g` if a one-to-one encoding of its states as rows of `N` cells turns `g` into the supercell rule (`Emulates`); equivalently the supercell rule has a subalgebra isomorphic to `g`. They computed all emulations between elementary rules for supercells of 2 to 11 cells, found that rules 30, 45, 86, 89 and their duals emulate nothing, and that the supercell rules of these four have no subalgebra with more than one element; they call an automaton computationally chaotic if it emulates no automaton with more than one state at any supercell size above one, state the hypothesis that rules 30 and 45 are computationally chaotic, and leave arbitrary supercell sizes as an open problem. The hypothesis fails for both rules. `rule30_emulates_rule240`: Rule 30 emulates elementary rule 240 (`fun s _ _ => s`) with supercell size 48; on six explicit rows of 48 cells the supercell rule returns its left argument for all 216 triples (`shift_blocks48`, by `decide +kernel`), so the rows are a six-element subalgebra and Rule 30 emulates the shift on six states (`subalgebra_blocks48`, `rule30_emulates_shift6`). `rule45_emulates_rule240`, `rule45_emulates_rule15`: rule 45 emulates rules 240 and 15 with supercell size 12, one cell beyond the computed range. `emulated_left_injective`: an automaton emulated by a left-permutive rule is one-to-one in its left argument, for every supercell size and every set of states, because a change in the left supercell moves one cell right per step and arrives under the middle one (`superRule_left_injective`); so Rule 30 emulates only the sixteen elementary rules `s1 xor φ s2 s3` (`rule30_emulates_only_left_permutive`) and never the identity 204 or the left shift 170 (`not_emulates_identity`, `not_emulates_left_shift`). `emulation_step`, `emulation_run`: an emulation at size `N` carries every space-time diagram of `g` into `Rule30Realization.evol`, on the configuration made of the encoded rows (`tile`), one step of `g` for `N` steps of Rule 30; for the six rows this is the wave `evol (tile 48 enc48 c) 48 p = tile 48 enc48 c (p - 48)` for every code `c : Int → Fin 6` (`rule30_wave48`). The rows are closed walks of length 48 in the graph of the light-speed waves of period 12 of `Rule30RingOrbits` and `Rule30MovingWaves` (Gareth Herbert; Emerson Villafuerte): a set of rows is a subalgebra on which the supercell rule returns its left argument exactly when all concatenations of its rows move `N` cells right in `N` steps; blocks of six of the 34-cell tiles of `Rule30MovingWaves` or `Rule30TernaryWaves` already give one at size 204, which those modules do not state. Computed, not in Lean: no two-element subalgebra for Rule 30 for `2 ≤ N ≤ 43` (exhaustive, one row per necklace), so the least size is between 44 and 48; for rule 45 none for `2 ≤ N ≤ 11` and 831 at `N = 12`, all rule 240 or rule 15. Prior work in looser senses of emulation (steps not tied to the block length): Wolfram, *A New Kind of Science*, p. 703, reports that Rule 30 emulates no non-trivial rule with blocks up to length 25 and that rule 45 emulates rule 90; Riedel and Zenil (arXiv:1510.01671) report that rule 45 emulates rule 15. Not claimed: any emulation by Rule 30 other than shifts; whether it emulates another rule `s1 xor φ s2 s3` at some size is open. Core Lean; the certificate takes about a minute. Contributed by Trevor Cappallo with Claude (Anthropic). | `rule30_emulates_rule240`, `rule30_emulates_elementary`, `emulated_left_injective`, `emulation_run`, `rule30_wave48`, `rule45_emulates_rule240`, `rule45_emulates_rule15` |
  | `Rule30WhiteBlocks` | 2026-12-17 | At every width a Rule 30 block subalgebra containing white and any other word is full. With the middle input fixed white, exactly a suffix is free. For width N > 1 a proper nontrivial such dictionary exists iff the single seed is white strictly between the center and the right tip at time N. Contributed by Trevor Cappallo with OpenAI Codex as Rule 30 Prize submission [R30-20261218-12f8e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-12f8e1). | `white_subalgebra`, `one_middle_generates`, `white_middle_suffix`, `white_middle_iff_gap` |
-@@ -1044,3 +1044,4 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
- | `Rule30ChristolTranscendence` | 2026-12-24 | The algebraic-to-automatic direction of Christol's theorem in characteristic 2, proved without Mathlib on the definitions of `Rule30TwoKernelCartier` (`equivalents/Rule30Equivalents/Christol.lean` has the equivalence for every prime, with Mathlib). Every formal power series algebraic of arbitrary degree `r ≥ 1` over `F_2(y)` has finite 2-Cartier closure and is 2-automatic (`isAlgebraicOverF2_implies_two_automatic`). For `Rule30Prize.center`, `Problem3` implies `Problem3Robust`, either implies `¬ IsAlgebraicOverF2 center`, and transcendence implies `Problem1` (`problem3_center_transcendence`); unconditional transcendence and Problems 1 and 3 remain open. Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261224-6b34ca](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-6b34ca). | `isAlgebraicOverF2_implies_two_automatic`, `problem3_center_transcendence` |
- | `Rule30QuadraticFactors` | 2026-12-24 | All-width (`w ≥ 1`), all-lag (`k ≥ 1`) classification of minimal-span ANF degree-`≤ 2` Boolean sliding-block observations `PiB 1 Phi` admitting an update `G` (`OriginLocal r G`) with `PiB 1 Phi (evol x k) = G (PiB 1 Phi x)`. Every left-closing, coordinate-0-dependent quadratic rule is left-permutive without compactness (`quadratic_left_closing_imp_left_permutive`). Combining `Rule30OverlappingFactors.left_closing`, `Rule30PermutiveFactors.permutive_all_lag_classification`, and a three-bit witness excluding `t ≥ 2` leaves only `t ≤ 1` (`w = 1` projections `x i ⊕ q0` and `w = 3` iterates `evol x 1 (i + 1) ⊕ q0`), with converse giving `OriginLocal k G` for all `k` (`quadratic_all_width_all_lag_factor_classification`, `shifted_iterate_le_one_is_quadratic_factor`). Contributed by Mateo Molina with Gemini (Google) as Rule 30 Prize submission [R30-20261224-81d8aa](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-81d8aa). | `quadratic_left_closing_imp_left_permutive`, `quadratic_all_width_all_lag_factor_classification`, `shifted_iterate_le_one_is_quadratic_factor` |
- | `BusyBeaverLifetimes` | 10-10 | Busy-beaver lifetimes of four cellular automata. `Rule30Blocks` reuses its bit-plane simulation. | `lifetime450504084`, `lifetime5810255963295` |
-+| `Rule30WesternCut` | 2026-12-24 | What the settled western wheels contribute to a column's black–white balance. Write black as +1 and white as −1. On any row the balance is twice the signed count of `100` and `000` on the backward rays of `Rule30AntitheticGreenAndTauberian`, plus a rest. Here the rays stop at the moving diagonals J and J+1, so the count uses only diagonals after J. If diagonals J and J+1 have period P from tick S, P even, every 2P later ticks add ±(A_J − A_{J+1}) to the rest, where A is a diagonal's alternating sum over one period. The rest is bounded exactly when A_J = A_{J+1}. If diagonal J settles to white and diagonal J+1 then changes colour every p ticks, p even, the cuts at J, J+1 and J+2 leave at most p+1 over every later window of every column, and at most 2S+3p+J+7+D+2D² from tick 0, where D is the column's distance from the edge. Every row with a leftmost black cell has such J beyond any depth, with S ≤ 2^(J+1) and p ≤ 2^J. Along any choice of them with 2^J(n) = o(n), constant or growing, a column has density one half exactly when the count after the cut is o(n). For the single seed this is an equivalent form of Problem 2, which remains open. Uses `Rule30LeftAntiPeriod.white_period_or_antiperiodic` and `Rule30RootedWhiteReturns.escapes_clock`. Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `prefix_drift`, `rest_bounded_iff`, `doubling_window`, `doubling_total`, `exists_doubling`, `doubling_early`, `balance_along`, `balance_slow`, `problem2_iff_beyond` |
 diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
-index c11e3d0..2480a8e 100644
+index 4b789a2..49fbd0b 100644
 --- a/lean/Ruliology.lean
 +++ b/lean/Ruliology.lean
-@@ -718,6 +718,7 @@ public import Ruliology.CellularAutomata.Rule30CanonicalFactors
- public import Ruliology.CellularAutomata.Rule30BiclosingFactors
+@@ -719,6 +719,7 @@ public import Ruliology.CellularAutomata.Rule30BiclosingFactors
  public import Ruliology.CellularAutomata.Rule30ChristolTranscendence
  public import Ruliology.CellularAutomata.Rule30QuadraticFactors
+ public import Ruliology.CellularAutomata.Rule30ClockReach
 +public import Ruliology.CellularAutomata.Rule30WesternCut
  
  /-!
@@ -198,10 +202,10 @@ index 85d8150..002da4a 100644
  `DensityHalfP2 (col (-L))` and `o(N)` lateral staircase sublinearity
 diff --git a/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean b/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
 new file mode 100644
-index 0000000..928f9d2
+index 0000000..4e09acb
 --- /dev/null
 +++ b/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean
-@@ -0,0 +1,637 @@
+@@ -0,0 +1,743 @@
 +module
 +
 +public import Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian
@@ -210,7 +214,7 @@ index 0000000..928f9d2
 +public import Ruliology.CellularAutomata.Rule30P2Bridge
 +
 +/-!
-+# The charge of the settled western wheels in a column's black–white balance
++# What the settled western wheels leave of a column's balance and periods
 +
 +Write black as `+1` and white as `-1`. By the identity `spin_ray` of
 +`Rule30AntitheticGreenAndTauberian`, the balance of a column is twice a signed count of `100` and
@@ -225,15 +229,18 @@ index 0000000..928f9d2
 +* `rest_bounded_iff`: the rest is bounded exactly when the two alternating sums are equal.
 +* `doubling_window`: where wheel `J` settles to white and wheel `J + 1` then changes colour every
 +  `p` ticks, `p` even, the cuts at `J`, `J + 1` and `J + 2` leave at most `p + 1` over every later
-+  window of every column. `doubling_total` bounds what they leave from the start.
++  window of every column. `doubling_total` bounds what they leave from the start. By
++  `strip_window` the charge on the wheels between two doublings is bounded over every later window.
 +* `exists_doubling`: every row with a leftmost black cell has such wheels beyond any depth, and
 +  `doubling_early` dates them: wheel `J` doubles by tick `2 ^ (J + 1)`, with `p ≤ 2 ^ J`.
 +* `balance_along`, `balance_slow`: along any choice of doublings `J n` with `2 ^ J n = o(n)`, fixed
 +  or growing, a column has density one half exactly when its charge after the cut is `o(n)`.
-+* `problem2_iff_beyond`: the centre column of the single seed.
++* `period_beyond`, `periodic_iff_beyond`: after any wheel `J`, doubling or not, a column is
++  eventually periodic exactly when `eastDefect`, its tick-by-tick count on the wheels after `J`, is.
++* `problem1_iff_beyond`, `problem2_iff_beyond`: the centre column of the single seed.
 +
-+These equivalences say where a bias would have to come from. They do not bound the charge after
-+the cut, and Problem 2 stays open.
++These equivalences say where a bias or a period would have to come from. They do not bound the
++charge after the cut or exclude its periods, and Problems 1 and 2 stay open.
 +-/
 +
 +@[expose] public section
@@ -338,13 +345,17 @@ index 0000000..928f9d2
 +is the diagonal `e - t + j`. -/
 +def steps (d : Int) (J t : Nat) : Nat := ((t + d - J) / 2).toNat
 +
++/-- The signed count on the ray from tick `t` of column `c`, on wheels after `J` only. -/
++def eastDefect (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (t : Nat) : Int :=
++  rayDefect x t c (steps (c - e) J t)
++
 +/-- The charge of column `c` over its first `n` ticks, counted only on wheels after `J`. -/
 +def eastCharge (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (n : Nat) : Int :=
-+  sumTo (fun t => rayDefect x t c (steps (c - e) J t)) n
++  sumTo (eastDefect x e J c) n
 +
 +/-- What the charge on wheels after `J` leaves of the reading of column `c` at tick `t`. -/
 +def rest (x : Int → Bool) (e : Int) (J : Nat) (c : Int) (t : Nat) : Int :=
-+  spinValP2 (evol x t c) - 2 * rayDefect x t c (steps (c - e) J t)
++  spinValP2 (evol x t c) - 2 * eastDefect x e J c t
 +
 +/-- The rest is one signed reading of wheel `J` or `J + 1`. -/
 +theorem rest_eq (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
@@ -352,7 +363,7 @@ index 0000000..928f9d2
 +      altSignP2 (steps (c - e) J t) *
 +        spinValP2 (evol x (t - steps (c - e) J t) (c - steps (c - e) J t)) := by
 +  have := spin_ray x (steps (c - e) J t) t c (by unfold steps; omega)
-+  unfold rest; omega
++  unfold rest eastDefect; omega
 +
 +theorem rest_abs (x : Int → Bool) (e c : Int) (J t : Nat) (h : (c - e) - J ≤ t) :
 +    (rest x e J c t).natAbs ≤ 1 := by
@@ -370,7 +381,8 @@ index 0000000..928f9d2
 +    · have ray := rayDefect_natAbs_le x (steps (c - e) J n) n c
 +      have far : steps (c - e) J n ≤ (c - e).natAbs := by unfold steps; omega
 +      have one : (spinValP2 (evol x n c)).natAbs = 1 := by cases evol x n c <;> rfl
-+      have now : (rest x e J c n).natAbs ≤ 1 + 2 * (c - e).natAbs := by unfold rest; omega
++      have now : (rest x e J c n).natAbs ≤ 1 + 2 * (c - e).natAbs := by
++        unfold rest eastDefect; omega
 +      rw [show min (n + 1) (c - e).natAbs = min n (c - e).natAbs + 1 by omega, Nat.add_mul]
 +      omega
 +    · have now := rest_abs x e c J n (by omega)
@@ -456,6 +468,27 @@ index 0000000..928f9d2
 +  unfold reading
 +  rw [sign, Int.mul_assoc, show ((u + i : Nat) + K).toNat = (u + K).toNat + i by omega,
 +    show S + ((u + K).toNat - S) + i = (u + K).toNat + i by omega]
++
++/-- If wheels `J` and `J + 1` repeat every `P` ticks, `P` even, the rest repeats every `2 * P`. -/
++theorem rest_period (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
++    (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) (t : Nat)
++    (ht : 2 * S + J + (c - e).natAbs ≤ t) : rest x e J c (t + 2 * P) = rest x e J c t := by
++  obtain ⟨m, hm⟩ : ∃ m, m = steps (c - e) J t := ⟨_, rfl⟩
++  have next : steps (c - e) J (t + 2 * P) = m + P := by unfold steps at *; omega
++  have site (j : Nat) (hj : (j : Int) = c - e + t - 2 * m) (u : Nat) :
++      evol x (t - m + u) (c - m - u) = Ld x e j (t - m + u) := by
++    unfold Ld; congr 1; unfold steps at hm; omega
++  rw [rest_eq x e c J _ (by omega), rest_eq x e c J t (by omega), next, ← hm, altSignP2_add,
++    altSignP2_even even, Int.mul_one, show t + 2 * P - (m + P) = t - m + P by unfold steps at hm; omega,
++    show c - ((m + P : Nat) : Int) = c - m - (P : Nat) by omega]
++  have now (j : Nat) (hj : (j : Int) = c - e + t - 2 * m) :
++      evol x (t - m) (c - m) = Ld x e j (t - m) := by
++    have := site j hj 0
++    rwa [Nat.add_zero, show c - (m : Int) - ((0 : Nat) : Int) = c - m by omega] at this
++  rcases (by unfold steps at hm; omega : (J : Int) = c - e + t - 2 * m ∨
++      ((J + 1 : Nat) : Int) = c - e + t - 2 * m) with j | j
++  · rw [now _ j, site _ j, h0 _ (by unfold steps at hm; omega)]
++  · rw [now _ j, site _ j, h1 _ (by unfold steps at hm; omega)]
 +
 +/-- The drift law: let wheels `J` and `J + 1` of any row repeat every `P` ticks from tick `S`,
 +with `P` even. In every column, from an explicit tick, each `2 * P` ticks leave the same rest: the
@@ -630,6 +663,23 @@ index 0000000..928f9d2
 +  · have := window_bound x e c (J := J + 2) (T := S + p + 2)
 +      (still_bound fun t ht => black t (by omega)) (anti_bound hp even anti') a (by omega) n
 +    omega
++
++/-- The strip between two doublings. Over every later window of every column the charge on the
++wheels between a cut at one doubling and a cut at another is bounded by the two clocks alone,
++however far apart the doublings are. -/
++theorem strip_window {x : Int → Bool} {e : Int} {J S p K U q : Nat} (hp : 0 < p)
++    (even : p % 2 = 0) (h : Doubles x e J S p) (hq : 0 < q) (even' : q % 2 = 0) (h' : Doubles x e K U q)
++    {i j : Nat} (hi : i ≤ 2) (hj : j ≤ 2) (c : Int) (a : Nat)
++    (ha : 2 * (S + p + 3) + J + (c - e).natAbs ≤ a) (ha' : 2 * (U + q + 3) + K + (c - e).natAbs ≤ a)
++    (n : Nat) :
++    2 * (sumTo (fun k =>
++      eastDefect x e (J + i) c (a + k) - eastDefect x e (K + j) c (a + k)) n).natAbs ≤ p + q + 2 := by
++  have one := doubling_window hp even h hi c a ha n
++  have two := doubling_window hq even' h' hj c a ha' n
++  have parts := sumTo_sub (fun k => rest x e (K + j) c (a + k)) (fun k => rest x e (J + i) c (a + k)) n
++  rw [sumTo_congr _ (fun k => 2 * (eastDefect x e (J + i) c (a + k) - eastDefect x e (K + j) c (a + k)))
++    n (fun k _ => by unfold rest; omega), sumTo_mul_left] at parts
++  omega
 +
 +/-- Every row with a leftmost black cell has a doubling after any wheel, at an even clock. -/
 +theorem exists_doubling {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false)
@@ -823,11 +873,71 @@ index 0000000..928f9d2
 +  rw [Int.natAbs_natCast]
 +  exact Nat.le_trans t s
 +
-+/-! ### Problem 2 -/
++/-! ### Periods of a column -/
++
++/-- Periods live beyond the cut too. If wheels `J` and `J + 1` repeat every `P` ticks, `P` even, a
++column has a period divisible by `2 * P` from a late tick on exactly when its count on the wheels
++after `J`, read tick by tick, has that period from the same tick on. -/
++theorem period_beyond (x : Int → Bool) (e c : Int) {J S P : Nat} (even : P % 2 = 0)
++    (h0 : PeriodFrom (Ld x e J) S P) (h1 : PeriodFrom (Ld x e (J + 1)) S P) (k T : Nat)
++    (hT : 2 * S + J + (c - e).natAbs ≤ T) :
++    (∀ t, T ≤ t → evol x (t + 2 * P * k) c = evol x t c) ↔
++      ∀ t, T ≤ t → eastDefect x e J c (t + 2 * P * k) = eastDefect x e J c t := by
++  have same (t : Nat) (ht : T ≤ t) : rest x e J c (t + 2 * P * k) = rest x e J c t := by
++    induction k with
++    | zero => simp
++    | succ k ih => rw [Nat.mul_succ, ← Nat.add_assoc, rest_period x e c even h0 h1 _ (by omega), ih]
++  constructor
++  · intro h t ht
++    have := same t ht
++    unfold rest at this; rw [h t ht] at this; omega
++  · intro h t ht
++    have := same t ht
++    unfold rest at this; rw [h t ht] at this
++    cases a : evol x (t + 2 * P * k) c <;> cases b : evol x t c <;> simp [a, b, spinValP2] at this ⊢ <;>
++      omega
++
++/-- On a row that is white to the left of `e`, and after every wheel `J`, a column is eventually
++periodic exactly when its tick-by-tick count on the wheels after `J` is. -/
++theorem periodic_iff_beyond {x : Int → Bool} {e : Int} (west : ∀ p, p < e → x p = false) (J : Nat)
++    (c : Int) : EventuallyPeriodic (fun t => evol x t c) ↔
++      ∃ T p, 0 < p ∧ ∀ t, T ≤ t → eastDefect x e J c (t + p) = eastDefect x e J c t := by
++  obtain ⟨P, hP⟩ : ∃ P, P = 2 ^ (J + 1) := ⟨_, rfl⟩
++  have law := Ld_recurrence west
++  have half : 2 ^ (J + 1) = 2 ^ J * 2 := Nat.pow_succ 2 J
++  have pos := Nat.two_pow_pos J
++  have h1 : PeriodFrom (Ld x e (J + 1)) P P := by
++    rw [hP]; exact period_mono (uniform_period law (J + 1)) (by omega)
++  have h0 : PeriodFrom (Ld x e J) P P := fun t ht => by
++    have := period_mul (uniform_period law J) 2 t (by omega)
++    rwa [show 2 * 2 ^ J = P by omega] at this
++  have many {α : Type} {g : Nat → α} {T p : Nat} (h : ∀ t, T ≤ t → g (t + p) = g t) (m t : Nat)
++      (ht : T ≤ t) : g (t + m * p) = g t := by
++    induction m with
++    | zero => simp
++    | succ m ih => rw [Nat.succ_mul, ← Nat.add_assoc, h _ (by omega), ih]
++  constructor
++  · rintro ⟨T, p, hp, h⟩
++    refine ⟨max T (2 * P + J + (c - e).natAbs), 2 * P * p, Nat.mul_pos (by omega) hp, ?_⟩
++    exact (period_beyond x e c (by omega) h0 h1 p _ (by omega)).mp fun t ht =>
++      many (g := fun t => evol x t c) h (2 * P) t (by omega)
++  · rintro ⟨T, p, hp, h⟩
++    refine ⟨max T (2 * P + J + (c - e).natAbs), 2 * P * p, Nat.mul_pos (by omega) hp, ?_⟩
++    exact (period_beyond x e c (by omega) h0 h1 p _ (by omega)).mpr fun t ht =>
++      many h (2 * P) t (by omega)
++
++/-! ### Problems 1 and 2 -/
 +
 +theorem seed_west (p : Int) (h : p < 0) : seed p = false := by simp [seed]; omega
 +
 +theorem center_eq : (fun t => evol seed t 0) = center := funext fun t => evol_seed t 0
++
++/-- Problem 1 beyond any wheel. For every `J`, the centre column of the single seed is eventually
++periodic exactly when its tick-by-tick count on the wheels after `J` is. -/
++theorem problem1_iff_beyond (J : Nat) :
++    Problem1 ↔
++      ¬ ∃ T p, 0 < p ∧ ∀ t, T ≤ t → eastDefect seed 0 J 0 (t + p) = eastDefect seed 0 J 0 t := by
++  rw [← periodic_iff_beyond seed_west J 0, center_eq]; rfl
 +
 +/-- Problem 2 beyond the settled edge. For the wheels of the single seed and any choice of doublings
 +`J n` with `2 ^ J n = o(n)`, Problem 2 is the statement that the centre's charge after the cut is

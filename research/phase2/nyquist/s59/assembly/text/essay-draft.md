@@ -3,9 +3,9 @@ Template: ComputationalEssay
 Name: Period doublings cut the settled left side of Rule 30 out of every column's balance
 Author: {AUTHORS}
 Date: 2026-12-24
-Description: The settled western diagonals of Rule 30 add a drift to a column's signed count that is fixed by two alternating sums, and that drift is zero at every period doubling with an even clock.
+Description: What the settled western diagonals of Rule 30 leave of a column's balance and of its periods, and where a bias or a period of the centre would have to come from.
 Abstract: {ABSTRACT}
-Keywords: [Rule 30, Rule 30 Prize, Problem 2, cellular automata, left diagonals, period doubling, density]
+Keywords: [Rule 30, Rule 30 Prize, Problem 2, Problem 1, cellular automata, left diagonals, period doubling, density]
 Sources: ["[G. P. J. W. Quint and Gemini, Additive Null Green's Functions, Western-Cone Defect Equivalences, and Tauberian Moment-Ray Laws](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4)", "[G. P. J. W. Quint and Gemini, Left-Diagonal Anti-Periodicity](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261101-5da074)", "[Rule30RootedWhiteReturns](https://github.com/WolframInstitute/Rule30PrizeKit/blob/ef77d0f/lean/Ruliology/CellularAutomata/Rule30RootedWhiteReturns.lean)", "[Eric S. Rowland, Local Nested Structure in Rule 30](https://www.complex-systems.com/abstracts/v16_i03_a04/)"]
 ---
 
@@ -24,7 +24,8 @@ is Problem 2. So where does the bias of the settled wheels go?
 
 This essay computes it exactly. Most of it cancels by itself. What
 survives is one number for each pair of neighbouring wheels, and that
-number is zero wherever the period doubles.
+number is zero wherever the period doubles with an even clock. The same
+calculation then says where a period of the centre would have to come from.
 
 ```wl
 rows = CellularAutomaton[30, {{1}, 0}, 400];
@@ -77,15 +78,15 @@ A wheel of one solid colour has $A_j = 0$, however biased it is. That is
 where the bias goes: a constant colour is counted with a plus and a minus
 in turn. Only a pattern that keeps step with the alternation survives.
 
-Call what the wheels up to $J$ leave of the column its *rest*. The theorem
+Call what the wheels up to $J$ leave of the column at each tick its *rest*. The theorem
 `prefix_drift` says that in the centre column every $2P$ ticks add exactly
 
 $$(-1)^J\,(A_J - A_{J+1})$$
 
-to the rest, from an explicit tick onward. The same holds in every column
+to the accumulated rest, from an explicit tick onward. The same holds in every column
 of every row in which these two wheels repeat, with the sign fixed by
-$J$ and the column's distance from the edge. By `rest_bounded_iff` the rest
-is bounded exactly when $A_J = A_{J+1}$.
+$J$ and the column's distance from the edge. By `rest_bounded_iff` the
+accumulated rest is bounded exactly when $A_J = A_{J+1}$.
 
 For the first cuts of the single seed, the rest gained per tick is:
 
@@ -121,8 +122,8 @@ of the left side doubles, as Rowland described. Three things follow.
 
 So the cuts at $J$, $J+1$ and $J+2$ are all balanced. The theorem
 `doubling_window` gives more than a zero average: over *every* later
-window, of any length and in any column, the rest is at most $p+1$. In
-direct simulation the largest rest is exactly 3 at the doubling with
+window, of any length and in any column, the rests add up to at most $p+1$ in
+size. In direct simulation the largest sum is exactly 3 at the doubling with
 $p = 2$ and exactly 5 at the one with $p = 4$, in each of seven columns
 tried, so the bound cannot be lowered in general. At $p = 8$ it is 5
 against a bound of 9.
@@ -139,7 +140,7 @@ Graphics[MapThread[{#2, Line[Transpose[{Range[400], total[#1]}]], Text[Row[{"cut
 ```
 
 The cuts at 2 and 6 drift. Those at 7 and 28 stay near zero. Over the
-windows that start at tick 30 or later the largest rest at cuts 7, 8 and 9
+windows that start at tick 30 or later the largest sum at cuts 7, 8 and 9
 is 3, and from tick 110 it is 5 at cuts 28, 29 and 30.
 
 ```wl
@@ -149,7 +150,7 @@ spread[cut_, a_] := With[{acc = total[cut][[a ;;]]}, Max[acc] - Min[acc]];
 
 ## From the first tick, and beyond any depth
 
-The window bound starts at an explicit tick. Before it, a rest can change
+The window bound starts at an explicit tick. Before it, the sum can change
 by at most a fixed amount per tick, so the whole history has a bound too.
 Let the doubling hold from tick $S$, and let the column be $D$ sites from
 the edge the wheels are counted from. For every $n$ and all three cuts, `doubling_total` gives
@@ -179,7 +180,7 @@ centre column of the single seed the left side of this equivalence is
 Problem 2 (`problem2_iff_beyond`). `balance_along` is the same statement with
 the dates and clocks left free, so an earlier date for a doubling lets the cut go deeper.
 
-The two doublings above hold from ticks 2 and 31. The list gives the largest
+The two doublings at wheels 7 and 28 hold from ticks 2 and 31. The list gives the largest
 value of the left side for $n \le 400$ at each cut, and the bound at $J$.
 
 ```wl
@@ -187,14 +188,60 @@ largest[J_, S_, p_] := {Table[Max[Abs[total[J + i]]], {i, 0, 2}], 2 S + 3 p + J 
 {largest[7, 2, 2], largest[28, 31, 4]}
 ```
 
+## Between two doublings
+
+Take two doublings, with clocks $p$ and $q$. Each cut leaves little over a
+late window, so the wheels between them count for little too. By
+`strip_window` their signed count over any later window of any column is at
+most $(p+q+2)/2$ in size. The distance between the doublings does not matter.
+For wheels 8 to 28 the bound is 4. For the centre, over windows between
+ticks 110 and 400, the largest sum is 3.
+
+```wl
+strip = (total[28] - total[7])/2;
+Max[strip[[110 ;;]]] - Min[strip[[110 ;;]]]
+```
+
+So each doubling settles one more block of wheels, up to a few units. What
+stays unknown always lies beyond the last cut.
+
+## Periods, after any wheel
+
+The rest at a single tick is one reading of wheel $J$ or $J+1$, with a sign.
+After $2P$ more ticks the ray stops on the same wheel $P$ ticks later, and the
+sign is the same because $P$ is even. So the rest itself repeats every $2P$
+ticks (`rest_period`), at every cut, whether it drifts or not.
+
+Let $q_J(t)$ be the signed count on the ray from tick $t$, on wheels after
+$J$ only. A cell's $\sigma$ is the rest plus $2q_J(t)$. From a late tick on, the
+column therefore has a period divisible by $2P$ exactly when $q_J$ has it
+(`period_beyond`). Any period can be multiplied up to one of these. Hence, on
+every row with a leftmost black cell, in every column and after every wheel
+$J$, the column is eventually periodic exactly when $q_J$ is
+(`periodic_iff_beyond`). Problem 1 says that the centre of the single seed
+is not eventually periodic. For each $J$ it is therefore the statement that
+$q_J$ is not eventually periodic (`problem1_iff_beyond`). The settled wheels
+up to $J$ make no difference to it.
+
+At cut 10 the two wheels have period 4. The cell compares the centre with
+itself 8 ticks later, and $q_{10}$ with itself 8 ticks later. They fail at
+the same ticks.
+
+```wl
+q[cut_, t_] := ray[t, steps[cut, t]];
+differ[f_] := Select[Range[200, 260], f[#] != f[# + 8] &];
+{differ[s[#, 0] &] === differ[q[10, #] &], Length[differ[s[#, 0] &]]}
+```
+
 ## What this does not show
 
-The equivalences move the question. They do not answer it. The count
+The equivalences move the questions. They do not answer them. The count
 beyond the cut has no bound here, and by the inequality above it equals half
-the column's own balance up to a bounded error. What is gained is a
+the column's own balance up to a bounded error. Nor do we show that $q_J$
+never repeats. What is gained is a
 location. No bias of the centre can come from the settled western wheels,
-taken as a block up to a doubling, and any proof of Problem 2 along these
-rays has to control the wheels beyond it.
+taken as a block up to a doubling, and they cannot decide whether it repeats.
+Any proof along these rays has to control the wheels beyond the cut.
 
 A cut between doublings usually does drift, so its block of wheels cannot
 simply be dropped. At 306 of the first 401 cuts the drift is not zero.

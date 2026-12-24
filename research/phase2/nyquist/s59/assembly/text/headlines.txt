@@ -1,9 +1,14 @@
 Rule30Submission.prefix_drift
 Rule30Submission.rest_bounded_iff
+Rule30Submission.rest_period
 Rule30Submission.doubling_window
 Rule30Submission.doubling_total
+Rule30Submission.strip_window
 Rule30Submission.exists_doubling
 Rule30Submission.doubling_early
 Rule30Submission.balance_along
 Rule30Submission.balance_slow
+Rule30Submission.period_beyond
+Rule30Submission.periodic_iff_beyond
+Rule30Submission.problem1_iff_beyond
 Rule30Submission.problem2_iff_beyond

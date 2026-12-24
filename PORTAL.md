@@ -1,13 +1,13 @@
-<!-- portal-list: 2026-12-24 13:40 UTC, 719 entries, 95 portal-only -->
+<!-- portal-list: 2026-12-24 15:04 UTC, 720 entries, 95 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 13:40 UTC (719 entries)
-and kit main `ef77d0f`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-24 15:04 UTC (720 entries)
+and kit main `daab813`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Four of the 719 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Four of the 720 entries remain Lean Unverified.
 
 ## Why it exists
 
@@ -76,7 +76,7 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
 | [R30-20261224-280c15](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-280c15) | 2026-12-24 | Andrada Vatamanu; Hora (OpenAI ChatGPT); OpenAI Codex | Lean Unverified | On the singleton, an eventual aligned `001` or `011` centre clock is equivalent to an aligned tail language on fixed columns −4 and −5 (`ordered_columns_iff`). The integer sum also suffices, with a no-isolated-letter condition on the `001` witness (`sum_columns_iff`). | [PR #804](https://github.com/WolframInstitute/Rule30PrizeKit/pull/804). The statements characterise eventual period three and leave its exclusion open. S58 instead bounds finite coupled entry from a prescribed periodic word. | S |
-| [R30-20261224-50be59](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-50be59) | 2026-12-24 | ours | Lean Verified, Human Verified | Two adjacent western diagonals k−1,k repeating with period p≥1 from T bound white runs at age a≥T+4p²+3p+1 and edge distance m≥k+4p+3 by L+k≤m+2, giving L+14⌊log₂ a⌋+87,656≤m for a≥262,144 and 2m≥a (`white_run_of_pair`, `every_column`). | S57, [PR #802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) (accepted in substance with requested proof edits). | L |
+| [R30-20261224-57f791](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-57f791) | 2026-12-24 | ours | Lean Verified, Human Verified | The settled western clock bounds black runs with slope 84 and coupled-clock entries with slope 28, and gives driven logarithmic windows with slope 14. | S58, [PR #805](https://github.com/WolframInstitute/Rule30PrizeKit/pull/805) (open). | L |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 

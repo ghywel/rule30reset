@@ -1,2 +1,2 @@
-Rule30WesternCut: pass, 9/9, replay {'constants': 194, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
+Rule30WesternCut: pass, 14/14, replay {'constants': 222, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0
 Rule30AntitheticGreenAndTauberian: pass, 7/7, replay {'constants': 313, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0

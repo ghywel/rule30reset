@@ -2934,7 +2934,8 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   #789, #504 and #502, and our records, under Nyquist, alternating sum, Green, cone charge, null defect, telescoping,
   antiperiod and discrepancy. Web papers were read by abstract only.
 - **Extended** (M341, [assembly](research/phase2/nyquist/s59/assembly/README.md)): any cuts J(n) at even doublings with
-  2^J(n) = o(n), and a bound from tick 0.
+  2^J(n) = o(n), and a bound from tick 0. After R415 (M342): the count between two doublings, and Problem 1 as
+  "the tick-by-tick count beyond wheel J is not eventually periodic", for every J. No earlier form found.
 - **Chain.** `problem2_iff_beyond` is close to a chain of the known parts. The drift law, its criterion and the bound
   p + 1 are not.
 

@@ -1,4 +1,4 @@
-"""claudeM5 (S58 assembly, M339): put the README rows of the S58 kit commit in place.
+"""claudeM5 (S58 assembly, M339, M342 for kit main daab813): put the README rows of the S58 kit commit in place.
 usage: python3 -I rows.py KIT/lean/README.md [PORTAL_ID]   (without an id the rows carry the placeholder R30-ID)
 """
 import sys
@@ -51,10 +51,6 @@ assert len(at) == 1 and not any('`Rule30BlackClockReach` |' in l for l in lines)
 s = '\n'.join(lines[:at[0] + 1] + rows + lines[at[0] + 1:])
 # modules this commit extends: new public names, and one shorter sentence where a row would pass 1,900 characters
 r('`advance`, `boundary`, `run_at`,', '`settled_tile`, `lap`, `climb`, `prefix_or_anchor`, `log_rung`, `advance`, `boundary`, `run_at`,')
-r(' Uses `Rule30EdgeLocation.locate`, `Rule30ErrorEdge.agree_after`, `Rule30ForcingSets.periodic_pair_black` and '
-  '`Rule30CenterRuns.preRow_step`.', ' The clock lemmas `settled_tile`, `lap`, `climb` and `prefix_or_anchor` apply to any row.')
-r(' Under these tests no row has alternating triples ending at every i with k ≤ i < z and a white interval from z+2 to m, '
-  'for any z ≥ k.', ' Under these tests no row alternates from k to z and is white from z+2 to m (`forbidden_row`).')
 r(' The proofs decide Boolean identities on a window of at most nine wheels.',
   ' Every such array comes from a configuration (`exists_configuration`).')
 r(' Black-parent absorption is the recruiting step of `Rule30HealingBound`; white-parent memory appears inside '
