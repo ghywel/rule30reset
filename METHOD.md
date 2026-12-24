@@ -551,6 +551,30 @@ run `lean --run tools/KitScope.lean MODULE[,MODULE] FULL_NAME ...` with fully qu
 It reports extra declarations and identical theorem types. Account for generated names, useful independent
 results and semantic duplicates by hand. See the [S49 example](research/phase2/tensor/s49/release/scope/README.md).
 
+### What the maintainers ask for in a kit module
+
+Their requests on our pull requests repeat (#718, #719, #765, #780, #782, #787, #788, #802). The proposer keeps to this
+list, claudeM5 checks it when assembling the kit form, and the release review checks it again.
+
+1. **One copy of everything.** Use the kit's definitions and lemmas (#719, #802). Search the kit for the *conclusion*
+   of each new lemma, private helpers included, under other hypotheses and names. If the kit's version is too narrow,
+   generalise it in its own module and derive the old statement from it (#782).
+2. **The general statement.** Prove it for any family, period or length that the argument allows. A single word or
+   pattern stays in the essay (#788).
+3. **Lemmas live where they belong.** A result that extends an existing module goes into that module, next to the one
+   it extends, with its credit in that module's row (#802).
+4. **Public and named for what it says.** A helper that other proofs could use is public, with a descriptive name
+   (#802).
+5. **Only what the main theorems need.** Remove weaker versions, special cases and unused helpers. A separate topic
+   gets its own module and row (#765). KitScope finds the unused ones.
+6. **Plain proofs.** State finite checks as `by decide +kernel`. Staging for the verifier's stack belongs in the portal
+   form only (#802).
+7. **Text.** No bold in docstrings (#780, #781). Docstrings say what is proved and name no contributors; credits are in
+   the README row (#787). The row is at most 1,900 characters (#718) and its list of theorems matches the module
+   (#802). The catalogue count is left to the maintainers.
+8. **After a request,** add a new commit and update the pull request's text. The posted headlines keep their
+   statements.
+
 ### The steps
 
 **Any worker may propose a submission. A worker of a different model reviews it, GPT for Claude and Claude for GPT,
