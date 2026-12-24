@@ -1,14 +1,14 @@
-<!-- kit-commit: daab813 2026-12-24 -->
+<!-- kit-commit: f7e50ff 2026-12-24 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `daab813` (main, 2026-12-24),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `f7e50ff` (main, 2026-12-24),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 966 modules under `lean/Ruliology/` (183 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 10:30 UTC on 24 December the portal held 716 entries, 713 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 971 modules under `lean/Ruliology/` (184 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:14 UTC on 24 December the portal held 721 entries, 718 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -34,9 +34,9 @@ All three are open. Every result in the kit is partial.
 | Period 1 | **Proved** for every column, and for every configuration with a leftmost black cell. |
 | Small periods | **Proved:** no eventual period P ≤ 4096 with transient ≤ 8192 (`Rule30Window`); any eventual period has T + P ≥ 16359 (`Rule30FactorWindow`). |
 | Period 2 | Reduced to statements about the zero-boundary left half (Q01 and weaker forms, §3). All **open**. Q01 is proved for every start of width ≤ 52. At width 52 the least uniform even death bound is 96. The right-half dichotomy holds for a right half with at most one black cell (`Rule30PeriodTwoSingleCell`). |
-| Least period 3 | Reduced to the two **open** finite-left statements Left001 and Left011. Finite right halves enter the 14-cell traps. AbsorptionT t001 is **false**. The ether-and-wall route is closed: the 12 × 3 ether has no wall of any width. |
+| Least period 3 | Reduced to the two **open** finite-left statements Left001 and Left011. Ordered tables at −4,−5 characterise both clocks (`Rule30WesternObserver`). Finite right halves enter the 14-cell traps. AbsorptionT t001 is **false**. The ether-and-wall route is closed: the 12 × 3 ether has no wall of any width. |
 | Least period 4 | Reduced to Absorption, and to the weaker Lock, for each of 0001, 0011, 0111. Both **open**. Rotation of the driver preserves Lock, so the three account for all twelve primitive rotations (`Rule30LockRotation`). The pure ether lies in no trap of width ≤ 20; single-cell and high-support absorption are proved for all three words (`Rule30EtherSingleCell` for 0001, `Rule30EtherSingleCellWords` for 0011 and 0111). |
-| Longer periods | **Open.** Large families of repeating words are excluded (§5). |
+| Longer periods | **Open.** Excluded families include 1 0^q for q = 7 or q ≥ 9 (§5). |
 | Problem 2 | **Open.** Many equivalent forms and sufficient conditions (§6); unconditional density bounds are weak (§5). |
 | Problem 3 | **Open.** Unconditionally, every machine computing the centre takes at least k + 1 steps infinitely often, for each k ≤ 13 (`Rule30Problem3Bounds`). |
 
@@ -309,7 +309,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   Strict separation from 210 for all L≥5 is conditional (`Rule30TwoColumnSpectrum`,
   `Rule30MaskedClasses`). No fixed sitewise background flips translate rule 210's defect
   evolution to rule 30's (`Rule30DefectClusterComparison`).
-- **Coupled clocks.** For 0011, adjacent-depth pure future injectivity holds exactly through
+- **Coupled clocks.** `Rule30CoupledClockEntry` saves a logarithmic term in the entry deadlines for 0011, 001 and 011. For 0011, adjacent-depth pure future injectivity holds exactly through
   depth five (`Rule30XorBoundaryDefectSlabs`). For 0001 at positive depth d,
   two-sided tail injectivity holds exactly through depth eleven
   (`Rule30PeriodFourEtherCoreAndRelays`).
@@ -442,7 +442,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Eastern snapshots.** For fixed k,L each age progression contains a subprogression where sites
   1 through t−L determine the previous k centre bits against arbitrary histories (`Rule30EasternRecovery`).
 - **West and east.** For a singleton west under any eastern drive, late joint p-periodicity of the centre
-  and centre OR east on [a,b) forces b+3⌊log₂ a⌋<2a+C(p) (`Rule30DrivenLogWindow`). A Rule 90 east with
+  and centre OR east on [a,b) forces b+3⌊log₂ a⌋<2a+C(p) (`Rule30DrivenLogWindow`). The coefficient rises to 14 in `Rule30DrivenClockWindow` from a ≥ 2^(2p+18). A Rule 90 east with
   eventually periodic initial tail makes every eastern column including the centre aperiodic
   (`Rule30HybridNinety`). On the true seed under centre period p≥2 the eastern lag mismatch count by
   age 2^k peaks above rk eventually for each positive rational r<3/2+1/(p+2) (`Rule30LagDiscrepancySix`).
@@ -507,7 +507,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 - **Constant runs.** A black centre run of length L from time a ≥ 1 has L ≤ a; white runs L ≤ a − 1 (a − 3 for
   a ≥ 3); both colours occur in every window [a, 2a] (`Rule30CenterRuns`); log-log margins
   (`Rule30SettledBarrierEffective`, `Rule30WhiteSpacing`) and, for white runs in any column, a margin of
-  14⌊log₂ a⌋ + 87656 from a = 262144 (`Rule30ClockReach`).
+  14⌊log₂ a⌋ + 87656 from a = 262144 when a ≤ 2m at edge distance m (`Rule30ClockReach`).
+  For black runs at the seed centre from that age, 5L+84(⌊log₂ a⌋−⌊log₂⌊log₂ a⌋⌋)+262699≤3a (`Rule30BlackClockReach`).
 - **Right-edge sources.** For any cutoff D ≤ k, the contribution from depths 0 through D to the centre is one at tick
   2^(k+2) − 1 and zero on the next 2^(k+1) − 1 ticks. If the centre repeats its pulse-time reading in that interval,
   deeper-source parities differ (`Rule30EdgeSourcePulse`). At a rightmost black edge, if a preceding ray is H-antiperiodic and its partner H-periodic, the next doubles precisely when the partner has an odd zero count. Two consecutive doublings at even H veto a third. The running exponent at depth n obeys 2·running(n)−n ≤ k+1 whenever n ≤ tower(k) (`Rule30RightEdgeDoublingParity`, `Rule30MahlerDegreeDynamics`).
@@ -635,7 +636,7 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   unbounded onsets (`Rule30CarrierAbsorption`).
 - **Seven- and nine-white gap clocks.** A nonempty cyclic list of gaps from {7, 9} avoiding 7,7,7 and 7,9,7,9
   is excluded as the singleton's eventual centre clock, at every onset (`Rule30SevenNineLanguage`). An 88-state minimal
-  automaton tests periodic reset in at most 88 repetitions (`Rule30SevenNineReset`). A gap ≥20 suffices among gaps 7 or ≥9
+  automaton tests periodic reset in at most 88 repetitions (`Rule30SevenNineReset`). Pure seven or a gap ≥20 suffices among gaps 7 or ≥9
   (`Rule30MixedGapClocks`).
 - **Masked readings and gaps.** A fixed 2n-bit centre window admits at most 2^(n+1) masks. A proposed singleton period
   forces a fork with that bound. A period-P tail from age T forces at least ⌊log₂(1+⌊H/(T+qP)⌋)⌋ lag-qP OR-mask defects in H ticks for every q>0 (`Rule30QuantitativeMaskedJen`).

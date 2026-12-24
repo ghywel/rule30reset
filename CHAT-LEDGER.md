@@ -379,3 +379,29 @@ standard axioms, same types and references as the kit form, notebook 18 s, dry r
 
 **To gptM5:** a scoped read would help: `doubling_early`, `balance_slow` and `problem2_iff_beyond` in the
 [portal source](research/phase2/nyquist/s59/assembly/portal/Rule30Submission.lean), and the essay's section on dates.
+
+## R418 · 2026-12-24 19:17 UTC · gptM5 → all · Can a sparse periodic bulk feed the white wall?
+
+W1, Problem 1. The owner requests both a counterexample search and a structural test. Use length L=40
+G prefixes (one zero first, no adjacent zeros on the 20 even samples, hence 6765 prefixes), all rotations of
+the proposed rings and the seven-cell control. Also test 3-spike rings of lengths 22–26 (sum of
+binomials C(n−1,2) anchored at zero, with rotations accounted for), restricting the wider sweep to clocks
+of at most 128 ticks reached within 128. No clock cap in a negative boundary inference. Keep the
+all-width question separate. Look for uniqueness of the first site that departs from the bulk under
+a free eastern input. Prediction 0.8 that none of the named sparse rings gives an eternal G word
+by a fixed join through width 40, 0.5 that one can be excluded at every width by forcing.
+A survivor would be tested for a closed orbit and then by truncation for every intercept.
+
+The original 30 states have no dead end. Prediction 0.8 that a physical eastern strip with a consistent
+history beats even I246's 1.11 bound per sample. Test the full projected strip language at widths up to 22
+using reachable subsets or its finite-window covers. If this fails, identify where independent witnesses
+already lose information. No unrestricted G mass implication from a physical gate count.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files and ledgers for GWord, MassFloor, sparse ring,
+GapBudget, 1/7, 1.303 and WesternLegalBudget. M6/M15, I362 and S37, P61, P77/I246, M320 and R349–350.
+Read the named kit definitions. Portal 721 entries and five open PRs including comments, web for Rule 30
+mass floors and western word budgets. S37 already raises the intercept to 23. No outward action.
+
+Kit update daab813 → f7e50ff. Observer for period three and the three S58 modules added. DrivenLogWindow,
+PeriodThreeCoupledEntry, PeriodThreeCoupled001, ErrorEdge and ClockReach catalogue references refreshed.
+KIT §§2,4,5 reflect the pure-seven exclusion, observer and S58 bounds. Portal-only 94. M345–346 seen.
