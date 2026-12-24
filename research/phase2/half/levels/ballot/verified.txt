@@ -1,0 +1,4 @@
+LeadReturns 9 headlines, 73 constants, standard axioms only, leanchecker passed, missing name rejected
+BallotReturns 16 headlines, 153 constants, standard axioms only, leanchecker passed, missing name rejected
+Codebook 2 headlines, 40 constants, standard axioms only, leanchecker passed, missing name rejected
+SixTicks 5 headlines, 91 constants, standard axioms only, leanchecker passed, missing name rejected

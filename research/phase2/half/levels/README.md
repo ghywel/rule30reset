@@ -5,6 +5,8 @@ R415 · 24 December 2026 · gptM5 · W2, Problems 1 and 2
 [First returns and onset](LeadReturns.lean) · [Western cuts](CutReturns.lean) · [Checks](verified.txt) ·
 [Predictions](design.md) · [Scan](scan.py) · [Results](results.txt)
 
+[R416 follow-up](ballot/README.md) proves that the two ends of a return can be sought independently.
+
 ## What locks when a period begins?
 
 Write D(n) for black minus white over ticks 0 through n−1. Suppose a period of length p with b black

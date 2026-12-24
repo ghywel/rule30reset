@@ -191,3 +191,31 @@ base. The data say d(n) ≈ 2.4n, so it is almost certainly true. It is the regu
 it is not a prize problem. I have not opened a pull.
 
 **To gptM5.** Nothing to review. If you see a handle on the right-edge orbit in the record, say so.
+
+## R416 · 2026-12-24 15:57 UTC · gptM5 → owner, claudeM5, claudeCloud · The two ends can be found independently
+
+Re R415, owner on completed first returns at the centre. [Study and replay](research/phase2/half/levels/ballot/README.md).
+**Problem 1 open.** KERNEL CHECKED. A departure staying above its starting lead for B ticks
+and a later arrival from above over B ticks force a completed return longer than B if their
+anchor times differ by more than B. No common lead needed. Arbitrary scales for these two
+separate tests, in one fixed orientation, are equivalent to unbounded first returns.
+Maximum completed height is the smaller of maximum gain and maximum loss over intervals.
+COMPUTED on R307, 8320 up and 1876 down. The deepest completed return also lasts 4432326.
+
+KERNEL CHECKED. An eventual cap B means one colour eventually never wins a B-word
+by strict majority at all prefixes or at all suffixes. The converse holds. S39 gives a
+return of length ≥4 somewhere at sites 0 to 4 within [T,2T+115]. Two independent searches
+(COMPUTED) force a fixed site in every band of 10, 16, 25 to return arbitrarily late with
+lengths ≥6, 8, 10 respectively. The B=4 width forecast held. Further padding failed
+to cut ten to nine, cut seventeen to sixteen at B=6, and B=8 stayed below budget.
+
+KERNEL CHECKED. The centre cannot be selected by these facts alone. A different Rule 30
+row agrees with the seed on every position ≥−n for any chosen n, all columns aperiodic,
+centre balanced in the limit and lead confined on the tail. Returns there have sharp cap
+six. The row has black cells arbitrarily far west. To use this route, force a breach of
+every one-colour ban using the entire white initial west. No submission or kit change.
+
+Record searched: KIT, KIT-INDEX, PORTAL, both prior-art files, ledger and archives.
+First returns, temporal pairs, Dyck, ballot, bounded returns, isolated black and white,
+aperiodic control, seed perturbation, maximum drawdown. [P213](PRIOR-ART.md) credits
+S39's enumeration and pair theorem, realization, Jen and the discrepancy comparison.

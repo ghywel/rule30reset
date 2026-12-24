@@ -2966,3 +2966,22 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   Lead 5's "multi-thousand-state" bound is wrong (the certificate gives 2 states). Its d(k) bound is true but far
   weaker than the data, d(33) = 79. Its one-tape extension is a finite case of a known kind.
 - **Open.** d(n) < 2^(n−E) infinitely often, for every E, would show the diagram is automatic in no base.
+
+## P213 · 2026-12-24 · Completed returns, independent tests and a bounded counterexample
+
+- **Ours.** [R416](research/phase2/half/levels/ballot/README.md), KERNEL CHECKED. Separate tests
+  for the two ends, the fixed-scale winning-word criterion, the identity for maximum height, a
+  five-column deadline and the sharp six-tick whole-line control. Three wider bands COMPUTED.
+- **Known.** P211 covers the period obstruction. S39's `Rule30TemporalPairs.pairs_and_run_ends`
+  and `repeats_at_left_edge` at kit `daab813` supply the doublets. Its `aperiodic_control`
+  constructs a whole-line row missing doublets with every column aperiodic. We reuse the enumeration
+  in `Rule30Certificates/TemporalPairsControl.lean` (`described`, `described_bounded`).
+  `Rule30Realization.realize`, `lc_congr` and `seed_perturbation` already give the arbitrary
+  centre and finite matching argument. Here a choice of 0110 or 1001 keeps the lead bounded,
+  escapes all periodic columns and matches the seed through any fixed tick. The strip test uses
+  `Rule30FiniteConfigs.jen` and the modulus-two component method. The kit's `BoundedRemainder.problem1_of_oscillating_discrepancy`
+  takes positive and negative departures from the origin. We allow arbitrary interval endpoints.
+- **Found by** searching the record for temporal pairs, aperiodic control, first returns, Dyck,
+  ballot, isolated colours, bounded returns and seed perturbation. Drawup and maximum drawdown
+  missed the kit's oscillating discrepancy, located through R415 and the equivalents catalogue.
+  No priority claim. The codebook is regenerated from the pinned upstream file.
