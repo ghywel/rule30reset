@@ -3082,3 +3082,7 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
 The [trial](research/phase2/sparsebulk/s60/review/README.md) uses both and shares the late counting
 injection with the two older budgets. Its rate 1371/1250 crosses the common cut 4^(1/15) for 15 and 30.
 This strengthens S60 within the same submission. The 2,141 constant is a separate integer computation.
+
+**M349, packet b.** Same rate and tests from a 25-cell strip, with 662 states and factor 121,000,000. Kit `f1a4616`, 724 portal
+entries and seven open pull requests (by title) checked again. Nothing equivalent. Greedy merging of automaton states is standard and not
+claimed as new.

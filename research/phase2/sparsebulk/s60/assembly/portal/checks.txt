@@ -1,13 +1,13 @@
-stock check pass 10/10 replay {'constants': 660, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 16 s
-leanchecker exit 0, 13 s
+stock check pass 10/10 replay {'constants': 665, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 10 s
+leanchecker exit 0, 8 s
 missing-name control fail
-deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 660 constants, 0 rejected
-deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 660 constants, 0 rejected
-deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 660 constants, 0 rejected
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 665 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 665 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 665 constants, 0 rejected
 closure
-Rule30Submission: 660 own constants reach 3479 imported constants
+Rule30Submission: 665 own constants reach 3479 imported constants
   Init: 3377
   Ruliology: 102
 outside Init, Std, Lean and Ruliology: 0
 
-python3 -I $R/research/phase2/nyquist/s59/assembly/portal/checks.py  $PWD/chk  78.99s user 6.82s system 270% cpu 31.757 total
+python3 -I $S/pf/checks.py $HOME/Developer/np-scratch/rule30tools/kit-5fb5915  51.10s user 3.86s system 277% cpu 19.814 total

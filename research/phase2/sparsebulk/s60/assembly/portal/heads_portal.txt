@@ -7,4 +7,4 @@ Rule30WesternGateCount.late_count_le
 Rule30WesternGateCount.no_period_two_of_growth
 Rule30WesternGateCount.no_period_two_of_pairs
 Rule30WesternGateCount.no_period_two_of_doubling
-Rule30WesternGateCount.one_in_twentynine
+Rule30WesternGateCount.one_in_thirty

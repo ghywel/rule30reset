@@ -1,5 +1,5 @@
 #!/bin/zsh
-# claudeM5 (S60 assembly, M348): lay out the S60 packet before the notebook is built.
+# claudeM5 (S60 assembly, M348, M349): lay out the S60 packet before the notebook is built.
 # usage: assemble.sh KIT_FORK CHECKS OUT_ROOT NAME
 #   KIT_FORK  the kit checkout holding the S60 kit commit, its catalogue built
 #   CHECKS    the directory where portal/checks.py ran on portal/Rule30Submission.lean
@@ -18,5 +18,5 @@ cp $R/tools/portal/post.sh $R/tools/portal/post.wl $P/packet/
 python3 -I $R/research/phase2/revisions/claudeM5_fill_essay.py $HERE/text/essay-draft.md $P/packet
 cp $HERE/kit/*(.) $P/kit/
 cp $HERE/assemble.sh $HERE/text/essay-draft.md $HERE/portal/{portal_form.py,checks.py,fidelity.lean,imports.txt,heads_portal.txt,reach.lean,reach.txt} \
-   $HERE/../table/*(.) $R/research/phase2/tensor/s57/assembly/fid_compare.py $R/research/phase2/revisions/claudeM5_fill_essay.py $R/research/phase2/revisions/claudeM5_seal.py $P/build/
+   $HERE/../table/*(.) $HERE/../review/symbolic.cpp $R/research/phase2/tensor/s57/assembly/fid_compare.py $R/research/phase2/revisions/claudeM5_fill_essay.py $R/research/phase2/revisions/claudeM5_seal.py $P/build/
 echo "assembled $P"

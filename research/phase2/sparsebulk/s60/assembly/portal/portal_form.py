@@ -8,6 +8,7 @@ byte, in nested namespaces of the same names. The three S60 modules are carried 
 import re, sys, collections
 K = sys.argv[1] + '/Ruliology/CellularAutomata/'
 CARRY = [  # module, whose, scaffolding opened before its declarations
+ ('Rule30DrivenRightCode', 'the driven right half (Katip Kurtuluş)', ''),
  ('Rule30AlternatingArrivals', 'the alternating centre', ''),
  ('Rule30CoincidentForks', 'the rule for a whole history (bair82)', ''),
  ('Rule30WesternReferences', 'the western prefix and the gate', 'open Rule30CoincidentForks'),

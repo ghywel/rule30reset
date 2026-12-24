@@ -1,9 +1,8 @@
    1  TYPE differs
- 406  auxiliary (compiler-generated)
+ 409  auxiliary (compiler-generated)
   26  identical (ctor)
- 103  identical (def)
+ 104  identical (def)
    6  identical (induct)
-  72  identical (thm)
-   1  same type and references; value differs only in auxiliaries (def)
-  45  same type and references; value differs only in auxiliaries (thm)
+  73  identical (thm)
+  46  same type and references; value differs only in auxiliaries (thm)
    TYPE differs _priv.Ruliology.CellularAutomata.Rule30GateCover.out_round

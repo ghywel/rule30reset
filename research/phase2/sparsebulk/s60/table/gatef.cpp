@@ -22,7 +22,7 @@ struct Hash {
 int main(int argc,char**argv) {
     if(argc<3) return 1; string wf=argc>4?argv[4]:""; int ages=argc>3?stoi(argv[3]):35;
     int w=stoi(argv[1]);
-    if(w<1||w>24)return 1;
+    if(w<1||w>25)return 1;
     int n=1<<w;
     auto step=[&](int r,int c,int f){return (((r<<1)|c)^(r|(r>>1)|(f<<(w-1))))&(n-1);};
     vector<array<int,4>> next(n);
@@ -34,6 +34,7 @@ int main(int argc,char**argv) {
         if(seen[t]!=0){seen[t]=0;core.push_back(t);}
     }
     if(!wf.empty()){ifstream f(wf);vector<char> ok(4096,0);int x;while(f>>x)ok[x]=1;core.clear();for(int r=0;r<n;r++)if(ok[r&4095])core.push_back(r);}
+    if(ages<0){core.resize(n);iota(core.begin(),core.end(),0);} // every row, white first
     int turn=0;
     for(int age=1;age<=ages;age++){
         Rows dst;
@@ -55,7 +56,7 @@ int main(int argc,char**argv) {
     };
     add(core);
     for(size_t i=0;i<states.size();i++){
-        if(saved>200000000||states.size()>1500000) {
+        if(saved>700000000||states.size()>1500000) {
             cout<<" UNKNOWN subsets "<<states.size()<<" saved "<<saved<<endl;
             return 2;
         }

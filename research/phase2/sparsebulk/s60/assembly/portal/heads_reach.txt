@@ -7,4 +7,4 @@ vocabulary_le_words
 no_period_two_of_growth
 no_period_two_of_pairs
 no_period_two_of_doubling
-one_in_twentynine
+one_in_thirty

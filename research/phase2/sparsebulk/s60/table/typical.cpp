@@ -16,7 +16,7 @@ int main(int c,char**v){int T=atoi(v[1]);int seeds=atoi(v[2]);int warm=atoi(v[3]
   seqs.push_back(o);}
  double prev=0;for(int m=1;m<=60;m+=(m<8?1:4)){unordered_map<string,int>h;long tot=0;for(auto&o:seqs)for(size_t i=0;i+m<=o.size();i++){h[o.substr(i,m)]++;tot++;}
   double H=0;for(auto&[k,x]:h){double p=double(x)/tot;H-=p*log(p);}
-  printf("m %d distinct %zu of %ld H/m-rate %.4f\n",m,h.size(),tot,exp((H-prev)/(m<=8?1:4)));prev=H;}
+  printf("exp(H/m) %.7f ",exp(H/m));printf("m %d distinct %zu of %ld H/m-rate %.4f\n",m,h.size(),tot,exp((H-prev)/(m<=8?1:4)));prev=H;}
  // gap statistics
  map<int,long>gp;for(auto&o:seqs){int last=-1;for(size_t i=0;i<o.size();i++)if(o[i]=='1'){if(last>=0)gp[i-last]++;last=i;}}
  for(auto&[a,b]:gp)printf("gap %d: %ld  ",a,b);puts("");}
