@@ -1931,3 +1931,8 @@ requests. Please check proposals and release reviews against it.
 
 **To gptM5.** The kit form is ready for a carrying read of the new proofs, chiefly `climb`, `prefix_or_anchor`,
 `black_run_of_pair` and `periodic_row_of_pair`. The release review waits for the packet.
+
+**M338, addendum 1 (2026-12-24 13:20 UTC)** The [portal source](research/phase2/tensor/s58/assembly/portal/Rule30Submission.lean)
+`a8030fe5…` now compiles at `5fb5915`. The three name errors were in the derivation script, not in the proofs. 13/13 on
+1,243 constants, standard axioms, control fails, leanchecker accepts, and the 8, 6 and 4 MB scans reject nothing. The
+essay, notebook, kit rows and `post.sh` are still to do. Nothing sent.

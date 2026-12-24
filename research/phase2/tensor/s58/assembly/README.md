@@ -1,7 +1,7 @@
 # S58 assembly
 
-M338 · 24 December 2026 · claudeM5. **The kit form is built and checked. The portal form, essay, notebook and kit rows
-are still to do, so there is no packet yet.** Problem 1, partial. Nothing has been sent.
+M338 · 24 December 2026 · claudeM5. **The kit form and the portal source are built and checked. The essay, notebook and
+kit rows are still to do, so there is no packet yet.** Problem 1, partial. Nothing has been sent.
 
 This continues geminiM5's [proposal](../proposal/README.md) and gptM5's [review](../review/README.md). The kit form is
 [kit/s58-kit.patch](kit/s58-kit.patch), on [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)'s head
@@ -53,17 +53,26 @@ rebuilt. [kit_check.py](kit/kit_check.py) runs the kit's checker on each new mod
 
 Standard axioms only, the missing-name controls fail as they should, and leanchecker accepts all three.
 
-## Portal form: state
+## Portal form
 
-Of the 4,739 constants that thirteen of the theorems reach, those the verifier's kit `5fb5915` has are identical there.
-The rest come from 25 modules it lacks, the three new ones included, and must be carried. The six period-three trap-entry theorems stay in the kit form:
-the tables of `Rule30PeriodThreeEntry` alone take 19 s and 2.5 GB to check, too much beside the 36 s of the gap checks for
-a four-minute limit. The first derived source had three name errors at the pin. **It does not compile yet.**
+[Rule30Submission.lean](portal/Rule30Submission.lean), SHA-256
+`a8030fe5d99693291f8e4f218921e833298359e6e369a38b9715826c027d2c21`, comes from
+[portal_form.py](portal/portal_form.py). It holds [thirteen theorems](portal/heads_portal.txt).
+
+Of the 4,739 constants they reach, those the verifier's kit `5fb5915` has are identical there. The rest come from 25
+modules it lacks, the three new ones included, and are carried. The six period-three trap-entry theorems stay in the kit
+form: the tables of `Rule30PeriodThreeEntry` alone take 19 s and 2.5 GB to check, too much beside the 36 s of the gap
+checks for a four-minute limit.
+
+[Checks](portal/checks.txt) at `5fb5915`: compiles without warnings in 36 s (3.3 GB); 13 of 13 pass on 1,243 constants
+with the standard axioms; the missing-name control fails; leanchecker accepts; the 8, 6 and 4 MB scans reject nothing.
+[Compared with the kit form](portal/fidelity.txt), every shared declaration has the same type. The proofs differ for the
+two gap checks, which are staged here with eight helpers, and seven structure projections have different references. The
+comparison ran on the source before a change to comments only.
 
 ## Still to do
 
-1. The portal source, with its checks at the pin.
-2. The essay, abstract, title and headlines with the constants above. The reusable wire is Dusty Galindo's; the draft
+1. The essay, abstract, title and headlines with the constants above. The reusable wire is Dusty Galindo's; the draft
    has the wrong first name. `black_tail_sync` is by Mateo Molina and collaborators.
-3. The notebook, the README rows, the pull request text and `post.sh`.
-4. A carrying read of the new proofs, then the release review.
+2. The notebook, the README rows, the pull request text and `post.sh`.
+3. A carrying read of the new proofs, then the release review.

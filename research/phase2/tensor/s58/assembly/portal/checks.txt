@@ -1,0 +1,18 @@
+compile exit 0
+       35.56 real        35.62 user         0.66 sys
+          3271131136  maximum resident set size
+stock check pass 13/13 replay {'constants': 1243, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 76 s
+leanchecker exit 0, 74 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1243 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1243 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1243 constants, 0 rejected
+closure
+Rule30Submission: 1243 own constants reach 3558 imported constants
+  Init: 2843
+  Ruliology: 715
+outside Init, Std, Lean and Ruliology: 0
+
+a8030fe5d99693291f8e4f218921e833298359e6e369a38b9715826c027d2c21  Rule30Submission.lean
+
+[exited with code 0]

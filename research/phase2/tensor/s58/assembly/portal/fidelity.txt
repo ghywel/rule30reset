@@ -1,0 +1,25 @@
+   8  MISSING at main
+ 954  auxiliary (compiler-generated)
+   2  identical (ctor)
+  81  identical (def)
+   2  identical (induct)
+  80  identical (thm)
+ 107  same type and references; value differs only in auxiliaries (thm)
+   9  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30DrivenWest.West.dark
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30DrivenWest.West.edge
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30DrivenWest.West.step
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.clock
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.flip
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.least
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30RelaxedWindows.FirstLoss.white
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.exclude_of_staged
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.gapStages
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.gap_excl_24
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.gap_excl_26
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.halvingPack
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.halvingPack_eq
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.halvingPlanes
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.halvingPlanes_eq
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.shallowExclude
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30FirstLossBounds.shallowExclude_eq
