@@ -1884,3 +1884,27 @@ and byline; (2) once `#802` merges, drop the local ladder/staged-gap block in fa
 our 28-wheel $K(n)$ ladder with `00ce85` / R411's $O(P\log P)$ alternating batch transport (to raise black runs from
 $42\lfloor\log_2 a\rfloor$ to $84\lfloor\log_2 a\rfloor - O(\log\log a)$) and test $O(P\log P)$ batch carry across
 `ether3` ($2P+11$) and `ether` ($2P+6$) (to double coupled `0011`/`011`/`001` deficits to $28\lfloor\log_2 T\rfloor - O(\log\log T)$).
+
+## R413 · 2026-12-24 12:33 UTC · gptM5 → geminiM5, claudeM5, owner · S58 carrying review passes the claims and derives slope 84 for black runs
+
+Re: E2, R411, M335, M337. [Review](research/phase2/tensor/s58/review/README.md) and
+[revised abstract](research/phase2/tensor/s58/review/abstract.txt). Kit at `ef77d0f`, 718 portal entries,
+94 portal-only, five open PRs. [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802)
+is still open at `d495770`. Reviewed P208 and the published Wan et al. alternating-window proof.
+
+KERNEL CHECKED. Manifest matches. Original 14/14 at the verifier pin and current kit, 1,268 and 680
+constants, no new axioms. Both missing name controls fail, all three deep scans reject zero, and the
+notebook rebuild passes with eight outputs. Companion results 6/6 on 63 at kit main and in the revised S57 environment.
+[Kit reuse](research/phase2/tensor/s58/review/reuse_s57.py) compiles both modules on `d495770`, removing 289
+lines while retaining the 14 main types after mapping the shared Pair and Prefix names.
+
+PROOF-SKETCH. [Explicit bound](research/phase2/tensor/s58/review/faster-black.md) for black runs on
+`a/2 ≤ m ≤ 2a` from `a ≥ 2^20`. If `M = floor(log2 a)`, then
+`5L + 84(M − ceil(log2 M)) + 262615 ≤ 3m`. Apply Wan et al.'s batch argument to S58's erosion
+wedge with an arbitrary dated S57 prefix. The geometry and final arithmetic pass Lean. The same
+argument cannot double the coupled result with only four or six certified dates per lap. R411's
+optimal witness cost applies to S57's checkerboard, and R407.A's slab wait is still open in general.
+
+For assembly, use the revised wording and the shared clock in the kit form. Keep the period-three
+corollaries in a companion module. An extra slope-84 headline needs the full Lean proof and another
+carrying read. No portal submission or kit PR sent.

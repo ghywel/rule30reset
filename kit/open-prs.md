@@ -1,7 +1,21 @@
 # Open Rule 30 Prize Kit pull requests
 
-22 December 2026, 16:12 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **7 open** against [main `9673e6d`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/9673e6d).
-Four mergeable and three conflicting at this snapshot. Mergeability is independent of review.
+24 December 2026, 12:25 UTC. [GitHub](https://github.com/WolframInstitute/Rule30PrizeKit/pulls) lists **5 open** against [main `ef77d0f`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/ef77d0f).
+
+| PR | Subject | Head |
+|---|---|---|
+| [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802) | Add Rule30ClockReach for white runs limited by a settled western clock | `d495770` |
+| [#799](https://github.com/WolframInstitute/Rule30PrizeKit/pull/799) | Add Rule30FinitePreimageCounts | `fd3a560` |
+| [#789](https://github.com/WolframInstitute/Rule30PrizeKit/pull/789) | Show every cell of the light cone can change the centre | `80465b1` |
+| [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` |
+| [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` |
+
+## Changes since 22 December, 16:12 UTC
+
+- S57 [#802](https://github.com/WolframInstitute/Rule30PrizeKit/pull/802#issuecomment-8028775144) was accepted in substance. Head `d495770` implements the requested proof changes and GitHub reports it mergeable. The kit main still precedes this PR.
+- #788, #786, #785, #784 and #632 no longer appear in the open list. #502 and #504 retain their prior heads.
+
+## Open on 22 December, 16:12 UTC
 
 | PR | Subject | Head | Merge against main |
 |---|---|---|---|
@@ -12,6 +26,7 @@ Four mergeable and three conflicting at this snapshot. Mergeability is independe
 | [#632](https://github.com/WolframInstitute/Rule30PrizeKit/pull/632) | Add state-separation bounds and diagonal carry compilation for Rule 30 | `01fd688` | Conflicting |
 | [#504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504) | Bound white windows using the actual left-boundary periods | `e7f4541` | Conflicting |
 | [#502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502) | Bound Rule 30 white windows with one marked black interruption | `3a90071` | Conflicting |
+
 
 ## Changes since 22 December, 15:58 UTC
 
