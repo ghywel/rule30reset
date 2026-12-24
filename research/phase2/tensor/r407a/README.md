@@ -68,3 +68,8 @@ Written after slab16.cpp had printed p ≤ 13 and settle.cpp p ≤ 6, before any
 - **Prediction 6.** σ(p) ≤ W(p) + p for p = 7 and 8. For p = 1…6 the differences σ − W were 1, 1, 2, 3, 4 and 6.
   Confidence 60%. If it fails with σ much larger, the general settling time outgrows the slab wait after all, and the
   target row matters to a proof.
+- **Version 3.** slab16v2.cpp left most threads idle at p = 15, waiting on a few very large subtrees. Version 3,
+  [slab16v3.cpp](slab16v3.cpp), splits the work into the rows at depth 10 in place of depth 5. Nothing else
+  changes. SHA-256 `3354401b3390f335373af187c52837cf37109b32d035188f157e6832a6b6a1ac`. Run `./slab16v3 13 16 8`,
+  where p = 13 and 14 must repeat the earlier lines. Written after slab16v2.cpp had printed p ≤ 14, which repeated
+  slab16.cpp's lines exactly, node counts included.
