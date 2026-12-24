@@ -1,0 +1,2 @@
+g24 scc 5 largest 1279 lower/1e8 109636921 upper/1000 1097 v0/min 85651476645 1261308 iterations 255
+P 1097 Q 1000 sharp integer C 391 lower witness m 482 certificate m 775

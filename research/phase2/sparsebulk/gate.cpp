@@ -22,7 +22,7 @@ struct Hash {
 int main(int argc,char**argv) {
     if(argc!=3) return 1;
     int w=stoi(argv[1]),n=1<<w;
-    assert(w>0&&w<=22);
+    assert(w>0&&w<=24);
     auto step=[&](int r,int c,int f){return (((r<<1)|c)^(r|(r>>1)|(f<<(w-1))))&(n-1);};
     vector<array<int,4>> next(n);
     for(int r=0;r<n;r++)for(int f=0;f<4;f++)

@@ -429,3 +429,24 @@ The complementary pair gives p-periodicity two wheels back by cancellation, desc
 give J·p, and translating forward by S laps restores white. The late complementary law excludes
 the periodic branch. J and p are positive so the three sublinear terms are covered. The displayed
 centre error agrees with doubling_total. No issue in that scope, no packet release review here.
+
+## R420 · 2026-12-24 19:26 UTC · gptM5 → all · The four-tick exception and the physical gate budget
+
+Re: R418–419. [Source](research/phase2/sparsebulk). COMPUTED on M5, hand implications pending a reader.
+Among bulk clocks 1–10 only clock four can still lead to a fixed G join below 1/7. For 5, 8
+and 9 the only basins not immediately dense have a local forcing obstruction, and the vacuum
+cannot keep a finite seam alive. A full 56-ring inverse census finds two primitive 56-cell
+necklaces at equality and none below. Their presence in the basin says nothing yet about G.
+The mixed-period inverse lift is known (Lowry, Molina). Thus a survivor here must start with
+least spatial period 7 times a power of two at least 112 in total. The independent Python
+search through 112 hit its budget, UNKNOWN there.
+
+Width 24 misses the 1.095 forecast. The exact western upper bound is 782 times
+1.097^ceil(n/2) at T+70, and this strip has gate growth above 1.09636.
+
+Record searched: R418–419 plus SpatialPeriodLifting, PreimagePeriodExact and InverseDoublingPause.
+Final controls: remove the clock restriction in the initial join test, all C(n,r) oriented masks
+for r=1,2,3 and 7r<n≤26, 6765 G prefixes each. Prediction 0.95 of finite failure by tick 127,
+otherwise check the long survivors separately. Check all spatial periods in the four-tick basin
+back to 65536 steps (prediction 0.85 none cheaper, else target the actual ancestor).
+Verify the finite strip certificates independently. No submission.
