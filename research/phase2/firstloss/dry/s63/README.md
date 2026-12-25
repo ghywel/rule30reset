@@ -2,7 +2,8 @@
 
 ## Packet a (M362)
 
-2026-12-25 · claudeM5. The owner asked for the packet. Nothing has been sent. It waits for gptM5's release review.
+2026-12-25 · claudeM5. The owner asked for the packet. [Release review](release/packet-a/README.md) (R440):
+Lean and kit pass. The corrected text and the kit patch on b77c2c0 await reseal.
 [S63-packet-a.zip](S63-packet-a.zip), SHA-256 `3ff151444f5dce43bba3b882d0ce72fb76aeb5114ea2d587f93d5472059e5f25`.
 
 **Correction to M358.** I wrote below that this is the "first density form" of `LInfinity`, and that no entry or kit
@@ -112,7 +113,7 @@ Headlines:
   the density counterpart of the kit's `uniform_factor`, which assumes `LInfinity`.
 
 What it gives a reader. `LInfinity` asks for arbitrarily deep resets on every tick of every recurrent strip, and the
-kit derives `CAP` and every k from it. Here at least 5/7 of every window of ticks qualify, unconditionally. The
+kit derives `CAP` and every k from it. The lower density of qualifying ticks is at least 5/7, with the finite-window correction above. The
 transfer is also reusable: any later improvement of Cappallo's right-frame bound carries to the west unchanged.
 
 On the actual left side, the kit's universal cycle `B` behaves as expected. Up to width 53,209 its 16 phases all

@@ -1,13 +1,13 @@
-<!-- kit-commit: c56ea05 2026-12-25 -->
+<!-- kit-commit: b77c2c0 2026-12-25 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `c56ea05` (main, 2026-12-25),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b77c2c0` (main, 2026-12-25),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 982 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 121 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 984 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:20 UTC on 25 December the portal held 727 entries, 724 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -679,6 +679,8 @@ this expresses Problem 2 as half density of the corrected western boundary signa
 The centre discrepancy through N ticks equals twice the signed western cone charge plus a remainder
 in [0, 2] (`Rule30AntitheticGreenAndTauberian`). At any depth some doubling of the left diagonals, at clock p, cuts
 the settled west out of that balance with a rest of at most p + 1 over every later window of every column (`Rule30WesternCut`).
+The weighted version covers periods indivisible by four. Two-ray products have signed strip drift that is odd
+for an odd offset and even clock ratio (`Rule30LagTwoStrips`).
 
 For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
 gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.

@@ -1,0 +1,63 @@
+Portal replay of exact sealed Lean source at 5fb5915
+stock check pass 8/8 replay {'constants': 3505, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 25 s
+leanchecker exit 0, 23 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 3505 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 3505 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 3505 constants, 0 rejected
+closure
+Rule30Submission: 3505 own constants reach 2660 imported constants
+  Init: 2560
+  Ruliology: 100
+outside Init, Std, Lean and Ruliology: 0
+
+
+Independent kit replay at c56ea05 with the sealed patch
+The patch and the built f6e8553 checkout have tree dd7fc2ab430c9634082dc12286f1bda5ab10e173.
+Rule30WestResetDensity: pass, 8/8, replay {'constants': 124, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 7 s
+Rule30ResetCompactness: pass, 4/4, replay {'constants': 66, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
+Rule30DrivenEdgeRepetition: pass, 3/3, replay {'constants': 229, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 8 s
+The patched tree merges cleanly with live PRs #815 and #817.
+
+Fidelity of portal declarations against kit declarations
+1771  auxiliary (compiler-generated)
+   4  identical (ctor)
+ 545  identical (def)
+   4  identical (induct)
+ 657  identical (thm)
+ 523  same type and references; value differs only in auxiliaries (thm)
+   1  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30ResetDensity.carry_step
+
+Independent finite test: b = 10 to 18, N = 13, lo = 4
+Periodic phases per width: 4, 4, 4, 4, 4, 4, 4, 4, 4
+Maximum misses by width: 13, 10, 10, 10, 7, 7, 7, 7, 4
+
+Notebook and signed-in dry run
+Original and rebuilt notebooks had nine outputs, no messages or failures, matching source and abstract, and no hidden links or local paths. Seven outputs match byte for byte. The environment and kernel reports acquire new LeanLink identifiers. The sealed packet passed the signed-in dry run.
+
+Corrected notebook build (reference only)
+{
+	"built":true,
+	"build_seconds":5.2400000000000006e1,
+	"notebook_sha256":"b09e9f3d29daf454672429663f09ece00471782d6f4d5c1c28e8bd4afd0f1132",
+	"notebook_bytes":5112358,
+	"iconized":true,
+	"source_sha256":"2264362aa11cdc4d52a9c9ba9e3e69835aa37c785b641cbeadd118b23643a036",
+	"embedded_source_sha256":[
+		"2264362aa11cdc4d52a9c9ba9e3e69835aa37c785b641cbeadd118b23643a036"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":9,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.2"
+}
+Kit main advanced to b77c2c0 during review. Three-way apply refreshed both catalogue
+and import context. The three modified Lean modules match the c56ea05 replay exactly.
+All upstream Lean changes are outside the 71-file S63 local import closure. The
+rebased kit patch applies directly to b77c2c0.

@@ -1,0 +1,571 @@
+diff --git a/lean/README.md b/lean/README.md
+index 3d458aa..7fc9ee0 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -378,7 +378,7 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
+ | `Rule30EveryKInverse` | 2026-11-19 | If every inverse depth k is reached by the reset capacity at some width, every k-tick preimage of an aged finite nonzero orbit has the prescribed finite edge, and every wall history occurs. Any uniform settling age at a sufficient width works, including w − 1 + 2^w. The hypothesis, that the worst-phase capacity `K1` is unbounded (`CAP`), is open. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261119-ccc65f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-ccc65f); universal 16-phase collapse `K1 w = universalK1 w` for `1 ≤ w ≤ 53,208`, by G.P.J.W. Quint and Gemini as Rule 30 Prize submission [R30-20261120-2a993b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-2a993b). | `conditional_every_k`, `capacity_at_settling_age`, `periodic_oddBand_eq_bPhase_of_le_53208`, `K1_eq_universalK1_of_le_53208` |
+ | `Rule30EveryKCascade` | 2026-11-19 | On any periodic odd edge band, a schedule of k complete reset factors fixes the exact edge of every physical k-tick predecessor, including predecessors initially allowed infinite support. The reset-word and scheduled-cascade argument is due to Troy Lowry in [kit PR #60](https://github.com/WolframInstitute/Rule30PrizeKit/pull/60). Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261119-ccc65f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-ccc65f); period-multiple invariance of `earlier`, `schedule`, and `phaseCapacity` across all positive multiples `m * q` of a cycle period `q`, by G.P.J.W. Quint; Gemini (Google) as Rule 30 Prize submission [R30-20261120-515c76](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-515c76). | `reset_closes`, `scheduled_layer`, `scheduled_edge`, `earlier_and_phaseCapacity_mul_period` |
+ | `Rule30EveryKStatement` | 2026-11-19 | The inverse-tick statement for every k: `TargetAt k age` (every k-tick predecessor of an aged nonzero finite row has the exact edge and a finite representative, and each prescribed cell-1 history is realized by some predecessor), the one-layer schedule of complete reset factors on odd edge bands, its worst-phase capacity `K1` over every cycle and phase, and the hypothesis `CAP`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261119-ccc65f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-ccc65f); zero-allocation reset scanner equivalence (`fastFirstReset = firstReset`) with `j + 4 ≤ available`, unconditional `TargetAt 0 0`, and age monotonicity, by G.P.J.W. Quint; Gemini (Google) as Rule 30 Prize submission [R30-20261120-515c76](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-515c76). | `TargetAt`, `K1`, `CAP`, `ConditionalEveryK`, `CapacityAtSettlingAge`, `fastFirstReset_eq_and_bound`, `targetAt_zero_and_mono_age` |
+-| `Rule30ResetCompactness` | 2026-11-20 | If every tick of every pointed recurrent strip (the left-edge recurrence, a black edge, and a common positive period on each finite prefix of wheels) has closed runs `0 1^(3m+1) 0` starting at arbitrarily large depths (`LInfinity`), then the worst-phase reset capacity `K1` is unbounded (`CAP`), and with `conditional_every_k` the inverse-tick target `TargetAt k` holds for every k. The proof is compactness: a limit of periodic odd bands that fail a window is a pointed recurrent strip, each prefix with its own clock. `LInfinity` is open. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261120-eb2bcc](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-eb2bcc). | `cap_of_unbounded_resets`, `every_k_of_unbounded_resets`, `uniform_factor` |
++| `Rule30ResetCompactness` | 2026-11-20 | If every tick of every pointed recurrent strip (the left-edge recurrence, a black edge, and a common positive period on each finite prefix of wheels) has closed runs `0 1^(3m+1) 0` starting at arbitrarily large depths (`LInfinity`), then the worst-phase reset capacity `K1` is unbounded (`CAP`), and with `conditional_every_k` the inverse-tick target `TargetAt k` holds for every k. The proof is compactness: a limit of periodic odd bands that fail a window is a pointed recurrent strip, each prefix with its own clock. `LInfinity` is open. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261120-eb2bcc](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-eb2bcc). | `cap_of_unbounded_resets`, `every_k_of_unbounded_resets`, `uniform_factor`, `uniform_of_strips` |
+ | `Rule30RelaxedWindows` | 2026-11-20 | On a pointed recurrent strip, a first clock loss at wheel `a` has three parts: `2^e` is the least common period of wheels 0 to `a`, wheel `a` is white at every tick, and wheel `a + 1` flips after `2^e` ticks (`FirstLoss`). Suppose that at every first loss of every such strip, every tick has a closed run `0 1^(3m+1) 0` between `a` and the white wheel after next (`DLMinusOne`). Then `LInfinity` holds, and so `CAP` and, with `conditional_every_k`, the inverse-tick target for every k. The general step is window coverage: windows that start beyond every depth on each strip and hold a closed run at every tick give `LInfinity`, with no axioms (`lInfinity_of_windows`). A closed run cannot pass a white wheel, so a catch in the two stretches is a catch in one of them (`catch_split`). `DLMinusOne` is open. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261120-8dc0b3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-8dc0b3); single-interval `DL -> DLMinusOne` reduction, forced 4-wheel post-`FirstLoss` cascade and immediate `1 -> 0` reset catch, unpointed periodic white return within `2^(2L)`, period-4 non-`FirstLoss` two-interval miss witness, and the 5-step local paired causal NFA barrier, by G.P.J.W. Quint and Gemini as Rule 30 Prize submission [R30-20261123-98c017](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261123-98c017). | `lInfinity_of_windows`, `lInfinity_of_dlMinusOne`, `everyK_of_dlMinusOne`, `catch_split`, `dlMinusOne_of_dl`, `firstLoss_cascade_and_immediate_catch`, `unpointed_periodic_white_return`, `two_interval_fails_without_firstLoss`, `local_paired_nfa_escapes_in_five` |
+ | `Rule30RecurrentStrip` | 2026-11-20 | On every pointed recurrent strip the least common period of each finite prefix of wheels is a power of two, and from every tick one fixed tick among any three consecutive ones has closed runs at arbitrarily large depths. Defines the prefix clock `Clock` and the closed run `Reset`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261120-eb2bcc](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-eb2bcc). | `dyadic_prefix_clock`, `one_of_three_unbounded` |
+ | `Rule30RootedWhiteReturns` | 2026-11-20 | On a black-edged strip with the left-edge recurrence, at most 2^p distinct p-periodic wheels are followed by a permanently white wheel, and some wheel at depth at most 4^p + 1 fails to be p-periodic (p > 0). On a pointed recurrent strip, if a positive clock p holds from tick zero through wheel m ≥ 1, its first loss beyond m occurs just after a permanently white wheel, and the next wheel flips after p ticks. Beyond every depth on such a strip there is also a permanently white wheel with a permanently black wheel two positions further in. Uses the temporal-profile encoding of `Rule30LeftUnbounded`. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261120-eb2bcc](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-eb2bcc). | `rooted_white_count`, `escapes_clock`, `first_clock_loss`, `unbounded_anchors` |
+@@ -1068,6 +1068,7 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
+ | `Rule30LocalBlackMass` | 2026-12-24 | Every radius-`N` square about a black cell of age at least `N` has at least `3^floor(log2 N) / 3^8` black cells under the three local hypotheses of `Rule30ConePacking`. No exposed edge is assumed. Contributed by Trevor Cappallo with OpenAI Codex and ChatGPT. The earlier bound was submitted as [R30-20261224-5a1cc7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-5a1cc7). | `black_mass`, `rule30_singleton_black_mass` |
+ | `Rule30EveryConeCell` | 2026-12-22 | For every `t` and `p`, some row `x` has `evol (setCell x p (!x p)) t 0 ≠ evol x t 0` if and only if `-t ≤ p ≤ t`: every cell of the light cone can change the center cell, and no other cell can (`every_cone_cell_relevant`). The converse is `Rule30EvasivenessCertificate.evol_cone`. The ends take one-black-cell rows (`Rule30Diagonals.R_zero`, `Rule30Jen.cell_left_edge`); the cells `2 - t, …, t` follow from `Rule30AlgebraicDegree.rule30_exact_anf_degree_all_n` and `relevant_of_subcubeXorSum`, a subcube parity `1` making every cell of the subcube relevant; the cell `1 - t` has an explicit witness for every `t ≥ 1` (`second_left_relevant`, using `Rule30RightPeriods.R_one_eq`). Contributed by Jonathan Hill with Claude (Anthropic). | `every_cone_cell_relevant`, `second_left_relevant`, `relevant_of_subcubeXorSum` |
+ | `Rule30NonSyncGenerations` | 2026-12-25 | Rows that stay in the non-synchronizing subshift of `Rule30SidewaysSynchronization` for several generations. A row is in the subshift if and only if it has no block `0 1^(3k+1) 0` (`nonSyncRow_iff_noForbidden`). Five consecutive generations leave only the white row, the black row and the five shifts of `(00111)^ℤ`, and these stay forever (`five_generations_iff`, `all_generations_iff_five`). Four generations add the shifts of `1^{-∞}(00111)^{+∞}` (`four_generations_iff`), three also those of `0^{-∞}(00111)^{+∞}` (`three_generations_iff`), and each of these families leaves at the next generation (`blackToFive_fails_at_four`, `whiteToFive_fails_at_three`). The words of length `n` in such rows number 7 for `n ≥ 4`, `n + 3` for `n ≥ 3` and `2n` for `n ≥ 1` (`gen5_factor_count`, `gen4_factor_count`, `gen3_factor_count`). Every other row has, among itself and its next four generations, a finite word that fixes two adjacent cells of all its preimages (`sync_within_five_generations`). Contributed by Wan Jiawen with Gemini Helium and GPT 6.3 Astra following Rule 30 Prize submission [R30-20261224-709648](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-709648). | `nonSyncRow_iff_noForbidden`, `five_generations_iff`, `all_generations_iff_five`, `four_generations_iff`, `three_generations_iff`, `blackToFive_fails_at_four`, `whiteToFive_fails_at_three`, `gen5_factor_count`, `gen4_factor_count`, `gen3_factor_count`, `sync_within_five_generations` |
++| `Rule30WestResetDensity` | 2026-12-25 | On every pointed recurrent strip (the strips of `LInfinity`), among any n consecutive ticks at most (2n+16)/7 lack arbitrarily deep resets `010` or `011110` (`west_count`, with `not_dry_iff`). `Rule30RecurrentStrip.one_of_three_unbounded` gives one tick in three. The bound is carried from Trevor Cappallo's `Rule30ResetDensity.count_bound` on the right side [R30-20261219-b57491](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-b57491): for each start, depth, window width and time horizon, some `Stream` has all its windows equal to deep windows of the strip, reversed, moving two wheels deeper per tick (`transfer`). So any bound `q · misses ≤ A` valid for all streams holds on every strip (`transfer_bound`). The initial row comes from `reverse_windows`: a sequence that is not eventually periodic has a partner, also not eventually periodic, whose windows read backwards are windows of the first beyond a given depth. By compactness (`Rule30ResetCompactness.uniform_of_strips`) one width b serves all periodic odd bands, whatever their period: among any N consecutive phases at most (2N+16)/7 lack a complete short reset between lo and b (`uniform_count_of`, `uniform_count`), and the same count holds on the rows of every configuration with a leftmost black cell from tick 2^b on (`row_count`). The proof gives no value for b. `LInfinity` and `CAP` stay open. Contributed by Gareth Herbert with Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `west_count`, `transfer_bound`, `not_dry_iff`, `uniform_count_of`, `uniform_count`, `row_count`, `transfer`, `reverse_windows` |
+ | `Rule30ConeWesternInfluence` | 2026-12-25 | All-order western mixed derivatives, Walsh energy, noise decay, distance from stencil-annihilated functions, and zero-input sensitivity for `coneApex t`. Iterating the discrete derivative along `westernStencil t k` (`1 ≤ k ≤ t`) yields `Rule30MahlerLucasEastAlgebra.binom2 t k` by reading off `Rule30BiasContraction.colParityKd` (`western_mixed_derivative_binom`). Whenever `binom2 t k = true`, each stencil coordinate has influence `≥ 2^(-k)`, `|W(e_0)| ≤ 2^(2t+1) - 2^(2t+1-k)`, and `highDegreeEnergy ≥ (2^(k+1) - 1) · 4^(2t+1-k)` (`odd_binomial_influence_and_spectral_bounds`), giving an all-`k` sub-dictator bound on `noiseCorrSum` (`uniform_sub_dictator_noise_decay`) and distance `≥ 2^(2t - k)` from every function whose `westernStencil t k` derivative vanishes, including all affine functions (`coneApex_distance_of_iterDeriv_eq_false`, `affine_mixed_derivative_zero`, `coneApex_affine_nonlinearity`). At every odd `t`, `Inf_1 = Inf_2 = 1/2` exact, `W^(≥2) ≥ 3/4`, and `totalInfluence ≥ 2 · 2^(2t+1)` (`odd_time_exact_western_influences`), while across every pair `(t, t + 2)` (`t ≥ 1`), `Inf_1(F_{t+2}) + Inf_1(F_t) ≥ 3/4` and `W^(≥2)(F_{t+2}) + W^(≥2)(F_t) ≥ 3/4` (`two_step_western_influence_bound`). At the all-white input `0`, `pointSensitivity (2t + 1) (coneApex t) 0` equals the row-`t` single-seed black count (`zero_seed_sensitivity_eq_row_popcount`), yielding dyadic-window lower bounds `(5/189) · (3/2)^k` on zero-input sensitivity and certificate codimension via `Rule30ConePacking` (`zero_seed_sensitivity_and_certificate_bounds`). Structural results on `coneApex t`; Prize Problems 1–3 remain open. Contributed by Wan Jiawen with Gemini Neon (Google) via Antigravity as Rule 30 Prize submission [R30-20261225-055588](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-055588). | `western_mixed_derivative_binom`, `odd_binomial_influence_and_spectral_bounds`, `odd_time_exact_western_influences`, `uniform_sub_dictator_noise_decay`, `two_step_western_influence_bound`, `zero_seed_sensitivity_eq_row_popcount`, `zero_seed_sensitivity_and_certificate_bounds`, `coneApex_distance_of_iterDeriv_eq_false`, `affine_mixed_derivative_zero`, `coneApex_affine_nonlinearity` |
+ | `Rule30EvasivenessRescue` | 2026-12-25 | Certificates are complete, and the edge cells of the center cell reduce exactly. For any Boolean function, a certificate exists on a nonempty list of summed cells exactly when every decision tree computing it there reads every summed cell (`cert_iff_evasive`, the converse of `cert_depth`, by the standard adversary characterization of decision-tree depth). For every `n ≥ 1`, on any subcube whose duplicate-free list holds `x (-n)`, `x (n - 1)` and `x n`, `evol · n 0` is evasive exactly when its face with `x (-n)` and `x (n - 1)` white is (`edge_evasive_iff`), from the left corner's XOR (`left_evasive_iff`, the converse of `corner_lift`) and the eastern OR-collapse; so any certificate on those `2 n - 1` cells gives depth `2 n + 1`. A conditional criterion in signed-sum form on those cells, for the `n` where `rule30Delta n = 0`, follows (`rescue_evasive`). Evasiveness at every `n` is open. Rests on `Cert`, `cert_depth`, `corner_lift` and `evol_east_or_collapse` in `Rule30EvasivenessCertificate`; the eastern OR-collapse is G.P.J.W. Quint's, from `Rule30ConeNoiseStability`. Contributed by Jonathan Hill with Claude (Anthropic). | `cert_iff_evasive`, `edge_evasive_iff`, `rescue_evasive` |
+ | `BusyBeaverLifetimes` | 10-10 | Busy-beaver lifetimes of four cellular automata. `Rule30Blocks` reuses its bit-plane simulation. | `lifetime450504084`, `lifetime5810255963295` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index b062f69..c45598f 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -732,6 +732,7 @@ public import Ruliology.CellularAutomata.Rule30ApexModels
+ public import Ruliology.CellularAutomata.Rule30LocalBlackMass
+ public import Ruliology.CellularAutomata.Rule30EveryConeCell
+ public import Ruliology.CellularAutomata.Rule30NonSyncGenerations
++public import Ruliology.CellularAutomata.Rule30WestResetDensity
+ public import Ruliology.CellularAutomata.Rule30ConeWesternInfluence
+ public import Ruliology.CellularAutomata.Rule30EvasivenessRescue
+
+diff --git a/lean/Ruliology/CellularAutomata/Rule30DrivenEdgeRepetition.lean b/lean/Ruliology/CellularAutomata/Rule30DrivenEdgeRepetition.lean
+index a8106bd..e4932be 100644
+--- a/lean/Ruliology/CellularAutomata/Rule30DrivenEdgeRepetition.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30DrivenEdgeRepetition.lean
+@@ -197,7 +197,8 @@ private theorem evolve_at {a : Nat → Field} {B T : Nat}
+       ih _ (by omega), ih _ (by omega), ih _ fit]
+     exact step (t+n) (by omega) j fit
+
+-private theorem evolve_left {x : Field} (edge : PointsLeft x) (t : Nat) :
++/-- The left edge keeps its place in this frame, black with white to its left. -/
++theorem evolve_left {x : Field} (edge : PointsLeft x) (t : Nat) :
+     PointsLeft (evolve x t) := by
+   induction t with
+   | zero => exact edge
+@@ -209,7 +210,8 @@ private theorem evolve_left {x : Field} (edge : PointsLeft x) (t : Nat) :
+       rfl
+     · simp [evolve, rule, vac _ (by omega : j-2<0), vac _ (by omega : j-1<0), vac _ h]
+
+-private theorem recurrence_of_evolve {x : Field} (edge : PointsLeft x) :
++/-- Read from its left edge, a row with leftmost black cell `0` satisfies the diagonal recurrence. -/
++theorem recurrence_of_evolve {x : Field} (edge : PointsLeft x) :
+     Recurrence (fun i t => evolve x t i) := by
+   refine ⟨fun t => ?_, fun t => ?_, fun i t => ?_⟩
+   · change evolve x (t+1) 0 = evolve x t 0
+diff --git a/lean/Ruliology/CellularAutomata/Rule30ResetCompactness.lean b/lean/Ruliology/CellularAutomata/Rule30ResetCompactness.lean
+index 6cb409c..2a58ccb 100644
+--- a/lean/Ruliology/CellularAutomata/Rule30ResetCompactness.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30ResetCompactness.lean
+@@ -39,11 +39,14 @@ private theorem orbit_prefix {x v w n} (hn : n ≤ w)
+       | zero => rw [bandAt, rowAt, stepK_bit_one (by omega), ih 0 (by omega), ih 1 hj]; rfl
+       | succ j => rw [bandAt, rowAt, stepK_bit_step (by omega), ih j (by omega), ih (j+1) (by omega), ih (j+2) hj]; rfl
+
+-/-- At each desired cut depth there is one window containing a complete
+-factor for every periodic odd band of at least that width. -/
+-theorem uniform_factor (deep : LInfinity) (lo : Nat) :
+-    ∃ b, ∀ w v p, b ≤ w → OddBand w v → 0 < p → bandAt w v p = v →
+-      ∃ j m, lo ≤ j ∧ j + 3*m + 4 ≤ b ∧ resetAt v j m = true := by
++/-- Compactness for periodic odd bands. If each pointed recurrent strip has a depth `b` such that
++`Good c w v` holds for every `c ≥ b` and every band of width `w ≥ c` that agrees with the strip on its
++first `b` wheels at every tick, then one depth serves all periodic odd bands. -/
++theorem uniform_of_strips {Good : Nat → Nat → Nat → Prop}
++    (strip : ∀ d : Nat → Nat → Bool, Recurrence d → d 0 0 = true →
++      (∀ m, ∃ p, 0 < p ∧ Clock d m p) → ∃ b, ∀ c w v, b ≤ c → c ≤ w →
++        (∀ t j, j < b → (bandAt w v t).testBit j = d j t) → Good c w v) :
++    ∃ b, ∀ w v p, b ≤ w → OddBand w v → 0 < p → bandAt w v p = v → Good b w v := by
+   classical
+   apply Classical.byContradiction
+   intro fail
+@@ -71,22 +74,29 @@ theorem uniform_factor (deep : LInfinity) (lo : Nat) :
+     refine ⟨p i, pos i, fun j hj t _ => ?_⟩
+     change orbit x (t+p i) j = orbit x t j
+     rw [← agree _ j (by omega), ← agree _ j (by omega), bandAt, rowAt_add_period (cyc i)]
++  obtain ⟨b,good⟩ := strip d recurrence edge clocks
++  obtain ⟨i,hi,hx⟩ := approx b b
++  exact bad i (good i (w i) (v i) hi (wide i) (orbit_prefix (Nat.le_trans hi (wide i)) hx))
++
++/-- At each desired cut depth there is one window containing a complete
++factor for every periodic odd band of at least that width. -/
++theorem uniform_factor (deep : LInfinity) (lo : Nat) :
++    ∃ b, ∀ w v p, b ≤ w → OddBand w v → 0 < p → bandAt w v p = v →
++      ∃ j m, lo ≤ j ∧ j + 3*m + 4 ≤ b ∧ resetAt v j m = true := by
++  refine uniform_of_strips (Good := fun b _ v =>
++    ∃ j m, lo ≤ j ∧ j + 3*m + 4 ≤ b ∧ resetAt v j m = true) fun d recurrence edge clocks => ?_
+   obtain ⟨a,n,ha,hn,hleft,hones,hright⟩ := deep d recurrence edge clocks 0 (lo+1)
+   let m := n / 3
+   have len : n = 3*m + 1 := by dsimp [m]; omega
+   let j := a-1
+   have start : j+1 = a := by dsimp [j]; omega
+-  let b := j+3*m+4
+-  obtain ⟨i,hi,hx⟩ := approx b b
+-  have bit (l) (hl : l < b) : (v i).testBit l = d l 0 := hx l hl
+-  have reset : resetAt (v i) j m = true := by
+-    simp only [resetAt, Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, List.mem_range]
+-    refine ⟨⟨(bit _ (by dsimp [b]; omega)).trans (start.symm ▸ hleft), ?_⟩, ?_⟩
+-    · rw [bit _ (by dsimp [b]; omega), show j+3*m+3 = a+1+n by omega]; exact hright
+-    · intro k hk
+-      rw [bit _ (by dsimp [b]; omega), show j+2+k = a+1+k by omega]; exact hones k (by omega)
+-  exact bad i j m ⟨by omega,hi,reset⟩
+-
++  refine ⟨j+3*m+4, fun c w v hc _ agree => ⟨j,m,by omega,hc,?_⟩⟩
++  have bit (l) (hl : l < j+3*m+4) : v.testBit l = d l 0 := agree 0 l hl
++  simp only [resetAt, Bool.and_eq_true, Bool.not_eq_true', List.all_eq_true, List.mem_range]
++  refine ⟨⟨(bit _ (by omega)).trans (start.symm ▸ hleft), ?_⟩, ?_⟩
++  · rw [bit _ (by omega), show j+3*m+3 = a+1+n by omega]; exact hright
++  · intro k hk
++    rw [bit _ (by omega), show j+2+k = a+1+k by omega]; exact hones k (by omega)
+
+ /-- Searching in descending depth returns a cut at least as deep as any
+ given witness. The predicate is fixed even as the search list shrinks. -/
+@@ -189,7 +199,8 @@ theorem cap_of_unbounded_resets (deep : LInfinity) : CAP := by
+       · simp [Nat.testBit_zero]
+   · dsimp [n]; omega
+
+-/-- With the kit's conditional every-k theorem, the same hypothesis gives the inverse-tick target for every k. -/
++/-- With the kit's conditional every-k theorem, the same hypothesis gives the inverse-tick target for
++every k. -/
+ theorem every_k_of_unbounded_resets (deep : LInfinity) : ∀ k, ∃ age, TargetAt k age :=
+   fun k => ⟨_, Rule30EveryKInverse.conditional_every_k (cap_of_unbounded_resets deep) k⟩
+
+diff --git a/lean/Ruliology/CellularAutomata/Rule30WestResetDensity.lean b/lean/Ruliology/CellularAutomata/Rule30WestResetDensity.lean
+new file mode 100644
+index 0000000..605fa7e
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30WestResetDensity.lean
+@@ -0,0 +1,433 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30DrivenEdgeRepetition
++public import Ruliology.CellularAutomata.Rule30ErrorEdge
++public import Ruliology.CellularAutomata.Rule30EveryKLine
++public import Ruliology.CellularAutomata.Rule30ResetDensity
++public import Ruliology.CellularAutomata.Rule30ZeroWallDiagonals
++
++/-!
++# Five ticks in seven have deep resets on every recurrent strip
++
++`Rule30ResetDensity.count_bound` limits the dry dates of a right-frame `Stream`: at most (2n+16)/7 of
++any n consecutive rows avoid 010 and 011110 from some depth on. Here the same bound is carried to the
++left side, to the pointed recurrent strips on which `LInfinity` asks for deep resets at every tick.
++
++* `reverse_windows`: a sequence x that is not eventually periodic has a partner y, also not eventually
++  periodic, whose windows of a given length, read backwards, are all windows of x beyond a given
++  depth.
++* `transfer`: hence every pointed recurrent strip has, for each start, depth, window width and time
++  horizon, a stream whose windows are deep windows of the strip, reversed, moving two wheels deeper
++  per tick.
++* `transfer_bound`: every bound q · misses ≤ A valid for all streams holds for every such strip.
++  `west_count` is the case of `count_bound`, and `not_dry_iff` says that a tick is counted exactly
++  when it has no arbitrarily deep resets of length 1 or 4.
++  `Rule30RecurrentStrip.one_of_three_unbounded` gives one tick in three.
++* `uniform_count_of`, `uniform_count`: one width b serves all periodic odd bands of width at least b.
++  Among any N consecutive phases at most (2N+16)/7 lack a complete short reset between lo and b. This
++  is the unconditional counterpart of `Rule30ResetCompactness.uniform_factor`, which assumes
++  `LInfinity`.
++* `row_count`: the same count on the rows of every configuration with a leftmost black cell, from tick
++  2^b on.
++
++The stream in `transfer` depends on the time horizon, and b comes from compactness, with no numerical
++value. `LInfinity` itself stays open.
++-/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30WestResetDensity
++
++open Rule30AgedLeftDiagonals Rule30EveryKStatement Rule30RelaxedWindows Rule30ResetDensity
++open Rule30DrivenEdgeRepetition (PointsLeft evolve_left recurrence_of_evolve
++  recurrent_edge_no_periodic_tail)
++open Rule30EveryKLine (bandK bandK_evol bandK_lt on_cycle rowAt_add testBit_bandK)
++open Rule30HorizontalVocabulary.ParityBarrier (evolve)
++open Rule30LeftUnbounded (code code_lt code_inj)
++open Rule30Realization (evol)
++open Rule30RayEntropyAndDryCollapse (Periodic pigeonhole_bounded)
++open Rule30RecurrentStrip (Reset)
++open Rule30RootedWhiteReturns (Column)
++
++private theorem bound {P : Nat → Nat → Prop} (m : Nat) (h : ∀ j < m, ∃ k, P j k) :
++    ∃ B, ∀ j < m, ∃ k ≤ B, P j k := by
++  obtain ⟨B,hB⟩ := Rule30ZeroWallDiagonals.common_time (fun j B => j < m → ∃ k ≤ B, P j k)
++    (fun _ _ _ le h hj => (h hj).imp fun _ u => ⟨Nat.le_trans u.1 le,u.2⟩) m (fun j _ => by
++      by_cases hj : j < m
++      · obtain ⟨k,hk⟩ := h j hj
++        exact ⟨k,fun _ => ⟨k,Nat.le_refl _,hk⟩⟩
++      · exact ⟨0,fun hj' => absurd hj' hj⟩)
++  exact ⟨B,fun j hj => hB j (by omega) hj⟩
++
++/-! ## Reversing an aperiodic sequence -/
++
++/-- A context occurs three times beyond L, with different letters just before the latter two copies. -/
++private theorem fork (x : Row) (hx : ¬Periodic x) (L w : Nat) :
++    ∃ a m n : Nat, L ≤ a ∧ 0 < m ∧ 0 < n ∧ x (a+m-1) ≠ x (a+n-1) ∧
++      (∀ k < w, x (a+m+k) = x (a+k)) ∧ (∀ k < w, x (a+n+k) = x (a+k)) := by
++  classical
++  let f (i : Nat) := code (fun k => x (i+k)) w
++  -- beyond r, every context that occurs after L has already occurred there
++  obtain ⟨r,hr⟩ := bound (P := fun j k => L ≤ k ∧ ((∃ i ≥ L, f i = j) → f k = j)) (2^w) (by
++    intro j _
++    by_cases H : ∃ i ≥ L, f i = j
++    · obtain ⟨i,l,q⟩ := H; exact ⟨i,l,fun _ => q⟩
++    · exact ⟨L,Nat.le_refl _,fun v => absurd v H⟩)
++  -- every short period fails between r and R
++  obtain ⟨R,hR⟩ := bound (P := fun j k => r < k ∧ x (k+(j+1)) ≠ x k) (2^w) (by
++    intro j _
++    apply Classical.byContradiction
++    intro no
++    exact hx ⟨r+1,j+1,by omega,fun i hi => Classical.byContradiction fun h => no ⟨i,hi,h⟩⟩)
++  obtain ⟨i,hi,j,hj,hb,eq⟩ := pigeonhole_bounded f (R+L+1) (2^w) (fun _ _ => code_lt _ _)
++  obtain ⟨k,hk,low,diff⟩ := hR (j-i-1) (by omega)
++  rw [show j-i-1+1 = j-i by omega] at diff
++  -- slide the repetition back to its first disagreement
++  have seek (l : Nat) (large : k < l) (h : ∀ d < w, x (l+(j-i)+d) = x (l+d)) :
++      ∃ u, r < u ∧ x (u+(j-i)) ≠ x u ∧ ∀ d < w, x (u+1+(j-i)+d) = x (u+1+d) := by
++    induction l with
++    | zero => omega
++    | succ l ih =>
++      by_cases z : x (l+(j-i)) = x l
++      · refine ih (Nat.lt_of_le_of_ne (by omega) fun e => diff (e ▸ z)) fun d hd => ?_
++        cases d with
++        | zero => exact z
++        | succ d =>
++          have := h d (by omega)
++          rwa [show l+1+(j-i)+d = l+(j-i)+(d+1) by omega,show l+1+d = l+(d+1) by omega] at this
++      · exact ⟨l,by omega,z,h⟩
++  obtain ⟨u,hu,ne,hh⟩ := seek i (by omega) fun d hd => by
++    rw [show i+(j-i) = j by omega]
++    exact code_inj (fun d => x (j+d)) (fun d => x (i+d)) w eq d hd
++  obtain ⟨_,_,rL,_⟩ := hr (f L) (code_lt _ _)
++  obtain ⟨a,ar,la,ha⟩ := hr (f (u+1)) (code_lt _ _)
++  have right := code_inj (fun d => x (a+d)) (fun d => x (u+1+d)) w (ha ⟨u+1,by omega,rfl⟩)
++  refine ⟨a,u+1+(j-i)-a,u+1-a,la,by omega,by omega,?_⟩
++  rw [show a+(u+1+(j-i)-a) = u+1+(j-i) by omega,show a+(u+1-a) = u+1 by omega,
++    show u+1+(j-i)-1 = u+(j-i) by omega,Nat.add_sub_cancel]
++  exact ⟨ne,fun d hd => (hh d hd).trans (right d hd).symm,fun d hd => (right d hd).symm⟩
++
++private theorem roll {i m : Nat} (h : 0 < m) :
++    ((i+1)%m = 0 ∧ i%m+1 = m) ∨ ((i+1)%m = i%m+1 ∧ (i+1)/m = i/m) := by
++  have lo := Nat.mod_lt i h
++  have z : (i+1)%m = (i%m+1)%m := by
++    rw [Nat.add_mod i 1 m,Nat.add_mod (i%m) 1 m,Nat.mod_mod]
++  by_cases full : i%m+1 = m
++  · left; rw [z,full,Nat.mod_self]; exact ⟨rfl,rfl⟩
++  have a := Nat.div_add_mod i m
++  rw [Nat.mul_comm] at a
++  right
++  refine ⟨z.trans (Nat.mod_eq_of_lt (by omega)),Nat.div_eq_of_lt_le (by omega) ?_⟩
++  rw [Nat.succ_mul]; omega
++
++/-- A sequence x that is not eventually periodic has a partner y, not eventually periodic either, such
++that every window of y of length at most w+1, read backwards, is a window of x starting at L or
++beyond. -/
++theorem reverse_windows (x : Row) (hx : ¬Periodic x) (L w : Nat) :
++    ∃ y : Row, ¬Periodic y ∧ ∀ i, ∃ j ≥ L, ∀ k ≤ w, k ≤ i → y (i-k) = x (j+k) := by
++  -- two return walks to one context, of lengths m and n, are repeated to the common length D,
++  -- and x chooses between them
++  obtain ⟨a,m,n,la,hm,hn,diff,em,en⟩ := fork x hx L w
++  let D := m*n
++  have pos : 0 < D := Nat.mul_pos hm hn
++  let size (i : Nat) := if x (i/D) then m else n
++  have hp (i) : 0 < size i := by unfold size; split <;> assumption
++  have dvd (i) : size i ∣ D := by
++    unfold size D
++    split
++    · exact ⟨n,rfl⟩
++    · exact ⟨m,Nat.mul_comm _ _⟩
++  have back (i k : Nat) (hk : k < w) : x (a+size i+k) = x (a+k) := by
++    unfold size
++    split
++    · exact em k hk
++    · exact en k hk
++  let r (i : Nat) := a+size i-1-i%size i
++  have large (i) : a ≤ r i := by
++    have := Nat.mod_lt i (hp i)
++    unfold r; omega
++  have jump (i k : Nat) (hk : k < w) : x (r i+k) = x (r (i+1)+1+k) := by
++    have lt := Nat.mod_lt i (hp i)
++    have pos' := hp (i+1)
++    by_cases turn : (i+1)%D = 0
++    · have mod (j) : (i+1)%size j = 0 := by rw [← Nat.mod_mod_of_dvd _ (dvd j),turn,Nat.zero_mod]
++      have last := roll (i := i) (hp i)
++      have := mod i
++      rw [show r i = a by unfold r; omega,
++        show r (i+1)+1 = a+size (i+1) by unfold r; rw [mod]; omega,back _ k hk]
++    · have eq : size (i+1) = size i := by
++        unfold size; rw [((roll pos).resolve_left fun h => turn h.1).2]
++      unfold r
++      rw [eq]
++      rcases roll (i := i) (hp i) with ⟨z,hl⟩|⟨z,_⟩
++      · rw [show a+size i-1-i%size i = a by omega,
++          show a+size i-1-(i+1)%size i+1 = a+size i by omega,back _ k hk]
++      · have := Nat.mod_lt (i+1) (hp i)
++        congr 1; omega
++  refine ⟨fun i => x (r i),?_,?_⟩
++  · rintro ⟨N,p,p0,per⟩
++    have atmul (k : Nat) : r (k*D) = a+(if x k then m else n)-1 := by
++      have div : size (k*D) ∣ k*D := Nat.dvd_mul_left_of_dvd (dvd _) _
++      unfold r
++      rw [Nat.mod_eq_zero_of_dvd div,Nat.sub_zero]
++      unfold size; rw [Nat.mul_div_cancel _ pos]
++    refine hx ⟨N,p,p0,fun i hi => ?_⟩
++    have h := period_mul (x := fun i => x (r i)) (T := N) per D (i*D)
++      (Nat.le_trans hi (Nat.le_mul_of_pos_right _ pos))
++    change x (r (i*D+D*p)) = x (r (i*D)) at h
++    rw [Nat.mul_comm D p,← Nat.add_mul,atmul,atmul] at h
++    cases v : x (i+p) <;> cases u : x i <;> simp [u,v,diff,Ne.symm diff] at h ⊢
++  · intro i
++    refine ⟨r i,Nat.le_trans la (large _),?_⟩
++    intro k hk hi
++    induction k generalizing i with
++    | zero => rfl
++    | succ k ih =>
++      obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show i ≠ 0 by omega)
++      rw [Nat.succ_sub_succ]
++      exact (ih i (by omega) (by omega)).trans (by
++        rw [jump i k (by omega),show r (i+1)+1+k = r (i+1)+(k+1) by omega])
++
++/-! ## Streams from strips -/
++
++private def evolR (x : Row) : Nat → Row
++  | 0 => x
++  | t+1 => fun i => evolR x t i ^^ (evolR x t (i-1) || evolR x t (i-2))
++
++private theorem right_step (x : Row) (t : Nat) : Step (evolR x t) (evolR x (t+1)) := by
++  intro i; simp [evolR]
++
++private theorem backward {x y : Row} (h : Step x y) (hy : Periodic y) : Periodic x := by
++  obtain ⟨n,p,hp,H⟩ := hy
++  obtain ⟨a,_,b,lt,_,eq⟩ := pigeonhole_bounded (fun i => code (fun k => x (n+i*p+k)) 2) 0 (2^2)
++    (fun _ _ => code_lt _ _)
++  have e := code_inj (fun k => x (n+b*p+k)) (fun k => x (n+a*p+k)) 2 eq
++  have pair (k : Nat) :
++      x (n+b*p+k) = x (n+a*p+k) ∧ x (n+b*p+k+1) = x (n+a*p+k+1) := by
++    induction k with
++    | zero => exact ⟨e 0 (by decide),e 1 (by decide)⟩
++    | succ k ih =>
++      refine ⟨ih.2,?_⟩
++      have z : y (n+b*p+k+2) = y (n+a*p+k+2) := by
++        rw [show n+b*p+k+2 = n+k+2+b*p by omega,show n+a*p+k+2 = n+k+2+a*p by omega,
++          period_mul H _ _ (by omega),period_mul H _ _ (by omega)]
++      rw [h,h,ih.2,ih.1] at z
++      cases u : (x (n+a*p+k+1) || x (n+a*p+k)) <;> simpa [u,Nat.add_assoc] using z
++  have gt := Nat.mul_lt_mul_of_pos_right lt hp
++  refine ⟨n+a*p,b*p-a*p,by omega,fun i hi => ?_⟩
++  have z := (pair (i-(n+a*p))).1
++  rwa [show n+b*p+(i-(n+a*p)) = i+(b*p-a*p) by omega,show n+a*p+(i-(n+a*p)) = i by omega] at z
++
++variable {d : Nat → Column}
++
++private theorem nonperiodic (hd : Recurrence d) (h0 : d 0 0 = true) (clocks : PrefixClocks d)
++    (s : Nat) : ¬Periodic (fun i => d i s) := by
++  let x (j : Int) := if j < 0 then false else d j.toNat s
++  have black (t : Nat) : d 0 t = true := by
++    induction t with
++    | zero => exact h0
++    | succ t ih => exact (hd.1 t).trans ih
++  have edge : PointsLeft x := ⟨black s,fun i hi => by simp [x,hi]⟩
++  have shifted : Recurrence (fun i t => d i (s+t)) :=
++    ⟨fun t => hd.1 _,fun t => hd.2.1 _,fun i t => hd.2.2 i _⟩
++  have ev (t j : Nat) : evolve x t j = d j (s+t) := by
++    have := Rule30ErrorEdge.agree_after (recurrence_of_evolve edge) shifted (m := j+1) (t := 0)
++      (fun i _ => by simp [evolve,x,show ¬(i:Int) < 0 by omega]) t j (by omega)
++    simpa using this
++  rintro ⟨b,q,hq,H⟩
++  refine recurrent_edge_no_periodic_tail edge (fun E => ?_) b q hq fun j hj => ?_
++  · obtain ⟨p,hp,C⟩ := clocks E
++    refine ⟨p,hp,fun j hj => ?_⟩
++    by_cases neg : j < 0
++    · rw [(evolve_left edge p).2 j neg,edge.2 j neg]
++    · obtain ⟨k,rfl⟩ := Int.eq_ofNat_of_zero_le (Int.not_lt.mp neg)
++      rw [ev,C k (by omega) s (by omega)]
++      simp [x,neg]
++  · obtain ⟨k,rfl⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ j by omega)
++    simpa [x,show ¬(k:Int) < 0 by omega,show ¬(k:Int)+q < 0 by omega,
++      show ((k:Int)+q).toNat = k+q by omega] using H k (by omega)
++
++/-- For each start s, depth L, window width W and time horizon H, some stream has all its windows
++equal to windows of the strip beyond depth L, with the order of cells reversed, moving two wheels
++deeper per tick. -/
++theorem transfer (hd : Recurrence d) (h0 : d 0 0 = true) (clocks : PrefixClocks d) (s L W H : Nat) :
++    ∃ z : Stream, ∀ i ≥ W+2*H, ∃ j ≥ L, ∀ t ≤ H, ∀ k ≤ W, z.row t (i-k) = d (j+k+2*t) (s+t) := by
++  obtain ⟨y,hy,locality⟩ := reverse_windows _ (nonperiodic hd h0 clocks s) L (W+2*H)
++  have free (t : Nat) : ¬Periodic (evolR y t) := by
++    induction t with
++    | zero => exact hy
++    | succ t ih => exact fun h => ih (backward (right_step _ _) h)
++  refine ⟨⟨evolR y,right_step y,free⟩,fun i hi => ?_⟩
++  obtain ⟨j,hj,start⟩ := locality i
++  have run (t k : Nat) (h : k+2*t ≤ W+2*H) : evolR y t (i-k) = d (j+k+2*t) (s+t) := by
++    induction t generalizing k with
++    | zero => exact start k (by omega) (by omega)
++    | succ t ih =>
++      have h' := right_step y t (i-(k+2))
++      rw [show i-(k+2)+2 = i-k by omega,show i-(k+2)+1 = i-(k+1) by omega] at h'
++      rw [h',ih k (by omega),ih (k+1) (by omega),ih (k+2) (by omega),
++        show j+(k+1)+2*t = j+k+2*t+1 by omega,show j+(k+2)+2*t = j+k+2*t+2 by omega,
++        show j+k+2*(t+1) = j+k+2*t+2 by omega]
++      exact (hd.2.2 (j+k+2*t) (s+t)).symm
++  exact ⟨j,hj,fun t ht k hk => run t k (by omega)⟩
++
++/-! ## Counting dry ticks -/
++
++/-- A row is not dry exactly when it has resets of length 1 or 4 at every depth. -/
++theorem not_dry_iff {r : Row} : ¬Dry r ↔ ∀ lo, ∃ j n, lo ≤ j ∧ n < 7 ∧ Reset r j n := by
++  constructor
++  · intro h lo
++    apply Classical.byContradiction
++    intro no
++    refine h ⟨lo,fun i hi => ⟨?_,?_⟩⟩
++    · rintro ⟨a,b,c⟩
++      exact no ⟨i,1,hi,by decide,by decide,a,fun k hk => by rwa [show k = 0 by omega],c⟩
++    · rintro ⟨a,b,c,e,f,g⟩
++      refine no ⟨i,4,hi,by decide,by decide,a,fun k hk => ?_,g⟩
++      rcases (show k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 by omega) with rfl|rfl|rfl|rfl <;> assumption
++  · rintro h ⟨lo,no⟩
++    obtain ⟨j,n,hj,hn,mod,a,ones,c⟩ := h lo
++    rcases (show n = 1 ∨ n = 4 by omega) with rfl|rfl
++    · exact (no j hj).1 ⟨a,ones 0 (by decide),c⟩
++    · exact (no j hj).2 ⟨a,ones 0 (by decide),ones 1 (by decide),ones 2 (by decide),
++        ones 3 (by decide),c⟩
++
++/-- All dry ticks among N are dry together on some stream. -/
++private theorem transfer_dry (hd : Recurrence d) (h0 : d 0 0 = true) (clocks : PrefixClocks d)
++    (s N : Nat) :
++    ∃ z : Stream, ∀ t < N, Dry (fun i => d i (s+t)) → Dry (z.row t) := by
++  obtain ⟨L,hL⟩ := bound (P := fun t a => Dry (fun i => d i (s+t)) →
++      ∀ j n, a ≤ j → n < 7 → ¬Reset (fun i => d i (s+t)) j n) N (by
++    intro t _
++    by_cases e : Dry (fun i => d i (s+t))
++    · have := mt not_dry_iff.mpr (not_not_intro e)
++      simp only [Classical.not_forall,not_exists,not_and] at this
++      exact this.imp fun a h _ j n => h j n
++    · exact ⟨0,fun v => absurd v e⟩)
++  obtain ⟨z,hz⟩ := transfer hd h0 clocks s L 5 N
++  refine ⟨z,fun t ht dry => Classical.byContradiction fun wet => ?_⟩
++  obtain ⟨a,ha,good⟩ := hL t ht
++  obtain ⟨i,n,hi,hn,mod,left,ones,right⟩ := not_dry_iff.mp wet (5+2*N)
++  obtain ⟨j,hj,u⟩ := hz (i+1+n) (by omega)
++  have cell (k : Nat) (hk : k ≤ n+1) : d (j+2*t+k) (s+t) = z.row t (i+1+n-k) := by
++    rw [u t (by omega) k (by omega),show j+k+2*t = j+2*t+k by omega]
++  refine good dry (j+2*t) n (by omega) hn ⟨mod,(cell 0 (by omega)).trans right,fun k hk => ?_,?_⟩
++  · change d (j+2*t+1+k) (s+t) = true
++    rw [Nat.add_assoc,cell (1+k) (by omega),show i+1+n-(1+k) = i+1+(n-1-k) by omega]
++    exact ones _ (by omega)
++  · change d (j+2*t+1+n) (s+t) = false
++    rw [Nat.add_assoc,cell (1+n) (by omega),show i+1+n-(1+n) = i by omega]
++    exact left
++
++private theorem countP_le_misses {x : Nat → Row} {s n : Nat} {p : Nat → Bool}
++    (h : ∀ t < n, p t = true → Dry (x (s+t))) : (List.range n).countP p ≤ misses x s n := by
++  classical
++  induction n with
++  | zero => exact Nat.zero_le _
++  | succ n ih =>
++    rw [List.range_succ,List.countP_append,List.countP_singleton]
++    refine Nat.add_le_add (ih fun t ht => h t (by omega)) ?_
++    by_cases e : p n = true
++    · simp [e,h n (by omega) e]
++    · simp [e]
++
++/-- Every bound on the dry dates of all streams holds on every pointed recurrent strip. -/
++theorem transfer_bound (hd : Recurrence d) (h0 : d 0 0 = true) (clocks : PrefixClocks d)
++    (s N q A : Nat) (right : ∀ z : Stream, q * misses z.row 0 N ≤ A) :
++    q * misses (fun t i => d i t) s N ≤ A := by
++  classical
++  obtain ⟨z,hz⟩ := transfer_dry hd h0 clocks s N
++  have eq (n : Nat) : misses (fun t i => d i t) s n =
++      (List.range n).countP (fun t => decide (Dry (fun i => d i (s+t)))) := by
++    induction n with
++    | zero => rfl
++    | succ n ih =>
++      rw [List.range_succ,List.countP_append,List.countP_singleton,← ih]
++      simp [misses]
++  rw [eq]
++  refine Nat.le_trans (Nat.mul_le_mul_left q (countP_le_misses fun t ht h => ?_)) (right z)
++  rw [Nat.zero_add]
++  exact hz t ht (of_decide_eq_true h)
++
++/-- On every pointed recurrent strip, among any n consecutive ticks at most (2n+16)/7 have no
++arbitrarily deep reset of length 1 or 4. There are no exceptional strips. -/
++theorem west_count (hd : Recurrence d) (h0 : d 0 0 = true) (clocks : PrefixClocks d) (s n : Nat) :
++    7 * misses (fun t i => d i t) s n ≤ 2*n+16 :=
++  transfer_bound hd h0 clocks s n _ _ fun z => count_bound z 0 n
++
++/-! ## One width for all periodic bands -/
++
++/-- Whether the first b bits of v contain a complete `resetAt` factor of length 1 or 4 with its cut at
++lo or beyond. -/
++def shortReset (lo b v : Nat) : Bool :=
++  (List.range b).any fun j => decide (lo ≤ j) &&
++    (List.range 2).any fun m => decide (j+3*m+4 ≤ b) && resetAt v j m
++
++private theorem shortReset_of_reset {r : Row} {lo b v j n : Nat} (hj : lo < j) (hn : n < 7)
++    (hb : j+n+2 ≤ b) (bits : ∀ i < j+n+2, v.testBit i = r i) (h : Reset r j n) :
++    shortReset lo b v = true := by
++  obtain ⟨mod,left,ones,right⟩ := h
++  obtain ⟨j,rfl⟩ : ∃ i, j = i+1 := ⟨j-1,by omega⟩
++  obtain ⟨m,rfl⟩ : ∃ m, n = 3*m+1 := ⟨n/3,by omega⟩
++  simp only [shortReset,resetAt,List.any_eq_true,List.all_eq_true,List.mem_range,Bool.and_eq_true,
++    decide_eq_true_eq,Bool.not_eq_true']
++  refine ⟨j,by omega,by omega,m,by omega,by omega,⟨(bits _ (by omega)).trans left,?_⟩,fun k hk => ?_⟩
++  · rw [bits _ (by omega),show j+3*m+3 = j+1+1+(3*m+1) by omega]; exact right
++  · rw [bits _ (by omega),show j+2+k = j+1+1+k by omega]; exact ones k hk
++
++/-- Every bound on the dry dates of all streams gives one width b for all periodic odd bands: the same
++bound limits the phases, among N consecutive ones, without a short reset between lo and b. -/
++theorem uniform_count_of (N lo q A : Nat) (right : ∀ z : Stream, q * misses z.row 0 N ≤ A) :
++    ∃ b, ∀ w v p, b ≤ w → OddBand w v → 0 < p → bandAt w v p = v →
++      q * (List.range N).countP (fun t => !shortReset lo b (bandAt w v t)) ≤ A := by
++  refine Rule30ResetCompactness.uniform_of_strips (Good := fun b w v =>
++    q * (List.range N).countP (fun t => !shortReset lo b (bandAt w v t)) ≤ A) fun d hd h0 clocks => ?_
++  obtain ⟨z,hz⟩ := transfer_dry hd h0 clocks 0 N
++  obtain ⟨b,hb⟩ := bound (P := fun t b => ¬Dry (fun i => d i t) →
++      ∃ j n, lo < j ∧ n < 7 ∧ j+n+2 ≤ b ∧ Reset (fun i => d i t) j n) N (by
++    intro t _
++    by_cases e : Dry (fun i => d i t)
++    · exact ⟨0,fun wet => absurd e wet⟩
++    · obtain ⟨j,n,hj,hn,h⟩ := not_dry_iff.mp e (lo+1)
++      exact ⟨j+n+2,fun _ => ⟨j,n,hj,hn,Nat.le_refl _,h⟩⟩)
++  refine ⟨b,fun c w v hc _ agree =>
++    Nat.le_trans (Nat.mul_le_mul_left q (countP_le_misses fun t ht miss => ?_)) (right z)⟩
++  rw [Nat.zero_add]
++  apply Classical.byContradiction
++  intro wet
++  obtain ⟨k,hk,H⟩ := hb t ht
++  obtain ⟨j,n,hj,hn,fit,h⟩ := H fun dry => wet (hz t ht (by simpa using dry))
++  rw [shortReset_of_reset hj hn (by omega) (fun i hi => agree t i (by omega)) h] at miss
++  contradiction
++
++/-- For all N and lo there is a width b such that in every periodic odd band of width at least b,
++among any N consecutive phases, at most (2N+16)/7 have no short reset between lo and b. -/
++theorem uniform_count (N lo : Nat) :
++    ∃ b, ∀ w v p, b ≤ w → OddBand w v → 0 < p → bandAt w v p = v →
++      7 * (List.range N).countP (fun t => !shortReset lo b (bandAt w v t)) ≤ 2*N+16 :=
++  uniform_count_of N lo _ _ fun z => count_bound z 0 N
++
++/-- The count on actual rows. For all N and lo there is a width b that serves every configuration with
++a leftmost black cell: among any N consecutive rows from tick 2^b on, at most (2N+16)/7 have no short
++reset between lo and b cells from the left edge. -/
++theorem row_count (N lo : Nat) :
++    ∃ b, ∀ (x : Int → Bool) (a : Int), x a = true → (∀ p, p < a → x p = false) → ∀ s, 2^b ≤ s →
++      7 * (List.range N).countP (fun t => !shortReset lo b (bandK (evol x (s+t)) (a-(s+t : Nat)) b)) ≤
++        2*N+16 := by
++  obtain ⟨b,H⟩ := uniform_count N lo
++  refine ⟨b,fun x a black white s hs => ?_⟩
++  rcases Nat.eq_zero_or_pos b with rfl|pos
++  · simpa [shortReset] using H 1 1 1 (by omega) ⟨by decide,by decide⟩ (by decide) (by decide)
++  let v := bandK (evol x s) (a-s) b
++  have hv : v = bandAt b (bandK x a b) s := bandK_evol white b s
++  obtain ⟨p,hp,cyc⟩ := on_cycle b (bandK x a b) (bandK_lt _ _ b) s hs
++  have odd : OddBand b v := by
++    refine ⟨bandK_lt _ _ b,?_⟩
++    rw [testBit_bandK]
++    simpa [pos] using Rule30FiniteConfigs.evol_left_edge black white s
++  have rows (t : Nat) : bandK (evol x (s+t)) (a-(s+t : Nat)) b = bandAt b v t := by
++    rw [bandK_evol white b (s+t),rowAt_add,hv]
++  simp only [rows]
++  exact H b v p (Nat.le_refl b) odd hp (by rw [hv]; exact cyc)
++
++end Ruliology.CellularAutomata.Rule30WestResetDensity
