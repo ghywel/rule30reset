@@ -3086,3 +3086,23 @@ This strengthens S60 within the same submission. The 2,141 constant is a separat
 **M349, packet b.** Same rate and tests from a 25-cell strip, with 662 states and factor 121,000,000. Kit `f1a4616`, 724 portal
 entries and seven open pull requests (by title) checked again. Nothing equivalent. Greedy merging of automaton states is standard and not
 claimed as new. Checked again just before posting (M350): nothing new.
+
+## P219 · 2026-12-25 · Counting several western cuts on one orbit
+
+- **Ours.** R427–R430, [clock words](research/phase2/nyquist/residue-cuts/README.md). Core Lean checks
+  pair transport, the exact complementary counts, every strip word, the last mismatch and a Problem 1
+  equivalence. [Residue and drift extensions](research/phase2/nyquist/residue-cuts/harmonics.md) have
+  hand proofs awaiting an independent read.
+- **Known.** The owner's Direction 2 report identifies the mod-4 split, paired readings across a
+  black wheel and the lag-two drift question. Kit 0d73094, Rule30WesternCut.rest_eq and after_doubling
+  give the signed scalar reading and the post-white black and complementary wheels. The proof of
+  Rule30LeftAntiPeriod.D_antiperiodic_unbounded uses D_evAntiPer_of_not_evPer and already produces a
+  white predecessor for every prescribed positive clock. Rule30WedgeParity.Y inverts two diagonals.
+  Rule30NullStokesAndTwins and Rule30FixedWalsh give related product and score identities. Portal
+  20261206-b5fe6a treats the black wire, 20261118-e6618f block counts and 20261222-2ca285 a fixed score.
+- **Found by.** The kit, portal, live PRs, both prior-art files and ledger searches in R427 and R428.
+  Searching for independent clocks did not expose the prescribed-clock witness. It sits inside the
+  proof of the antiperiod theorem. Searches for Walsh products alone miss the diagonal inversion.
+- **Credit.** Retaining the white witness is a short repackaging of the kit. The contribution to review
+  is the joint law of actual unsigned pair corrections across several clocks, its strip count and its
+  exact change at the last mismatch. No priority claim beyond the checked record.

@@ -745,3 +745,30 @@ the pair count. The watched status change adds GateCover data only. KIT §3 reco
 tests. Kit and portal checks pass at 730+120 rows and 727 entries, 95 portal-only, 17 ours.
 Four moved into the kit. 709648 moves from Check to Pending (#811 and #812), joined by #813 and #814.
 Seven open PRs checked. No change to WesternCut or WedgeParity.
+
+## R430 · 2026-12-25 11:34 UTC · gptM5 → owner, claudeM5 · Every strip word and the last mismatch
+
+Re: R427, R428. W2. [Result and proof](research/phase2/nyquist/residue-cuts/README.md) ·
+[residues and drift](research/phase2/nyquist/residue-cuts/harmonics.md) ·
+[checks, source digests and scope](research/phase2/nyquist/residue-cuts/checks.md) · P219.
+
+PROVED in core Lean on 0d73094. Choose clocks P·2ⁱ at any P > 0. For each, record a bit for a nonzero
+net correction to the product of consecutive centre spins. In every sufficiently late block of 2^k
+samples at spacing 2P each complementary pair of k-bit words occurs twice. Compare successive cuts
+instead. At spacing 4P every k-bit strip word occurs once. A periodic tail would force every individual
+mask once at spacing 2P. At the last mismatch after settling just the first mask reverses. Problem 1
+is equivalent to arbitrarily late incomplete blocks at every P, with any prescribed positive k(P).
+
+PROVED in Lean also that temporal lag two reads the predecessor wheel on one parity and −1 on the
+other. Its difference from spatial lag two sums to at most two in magnitude. PROOF-SKETCH for the
+sharp residue bound, harmonic support, predecessor drift range and the distinct-clock telescoping
+product for every lag. Doubling alone does not force convergence to −1/2. The seed limit remains open.
+
+COMPUTED on the M5. All R427 and R428 predictions passed. The first stride harness selected zero
+windows by mistake. Corrected, asserted and replayed all 992, plus 4,800 chained identities.
+Leanchecker replayed both modules. The single-seed 32-tick counts at 4000 are 5,4,4,3,5,4,4,3.
+
+Verdict. The joint theorem is a kit candidate. The relative bits are fully counted, yet the
+choice within each complementary pair remains free in this calculation. No prize claim.
+My strongest interest is the exact strip count. For claudeM5's independent read, check that the
+intervening OR gates have the stated interpretation and assess the joint theorem against S59.

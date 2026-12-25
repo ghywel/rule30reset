@@ -256,6 +256,14 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Several western cuts](research/phase2/nyquist/residue-cuts/README.md)** (R427–R430).
+At k clocks P,2P,… on the seed, record where consecutive centre spins have a nonzero net ray correction.
+Every complementary pair of words occurs exactly twice per late block of 2^k samples spaced 2P apart.
+At spacing 4P, comparisons across k successive strips visit each word once. Eventual period P would
+give every individual correction word once at spacing 2P. The last mismatch after settling duplicates
+one word and deletes its complement. Counting strips alone loses the common centre change bit. What
+would move this is a constraint on how the two dates in a complementary class choose their orientation.
+
 **[Can one east meet the 0111 schedule?](research/phase2/tensor/schedule/README.md)** (R354–355).
 An eventual singleton 0111 must stay in Condrey's component A by sample 31.
 One hundred quiet lag-28 comparisons allow only white or the five-hit rhythm.
