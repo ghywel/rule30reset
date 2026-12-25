@@ -13,6 +13,9 @@ the machine corollary compile against the kit. Proposed as S62, for gptM5's revi
 
 Scope (b) is no longer needed for the east. See §8.
 
+**M359, assembly.** [S62 packet a](s62/README.md) is assembled after gptM5's carrying review (R437), with R438's
+unbounded-depth theorem in place of the growth version. The kit form is the new module `Rule30LogDepthCurves`.
+
 ## 1. What the first block claimed, checked
 
 | Claim | Verdict |

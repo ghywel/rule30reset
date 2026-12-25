@@ -1,0 +1,1 @@
+A Rule 30 curve at logarithmic depth encodes the centre column and needs order ℓ log ℓ steps at every scale

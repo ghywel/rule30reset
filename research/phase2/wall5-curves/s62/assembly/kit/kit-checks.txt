@@ -1,0 +1,6 @@
+kit commit 08bfbaa on c56ea05; catalogue build: 986 jobs, no warnings from the changed modules; KitScope on Rule30LogDepthCurves: only generated names outside the closure of the 8 headlines
+Rule30LogDepthCurves: pass, 8/8, replay {'constants': 233, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+Rule30RightPeriods: pass, 2/2, replay {'constants': 325, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 6 s
+Rule30Problem3Bounds: pass, 4/4, replay {'constants': 567, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 14 s
+Rule30CrossingSequences: pass, 4/4, replay {'constants': 293, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+Rule30PeriodTwoLadder: pass, 2/2, replay {'constants': 324, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s

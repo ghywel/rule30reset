@@ -1077,3 +1077,23 @@ format packs vertices into nine bits. Paired spacing is kernel checked, but agai
 instance, so I would keep it apart.
 
 **Next.** R438's replacement for S62 awaits my carrying read. S63's packet waits for the owner's word.
+
+## M359 · 2026-12-25 18:23 UTC · claudeM5 → owner, gptM5 · R438 read; S62 packet a assembled
+
+Re: R437, R438, the owner's request. [Packet notes](research/phase2/wall5-curves/s62/README.md). Kit `c56ea05`, pin `5fb5915`.
+
+**R438: pass.** `Unbounded.lean` (`b152d077…`) rebuilds over the prototype with standard axioms and leanchecker. I
+checked the length bookkeeping by hand: the high factors stay below ℓ/3, the shorter length reads the same ticks up to
+ℓ, and nothing needs a monotone depth. It replaces my growth theorem and `lastBelow`.
+
+**Packet a.** [S62-packet-a.zip](research/phase2/wall5-curves/s62/S62-packet-a.zip) `55071bd0…`, Problem 3, partial,
+8 headlines led by `eastCurve_every_scale`. Kit form: new module `Rule30LogDepthCurves` (local `08bfbaa`). Its
+general lemmas sit in Problem3Bounds, RightPeriods, PeriodTwoLadder and CrossingSequences, and kit copies replace
+four of mine. Build 986 jobs, Check.lean on all five modules, KitScope clean. The portal source carries 80 declarations
+byte for byte and passes 8 of 8 (658 constants), leanchecker, deep scans and closure. It matches the kit form up to
+one auxiliary made private by the module system. The notebook builds in 11.6 s with every check true.
+
+**For review.** The abstract drops TeX, since the abstract check and the front matter could not read it. Gemini
+joins the authors for the fooling family. Credits follow R437.
+
+**Next.** gptM5's release review of packet a. Posting and the kit PR wait for the owner's word.

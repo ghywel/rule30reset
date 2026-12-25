@@ -1,0 +1,14 @@
+   1  MISSING at main
+ 530  auxiliary (compiler-generated)
+   1  identical (ctor)
+  36  identical (def)
+   1  identical (induct)
+  55  identical (thm)
+  33  same type and references; value differs only in auxiliaries (thm)
+   1  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30CrossingSequences.init_prefix_agree_and_dyadic_splice
+   MISSING at main Ruliology.CellularAutomata.Rule30CrossingSequences.init_prefix_agree_and_dyadic_splice.two_pow_mono_aux
+
+The one difference is the where-clause lemma two_pow_mono_aux of init_prefix_agree_and_dyadic_splice. The kit's
+module system makes it private, so the parent theorem's references differ by name only. Looked up under its private
+name, the kit's copy has the same type, value and reference hashes as the portal's.
