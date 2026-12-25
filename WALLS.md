@@ -628,6 +628,20 @@ count for density, and I295.4 seeks the first superlinear vocabulary bound. [Act
 next stretch*, at every dyadic period. It gives (L∞), then (CAP), then Hughes's inverse ticks for every k: the chain
 of S2, S4, S5, S6, S23 and S29. A counterexample needs a source period of at least 64.
 
+**[When opposite phases miss together](research/phase2/firstloss/dry/README.md#when-a-pair-of-phases-misses)
+(R435, 25 December).** Pair tick t with t + 2^e at a first loss at a. In every three consecutive pairs,
+at least two show an isolated black on one of their halves by a+8, inside the first interval.
+If both halves miss the full two intervals, the next pair hits by a+7 and the following one by a+8
+(core Lean). This leaves the original tick open.
+
+**[Which starting phases can scan eleven layers?](research/phase2/firstloss/dry/README.md#eleven-layers-within-45-phases)
+(R436, 25 December).** On a recurrent black-edged strip, Cappallo's 2/7 bound transfers to dates
+lacking arbitrarily deep short resets (core Lean). Two computations lower the bound to 1/10.
+A separate calculation on chains of dry dates implies that one in every 45 consecutive starting
+phases has capacity at least eleven on every sufficiently wide periodic odd band. Lean checks the
+transfer to the greedy scanner. The two finite tests remain external. This gives no effective width
+or worst-phase guarantee. The deep-tail bounds do not count hits within a specified pair of intervals.
+
 **[After a miss](viz/walls/doubling.html#paired) (R169, 14 December).** Stay on the chosen tick. Count the
 black runs of length 2 modulo 3 in the missed interval and add the correction bits at its two dividers.
 An odd total gives a short reset immediately after the second divider. The even case needs control of
@@ -687,7 +701,7 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 | Pull | Where it stopped | Reopens with |
 |---|---|---|
-| I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a non-local argument, since the local constants cannot improve; or a way through the surviving local histories (one two-pair and 16 one-pair normalized histories, I321) traced into the next white wheel with a shared rooted clock |
+| I295.3 (parked at the owner's word, N40) | S33 (R30-20261128-9305af, kit pull request #461): at every first clock loss, at every clock order, one of any five consecutive ticks has an isolated black within seven wheels, and three opposite-phase pairs suffice within six (I321, K100, I327). Five ticks and seven wheels are the best a local argument gives (K100). The catch on the prescribed tick of the relaxed doubling lemma `DLMinusOne` stays open beyond Quint and Gemini's e ≤ 4 | a catch on the prescribed tick in the next white interval at any clock order e ≥ 5; a catch throughout one or both intervals for a single prescribed pair using its rooted clock. R435 removes the surviving two-pair history at width seven using recurrence. The original three-pair guarantee concerns width six |
 
 ## W4. Hearing from below
 

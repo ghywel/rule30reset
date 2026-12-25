@@ -1,0 +1,20 @@
+complete 6 2 5 6 10101 12 44
+complete 6 3 13 15 1001001001001 57 147
+complete 6 4 17 20 10001000100010001 268 974
+complete 6 5 19 23 1000010000100001001 635 2267
+complete 6 6 25 30 1000001000001000001000001 1584 10890
+complete 6 7 25 31 1000001000001000001000001 2506 14472
+complete 6 8 31 38 1000001000000010000000100000001 4952 70429
+complete 6 9 31 39 1000001000000010000000100000001 7605 162278
+complete 6 10 33 42 100000000010010000000010000000001 11450 591453
+complete 6 11 34 44 1000000010000010000000100000000001 16258 1539732
+chain replay r 6 k 2 span 5 marks 3 peak 44 calls 18
+chain replay r 6 k 3 span 13 marks 5 peak 147 calls 95
+chain replay r 6 k 4 span 17 marks 6 peak 974 calls 469
+chain replay r 6 k 5 span 19 marks 6 peak 2267 calls 1143
+chain replay r 6 k 6 span 25 marks 6 peak 10890 calls 2904
+chain replay r 6 k 7 span 25 marks 6 peak 14472 calls 4654
+chain replay r 6 k 8 span 31 marks 6 peak 70429 calls 9285
+chain replay r 6 k 9 span 31 marks 6 peak 162278 calls 14365
+chain replay r 6 k 10 span 33 marks 6 peak 591453 calls 21755
+chain replay r 6 k 11 span 34 marks 6 peak 1539732 calls 31038

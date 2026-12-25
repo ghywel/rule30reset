@@ -1,0 +1,41 @@
+'Ruliology.CellularAutomata.Rule30WestTransfer.reverse_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.transfer_dry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.transfer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.west_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.uniform_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.uniform_count_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30PairedSpacing.paired_spacing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30PairedSpacing.two_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30PairedSpacing.after_double_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.schedule_bound_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.capacity_bound_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.restart_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.ten_west' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.nine_in_406' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.common_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.run_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.run_capacity_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Rule30WestTransfer.eleven_in_45' depends on axioms: [propext, Classical.choice, Quot.sound]

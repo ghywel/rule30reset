@@ -1,0 +1,12 @@
+origin 28 old clock 4 width 6 paired misses [1] example 0110000 0011101
+origin 28 old clock 4 width 7 paired misses [1] example 01100000 00111011
+origin 28 old clock 4 width 8 paired misses [1] example 011000000 001110110
+origin 28 old clock 4 width 9 paired misses [1] example 0110000001 0011101101
+origin 399 old clock 8 width 6 paired misses [1, 4, 6] example 0011111 0110001
+origin 399 old clock 8 width 7 paired misses [4] example 00110011 01101110
+origin 399 old clock 8 width 8 paired misses [4] example 001100110 011011101
+origin 399 old clock 8 width 9 paired misses [4] example 0011001101 0110111011
+origin 87866 old clock 16 width 6 paired misses [0, 2, 10] example 0110111 0011001
+origin 87866 old clock 16 width 7 paired misses [0, 10] example 01101110 00110011
+origin 87866 old clock 16 width 8 paired misses [0, 10] example 011011100 001100111
+origin 87866 old clock 16 width 9 paired misses [0, 10] example 0110111000 0011001111

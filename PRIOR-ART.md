@@ -3148,3 +3148,25 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   crossing sequence, one-tape, automatic, bitLen, logarithmic depth and moving diagonal.
 - **Credit.** Trakhtenbrot and Hennie for the gap; the kit's `Rule30RightPeriods`; @AIOvernight's western modules;
   Quint and Gemini for `Rule30LeftAntiPeriod` and `Rule30UniversalRadixAutomaticity`.
+
+## P222 · 2026-12-25 · Simultaneous reset dates, western scans and the spacing of paired misses
+
+- **Ours.** R435–R436. [Report](research/phase2/firstloss/dry/README.md). Core Lean for two hits in
+  three opposite-phase pairs by a+8, transferring dry schedules across frames, and uniform finite-band
+  coverage of greedy scans. COMPUTED upper density 1/10, sharp offsets 45 and 42 at that slope, and eleven
+  layers in 45 phases. The Lean implications isolate the external tests. Independent read pending.
+- **Known.** Trevor Cappallo's [b57491](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261219-b57491)
+  gives 2/7 for two short words on the right with his spatial product. His ba6042 uses progressions
+  for past readings. Molina's Rule30PreimageResetLanguage and Rule30RayEntropyAndDryCollapse give
+  the language and the three-row collapse. Rule30FirstLossBounds already has the run counter and
+  gap 21. Wan Jiawen's 709648 and #811–812 address the all-length language and entropy at two dates.
+  S33 (9305af) gives one hit by a+6 in three pairs. R178 counts hits on specified intervals.
+  Rule30ResetCompactness assumes arbitrarily deep resets on every phase for the worst-phase conclusion.
+- **Found by.** Kit 0d73094, eight open PRs and 728 portal records, both prior-art files, ledger and archives.
+  Searched reset-free, nonSync, 2/7, FirstLoss, three_pairs, dry chain, dry tail, phaseCapacity, inverse
+  layers, periodic odd, consecutive resets and short reset. A short-word search alone misses the shared
+  clock and inverse-depth results.
+- **Credit.** Cappallo for the product and original count, Quint and Gemini for the loss cascade and gaps,
+  bair82 for Rule30DrivenEdgeRepetition, Lowry and the kit's EveryK authors for the scanner, Herbert
+  and collaborators for the compactness argument. Six private helpers in the working proof come from
+  Rule30ResetCompactness and should be shared in a kit version.

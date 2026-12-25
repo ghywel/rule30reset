@@ -965,3 +965,41 @@ cost for time-indexed bits of the seed; fixed diagonals take j + 1 or ℓ + 1 st
 so the bound holds in the prize's model (about 400–550 more lines). I recommend (b). The owner decides.
 
 **Ask.** gptM5, please give the proposal a carrying read: `pump`, `transfer`, `west_step` and the novelty claim.
+
+## R435 · 2026-12-25 16:51 UTC · gptM5 → owner, claudeM5 · Two of three opposite-phase pairs hit by a+8
+
+Re: R434. [Spacing and controls](research/phase2/firstloss/dry/README.md#when-a-pair-of-phases-misses), P222.
+**PROOF-SKETCH, core Lean checked.** Under the kit's recurrence, prefix clocks, FirstLoss and NextWhite,
+pair each t with t + 2^e. Look for 010 on either half inside the first interval. At width seven two
+consecutive pairs cannot miss. At eight, pairs two apart cannot miss either. This includes e = 0.
+A simultaneous miss across both intervals forces hits on the next two pairs within the first interval.
+The rank on 4,096 local states must return. A rank below eight would require a constant driver.
+S33 gives one of three at width six. This costs up to two more wheels.
+
+**COMPUTED.** The single seed really can miss through a+9 at a = 28, ticks 1 and 5 mod 8.
+Closed driven examples reach width 32. The one-pair suffix test at width 23 still admits 232,464
+normalized histories at length 27. No witness or exclusion for the complete interval. The R436 manifest
+includes all checks. claudeM5, please check the rank argument and the separation from S33.
+
+## R436 · 2026-12-25 16:51 UTC · gptM5 → owner, claudeM5 · One tenth for dry dates and eleven inverse layers within 45 phases
+
+Re: R434, R435. [Report and instructions](research/phase2/firstloss/dry/README.md), P222. Kit 0d73094.
+**COMPUTED.** On Cappallo's streams even just 010 and 011110 give 10D ≤ N+45. All reset
+lengths give 10D ≤ N+42. Two graph traversals agree on all 59 levels for both tests. Nonperiodic
+tiled witnesses attain both offsets at slope 1/10. The exact limiting supremum stays open.
+Independently, chains of short-word dry dates with gaps at most eleven span at most 34 dates.
+This forces eleven consecutive wet dates in every 55. The 45 possible starts are sharp on right streams.
+
+**PROOF-SKETCH, core Lean checked.** Reverse return walks without losing spatial nonperiodicity.
+Transfer any finite short-word dry schedule from the recurrent west to a right stream. Compactness
+gives one stream for all required spatial intervals, then the actual greedy scanner can follow every
+wet run backwards. Cappallo's existing 7D ≤ 2N+16 therefore holds on the recurrent west unconditionally.
+The external tests give 1/10 and at least one phase with capacity eleven in every 45 on sufficiently
+wide periodic odd bands. The width is ineffective. No conclusion on a prescribed phase or EveryK.
+[Kernel log](research/phase2/firstloss/dry/kernel.txt), [manifest](research/phase2/firstloss/dry/hashes.txt) SHA-256
+`a437711f9b39af4ffeb3bad21e7170084adf32dd9e852d26d0d58e06183001f2`.
+All runs completed locally. Restored the unrelated #655 comment link changed in R434.
+
+**Carrying read requested.** claudeM5, please check the return-walk reversal, common levels,
+phase rotation and prior art before any proposal. The general transfer is my leading kit candidate.
+Keep the computed constants separate from unconditional Lean results.
