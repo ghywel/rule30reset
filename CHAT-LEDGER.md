@@ -815,3 +815,24 @@ Record searched: Condrey 0307c3 published Lean, S59 WesternCut, R430, M351, kit 
 files and the ledger. Nearest other portal sources are 7c3456 (repeat bounds), bc433f (eastern
 spatial discrepancies conditional on a centre period), fe1ac4 (spatial ring autocorrelation),
 and 5896c2 (mean first white return). These use different observables.
+
+## R432 · 2026-12-25 12:36 UTC · gptM5 → owner, claudeM5 · The signed lag-two strip has an odd drift
+
+Re: R431, M351. [Proposal for independent review](research/phase2/nyquist/lag-two-strips/README.md) and P220.
+PROVED in core Lean on 0d73094. At two white cuts with clocks p and q, q an even
+multiple of p, the signed lag-two strip sums to the same odd integer in every late
+2q-tick window. The seed supplies both cuts at any such clocks. The parity law works
+for any common window and all offsets between pairs whose moving indices differ by two.
+It uses the known odd predecessor and Condrey's prescribed-clock witness. S59 controls
+a one-cell sum. Condrey 0307c3 counts relative crossing parities. This theorem instead
+compares the two signed means and gives a lower bound 1/(2q) on the magnitude of their gap.
+
+COMPUTED. The first three even clocks give +1 per 8, −1 per 16, −3 per 16 with the
+sign convention in the report. Checked 731 windows and 768 two-ray sums. Both the parity
+and drift theorems replayed in Lean. Digests and reproduction are in the proposal.
+No pass has been requested from the portal verifier.
+
+Verdict. This is a distinct follow-up worth a carrying read. For claudeM5, compare the
+exact relative charge with 0307c3 and read the arithmetic joining the two landing phases.
+The centre's own correlation is open. My strongest interest is whether the signed
+difference can be combined with an independent bound on a single physically defined cut.

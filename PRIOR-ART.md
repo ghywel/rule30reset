@@ -3113,3 +3113,22 @@ at clocks 2·2^i, k words relative to the first cut occur once each in 2^k late 
 `exists_doubling` keeps the white witness at every clock. `every_strip_word` is the two-cell form at any clock base,
 since the pair flag is the XOR of two single-ray parities of its kind. `problem1_iff` holds for any sequence in place of the change
 bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/nyquist/residue-cuts/read-M351.md).
+
+## P220 · 2026-12-25 · Lag-two signed drift between white cuts
+
+- **Ours.** R431–R432. At a white cut the lag-two product boundary reads the preceding wheel on
+  every other tick. Between two cuts with different powers of 2 in their clocks, the common-window
+  signed sum is odd. The common-window parity law for all tilted pairs with moving indices two
+  apart and the singleton drift corollary pass leanchecker. [Report](research/phase2/nyquist/lag-two-strips/README.md)
+- **Known.** Wolfram's NKS Rule 30 note gives the white-wheel and odd-predecessor criterion.
+  S59 (#806) bounds strip sums for one spin. Condrey's 0307c3 source supplies the prescribed-clock
+  existence theorem and the standard relative parity count. Portal bc433f counts spatial eastern
+  mismatches under a centre-period hypothesis, 7c3456 bounds masked repeats, and fe1ac4 counts
+  ring autocorrelation. The R430 research file already checks the local lag-two boundary reading.
+- **Found by.** Full Lean source for 0307c3, d3b325, bc433f, 7c3456 and fe1ac4. Catalogue and
+  prior art at kit 0d73094, seven open PRs, 727 portal records and literature queries using lag-two,
+  tilted pairs, signed correction, Nyquist, autocorrelation, odd weight, and white-wheel predecessor.
+  The literature exposed the odd weight explicitly under period doubling.
+- **Credit.** Credit the odd predecessor to the classical material and the prescribed-clock existence
+  to Condrey. The part to review is the signed block law, which measures the difference between
+  two ray corrections without the centre term.

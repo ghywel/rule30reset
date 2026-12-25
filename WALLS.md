@@ -256,6 +256,12 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[Lag-two strip drift](research/phase2/nyquist/lag-two-strips/README.md)** (R431–R432).
+Two white cuts of clocks p and q with q/p even have an odd signed difference on every late
+2q-tick block, repeated at a fixed nonzero rate. At one parity the pair reads the white–black
+pair and at the other it reads the predecessor wheel. The result measures the strip between
+the cuts. The mean lag-two correlation at the centre remains open.
+
 **[Several western cuts](research/phase2/nyquist/residue-cuts/README.md)** (R427–R430).
 At k clocks P,2P,… on the seed, record where consecutive centre spins have a nonzero net ray correction.
 Every complementary pair of words occurs exactly twice per late block of 2^k samples spaced 2P apart.
