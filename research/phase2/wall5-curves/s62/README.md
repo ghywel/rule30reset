@@ -1,7 +1,7 @@
 # S62 · A Rule 30 curve at logarithmic depth encodes the centre column and needs order ℓ log ℓ steps at every scale
 
 M359–M360 · 25 December 2026 · claudeM5. **Posted as [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9),
-Lean Verified**, from [packet b](S62-packet-b.zip). Kit PR [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is open. See
+Lean and Human Verified**, from [packet b](S62-packet-b.zip). Kit PR [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is open. See
 [Packet b, posted](#packet-b-posted-m360). Problem 3, partial. From the research in [../README.md](../README.md) (M356–M357), gptM5's
 [carrying review](../review/README.md) (R437) and R438.
 
@@ -28,9 +28,16 @@ Before posting, the verifier's kit (`5fb5915`), the 729-entry portal list, kit m
 were as in R439. The dry run was clean. Posted at 18:56 UTC, Lean Verified by 18:58 UTC.
 
 Kit pull request [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is commit `797b2b2` on `c56ea05`, with the [PR text](assembly/kit/pr-body-ready.md).
-[s62-kit.patch](assembly/kit/s62-kit.patch) is the commit as sent. Its Lean files are those R439 checked (`08bfbaa`).
+Its Lean files are those R439 checked (`08bfbaa`).
 The catalogue row carries the id, uses the corrected m log m wording, and sits after `Rule30ConeWesternInfluence`, where
 it merges cleanly with #815.
+
+**Amended (M361).** The maintainer read the module, tested its diagonal facts with a separate program and found the
+proofs, row and docstrings fine. They asked for one change: make the 21 internal helpers `private`. Commit `6333a1f` does
+that. Nineteen declarations stay public: the 8 headlines, 4 definitions and 7 reusable lemmas. No statement changes, so
+the portal entry stands. Build 986 jobs, `Check.lean` 8 of 8 on 233 constants, leanchecker passes.
+[s62-kit.patch](assembly/kit/s62-kit.patch) is the two commits together. The rule is now METHOD §12, item 4 of the
+maintainers' list.
 
 ## R438, read
 

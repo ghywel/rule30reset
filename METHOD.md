@@ -553,27 +553,45 @@ results and semantic duplicates by hand. See the [S49 example](research/phase2/t
 
 ### What the maintainers ask for in a kit module
 
-Their requests on our pull requests repeat (#718, #719, #765, #780, #782, #787, #788, #802). The proposer keeps to this
-list, claudeM5 checks it when assembling the kit form, and the release review checks it again.
+Their requests repeat, on our pull requests (#718, #719, #765, #780, #782, #787, #788, #802, #817) and on others'
+(#807, #809, #811–#814, #816). The proposer keeps to this list, claudeM5 checks it when assembling the kit form, and the
+release review checks it again.
 
 1. **One copy of everything.** Use the kit's definitions and lemmas (#719, #802). Search the kit for the *conclusion*
    of each new lemma, private helpers included, under other hypotheses and names. If the kit's version is too narrow,
-   generalise it in its own module and derive the old statement from it (#782).
+   generalise it in its own module and derive the old statement from it (#782). If the kit's lemma is `private`, make it
+   public there and use it, rather than copy it (#813).
 2. **The general statement.** Prove it for any family, period or length that the argument allows. A single word or
    pattern stays in the essay (#788).
 3. **Lemmas live where they belong.** A result that extends an existing module goes into that module, next to the one
    it extends, with its credit in that module's row (#802).
-4. **Public and named for what it says.** A helper that other proofs could use is public, with a descriptive name
-   (#802).
+4. **Private by default** (#817, and #807, #809, #811, #812, #814). Mark each declaration `private` unless it is one of
+   these:
+   - a headline;
+   - a definition that a headline, or another public statement, needs;
+   - a lemma another proof could use as it stands. It gets a descriptive name (#802) and a docstring (#816). The test is
+     that its statement makes sense outside this proof: a value, period or bound of a kit object, or a general fact
+     about numbers, sums or lists.
+
+   Plumbing is private however well it is named: the states of an automaton or checker, a list built for one count with
+   its membership, length and no-duplicates lemmas, one step of an induction and its iteration, and any lemma that
+   carries the proof's own hypotheses. General lemmas added to an existing module stay public. In #817, for example,
+   `bitLen_foolingInput` and `period_transfer_of_window` stayed public, while `foolingPairs`, `readZeros` and
+   `westCurve_period_step` became private.
+
+   Before sealing, list what is left public and give each name its reason:
+   `grep -nE '^(@\[[^]]*\] *)?(def|theorem|abbrev|structure|inductive|instance)' MODULE.lean`. Then rebuild and check the
+   line lengths again, since `private` adds eight characters.
 5. **Only what the main theorems need.** Remove weaker versions, special cases and unused helpers. A separate topic
-   gets its own module and row (#765). KitScope finds the unused ones.
+   gets its own module and row (#765). KitScope finds the unused ones. It does not judge what should be private.
 6. **Plain proofs.** State finite checks as `by decide +kernel`. Staging for the verifier's stack belongs in the portal
    form only (#802).
 7. **Text.** No bold in docstrings (#780, #781). Docstrings say what is proved and name no contributors; credits are in
    the README row (#787). The row is at most 1,900 characters (#718) and its list of theorems matches the module
-   (#802). The catalogue count is left to the maintainers.
-8. **After a request,** add a new commit and update the pull request's text. If the request changes a headline's
-   statement, prepare a portal entry with `supersedes` so that the two match (the owner, 24 December 2026).
+   (#802). Every portal id in the row is a link (#815). The catalogue count is left to the maintainers.
+8. **After a request,** add a new commit and update the pull request's text to describe the module as it now stands
+   (#812). If the request changes a headline's statement, prepare a portal entry with `supersedes` so that the two
+   match (the owner, 24 December 2026).
 
 ### The steps
 

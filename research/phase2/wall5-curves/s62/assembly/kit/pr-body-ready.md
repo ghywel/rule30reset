@@ -13,8 +13,10 @@ With ℓ = `bitLen n`, `eastCurve n` is the single-seed cell ℓ sites in from t
 
 **Tools**
 - `finite_radix_kernel_pumps_zeros`: with a finite base-b kernel, a long enough run of zero digits between the low digits and the high part can be lengthened by any multiple of a fixed P.
-- `isDyadicFoolingSet_foolingPairs`: the inputs `foolingInput k`, m ≤ k < 2m, form a dyadic fooling set for `eastCurve` at each cut between m − 1 and 2m − 2. The time bound then follows from `fooling_set_crossing_lower_bound` and `sum_crossings_le_steps` of `Rule30CrossingSequences`.
+- The inputs `foolingInput k`, m ≤ k < 2m, form a dyadic fooling set for `eastCurve` at each cut between m − 1 and 2m − 2 (a private step). The time bound then follows from `fooling_set_crossing_lower_bound` and `sum_crossings_le_steps` of `Rule30CrossingSequences`.
 - `period_transfer_of_window`, `frontBound_succ_le_two_pow`: the western argument, ending with `Rule30LeftAntiPeriod.D_pair_period_bound`.
+
+Public are the eight headlines, the definitions they state (`eastCurve`, `eastCurveAt`, `westCurve`, `foolingInput`) and seven reusable lemmas. The 21 other helpers are `private`.
 
 The time bound is for the moving site n − `bitLen n`. Nothing here bounds the time to compute the centre column.
 

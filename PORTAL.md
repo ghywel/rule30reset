@@ -1,13 +1,13 @@
-<!-- portal-list: 2026-12-25 18:58 UTC, 730 entries, 95 portal-only -->
+<!-- portal-list: 2026-12-25 19:38 UTC, 730 entries, 95 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 18:58 UTC (730 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 19:38 UTC (730 entries)
 and kit main `c56ea05`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Four of the 730 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 730 entries remain Lean Unverified.
 
 ## Why it exists
 
@@ -75,7 +75,7 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9) | 2026-12-25 | ours | Lean Verified | S62. The cell bitLen n sites in from the right edge encodes the centre column, needs order ℓ log ℓ steps at every large scale in the Problem 3 model, and is automatic in no base; the western curve is not 2-automatic. | [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) adds `Rule30LogDepthCurves`. | L |
+| [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9) | 2026-12-25 | ours | Lean Verified, Human Verified | S62. The cell bitLen n sites in from the right edge encodes the centre column, needs order ℓ log ℓ steps at every large scale in the Problem 3 model, and is automatic in no base; the western curve is not 2-automatic. | [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) adds `Rule30LogDepthCurves`. | L |
 | [R30-20261225-13abcf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-13abcf) | 2026-12-25 | ours | Lean Verified, Human Verified | S61. Bounded western contributions for periodic integer weights of period indivisible by four, monochromatic residues and odd signed strip drift at odd offset between even-multiple clocks. | [#815](https://github.com/WolframInstitute/Rule30PrizeKit/pull/815) extends WesternCut and adds LagTwoStrips. | S |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
@@ -86,7 +86,7 @@ Not decided from the abstract and headlines: needs a source read.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261225-9a6fb3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-9a6fb3) | 2026-12-25 | Oncu Kayalar with Antigravity | Lean Unverified | One-step potentials remove low Walsh weights on finite windows. A sparse parity monomial admits a higher-weight representative modulo a coboundary. | The abstract compares the bounds with Rule30FixedWalsh and gives full-line density obstructions. Singleton correlation decay remains open. | A |
+| [R30-20261225-ee0050](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-ee0050) | 2026-12-25 | Oncu Kayalar with Antigravity | Lean Verified | One-step potentials remove low Walsh weights on finite windows. A sparse parity monomial admits a higher-weight representative modulo a coboundary. | The abstract compares the bounds with Rule30FixedWalsh and gives full-line density obstructions. Singleton correlation decay remains open. Replaces 9a6fb3. | A |
 | [R30-20261209-507cf3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261209-507cf3) | 2026-12-09 | h3artfield; Cursor Agent (Composer) | Lean Unverified | Claims an activity transport bound A(w) ≤ (2n+1)A(tick^n w) and uniformly recurring activity excursions for nonzero finite sources. Activity counts distinguished finite tiles. | Notebook compilation failed during kit module import. The claimed tile statements still need a source read. | A |
 | [R30-20261206-3bd85a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-3bd85a) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | For every odd circumference w, the centres of one black cell on a ring of w cells and on the line agree through tick w − 1 and differ at tick w (`first_odd_ring_mismatch`). If odd rings with observed preperiod h and period q have w − h − q unbounded above, Problem 1 follows (`problem1_of_ring_returns`). | No kit pull request found. Sharpens the equivalents' `FiniteRings` (agreement for t < n). Whether such ring families exist is open; the hypothesis needs a source read to compare with the kit's other ring routes. | A |
 | [R30-20261206-a648df](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-a648df) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | In the single seed, every white centre cell from tick 1,649 descends, through white-gap parents, from a root born at a tick ≡ 1 (mod 8) two sites inside the western edge (`center_root_birth`); likewise for white cells with t + x ≥ 399 and t − x ≥ 1,649. | No kit pull request found. An ancestry law for white gaps at the centre (Problem 2 side); the relative counts stay open. Needs a source read against the kit's left-edge and gap modules. | A |
