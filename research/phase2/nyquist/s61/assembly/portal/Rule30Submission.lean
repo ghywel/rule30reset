@@ -480,7 +480,7 @@ theorem rest_landing (x : Int → Bool) (e c : Int) {J t i : Nat} (h : J + (c - 
   congr 1
   omega
 
-/-- A wheel that has settled to one colour freezes the rest on its landings: on two classes of ticks
+/-- A wheel that has settled to one colour freezes the rest on its landings: on one class of ticks
 modulo four the rest is that colour, and on the other class of the same parity its opposite. -/
 theorem rest_frozen {x : Int → Bool} {e c : Int} {J S i t : Nat} {b : Bool} (hi : i ≤ 1)
     (still : ∀ u, S ≤ u → Ld x e (J + i) u = b) (ht : 2 * S + J + (c - e).natAbs ≤ t) :

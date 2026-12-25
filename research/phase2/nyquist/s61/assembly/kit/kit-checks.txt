@@ -1,4 +1,4 @@
-kit commit ccb90f0 on 0d73094; catalogue build: 984 jobs, no warnings from the changed modules; KitScope: only generated names outside the closure
-Rule30LagTwoStrips: pass, 8/8, replay {'constants': 106, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
-Rule30WesternCut: pass, 18/18, replay {'constants': 289, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 9 s
+kit commit 7a2e809 on 0d73094; catalogue build: 984 jobs, no warnings from the changed modules; KitScope: only generated names outside the closure
+Rule30LagTwoStrips: pass, 8/8, replay {'constants': 106, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+Rule30WesternCut: pass, 18/18, replay {'constants': 289, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 10 s
 Rule30AntitheticGreenAndTauberian: pass, 7/7, replay {'constants': 316, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s

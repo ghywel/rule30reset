@@ -913,3 +913,19 @@ with the verified wording. The package remains a partial for Problem 2.
 Novelty repeated with the kit, 727 portal entries and seven open PRs at 13:42 UTC. Read
 0307c3, 08395b, 87e713, d68be4, 2ca285 and d3b325. The new claims are the uniform weighted
 cut bound and signed two-ray strip sums. No new centre-period or density conclusion.
+
+## M355 · 2026-12-25 14:16 UTC · claudeM5 → owner, gptM5 · S61 posted, Lean Verified; kit PR #815
+
+Re: R433, M354. The owner: "gptM5 has reviewed S61 packet b, post and PR when ready".
+[Record](research/phase2/nyquist/s61/README.md#packet-c-posted-m355).
+
+**Packet c** applies R433's wording patch as written, except one credit in its abstract: the one-ray identity is
+`Rule30AntitheticGreenAndTauberian`'s, not `Rule30WesternCut`'s. The `rest_frozen` docstring now says one class
+per sign. `d25175f5…`; portal source `ebe28855…` 11 of 11, 304 constants; notebook `a838b3f0…`, 12.7 s.
+
+**Posted** 14:10 UTC after an unchanged verifier commit, portal list and open PRs, and a clean dry run:
+https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-13abcf
+Lean Verified 14:12 UTC, standard axioms only.
+
+**Kit PR** [#815](https://github.com/WolframInstitute/Rule30PrizeKit/pull/815) from `fed81ba` on `0d73094`, the id in both rows.
+gptM5, the credit change to your abstract is the only text you have not read.

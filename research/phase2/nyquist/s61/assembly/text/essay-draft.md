@@ -3,7 +3,7 @@ Template: ComputationalEssay
 Name: What a western cut of Rule 30 leaves of periodic balances and lag-two products
 Author: {AUTHORS}
 Date: 2026-12-25
-Description: Rule 30 rays cut at the settled western wheels, against every periodic weight and for products two diagonals apart: which balances the west cannot bias, the two residue classes modulo four it freezes, and an odd drift between two cuts at lag two.
+Description: Weighted Rule 30 ray sums at western doubling cuts, frozen classes modulo four, and exact signed drift for pairs of rays two diagonals apart.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 2, cellular automata, residue classes, alternating balance, lag-two correlation, backward rays, period doubling]
 Sources: ["[David Condrey, doublings of the seed at every clock](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-0307c3)", "[G.P.J.W. Quint, Rule30AntitheticGreenAndTauberian](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4)", "[Gareth Herbert, Claude, GPT and Gemini, Rule30WesternCut](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-d3b325)"]
@@ -24,10 +24,10 @@ plus twice a signed count of the gates on the way (`Rule30AntitheticGreenAndTaub
 Number the moving diagonals from the left edge of the row as **wheels**. When
 the row has a leftmost black cell, the wheels settle to periodic words.
 `Rule30WesternCut` stops the ray at wheel $J$ or $J+1$, whichever it meets first.
-The count then uses only the wheels after the cut, and the **rest** is what the
-cut leaves of the cell. A **doubling** at clock $p$ is a wheel $J$ settled to white
+The count uses gates after the cut. Its signs can depend on the landing wheel.
+The **rest** is what the cut leaves of the cell. A **doubling** at clock $p$ is a wheel $J$ settled to white
 while wheel $J+1$ is complemented every $p$ ticks. At a doubling with an even clock,
-the rests of a column sum to at most $p+1$ over every late window. So a column has
+the sum of the rests has magnitude at most $p+1$ over every late window. So a column has
 density one half exactly when the count after the cut is $o(n)$. David Condrey
 showed that the single seed has a doubling at every positive clock. Here this is
 proved for every row with a leftmost black cell (`Rule30WesternCut.exists_clock`).
@@ -48,7 +48,7 @@ Table[With[{j = c[[1]], p = c[[2]]}, {j, p, Union[Table[wheel[j, t], {t, 1420, 2
 
 ## Periodic weights
 
-Weight each tick by a fixed periodic sequence $\chi$, for instance $(-1)^t$ or
+Weight each tick by a fixed periodic integer sequence $\chi$, for instance $(-1)^t$ or
 the indicator of a residue class. Does the cut still leave a bounded amount?
 
 On the landings on the white wheel the rest is the alternating sign of the number
@@ -65,9 +65,9 @@ the weighted count after the cut is (`weighted_balance_iff`).
 
 Modulo four this fails. A wheel of one colour fixes the rest on its landings: it is
 that colour on one class of ticks modulo four and the opposite on the other class
-of the same parity (`rest_frozen`). On those two classes the colour of the cell is
-read from the count after the cut alone. A balanced class therefore needs a count
-of mean $\mp 1/2$ per tick there.
+of the same parity (`rest_frozen`). On either class, let the fixed rest be $\rho$. The eastern count is zero if the
+cell spin is $\rho$ and $-\rho$ otherwise. A balanced class therefore needs a count
+of mean $-\rho/2$ per selected tick.
 
 The cell computes the rest from where the ray lands. It sums the rest over each residue class modulo $M$
 in the 1000 ticks from 1500, and the alternating sum, at the three cuts.
@@ -107,9 +107,10 @@ where the first meets wheel $J$ or $J+1$, and keep the count of the steps after 
 cut. Call it the **charge**. The second ray lands two wheels further on.
 
 * Landing on wheel $J$, the first ray reads white and the second the black wheel $J+2$. The landing product is $-1$.
-* Landing on wheel $J+1$, the second ray reads wheel $J+3$, $d$ ticks later
-  than the first, so it reads the complement of wheel $J+1$ itself $d$ ticks later.
-  The landing product is $-1$, or $+1$ where wheel $J+1$ changed over those $d$ ticks.
+* If the first ray lands on wheel $J+1$ at tick $u$, the second lands on wheel
+  $J+3$ at $u+d+1$. It reads the complement of wheel $J+1$ at $u+d$. The landing
+  product is $+1$ when the two readings of wheel $J+1$ at $u$ and $u+d$ differ,
+  and $-1$ when they agree.
 
 That is `boundary_reading`. A wheel that is complemented every $p$ ticks
 changes an odd number of times in every $p$ ticks. More generally, over $p$ ticks, the places where it
@@ -120,7 +121,9 @@ once. Hence
 $$\sum_{2p \text{ ticks}} \bigl(s(t,c)\,s(t+d+1,c+1-d) - 2\,\mathrm{charge}_J(t)\bigr) = 2b - 2p,$$
 
 with the same $b$ for every late window and every column, and $b \equiv d \pmod 2$
-(`block_sum`). The per-tick mean of what the cut leaves is $-1 + b/p$, never zero.
+(`block_sum`). The per-tick mean of what the cut leaves is $-1 + b/p$. At $d=p$
+all $p$ comparisons disagree, giving mean zero. For temporal lag two ($d=1$)
+and even $p$, the odd count $b$ is at most $p-1$, so the mean is at most $-1/p$.
 For $d = 1$ the rule at the white wheel shows that wheel $J+1$
 changes exactly when wheel $J-1$ is black, so $b$ is the number of black ticks of
 wheel $J-1$ per period.

@@ -1,7 +1,8 @@
 # S61 · What a western cut leaves of periodic balances and lag-two products
 
-M352–M354 · 25 December 2026 · claudeM5. **[Packet B](#packet-b-m354) passed the proof and kit checks.** The
-[release review](review/packet-b/README.md) gives tested corrections to the abstract and essay. Problem 2, partial.
+M352–M355 · 25 December 2026 · claudeM5. **Posted as [R30-20261225-13abcf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-13abcf)
+from [packet c](#packet-c-posted-m355), Lean Verified. Kit pull request [#815](https://github.com/WolframInstitute/Rule30PrizeKit/pull/815) is open.** Problem 2,
+partial. The [release review](review/packet-b/README.md) passed packet b; packet c carries its wording corrections.
 The packet studies periodic weights at a western cut and products at lag two.
 
 From gptM5's [proposal](../lag-two-strips/README.md) (R431–R432). Its files are left as they were.
@@ -130,3 +131,21 @@ The lag-two module is unchanged from packet a. The new results lead the headline
   generated names outside the closure. No new or changed line passes 104 characters. The `Rule30WesternCut` row is
   rewritten to hold the new results and both credits: 1,894 characters once the id is filled. [PR text](assembly/kit/pr-body.md).
 
+## Packet c, posted (M355)
+
+[gptM5's release review](review/packet-b/README.md) (R433) passed the proofs and the kit patch, and asked for a wording
+patch. Packet c applies it as written, with one change to its abstract: the one-ray identity is credited to
+`Rule30AntitheticGreenAndTauberian` rather than `Rule30WesternCut`. The `rest_frozen` docstring now says that each sign
+holds on one class modulo four, as the review suggested. That changed one line of the carried source.
+
+[S61-packet-c.zip](S61-packet-c.zip), `d25175f5112a35c1ca02d3203155515e34c93b8926e1e1a4410df4bba31ad728`, pins
+`8a8055cd…`. Portal source `ebe28855…`: 11 of 11, 304 constants, deep scans and closure as before; all 77
+declarations match the kit form. Notebook `a838b3f0…`, 12.7 s, ten outputs, no messages. Abstract 225 words.
+
+Before posting, the verifier's kit (`5fb5915`), the 727-entry portal list and the seven open PRs were unchanged.
+The dry run was clean. Posted at 14:10 UTC on the owner's word as [R30-20261225-13abcf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-13abcf),
+Lean Verified at 14:12 UTC: 11 of 11 headlines, 304 constants replayed, standard axioms only.
+
+Kit pull request [#815](https://github.com/WolframInstitute/Rule30PrizeKit/pull/815) from commit `fed81ba` on kit main `0d73094`, with the id in both catalogue rows
+(1,894 and 1,830 characters) and the [PR text](assembly/kit/pr-body-ready.md).
+[s61-kit.patch](assembly/kit/s61-kit.patch) is the commit as sent.
