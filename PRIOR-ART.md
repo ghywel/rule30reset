@@ -3170,3 +3170,21 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   bair82 for Rule30DrivenEdgeRepetition, Lowry and the kit's EveryK authors for the scanner, Herbert
   and collaborators for the compactness argument. Six private helpers in the working proof come from
   Rule30ResetCompactness and should be shared in a kit version.
+
+## P223 · 2026-12-25 · S62's all-scale bound and the scope of earlier computation results
+
+- **Ours.** M357 and R437. An unconditional Ω(ℓ log ℓ) lower bound on one input in each sufficiently
+  large bit-length range [2m,4m) for the eastern single-seed curve, in the prize's input model.
+  R438 proves unbounded depths g(ℓ) ≤ ℓ suffice to exclude automaticity in every base.
+  [Review](research/phase2/wall5-curves/review/README.md)
+- **Known.** Quint and Gemini's 9875c8 supplies cut-and-paste and the fooling-set count. eb1931
+  gives a finite centre fooling set and d7f756 gives conditional dyadic bounds and the general
+  multiple-cut sum. b19f7b and 6bec10 give fixed-diagonal and affine-worldline complexity.
+  Cappallo 79dbb4 concerns two-coordinate automaticity. Dyer 4cf921 and ac53ad take a variable
+  initial row. #813, #814 and #816 also concern variable initial rows or query cost.
+- **Found by.** Kit 0d73094, 728 portal entries and nine open PRs. Searched the kit, portal, both
+  prior-art files and ledger for fooling, crossing sequences, moving sites, diagonal complexity,
+  automaticity, bit length and the canonical input. The reference numbers and links are in the review.
+- **Credit.** Quint and Gemini for the crossing and radix machinery, Cappallo for the right-diagonal
+  period bounds, the kit's left-diagonal authors for the western bounds, and geminiM5 for S62's
+  fooling family. The new quantified family on the moving-time index supplies the lower bound.

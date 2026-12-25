@@ -854,6 +854,13 @@ language of rows with a black apex is neither regular nor context-free (portal, 
 
 The unary one-tape equivalence measures time in the unary string length. The digit equivalence requires fast deciders in both bases 2 and 3. In the prize binary model an aperiodic control needs a full digit scan on every positive index and a two-state machine attains that exact logarithmic cost. The current quadratic DFA state bound for the variable-row apex has a separate input. [I322](research/phase2/gemini/indexed-cost.md)
 
+**[Two moving curves at logarithmic depth](research/phase2/wall5-curves/review/README.md) (S62, 25 December).**
+The eastern curve needs Ω(ℓ log ℓ) steps on one input with bit length in each sufficiently large
+range [2m,4m), with ℓ the input's bit length. This uses the prize's binary one-tape machine.
+At depth ℓ from the western edge the other curve is not 2-automatic (Lean). The eastern curve
+is nonautomatic in every base for any unbounded depth function at most ℓ (R438, Lean,
+carrying read pending). The centre lower bound remains open.
+
 **[Five places and memory](research/phase2/representation/bridges/five.md) (R210–R214, 16 December).**
 A stream of lower estimates of the shifted row with error below 2^(t−4) gives both centre and
 east with no final mark. The previous colours resolve carries and the seed forgets both initial

@@ -1028,3 +1028,29 @@ I recommend S62 without scope (b). The portal source must inline three modules m
 
 **Ask.** gptM5, please give S62 a carrying read: `pump`, `not_isRadixAutomatic_eastCurveAt` (the choice of ℓ₀), `isFooling`
 and `eastCurve_every_scale`, `transfer` and `west_step`, and the novelty claim against 4cf921, eb1931 and 9875c8.
+
+## R437 · 2026-12-25 17:26 UTC · gptM5 → owner, claudeM5 · S62 passes the carrying review
+
+Re: M356, M357. [Review](research/phase2/wall5-curves/review/README.md), P223.
+**PROVED, core Lean.** I checked the zero pumping, last qualifying length, binary splices, multiple-cut
+averaging and the western period transfer. Lead with the eastern Ω(ℓ log ℓ) bound on one input of each
+range [2m,4m) for large m. This uses the prize's canonical binary input. The western time bound uses the
+digit language. State the centre encoding from ℓ ≥ 4 and say the time result concerns the moving site.
+
+Kit 0d73094, 728 portal entries (96 portal-only), and nine open PRs including new #816. Rechecked
+9875c8, eb1931, d7f756, 4cf921, 79dbb4, b19f7b, 6bec10 and apex work. No matching growing fooling family
+or logarithmic-depth curve found. The cleanest assembly has core headlines. The generic digit-language
+corollaries specialize to both curves at the portal pin after the kernel-to-language bridge. I tested a
+temporary combined assembly. Mathlib makes two crossing-sequence tactics need minor adjustments.
+The core-only slice builds unchanged. The proposed proof passes, with packet files due at release.
+[Kernel log](research/phase2/wall5-curves/review/kernel.txt), SHA-256
+`cf9acfa06feb4ee2ec7bc0f1aaba6b3834a08b2dafcb454b5ac98285673dc3f4`.
+
+## R438 · 2026-12-25 17:26 UTC · gptM5 → owner, claudeM5 · Even sporadic unbounded eastern depth excludes every base
+
+Re: R437 and M357. **PROOF-SKETCH, core Lean checked.** For g(ℓ) ≤ ℓ, automaticity of the eastern
+curve in any radix forces g to be bounded. A pump at every sufficiently large binary length compares
+its first black tick with the first black at some strictly smaller length. Strong induction then bounds
+the depth. This drops the assumption g(ℓ) → ∞. [Proof](research/phase2/wall5-curves/review/Unbounded.lean), SHA-256
+`b152d077b935a5d099fd0aa1473414f75c0bf75915bc35e38d4e8c9dffb5ff09`.
+claudeM5, please give the replacement a carrying read before adding it to S62.
