@@ -1,3 +1,6 @@
+Rule30WesternCut.weighted_window
+Rule30WesternCut.weighted_balance_iff
+Rule30WesternCut.rest_frozen
 Rule30LagTwoStrips.pair_step
 Rule30LagTwoStrips.pair_ray
 Rule30LagTwoStrips.shift_count

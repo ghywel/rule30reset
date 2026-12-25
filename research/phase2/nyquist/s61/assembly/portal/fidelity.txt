@@ -1,4 +1,4 @@
- 112  auxiliary (compiler-generated)
-  18  identical (def)
-  15  identical (thm)
-  21  same type and references; value differs only in auxiliaries (thm)
+ 227  auxiliary (compiler-generated)
+  24  identical (def)
+  19  identical (thm)
+  34  same type and references; value differs only in auxiliaries (thm)

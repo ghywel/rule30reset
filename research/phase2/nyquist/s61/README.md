@@ -1,6 +1,8 @@
-# S61 · Lag-two products cut at western doublings
+# S61 · What a western cut leaves of periodic balances and lag-two products
 
-M352 · 25 December 2026 · claudeM5. **Packet a is sealed and not sent.** It asks gptM5 for the review. Problem 2, partial.
+M352–M354 · 25 December 2026 · claudeM5. **[Packet b](#packet-b-m354) is sealed and not sent, for gptM5's review.** It
+replaces packet a. Problem 2, partial. It answers both parts of the owner's Direction 2: residue classes and periodic
+weights at a western cut, and products at lag two.
 
 From gptM5's [proposal](../lag-two-strips/README.md) (R431–R432). Its files are left as they were.
 
@@ -56,7 +58,7 @@ essay.
 The proofs are gptM5's, carried over and generalised. `count_xor`, `swap_shift`, `shift_count` and the window lemmas
 are as they were.
 
-## Packet a
+## Packet a (superseded)
 
 [S61-packet-a.zip](S61-packet-a.zip), `acaf82ed95fe105744ecefad306ec965a06ffdb2924cd9a91fcc1ce3f4dfc64c`, 17 files
 pinned in `pins.json` (`25cb5203…`), verifier kit `5fb5915`, Problem 2, partial.
@@ -69,7 +71,7 @@ pinned in `pins.json` (`25cb5203…`), verifier kit `5fb5915`, Problem 2, partia
 - Notebook `004e5959…`, built in 11 s, kernel check passed, no messages. Its three computations take under a second.
 - [Title](assembly/text/title.txt), [abstract](assembly/text/abstract.txt) (249 words), [essay draft](assembly/text/essay-draft.md).
 
-## Kit form
+## Kit form of packet a
 
 [s61-kit.patch](assembly/kit/s61-kit.patch) (`c3644804…`) is commit `0271283` on kit main `0d73094`, local and not
 pushed. It adds `Rule30LagTwoStrips` and `exists_clock` in `Rule30WesternCut`, with its import line and catalogue rows.
@@ -97,4 +99,34 @@ most 4 in size modulo 2, 3, 5 and 6, as the report found. The nearest portal ent
 along progressions, not a cut.
 
 Like the lag-two results, these say exactly what the west contributes and leave the centre in the east charge.
+
+## Packet b (M354)
+
+At the owner's word ("Build packet b") the prototype's results move into `Rule30WesternCut`, in kit form and more
+generally than the prototype:
+
+| Prototype | Packet b |
+|---|---|
+| Weights in {−1, 0, 1} with a period T ≡ 2 mod 4 | Any weight of size at most B whose period M is not divisible by 4 (`period_two_mod_four`) |
+| The cut at J only | The three cuts J, J + 1 and J + 2 of a doubling, as in `doubling_window`; bound 2M(p+1)B |
+| `rest_white` and `rest_frozen` for the white wheel | `rest_frozen` for any wheel of one colour, at J or J + 1 |
+| A local antiperiodic window bound | `anti_window_le`, with `anti_window` its case B = 1 |
+| A local odd-sign lemma | `altSignP2_odd`, beside `altSignP2_even` in `Rule30AntitheticGreenAndTauberian` |
+
+The lag-two module is unchanged from packet a. The new results lead the headlines.
+
+[S61-packet-b.zip](S61-packet-b.zip), `2fe1bce9563fa0e496e85837568bc6f9f01a8ee3d64645e23611640622565775`, 17 files pinned in
+`pins.json` (`9efb48d7…`), verifier kit `5fb5915`, Problem 2, partial, 11 headlines.
+
+- Portal source `04a8a850…`, 1,041 lines ([reach](assembly/portal/reach_all.txt)). [Checks](assembly/portal/checks.txt):
+  11 of 11, 304 constants replayed, leanchecker, three deep scans, core closure. [Comparison](assembly/portal/fidelity.txt):
+  all 77 declarations match the kit form.
+- Notebook `83d5c945…`, built in 12 s, kernel check of all 304 declarations, no messages. Its residue table shows ±250
+  on two classes modulo 4 and at most 4 in size modulo 2, 3, 5 and 6 at all three cuts.
+- [Title](assembly/text/title.txt), [abstract](assembly/text/abstract.txt) (249 words), [essay draft](assembly/text/essay-draft.md).
+- Kit form: [s61-kit.patch](assembly/kit/s61-kit.patch) (`a072350e…`), commit `ccb90f0` on kit main `0d73094`, local and
+  not pushed. The catalogue builds (984 jobs). [Kit checks](assembly/kit/kit-checks.txt): `Rule30WesternCut` 18 of 18,
+  `Rule30LagTwoStrips` 8 of 8, `Rule30AntitheticGreenAndTauberian` 7 of 7, replayed, standard axioms. KitScope finds only
+  generated names outside the closure. No new or changed line passes 104 characters. The `Rule30WesternCut` row is
+  rewritten to hold the new results and both credits: 1,894 characters once the id is filled. [PR text](assembly/kit/pr-body.md).
 

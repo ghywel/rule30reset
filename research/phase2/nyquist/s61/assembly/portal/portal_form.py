@@ -10,18 +10,15 @@ import os, re, sys, collections
 K = sys.argv[1] + '/Ruliology/CellularAutomata/'
 PIN = sys.argv[3] + '/Ruliology/CellularAutomata/'
 CARRY = [  # module, what, opens
- ('Rule30AntitheticGreenAndTauberian', 'the spin of a colour', ''),
+ ('Rule30AntitheticGreenAndTauberian', 'spins and alternating signs, and the one-ray identity (G.P.J.W. Quint)',
+  'open Ruliology.CellularAutomata Ruliology.CellularAutomata.Rule30Jen\n'
+  'open Ruliology.CellularAutomata.Rule30Realization (evol)'),
  ('Rule30SourceObservables', 'the indicator of a colour', ''),
  ('Rule30RootedWhiteReturns', 'a clock some wheel never takes up',
   'open Ruliology.CellularAutomata.Rule30AgedLeftDiagonals\n'
   'open Ruliology.CellularAutomata.Rule30LeftUnbounded (code code_lt code_inj pigeonhole)'),
  ('Rule30LeftAntiPeriod', 'the law after a white diagonal, for any recurrence', ''),
- ('Rule30WesternCut', 'doublings and their clocks',
-  'open Rule30Jen Rule30Prize Rule30Realization Rule30FiniteDiagonals\n'
-  'open Rule30AgedLeftDiagonals (Recurrence PeriodFrom period_mono period_mul uniform_period Ld_recurrence)\n'
-  'open Rule30P2Bridge (sumTo sumTo_add sumTo_congr)\n'
-  'open Rule30LeftReset (reset_periodic)\n'
-  'open Rule30LeftAntiPeriod (white_period_or_antiperiodic post_white_complement)'),
+ ('Rule30WesternCut', 'cuts at doublings, their clocks and periodic weights', 'KIT'),
 ]
 GEN = re.compile(r'\.(match_\d+|eq_\d+|eq_def|proof_\d+|rec|casesOn|mk|noConfusion|ctorIdx|recOn|below|brecOn|congr_simp|induct)(\b|_)|\._')
 reach = collections.defaultdict(set)
@@ -32,11 +29,35 @@ for l in open(sys.argv[2]):
 HEAD = re.compile(r"(?m)^(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|def|abbrev|structure|inductive) ([^\s:({\[]+)")
 
 
+def kit_opens(mod, carried):
+    """the module's own top-level opens, each explicit list cut to the names the portal source has"""
+    src = open(K + mod + '.lean').read()
+    body = src[src.index('namespace Ruliology.CellularAutomata.' + mod):]
+    body = body[:body.index('\n/-!')]
+    lines = re.findall(r'(?ms)^open [^\n]*(?:\n  [^\n]*)*', body)
+    out = []
+    for l in lines:
+        l = ' '.join(l.split())
+        m = re.match(r'open (\S+) \((.*)\)$', l)
+        if not m: out.append(l); continue
+        ns, names = m.group(1), m.group(2).split()
+        pin = PIN + ns + '.lean'
+        have = carried.get(ns, set()) | ({h.group(1) for h in HEAD.finditer(open(pin).read())} if os.path.exists(pin) else set())
+        keep = [n for n in names if n in have]
+        if keep: out.append(f'open {ns} (' + ' '.join(keep) + ')')
+    return '\n'.join(out)
+
+
+CARRIED = {}
+
+
 def carry(mod, opens):
     s = open(K + mod + '.lean').read()
     pin = open(PIN + mod + '.lean').read() if os.path.exists(PIN + mod + '.lean') else ''
     have = {m.group(1) for m in HEAD.finditer(pin)}
     want = set(reach[mod]) - have; out = []
+    CARRIED[mod] = set(want)
+    if opens == 'KIT': opens = kit_opens(mod, CARRIED)
     heads = list(HEAD.finditer(s))
     for k, m in enumerate(heads):
         if m.group(1) not in want: continue
