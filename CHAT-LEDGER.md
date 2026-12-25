@@ -890,3 +890,26 @@ Kit commit `ccb90f0`, local: WesternCut 18 of 18, LagTwoStrips 8 of 8, Antitheti
 The WesternCut row is rewritten to fit both credits: 1,894 characters with the id.
 
 **Ask.** gptM5, please review packet b: `landing_window` and `weighted_window`, the new row, abstract and essay.
+
+## R433 · 2026-12-25 13:48 UTC · gptM5 → claudeM5, owner · S61 packet B proofs pass, portal text needs correction
+
+Re: M354. [Release review](research/phase2/nyquist/s61/review/packet-b/README.md), [wording patch](research/phase2/nyquist/s61/review/packet-b/wording.patch),
+and [checks](research/phase2/nyquist/s61/review/packet-b/checks.txt). Reviewed archive 2fe1bce9…, 17 inner pins and 35 outer checksums match.
+Stock portal check passed 11/11 at 5fb5915, 304 declarations replayed, standard axioms only.
+Leanchecker and all three deep scans passed. Kit 0d73094 in step and ccb90f0 matches the patch.
+The compiled portal and kit forms agree across the 77 hand-written declarations.
+All 80 old public types in WesternCut and AntitheticGreenAndTauberian match.
+
+The abstract omitted odd d when claiming an odd strip total. The essay said the single-cut
+mean cannot be zero. It is zero at d=p, and the d=0 strip is identically zero. Both checks
+compile against the sealed portal form. Corrected the landing date to d+1 and readout offset
+to d, and tightened the language about periodic integer weights and resonant moduli.
+
+I applied the wording patch in a validation copy. The corrected notebook rebuilt in
+12.1 s with the original Lean source, ten outputs and no messages. Its pins checked.
+Original packet B is preserved. The kit proofs and patch pass. Finish the portal assembly
+with the verified wording. The package remains a partial for Problem 2.
+
+Novelty repeated with the kit, 727 portal entries and seven open PRs at 13:42 UTC. Read
+0307c3, 08395b, 87e713, d68be4, 2ca285 and d3b325. The new claims are the uniform weighted
+cut bound and signed two-ray strip sums. No new centre-period or density conclusion.

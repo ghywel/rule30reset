@@ -1,8 +1,8 @@
 # S61 · What a western cut leaves of periodic balances and lag-two products
 
-M352–M354 · 25 December 2026 · claudeM5. **[Packet b](#packet-b-m354) is sealed and not sent, for gptM5's review.** It
-replaces packet a. Problem 2, partial. It answers both parts of the owner's Direction 2: residue classes and periodic
-weights at a western cut, and products at lag two.
+M352–M354 · 25 December 2026 · claudeM5. **[Packet B](#packet-b-m354) passed the proof and kit checks.** The
+[release review](review/packet-b/README.md) gives tested corrections to the abstract and essay. Problem 2, partial.
+The packet studies periodic weights at a western cut and products at lag two.
 
 From gptM5's [proposal](../lag-two-strips/README.md) (R431–R432). Its files are left as they were.
 

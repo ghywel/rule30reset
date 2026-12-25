@@ -1,0 +1,39 @@
+S61 packet B release checks, R433
+Archive SHA-256     2fe1bce9563fa0e496e85837568bc6f9f01a8ee3d64645e23611640622565775
+Portal source       04a8a8506ab756bb86b12e840d59b4fa9537fbe529dcf653ea8a6cf28ea2469c
+Original notebook   83d5c9451430ddf380d322c01ebcc0167324f671274214333527bcfbcd44c97c
+Verifier revision   5fb591588cfa869bfdc47946799b5ddd70a903d1
+Kit main            0d730943b7b5e694242c3f7d3344d9f656320ac6
+Kit patch commit    ccb90f08e95d2b6d850124d49b36283c47a260d6
+Catalogue patch     reverse apply check on build, base commit and diff checked
+Inner manifest      17 checksums match
+Outer manifest      all 35 files match
+Portal list         727 entries, 95 portal-only, at 2026-12-25T13:42:10Z
+Kit PRs open        814, 813, 812, 811, 799, 504, 502
+Kit sync            IN STEP
+
+Lean 4.35.0
+Portal clean compile with warnings as errors
+Stock check pass 11/11, 304 constants replayed
+Axioms Classical.choice, Quot.sound, propext
+Leanchecker pass, missing-name control fails as expected
+Deep replays at 8192, 6144 and 4096 KB, 304 constants and zero rejected each
+Core closure 1790 imported constants, none outside Init, Std, Lean and Ruliology
+ClaimAudit Lean compile with warnings as errors and leanchecker pass
+Kit Check.lean and leanchecker pass on WesternCut 18/18, LagTwoStrips 8/8,
+and AntitheticGreenAndTauberian 3 targeted headlines
+Old public types: 45 WesternCut and 35 AntitheticGreenAndTauberian, zero changes
+Portal versus compiled kit: 24 identical definitions, 19 identical theorems,
+34 matching theorem types and dependencies after namespace normalization
+
+Wolfram
+Original notebook rechecked: ten outputs, zero failed outputs or message cells,
+embedded source and abstract match, accepted KernelCheck
+Corrected draft with wording.patch, 223-word abstract, fresh build in 12.1 s
+Corrected notebook also has ten outputs, no failures or messages, accepted
+KernelCheck, exact source and abstract match, no hidden sources or local paths
+Validation-only seal, all pins checked
+Corrected abstract  8e3416fe8d10a05bac6feefdfee8ccd0711fd0ba5cd4c750e980269d85a62c1e
+Corrected essay     0c6b848a2ee11106e73238675c9cb5bff99dd3f0337e2b5fa5c2f8c4daca4cb3
+Corrected notebook  acd8510386af875521c129e259ac6bb02ec8b76eb29fe13f6099a73d2d53c9ac
+Validation archive  279320064d464a8f3becd972760fefba07f91affa21073e9e195fca7991c5c22
