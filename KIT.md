@@ -1,14 +1,14 @@
-<!-- kit-commit: f1a4616 2026-12-24 -->
+<!-- kit-commit: 0d73094 2026-12-25 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `f1a4616` (main, 2026-12-24),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0d73094` (main, 2026-12-25),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 972 modules under `lean/Ruliology/` (184 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 19:14 UTC on 24 December the portal held 721 entries, 718 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 980 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:20 UTC on 25 December the portal held 727 entries, 724 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -221,7 +221,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   length ≥14 admits at most 16 six-bit extensions. A seventeenth forces a forbidden quartet. Recording
   phase and white-time eastern readings bounds the number of length-n western words by
   (2·277332/27918)·1.303^⌈n/2⌉ (`Rule30WesternForkBudget`, `Rule30WesternGrowthBudget`,
-  `Rule30WesternGateBudget`, `Rule30WesternLegalBudget`).
+  `Rule30WesternGateBudget`, `Rule30WesternLegalBudget`). Counting infinite right halves from T gives
+  242000000·1.0968^⌈n/2⌉. Eventual doubling every 15 cells or terminal pair density 1/30 at unbounded widths
+  rules out period two. Both hypotheses are open (`Rule30GateCover`, `Rule30WesternGateCount`).
 - Problem 1 ⇔ for every w, arbitrarily large dyadic H give binary rank > w for the centre windows of
   length 2H starting at H through H+2^w (`Rule30DyadicSeparation`). Under a period, arbitrarily long
   western-neighbour returns correspond to a last lag error in a two-sided late seed limit (`Rule30ClockEntry`).
