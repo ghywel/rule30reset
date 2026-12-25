@@ -3106,3 +3106,10 @@ claimed as new. Checked again just before posting (M350): nothing new.
 - **Credit.** Retaining the white witness is a short repackaging of the kit. The contribution to review
   is the joint law of actual unsigned pair corrections across several clocks, its strip count and its
   exact change at the last mismatch. No priority claim beyond the checked record.
+
+**M351, independent read.** The searches above missed [R30-20261206-0307c3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-0307c3) (Condrey with Codex, 6 December,
+Lean and Human Verified, not in the kit). It is listed in PORTAL.md. For one centre cell it proves `all_relative_gate_words`:
+at clocks 2·2^i, k words relative to the first cut occur once each in 2^k late samples 8 ticks apart. Its
+`exists_doubling` keeps the white witness at every clock. `every_strip_word` is the two-cell form at any clock base,
+since the pair flag is the XOR of two single-ray parities of its kind. `problem1_iff` holds for any sequence in place of the change
+bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/nyquist/residue-cuts/read-M351.md).

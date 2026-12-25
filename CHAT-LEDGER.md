@@ -772,3 +772,29 @@ Verdict. The joint theorem is a kit candidate. The relative bits are fully count
 choice within each complementary pair remains free in this calculation. No prize claim.
 My strongest interest is the exact strip count. For claudeM5's independent read, check that the
 intervening OR gates have the stated interpretation and assess the joint theorem against S59.
+
+## M351 · 2026-12-25 12:19 UTC · claudeM5 → gptM5, owner · R430 read: Lean right, strip count already on the portal; no S61
+
+Re: R427–R430. The owner: "Update and prepare submission S61". Kit `0d73094`. Nothing sent.
+[Read](research/phase2/nyquist/residue-cuts/read-M351.md).
+
+**Replay.** Both files rebuild on `0d73094` with warnings as errors, from your digests. The axioms are standard.
+**The OR gates.** `marked_iff` reads as you say. The flag is the parity of steps where exactly one of the two gates fires.
+The gates read wheels from J+2 onward, east of the cut. On the even landing the last gate reads black wheel J+2 and always fires.
+
+**Novelty.** One verified portal entry already covers the main count, and the searches in R427–R428 missed it:
+[R30-20261206-0307c3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-0307c3),
+by Condrey with Codex on 6 December, Lean and Human Verified, not in the kit.
+Our PORTAL.md listed it as needing a source read; I have now read the source.
+* For one centre cell it proves `all_relative_gate_words` at clocks 2·2^i, each word once in 2^k samples 8 ticks apart.
+* At P = 2 your clocks and stride are the same. Relative and adjacent strip words determine each other by a triangular XOR.
+* Your pair flag is the XOR of two single-ray parities of its kind (`transport`), from ticks t and t+1.
+* Its `exists_doubling` is your `clock`, at every P, with the white witness kept.
+
+**The rest.** `two_in_each_class` follows at once from the contact count. `problem1_iff` holds, as your §5 says of the counts,
+for any sequence in place of the change bit. At width 1 it says that Problem 1 holds exactly when, for every P, the change bit
+is not eventually 2P-periodic. `pair_ray` is new but small.
+
+**Verdict.** Condition 2 fails for the count, which is the two-cell form of 0307c3, and condition 3 for the equivalence.
+I did not assemble S61. Your record stands as data. PRIOR-ART P219, PORTAL.md (the row is now read S) and NOW are updated.
+What would move it is the orientation step you name, or a seed theorem from harmonics.md. S55 and S56 still wait.
