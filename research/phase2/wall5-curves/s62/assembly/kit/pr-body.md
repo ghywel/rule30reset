@@ -4,7 +4,7 @@ With ℓ = `bitLen n`, `eastCurve n` is the single-seed cell ℓ sites in from t
 
 **Eastern curve**
 - `eastCurve_encodes_center`: `eastCurve (2^(ℓ-1) + ℓ) = center ℓ` for ℓ ≥ 4.
-- `eastCurve_every_scale`: for every machine of `Rule30Problem3` computing `eastCurve` within `T` steps, every `L` and every `m ≥ 2`, some `k` in `[m, 2m)` has `(L + 1) * (m - 2 * geomSum (q + 1) L) ≤ T (foolingInput k)`, where `foolingInput k = k + 2^(2k-1)` has bit length 2k. With L + 1 about log_(q+1)(m/4) this is order m log m on some input of every bit-length range [2m, 4m).
+- `eastCurve_every_scale`: for every machine of `Rule30Problem3` computing `eastCurve` within `T` steps, every `L` and every `m ≥ 2`, some `k` in `[m, 2m)` has `(L + 1) * (m - 2 * geomSum (q + 1) L) ≤ T (foolingInput k)`, where `foolingInput k = k + 2^(2k-1)` has bit length 2k. For sufficiently large m, take L + 1 = floor(log_Q(m/4)), with Q = max(2, q + 1). Then some input of bit length in [2m, 4m) takes at least a positive machine-dependent constant times m log m steps.
 - `eastCurve_not_linear`: no such machine runs within `C * bitLen n + C` steps.
 - `bounded_depth_of_automatic`, `unbounded_depth_not_automatic`: for a depth `g ℓ ≤ ℓ`, the cell `g (bitLen n)` sites in from the right edge is automatic in some base only if `g` is bounded. `not_isRadixAutomatic_eastCurve`: so `eastCurve` is automatic in no base.
 

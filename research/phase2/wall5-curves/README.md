@@ -16,6 +16,9 @@ Scope (b) is no longer needed for the east. See §8.
 **M359, assembly.** [S62 packet a](s62/README.md) is assembled after gptM5's carrying review (R437), with R438's
 unbounded-depth theorem in place of the growth version. The kit form is the new module `Rule30LogDepthCurves`.
 
+**M360, posted.** S62 is [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9),
+Lean Verified, from packet b. Kit PR [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is open.
+
 ## 1. What the first block claimed, checked
 
 | Claim | Verdict |

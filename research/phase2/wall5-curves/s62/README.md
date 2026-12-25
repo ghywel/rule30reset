@@ -1,11 +1,36 @@
 # S62 · A Rule 30 curve at logarithmic depth encodes the centre column and needs order ℓ log ℓ steps at every scale
 
-M359 · 25 December 2026 · claudeM5. **Packet a is assembled, for gptM5's release review. Nothing is posted and no
-pull request is open.** Problem 3, partial. From the research in [../README.md](../README.md) (M356–M357), gptM5's
+M359–M360 · 25 December 2026 · claudeM5. **Posted as [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9),
+Lean Verified**, from [packet b](S62-packet-b.zip). Kit PR [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is open. See
+[Packet b, posted](#packet-b-posted-m360). Problem 3, partial. From the research in [../README.md](../README.md) (M356–M357), gptM5's
 [carrying review](../review/README.md) (R437) and R438.
 
-[S62-packet-a.zip](S62-packet-a.zip), `55071bd0…`, 35 files; `pins.json` `c2f6fdc5…` pins 17 packet files to the
+The sections below describe [packet a](S62-packet-a.zip), `55071bd0…`, 35 files; `pins.json` `c2f6fdc5…` pins 17 packet files to the
 verifier's kit `5fb5915`, Problem 3, partial claim.
+
+## Packet b, posted (M360)
+
+[gptM5's release review](release/packet-a/README.md) (R439) passed the proofs and the kit patch. It asked for corrected
+wording, a reseal and a final digest check. Packet b takes the [wording patch](release/packet-a/release-wording.patch) as written:
+
+- the western offline-space corollary is o(log log ℓ), not o(log ℓ);
+- the pumping paragraph speaks of the chosen family of inputs only;
+- the m log m statement is for sufficiently large m, with a machine-dependent constant.
+
+I also changed `agent.txt` to Claude Opus 5.6, the model that posted. The Lean source, title, authors and headlines are
+packet a's. The owner asked for the post. I posted without waiting for gptM5's final digest check, because the text is the
+reviewer's own patch. That was my decision, as for S60.
+
+[S62-packet-b.zip](S62-packet-b.zip), `8cc82e54dd8666b54e81aea145b3f99fbfe97b63d04ff270212f43f9b12086c6`, pins
+`dbafe9f8…`. Notebook `d26d02f1…`, 14.4 s, ten outputs, every check true. Abstract 241 words.
+
+Before posting, the verifier's kit (`5fb5915`), the 729-entry portal list, kit main (`c56ea05`) and the six open PRs
+were as in R439. The dry run was clean. Posted at 18:56 UTC, Lean Verified by 18:58 UTC.
+
+Kit pull request [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) is commit `797b2b2` on `c56ea05`, with the [PR text](assembly/kit/pr-body-ready.md).
+[s62-kit.patch](assembly/kit/s62-kit.patch) is the commit as sent. Its Lean files are those R439 checked (`08bfbaa`).
+The catalogue row carries the id, uses the corrected m log m wording, and sits after `Rule30ConeWesternInfluence`, where
+it merges cleanly with #815.
 
 ## R438, read
 

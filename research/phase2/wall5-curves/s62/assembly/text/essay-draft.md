@@ -67,7 +67,7 @@ AllTrue[Flatten[Table[east[2^k + t] == R[k + 1, t], {k, 3, 10}, {t, 0, 2^k - 1}]
 Suppose a finite automaton reads the base-$b$ digits of $n$ and outputs the curve. Between the low
 digits and the high part of an input, a run of zero digits acts on finitely many states. From some
 length $N$ on, adding any multiple of a fixed $P$ to the run changes nothing
-(`finite_radix_kernel_pumps_zeros`; $P$ is the factorial of the number of states).
+(`finite_radix_kernel_pumps_zeros`; $P$ is the factorial of the number of states in the finite kernel presentation).
 
 Pumping changes the bit length of the input but keeps its low part $t$. Choose the low part to be
 the first black tick of the diagonal read before pumping. Multiplying the high part by a power of
@@ -76,10 +76,11 @@ black tick is later, and at $t$ it is still white. The automaton cannot tell the
 
 The same argument works at any depth $g(\ell) \le \ell$ in place of $\ell$, even one that falls back
 infinitely often. If the curve at depth $g$ is automatic in some base, then $g$ is bounded
-(`bounded_depth_of_automatic`). For a large length $\ell$, pumping matches each input of length
-$\ell$ whose low part is a tick $t \le \ell$ with an input of a shorter length $\ell'$ and the same
-low part. The automaton gives both the same output, so the diagonals at depths $g(\ell)$ and
-$g(\ell')$ agree up to tick $\ell$ and have the same first black tick (`first_black_eq_of_agree`). By strong induction every first black
+(`bounded_depth_of_automatic`). For each sufficiently large length $\ell$, the proof chooses two high parts related by
+pumping. They give lengths $\ell'$ and $\ell$ with $\ell'<\ell$. For every tick $t\le\ell$,
+the two inputs with those high parts and low part $t$ have the same automaton output.
+The high parts are multiples of both diagonal periods, so the diagonals at depths $g(\ell)$
+and $g(\ell')$ agree up to tick $\ell$ and have the same first black tick (`first_black_eq_of_agree`). By strong induction every first black
 tick is bounded by those at finitely many small lengths, and that bounds the depth. So an unbounded
 depth gives a curve automatic in no base (`unbounded_depth_not_automatic`), and the eastern curve,
 with $g(\ell) = \ell$, is automatic in no base (`not_isRadixAutomatic_eastCurve`).
@@ -112,8 +113,9 @@ the family gives some $k$ in $[m, 2m)$ with
 $$T(n_k) \;\ge\; (L + 1)\,(m - 2G)$$
 
 (`eastCurve_every_scale`). With $Q = \max(2, q + 1)$ and $L + 1 = \lfloor \log_Q (m/4) \rfloor$, the
-right side is at least $(L+1)\,m/2$, of order $m \log m$. So on some input of every bit length
-range $[2m, 4m)$ the machine takes order $\ell \log \ell$ steps, and no bound $C\ell + C$ holds
+right side is at least $(L+1)\,m/2$ for sufficiently large $m$. Thus for each such $m$ there
+is an input of bit length $\ell$ in $[2m,4m)$ on which the machine takes at least a positive
+machine-dependent constant times $\ell \log \ell$ steps. No bound $C\ell + C$ holds
 (`eastCurve_not_linear`). The Lean statement is the finite inequality. The logarithmic estimate is
 the step above.
 
@@ -146,7 +148,7 @@ Table[{j, perW[j]}, {j, 1, 16}]
 
 Through the kit's equivalence of 2-automatic sequences with regular digit languages, the research
 record also checks with Mathlib that no one-tape machine decides the western curve's base-2 digit
-language in time $o(\ell \log \ell)$, and no offline machine in space $o(\log \ell)$. These
+language in time $o(\ell \log \ell)$, and no offline machine in space $o(\log \log \ell)$. These
 corollaries are not part of the submission.
 
 ## Related work
