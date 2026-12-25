@@ -3193,7 +3193,8 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 
 - **Ours.** M358, S63 proposed from gptM5's R436. Every bound on Cappallo's right-frame streams holds on every
   pointed recurrent strip, in particular his 2/7 for dry ticks, with a uniform finite-band form and a count on actual
-  rows. It improves the kit's one tick in three (next item). [Packet a](research/phase2/firstloss/dry/s63/README.md)
+  rows. It improves the kit's one tick in three (next item). Posted as
+  [R30-20261225-21a314](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-21a314) (M363). [Record](research/phase2/firstloss/dry/s63/README.md)
 - **Known.**
   - Our own `Rule30RecurrentStrip.one_of_three_unbounded` (eb2bcc) gives one of any three ticks arbitrarily deep
     resets. M358 missed this and called S63 the first density form. Corrected in M362.

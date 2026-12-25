@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-25 21:37 UTC, 731 entries, 95 portal-only -->
+<!-- portal-list: 2026-12-25 22:04 UTC, 732 entries, 96 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 21:37 UTC (731 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 22:04 UTC (732 entries)
 and kit main `b77c2c0`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 731 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 732 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 95 of the 731 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 96 of the 732 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 15 |
 | Port | 5 |
-| Pending | 5 |
+| Pending | 6 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 95, of them 18 ours |
+| All | 96, of them 19 ours |
 
 ## Missed (15)
 
@@ -69,12 +69,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (5)
+## Pending (6)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261225-21a314](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-21a314) | 2026-12-25 | ours | Lean Verified | S63. On every pointed recurrent strip at most (2n+16)/7 of any n consecutive ticks lack arbitrarily deep resets 010 or 011110; any upper bound on dry dates for right-side streams carries over; one width serves all periodic odd bands; the same count on actual rows. | [#821](https://github.com/WolframInstitute/Rule30PrizeKit/pull/821) adds `Rule30WestResetDensity`. | L |
 | [R30-20261225-9aba46](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-9aba46) | 2026-12-25 | Oncu Kayalar with Antigravity | Lean Verified, Human Verified | Explicit reversible cubic factors at every positive lag escape the quadratic classification. Two-step Rule 30 is exactly cubic and three steps have degree at least five. | [#820](https://github.com/WolframInstitute/Rule30PrizeKit/pull/820) adds Rule30CubicFactors. | A |
 | [R30-20261225-ee0050](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-ee0050) | 2026-12-25 | Oncu Kayalar with Antigravity | Lean Verified | One-step potentials remove low Walsh weights on finite windows. A sparse parity monomial admits a higher-weight representative modulo a coboundary. | The abstract compares the bounds with Rule30FixedWalsh and gives full-line density obstructions. Singleton correlation decay remains open. [#819](https://github.com/WolframInstitute/Rule30PrizeKit/pull/819), replacing 9a6fb3. | A |
 | [R30-20261225-39f2b9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-39f2b9) | 2026-12-25 | ours | Lean Verified, Human Verified | S62. The cell bitLen n sites in from the right edge encodes the centre column, needs order ℓ log ℓ steps at every large scale in the Problem 3 model, and is automatic in no base; the western curve is not 2-automatic. | [#817](https://github.com/WolframInstitute/Rule30PrizeKit/pull/817) adds `Rule30LogDepthCurves`. | L |

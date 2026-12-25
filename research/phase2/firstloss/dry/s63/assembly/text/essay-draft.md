@@ -1,6 +1,6 @@
 ---
 Template: ComputationalEssay
-Name: Five ticks in seven have arbitrarily deep resets on every recurrent left strip of Rule 30
+Name: A five-sevenths lower density of deep resets on recurrent Rule 30 left strips
 Author: {AUTHORS}
 Date: 2026-12-25
 Description: Trevor Cappallo's bound on reset-free dates, proved for the right side of Rule 30, holds on every recurrent strip of the left side, with one width for all periodic bands.
@@ -17,8 +17,9 @@ in from the left edge, $d_i(t)$, and the wheels satisfy
 $$d_{i+2}(t+1) = d_i(t) \oplus (d_{i+1}(t) \lor d_{i+2}(t)).$$
 
 A reset is a run of $3m+1$ black cells between two white cells in one row. The words $010$ and
-$011110$ are the two shortest. Going back one tick, a reset fixes the cells of the predecessor below
-it, and this is how the kit follows the left edge backwards through $k$ ticks. If every tick of every
+$011110$ are the two shortest. Scanning backwards from the interior, the two-bit inverse state
+is fixed once the scan passes the run, its white endpoints and the next cell toward the edge.
+The kit uses this agreement to follow the left edge backwards through $k$ ticks. If every tick of every
 pointed recurrent strip has resets at arbitrarily large depths (`LInfinity`), then the inverse
 statement holds for every $k$ (`Rule30ResetCompactness`). `LInfinity` is open.
 
@@ -40,8 +41,8 @@ firstReset[f_, lo_] := NestWhile[# + 1 &, lo, ! resetQ[f, #] &];
 Table[firstReset[Function[i, wheel[i, t]], 100], {t, 1100, 1115}]
 ```
 
-The first 53,208 wheels are the same for every configuration with a leftmost black cell, up to a shift
-of time (`Rule30UniversalLeftSide`), and resets are frequent there. Beyond them strips can differ, and
+The first 53,208 wheels eventually agree for every configuration with a leftmost black cell,
+up to a shift of time (`Rule30UniversalLeftSide`), and resets are frequent there. Beyond them strips can differ, and
 the statements below cover them all.
 
 ## The bound on the right side
@@ -117,20 +118,21 @@ $q \cdot \mathrm{misses} \le A$ that holds for all streams holds on every pointe
 $$7 \cdot \#\{\text{dry ticks among } s, \dots, s+n-1\} \;\le\; 2n + 16$$
 
 (`west_count`). A tick is not dry exactly when it has resets of length 1 or 4 at every depth
-(`not_dry_iff`), so it meets the condition in `LInfinity`. The bound improves on one tick in three
-from $n = 5$ on. A better bound for streams would carry over with no further work.
+(`not_dry_iff`), so it meets the condition in `LInfinity`. The earlier result gives $\lfloor n/3\rfloor$ hits. The short-reset count gives at least
+$\lceil(5n-16)/7\rceil$ hits, with a strict improvement at $n=5$ and at every $n\ge 7$. A better bound for streams would carry over with no further work.
 
 ## One width for all periodic bands
 
 The kit works with finite bands: words of $w$ cells with a black outer edge, updated by the recurrence.
 `uniform_count` says that for all $N$ and $lo$ there is a width $b$ such that in every periodic band
 of width at least $b$, among any $N$ consecutive phases at most $(2N+16)/7$ have no complete short
-reset between depths $lo$ and $b$. If no $b$ worked, bands of growing width would fail. They have a limit
+reset between depths $lo$ and $b$. The factor includes the next cell toward the edge, as used by
+the inverse scan. If no $b$ worked, bands of growing width would fail. They have a limit
 strip, which is a pointed recurrent strip, and the bound on that strip contradicts the failures. The
 kit's `uniform_factor` is the same statement for every phase, and assumes `LInfinity`.
 
 The cell takes $N = 13$ and $lo = 4$. For each width $b$ it lists the number of periodic bands and the
-largest number of phases without a short reset. The bound is 6, reached first at $b = 18$.
+largest number of phases without a short reset. The upper bound is 6. The first displayed width that meets it is $b=18$, where the largest number of misses is 4.
 
 ```wl
 stepB[b_][v_] := BitAnd[BitXor[4 v, BitOr[2 v, v]], 2^b - 1];
@@ -142,8 +144,7 @@ worst[lo_, b_, N_] := With[{vs = periodic[b]},
 Table[worst[4, b, 13], {b, 10, 18}]
 ```
 
-At these widths there is one periodic cycle, by the kit's theorem on the first 53,208 wheels, and the
-bound is far from sharp there. The width given by the proof has no numerical value.
+At these widths there is one periodic cycle, by the kit's theorem on the first 53,208 wheels. The width given by the proof has no numerical value.
 
 By tick $2^b$ the first $b$ cells of any row with a leftmost black cell are on such a cycle
 (`Rule30EveryKLine.on_cycle`). So the same count holds on actual rows (`row_count`): for all $N$ and
@@ -153,8 +154,9 @@ from the left edge.
 
 ## What is not claimed
 
-`LInfinity` asks for deep resets at every tick, and so do its consequences `CAP` and the inverse
-statement for every $k$. A bound on the frequency of the other ticks does not give them. At bounded
+`LInfinity` asks for deep resets at every tick. It implies unbounded worst-phase capacity
+(`CAP`) and the inverse statement for every $k$. The density estimate leaves room for
+exceptional ticks and those conclusions remain open. At bounded
 depth more is known: every phase of every periodic band of width 300 supports 25 inverse ticks
 (G.P.J.W. Quint and Gemini, [R30-20261120-2a993b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261120-2a993b)).
 Nothing here concerns the centre column directly.

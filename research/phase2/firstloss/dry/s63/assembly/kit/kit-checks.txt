@@ -1,3 +1,4 @@
+On kit main b77c2c0 with s63-kit.patch: lake build succeeds, 988 jobs, 0 errors (M363).
 Rule30WestResetDensity: pass, 8/8, replay {'constants': 124, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
 Rule30ResetCompactness: pass, 4/4, replay {'constants': 66, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
 Rule30DrivenEdgeRepetition: pass, 3/3, replay {'constants': 229, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
