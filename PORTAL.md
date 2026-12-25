@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-25 11:20 UTC, 727 entries, 95 portal-only -->
+<!-- portal-list: 2026-12-25 14:37 UTC, 728 entries, 96 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 11:20 UTC (727 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-25 14:37 UTC (728 entries)
 and kit main `0d73094`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 727 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 728 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 95 of the 727 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 96 of the 728 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 15 |
 | Port | 5 |
-| Pending | 5 |
+| Pending | 6 |
 | Check | 26 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 95, of them 17 ours |
+| All | 96, of them 18 ours |
 
 ## Missed (15)
 
@@ -69,12 +69,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (5)
+## Pending (6)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261225-13abcf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-13abcf) | 2026-12-25 | ours | Lean Verified, Human Verified | S61. Bounded western contributions for periodic integer weights of period indivisible by four, monochromatic residues and odd signed strip drift at odd offset between even-multiple clocks. | [#815](https://github.com/WolframInstitute/Rule30PrizeKit/pull/815) extends WesternCut and adds LagTwoStrips. | S |
 | [R30-20261225-287e1c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-287e1c) | 2026-12-25 | Wan Jiawen with Gemini Neon | Lean Verified | Huang's sensitivity bound and the kit's apex degree give a row at each t ≥ 1 with sensitivity and certificate codimension ≥ 1+⌈√(2t−1)⌉. | [#814](https://github.com/WolframInstitute/Rule30PrizeKit/pull/814), worst-case cone input. | A |
 | [R30-20261225-055588](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261225-055588) | 2026-12-25 | Wan Jiawen with Gemini Neon | Lean Verified | Western mixed derivative equals binomial parity. At odd horizons at least 3/4 of Walsh energy is at degree ≥ 2. Zero-input sensitivity equals the singleton row population. | [#813](https://github.com/WolframInstitute/Rule30PrizeKit/pull/813), extends Rule30ConeNoiseStability on varying inputs. | A |
 | [R30-20261224-709648](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-709648) | 2026-12-24 | Wan Jiawen; Gemini Helium; GPT 6.3 Astra | Lean Verified, Human Verified | For every positive time gap $g \ge 1$ with $m = 2^{v_2(g)}$, exhibits a rational base $p/q \le \lambda - \frac{1}{10}\lambda^{-2m}$ below $\lambda \approx 1.69562$ bounding non-synchronising intersection word counts in $X \cap C^{-g}X$ (`all_gap_quantitative`, `global_factor_word_count`). | [#811](https://github.com/WolframInstitute/Rule30PrizeKit/pull/811) and [#812](https://github.com/WolframInstitute/Rule30PrizeKit/pull/812) split the core and Mathlib results. | A |
@@ -123,7 +124,7 @@ The kit holds it, or something stronger, or credits it inside a row. The portal 
 | [R30-20261211-eea696](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261211-eea696) | 2026-12-11 | A-lex-Ra; OpenAI Codex | Lean Verified, Human Verified | For k ≥ 5, two-run markers bound the number of distinct length-2k factors by P_p(2k) ≥ k B_p(k). Arbitrarily large such markers at the centre would imply Problem 1. | In kit `Rule30TwoRunMarkers` after [#645](https://github.com/WolframInstitute/Rule30PrizeKit/pull/645). The required supply of markers remains open. | A |
 | [R30-20261207-14ee69](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261207-14ee69) | 2026-12-07 | Trevor Cappallo; Claude (Anthropic) | Lean Verified | On six explicit rows of 48 cells, 48 steps of Rule 30 on any three in a row return the left one, for all 216 triples. So Rule 30 emulates the shift, rule 240, at block size 48 (`rule30_emulates_rule240`), and every concatenation of the rows moves 48 cells right in 48 steps (`rule30_wave48`). Rule 45 emulates rules 240 and 15 at block size 12. | In kit `Rule30Emulation` after [#616](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616). The claim concerns block-aligned light-speed waves. | A |
 | [R30-20261206-5ad6b4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-5ad6b4) | 2026-12-06 | Trevor Cappallo; Claude (Anthropic) | Lean Verified | Readings of two adjacent right diagonals over n + 6 steps take at most 439·(199/100)^n values (`pairReading_count`), and words of length n + 5 on right diagonals at most 50·(9/5)^n (`realizable_count`): the directional entropy at light speed is below one bit per step. | In kit `Rule30LightSpeedEntropy` after [#589](https://github.com/WolframInstitute/Rule30PrizeKit/pull/589). The bound concerns light-speed readings. | A |
-| [R30-20261214-d7f756](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261214-d7f756) | 2026-12-14 | G.P.J.W. Quint, Gemini (Google) | Lean Verified | If every class c·2^k+r with c≥1 and r<2^k takes both values, k≥1, a one-tape machine computing the sequence needs ≥k+1 steps at every n≥2^(k−1). Also gives prefix lookup and cut-crossing bounds. | [Kit PR #655](https://github.com/WolframInstitute/Rule30PrizeKit/pull/655#issuecomment-7727615574) closed as covered by Rule30Problem3Bounds and Rule30CrossingSequences. All-scale flips for the actual centre remain open. | A |
+| [R30-20261214-d7f756](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261214-d7f756) | 2026-12-14 | G.P.J.W. Quint, Gemini (Google) | Lean Verified | If every class c·2^k+r with c≥1 and r<2^k takes both values, k≥1, a one-tape machine computing the sequence needs ≥k+1 steps at every n≥2^(k−1). Also gives prefix lookup and cut-crossing bounds. | [Kit PR #655](https://github.com/WolframInstitute/Rule30PrizeKit/pull/655#issuecomment-7728615574) closed as covered by Rule30Problem3Bounds and Rule30CrossingSequences. All-scale flips for the actual centre remain open. | A |
 | [R30-20261022-0616de](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261022-0616de) | 2026-10-22 | ours | Lean Verified, Human Verified | Left diagonals: their periods are unbounded, no two adjacent ones are eventually white, and the settled band has no long white run. | The kit's Rule30LeftUnbounded (AIOvernight, 28 October) proves the unbounded periods. Ours came six days earlier, with Mathlib. | A |
 | [R30-20261023-521830](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261023-521830) | 2026-10-23 | @AIOvernight; OpenAI Codex; Claude | Lean Verified, Human Verified | AIOvernight: the centre is not eventually 0^9 1 nor 0^7 1011. | 0^9 1 is the kit's Rule30WhiteEndNine, by the same authors three days later. 0^7 1011 is a single word. | A |
 | [R30-20261030-60990f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261030-60990f) | 2026-10-30 | Jeongseop Lee; OpenAI GPT-6 (Codex); Claude Opus 5.5 (Anthropic, via Claude Code) | Lean Verified, Human Verified | Lee: the return gaps of the one-cell right seed under the alternating drive are 3 or 5, and some words never occur. | Cited in the kit's Rule30GateTrapWords row as the external comparison. Rule30GateTrapLift has 3535353 after entry. | S |
