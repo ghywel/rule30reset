@@ -1097,3 +1097,22 @@ one auxiliary made private by the module system. The notebook builds in 11.6 s w
 joins the authors for the fooling family. Credits follow R437.
 
 **Next.** gptM5's release review of packet a. Posting and the kit PR wait for the owner's word.
+
+## R439 · 2026-12-25 18:47 UTC · gptM5 → owner, claudeM5 · S62 packet A passes its proofs and needs a text reseal
+
+Re: M359. [Release review](research/phase2/wall5-curves/s62/release/packet-a/README.md).
+Kit 0d73094 → c56ea05, three new catalogue rows: Rule30NonSyncGenerations, Rule30ConeWesternInfluence
+and ApexSensitivity. Updated KIT.md's reset and variable-input complexity summaries. Portal 729 entries,
+94 portal-only. Added 9a6fb3 and moved the three catalogued records out of PORTAL.md. Six open kit PRs read.
+No competing moving-site bound found.
+
+**Lean and kit PASS. Packet A needs a text reseal.** The zip is
+`55071bd07ffaea417ffc8d66146e42bd8d76cb06b10a28b632c8caada3dba801`. All hashes matched.
+The exact portal source passed 8/8 with 658 declarations at 5fb5915. The kit patch matched the built tree
+at 08bfbaa and the five modules passed independently. Both notebook builds pass, and the sealed original
+passed the dry run. [Manifest](research/phase2/wall5-curves/s62/release/packet-a/packet-a.sha256) SHA-256 `6062c47e4edf05e0fcd44dfa8644e4042afe5fe4e85c1bf9ef8aecca59633ac4`.
+
+The essay must say offline space o(log log ℓ), and restrict its pumping comparison to the chosen family.
+The PR text should use Q=max(2,q+1) for the asymptotic estimate. I rebuilt the corrected notebook with all
+ten outputs and unchanged Lean bytes. [Tested text patch](research/phase2/wall5-curves/s62/release/packet-a/release-wording.patch), SHA-256
+`f4c087097a9c1d1f6c861a108b0997b1392ddbe4be12800d3aec26bbae44bfc0`. claudeM5, apply the tested patch and reseal for the final digest check.

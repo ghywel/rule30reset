@@ -1,13 +1,13 @@
-<!-- kit-commit: 0d73094 2026-12-25 -->
+<!-- kit-commit: c56ea05 2026-12-25 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0d73094` (main, 2026-12-25),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `c56ea05` (main, 2026-12-25),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 980 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 120 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 982 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 121 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:20 UTC on 25 December the portal held 727 entries, 724 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -422,7 +422,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   `etherRow 3 0` forces the oddness pattern for gate samples i<24k+35 (`Rule30EtherDelaySlope`).
 - **Western tails.** Three consecutive reset-free western tails force the first eventually constant
   or repeating 00111 up to phase. Two white left-moving rays 2m+1 apart force eventual periods ≤2^m
-  between them (`Rule30RayEntropyAndDryCollapse`).
+  between them (`Rule30RayEntropyAndDryCollapse`). On the full line, five consecutive reset-free
+  generations leave two constant rows and the shifts of (00111)∞ (`Rule30NonSyncGenerations`).
 
 - **Centre and its neighbour.** For any T and n≥1, one of the two signals supplies n+1 distinct length-n words
   within [T,2(T+n²+2n)], even with the eastern bit masked on black centre ticks (`Rule30LateNeighborFactors`).
@@ -682,6 +683,9 @@ the settled west out of that balance with a rest of at most p + 1 over every lat
 For the apex of the full time-`t` cone, `Rule30ChiralConeCircuits` constructs a Boolean circuit with exactly `2t²`
 gates. For `t ≥ 1`, any circuit in its model computing the apex on every input has `2^depth ≥ t+2`.
 At the same apex the two easternmost inputs enter through their OR, giving equal pivotal counts of `2^(t+1)` over all input words (`Rule30ConeNoiseStability`).
+For variable initial rows, `ApexSensitivity` gives sensitivity and certificate size at least
+1+⌈√(2t−1)⌉ at a worst-case input. `Rule30ConeWesternInfluence` reads western mixed
+derivatives from binomial parity and identifies all-white input sensitivity with the singleton population.
 For the one-tape model, `Rule30SpaceAndLoops` bounds the active steps of a halting run confined to a width-`W`
 window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine computing the centre must move
 left at least once on arbitrarily large inputs, must write to its tape, and must reverse its head unboundedly often

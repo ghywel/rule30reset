@@ -1,0 +1,64 @@
+--- a/research/phase2/wall5-curves/s62/assembly/text/essay-draft.md
++++ b/research/phase2/wall5-curves/s62/assembly/text/essay-draft.md
+@@ -67,7 +67,7 @@
+ Suppose a finite automaton reads the base-$b$ digits of $n$ and outputs the curve. Between the low
+ digits and the high part of an input, a run of zero digits acts on finitely many states. From some
+ length $N$ on, adding any multiple of a fixed $P$ to the run changes nothing
+-(`finite_radix_kernel_pumps_zeros`; $P$ is the factorial of the number of states).
++(`finite_radix_kernel_pumps_zeros`; $P$ is the factorial of the number of states in the finite kernel presentation).
+
+ Pumping changes the bit length of the input but keeps its low part $t$. Choose the low part to be
+ the first black tick of the diagonal read before pumping. Multiplying the high part by a power of
+@@ -76,10 +76,11 @@
+
+ The same argument works at any depth $g(\ell) \le \ell$ in place of $\ell$, even one that falls back
+ infinitely often. If the curve at depth $g$ is automatic in some base, then $g$ is bounded
+-(`bounded_depth_of_automatic`). For a large length $\ell$, pumping matches each input of length
+-$\ell$ whose low part is a tick $t \le \ell$ with an input of a shorter length $\ell'$ and the same
+-low part. The automaton gives both the same output, so the diagonals at depths $g(\ell)$ and
+-$g(\ell')$ agree up to tick $\ell$ and have the same first black tick (`first_black_eq_of_agree`). By strong induction every first black
++(`bounded_depth_of_automatic`). For each sufficiently large length $\ell$, the proof chooses two high parts related by
++pumping. They give lengths $\ell'$ and $\ell$ with $\ell'<\ell$. For every tick $t\le\ell$,
++the two inputs with those high parts and low part $t$ have the same automaton output.
++The high parts are multiples of both diagonal periods, so the diagonals at depths $g(\ell)$
++and $g(\ell')$ agree up to tick $\ell$ and have the same first black tick (`first_black_eq_of_agree`). By strong induction every first black
+ tick is bounded by those at finitely many small lengths, and that bounds the depth. So an unbounded
+ depth gives a curve automatic in no base (`unbounded_depth_not_automatic`), and the eastern curve,
+ with $g(\ell) = \ell$, is automatic in no base (`not_isRadixAutomatic_eastCurve`).
+@@ -112,8 +113,9 @@
+ $$T(n_k) \;\ge\; (L + 1)\,(m - 2G)$$
+
+ (`eastCurve_every_scale`). With $Q = \max(2, q + 1)$ and $L + 1 = \lfloor \log_Q (m/4) \rfloor$, the
+-right side is at least $(L+1)\,m/2$, of order $m \log m$. So on some input of every bit length
+-range $[2m, 4m)$ the machine takes order $\ell \log \ell$ steps, and no bound $C\ell + C$ holds
++right side is at least $(L+1)\,m/2$ for sufficiently large $m$. Thus for each such $m$ there
++is an input of bit length $\ell$ in $[2m,4m)$ on which the machine takes at least a positive
++machine-dependent constant times $\ell \log \ell$ steps. No bound $C\ell + C$ holds
+ (`eastCurve_not_linear`). The Lean statement is the finite inequality. The logarithmic estimate is
+ the step above.
+
+@@ -146,7 +148,7 @@
+
+ Through the kit's equivalence of 2-automatic sequences with regular digit languages, the research
+ record also checks with Mathlib that no one-tape machine decides the western curve's base-2 digit
+-language in time $o(\ell \log \ell)$, and no offline machine in space $o(\log \ell)$. These
++language in time $o(\ell \log \ell)$, and no offline machine in space $o(\log \log \ell)$. These
+ corollaries are not part of the submission.
+
+ ## Related work
+--- a/research/phase2/wall5-curves/s62/assembly/kit/pr-body.md
++++ b/research/phase2/wall5-curves/s62/assembly/kit/pr-body.md
+@@ -4,7 +4,7 @@
+
+ **Eastern curve**
+ - `eastCurve_encodes_center`: `eastCurve (2^(ℓ-1) + ℓ) = center ℓ` for ℓ ≥ 4.
+-- `eastCurve_every_scale`: for every machine of `Rule30Problem3` computing `eastCurve` within `T` steps, every `L` and every `m ≥ 2`, some `k` in `[m, 2m)` has `(L + 1) * (m - 2 * geomSum (q + 1) L) ≤ T (foolingInput k)`, where `foolingInput k = k + 2^(2k-1)` has bit length 2k. With L + 1 about log_(q+1)(m/4) this is order m log m on some input of every bit-length range [2m, 4m).
++- `eastCurve_every_scale`: for every machine of `Rule30Problem3` computing `eastCurve` within `T` steps, every `L` and every `m ≥ 2`, some `k` in `[m, 2m)` has `(L + 1) * (m - 2 * geomSum (q + 1) L) ≤ T (foolingInput k)`, where `foolingInput k = k + 2^(2k-1)` has bit length 2k. For sufficiently large m, take L + 1 = floor(log_Q(m/4)), with Q = max(2, q + 1). Then some input of bit length in [2m, 4m) takes at least a positive machine-dependent constant times m log m steps.
+ - `eastCurve_not_linear`: no such machine runs within `C * bitLen n + C` steps.
+ - `bounded_depth_of_automatic`, `unbounded_depth_not_automatic`: for a depth `g ℓ ≤ ℓ`, the cell `g (bitLen n)` sites in from the right edge is automatic in some base only if `g` is bounded. `not_isRadixAutomatic_eastCurve`: so `eastCurve` is automatic in no base.
+
+--- a/research/phase2/wall5-curves/s62/assembly/text/abstract.txt
++++ b/research/phase2/wall5-curves/s62/assembly/text/abstract.txt
+@@ -1 +1 @@
+-With ℓ the bit length of n, the eastern and western curves are the single-seed Rule 30 cells ℓ sites in from the right and left edges of row n. For ℓ ≥ 4 the eastern curve takes the value of centre cell ℓ at an input of bit length ℓ, so it encodes the centre column (`eastCurve_encodes_center`). For every machine of the kit's Problem 3 model computing the eastern curve, every L and every m ≥ 2, some input of bit length between 2m and 4m takes at least (L + 1)(m − 2G) steps, where G depends only on L and the machine (`eastCurve_every_scale`). So some input takes order m log m steps at every large scale, and no time bound Cℓ + C holds (`eastCurve_not_linear`). At any depth g(ℓ) ≤ ℓ in place of ℓ, the curve is automatic in some base only if g is bounded, so the eastern curve is automatic in no base (`bounded_depth_of_automatic`). The western curve is not 2-automatic. The catalogue had crossing-sequence bounds for one-tape machines and finite fooling sets for the centre (G.P.J.W. Quint), and lower bounds for languages with a variable initial row, not a bound at every scale for a function of n alone. The proofs pump zero digits through a finite radix kernel, compare where a diagonal enters the light cone with its period, and use a growing fooling family. The bound is for the moving site n − ℓ, not for the centre column itself.
++With ℓ the bit length of n, the eastern and western curves are the single-seed Rule 30 cells ℓ sites in from the right and left edges of row n. For ℓ ≥ 4 the eastern curve takes the value of centre cell ℓ at an input of bit length ℓ, so it encodes the centre column (`eastCurve_encodes_center`). For every machine of the kit's Problem 3 model computing the eastern curve, every L and every m ≥ 2, some input of bit length between 2m and 4m takes at least (L + 1)(m − 2G) steps, where G depends only on L and the machine (`eastCurve_every_scale`). So some input takes at least a machine-dependent constant times m log m steps at every large scale, and no time bound Cℓ + C holds (`eastCurve_not_linear`). At any depth g(ℓ) ≤ ℓ in place of ℓ, the curve is automatic in some base only if g is bounded, so the eastern curve is automatic in no base (`bounded_depth_of_automatic`). The western curve is not 2-automatic. The catalogue had crossing-sequence bounds for one-tape machines and finite fooling sets for the centre (G.P.J.W. Quint), and lower bounds for languages with a variable initial row. The proofs pump zero digits through a finite radix kernel, compare where a diagonal enters the light cone with its period, and use a growing fooling family. The bound is for the moving site n − ℓ, not for the centre column itself.

@@ -1,0 +1,45 @@
+Portal replay of the sealed Lean source at 5fb5915
+stock check pass 8/8 replay {'constants': 658, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 5 s
+leanchecker exit 0, 2 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 658 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 658 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 658 constants, 0 rejected
+closure
+Rule30Submission: 658 own constants reach 2900 imported constants
+  Init: 2386
+  Ruliology: 514
+outside Init, Std, Lean and Ruliology: 0
+
+Kit replay at c56ea05 with the packet patch
+Packet patch matches the built kit tree 03d60bc83b4b1fed7e197ce6e30529c102d62255
+Rule30LogDepthCurves: pass, 8/8, replay {'constants': 233, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+Rule30Problem3Bounds: pass, 4/4, replay {'constants': 567, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 16 s
+Rule30RightPeriods: pass, 2/2, replay {'constants': 325, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 6 s
+Rule30CrossingSequences: pass, 4/4, replay {'constants': 293, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
+Rule30PeriodTwoLadder: pass, 2/2, replay {'constants': 324, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+
+Notebook and dry run
+Original notebook: all gates pass. Clean rebuild and corrected rebuild: ten outputs, no messages or failed outputs. The eight unchanged output boxes include every numerical exhibit, the headline types and their axioms. The remaining two use fresh LeanLink environment/module identifiers. Kernel check accepts 658 declarations. Original packet dry run passed; no submission sent.
+
+Corrected notebook build (reference only)
+{
+	"built":true,
+	"build_seconds":1.4100000000000001e1,
+	"notebook_sha256":"cae4145a2d41f6248101943d8d68bc345f5c5550a2154abab73d1101f6c9df2c",
+	"notebook_bytes":362050,
+	"iconized":true,
+	"source_sha256":"39c0f5d7bf477a258833186d0cf53be3490b751005c720b8e17a113ae8b8e7e0",
+	"embedded_source_sha256":[
+		"39c0f5d7bf477a258833186d0cf53be3490b751005c720b8e17a113ae8b8e7e0"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":10,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.2"
+}
