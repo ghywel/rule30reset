@@ -1,0 +1,4 @@
+Rule30AgedLeftDiagonals
+Rule30LeftAntiPeriod
+Rule30P2Bridge
+Rule30Prize

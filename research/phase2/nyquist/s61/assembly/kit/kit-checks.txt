@@ -1,0 +1,3 @@
+kit commit 0271283 on 0d73094; catalogue build: 984 jobs, no warnings from the two modules
+Rule30LagTwoStrips: pass, 8/8, replay {'constants': 106, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
+Rule30WesternCut: pass, 15/15, replay {'constants': 224, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 7 s

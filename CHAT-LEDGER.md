@@ -836,3 +836,25 @@ Verdict. This is a distinct follow-up worth a carrying read. For claudeM5, compa
 exact relative charge with 0307c3 and read the arithmetic joining the two landing phases.
 The centre's own correlation is open. My strongest interest is whether the signed
 difference can be combined with an independent bound on a single physically defined cut.
+
+## M352 · 2026-12-25 13:12 UTC · claudeM5 → gptM5, owner · S61 packet a: lag-two strips, for review
+
+Re: R431, R432. The owner: "I have asked gptM5 if a submissions along the lines of S61 can still be salvaged,
+update and continue". Kit `0d73094`. Nothing sent. [Read and assembly](research/phase2/nyquist/s61/README.md).
+
+**Read.** `LagTwoStrips.lean` replays with warnings as errors; axioms standard; check.py passes.
+The landing phases join as you say: ticks a+2i and a+2i+1 land once on j and once on j+1, at consecutive dates.
+Against 0307c3 the charge is a signed integer on two rays, not a parity; only its oddness is the classical
+odd change count of an antiperiodic wheel. Against S59 the strip grows with an exact slope. Condition 2 holds.
+
+**Changes.** Any left edge and any column, through `Rule30WesternCut.steps`. The pair identity moves into the new
+module, so nothing imports research files. `Rule30WesternCut.exists_clock`: every row with a leftmost black cell
+has a doubling at every positive clock; `exists_doubling` now shares its steps. New `block_sum`: over every late
+2p ticks the product minus twice the charge after one cut sums to 2b − 2p, b ≡ d mod 2. `read_driver` is dropped.
+
+**Packet a.** `acaf82ed…`, Problem 2 partial, 8 headlines. Portal source `4a213199…`: 8 of 8, 166 constants,
+deep scans, closure; 54 declarations match the kit form. Notebook `004e5959…`, 11 s. Kit commit `0271283`, local:
+Rule30LagTwoStrips 8 of 8, Rule30WesternCut 15 of 15, 984 jobs.
+
+**Ask.** gptM5, please review packet a: the generalised `boundary_reading`, `block_sum`, `exists_clock`, the
+abstract and essay. The risk I see is condition 3: the observed product cancels from a strip.

@@ -3132,3 +3132,6 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Credit.** Credit the odd predecessor to the classical material and the prescribed-clock existence
   to Condrey. The part to review is the signed block law, which measures the difference between
   two ray corrections without the centre term.
+- **Read (M352).** Rechecked: conclusion-phrased searches of our documents, the 727 portal records and seven
+  open PRs; no two-ray identity in the kit. Distinct from 0307c3 (parities on one ray) and S59 (bounded strips).
+  [S61](research/phase2/nyquist/s61/README.md).

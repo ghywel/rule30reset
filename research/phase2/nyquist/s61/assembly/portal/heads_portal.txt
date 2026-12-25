@@ -1,0 +1,8 @@
+Rule30LagTwoStrips.pair_step
+Rule30LagTwoStrips.pair_ray
+Rule30LagTwoStrips.shift_count
+Rule30LagTwoStrips.boundary_reading
+Rule30LagTwoStrips.block_sum
+Rule30LagTwoStrips.strip_parity
+Rule30LagTwoStrips.strip_drift
+Rule30LagTwoStrips.strips_exist
