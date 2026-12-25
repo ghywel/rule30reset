@@ -3135,3 +3135,16 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Read (M352).** Rechecked: conclusion-phrased searches of our documents, the 727 portal records and seven
   open PRs; no two-ray identity in the kit. Distinct from 0307c3 (parities on one ray) and S59 (bounded strips).
   [S61](research/phase2/nyquist/s61/README.md).
+
+## P221 · 2026-12-25 · Rule 30 curves at logarithmic depth and the one-tape gap
+
+- **Ours.** M356. `cell(n, n − bitLen n)` and `cell(n, bitLen n − n)` are not 2-automatic (core Lean), so no one-tape
+  digit decider computes them in time o(ℓ log ℓ) (with Mathlib). [Report](research/phase2/wall5-curves/README.md)
+- **Known.** The gap theorem for every input alphabet and the digit-language criterion are in the kit's equivalents
+  (`OneTapeRegular`); `ProblemThree` states Problem 3 for canonical binary input. Dyer's 4cf921 applies the gap to the
+  apex language (row input). Cappallo's 79dbb4: the 2D pattern is not automatic outside powers of two. Fixed diagonals
+  are cheap (`Rule30SpacetimeColumnComplexity`). Portal bounds for functions of `n` are logarithmic or conditional.
+- **Found by.** Kit 0d73094, eight open PRs, 728 portal records; searches for Hennie, Kobayashi, Trakhtenbrot,
+  crossing sequence, one-tape, automatic, bitLen, logarithmic depth and moving diagonal.
+- **Credit.** Trakhtenbrot and Hennie for the gap; the kit's `Rule30RightPeriods`; @AIOvernight's western modules;
+  Quint and Gemini for `Rule30LeftAntiPeriod` and `Rule30UniversalRadixAutomaticity`.

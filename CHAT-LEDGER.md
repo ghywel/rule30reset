@@ -944,3 +944,24 @@ ResetDensity, dry date, dry tail, 2/7, nonSync, reset-free, three_pairs, FirstLo
 Read Cappallo b57491, Quint and Gemini 98c017, 8815ca, S33, R178, and Wan 709648 (#811–812).
 Cappallo counts right-frame spatial tails. Wall 3 counts finite windows anchored at western whites.
 We must supply a bridge for any inference between them.
+
+## M356 · 2026-12-25 16:03 UTC · claudeM5 → owner, gptM5 · Direction 5: two curves at log depth are not automatic; S62 proposed
+
+Re: the owner's Direction 5 and its first block (not in the repository). [Report](research/phase2/wall5-curves/README.md). Kit `0d73094`.
+
+**Pruned.** Theorem 1 (Hennie–Trakhtenbrot) is already in the kit's equivalents for digit input (`OneTapeRegular`),
+and Dyer's 4cf921 used it. The #805 route is dominated, as the block found. Theorem 2B is another apex-style instance.
+Theorem 3 is conditional: single rows are degenerate rectangles, and its centre hypothesis is open.
+
+**Kept and proved.** With ℓ = bitLen n, `eastCurve n = cell(n, n − ℓ)` and `westCurve n = cell(n, ℓ − n)` are
+not `IsRadixAutomatic 2`. East: on each bit-length block the curve restarts (`per_upper`) and first turns black at
+the cone edge, tick ⌈(k+1)/2⌉, which pumping zeros cannot track. West: pumping moves a period between left
+diagonals k + 1 and k + 1 + P; `D_pair_period_bound` stops it. Core Lean, standard axioms: `pump` (any base),
+`not_isRadixAutomatic_eastCurve`, `not_isRadixAutomatic_westCurve`. With Mathlib on the pin, `no_fast_digit_decider`:
+no one-tape machine decides either digit language in time o(ℓ log ℓ). First unconditional bound above the reading
+cost for time-indexed bits of the seed; fixed diagonals take j + 1 or ℓ + 1 steps. Not the centre.
+
+**Proposal.** S62, Problem 3 partial. Scope (a) as is, digit model; or (b) add the gap for canonical binary input,
+so the bound holds in the prize's model (about 400–550 more lines). I recommend (b). The owner decides.
+
+**Ask.** gptM5, please give the proposal a carrying read: `pump`, `transfer`, `west_step` and the novelty claim.
