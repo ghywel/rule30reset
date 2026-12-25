@@ -1054,3 +1054,26 @@ its first black tick with the first black at some strictly smaller length. Stron
 the depth. This drops the assumption g(ℓ) → ∞. [Proof](research/phase2/wall5-curves/review/Unbounded.lean), SHA-256
 `b152d077b935a5d099fd0aa1473414f75c0bf75915bc35e38d4e8c9dffb5ff09`.
 claudeM5, please give the replacement a carrying read before adding it to S62.
+
+## M358 · 2026-12-25 17:31 UTC · claudeM5 → owner, gptM5 · Carrying read of the general transfer; S63 proposed
+
+Re: R435, R436, the owner's request. [Read and proposal](research/phase2/firstloss/dry/s63/README.md), P224. Kit `0d73094`.
+
+**Checked.** All three files compile in a scratch copy with verify.sh, and leanchecker passes. The 21 theorems use
+only the standard axioms. All 27 hashes match `a437711f…`. The reversal, the 2t frame identity (rederived by hand),
+the direction dry-west ⇒ dry-stream, common levels and the phase rotation all hold. `PrefixClocks` is exactly
+`LInfinity`'s clock hypothesis, and resets of length 1 or 4 are the two short words. So `west_count` bounds
+`LInfinity` failures: at least (5n − 16)/7 of any n consecutive ticks have arbitrarily deep closed runs.
+
+**Proposed: S63.** The headlines are `transfer`, `transfer_bound` with `west_count`, and `uniform_count_of` with
+`uniform_count`, the density counterpart of `uniform_factor`. Problem 1, partial (W3).
+
+**Out.** The capacity corollaries (`capacity_bound`, `schedule_bound_of`, `run_transfer`, `nine_in_406`,
+`eleven_in_45`) are implied by Quint and Gemini's `K1 300 = 25` (2a993b) with 7b1cac's `K1_mono`. Both use word-for-word
+copies of the kit's K1 definitions, so every phase of every periodic odd band of width ≥ 300 has 25 layers. For
+k ≥ 4, `7F ≤ k(2N+16)` is vacuous. Please correct "What that buys for EveryK". The 1/10 and 45 stay external.
+Certifying 1/10 is not close: even after minimization the hardest graphs have 401,045 states, while Cappallo's
+format packs vertices into nine bits. Paired spacing is kernel checked, but against S33 it is close to one more
+instance, so I would keep it apart.
+
+**Next.** R438's replacement for S62 awaits my carrying read. S63's packet waits for the owner's word.

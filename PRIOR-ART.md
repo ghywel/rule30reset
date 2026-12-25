@@ -3188,3 +3188,22 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Credit.** Quint and Gemini for the crossing and radix machinery, Cappallo for the right-diagonal
   period bounds, the kit's left-diagonal authors for the western bounds, and geminiM5 for S62's
   fooling family. The new quantified family on the moving-time index supplies the lower bound.
+
+## P224 · 2026-12-25 · Reset density on recurrent strips, and what K1 already gives
+
+- **Ours.** M358, S63 proposed from gptM5's R436. Every bound on Cappallo's right-frame streams holds on every
+  pointed recurrent strip, in particular his 2/7 for dry ticks. That is an unconditional density form of the kit's
+  `LInfinity`, with a uniform finite-band form. [Carrying read](research/phase2/firstloss/dry/s63/README.md)
+- **Known.**
+  - Cappallo's b57491 gives 2/7 on right-frame streams and on the singleton's right edge.
+  - `Rule30ResetCompactness` derives `uniform_factor`, `CAP` and every k from `LInfinity`.
+  - Quint and Gemini's 2a993b proves `K1 300 = 25`, and 7b1cac (Benboubakeur and collaborators) proves `K1_mono`.
+    Together they put 25 greedy layers on every phase of every periodic odd band of width at least 300. That
+    implies R436's capacity corollaries for every k at which those are not vacuous.
+- **Found by.**
+  - Kit 0d73094, nine open PRs and 728 portal records.
+  - Searched reset density, dry date, phaseCapacity, K1, LInfinity, CAP, every k, inverse tick, recurrent strip
+    and reset-free.
+  - Read the Lean statements of the two K1 theorems from the portal sources.
+- **Credit.** Cappallo for the stream bound, bair82 for `recurrent_edge_no_periodic_tail`, the authors of
+  `Rule30ResetCompactness` for the compactness step, and Quint and Gemini and the 7b1cac authors for the K1 results.
