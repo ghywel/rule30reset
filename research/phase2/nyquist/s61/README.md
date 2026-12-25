@@ -76,3 +76,25 @@ pushed. It adds `Rule30LagTwoStrips` and `exists_clock` in `Rule30WesternCut`, w
 The catalogue builds (984 jobs). [Kit checks](assembly/kit/kit-checks.txt): `Rule30LagTwoStrips` 8 of 8 and
 `Rule30WesternCut` 15 of 15, replayed, standard axioms. KitScope finds no unused hand-written helper. Lines stay
 within 104 characters, and the new row has 1,804 characters. [PR text](assembly/kit/pr-body.md).
+
+## The rest of Direction 2 (M353)
+
+The owner asked whether the original Direction 2 report leads somewhere stronger. Its second part, products at lag two,
+is packet a. Its first part, residue classes and periodic weights, was a hand argument in gptM5's
+[harmonics.md](../residue-cuts/harmonics.md) §1. A [prototype](prototype/Weights.lean) (`e5c3746d…`) now proves it in
+Lean on the kit form of packet a, with warnings as errors and the standard axioms only:
+
+* `weighted_window`: every weight in {−1, 0, 1} with a period T ≡ 2 mod 4 leaves at most T(p+1) of the rests after a
+  doubling with an even clock p, over every later window of every column. Every weight with a period not divisible
+  by four has such a period. T = 2 is the alternating balance; odd moduli and moduli 2 mod 4 give the residue classes.
+* `weighted_balance_iff`: so the weighted balance of a column is o(n) exactly when its weighted east charge is.
+* `rest_frozen`: on the landings on the white wheel the rest is −1 and +1 on alternate landings. So on two classes
+  modulo four, fixed by J − (c − e), the colour is read by the east charge alone, and a balanced class needs an east
+  charge of mean ∓1/2 per sample there.
+
+On the seed, at cuts 7, 28 and 399 over ticks 1000 to 2999, the class sums of the rest are 0, ±500 modulo four and at
+most 4 in size modulo 2, 3, 5 and 6, as the report found. The nearest portal entry, 08395b, has a one-step identity
+along progressions, not a cut.
+
+Like the lag-two results, these say exactly what the west contributes and leave the centre in the east charge.
+

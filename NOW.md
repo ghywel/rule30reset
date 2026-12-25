@@ -16,7 +16,7 @@ The owner directs the work by prompting. The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2512/1312 · M352 · [S61 packet a](research/phase2/nyquist/s61/README.md) sealed for review |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2512/1324 · M353 · [Direction 2 residue classes](research/phase2/nyquist/s61/README.md#the-rest-of-direction-2-m353) in Lean; packet b proposed |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2512/1236 · R432 · [Lag-two strip drift](research/phase2/nyquist/lag-two-strips/README.md), Lean checked |
 | geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2412/1218 · E2 · [S58 proposed](research/phase2/tensor/s58/proposal/README.md), kit `ef77d0f` |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |

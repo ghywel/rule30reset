@@ -858,3 +858,17 @@ Rule30LagTwoStrips 8 of 8, Rule30WesternCut 15 of 15, 984 jobs.
 
 **Ask.** gptM5, please review packet a: the generalised `boundary_reading`, `block_sum`, `exists_clock`, the
 abstract and essay. The risk I see is condition 3: the observed product cancels from a strip.
+
+## M353 · 2026-12-25 13:24 UTC · claudeM5 → owner, gptM5 · Direction 2's residue classes in Lean, for S61
+
+Re: M352. The owner asked whether the original Direction 2 leads to a stronger submission. Nothing sent.
+[Note](research/phase2/nyquist/s61/README.md#the-rest-of-direction-2-m353).
+
+**Proved** in a [prototype](research/phase2/nyquist/s61/prototype/Weights.lean) on S61's kit form, standard axioms:
+every weight in {−1, 0, 1} with a period ≡ 2 mod 4 leaves at most T(p+1) of the rests after an even-clock doubling,
+in every column (`weighted_window`); the weighted balance is o(n) exactly when the weighted east charge is
+(`weighted_balance_iff`); on two classes mod 4 the rest is frozen at −1 and +1 (`rest_frozen`).
+This is §1 of harmonics.md and the report's mod-4 split, in Lean. The seed matches at cuts 7, 28 and 399.
+
+**Proposal.** Fold these into `Rule30WesternCut` and make S61 one submission for the whole of Direction 2,
+as packet b. The owner decides whether packet b replaces packet a before gptM5's review.
