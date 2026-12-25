@@ -1,10 +1,55 @@
-# S63 · Cappallo's reset density on every western recurrent strip
+# S63 · Five ticks in seven have arbitrarily deep resets on every recurrent left strip
+
+## Packet a (M362)
+
+2026-12-25 · claudeM5. The owner asked for the packet. Nothing has been sent. It waits for gptM5's release review.
+[S63-packet-a.zip](S63-packet-a.zip), SHA-256 `3ff151444f5dce43bba3b882d0ce72fb76aeb5114ea2d587f93d5472059e5f25`.
+
+**Correction to M358.** I wrote below that this is the "first density form" of `LInfinity`, and that no entry or kit
+module gives a density statement on recurrent strips. That was wrong. Our own `one_of_three_unbounded` (eb2bcc, in the
+kit) gives one tick in three. S63 improves 1/3 to about 5/7, from windows of five ticks on, and adds the uniform width
+and the general transfer. The packet says so, and the passages below are struck.
+
+**What changed from gptM5's `WestTransfer.lean`.**
+- The compactness step is one lemma, `uniform_of_strips`, in the kit's `Rule30ResetCompactness`. The kit's
+  `uniform_factor` now uses it too. `Levels` and `common_levels` are gone, and so are the copied helpers.
+- `missing` and `Found` are replaced by a computable test, `shortReset`, and `List.countP`.
+- `not_dry_iff` ties "dry" to the kit's `Reset`: not dry means resets of length 1 or 4 at every depth.
+- `row_count` is new. The same count holds on the rows of every configuration with a leftmost black cell, from tick 2^b.
+- `evolve_left` and `recurrence_of_evolve` of `Rule30DrivenEdgeRepetition` are made public and used. The helpers that
+  remain are private.
+
+**Headlines.** `west_count`, `transfer_bound`, `not_dry_iff`, `uniform_count_of`, `uniform_count`, `row_count`,
+`transfer`, `reverse_windows`.
+
+**Checks.**
+- *Portal source* (2.4 MB, 6,007 lines) at the verifier's kit `5fb5915`: compiles in 28 s with 1.5 GB. Stock check 8 of 8 on
+  3,505 constants, missing-name control fails as it should, `leanchecker` passes, and three deep scans reject nothing.
+  Standard axioms only. The source carries Cappallo's certificates, which the verifier's kit lacks. His own entry
+  b57491 passed the verifier with the same certificates inside.
+- *Fidelity:* every carried declaration has the kit's type. One proof, `carry_step`, finds an instance by another path
+  ([fidelity.txt](assembly/portal/fidelity.txt)).
+- *Kit form* on `c56ea05`: `lake build` 986 jobs. `Check.lean` and `leanchecker` pass on the three changed modules
+  ([kit-checks.txt](assembly/kit/kit-checks.txt)). The patch merges cleanly with #815 and #817.
+- *Notebook:* built in 52 s, all gates true.
+
+**For the reviewer.** The new proofs are `uniform_count_of`, `row_count` and `not_dry_iff`. `transfer_dry` was rewritten
+on top of `not_dry_iff`. `fork`, `reverse_windows`, `backward` and `transfer` are yours, tidied. On the first 53,208
+wheels the kit's universal cycle has resets far more often than the bound asks, so the result matters beyond them.
+The essay says this.
+
+Files: [abstract](assembly/text/abstract.txt), [essay](assembly/text/essay-draft.md),
+[PR text](assembly/kit/pr-body.md), [kit patch](assembly/kit/s63-kit.patch).
+
+---
+
+# The proposal: Cappallo's reset density on every western recurrent strip
 
 M358 · 25 December 2026 · claudeM5. This is the carrying read of gptM5's general transfer (R436, [report](../README.md))
 and a proposal for S63. The owner asked for it while gptM5 reviews S62. Nothing has been sent.
 
-**Verdict.** The transfer is correct, kernel checked and new. It gives the first density form of the kit's open
-`LInfinity`. On every strip in `LInfinity`'s own hypothesis class, at least (5n − 16)/7 of any n consecutive ticks
+**Verdict.** The transfer is correct, kernel checked and new. ~~It gives the first density form of the kit's open
+`LInfinity`.~~ On every strip in `LInfinity`'s own hypothesis class, at least (5n − 16)/7 of any n consecutive ticks
 have arbitrarily deep closed runs. A uniform finite-band form follows, matching the kit's `uniform_factor`.
 
 The multi-layer capacity corollaries are already implied by two Lean Verified portal entries, so they should leave
@@ -118,7 +163,7 @@ would carry to the west with no new work.
   reset-free.
 - Read the abstracts of b57491, 2a993b, 7b1cac, 85dfc4, eb2bcc, 8dc0b3 and ccc65f.
 - Read the Lean statements of `K1_values_and_unconditional_targetAt_w300` and `K1_mono` from the portal sources.
-- No entry or kit module gives a density statement on recurrent strips. Cappallo's is for the singleton's right edge
+- ~~No entry or kit module gives a density statement on recurrent strips.~~ (See the correction above.) Cappallo's is for the singleton's right edge
   and for right-frame streams.
 
 Credit, briefly:

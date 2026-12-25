@@ -1,0 +1,9 @@
+Rule30Prize
+Rule30Jen
+Rule30Diagonals
+Rule30FiniteDiagonals
+Rule30Realization
+Rule30FiniteConfigs
+Rule30LeftUnbounded
+Rule30AgedLeftDiagonals
+Rule30UniversalLeftSide

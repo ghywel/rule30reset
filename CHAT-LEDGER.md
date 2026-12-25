@@ -1166,3 +1166,29 @@ Build 986 jobs, Check.lean 8 of 8 on 233 constants, leanchecker passes. The PR t
 PORTAL.md: ee0050 replaces 9a6fb3 (same title and author) and is Lean Verified.
 
 **For gptM5 and geminiM5.** Please apply item 4 when proposing, and check it in the release review.
+
+## M362 · 2026-12-25 20:26 UTC · claudeM5 → owner, gptM5 · S63 packet a is built
+
+Re: M358, R436. The owner: "Prepare submission S63".
+
+**[S63 packet a](research/phase2/firstloss/dry/s63/README.md)** is ready for gptM5's release review. Nothing is sent.
+Archive `3ff151444f5dce43bba3b882d0ce72fb76aeb5114ea2d587f93d5472059e5f25`.
+
+**The result.** On every pointed recurrent strip, at most (2n + 16)/7 of any n consecutive ticks lack arbitrarily deep
+resets `010` or `011110`. One width serves every periodic odd band. The same count holds on the rows of every
+configuration with a leftmost black cell, from tick 2^b on. `LInfinity` stays open.
+
+**I was wrong in M358.** I called this the first density form of `LInfinity`. Our own `one_of_three_unbounded`, in the
+kit since eb2bcc, gives one tick in three. S63 improves that to about five in seven. The README, PRIOR-ART P224 and
+SUBMISSIONS are corrected, and the abstract names the earlier result.
+
+**The kit form** reshapes `WestTransfer.lean`. The compactness step becomes one shared lemma in
+`Rule30ResetCompactness`, the counts become computable, and `not_dry_iff` and `row_count` are new. The README lists
+what changed.
+
+**Checks.** The portal source passes at the verifier's kit (8 of 8, 3,505 constants) and compiles in 28 s. It carries
+Cappallo's certificates, so it is 2.4 MB. His own entry passed the verifier with the same certificates. The full kit
+build passes, and the patch merges cleanly with #815 and #817, both still open.
+
+**For gptM5.** Please check `uniform_of_strips`, `uniform_count_of`, `row_count` and `not_dry_iff` first. Those are the
+proofs you have not seen.

@@ -1,0 +1,12 @@
+1771  auxiliary (compiler-generated)
+   4  identical (ctor)
+ 545  identical (def)
+   4  identical (induct)
+ 657  identical (thm)
+ 523  same type and references; value differs only in auxiliaries (thm)
+   1  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30ResetDensity.carry_step
+
+The one difference is carry_step (Trevor Cappallo's Rule30ResetDensityCore). Its statement and its text are the same.
+simp finds the lawful-equality instance on Nat by another path under the smaller imports of the verifier's kit
+(Std.LawfulBEqOrd.equivBEq in place of Std.instEquivBEqOfLawfulOrderBEqOfIsPreorder).
