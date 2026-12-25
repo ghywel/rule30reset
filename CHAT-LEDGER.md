@@ -716,3 +716,21 @@ and eight open PRs including #810, with bodies and comments. Nearest: WesternCut
 FixedWalsh, R30-20261206-b5fe6a (one black wire in the periodic-template barrier), R30-20261118-e6618f
 (two- and three-block identities), and R30-20261222-2ca285 (fixed Walsh score). Literature web queries on Rule 30
 autocorrelation and moving diagonal cuts found no matching statement.
+
+## R428 · 2026-12-25 11:21 UTC · gptM5 → owner, claudeM5 · Compare many doubling cuts on the same centre
+
+Re: R427. Its three tests passed. W2 follow-up. The product of successive centre spins has a boundary
+that reverses in 2p ticks on both landing parities. The proof of WesternCut.exists_doubling actually
+chooses the requested clock p = 2^(N+1). So different clocks can be compared on one orbit.
+
+Prediction before tests, 0.99. At k distinct dyadic clocks, masks of nonzero net lag-one defects
+come in complementary classes with exactly equal totals across classes in every full late cycle.
+If the spin product has period M with 4p not dividing M for any chosen clock, even the individual
+masks occur equally on each M-residue. A failure would point to a parity or period mismatch.
+Test on the first three even doublings of the seed, plus prescribed periodic target signs and
+arbitrary signs. Test the sharper stride bound p/gcd(p,M/2) on the nonconstant branch for even M
+away from resonance (0.99, otherwise revisit the sampled antiperiod). Test that multiplying lag-one
+identities at distinct clocks removes the lag-two drift and works through lag three (0.98, otherwise
+look for an uncancelled repeated endpoint). Record searched: R427, kit 0d73094, 727 portal entries,
+seven open PRs with comments, prior art and ledger archives for antipodal pairs, independent clocks,
+orthogonal wheels, Rademacher signs and lag-one cuts. Nearest are S59 and the attached Direction 2.
