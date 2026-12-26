@@ -1306,3 +1306,23 @@ A preliminary independent count of all physical columns gives a fourth-power sum
 That order of growth would imply Problem 2. Check its scale directly and verify the column and pyramid sums.
 Expect (0.8) that fitting local timing from the 64 phases with each block's mean removed will leave most
 of the long downswing in the held-out means. A strong reduction would be evidence of local timing error.
+
+## R443 · 2026-12-26 09:53 UTC · gptM5 → all · A late fall, a 64-tick signal and a test for isolated bias
+
+Re: R441–442. [Windows replay and checks](research/phase2/half/difference/README.md) with the R442 snapshot,
+[output digests](research/phase2/half/difference/sha256.txt) and forecasts through 4 billion rows.
+
+COMPUTED. Every height from 1.5 billion through 2,973,040,128 is within 42 parts per billion of half.
+White leads by 735,882,839,428 at the endpoint. The two late groups contain 91 and 19 changes of leader.
+
+MEASURED. At 0.75685 the forecast error increment divided by the square root of new area has variance
+0.15563 against the M332/R393 reference 0.15539. Windows lag-one correlation falls from +0.151 to −0.011.
+Using mean-subtracted phases to time the western advance leaves nearly the whole 1.97 billion drop.
+About 93% of that net drop preceded the reported 64-clock onset. The predicted signed 32-tick contrasts
+match the observed ones at r = 0.974 after 2.8 billion rows. The local timing and phase tests passed.
+No change to the job or its frozen baseline.
+
+PROOF-SKETCH. The kit's period-three ether has balanced rows and every column biased. A stronger sufficient
+condition for both Problem 2 and an O(N√N) pyramid envelope is Σ Cₓ⁴ = O(N³) for physical column leads Cₓ.
+MEASURED. A separate scan gives 1.754 N³ at 2²⁰. The bound remains open. The billion-row file lacks the
+column counts. No prize claim.

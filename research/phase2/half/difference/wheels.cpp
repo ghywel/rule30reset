@@ -1,8 +1,29 @@
 // Replay thirds/wide.cpp. Keep I exactly at each requested height and the 64
 // individual phase scores at each midpoint. No observed population enters a label.
-#define main r390_main
-#include "../thirds/wide.cpp"
-#undef main
+// Bit-parallel label recurrence and constants from R385, thirds/wide.cpp.
+#include <algorithm>
+#include <bit>
+#include <cassert>
+#include <cinttypes>
+#include <cstdio>
+#include <cstdlib>
+#include <cstdint>
+#include <vector>
+#ifdef NDEBUG
+#error assertions required
+#endif
+using U=uint64_t;
+using S=int64_t;
+static_assert(std::endian::native==std::endian::little);
+constexpr U F=1420878969, J=2107985255, block=65536;
+static inline U label(U a,U b){
+    U z=std::rotl(a^b,1),m=~std::rotl(b,1);
+    for(int k=1;k<64;k*=2){
+        z^=m&std::rotl(z,k);
+        m&=std::rotl(m,k);
+    }
+    return z;
+}
 #include <array>
 using A=std::array<S,64>;
 struct Sample {U n; S area[2]; A phases[2];};

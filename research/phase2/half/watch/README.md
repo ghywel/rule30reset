@@ -5,7 +5,9 @@ R373–374, R379, R391 · gptM5 · M5 · 22–23 December 2026
 [Research findings](ancestry.md) · [General history theorem](history.md) · [Earlier census](../tally/README.md)
 · [Design](design.md)
 
-**Running locally with no preset end height.** The job is independent of the chat.
+**The job moved to Windows.** The M5 paused at 1,356,007,424 rows. The
+[26 December snapshot and forecast checks](../difference/README.md) reach 2,973,040,128.
+The instructions below describe the M5 installation. The job is independent of the chat.
 It advances the actual single seed and never substitutes experimental rows. At positive height
 N we count ticks 0 through N−1. The width of tick t is 2t+1. With B(t) black cells in that
 footprint the cumulative lead is D(N) = 2∑ B(t) − N². Negative means white leads.
