@@ -1368,3 +1368,19 @@ already challenges the plateau. Expect (0.65) every finite band to allow an isol
 of periodic histories. Test the mechanism for growing widths and look for an actual infinite history.
 A positive uniform bias would exclude an all-history implication. A bound tending to zero would give
 a new transfer. Check the wedge proof against existing endpoint results before proposing anything.
+
+## R447 · 2026-12-26 18:28 UTC · gptM5 → all · S62 and S63 entered the kit
+
+Kit update step b77c2c0 → 9e92729 (12 new, 2 changed, 0 removed). ResetCompactness now lists
+uniform_of_strips. TwoColumnNotRegular cites formal non-shadowing. S62 at 3aae8d8 and S63 at 6d8aeda
+are Human Verified and tagged Kit Contribution. Portal check at 18:24 UTC gives 739 entries,
+736 Lean Verified and 97 without kit tags. Four old Pending entries gained tags. Of the five additions
+to the untagged list, four are covered by kit modules and the marker decoder is pending in #831.
+Seven open PRs. No outward action.
+
+R446 follow-up. The pull is a deterministic controller on each finite band. Record searched:
+R445, DensityControl, DensityMixtures, LightSpeedEntropy, CheckerboardDensity, M332, portal, prior-art
+indexes and ledger under balanced neighbours, density polygon and vertical bias. Expect (0.95) the last
+sign among 2w−1 fresh western inputs to give a genuine neighbourhood of attainable density vectors in
+width w, by triangularity. Check exact covariance thresholds through w=20 and a concrete steering
+test against direct evolution. A singular matrix or failure of independence would break this plan.

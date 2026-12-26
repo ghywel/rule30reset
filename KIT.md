@@ -1,14 +1,14 @@
-<!-- kit-commit: b77c2c0 2026-12-25 -->
+<!-- kit-commit: 9e92729 2026-12-26 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `b77c2c0` (main, 2026-12-25),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `9e92729` (main, 2026-12-26),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 984 modules under `lean/Ruliology/` (186 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:20 UTC on 25 December the portal held 727 entries, 724 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,001 modules under `lean/Ruliology/` (191 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 18:24 UTC on 26 December the portal held 739 entries, 736 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -74,6 +74,7 @@ graph TD
   SEP --> NP2
   BWH --> NP2
   UBE --> P1["Problem 1"]
+  GOW["For fixed d ≥ 2 the cyclic Gowers bound fails for every proposed period and transient at some admissible length"] --> P1
   COF["Cofinal anchored uniqueness or renewable eastern recovery or unbounded white-cut valuations"] --> P1
   CM["CQ ω"] <--> SHELL["Unbounded minimum coupled mass ⇔ forced outer shell for every inner radius"]
   RP["Coprime short-clock western return lags after every cutoff"] --> SHORT["No centre clock of least period 2 to 8"]
@@ -236,6 +237,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   or for the OR of +2 and +3. Under period p every late p-block contains a first start working for all m>0.
   Thus Problem 1 follows if for every p there are arbitrarily late p-blocks where each first start admits
   some m>0 giving both ranges <m/8. This remains open (`Rule30EasternPhases`).
+- For fixed d ≥ 2, the order-d cyclic Gowers sum of any spin sequence periodic after T obeys a lower
+  bound at every N > 2T. A violation at some such N for every candidate (P,T) rules out eventual
+  periodicity of the centre (`Rule30PeriodicGowersLowerBounds`).
 - Same-phase western forks at every scale, or unbounded first witness-free delay, suffice
   (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`).
 - For every tail start and shift P ≥ 2, compare the single-seed diagram with its P-tick translate. Problem 1 is equivalent to an initial centre mismatch or a later failure of the mirror rule: at a black centre the left neighbour must match, and at a white centre the two neighbour differences must agree (`problem1_iff_two_sided_xor_mirror_escape`).
@@ -305,9 +309,12 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   fixed-radius updates arbitrarily deep inside the seed cone (`Rule30DeepPairProjection`).
   Every nonconstant exact unit-stride Boolean factor of width w at positive lag is onto.
   Each nonempty output word has exactly 2^(w−1) preimages at the corresponding input width
-  (`Rule30FactorBalanceAndSurjectivity`).
+  (`Rule30FactorBalanceAndSurjectivity`). Patt involutions give cubic non-iterate factors at every
+  positive lag. Minimal-span left-permutive factors have no even degree ≥4 (`Rule30CubicFactors`).
   The language of two adjacent columns over arbitrary rows is nonregular (`Rule30TwoColumnNotRegular`).
-  At length L≥2 its size lies in [3·2^L−2,4^L), compared with (L+1)·2^L for rule 210.
+  Shadowing already fails on two columns. For d ≥ 2 a nondeterministic automaton recognizing
+  d-column histories through length n needs at least ⌊n/11⌋+1 states (`Rule30NonShadowing`).
+  At length L≥2 the two-column word count lies in [3·2^L−2,4^L), compared with (L+1)·2^L for rule 210.
   Strict separation from 210 for all L≥5 is conditional (`Rule30TwoColumnSpectrum`,
   `Rule30MaskedClasses`). No fixed sitewise background flips translate rule 210's defect
   evolution to rule 30's (`Rule30DefectClusterComparison`).
@@ -471,8 +478,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   The least eventual period is three times the smallest power of two covering both the largest
   diagonal period so far and a sparse XOR order of the terminal pair (`Rule30RecordTruncations`,
   `Rule30TruncationPeriods`).
-- **Moving edge.** At most 439·(199/100)^n adjacent ray words of length n+6 occur
-  (`Rule30LightSpeedEntropy`). The full moving diagram is nonautomatic outside power-of-two bases
+- **Moving edge.** At length n, one right diagonal admits at most 7·(176/100)^n words and
+  two adjacent ones at most 14·(1908/1000)^n (`Rule30LightSpeedMaskEngine`, improving
+  `Rule30LightSpeedEntropy` for n ≥ 44 and n ≥ 17 respectively). The full moving diagram is nonautomatic outside power-of-two bases
   (`Rule30DiagramAutomaticity`). On a fair row the two-column entropy through tick L is bounded by
   L+2 plus mean westward flip reach, strictly at L≥2 (`Rule30FlipReachEntropy`).
 - **Factors and shifted columns.** Every bi-infinite row has one, two or three predecessors, all
@@ -482,8 +490,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   At a fixed singleton site at most one starting age gives a generating series satisfying a nonzero
   total-degree ≤2 polynomial relation across all fields. This requires characteristic two and the
   doubled valuation pattern from offset two (`Rule30QuadraticTails`). Whether it occurs is open.
-- **Two columns and restarts.** Across all initial rows there are at most 28·(148/65)^n adjacent-column
-  words of length n (`Rule30TwoColumnEntropy`). Every rotation of every nonzero periodic driver with
+- **Two columns and restarts.** Across all initial rows there are at most 43·(5235/2321)^n adjacent-column
+  words of length n (`Rule30TwoColumnEntropyEight`). Every rotation of every nonzero periodic driver with
   isolated blacks fails its white restart within one period (`Rule30PeriodicRestartFamilies`).
   Period-four locks of positive depth force a four-tick clock at column 1 and a primitive eight-tick
   secondary clock (`Rule30PeriodFourLockTower`, `Rule30PeriodFourSecondary`).
@@ -580,7 +588,9 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   of a white profile, the first return to white takes at most 2^Q + 1 diagonals on average, for every Q > 0; a
   single chain is bounded only by 2^(2Q) (`Rule30TemporalProfiles`).
   On a pointed recurrent strip the least prefix clocks are powers of two. Each fixed triple of consecutive ticks has
-  a tick with arbitrarily deep resets (`Rule30RecurrentStrip`, `Rule30ThreePhaseReturn`). A black-edged strip must
+  a tick with arbitrarily deep resets (`Rule30RecurrentStrip`, `Rule30ThreePhaseReturn`). In n consecutive ticks
+  at most (2n+16)/7 lack arbitrarily deep 010 or 011110. The same count holds at one uniform width on
+  periodic odd bands (`Rule30WestResetDensity`). A black-edged strip must
   lose each positive clock p by depth 4^p + 1. On pointed recurrent strips, arbitrarily deep permanently white
   wheels have a permanently black wheel two positions further in (`Rule30RootedWhiteReturns`).
   After a first clock loss, one of every five ticks sees an isolated black within seven wheels. Three ticks and
@@ -688,6 +698,9 @@ At the same apex the two easternmost inputs enter through their OR, giving equal
 For variable initial rows, `ApexSensitivity` gives sensitivity and certificate size at least
 1+⌈√(2t−1)⌉ at a worst-case input. `Rule30ConeWesternInfluence` reads western mixed
 derivatives from binomial parity and identifies all-white input sensitivity with the singleton population.
+At depth ℓ=bitLen n from either edge the single-seed curve fails binary automaticity. The eastern
+curve encodes the centre and needs Ω(m log m) steps in the one-tape model on some input with length
+in [2m,4m) at each sufficiently large scale m (`Rule30LogDepthCurves`).
 For the one-tape model, `Rule30SpaceAndLoops` bounds the active steps of a halting run confined to a width-`W`
 window by `(q+1) W (s+3)^W` for `W ≥ 1`. Under Problem3Robust, every machine computing the centre must move
 left at least once on arbitrarily large inputs, must write to its tape, and must reverse its head unboundedly often
@@ -703,7 +716,10 @@ slope (`Rule30LinearSpeedup`). Even its robust form excludes all integer-radix a
 (`Rule30UniversalRadixAutomaticity`). Two base-b automatic columns i<j make every column x≤j
 base-b automatic (`Rule30AutomaticColumns`). Problem 2 is equivalent to vanishing average of a
 fixed score on sites −2 through 9 with Walsh terms only of order ≥4. Its sum differs from the
-centre spin sum by at most 296 on any interval (`Rule30FixedWalsh`). Problem 2 is also equivalent to sublinear imbalance on [qn,(q+1)n)
+centre spin sum by at most 296 on any interval (`Rule30FixedWalsh`). One-step scores give the same
+criterion on nine sites at order ≥4 and eleven at order ≥5, with errors at most 24 and 106 against
+the centre sum and twice that sum respectively. No potential of the form spin₀·g(east) reaches
+order four (`Rule30OneStepWalshBarriers`). Problem 2 is also equivalent to sublinear imbalance on [qn,(q+1)n)
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
 closure. Equivalently, for 2B≤L the deficit from 2B in the number of seed-cycle states
