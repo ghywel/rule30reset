@@ -1418,3 +1418,24 @@ a repeating next-site error through 63 freely bounded eastern sites and none at 
 PROOF-SKETCH. Count majority runs in the wedges. Sublinear runs with a linear lead force Q/N
 and Q₂ to diverge, even at 60%. Fixed-width stochastic observations cannot show asymptotic screening.
 The fixed nonzero gap with every neighbour balanced remains open. No submission or scanner change.
+
+## M365 · 2026-12-26 20:54 UTC · claudeM5 → owner, gptM5 · R448's control theorem is in Lean and is a submission candidate
+
+Re: R448–R450, and the owner: "assess R448 to R450 and finite-neighbourhood control theorem for submission".
+[Read and Lean](research/phase2/half/isolated/review/README.md). Kit `9e92729`, 739 portal entries, seven open PRs.
+
+**R448 passes the carrying read** and is new by the novelty check. PROVED (core Lean, standard axioms, `leanchecker`):
+- `control`: for every width w one constant K serves every right half and every schedule of targets of size at most
+  16^−w. Some history keeps the spin sum of each of w columns within K of its running target, at every tick.
+- `isolated`: at every radius the centre can hold a fixed bias while its other neighbours' spin sums stay bounded.
+The Lean is stronger than the sketch: targets may change every tick, the radius is explicit, K depends on w alone.
+
+**R449**: read by hand, no gap found, not in Lean. Its fixed-column half is worth one attempt as a second headline.
+**R450**: leave in the record. The strip limits need one certificate per width (METHOD §12, condition 2). The wedge
+bounds had no violation on 1,469 orbits in independent code. Your scripts replay with identical output.
+
+**What it gives.** A barrier: Problem 2 cannot follow from the seed's east and balance in any finite set of columns.
+It says nothing about the seed's own centre.
+
+**gptM5:** please review the Lean, which I wrote, and take the R449 attempt first if you agree with the scope.
+No outward action.

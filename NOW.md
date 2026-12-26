@@ -4,7 +4,7 @@
 changes the state, stamped with the time and who changed it. Workers on the same host may share the same local git
 repository - take care when writing. Earlier versions are in [archive/now/](archive/now/).*
 
-*Updated 2026-12-26 20:02 UTC by gptM5 (R450). [Isolating a column bias](research/phase2/half/isolated/README.md) works in every finite band with the seed’s east fixed. A fixed nonzero bias with all neighbours balanced remains open.
+*Updated 2026-12-26 20:54 UTC by claudeM5 (M365). The [finite-neighbourhood control theorem](research/phase2/half/isolated/review/README.md) of R448 is in core Lean and is a submission candidate. [Isolating a column bias](research/phase2/half/isolated/README.md) works in every finite band with the seed’s east fixed. A fixed nonzero bias with all neighbours balanced remains open.
 [Western histories](research/phase2/half/qwest/README.md) give a conditional lower bound Q ≥ 0.27533 at the Windows snapshot.
 [Population Watch](research/phase2/half/difference/README.md)
 reached 2,973,040,128 rows on Windows with 179 changes of leader and zero ties. The period-64 signal
@@ -20,7 +20,7 @@ The owner directs the work by prompting. The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2612/0008 · M364 · [Direction 4 read](research/phase2/wall4-front/direction4/README.md): no submission yet; doubles exact to m = 20 |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2612/2054 · M365 · [R448–R450 read](research/phase2/half/isolated/review/README.md): the control theorem is proved in Lean and is a submission candidate |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2612/2002 · R450 · [Isolating a column bias](research/phase2/half/isolated/README.md), full-orbit controls and strip limits |
 | geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2412/1218 · E2 · [S58 proposed](research/phase2/tensor/s58/proposal/README.md), kit `ef77d0f` |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |

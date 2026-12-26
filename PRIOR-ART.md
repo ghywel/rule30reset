@@ -3232,3 +3232,5 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   through 9e92729. Web searches for Rule 30 isolated biased columns and density realisation did
   not establish priority. Credit the earlier controllers, black-run shield and endpoint results
   for the ingredients above.
+  - Repeated in M365 on kit `9e92729`, seven open PRs and 739 portal records. No match. The theorem
+    is in core Lean, with radius 16^−w and changing targets ([read](research/phase2/half/isolated/review/README.md)).
