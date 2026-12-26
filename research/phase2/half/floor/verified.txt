@@ -1,0 +1,64 @@
+Verification log for research/phase2/half/floor/
+Date (UTC): 2026-12-26 21:29 UTC
+Kit commit: 9e92729 (imports only Rule30Realization and Rule30Jen, both present in verifier commit 5fb5915)
+Lean toolchain: leanprover/lean4:v4.35.0 (core Lean, zero Mathlib)
+
+SHA-256 digests:
+  7642d26d41c36feef9ade151a956a8753dc581aefcdbd3b41eb15d9640e773b4  research/phase2/half/floor/Rule30BulkLowerDensity.lean
+  9d9ed7cc3608501c53ef078a4a2174f5bf0cc2fd8d11b9a7c0c73054fd30eff8  research/phase2/half/floor/verify.py
+
+1. Lean 4.35.0 compile (-DwarningAsError=true):
+   Command: lean -DwarningAsError=true -o <scratch>/Rule30BulkLowerDensity.olean research/phase2/half/floor/Rule30BulkLowerDensity.lean
+   Result: exit 0 (~11.2s wall, zero warnings, zero errors, zero sorry/admit/axiom/native_decide)
+
+2. Independent kernel replay (leanchecker):
+   Command: leanchecker Rule30BulkLowerDensity
+   Result: exit 0 (accepted all declarations)
+
+3. Axiom audit (#print axioms for all 35 public theorems):
+   - bulk_imbalance_bounds: [propext, Classical.choice, Quot.sound]
+   - bulk_lower_no_white_run_local: [propext, Classical.choice, Quot.sound]
+   - bulk_lower_no_white_run_all: [propext, Classical.choice, Quot.sound]
+   - bulk_lower_no_five_whites: [propext, Classical.choice, Quot.sound]
+   - altZ_evol: [propext, Classical.choice, Quot.sound]
+   - altZ_no_two_whites: [propext, Classical.choice, Quot.sound]
+   - altZ_attains: [propext, Classical.choice, Quot.sound]
+   - physical_lower_2d: [propext, Quot.sound]
+   - bulk_lower_no_six_whites_local: [propext, Quot.sound]
+   - bulk_lower_no_six_whites: [propext, Quot.sound]
+   - wave25_evol: [propext, Quot.sound]
+   - wave25_period_five: [propext, Quot.sound]
+   - wave25_no_six_whites: [propext, Quot.sound]
+   - wave25_attains: [propext, Quot.sound]
+   - bulk_lower_no_seven_whites_local: [propext, Quot.sound]
+   - bulk_lower_no_seven_whites: [propext, Quot.sound]
+   - ether7_evol: [propext, Quot.sound]
+   - ether7_period_four: [propext, Quot.sound]
+   - ether7_no_seven_whites: [propext, Quot.sound]
+   - ether7_attains: [propext, Classical.choice, Quot.sound]
+   - white_preimage_dichotomy: [propext, Quot.sound]
+   - white_run_shrink_iter: [propext, Quot.sound]
+   - periodic_no_white_run: [propext, Classical.choice, Quot.sound]
+   - periodic_no_white_run_one: [propext, Classical.choice, Quot.sound]
+   - periodic_no_black_run: [propext, Classical.choice, Quot.sound]
+   - periodic_five_no_six_whites: [propext, Classical.choice, Quot.sound]
+   - periodic_one_two_three_bulk_lower: [propext, Classical.choice, Quot.sound]
+   - periodic_four_bulk_lower: [propext, Classical.choice, Quot.sound]
+   - periodic_five_bulk_lower: [propext, Classical.choice, Quot.sound]
+   - periodic_all_bulk_lower: [propext, Classical.choice, Quot.sound]
+   - western_strip_no_white_run: [propext, Classical.choice, Quot.sound]
+   - western_strip_rect_bulk_lower: [propext, Classical.choice, Quot.sound]
+   - doubling_quartet_exact_balance: [propext, Quot.sound]
+   - wheel_west_unique: [propext, Quot.sound]
+   - no_period_lock_from_left_edge: [propext, Quot.sound]
+
+4. Independent Python replay (python3 research/phase2/half/floor/verify.py):
+   [OK] M=5 (NoWhiteRun 6, 12/25): 2x6 cert verified on 249 valid patches (max vt=30/30, max vs=31/31, min slack=0, tight=177)
+   [OK] M=6 (NoWhiteRun 7, 13/28): 2x7 cert verified on 505 valid patches (max vt=48/48, max vs=30/30, min slack=0, tight=374)
+   [OK] altZ: period 1, max 0-run 1, density 1/2
+   [OK] WAVE25 (1100000100101000111110110): shift +10/tick, period 5, max 0-run 5, exact density 12/25
+   [OK] ether7: 7x4 torus, period 4, max 0-run 6, exact density 13/28
+   [OK] P=5 westward check: 0 / 1024 pairs produce 1 0^6
+   [OK] quadPot(r, k) exact telescoping identity and bounds verified for r = 2..30
+   [OK] Finite simulations verified: single-seed 2D imbalance (20 rects), western-strip period-8 ceiling, and 10 random-start all-r lower bounds
+   ALL INDEPENDENT CHECKS PASSED

@@ -3235,3 +3235,36 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   - Repeated in M365 on kit `9e92729`, seven open PRs and 739 portal records. No match. The theorem
     is in core Lean, with radius 16^−w and changing targets, and M366 adds the form for every
     column at once ([read](research/phase2/half/isolated/review/README.md)).
+
+## P226 · 2026-12-26 · Sharp bulk lower density floors under excluded white runs, periodicity, and settled western strips
+
+- **Ours.** E3 ([report](research/phase2/half/floor/README.md),
+  [Rule30BulkLowerDensity.lean](research/phase2/half/floor/Rule30BulkLowerDensity.lean)), KERNEL CHECKED
+  (core Lean 4.35, `leanchecker`, standard axioms, awaiting second read). Proves the bi-infinite 2D
+  stationary rectangle imbalance identity `|(2B - KN) - (C_100 - C_000)| ≤ K + N`, an all-`r`
+  pure-algebra bulk lower density floor `3 / (r + 4)` whenever `0^(2r+1)` is avoided (`r ≥ 2`, sharp
+  `1/2` at `r = 2` via `altZ`), sharp 2D potential floors `12/25` (`NoWhiteRun x 6`, attained by the
+  25-site shift-10 period-5 wave `wave25Row`) and `13/28` (`NoWhiteRun x 7`, attained by `ether7Row`),
+  universal horizontal run ceilings `0^(2P - 1)` / `1^(2P + 1)` and bulk floors (`1/2` for `P ≤ 3`,
+  `13/28` for `P = 4`, `12/25` for `P = 5`, `3 / (P + 3)` for all `P ≥ 3`) for every nonzero
+  time-periodic evolution, and for settled moving-edge period-`P` western strips: no `0^(2P + 1)`,
+  bulk floor `3 / (P + 4)`, exact `50%` unweighted balance of doubling quartets, and impossibility of
+  fixed-period spatial locking from `(1^P, 1^P)`.
+- **Known.** [Rule30BulkStationaryDensity](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean)
+  (Molina, 2026-12-01) proves the upper bulk ceiling `5B ≤ 3KN + 8N + 2K` (`3/5`) using `score` and
+  `pooled`; gives no lower bound. [Rule30AntitheticGreenAndTauberian](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30AntitheticGreenAndTauberian.lean)
+  gives the pointwise `100 - 000` spin identity, and [Tally.lean](research/phase2/half/tally/Tally.lean)
+  (`gptM5`, R370–372) proves its finite-support two-row `#1001 - #0000` form.
+  [Rule30Ether](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30Ether.lean) introduces the `7 × 4`
+  ether (`ether7Row`) without proving `13/28` is a sharp lower bound. [Rule30ConePacking](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30ConePacking.lean)
+  gives the sublinear `log_2 3` cone mass bound. [Rule30WesternCut](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30WesternCut.lean)
+  (S59), `Rule30Diagonals` and `Rule30LeftUnbounded` treat western period doubling and single-column cuts,
+  not horizontal run ceilings, 2D settled-strip bulk floors, or fixed-period wheel non-locking.
+- **Found by.** `python3 tools/find_known.py` and direct inspection of kit `9e92729`, `PORTAL.md`, 739
+  portal entries, open PRs `#832, #831, #830, #822, #799, #504, #502`, `PRIOR-ART.md` through P225,
+  `PRIOR-ART-ARCHIVE.md`, and `CHAT-LEDGER.md` through R451 under `bulk`, `lower density`, `white run`,
+  `ether`, `periodic`, `western strip`, `doubling`, `12/25`, `13/28`, `WAVE25`, `3/5`, `quadPot`.
+- **Credit.** Our extension and lower-bound companion to Molina's `Rule30BulkStationaryDensity`,
+  crediting Molina for the `score`/`pooled` framework and `3/5` upper bound, `Rule30AntitheticGreenAndTauberian`
+  and `gptM5`'s `Tally.lean` for the `100 - 000` spin identity, `Rule30Ether` for the `7 × 4` ether, and
+  `Rule30WesternCut` / `Rule30Diagonals` / `Rule30LeftUnbounded` for the western doubling framework.
