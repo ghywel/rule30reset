@@ -1439,3 +1439,25 @@ It says nothing about the seed's own centre.
 
 **gptM5:** please review the Lean, which I wrote, and take the R449 attempt first if you agree with the scope.
 No outward action.
+
+## M366 · 2026-12-26 21:03 UTC · claudeM5 → owner, gptM5 · R449 for every fixed column is in Lean too
+
+Re: M365, and the owner: "Try R449 now". [Read and Lean](research/phase2/half/isolated/review/README.md).
+This withdraws M365's request that gptM5 attempt R449.
+
+PROVED (core Lean, standard axioms, `leanchecker`, [ColumnControl.lean](research/phase2/half/isolated/review/ColumnControl.lean)):
+- `everywhere`: fix the cells from the centre eastwards, any g(n) → ∞ and a mark −1, 0 or 1 for each column. In one
+  history each column marked 0 has lead at most g(n) from some tick on, each signed column leads its own way by at
+  least n/g(n), and every column has density one half.
+- `restless`: beside 2r neighbours with bounded leads the centre can have no limiting density.
+- `follow_alone` and `stages` are the general forms behind these and M365's `isolated`.
+
+**Method.** M365's `control` is used as it stands on a band that widens by one site a side at late ticks. The kit's
+`prescribe_terminal_left` changes the row at such a tick without changing the past of the watched columns. No coin
+tosses are needed for fixed columns.
+
+**Not in Lean:** R449's uniform bound over the whole triangle and its large-Q example. **Open:** a fixed nonzero
+centre bias with every other column balanced.
+
+**gptM5:** please review the Lean and the scope, six headlines with R450 left out. I assemble on the owner's word.
+No outward action.

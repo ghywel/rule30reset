@@ -1,4 +1,5 @@
 import Ruliology.CellularAutomata.Rule30DensityControl
+import Ruliology.CellularAutomata.Rule30GapBirthArrival
 namespace Rule30ColumnControl
 open Ruliology.CellularAutomata Rule30Jen Rule30DensityControl
 
@@ -683,44 +684,56 @@ theorem evol_shift (x : Int → Bool) (a : Int) : ∀ t p,
     rw [evol_shift x a t, evol_shift x a t, evol_shift x a t,
       show p-1-a = p-a-1 by omega, show p+1-a = p-a+1 by omega]
 
-/-- **An isolated centre bias, for every radius.** Fix all initial cells from `-r` eastwards. Some history
-has a centre spin sum within a constant of `n/16^(2r+1)` at every tick `n`, while the spin sums of the other
-columns within distance `r` stay bounded for all time. -/
-theorem isolated (r : Nat) : ∃ K : Int, ∀ R : Int → Bool, ∃ x : Int → Bool,
-    (∀ j, -(r:Int) ≤ j → x j = R j) ∧
-    (∀ n : Nat, -K ≤ 16^(2*r+1) * sumFrom (fun t => spin (Rule30Realization.evol x t 0)) 0 n - n ∧
-      16^(2*r+1) * sumFrom (fun t => spin (Rule30Realization.evol x t 0)) 0 n - n ≤ K) ∧
-    ∀ i : Int, -(r:Int) ≤ i → i ≤ r → i ≠ 0 → ∀ n,
-      -K ≤ sumFrom (fun t => spin (Rule30Realization.evol x t i)) 0 n ∧
-      sumFrom (fun t => spin (Rule30Realization.evol x t i)) 0 n ≤ K := by
+/-- The spin sum of column `i` over the first `n` ticks. -/
+def lead (x : Int → Bool) (i : Int) (n : Nat) : Int := sumFrom (fun t => spin (Rule30Realization.evol x t i)) 0 n
+
+/-- The scale of the band of radius `r`. -/
+def scale (r : Nat) : Int := 16^(2*r+1)
+
+theorem scale_pos (r : Nat) : 0 < scale r := Int.pow_pos (by decide)
+
+/-- **One column alone, for every radius.** Fix the initial cells from `-r` eastwards. The centre's spin sum
+follows any chosen sequence of steps -1, 0 and 1, at scale `16^(2r+1)`, while the spin sums of the other columns
+within `r` stay bounded for all time. One constant serves every right half and every sequence. -/
+theorem follow_alone (r : Nat) : ∃ K : Int, ∀ (R : Int → Bool) (e : Nat → Int), (∀ t, -1 ≤ e t ∧ e t ≤ 1) →
+    ∃ x : Int → Bool, (∀ j, -(r:Int) ≤ j → x j = R j) ∧
+    (∀ n, -K ≤ scale r * lead x 0 n - sumFrom e 0 n ∧ scale r * lead x 0 n - sumFrom e 0 n ≤ K) ∧
+    ∀ i : Int, -(r:Int) ≤ i → i ≤ r → i ≠ 0 → ∀ n, -K ≤ lead x i n ∧ lead x i n ≤ K := by
   obtain ⟨K, control⟩ := control (2*r+1) (by omega)
-  have Z : (0:Int) < 16^(2*r+1) := Int.pow_pos (by decide)
-  refine ⟨(16^(2*r+1) + 1) * K, fun R => ?_⟩
-  obtain ⟨y, right, close⟩ := control (fun j => R (j-r)) (16^(2*r+1)) (fun i _ => if i = r then 1 else 0) Z
-    (fun i t _ => by split <;> omega)
+  have Z := scale_pos r
+  refine ⟨(scale r + 1) * K, fun R e he => ?_⟩
+  obtain ⟨y, right, close⟩ := control (fun j => R (j-r)) (scale r) (fun i t => if i = r then e t else 0) Z
+    (fun i t _ => by
+      change -scale r ≤ scale r * _ ∧ scale r * _ ≤ _
+      split
+      · have a := Int.mul_le_mul_of_nonneg_left (he t).1 (Int.le_of_lt Z)
+        have b := Int.mul_le_mul_of_nonneg_left (he t).2 (Int.le_of_lt Z)
+        omega
+      · omega)
   have K0 : 0 ≤ K := by
     have := (close 0 (by omega) 0).2
     simp only [sumFrom] at this
     by_cases h : 0 ≤ K
     · exact h
     · have := Int.mul_pos (show 0 < -K by omega) Z; grind
+  have big := Int.mul_nonneg K0 (Int.le_of_lt Z)
   refine ⟨fun j => y (j+r), fun j hj => ?_, fun n => ?_, fun i lo hi ne n => ?_⟩
   · have := right (j+r) (by omega)
     simpa using this
   all_goals
-    have mv (i : Int) : sumFrom (fun t => spin (Rule30Realization.evol (fun j => y (j+r)) t i)) 0 n =
-        sumFrom (fun t => spin (Rule30Realization.evol y t (i+r))) 0 n := by
+    have mv (i : Int) : lead (fun j => y (j+r)) i n = lead y (i+r) n := by
       refine sumFrom_congr fun t _ _ => congrArg spin ?_
       have := evol_shift y (-(r:Int)) t i
       simpa [Int.sub_neg] using this
   · have := close r (by omega) n
-    rw [mv]; simp only [ite_true, sumFrom_const, Int.zero_add] at this ⊢
+    rw [mv]; simp only [ite_true, Int.zero_add] at this ⊢
+    change _ ≤ scale r * lead y r n - sumFrom e 0 n ∧ scale r * lead y r n - sumFrom e 0 n ≤ _ at this
     constructor <;> grind
   · have := close (i+r).toNat (by omega) n
     rw [mv]
     simp only [show ¬ (i+r).toNat = r by omega, ite_false, sumFrom_const, show (((i+r).toNat : Nat) : Int) = i+r by omega] at this
-    generalize sumFrom (fun t => spin (Rule30Realization.evol y t (i+r))) 0 n = S at this ⊢
-    have big := Int.mul_nonneg K0 (Int.le_of_lt Z)
+    change _ ≤ scale r * lead y (i+r) n - _ ∧ scale r * lead y (i+r) n - _ ≤ _ at this
+    generalize lead y (i+r) n = S at this ⊢
     constructor
     · by_cases h : -K ≤ S
       · grind
@@ -729,6 +742,404 @@ theorem isolated (r : Nat) : ∃ K : Int, ∀ R : Int → Bool, ∃ x : Int → 
       · grind
       · have := Int.mul_pos (show 0 < S - K by omega) Z; grind
 
+/-- **An isolated centre bias, for every radius.** The centre can lead by `n/16^(2r+1)` for ever, within a
+constant, beside `2r` neighbours with bounded spin sums. -/
+theorem isolated (r : Nat) : ∃ K : Int, ∀ R : Int → Bool, ∃ x : Int → Bool, (∀ j, -(r:Int) ≤ j → x j = R j) ∧
+    (∀ n : Nat, -K ≤ scale r * lead x 0 n - n ∧ scale r * lead x 0 n - n ≤ K) ∧
+    ∀ i : Int, -(r:Int) ≤ i → i ≤ r → i ≠ 0 → ∀ n, -K ≤ lead x i n ∧ lead x i n ≤ K := by
+  obtain ⟨K, h⟩ := follow_alone r
+  refine ⟨K, fun R => ?_⟩
+  obtain ⟨x, a, b, c⟩ := h R (fun _ => 1) (fun _ => by omega)
+  exact ⟨x, a, fun n => by have := b n; rwa [sumFrom_const, Int.mul_one] at this, c⟩
+
+/-- Alternating steps, constant on each interval from `4^k` to `4^(k+1)`. -/
+def sway (t : Nat) : Int := if (Nat.log2 t / 2) % 2 = 0 then 1 else -1
+
+theorem sway_block {k t : Nat} (lo : 4^k ≤ t) (hi : t < 4^(k+1)) : sway t = if k % 2 = 0 then 1 else -1 := by
+  rw [show (4:Nat) = 2^2 by decide, ← Nat.pow_mul] at lo hi
+  have two : 0 < 2^(2*k) := Nat.pow_pos (by decide)
+  have a := (Nat.le_log2 (by omega)).2 lo
+  have b := (Nat.log2_lt (by omega)).2 hi
+  unfold sway; rw [show Nat.log2 t / 2 = k by omega]
+
+/-- **No limiting density.** Beside `2r` neighbours with bounded spin sums, the centre can lead by about
+`n/(2*16^(2r+1))` in one direction at `n = 4^(k+1)` for every even `k`, and in the other for every odd `k`. -/
+theorem restless (r : Nat) : ∃ K : Int, ∀ R : Int → Bool, ∃ x : Int → Bool, (∀ j, -(r:Int) ≤ j → x j = R j) ∧
+    (∀ k : Nat, (4:Int)^(k+1) - K ≤ (if k % 2 = 0 then 1 else -1) * (2 * scale r * lead x 0 (4^(k+1)))) ∧
+    ∀ i : Int, -(r:Int) ≤ i → i ≤ r → i ≠ 0 → ∀ n, -K ≤ lead x i n ∧ lead x i n ≤ K := by
+  obtain ⟨K, h⟩ := follow_alone r
+  have unit : ∀ t, -1 ≤ sway t ∧ sway t ≤ 1 := fun t => by unfold sway; split <;> omega
+  refine ⟨2*K, fun R => ?_⟩
+  obtain ⟨x, a, b, c⟩ := h R sway unit
+  refine ⟨x, a, fun k => ?_, fun i lo hi ne n => by
+    have := c i lo hi ne n; have := (c i lo hi ne 0); simp only [lead, sumFrom] at this; omega⟩
+  have b := b (4^(k+1))
+  have early := abs_sum (f := sway) (k := 0) (n := 4^k) (c := 1) fun t _ _ => unit t
+  have split : sumFrom sway 0 (4^(k+1)) = sumFrom sway 0 (4^k) + (3*4^k : Nat) * (if k % 2 = 0 then 1 else -1) := by
+    rw [show 4^(k+1) = 4^k + 3*4^k by rw [Nat.pow_succ]; omega, sumFrom_split, ← sumFrom_const _ (0+4^k)]
+    congr 1
+    exact sumFrom_congr fun t lo hi => sway_block (by omega) (by rw [Nat.pow_succ]; omega)
+  have cast : ((4^k : Nat) : Int) = 4^k := by simp
+  have p : (0:Int) < 4^k := Int.pow_pos (by decide)
+  rw [split] at b
+  rw [Int.pow_succ]
+  generalize lead x 0 (4^(k+1)) = S at b ⊢
+  split at b <;> rename_i h <;> simp only [h, ite_true, ite_false] <;> grind
+
+/-! ### Every column at once -/
+
+/-- The constant of `control` for the band of radius `r`. -/
+noncomputable def slack (r : Nat) : Int := Classical.choose (control (2*r+1) (by omega))
+
+theorem slack_nonneg (r : Nat) : 0 ≤ slack r := by
+  obtain ⟨x, _, h⟩ := Classical.choose_spec (control (2*r+1) (by omega)) (fun _ => false) 1 (fun _ _ => 0) (by decide)
+    (fun _ _ _ => by omega)
+  have := (h 0 (by omega) 0).2
+  simpa [sumFrom, slack] using this
+
+/-- From tick `T` on, the band of radius `r` can be steered afresh. Nothing seen so far in the columns from
+`-r` eastwards changes. -/
+theorem restage (y : Int → Bool) (r T : Nat) (q : Int) (hq : 0 < q) (p : Int → Nat → Int)
+    (small : ∀ i t, -(r:Int) ≤ i → i ≤ r → T ≤ t → -q ≤ 16^(2*r+1) * p i t ∧ 16^(2*r+1) * p i t ≤ q) :
+    ∃ x : Int → Bool, (∀ j, -(r:Int) ≤ j → x j = y j) ∧
+      (∀ t, t ≤ T → ∀ i, -(r:Int) ≤ i → Rule30Realization.evol x t i = Rule30Realization.evol y t i) ∧
+      ∀ i, -(r:Int) ≤ i → i ≤ r → ∀ n,
+        -(slack r * q) ≤ q * sumFrom (fun t => spin (Rule30Realization.evol x t i)) T n - sumFrom (p i) T n ∧
+        q * sumFrom (fun t => spin (Rule30Realization.evol x t i)) T n - sumFrom (p i) T n ≤ slack r * q := by
+  obtain ⟨z, right, close⟩ := Classical.choose_spec (control (2*r+1) (by omega))
+    (fun j => Rule30Realization.evol y T (j-r)) q (fun i t => p (i-r) (t+T)) hq
+    (fun i t hi => small _ _ (by omega) (by omega) (by omega))
+  obtain ⟨u, init, col, left, _⟩ := Rule30GapBirthArrival.prescribe_terminal_left T (fun j => y (j-r)) z
+    (fun t => Rule30Realization.evol y t (-r))
+  have past : ∀ t, t ≤ T → ∀ i : Int, 0 ≤ i → Rule30Realization.evol u t i = Rule30Realization.evol y t (i-r) := by
+    intro t
+    induction t with
+    | zero =>
+      intro ht i hi
+      by_cases h : i = 0
+      · subst h; rw [col 0 ht, Int.zero_sub]
+      · exact init i (by omega)
+    | succ t ih =>
+      intro ht i hi
+      by_cases h : i = 0
+      · subst h; rw [col _ ht, Int.zero_sub]
+      · rw [Rule30Realization.evol, Rule30Realization.evol, ih (by omega) _ (by omega), ih (by omega) _ (by omega),
+          ih (by omega) _ (by omega), show i-1-r = i-r-1 by omega, show i+1-r = i-r+1 by omega]
+  have row : Rule30Realization.evol u T = z := by
+    funext i
+    by_cases h : i < 0
+    · exact left i h
+    · rw [past T (Nat.le_refl _) i (by omega), right i (by omega)]
+  have mv (t : Nat) (i : Int) : Rule30Realization.evol (fun j => u (j+r)) t i = Rule30Realization.evol u t (i+r) := by
+    have := evol_shift u (-(r:Int)) t i
+    simpa [Int.sub_neg] using this
+  refine ⟨fun j => u (j+r), fun j hj => ?_, fun t ht i hi => ?_, fun i lo hi n => ?_⟩
+  · have := past 0 (Nat.zero_le _) (j+r) (by omega)
+    simpa [Rule30Realization.evol] using this
+  · rw [mv, past t ht _ (by omega), show i+r-r = i by omega]
+  · have c := close (i+r).toNat (by omega) n
+    have e1 : sumFrom (fun t => spin (Rule30Realization.evol (fun j => u (j+r)) t i)) T n =
+        sumFrom (fun t => spin (Rule30Realization.evol z t ((i+r).toNat : Nat))) 0 n := by
+      rw [← Nat.zero_add T, ← sumFrom_shift]
+      exact sumFrom_congr fun t _ _ => by
+        rw [mv, Nat.add_comm t, ← row, Rule30ZeroBoundaryBarriers.evol_restart, show (((i+r).toNat : Nat) : Int) = i+r by omega]
+    have e2 : sumFrom (p i) T n = sumFrom (fun t => p (((i+r).toNat : Nat)-r) (t+T)) 0 n := by
+      rw [show (((i+r).toNat : Nat) : Int) - r = i by omega, sumFrom_shift, Nat.zero_add]
+    rw [e1, e2]; exact c
+
+/-- One history for a widening band. In stage `r`, from tick `T r` to tick `T (r+1)`, every column within `r`
+of the centre follows its targets for that stage within `slack r`. -/
+theorem stages (T : Nat → Nat) (mono : ∀ r, T r ≤ T (r+1)) (q : Nat → Int) (hq : ∀ r, 0 < q r)
+    (p : Nat → Int → Nat → Int) (small : ∀ (r : Nat) (i : Int) (t : Nat), -(r:Int) ≤ i → i ≤ r → T r ≤ t →
+      -q r ≤ 16^(2*r+1) * p r i t ∧ 16^(2*r+1) * p r i t ≤ q r) (R : Int → Bool) :
+    ∃ x : Int → Bool, (∀ j, 0 ≤ j → x j = R j) ∧ ∀ (r : Nat) (i : Int), -(r:Int) ≤ i → i ≤ r → ∀ n, T r + n ≤ T (r+1) →
+      -(slack r * q r) ≤ q r * sumFrom (fun t => spin (Rule30Realization.evol x t i)) (T r) n - sumFrom (p r i) (T r) n ∧
+      q r * sumFrom (fun t => spin (Rule30Realization.evol x t i)) (T r) n - sumFrom (p r i) (T r) n ≤ slack r * q r := by
+  let X : Nat → Int → Bool := fun s => Nat.rec R (fun r y => Classical.choose (restage y r (T r) (q r) (hq r) (p r) (small r))) s
+  have step (r : Nat) := Classical.choose_spec (restage (X r) r (T r) (q r) (hq r) (p r) (small r))
+  change ∀ r, (∀ j, _ → X (r+1) j = X r j) ∧ (∀ t, t ≤ T r → ∀ i, _ →
+    Rule30Realization.evol (X (r+1)) t i = Rule30Realization.evol (X r) t i) ∧ _ at step
+  have later (r d : Nat) : T r ≤ T (r+d) := by
+    induction d with
+    | zero => exact Nat.le_refl _
+    | succ d ih => exact Nat.le_trans ih (mono _)
+  have agree (r d : Nat) : ∀ j, -(r:Int) ≤ j → X (r+d) j = X r j := by
+    induction d with
+    | zero => intro j _; rfl
+    | succ d ih => intro j hj; rw [← Nat.add_assoc, (step (r+d)).1 j (by omega), ih j hj]
+  have kept (r d : Nat) : ∀ t, t ≤ T r → ∀ i, -(r:Int) ≤ i →
+      Rule30Realization.evol (X (r+d)) t i = Rule30Realization.evol (X r) t i := by
+    induction d with
+    | zero => intro t _ i _; rfl
+    | succ d ih =>
+      intro t ht i hi
+      rw [← Nat.add_assoc, (step (r+d)).2.1 t (Nat.le_trans ht (later r d)) i (by omega), ih t ht i hi]
+  let x : Int → Bool := fun j => X j.natAbs j
+  have limit (j : Int) (s : Nat) (h : j.natAbs ≤ s) : x j = X s j := by
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
+    exact (agree _ d j (by omega)).symm
+  have seen (r t : Nat) (i : Int) (ht : t ≤ T r) (hi : -(r:Int) ≤ i) :
+      Rule30Realization.evol x t i = Rule30Realization.evol (X r) t i := by
+    rw [← kept r (i.natAbs+t) t ht i hi]
+    exact Rule30LightCone.evol_window fun j lo hi => limit j _ (by omega)
+  refine ⟨x, fun j hj => ?_, fun r i lo hi n hn => ?_⟩
+  · have := agree 0 j.natAbs j (by omega)
+    rw [Nat.zero_add] at this; exact this
+  · have same : sumFrom (fun t => spin (Rule30Realization.evol x t i)) (T r) n =
+        sumFrom (fun t => spin (Rule30Realization.evol (X (r+1)) t i)) (T r) n :=
+      sumFrom_congr fun t _ b => by rw [seen (r+1) t i (by omega) (by omega)]
+    rw [same]; exact (step r).2.2 i lo hi n
+
+theorem scale_mono {s r : Nat} (h : s ≤ r) : scale s ≤ scale r := by
+  have := Nat.pow_le_pow_right (n := 16) (by decide) (show 2*s+1 ≤ 2*r+1 by omega)
+  unfold scale; exact_mod_cast this
+
+theorem scale_succ (r : Nat) : scale (r+1) = 256 * scale r := by
+  unfold scale; rw [show 2*(r+1)+1 = 2*r+1+1+1 by omega, Int.pow_succ, Int.pow_succ]; omega
+
+theorem scale_big (r : Nat) : 2*(r:Int) ≤ scale r := by
+  induction r with
+  | zero => decide
+  | succ r ih => rw [scale_succ]; have := scale_pos r; omega
+
+/-- Total slack of the stages before `r`. -/
+noncomputable def spent (r : Nat) : Int := sumFrom slack 0 r
+
+theorem spent_succ (r : Nat) : spent (r+1) = spent r + slack r := by
+  unfold spent; rw [sumFrom_last, Nat.zero_add]
+
+theorem spent_nonneg (r : Nat) : 0 ≤ spent r := by
+  induction r with
+  | zero => exact Int.le_refl _
+  | succ r ih => rw [spent_succ]; have := slack_nonneg r; omega
+
+/-- Stage starts so late that the allowance `g` and the elapsed time dwarf everything spent before. -/
+theorem timetable (g : Nat → Nat) (grow : ∀ m, ∃ N, ∀ n, N ≤ n → m ≤ g n) :
+    ∃ T : Nat → Nat, T 0 = 0 ∧ (∀ r, T r < T (r+1)) ∧ ∀ r, 1 ≤ r → ∀ n, T r ≤ n →
+      spent (r+1) + r ≤ g n ∧ 2 * scale r ≤ g n ∧ 2 * (scale r * (spent (r+1) + r)) ≤ n := by
+  let need (r : Nat) : Nat := Classical.choose (grow (spent (r+1) + r + 2 * scale r).toNat) +
+    (2 * (scale r * (spent (r+1) + r))).toNat
+  let T : Nat → Nat := fun r => Nat.rec 0 (fun r t => t + 1 + need (r+1)) r
+  have step (r : Nat) : T (r+1) = T r + 1 + need (r+1) := rfl
+  refine ⟨T, rfl, fun r => by rw [step]; omega, fun r hr n hn => ?_⟩
+  obtain ⟨k, rfl⟩ : ∃ k, r = k+1 := ⟨r-1, by omega⟩
+  rw [step] at hn
+  have a := Classical.choose_spec (grow (spent (k+1+1) + (k+1 : Nat) + 2 * scale (k+1)).toNat) n
+    (by simp only [need] at hn; omega)
+  have b : (2 * (scale (k+1) * (spent (k+1+1) + (k+1 : Nat)))).toNat ≤ n := by simp only [need] at hn; omega
+  have := spent_nonneg (k+1+1); have := scale_pos (k+1)
+  exact ⟨by omega, by omega, by omega⟩
+
+theorem locate {T : Nat → Nat} (up : ∀ r, T r < T (r+1)) {s n : Nat} (h : T s ≤ n) :
+    ∃ r, s ≤ r ∧ T r ≤ n ∧ n < T (r+1) := by
+  induction n with
+  | zero => exact ⟨s, Nat.le_refl _, h, by have := up s; omega⟩
+  | succ n ih =>
+    by_cases k : T s = n+1
+    · exact ⟨s, Nat.le_refl _, h, by have := up s; omega⟩
+    · obtain ⟨r, a, b, c⟩ := ih (by omega)
+      by_cases e : n+1 < T (r+1)
+      · exact ⟨r, a, by omega, e⟩
+      · exact ⟨r+1, by omega, by omega, by have := up (r+1); omega⟩
+
+/-- What the stages give for one column that joins at stage `m` with target sign `μ`. -/
+structure Follows (T : Nat → Nat) (f : Nat → Int) (μ : Int) (m : Nat) : Prop where
+  up : ∀ r, T r < T (r+1)
+  unit : ∀ t, -1 ≤ f t ∧ f t ≤ 1
+  near : ∀ r, m ≤ r → ∀ n, T r + n ≤ T (r+1) →
+    -(slack r * scale r) ≤ scale r * sumFrom f (T r) n - n * μ ∧
+    scale r * sumFrom f (T r) n - n * μ ≤ slack r * scale r
+
+theorem begin_bound {f : Nat → Int} (unit : ∀ t, -1 ≤ f t ∧ f t ≤ 1) (n : Nat) :
+    -(n:Int) ≤ sumFrom f 0 n ∧ sumFrom f 0 n ≤ n := by
+  have := abs_sum (f := f) (k := 0) (n := n) (c := 1) fun t _ _ => unit t
+  omega
+
+theorem cancel_scale {r : Nat} {a b : Int} (h : scale r * a ≤ scale r * b) : a ≤ b :=
+  Int.le_of_mul_le_mul_left h (scale_pos r)
+
+/-- A column with target zero keeps within the slack spent so far. -/
+theorem Follows.quiet {T f m} (h : Follows T f 0 m) {r : Nat} (hr : m ≤ r) {n : Nat} (lo : T r ≤ n) (hi : n ≤ T (r+1)) :
+    -(T m + spent (r+1)) ≤ sumFrom f 0 n ∧ sumFrom f 0 n ≤ T m + spent (r+1) := by
+  have part (r : Nat) (hr : m ≤ r) (k : Nat) (hk : T r + k ≤ T (r+1)) :
+      -slack r ≤ sumFrom f (T r) k ∧ sumFrom f (T r) k ≤ slack r := by
+    have := h.near r hr k hk
+    constructor <;> apply cancel_scale (r := r) <;> grind
+  have start : ∀ d, -(T m + spent (m+d)) ≤ sumFrom f 0 (T (m+d)) ∧ sumFrom f 0 (T (m+d)) ≤ T m + spent (m+d) := by
+    intro d
+    induction d with
+    | zero => have := begin_bound h.unit (T m); have := spent_nonneg m; simp only [Nat.add_zero]; omega
+    | succ d ih =>
+      have u := h.up (m+d)
+      have := part (m+d) (by omega) (T (m+d+1) - T (m+d)) (by omega)
+      rw [← Nat.add_assoc, show T (m+d+1) = T (m+d) + (T (m+d+1) - T (m+d)) by omega, sumFrom_split, spent_succ,
+        Nat.zero_add]
+      omega
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hr
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le lo
+  have a := start d; have b := part (m+d) (by omega) k hi
+  rw [sumFrom_split, spent_succ, Nat.zero_add]; omega
+
+/-- A column with target one gains at least one part in the current scale. -/
+theorem Follows.leads {T f m} (h : Follows T f 1 m) {r : Nat} (hr : m ≤ r) {n : Nat} (lo : T r ≤ n) (hi : n ≤ T (r+1)) :
+    (n:Int) - T m - (spent (r+1) + T m) * scale r ≤ scale r * sumFrom f 0 n := by
+  have start : ∀ d, (T (m+d) : Int) - T m - (spent (m+d) + T m) * scale (m+d) ≤
+      scale (m+d) * sumFrom f 0 (T (m+d)) := by
+    intro d
+    induction d with
+    | zero =>
+      have a := Int.mul_le_mul_of_nonneg_left (begin_bound h.unit (T m)).1 (Int.le_of_lt (scale_pos m))
+      have b := Int.mul_nonneg (spent_nonneg m) (Int.le_of_lt (scale_pos m))
+      simp only [Nat.add_zero]; grind
+    | succ d ih =>
+      have u := h.up (m+d)
+      have near := (h.near (m+d) (by omega) (T (m+d+1) - T (m+d)) (by omega)).1
+      have later : (T m : Int) ≤ T (m+d) := by
+        clear ih near u
+        induction d with
+        | zero => exact Int.le_refl _
+        | succ d ih => have := h.up (m+d); rw [← Nat.add_assoc]; omega
+      have cut : sumFrom f 0 (T (m+d+1)) = sumFrom f 0 (T (m+d)) + sumFrom f (T (m+d)) (T (m+d+1) - T (m+d)) := by
+        conv => lhs; rw [show T (m+d+1) = T (m+d) + (T (m+d+1) - T (m+d)) by omega]
+        rw [sumFrom_split, Nat.zero_add]
+      have len : ((T (m+d+1) - T (m+d) : Nat) : Int) = T (m+d+1) - T (m+d) := by omega
+      rw [← Nat.add_assoc, scale_succ, spent_succ, cut]
+      rw [len] at near
+      grind
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hr
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le lo
+  have a := start d; have b := (h.near (m+d) (by omega) k hi).1
+  rw [sumFrom_split, spent_succ, Nat.zero_add]
+  have : ((T (m+d) + k : Nat) : Int) = T (m+d) + k := by omega
+  rw [this]; grind
+
+/-- Whatever its target, a column's sum is small beside the elapsed time once the scale is large. -/
+theorem Follows.small {T f μ m} (h : Follows T f μ m) (hμ : -1 ≤ μ ∧ μ ≤ 1) {s r : Nat} (hs : m ≤ s) (hr : s ≤ r) {n : Nat}
+    (lo : T r ≤ n) (hi : n ≤ T (r+1)) :
+    -(scale s * (T s + spent (r+1)) + n) ≤ scale s * sumFrom f 0 n ∧
+    scale s * sumFrom f 0 n ≤ scale s * (T s + spent (r+1)) + n := by
+  have part (r : Nat) (hr : s ≤ r) (k : Nat) (hk : T r + k ≤ T (r+1)) :
+      -(scale s * slack r + k) ≤ scale s * sumFrom f (T r) k ∧ scale s * sumFrom f (T r) k ≤ scale s * slack r + k := by
+    have near := h.near r (by omega) k hk
+    have m1 := Int.mul_nonneg (show (0:Int) ≤ k by omega) (show 0 ≤ 1-μ by omega)
+    have m2 := Int.mul_nonneg (show (0:Int) ≤ k by omega) (show 0 ≤ 1+μ by omega)
+    have sm := scale_mono hr
+    have sp := scale_pos s
+    have squeeze (c : Int) (hc : scale r * c ≤ k) : scale s * c ≤ k := by
+      by_cases z : 0 ≤ c
+      · exact Int.le_trans (Int.mul_le_mul_of_nonneg_right sm z) hc
+      · have := Int.mul_nonneg (Int.le_of_lt sp) (show 0 ≤ -c by omega); grind
+    have a := squeeze (sumFrom f (T r) k - slack r) (by grind)
+    have b := squeeze (-sumFrom f (T r) k - slack r) (by grind)
+    constructor <;> grind
+  have start : ∀ d, -(scale s * (T s + spent (s+d)) + T (s+d)) ≤ scale s * sumFrom f 0 (T (s+d)) ∧
+      scale s * sumFrom f 0 (T (s+d)) ≤ scale s * (T s + spent (s+d)) + T (s+d) := by
+    intro d
+    induction d with
+    | zero =>
+      have a := Int.mul_le_mul_of_nonneg_left (begin_bound h.unit (T s)).1 (Int.le_of_lt (scale_pos s))
+      have c := Int.mul_le_mul_of_nonneg_left (begin_bound h.unit (T s)).2 (Int.le_of_lt (scale_pos s))
+      have b := Int.mul_nonneg (Int.le_of_lt (scale_pos s)) (spent_nonneg s)
+      simp only [Nat.add_zero]; constructor <;> grind
+    | succ d ih =>
+      have u := h.up (s+d)
+      have p := part (s+d) (by omega) (T (s+d+1) - T (s+d)) (by omega)
+      have cut : sumFrom f 0 (T (s+d+1)) = sumFrom f 0 (T (s+d)) + sumFrom f (T (s+d)) (T (s+d+1) - T (s+d)) := by
+        conv => lhs; rw [show T (s+d+1) = T (s+d) + (T (s+d+1) - T (s+d)) by omega]
+        rw [sumFrom_split, Nat.zero_add]
+      have len : ((T (s+d+1) - T (s+d) : Nat) : Int) = T (s+d+1) - T (s+d) := by omega
+      rw [← Nat.add_assoc, spent_succ, cut]
+      rw [len] at p
+      constructor <;> grind
+  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hr
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le lo
+  have a := start d; have b := part (s+d) (by omega) k hi
+  rw [sumFrom_split, spent_succ, Nat.zero_add]
+  have : ((T (s+d) + k : Nat) : Int) = T (s+d) + k := by omega
+  rw [this]; constructor <;> grind
+
+theorem sumFrom_neg (f : Nat → Int) (k n : Nat) : sumFrom (fun t => -f t) k n = - sumFrom f k n := by
+  rw [← Int.neg_one_mul, ← sumFrom_mul]; exact sumFrom_congr fun _ _ _ => by omega
+
+/-- **Every column at once.** Fix the initial cells from the centre eastwards, any allowance `g` tending to
+infinity, however slowly, and any choice of sign or zero for each column. In one history every column marked
+zero has its spin sum eventually within `g`, every signed column leads in its own direction by at least
+`n / g n`, and all the same every column has density one half. -/
+theorem everywhere (g : Nat → Nat) (grow : ∀ m, ∃ N, ∀ n, N ≤ n → m ≤ g n) (μ : Int → Int)
+    (hμ : ∀ i, μ i = -1 ∨ μ i = 0 ∨ μ i = 1) (R : Int → Bool) :
+    ∃ x : Int → Bool, (∀ j, 0 ≤ j → x j = R j) ∧
+      (∀ i, μ i = 0 → ∃ N, ∀ n, N ≤ n → -(g n : Int) ≤ lead x i n ∧ lead x i n ≤ g n) ∧
+      (∀ i, μ i ≠ 0 → ∃ N, ∀ n : Nat, N ≤ n → (n:Int) ≤ g n * (μ i * lead x i n)) ∧
+      ∀ i, ∀ M : Nat, ∃ N, ∀ n : Nat, N ≤ n → -(n:Int) ≤ M * lead x i n ∧ M * lead x i n ≤ n := by
+  obtain ⟨T, _, up, late⟩ := timetable g grow
+  obtain ⟨x, right, track⟩ := stages T (fun r => Nat.le_of_lt (up r)) scale scale_pos (fun _ i _ => μ i)
+    (fun r i t _ _ _ => by have := scale_pos r; change -scale r ≤ scale r * _ ∧ scale r * _ ≤ _; rcases hμ i with h | h | h <;> rw [h] <;> omega) R
+  have unit (i : Int) (t : Nat) : -1 ≤ spin (Rule30Realization.evol x t i) ∧ spin (Rule30Realization.evol x t i) ≤ 1 := by
+    have := spin_abs (Rule30Realization.evol x t i); omega
+  have base (i : Int) : Follows T (fun t => spin (Rule30Realization.evol x t i)) (μ i) i.natAbs :=
+    ⟨up, unit i, fun r hr n hn => by
+      have := track r i (by omega) (by omega) n hn
+      rwa [sumFrom_const] at this⟩
+  refine ⟨x, right, fun i hi => ?_, fun i hi => ?_, fun i M => ?_⟩
+  · have b := base i; rw [hi] at b
+    refine ⟨T (i.natAbs + T i.natAbs + 1), fun n hn => ?_⟩
+    obtain ⟨r, hr, lo, hi⟩ := locate up hn
+    have q := b.quiet (r := r) (by omega) lo (by omega)
+    have l := (late r (by omega) n lo).1
+    unfold lead; omega
+  · have lead1 : Follows T (fun t => μ i * spin (Rule30Realization.evol x t i)) 1 i.natAbs := by
+      have b := base i
+      rcases hμ i with h | h | h
+      · refine ⟨up, fun t => by have := unit i t; rw [h]; omega, fun r hr n hn => ?_⟩
+        have := b.near r hr n hn
+        rw [h] at this ⊢
+        have flip : sumFrom (fun t => -1 * spin (Rule30Realization.evol x t i)) (T r) n =
+            -sumFrom (fun t => spin (Rule30Realization.evol x t i)) (T r) n := by rw [sumFrom_mul]; omega
+        rw [flip]; constructor <;> grind
+      · exact absurd h hi
+      · rw [h] at b ⊢; simpa only [Int.one_mul] using b
+    refine ⟨T (i.natAbs + 2 * T i.natAbs + 1), fun n hn => ?_⟩
+    obtain ⟨r, hr, lo, hi'⟩ := locate up hn
+    have a := lead1.leads (r := r) (by omega) lo (by omega)
+    obtain ⟨_, l2, l3⟩ := late r (by omega) n lo
+    rw [sumFrom_mul] at a
+    change _ ≤ scale r * (μ i * lead x i n) at a
+    have sp := scale_pos r
+    have extra := Int.mul_nonneg (show (0:Int) ≤ r - 2 * T i.natAbs by omega) (Int.le_of_lt sp)
+    have tm := Int.mul_nonneg (show (0:Int) ≤ T i.natAbs by omega) (show 0 ≤ scale r - 1 by omega)
+    generalize μ i * lead x i n = c at a ⊢
+    have half : (n:Int) ≤ 2 * scale r * c := by grind
+    have c0 : 0 ≤ c := by
+      by_cases z : 0 ≤ c
+      · exact z
+      · have := Int.mul_pos (show 0 < 2 * scale r by omega) (show 0 < -c by omega); grind
+    exact Int.le_trans half (Int.mul_le_mul_of_nonneg_right l2 c0)
+  · let s := i.natAbs + M
+    refine ⟨T (s + T s + 1), fun n hn => ?_⟩
+    obtain ⟨r, hr, lo, hi⟩ := locate up hn
+    have a := (base i).small (by have := hμ i; omega) (s := s) (r := r) (by omega) (by omega) lo (by omega)
+    obtain ⟨_, _, l3⟩ := late r (by omega) n lo
+    change _ ≤ scale s * lead x i n ∧ scale s * lead x i n ≤ _ at a
+    have sm := scale_mono (show s ≤ r by omega)
+    have sp := scale_pos s
+    have nn := spent_nonneg (r+1)
+    have b1 := Int.mul_le_mul sm (show (T s : Int) + spent (r+1) ≤ spent (r+1) + r by omega) (by omega) (by omega)
+    have big := scale_big s
+    generalize lead x i n = c at a ⊢
+    have both : -(2*(n:Int)) ≤ scale s * c ∧ scale s * c ≤ 2*n := by omega
+    have M0 : 2*(M:Int) ≤ scale s := by omega
+    constructor
+    · by_cases z : 0 ≤ c
+      · have := Int.mul_nonneg (show (0:Int) ≤ M by omega) z; omega
+      · have := Int.mul_le_mul_of_nonneg_right M0 (show 0 ≤ -c by omega); grind
+    · by_cases z : 0 ≤ c
+      · have := Int.mul_le_mul_of_nonneg_right M0 z; grind
+      · have := Int.mul_nonneg (show (0:Int) ≤ M by omega) (show 0 ≤ -c by omega); grind
+
 end Rule30ColumnControl
 #print axioms Rule30ColumnControl.control
+#print axioms Rule30ColumnControl.follow_alone
 #print axioms Rule30ColumnControl.isolated
+#print axioms Rule30ColumnControl.restless
+#print axioms Rule30ColumnControl.stages
+#print axioms Rule30ColumnControl.everywhere
