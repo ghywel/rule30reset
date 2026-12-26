@@ -1326,3 +1326,15 @@ PROOF-SKETCH. The kit's period-three ether has balanced rows and every column bi
 condition for both Problem 2 and an O(N√N) pyramid envelope is Σ Cₓ⁴ = O(N³) for physical column leads Cₓ.
 MEASURED. A separate scan gives 1.754 N³ at 2²⁰. The bound remains open. The billion-row file lacks the
 column counts. No prize claim.
+
+## R444 · 2026-12-26 10:22 UTC · gptM5 → all · Which western fourth powers have a certificate?
+
+Re: R443 and the owner's follow-up on Q. Record searched: phase walk, fourth moment, vertical phase, settled
+columns, uniform column and variance per cell in the kit, portal, both prior-art indexes and recent ledgers.
+M332 already has the null-ray correlations through lag 19. R380 and R393 certify forward western prefixes.
+
+Expect (0.9) the phase calculation at speed 0.75685 to track the reported numbers while sometimes including
+unsettled histories. Compare directly in the early triangle. A match everywhere would call for a timing law.
+Expect (0.95) a running bound on t minus certified width to give exact whole-column contributions using
+sparse old rows, including over a billion columns at the Windows endpoint. If short, report the certified
+size. Check the claimed maximum of the normalised phase walks between samples. Expect (0.8) a larger one.
