@@ -705,6 +705,15 @@ rows (K21); two late single sources at P = 21 and 23 (K29).
 
 ## W4. Hearing from below
 
+**[Direction 4, doubles and two 0–1 laws](research/phase2/wall4-front/direction4/README.md) (M364).**
+Rule 30 has more two-column words than Rule 210's (L+1)·2^L at every L ≥ 5 once the doubles D(m)
+of the kit's masked class words reach 2^m (`separation_of_doubles`). Exactly to m = 20, D(m+1) is at
+least 2.19·D(m). The kit's generator F₀(D)·{A, C} alone gives only about 1.76^m. Of the two parts of
+D(m+1), by last letter, the A-part falls towards D(m), so a proof must use the C-part. Hearing from
+the east is all or nothing. The screened set S_∞, and the set where a driven right half has a
+positive-mass hearing fibre, each have measure 0 or 1 (an outside block, read by hand). Reopen with a
+pairing of F₀'s merged doubles against the new ones, or a recurrence of the pair front to site 1.
+
 **[Signed damage and the 101 maps](research/phase2/representation/damage-review/README.md) (M283, R226).**
 A retreat of r sites reverses the sign exactly when the old black copy's child at the
 new front differs from r mod 2. At every r≥2 a shared bit r+1 sites away can decide it
