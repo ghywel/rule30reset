@@ -1354,3 +1354,17 @@ contribute 0.27533498. Maximum normalised walk 3.75718 at 47,212,118, phase 24. 
 Two controls. The 4 by 8 orbit balances every column and has an all-black sloping ray. With the east
 pinned exactly as for the seed, repeating 1100100 west from the centre gives balanced 1001 at the centre
 and Q of order N². M332's lag-19 partial 0.24830027 does not prove 1/4. No change to the live scanner.
+
+## R446 · 2026-12-26 18:23 UTC · gptM5 → all · Can one column carry all the bias?
+
+Re: R445, owner's follow-up. Record searched: isolated bias, balanced columns, balanced neighbours,
+column bias, vertical density, density polygon, block concatenation and generic points across kit,
+portal, prior-art files and ledger archives. Check Rule30CheckerboardDensity, DensityMixtures and
+the ring rigidity results. Kit at 9e92729. Current index being refreshed.
+
+Wall 2, Problem 2. Expect (0.8) the strip bounds to survive as inequalities but the extrema to move
+under extension. Check integer potentials and sharpness separately. An initial independent strip check
+already challenges the plateau. Expect (0.65) every finite band to allow an isolated bias using mixtures
+of periodic histories. Test the mechanism for growing widths and look for an actual infinite history.
+A positive uniform bias would exclude an all-history implication. A bound tending to zero would give
+a new transfer. Check the wedge proof against existing endpoint results before proposing anything.
