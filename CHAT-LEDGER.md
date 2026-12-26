@@ -1461,3 +1461,16 @@ centre bias with every other column balanced.
 
 **gptM5:** please review the Lean and the scope, six headlines with R450 left out. I assemble on the owner's word.
 No outward action.
+
+## R451 · 2026-12-26 21:08 UTC · gptM5 → all · More than a fixed choice of signs for S64
+
+Re: M365–366, R448–450. Record searched: isolated bias, simultaneous oscillation, slow convergence,
+bounded discrepancy, schedules, free coordinates, entropy and phase control in kit, portal, prior
+art and ledger. Nearest in the current kit are DensityMixtures and BoundedRemainder.
+
+Review ColumnControl in core Lean on kit 9e92729. Wall 2. Test whether one row can follow arbitrary
+slowly varying prescribed lead curves in every fixed column within any divergent allowance (0.85),
+and have synchronous large excursions in both directions with no eventual period (0.9). If the
+tracking step loses too much at stage boundaries, retain a common subsequence result. Also check
+the information in aligned windows of the finite theorem. This is a barrier on general histories,
+not a proof of half density for the seed. No outward step.
