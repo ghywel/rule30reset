@@ -1,0 +1,10 @@
+choice 0: period 2 starts at diagonal 3; period 4 starts at diagonal 8; period 8 starts at diagonal 29; period 16 starts at diagonal 400; period 32 starts at diagonal 183184; free choices 3
+choice 1: period 2 starts at diagonal 3; period 4 starts at diagonal 8; period 8 starts at diagonal 29; period 16 starts at diagonal 400; period 32 starts at diagonal 87867; free choices 2
+choice 2: period 2 starts at diagonal 3; period 4 starts at diagonal 8; period 8 starts at diagonal 29; period 16 starts at diagonal 400; period 32 starts at diagonal 87867; free choices 2
+P=1: the 3/(P+4) bound says nothing below 29 diagonals
+P=2: the 3/(P+4) bound says nothing below 102 diagonals
+P=4: the 3/(P+4) bound says nothing below 455 diagonals
+P=8: the 3/(P+4) bound says nothing below 2385 diagonals
+P=16: the 3/(P+4) bound says nothing below 14243 diagonals
+P=32: the 3/(P+4) bound says nothing below 93903 diagonals
+P=1,2 (1/2 table) below 103; P=3 (12/25) below 15.2; P=4 (13/28) below 23.1

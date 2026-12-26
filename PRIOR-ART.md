@@ -3279,8 +3279,8 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 
 - **Ours.** E4 ([report](research/phase2/half/floor/README.md),
   [Rule30BulkLowerDensity.lean](research/phase2/half/floor/Rule30BulkLowerDensity.lean)), KERNEL CHECKED
-  (core Lean 4.35, `-DwarningAsError=true`, `leanchecker`, standard axioms, awaiting second read of v2
-  imports/additions; unchanged density core read in M367). Revises E3 after M367: imports `score`/`pooled`
+  (core Lean 4.35, `-DwarningAsError=true`, `leanchecker`, standard axioms, second read passed in
+  [M368](research/phase2/half/floor/review/README.md), which cuts the strip floors for periods 1 to 4). Revises E3 after M367: imports `score`/`pooled`
   from `Rule30BulkStationaryDensity`, `zero_run_le` from `Rule30PairedColumnRuns`, `lemma_B3_sharp` from
   `Rule30SettledRepeats`, `black_mass` from `Rule30LocalBlackMass`, and `ether` from `Rule30Ether`; cuts all
   duplicated run-ceiling, wheel/no-lock, doubling-quartet, and period-5 check lemmas; upgrades the `13/28`

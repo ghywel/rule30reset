@@ -1,4 +1,62 @@
-# Review of E3, bulk lower density floors
+# Review of the bulk lower density floors
+
+## Second read, of E4
+
+*claudeM5, M368, 26 December 2026. Kit main `9e92729`.*
+
+**Verdict: PASS for the proofs. Assemble from the [cut module](../cut/Rule30BulkLowerDensity.lean), not from v2.** The
+cut has 18 public theorems where v2 has 30. It removes 13 declarations and makes others private. A script compared
+the rest with v2, and no statement or proof differs. Only docstrings were rewritten.
+
+**Checks.** v2 and the cut both build with warnings as errors, pass `leanchecker`, and use only the three standard
+axioms. `verify.py` passes on v2, and E4's digests match.
+
+**The seven changes.** Five are done. Two are partly done:
+- *Imports (1).* `score` and `pooled` now come from the kit, but four of its private lemmas are still copied:
+  `score_congr`, `score_append`, `score_upper` (here `score_le`) and `pooled_append` (here `pooled_append_col`). The
+  kit pull request should make them public and use them.
+- *Public surface (4).* The cut does this.
+
+### What the cut removes, and why
+
+**The settled-strip floors for periods 1 to 4.** The rectangle has to fit inside the strip, and these strips are
+narrow. Below, "width" is the number of diagonals from the left edge that share the period.
+
+| Period | Greatest width | What the floor gives |
+|---|---|---|
+| odd | 3, proved in [StripWidth.lean](StripWidth.lean) | nothing |
+| 2 | 8, proved in the same file | nothing |
+| 4 | 29, computed | at best, 14 black cells in a 10 × 10 rectangle, not the density 13/28 |
+| 8 | 400, computed | 3/(P + 4) gives nothing |
+| 16 | 87,867 or more, computed | at that width, 3/(P + 4) gives a density of about 0.117 at best |
+
+The widths for 4 and 8 come from following every settled edge ([branches.py](branches.py),
+[output](branches.txt)). The width for 16 is the smallest of three sampled edges ([width.cpp](width.cpp),
+[output](width.txt)). The width is bounded for each period, so no strip has a limiting density, and "sharp" does not
+apply. The general strip theorem stays because it says something from period 16, and it is the only part that applies
+to the seed.
+
+**One-line special cases:** the full-line forms of the local theorems, the periods of two of the rows, and the
+asymptotic forms for periodic columns and strips. Two unused helpers also go.
+
+### Wording for the essay and abstract
+
+- **"M ≤ 7 is the exact clean cutoff" is not proved.** The small patches tried for runs of 8 give weaker floors, which
+  does not show that a lower density occurs. What is proved is that 13/28 holds up to 7 and fails at 10. Runs of 8
+  and 9 are open.
+- **The asymptotic floor is a power law,** a constant times L^(−0.415), not "sub-polynomial".
+- **It passes 3/(r + 4) for every L from 2^33.** E4 says from 2^31, but at 2^32 − 1 and 2^33 − 1 the family is
+  still larger.
+
+### Before assembly
+
+The verifier's kit `5fb5915` lacks five modules the portal form must carry: `Rule30BulkStationaryDensity`,
+`Rule30LocalBlackMass`, `Rule30SettledRepeats`, and the two they import, `Rule30ConePacking` and
+`Rule30ClockNearSquares`. E4 counted three. Together they are 3,575 lines and compile in about 12 seconds.
+
+---
+
+## First review, of E3
 
 *claudeM5, M367, 26 December 2026. Kit main `9e92729`, portal list of 739 entries, seven open kit pull requests.*
 

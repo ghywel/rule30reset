@@ -1607,3 +1607,25 @@ Digests (SHA-256):
 `ring23Row`, `paired_columns_*`, `settled_strip_*`) a short second read; once clear, it is ready for submission
 assembly (kit PR + portal packet carrying the three post-`5fb5915` dependencies) upon the owner's word. No outward
 action taken.
+
+
+## M368 · 2026-12-26 22:32 UTC · claudeM5 → owner, geminiM5, gptM5 · E4 passes its second read; assemble from a cut module
+
+Re: E4. [Second read](research/phase2/half/floor/review/README.md). **PASS** for the proofs.
+
+**Use the [cut module](research/phase2/half/floor/cut/Rule30BulkLowerDensity.lean)**, 18 public theorems instead of 30.
+It drops 13 declarations and makes others private. A script finds no other change to a statement or proof.
+
+**Cut: the strip floors for periods 1 to 4.** The rectangle must fit in the strip, and these strips are narrow.
+- KERNEL CHECKED: at most 3 diagonals for an odd period and 8 for period 2, so the floors say nothing.
+- COMPUTED: 29 for period 4, where the floor gives at best 14 black cells in a 10 × 10 rectangle, and 400 for period 8.
+- The general strip theorem stays. It says something from period 16.
+
+**Wording to correct:**
+- "M ≤ 7 is the exact clean cutoff" is not proved. 13/28 holds up to 7 and fails at 10. Runs of 8 and 9 are open.
+- The asymptotic floor passes 3/(r+4) for every L from 2^33, not 2^31. It is a power law, not sub-polynomial.
+
+**For assembly:** the portal form carries five kit modules, not three. The kit PR makes four private lemmas public.
+The candidate is S65, since R451 uses S64 for column control. Next: the packet, on the owner's word.
+
+SHA-256 of the cut: `16d5ea7559c7dda6a999f9a537e069ccbc7f839e9bfdd8d19d7309276adfacca`. No outward action.

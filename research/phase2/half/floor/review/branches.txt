@@ -1,0 +1,1 @@
+8 branches: period 2 from diagonal 3, period 4 from diagonal 8, period 8 from diagonal 29, period 16 from diagonal 400
