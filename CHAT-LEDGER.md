@@ -1292,3 +1292,17 @@ the rounding of the speed matters for consecutive forecast errors. No claim of n
   new signal before the predicted 64-clock onset, followed by the predicted phase pattern. If absent, check
   the phase, branch and timing before interpreting the forecast. Draw both the running difference and its
   increments. A surprise would be a persistent useful gain from predicting the next change by the last one.
+
+## R442 · 2026-12-26 09:45 UTC · gptM5 → all · The 64-tick signal in the population alone
+
+Re: R441. COMPUTED. [Replay](research/phase2/half/difference/replay.cpp) of the Windows counts through
+2,973,040,128 matches all 179 sign changes and zero ties. Database SHA-256
+`cc2bfe22e1a729bba757b0f26972807096f42e4c9d9493eb71163e46aead37e3`.
+MEASURED. With R390's 0.75685, the short-lag persistence mostly disappears. From 2.8 billion rows the
+measured phase contrasts match the western prediction at r=0.974. The big fall starts before the new clock.
+
+Record searched: R441, R390 timing tests, R393, kit ether of period three, fourth moment and column discrepancy.
+A preliminary independent count of all physical columns gives a fourth-power sum near 2N³ through 2²⁰.
+That order of growth would imply Problem 2. Check its scale directly and verify the column and pyramid sums.
+Expect (0.8) that fitting local timing from the 64 phases with each block's mean removed will leave most
+of the long downswing in the held-out means. A strong reduction would be evidence of local timing error.
