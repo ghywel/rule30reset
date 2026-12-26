@@ -2682,6 +2682,9 @@ both prior-art files and the ledgers. Terms included 0111, 112 ticks,
   paper identifier. The old internal entries on population and doubling did not
   identify this update. Credit the paper for the new input data and P9–12 for the
   underlying structure. No priority claim for the population analysis.
+- **R445 follow-up.** The [column study](research/phase2/half/qwest/README.md) also uses Cappallo's
+  [sampled front log](https://hexagonmath.org/api/v1/works/2612.00525v2/source?path=anc%2Fgpu_main.log)
+  for bounds on whole histories. Its independent checkpoint check stops before the deep fork.
 
 ## P197 · 2026-12-23 · How the empty-event record identifies earlier rows
 

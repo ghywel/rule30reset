@@ -123,3 +123,22 @@ of VRAM. A full-depth all-column pass needs a different memory and transfer
 strategy. A fixed central band or a panel of sampled columns can support a
 separate diagnostic, with its sample and coverage stated. The exact centre trace
 and the spatial residual decomposition are the first deliverables.
+
+### R445 update · Count whole western histories from phase sums
+
+[Derivation and reference test](../qwest/README.md#measuring-q-during-a-run).
+For the genesis pilot, retain the nondecreasing certified width with the date
+it becomes usable. A fixed speed cut can pick up past transients. Save the
+first explicit western offsets, the first certified offset m, K=N−m, period,
+the P signed walk sums and P accumulated fourth powers plus the state needed
+to supply each newly covered label. If an offset leaves the certified region,
+initialise its counter from its phase sum before adding the current tick.
+Use this on the strict west only. Compare every output against direct columns
+before enabling on a long run. If an existing counter tracks black count, the
+value to initialise is (K + signed lead)/2.
+
+At the snapshot the externally supported period-32 width J would save J
+counters, about 8.43 GB out of 23.78 GB at four bytes per column. Even that
+leaves about 15.35 GB before working state. The actual saving will depend on
+measurements during the run. This does not recover the missing centre or east
+from a population file. It makes the western part of a new pass cheaper.
