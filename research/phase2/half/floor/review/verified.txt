@@ -1,0 +1,31 @@
+Every evolution of temporal period P
+P=1 cycles=1 min density 1/2=0.5000 (width 2) E3 floor 3/(P+3)=0.7500 max white run 1 (2P-2=0) max black run 1 (2P=2)
+P=2 cycles=1 min density 1/2=0.5000 (width 2) E3 floor 3/(P+3)=0.6000 max white run 1 (2P-2=2) max black run 1 (2P=4)
+P=3 cycles=2 min density 1/2=0.5000 (width 12) E3 floor 3/(P+3)=0.5000 max white run 4 (2P-2=4) max black run 5 (2P=6)
+P=4 cycles=5 min density 13/28=0.4643 (width 7) E3 floor 3/(P+3)=0.4286 max white run 6 (2P-2=6) max black run 6 (2P=8)
+P=5 cycles=4 min density 12/25=0.4800 (width 25) E3 floor 3/(P+3)=0.3750 max white run 5 (2P-2=8) max black run 5 (2P=10)
+P=6 cycles=3 min density 1/2=0.5000 (width 12) E3 floor 3/(P+3)=0.3333 max white run 5 (2P-2=10) max black run 5 (2P=12)
+P=7 cycles=8 min density 52/105=0.4952 (width 15) E3 floor 3/(P+3)=0.3000 max white run 6 (2P-2=12) max black run 7 (2P=14)
+P=8 cycles=8 min density 13/28=0.4643 (width 7) E3 floor 3/(P+3)=0.2727 max white run 7 (2P-2=14) max black run 8 (2P=16)
+P=9 cycles=6 min density 7/15=0.4667 (width 15) E3 floor 3/(P+3)=0.2500 max white run 7 (2P-2=16) max black run 8 (2P=18)
+P=10 cycles=10 min density 12/25=0.4800 (width 25) E3 floor 3/(P+3)=0.2308 max white run 7 (2P-2=18) max black run 7 (2P=20)
+P=11 cycles=3 min density 137/275=0.4982 (width 275) E3 floor 3/(P+3)=0.2143 max white run 8 (2P-2=20) max black run 9 (2P=22)
+P=12 cycles=17 min density 13/28=0.4643 (width 7) E3 floor 3/(P+3)=0.2000 max white run 7 (2P-2=22) max black run 8 (2P=24)
+P=13 cycles=5 min density 31/65=0.4769 (width 130) E3 floor 3/(P+3)=0.1875 max white run 9 (2P-2=24) max black run 9 (2P=26)
+Every cycle on rings of 2 to 25 cells, lowest density for each longest white run
+run  1  density 0.50000  1/2  ring 2
+run  2  density 0.60000  15/25  ring 5
+run  3  density 0.50000  16/32  ring 4
+run  4  density 0.50000  18/36  ring 12
+run  5  density 0.48000  60/125  ring 25
+run  6  density 0.46429  13/28  ring 7
+run  7  density 0.46667  63/135  ring 15
+run  8  density 0.48178  2261/4693  ring 19
+run  9  density 0.49966  10905/21825  ring 15
+run 10  density 0.45652  1449/3174  ring 23
+run 11  density 0.49935  92072/184382  ring 17
+run 13  density 0.49560  64800/130752  ring 24
+run 14  density 0.48664  34859/71632  ring 22
+run 15  density 0.49773  6240/12537  ring 21
+run 16  density 0.50161  43515/86750  ring 25
+run 17  density 0.50030  7359650/14710625  ring 25

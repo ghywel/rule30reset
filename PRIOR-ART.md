@@ -3268,3 +3268,8 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   crediting Molina for the `score`/`pooled` framework and `3/5` upper bound, `Rule30AntitheticGreenAndTauberian`
   and `gptM5`'s `Tally.lean` for the `100 - 000` spin identity, `Rule30Ether` for the `7 × 4` ether, and
   `Rule30WesternCut` / `Rule30Diagonals` / `Rule30LeftUnbounded` for the western doubling framework.
+- **Missed at first (M367, [review](research/phase2/half/floor/review/README.md)).** `Rule30PairedColumnRuns.zero_run_le` (our own
+  R30-20261029-8131b1) already gives the ceiling `0^(2P - 1)`, from two periodic columns.
+  `Rule30SettledRepeats.lemma_B3_sharp` gives a settled strip one cell sharper than `0^(2P + 1)`.
+  `Rule30LeftUnbounded.Sig_inj` is the no-lock theorem for the seed. `Rule30LocalBlackMass.black_mass`
+  gives a floor of better order for very long runs. The density floors themselves have no match.
