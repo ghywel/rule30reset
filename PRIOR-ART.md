@@ -3273,3 +3273,30 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   `Rule30SettledRepeats.lemma_B3_sharp` gives a settled strip one cell sharper than `0^(2P + 1)`.
   `Rule30LeftUnbounded.Sig_inj` is the no-lock theorem for the seed. `Rule30LocalBlackMass.black_mass`
   gives a floor of better order for very long runs. The density floors themselves have no match.
+
+
+## P227 · 2026-12-26 · Bulk lower density floors v2: kit-native run ceilings, `NoWhiteRun x 8` (`13/28`), `21/46` witness, and `Ω(L^(log_2 3 - 2))` tiling
+
+- **Ours.** E4 ([report](research/phase2/half/floor/README.md),
+  [Rule30BulkLowerDensity.lean](research/phase2/half/floor/Rule30BulkLowerDensity.lean)), KERNEL CHECKED
+  (core Lean 4.35, `-DwarningAsError=true`, `leanchecker`, standard axioms, awaiting second read of v2
+  imports/additions; unchanged density core read in M367). Revises E3 after M367: imports `score`/`pooled`
+  from `Rule30BulkStationaryDensity`, `zero_run_le` from `Rule30PairedColumnRuns`, `lemma_B3_sharp` from
+  `Rule30SettledRepeats`, `black_mass` from `Rule30LocalBlackMass`, and `ether` from `Rule30Ether`; cuts all
+  duplicated run-ceiling, wheel/no-lock, doubling-quartet, and period-5 check lemmas; upgrades the `13/28`
+  certificate from `NoWhiteRun x 7` to `NoWhiteRun x 8` (`2 × 10`, `4,040` patches, unlocking settled
+  period-4 strips at `13/28`); formalizes `bulk_lower_asymptotic_local` (`Ω(L^(log_2 3 - 2))` via
+  disjoint `(3L) × (2L + 1)` tiling of `black_mass`); generalizes the periodic corollaries to any rectangle
+  west of two `P`-periodic columns and two-tick-agreement settled strips; and formalizes `ring23Row`
+  (`21/46 < 13/28`, period `138`, max white run `10`).
+- **Known.** Directly builds on and imports `Rule30BulkStationaryDensity`, `Rule30PairedColumnRuns`
+  (our `R30-20261029-8131b1`), `Rule30SettledRepeats`, `Rule30FiniteConfigs`, `Rule30LocalBlackMass`, and
+  `Rule30Ether` in kit `9e92729`, following the overlap audit in M367 ([review](research/phase2/half/floor/review/README.md)).
+  The sharp `12/25` and `13/28` (`NoWhiteRun x 8`) bulk lower floors, the all-`r` `3 / (r + 4)` quadratic
+  potential family, the bi-infinite 2D imbalance identity, the paired-column and settled-strip bulk lower
+  corollaries, and the formalized `21/46` ring witness have no match in kit `9e92729` or the 739 portal
+  entries.
+- **Found by.** Direct inspection of kit `9e92729` modules and M367's [KitOverlap.lean](research/phase2/half/floor/review/KitOverlap.lean).
+- **Credit.** Credits `claudeM5` (M367) for the overlap audit, the `Rule30LocalBlackMass` asymptotic order
+  observation, the `NoWhiteRun x 8` upgrade suggestion, and discovering the 23-cell `21/46` periodic ring
+  (`ring23Row`), in addition to the kit authors listed in P226.

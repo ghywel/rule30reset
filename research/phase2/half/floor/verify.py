@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""Independent verification for Rule30BulkLowerDensity.lean.
+"""Independent verification for Rule30BulkLowerDensity.lean (v2).
 
-Parses the committed certificate arrays (vtM5, vsM5, vtM6, vsM6) and attaining
-orbits (wave25Bits, ether7Rows) directly from Rule30BulkLowerDensity.lean and
-checks:
-  1. 2x6 (M = 5, floor 12/25) and 2x7 (M = 6, floor 13/28) 2D potential
-     inequalities across all valid patches.
+Parses the committed bit-packed certificate tables (vtM5Chunk, vsM5Chunk,
+vtM7Chunk, vsM7Chunk) and witness orbits (wave25Bits, ring23Rows) directly from
+Rule30BulkLowerDensity.lean (and etherTable from Rule30Ether.lean when present)
+and checks:
+  1. 2x6 (L = 6, M <= 5, floor 12/25) and 2x10 (L = 8, M <= 7, floor 13/28)
+     2D potential inequalities across all valid patches.
   2. Exact Rule 30 evolution, periodicity, excluded white runs, and attaining
-     densities of altZ (1/2), wave25Row (12/25), and ether7Row (13/28).
-  3. Exhaustive 1024-case period-5 westward 1 0^6 exclusion.
-  4. Exact quadratic potential quadPot(r, k) identities for r = 2..30.
-  5. Direct finite-rectangle checks of the imbalance identity, local/global
-     density inequalities, and settled western-strip bounds on the single seed
-     and deterministic pseudo-random initial rows.
+     densities of altZ (1/2), wave25Row (12/25), ether7Row (13/28), and
+     ring23Row (21/46 < 13/28, max white run 10, period 138).
+  3. Exact quadratic potential quadPot(r, k) identities and bounds for r = 2..30.
+  4. Direct finite-rectangle checks of bulk_imbalance_bounds,
+     bulk_lower_no_white_run_local, bulk_lower_asymptotic_local, and the sharp
+     2P settled western-strip ceiling on the single seed and seeded random rows.
 """
 
 from __future__ import annotations
 
+import math
 import pathlib
 import random
 import re
@@ -24,6 +26,14 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 LEAN_FILE = HERE / "Rule30BulkLowerDensity.lean"
+ETHER_FILE = (
+    HERE.parents[3]
+    / "Rule30PrizeKit"
+    / "lean"
+    / "Ruliology"
+    / "CellularAutomata"
+    / "Rule30Ether.lean"
+)
 
 
 def rule30(a: int, b: int, c: int) -> int:
@@ -55,6 +65,28 @@ def step_interior(width: int, r0: int, b0: int, bL: int) -> int:
 
 def encode_edge(w_edge: int, e0: int, e1: int) -> int:
     return (e0 * 4) + (e1 & 1) + 2 * ((e1 >> (w_edge - 1)) & 1)
+
+
+def parse_chunk_table(text: str, name: str, size: int) -> list[int]:
+    m = re.search(
+        rf"private\s+def\s+{re.escape(name)}\s*:\s*Nat\s*→\s*Nat\s*\n(.*?)\n\s*\|\s*_\s*=>\s*0",
+        text,
+        re.S,
+    )
+    if not m:
+        raise RuntimeError(f"Could not find chunk table {name} in {LEAN_FILE.name}")
+    chunks: dict[int, int] = {}
+    for cm in re.finditer(r"\|\s*(\d+)\s*=>\s*(0x[0-9a-fA-F]+|\d+)", m.group(1)):
+        chunks[int(cm.group(1))] = int(cm.group(2), 0)
+    expected_chunks = (size + 31) // 32
+    assert len(chunks) == expected_chunks, (
+        f"{name}: expected {expected_chunks} chunks, found {len(chunks)}"
+    )
+    out = []
+    for i in range(size):
+        c = chunks[i // 32]
+        out.append((c >> (6 * (i % 32))) & 63)
+    return out
 
 
 def parse_nat_array(text: str, name: str) -> list[int]:
@@ -119,38 +151,46 @@ def check_2d_cert(
     )
 
 
-def check_orbits(wave25_bits: int, ether7_rows: list[int]) -> None:
+def check_orbits(wave25_bits: int, ring23_rows: list[int]) -> None:
     # 1. altZ (1/2)
     alt = [i & 1 for i in range(2)]
     nxt = [rule30(alt[(i - 1) % 2], alt[i], alt[(i + 1) % 2]) for i in range(2)]
     assert nxt == alt and sum(alt) == 1
-    print("[OK] altZ: period 1, max 0-run 1, density 1/2")
+    print("[OK] altZ: period 1, max 0-run 1, exact density 1/2")
 
-    # 2. WAVE25 (12/25)
+    # 2. wave25Row (12/25)
     w = [(wave25_bits >> i) & 1 for i in range(25)]
     for i in range(25):
         assert rule30(w[(i - 1) % 25], w[i], w[(i + 1) % 25]) == w[(i + 10) % 25]
-    # 5 steps shift by 50 == 0 mod 25
     cur = w[:]
     for _ in range(5):
         cur = [rule30(cur[(i - 1) % 25], cur[i], cur[(i + 1) % 25]) for i in range(25)]
     assert cur == w
-    # Max white run on cyclic 25-bit word
-    doubled = w + w
     max_z = 0
     run = 0
-    for bit in doubled:
+    for bit in w + w:
         run = 0 if bit else run + 1
         max_z = max(max_z, run)
     assert max_z == 5 and sum(w) == 12
     print(
-        f"[OK] WAVE25 ({''.join(str(b) for b in w)}): shift +10/tick, period 5, "
+        f"[OK] wave25Row ({''.join(str(b) for b in w)}): shift +10/tick, period 5, "
         f"max 0-run {max_z}, exact density {sum(w)}/25"
     )
 
-    # 3. ether7 (13/28)
-    assert len(ether7_rows) == 4
-    grid = [[(row >> i) & 1 for i in range(7)] for row in ether7_rows]
+    # 3. ether7Row (13/28) from Rule30Ether.etherTable
+    ether_cols = [
+        [0, 0, 1, 1],
+        [0, 1, 1, 0],
+        [1, 1, 0, 1],
+        [0, 1, 0, 1],
+        [0, 0, 1, 1],
+        [0, 0, 0, 1],
+        [0, 0, 0, 1],
+    ]
+    if ETHER_FILE.exists():
+        et_text = ETHER_FILE.read_text(encoding="utf-8")
+        assert "[[false, false, true, true]," in et_text
+    grid = [[ether_cols[i][t] for i in range(7)] for t in range(4)]
     for t in range(4):
         nxt_row = [rule30(grid[t][(i - 1) % 7], grid[t][i], grid[t][(i + 1) % 7]) for i in range(7)]
         assert nxt_row == grid[(t + 1) % 4]
@@ -164,39 +204,38 @@ def check_orbits(wave25_bits: int, ether7_rows: list[int]) -> None:
             max_z7 = max(max_z7, run)
     assert max_z7 == 6 and total_b7 == 13
     print(
-        f"[OK] ether7: 7x4 torus, period 4, max 0-run {max_z7}, "
+        f"[OK] ether7Row (Rule30Ether.ether): 7x4 torus, period 4, max 0-run {max_z7}, "
         f"exact density {total_b7}/28"
     )
 
-
-def check_period5_west() -> None:
-    def west_step(c0: int, c1: int) -> int:
-        rot = (c0 >> 1) | ((c0 & 1) << 4)
-        return rot ^ (c0 | c1)
-
-    hits = 0
-    for c0 in range(32):
-        for c1 in range(32):
-            a1 = west_step(c0, c1)
-            a2 = west_step(a1, c0)
-            a3 = west_step(a2, a1)
-            a4 = west_step(a3, a2)
-            a5 = west_step(a4, a3)
-            a6 = west_step(a5, a4)
-            a7 = west_step(a6, a5)
-            a8 = west_step(a7, a6)
-            if (
-                (a8 & 1) == 1
-                and (a7 & 1) == 0
-                and (a6 & 1) == 0
-                and (a5 & 1) == 0
-                and (a4 & 1) == 0
-                and (a3 & 1) == 0
-                and (a2 & 1) == 0
-            ):
-                hits += 1
-    assert hits == 0
-    print("[OK] P=5 westward check: 0 / 1024 pairs produce 1 0^6")
+    # 4. ring23Row (21/46 < 13/28, 6-tick shift +2, period 138, max 0-run 10)
+    assert len(ring23_rows) == 6
+    rgrid = [[(row >> i) & 1 for i in range(23)] for row in ring23_rows]
+    for t in range(6):
+        nxt_row = [
+            rule30(rgrid[t][(i - 1) % 23], rgrid[t][i], rgrid[t][(i + 1) % 23])
+            for i in range(23)
+        ]
+        if t < 5:
+            assert nxt_row == rgrid[t + 1]
+        else:
+            assert nxt_row == [rgrid[0][(i + 2) % 23] for i in range(23)]
+    # 138 ticks = 23 cycles of shift +2 == 46 == 0 mod 23
+    assert (23 * 2) % 23 == 0
+    max_z23 = 0
+    total_b23 = 0
+    for row in rgrid:
+        total_b23 += sum(row)
+        run = 0
+        for bit in row + row:
+            run = 0 if bit else run + 1
+            max_z23 = max(max_z23, run)
+    assert max_z23 == 10 and total_b23 == 63 and 63 * 28 < 13 * 138
+    row0_str = "".join(str(b) for b in rgrid[0])
+    print(
+        f"[OK] ring23Row ({row0_str}): 6-tick shift +2, period 138, max 0-run {max_z23}, "
+        f"exact density {total_b23}/138 = 21/46 < 13/28"
+    )
 
 
 def check_quad_pot() -> None:
@@ -236,7 +275,7 @@ def check_finite_simulations() -> None:
         for i in range(1, width - 1):
             cur[i] = rule30(prev[i - 1], prev[i], prev[i + 1])
 
-    # Check exact 2D imbalance bounds on 20 rectangles in the single seed
+    # 1. Exact 2D imbalance bounds on 20 rectangles in the single seed
     rng = random.Random(20261226)
     for _ in range(20):
         S = rng.randint(5, 80)
@@ -257,35 +296,34 @@ def check_finite_simulations() -> None:
                     c000 += 1
         assert abs((2 * B - K * N) - (c100 - c000)) <= K + N
 
-    # Check settled western strip on single seed: moving diagonals 0..19 settle to period 8 by t=64
-    # Moving diagonal j at tick t is cell (j - t) -> index off + j - t.
+    # 2. Sharp 2P settled western strip ceiling on single seed (P = 8, K = 18, S = 64)
     K_strip, P_strip, S_strip = 18, 8, 64
     for t in range(S_strip, T - P_strip):
         assert rows[t][off - t] == 1
         for j in range(K_strip):
             assert rows[t + P_strip][off + j - (t + P_strip)] == rows[t][off + j - t]
-    # Check no 0^(2P+1) inside the settled strip
     for t in range(S_strip + P_strip, T):
-        for a in range(-t, K_strip - 2 * P_strip - t):
-            assert any(rows[t][off + a + j] == 1 for j in range(2 * P_strip + 1))
+        for a in range(-t, K_strip - 2 * P_strip - t + 1):
+            assert any(rows[t][off + a + j] == 1 for j in range(2 * P_strip))
 
-    # Check local bulk lower bounds on random rows
+    # 3. Local all-r and asymptotic Rule30LocalBlackMass tiling bounds on random rows
     for trial in range(10):
         w = 180
         grid = [[rng.randint(0, 1) for _ in range(w)]]
         for _ in range(60):
             prev = grid[-1]
             grid.append([rule30(prev[(i - 1) % w], prev[i], prev[(i + 1) % w]) for i in range(w)])
-        # Measure max white run in [0, 60) x [0, w)
         max_run = 0
         for row in grid:
             cur = 0
             for bit in row + row:
                 cur = 0 if bit else cur + 1
                 max_run = max(max_run, cur)
+        L = max_run + 1
         r = max(2, (max_run + 1) // 2)
         S, N, p, K = 5, 45, 40, 80
         B = sum(grid[S + t][(p + j) % w] for t in range(N) for j in range(K))
+        # All-r quadratic floor
         lhs = 3 * K * N
         rhs = (
             (r + 4) * B
@@ -293,25 +331,29 @@ def check_finite_simulations() -> None:
             + (6 * r * r * r + 28 * r * r + r + 1) * N
         )
         assert lhs <= rhs, f"trial {trial}: {lhs} > {rhs}"
+        # Asymptotic Rule30LocalBlackMass tiling floor
+        p3 = 3 ** int(math.floor(math.log2(L)))
+        lhs_a = p3 * (K * N)
+        rhs_a = (3 ** 8) * (3 * L * (2 * L + 1)) * B + p3 * ((2 * L + 1) * K + 3 * L * N)
+        assert lhs_a <= rhs_a, f"trial {trial} asymp: {lhs_a} > {rhs_a}"
     print(
         "[OK] Finite simulations verified: single-seed 2D imbalance (20 rects), "
-        "western-strip period-8 ceiling, and 10 random-start all-r lower bounds"
+        "sharp 2P settled western-strip ceiling, and 10 random-start all-r + asymptotic bounds"
     )
 
 
 def main() -> int:
     text = LEAN_FILE.read_text(encoding="utf-8")
-    vt5 = parse_nat_array(text, "vtM5")
-    vs5 = parse_nat_array(text, "vsM5")
-    vt6 = parse_nat_array(text, "vtM6")
-    vs6 = parse_nat_array(text, "vsM6")
+    vt5 = parse_chunk_table(text, "vtM5Chunk", 64)
+    vs5 = parse_chunk_table(text, "vsM5Chunk", 128)
+    vt7 = parse_chunk_table(text, "vtM7Chunk", 1024)
+    vs7 = parse_chunk_table(text, "vsM7Chunk", 2048)
     wave25_bits = parse_nat_def(text, "wave25Bits")
-    ether7_rows = parse_nat_array(text, "ether7Rows")
+    ring23_rows = parse_nat_array(text, "ring23Rows")
 
-    check_2d_cert("M=5 (NoWhiteRun 6, 12/25)", 6, 6, 12, 25, 30, 31, vt5, vs5)
-    check_2d_cert("M=6 (NoWhiteRun 7, 13/28)", 7, 7, 13, 28, 48, 30, vt6, vs6)
-    check_orbits(wave25_bits, ether7_rows)
-    check_period5_west()
+    check_2d_cert("M<=5 (NoWhiteRun 6, 12/25)", 6, 6, 12, 25, 30, 31, vt5, vs5)
+    check_2d_cert("M<=7 (NoWhiteRun 8, 13/28)", 10, 8, 13, 28, 51, 41, vt7, vs7)
+    check_orbits(wave25_bits, ring23_rows)
     check_quad_pot()
     check_finite_simulations()
     print("ALL INDEPENDENT CHECKS PASSED")
