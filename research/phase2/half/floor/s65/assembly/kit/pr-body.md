@@ -1,0 +1,30 @@
+Adds `Rule30BulkLowerDensity`, with its import and catalogue row: lower bounds for the black count `B` of a stationary `K × N` rectangle, for any initial row, when long white runs are excluded. It is the companion to the ceiling 3/5 in Mateo Molina's `Rule30BulkStationaryDensity` ([R30-20261202-fc86a2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-fc86a2)).
+
+**Bounds**
+- `bulk_lower_no_white_run`: without `2r + 1` adjacent white cells (`r ≥ 2`), the limiting density is at least `3/(r + 4)`. At `r = 2` this is 1/2. No finite check is used.
+- `bulk_lower_no_six_whites`, `bulk_lower_no_eight_whites`: without six it is at least 12/25, without eight at least 13/28.
+- `bulk_lower_of_black_mass`: without `L`, at least a constant times `L^(log 3/log 2 − 2)`, from `Rule30LocalBlackMass.black_mass`.
+- `patch_bound`: integer potentials on patches of two rows bound the black count, for any condition on the words. The two sharp bounds use it.
+
+**Rows that attain them**
+- `checkerRow_attains` (1/2), `wave25_attains` (12/25) and `ether7_attains` (13/28, the ether of `Rule30Ether`), each with its longest white run.
+- `ring23_attains`: a ring of 23 cells with period 138, longest white run ten and density 21/46, below 13/28. Runs of eight and nine are open.
+
+**Where the condition holds**
+- `paired_columns_bulk_lower`, `paired_columns_period_le_three`, `paired_columns_period_four`: west of two adjacent columns of a common period, by `Rule30PairedColumnRuns.zero_run_le`.
+- `settled_strip_bulk_lower`: inside a settled strip of a row with a leftmost black cell, by `Rule30SettledRepeats.lemma_B3_sharp`. This is a finite estimate, since such a strip has a bounded width for each period.
+
+Finite sums are `Rule30PeriodTwoLadder.sumBelow`.
+
+**Change to an existing module**
+- `Rule30BulkStationaryDensity`: `score_congr`, `score_append`, `score_upper`, `pooled_append` and `unique_word` are public, since the new module uses them. `unique_word` is now `encAt_unique`. No statement or proof changes.
+
+Public in the new module are the 18 headlines, the two conditions `NoWhiteRun` and `NoWhiteRunOn`, and the four rows. The other helpers are `private`.
+
+The single seed is not known to limit its white runs, so nothing here concerns the centre column.
+
+No data modules: the potentials are 6 and 96 numerals in the source, checked by `decide +kernel`. The module builds in 9 s on an M5, with 2 GB peak memory. `lake build` succeeds on `9e92729` (1005 jobs). `Check.lean` passes on `Rule30BulkLowerDensity` (18 of 18) and on eight statements of `Rule30BulkStationaryDensity`, with the standard axioms only, and `leanchecker` replays both.
+
+[Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Gemini (Google) and Claude (Anthropic).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -1,0 +1,2 @@
+Rule30BulkLowerDensity: pass, 18/18, replay {'constants': 499, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 23 s
+Rule30BulkStationaryDensity: pass, 8/8, replay {'constants': 84, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 18 s

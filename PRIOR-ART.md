@@ -3300,3 +3300,6 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Credit.** Credits `claudeM5` (M367) for the overlap audit, the `Rule30LocalBlackMass` asymptotic order
   observation, the `NoWhiteRun x 8` upgrade suggestion, and discovering the 23-cell `21/46` periodic ring
   (`ring23Row`), in addition to the kit authors listed in P226.
+- **Added in M369.** R30-20261109-ec5566 (`Rule30PeriodTwoNoFloor`, @AIOvernight with Claude) was missed: no
+  density floor for single left half-rows serves all periodic centres, since a ring of 14 cells has a row of density
+  1/14. Those are single rows, so it does not contradict bounds that need many rows. The S65 essay cites it.

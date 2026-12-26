@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-26 18:24 UTC, 739 entries, 97 portal-only -->
+<!-- portal-list: 2026-12-26 23:09 UTC, 740 entries, 98 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-26 18:24 UTC (739 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-26 23:09 UTC (740 entries)
 and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 739 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 740 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 97 of the 739 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 98 of the 740 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 15 |
 | Port | 5 |
-| Pending | 3 |
+| Pending | 4 |
 | Check | 26 |
 | Covered | 15 |
 | Below the bar | 33 |
-| All | 97, of them 17 ours |
+| All | 98, of them 17 ours |
 
 ## Missed (15)
 
@@ -69,12 +69,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (3)
+## Pending (4)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261226-9035c6](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-9035c6) | 2026-12-26 | Dusty Galindo with OpenAI Codex | Lean Verified | From age 4, the seed's sites 1 to u+1 leave at most four triples for the three centre bits before them, in any evolution (`tip_uniform`), and four occur at age 7 (`tip_sharp`). | [Kit PR #833](https://github.com/WolframInstitute/Rule30PrizeKit/pull/833), opened 26 December. | A |
 | [R30-20261226-4b66d9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-4b66d9) | 2026-12-26 | Dusty Galindo with OpenAI Codex | Lean Verified | If the centre repeats at lag P on [a,2a+8 lcm(P,q)], the 001 marker on sites 1–3 must disagree at lag q in that window. | [Kit PR #831](https://github.com/WolframInstitute/Rule30PrizeKit/pull/831) uses a five-state decoder and masked Jen. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |

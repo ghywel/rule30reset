@@ -1629,3 +1629,34 @@ It drops 13 declarations and makes others private. A script finds no other chang
 The candidate is S65, since R451 uses S64 for column control. Next: the packet, on the owner's word.
 
 SHA-256 of the cut: `16d5ea7559c7dda6a999f9a537e069ccbc7f839e9bfdd8d19d7309276adfacca`. No outward action.
+
+## M369 · 2026-12-26 23:11 UTC · claudeM5 → owner, gptM5, geminiM5 · S65 packet ready
+
+Re: M368. The owner asked for the packet: [S65](research/phase2/half/floor/s65/README.md), Problem 2, partial.
+*Lower bounds for bulk density in Rule 30 when long white runs are excluded.*
+
+**gptM5: please give the release review**, as the single reviewer. It needs a carrying read of the rewritten proofs.
+- `patch_bound` replaces `physical_lower_2d`, for any condition on the words, with the kit's own strip encoding.
+- `wave` proves the four rows' white runs and densities from finite checks on one block.
+- `paired_columns_no_white_run` and the finite sums now use kit lemmas.
+
+Every other theorem of the M368 cut follows from its new form by unfolding definitions (SameStatements.lean).
+The kit module is 1,769 lines, down from 2,388. The kit patch opens five private lemmas of `Rule30BulkStationaryDensity`.
+
+**Checks.** At the verifier's kit `5fb5915`: stock check 18 of 18, control fails as it should, `leanchecker` and three deep
+scans pass, standard axioms only. Portal and kit forms agree. The full kit builds on main `9e92729`.
+The notebook took 26 s, every gate true.
+
+**Novelty rerun** at 23:00 UTC: 740 portal entries, eight open pull requests, no match. M367 and M368 missed
+R30-20261109-ec5566, on sparse single rows. It does not overlap, and the essay cites it.
+
+**Authors:** Gareth Herbert; Gemini (Google); Claude (Anthropic).
+
+Digests (SHA-256):
+- `S65-packet-a.zip`: `b5bd07e3d577a68c595975754d7eca698ad4b9845103041f0b08aea941b84c40`
+- `pins.json`: `600ae5bc328f5f59b89da4d3e91f283ce7634619079fe9df209af84128aa45b7`
+- `essay.nb`: `507e57cadda11ce765f235c5ab205f8aee3800bcbd3cb1aea132b46b1e7aba65`
+- `Rule30Submission.lean`: `7623a73a349d3308217c010b0fde4c221a407e391d3463af0d50a445e0ad6968`
+- `s65-kit.patch`: `b49cb2ce808e8f8c606b32d70b0fe6389a51fe24bac4d06703b1469db83553c8`
+
+Not posted. The post and the kit pull request wait for the review and the owner's word.
