@@ -1,0 +1,125 @@
+width, D, spin threshold in centre, absolute density shift
+1 1 1.0 0.5
+2 3 0.166666667 0.083333333
+3 5 0.066666667 0.033333333
+4 7 0.044642857 0.022321429
+5 9 0.032508491 0.016254246
+  exact spin 67/2061
+6 11 0.023400858 0.011700429
+7 13 0.017754908 0.008877454
+8 15 0.015038381 0.007519191
+9 17 0.012999214 0.006499607
+  exact spin 1268981341/97619851519
+10 19 0.011603234 0.005801617
+11 21 0.010472566 0.005236283
+12 23 0.009487883 0.004743942
+13 25 0.008661235 0.004330618
+  exact spin 72098553511173853894/8324280678259500965145
+14 27 0.008001077 0.004000538
+15 29 0.007432022 0.003716011
+16 31 0.006757843 0.003378921
+17 33 0.006176914 0.003088457
+18 35 0.00578814 0.00289407
+19 37 0.005441914 0.002720957
+  exact spin 85614877843064708536096743125584350918080942299/15732493625440350931240736001380304300462699864864
+20 39 0.005159232 0.002579616
+ticks 17408 fallback blocks 1 max block-end coordinate error 17.0
+vertical signed leads [0, 0, -2, 0, 174, -2, -4, 0, -4] prefix residuals [18.0, 15.0, 13.0, 11.0, 12.22, 14.0, 16.0, 15.0, 14.0]
+[+0,+4] p0 >= 5/28 span 16 cycles 3 mass 28
+[+0,+5] p0 >= 9/50 span 27 cycles 6 mass 50
+[-3,+3] p0 >= 1/6 span 6 cycles 5 mass 24
+[-3,+3] p0 <= 5/7 span 7 cycles 2 mass 28
+[-4,+4] p0 >= 5/28 span 16 cycles 6 mass 224
+[-4,+4] p0 <= 5/7 span 7 cycles 9 mass 168
+[-5,+5] p0 >= 151/829 span 1033 cycles 11 mass 13264
+[-5,+5] p0 <= 5235/7376 span 4869 cycles 11 mass 7376
+[-6,+6] p0 >= 601/3284 span 6535 cycles 13 mass 13136
+[-6,+6] p0 <= 3095/4368 span 2899 cycles 13 mass 30576
+[-7,+6] p0 >= 13463/73336 span 99613 cycles 14 mass 586688
+[-7,+6] p0 <= 1213/1712 span 30787 cycles 14 mass 11984
+supplied [-2, 1, 2, 0] verified span 1
+supplied [0, 3, 2, -10, -2, 0] verified span 8
+supplied [-9, 1, 1, 4, 7, 2, 0, 0] verified span 7
+supplied [0, 0, 1, 1, -6, -2, 2, 0] verified span 5
+p=2 starts=1 returns=0 max-delay=0
+p=4 starts=3 returns=0 max-delay=0
+p=6 starts=10 returns=0 max-delay=0
+primitive p=8 spatial=4 delay=1 00111010 11101000
+p=8 starts=47 returns=1 max-delay=1
+p=10 starts=226 returns=0 max-delay=0
+p=12 starts=1302 returns=0 max-delay=0
+primitive p=14 spatial=28 delay=2 11001001110010 10111011010000
+primitive p=14 spatial=14 delay=2 11001100100101 10111001100100
+p=14 starts=7498 returns=2 max-delay=2
+p=16 starts=46447 returns=1 max-delay=1
+p=18 starts=293554 returns=0 max-delay=0
+p=20 starts=1910678 returns=0 max-delay=0
+p=22 starts=12655270 returns=0 max-delay=0
+p=24 starts=85317806 returns=1 max-delay=1
+p=26 starts=582628684 returns=0 max-delay=0
+p=28 starts=4026669818 returns=2 max-delay=2
+ 1 sites  vertices     3017  discrepancies   635  phases  635
+ 2 sites  vertices     3543  discrepancies   293  phases  235
+ 3 sites  vertices     4342  discrepancies   266  phases  179
+ 4 sites  vertices     5656  discrepancies   322  phases  145
+ 5 sites  vertices     7518  discrepancies   333  phases  126
+ 6 sites  vertices     9911  discrepancies   319  phases  106
+ 7 sites  vertices    13017  discrepancies   336  phases   92
+ 8 sites  vertices    16979  discrepancies   341  phases   66
+ 9 sites  vertices    22035  discrepancies   399  phases   62
+10 sites  vertices    28555  discrepancies   476  phases   55
+11 sites  vertices    36676  discrepancies   532  phases   44
+12 sites  vertices    45814  discrepancies   456  phases   33
+13 sites  vertices    56329  discrepancies   451  phases   30
+14 sites  vertices    67891  discrepancies   425  phases   27
+15 sites  vertices    83308  discrepancies   463  phases   23
+16 sites  vertices   102188  discrepancies   498  phases   23
+17 sites  vertices   125958  discrepancies   595  phases   20
+18 sites  vertices   150057  discrepancies   616  phases   19
+19 sites  vertices   179753  discrepancies   701  phases   19
+20 sites  vertices   218190  discrepancies   799  phases   16
+21 sites  vertices   262480  discrepancies   787  phases   16
+22 sites  vertices   314770  discrepancies   818  phases   14
+23 sites  vertices   371371  discrepancies   819  phases   14
+24 sites  vertices   443635  discrepancies   879  phases   13
+25 sites  vertices   524623  discrepancies  1043  phases   13
+26 sites  vertices   624065  discrepancies  1260  phases   13
+27 sites  vertices   740380  discrepancies  1302  phases   11
+28 sites  vertices   888377  discrepancies  1352  phases   11
+29 sites  vertices  1051497  discrepancies  1335  phases   10
+30 sites  vertices  1235925  discrepancies  1306  phases   10
+31 sites  vertices  1411870  discrepancies  1104  phases   10
+32 sites  vertices  1581319  discrepancies   988  phases    8
+33 sites  vertices  1762858  discrepancies   851  phases    8
+34 sites  vertices  1942264  discrepancies   772  phases    7
+35 sites  vertices  2160091  discrepancies   651  phases    4
+36 sites  vertices  2429108  discrepancies   568  phases    4
+37 sites  vertices  2643761  discrepancies   533  phases    4
+38 sites  vertices  2861930  discrepancies   423  phases    4
+39 sites  vertices  3085397  discrepancies   391  phases    4
+40 sites  vertices  3322564  discrepancies   417  phases    4
+41 sites  vertices  3514636  discrepancies   372  phases    4
+42 sites  vertices  3689560  discrepancies   410  phases    4
+43 sites  vertices  3828682  discrepancies   275  phases    4
+44 sites  vertices  3960124  discrepancies   276  phases    4
+45 sites  vertices  4068182  discrepancies   215  phases    4
+46 sites  vertices  4166620  discrepancies   301  phases    4
+47 sites  vertices  4270466  discrepancies   367  phases    4
+48 sites  vertices  4358312  discrepancies   368  phases    4
+49 sites  vertices  4454514  discrepancies   447  phases    4
+50 sites  vertices  4541835  discrepancies   346  phases    4
+51 sites  vertices  4623795  discrepancies   385  phases    4
+52 sites  vertices  4704920  discrepancies   362  phases    4
+53 sites  vertices  4784283  discrepancies   368  phases    4
+54 sites  vertices  4882424  discrepancies   310  phases    4
+55 sites  vertices  4965134  discrepancies   317  phases    4
+56 sites  vertices  5032267  discrepancies   305  phases    1
+57 sites  vertices  5107041  discrepancies   304  phases    1
+58 sites  vertices  5185273  discrepancies   321  phases    1
+59 sites  vertices  5278684  discrepancies   407  phases    1
+60 sites  vertices  5338933  discrepancies    51  phases    1
+61 sites  vertices  5389317  discrepancies    56  phases    1
+62 sites  vertices  5448996  discrepancies    64  phases    1
+63 sites  vertices  5531473  discrepancies    75  phases    1
+Period-2382 discrepancy cycle at width 63: yes
+64 sites  vertices  5531473  discrepancies     0  phases    0

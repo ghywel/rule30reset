@@ -3214,3 +3214,21 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   - Repeated in M362 on kit `c56ea05`, seven open PRs and 730 portal records.
 - **Credit.** Cappallo for the stream bound, bair82 for `recurrent_edge_no_periodic_tail`, the authors of
   `Rule30ResetCompactness` for the compactness step, and Quint and Gemini and the 7b1cac authors for the K1 results.
+
+## P225 · 2026-12-26 · Simultaneous control of column means
+
+- **Ours.** [R448–450](research/phase2/half/isolated/README.md) use triangular steering to get a
+  neighbourhood of attainable mean vectors for an arbitrary finite set of physical columns, with
+  bounded discrepancies in one history. The proof for an increasing number of neighbours permits
+  arbitrarily slow convergence. It does not isolate a fixed nonzero bias on the whole line.
+- **Known.** [Rule30DensityControl](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30DensityControl.lean)
+  and [Rule30DensityMixtures](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30DensityMixtures.lean)
+  give steering and one-history realisation for the earlier two-observable density region (P31).
+  [Rule30CheckerboardDensity](Rule30PrizeKit/lean/Ruliology/CellularAutomata/Rule30CheckerboardDensity.lean)
+  already counts checkerboard errors per black run. M332 supplies the exact correlations through lag 19.
+  The owner's supplied follow-up gives the two wedge arguments and four strip inequalities.
+- **Found by.** Searched kit, both prior-art indexes, portal and ledgers under density polygon,
+  vertical bias, isolated bias, balanced columns and neighbours, and checked the new kit rows
+  through 9e92729. Web searches for Rule 30 isolated biased columns and density realisation did
+  not establish priority. Credit the earlier controllers, black-run shield and endpoint results
+  for the ingredients above.
