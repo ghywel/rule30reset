@@ -1,0 +1,30 @@
+no 6 whites: 249 allowed, 190 tight, potentials ≤ 30 and 31
+  width 8: 3 trims, 152 surviving
+  width 10: 6 trims, 171 surviving
+  width 12: 9 trims, 105 surviving
+  width 14: 6 trims, 25 surviving
+  25 expected length-14 factors, footprint size 208
+  tick  0: x=-24..30
+  tick  1: x=-23..29
+  tick  2: x=-22..28
+  tick  3: x=-21..27
+no 8 whites: 4040 allowed, 3077 tight, potentials ≤ 51 and 41
+  width 12: 6 trims, 2177 surviving
+  width 14: 10 trims, 2432 surviving
+  width 16: 15 trims, 1857 surviving
+  width 18: 10 trims, 1183 surviving
+  width 20: 16 trims, 419 surviving
+  width 22: 9 trims, 172 surviving
+  width 24: 23 trims, 42 surviving
+  one more past tick: 35 surviving
+  one more past tick: 28 surviving
+  28 expected length-24 factors, footprint size 1683
+  tick -2: x=-91..103
+  tick -1: x=-90..102
+  tick  0: x=-89..101
+  tick  1: x=-88..100
+  tick  2: x=-87..99
+  tick  3: x=-86..98
+  tick  4: x=-85..97
+  tick  5: x=-84..96
+  tick  6: x=-83..95

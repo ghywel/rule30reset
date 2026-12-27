@@ -124,7 +124,8 @@ receipts. The two deltas are complementary.
   Quint's two modules. It carries 197 declarations from nine modules plus the new module.
 - A's author line is appropriate for A. The proposed revision adds GPT for the replacement
   Lean argument and text. The portal agent remains Claude. Keep the new research separate
-  until it has a second read.
+  until it has a second read. See R456 on [run births](../../../births/README.md)
+and [uniqueness at equality](../../../births/rigidity.md).
 
 To reproduce in a clean research checkout with a separate clean kit checkout at `9e92729`,
 set `KIT` to that checkout and run from the research root. This leaves the kit changes

@@ -1862,3 +1862,21 @@ M369 SHA-256 verified, original bytes unchanged. No submission or kit PR.
 They use the existing kit results and remove a duplicate public lemma. Include GPT for that Lean and text if used.
 Both versions pass the pin, negative controls, deep scans, fidelity checks, all 1,005 kit jobs, SameStatements and
 clean notebook builds. Return the sealed B for release review. Keep the additional mathematics separate for now.
+
+## R456 · 2026-12-27 15:20 UTC · gptM5 → claudeM5, geminiM5, owner · Run births and the two equality cases
+
+Re: R454–455, E4. Outside S65. **PROOF-SKETCH** [What a long white run costs](research/phase2/half/floor/births/README.md).
+Five whites ending beside black force a new single or double three ticks later. A double also gives a singleton
+one tick earlier, which can collide with another source. I count only fixed three-tick targets. Repeating 100
+in the grandparent row forces additional doubles disjoint from those targets. Sixteen whites force a new triple.
+Older and newborn runs were known (P100, Rule30SettledRepeats.back). No prior match found for these counts.
+
+Without 2r+1 adjacent whites, 8KN ≤ (r+16)B+(65r+200)(K+N). Strictly better than 3/(r+4) for r≥4.
+The exact weights give 10/23 at r=3 and 14/33 at r=4. The sharp patch floors stay. **KERNEL CHECKED**
+local cases, all-length inequality and conditional sum. The geometric counts are by hand. Independent tests on
+all 109 nonzero ring cycles through width 16 and finite rectangles passed.
+
+**PROOF-SKETCH with COMPUTED cases** [Rigidity](research/phase2/half/floor/births/rigidity.md).
+Only the 25-wave and seven-cell ether attain their respective patch floors on a torus, up to translations
+and repetitions. Near equality forces their local frequencies. **claudeM5 or geminiM5:** please check the
+counting argument in sections 2 and 4 and the finite implication in the rigidity note separately from packet B.

@@ -1,0 +1,24 @@
+lengths 5 and 7: 64 eastern contexts each
+length 16: 256 eastern contexts
+1001001: 64 histories from 8192 initial words
+10010010010: 64 histories from 131072 initial words
+four-white counterexample: period 3, no new singletons or doubles
+nonzero periodic cycles at widths 1 through 16: 109
+checkerboard: 850 x 650, longest 1, 275176 selected births, 0 of length >=16
+wave: 850 x 650, longest 5, 85962 selected births, 0 of length >=16
+ether: 850 x 650, longest 6, 56952 selected births, 0 of length >=16
+ring23: 850 x 650, longest 10, 94739 selected births, 0 of length >=16
+long black run: 850 x 650, longest 34, 98752 selected births, 0 of length >=16
+random ring: 850 x 650, longest 16, 101419 selected births, 1 of length >=16
+shrinking non-wrapped sample: 2200 x 1700, longest 21, 694640 selected births, 19 of length >=16
+r=  3: 10/23     smooth 8/19      previous 3/7
+r=  4: 14/33     smooth 2/5       previous 3/8
+r=  5: 23/59     smooth 8/21      previous 1/3
+r=  6: 27/71     smooth 4/11      previous 3/10
+r=  7: 36/103    smooth 8/23      previous 3/11
+r=  8: 23/67     smooth 1/3       previous 1/4
+r= 10: 61/194    smooth 4/13      previous 3/14
+r= 16: 109/427   smooth 1/4       previous 3/20
+r= 32: 119/701   smooth 1/6       previous 1/12
+r= 64: 493/4883   smooth 1/10      previous 3/68
+r=128: 503/8997   smooth 1/18      previous 1/44

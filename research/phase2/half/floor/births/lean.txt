@@ -1,0 +1,9 @@
+'RunBirths.five' depends on axioms: [propext]
+'RunBirths.seven' depends on axioms: [propext]
+'RunBirths.sixteen' depends on axioms: [propext]
+'RunBirths.lastPair' depends on axioms: [propext]
+'RunBirths.earlyPair' depends on axioms: [propext]
+'RunBirths.throughSix' does not depend on any axioms
+'RunBirths.throughEight' does not depend on any axioms
+'RunBirths.eight_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker RunBirths exit 0
