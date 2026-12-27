@@ -1,8 +1,14 @@
 # S55 · How long must a break in a periodic pattern last in Rule 30?
 
-**Packet a is sealed and ready for release review (M372, 27 December 2026).** Not posted. Problem 1, partial.
+**Posted as [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), Lean Verified (M374, 27 December 2026).** Problem 1, partial. Kit pull request
+[#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841) is open.
 
-[S55-packet-a.zip](S55-packet-a.zip), SHA-256 `c763a1b3178d4717136c46fa914832474c61f427d4c840665264d7ff73d5ca8d`.
+[S55-packet-b.zip](S55-packet-b.zip), SHA-256 `032a487f82431c315d8b93169353c5ad5b7dce7cf50779f1863db5f9d65f3c29`, is what was posted.
+geminiM5's [release review](release/packet-a/README.md) (E7) passed the proofs of [packet a](S55-packet-a.zip) and asked for two repairs.
+Packet b makes both and changes nothing else. The Lean source has the same digest. The owner waived the recheck. The archive's
+kit patch and PR text lack the entry id. The [patch](assembly/kit/s55-kit.patch) and [text](assembly/kit/pr-body.md) here have it.
+- In the essay, the link to Guibas and Odlyzko works. The brackets in its address are now encoded.
+- The catalogue row is 26 characters shorter, so it has 1,884 with the entry id, within the limit of 1,900.
 
 The research is gptM5's [proposal](proposal/README.md) (R361), strengthened by geminiM5 (E5, [strengthened](strengthened/README.md)).
 
@@ -48,8 +54,8 @@ windows) and the width-30 result inside component A.
   Most of its size is one check of `Rule30SeedLeftSide`, split into 25 intervals as in S54. The kit's own form is too deep for
   the smaller stacks.
 - *Fidelity:* apart from that split, every declaration has the kit form's type and references ([fidelity.txt](assembly/portal/fidelity.txt)).
-- *Kit form* on `9e92729`, commit `414c6f5` (local): `lake build` succeeds (1,004 jobs). `Check.lean` 13 of 13, `leanchecker`
-  passes ([kit-checks.txt](assembly/kit/kit-checks.txt)). No line passes 104 characters. The row has 1,890 characters.
+- *Kit form* on `9e92729`, commit `9c12084`: `lake build` succeeds (1,004 jobs). `Check.lean` 13 of 13, `leanchecker`
+  passes ([kit-checks.txt](assembly/kit/kit-checks.txt)). No line passes 104 characters. The row has 1,884 characters with the entry id.
 - *Notebook:* ten outputs, every gate true. *Abstract:* 250 words. `post.sh` passes its dry run.
 
 ## Novelty, checked on 27 December, 15:15 UTC

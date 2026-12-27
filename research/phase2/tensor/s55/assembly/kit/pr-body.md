@@ -21,6 +21,6 @@ The example that motivated this, white and the 28 phases of David L. Condrey's p
 
 The module builds in 1 s on an M5. `lake build` succeeds on `9e92729` (1004 jobs). `Check.lean` passes on `Rule30Quiet` (13 of 13), with the standard axioms only, and `leanchecker` replays it.
 
-[Rule 30 Prize entry PORTAL-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/PORTAL-ID). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

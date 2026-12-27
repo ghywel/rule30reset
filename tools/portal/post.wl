@@ -48,6 +48,7 @@ If[StringQ[Lookup[pins, "supersedes", Null]],
   AppendTo[params, "supersedes" -> pins["supersedes"]]];
 
 Print["verified: digests, cloud connection, verifier commit " <> StringTake[kitNow, 7]];
+Print["problem: " <> pins["problem"] <> ", claim: " <> pins["claim"]];
 Print["title: " <> readUTF8["title.txt"]];
 Print["headlines: " <> readUTF8["headlines.txt"]];
 Print["abstract words: " <> ToString[Length[StringSplit[readUTF8["abstract.txt"]]]]];

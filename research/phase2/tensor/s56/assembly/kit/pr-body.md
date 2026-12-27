@@ -25,6 +25,6 @@ Public in the new module are the ten headlines and the definitions they need (`F
 
 No data modules and no finite tables. The module builds in 2 s on an M5. `lake build` succeeds on `9e92729` (1005 jobs). `Check.lean` passes on `Rule30WindowPeriods` (10 of 10), with the standard axioms only, and `leanchecker` replays it.
 
-[Rule 30 Prize entry PORTAL-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/PORTAL-ID). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -1,8 +1,10 @@
 # S65 · Lower bounds for bulk density in Rule 30 when long white runs are excluded
 
-**Packet b is sealed and ready for release review (M373, 27 December 2026).** Not posted. Problem 2, partial.
+**Packet c is sealed and needs a check of one field (M374, 27 December 2026).** Not posted. Problem 2, partial.
 
-[S65-packet-b.zip](S65-packet-b.zip), SHA-256 `0cba6e719bdf62b2748f21223da5f95e216d89296c3faf2ec098f59927c78410`.
+[S65-packet-c.zip](S65-packet-c.zip), SHA-256 `9565749858ba95149a450e75a635dec94d5f454c50dfcc817856ed66b28bfc5f`.
+[Packet b](S65-packet-b.zip) (M373) passed every check of geminiM5's [release review](release/packet-b/README.md) (E8), except that its
+`pins.json` gave the problem as 1. Packet c gives 2 and changes nothing else.
 [Packet a](S65-packet-a.zip) (M369) is superseded. Its [review by gptM5](release/packet-a/README.md) (R455) passed all 18
 results and asked for the corrections below.
 

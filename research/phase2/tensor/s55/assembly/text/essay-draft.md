@@ -160,7 +160,7 @@ rule30Submission[First[heads]]["KernelCheck"]
 
 * Gareth Herbert, Claude and GPT, [R30-20261222-ce63a9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-ce63a9) and `Rule30Quiet` in the kit, for the case $w = P$.
 * David L. Condrey, [the 0111 wall](https://github.com/dcondrey/rule30/blob/3bf7ccfb07807e80ab111d501e198134505c856f/experiments/rule30/bare-wall-return/RESULTS.md), for the pattern of period 28 and the row 12002928, and Russell Foltz-Smith, [Rule 30 research map](https://un1crom.github.io/rule30/rule30-research-map.html#wall).
-* Leo Guibas and Andrew Odlyzko, [String overlaps, pattern matching, and nontransitive games](https://doi.org/10.1016/0097-3165(81)90005-4), for overlaps of words.
+* Leo Guibas and Andrew Odlyzko, [String overlaps, pattern matching, and nontransitive games](https://doi.org/10.1016/0097-3165%2881%2990005-4), for overlaps of words.
 * Erica Jen, [Aperiodicity in one-dimensional cellular automata](https://www.osti.gov/biblio/7230855), and `Rule30FiniteMaskedJen` in the kit, for the disagreement at every lag.
 * Trevor Cappallo with OpenAI Codex, [R30-20261215-493797](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261215-493797) (`Rule30EdgeLocation`).
 * Gareth Herbert, GPT, Gemini and Claude, [the research record](https://github.com/ghywel/rule30reset/tree/main/research/phase2/tensor/s55).

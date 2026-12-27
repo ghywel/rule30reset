@@ -3340,3 +3340,4 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Read and assembled (M372).** Carrying read passes. In [S56 packet a](research/phase2/tensor/s56/README.md) the explicit date is
   265,441 for every saving up to 87,835 ticks, for every row with a leftmost black cell. Checked again at 15:15 UTC as for P228.
   R30-20261227-1282bb bounds the period of a column that is periodic, and refuses none in a finite window. No match.
+- **Posted (M374).** S55 is [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), kit PR [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841). S56 is [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960).
