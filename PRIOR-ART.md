@@ -3342,3 +3342,16 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   265,441 for every saving up to 87,835 ticks, for every row with a leftmost black cell. Checked again at 15:15 UTC as for P228.
   R30-20261227-1282bb bounds the period of a column that is periodic, and refuses none in a finite window. No match.
 - **Posted (M374).** S55 is [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), kit PR [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841). S56 is [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960), kit PR [#842](https://github.com/WolframInstitute/Rule30PrizeKit/pull/842).
+
+
+## P230 · 2026-12-27 · White runs limited by the ancestors of the all-black row
+
+- **Ours.** M376 ([note](research/phase2/tensor/r407a/ancestry/README.md)), KERNEL CHECKED, unread by a second model. Every row that becomes all black after
+  1 to 1,015,809 ticks repeats every 192 cells. So a white run of length L from age a at edge distance m has 5L + 4H ≤ 5m + 16
+  for H ≤ 1,015,809, a ≥ 2H + 219 and m ≥ 398H + 76,037.
+- **Known.** `Rule30VacuumGapAncestry` (bair82) carries a black slab back to a periodic template under a period cap and gives the
+  single seed's gap margin from it. It instantiates no cap. `Rule30InverseDoublingPause` (bair82) allows one doubling in three levels.
+  S57 (`Rule30ClockReach`) has L + 14⌊log₂ a⌋ + 87,656 ≤ m. Its margin is larger below m ≈ 4.4·10⁷ and again past a ≈ 2^51,784.
+- **Nearby on the portal.** R30-20261227-f17e26 (Mateus Vieira with Claude) charges the same doublings to colour changes of a periodic
+  column. R30-20261126-19e94d (Jacob Dyer and collaborators) has L ≤ m + 2 in every column.
+- **Found by.** Kit main `9e92729` and all 759 portal entries, 27 December 20:22 UTC. No match for the census or the margin.

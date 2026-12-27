@@ -214,3 +214,8 @@ near k+4p+3. Some wait is needed, since forbidden rows do occur at age T itself.
 interval, and its histories are shorter than W(p) at every p tried. The reviewer suggests a direct argument on the
 row, without carrying the clock across it. A wait of C·p would give the coefficient 28 with no log log correction.
 So there are two routes: G′*(p) ≤ C·p·log₂ p for the slab, or a linear wait for the whole row.
+
+## Addendum: the wait can be avoided (M376)
+
+[White runs limited by the ancestors of the black row](ancestry/README.md) needs no clock and no wait. The margin is at
+least 812,644 from age 404,368,019, kernel checked. The bound W(p) ≤ C·p·log₂ p stays open, and so does a larger logarithm.

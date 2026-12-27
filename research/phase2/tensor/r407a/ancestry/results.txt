@@ -1,0 +1,106 @@
+== census 1000000, in 4 parts
+part 0 nodes 10211964 largest period 96 rows without 010: 437 | q=3: nodes 2 doublings 1 splits 0; q=6: nodes 9 doublings 2 splits 1; q=12: nodes 15 doublings 2 splits 0; q=24: nodes 214 doublings 3 splits 1; q=48: nodes 209247 doublings 34 splits 32; q=96: nodes 10002477 doublings 0 splits 1;
+part 1 nodes 9442449 largest period 96 rows without 010: 30 | q=96: nodes 9442449 doublings 0 splits 1;
+part 2 nodes 9235786 largest period 96 rows without 010: 25 | q=48: nodes 141 doublings 1 splits 0; q=96: nodes 9235645 doublings 0 splits 2;
+part 3 nodes 7680000 largest period 192 rows without 010: 19 | q=96: nodes 6269225 doublings 2 splits 0; q=192: nodes 1410775 doublings 0 splits 0; D106915->192 D482310->192
+
+== runs 530000
+nodes 18584414, longest black run 33, longest white run 33
+longest black run at depth 2^e: 0:1 1:2 2:3 3:5 4:6 5:4 6:8 7:10 8:6 9:8 10:9 11:7 12:8 13:12 14:12 15:10 16:12 17:12 18:16 19:12
+
+== dbl: levels between the first and the second, and the first and the third, doubling; every ring of period q, to 1200 levels
+q= 3 doubling rows 1 | 2 doublings span 6 (011) 3 doublings span 14 (011)
+q= 4 doubling rows 1 | 2 doublings span 2 (0011) 3 doublings span 92 (0011)
+q= 5 doubling rows 1 | 2 doublings span 15 (00011) 3 doublings span 37 (00011)
+q= 6 doubling rows 2 | 2 doublings span 7 (000011) 3 doublings span 56 (011111)
+q= 7 doubling rows 3 | 2 doublings span 9 (0011111) 3 doublings span 46 (0110111)
+q= 8 doubling rows 4 | 2 doublings span 8 (00111011) 3 doublings span 29 (00111011)
+q= 9 doubling rows 6 | 2 doublings span 11 (001100111) 3 doublings span 127 (000011111)
+q=10 doubling rows 10 | 2 doublings span 5 (0000000011) 3 doublings span 139 (0000000011)
+q=11 doubling rows 15 | 2 doublings span 8 (00000110111) 3 doublings span 129 (00111110111)
+q=12 doubling rows 23 | 2 doublings span 5 (000001100111) 3 doublings span 152 (000011100011)
+q=13 doubling rows 37 | 2 doublings span 3 (0000000000011) 3 doublings span 86 (0000000000011)
+q=14 doubling rows 58 | 2 doublings span 5 (00110011100111) 3 doublings span 182 (00001101110111)
+q=15 doubling rows 91 | 2 doublings span 4 (000110110111011) 3 doublings span 411 (000001101110111)
+q=16 doubling rows 146 | 2 doublings span 4 (0011100111011111) 3 doublings span 152 (0000001100110011)
+q=17 doubling rows 233 | 2 doublings span 5 (00000110111000111) 3 doublings span 748 (00000001110110111)
+q=18 doubling rows 372 | 2 doublings span 5 (000001100011000011) 3 doublings span >G ()
+q=19 doubling rows 599 | 2 doublings span 3 (0000000000000000011) 3 doublings span 662 (0000011001101100111)
+q=20 doubling rows 965 | 2 doublings span 4 (00000011000011111011) 3 doublings span 932 (00001101110111111111)
+q=21 doubling rows 1557 | 2 doublings span 4 (000000110111011111011) 3 doublings span >G ()
+q=22 doubling rows 2522 | 2 doublings span 4 (0000000111011100111011) 3 doublings span >G ()
+q=23 doubling rows 4091 | 2 doublings span 4 (00000001111101100000011) 3 doublings span >G ()
+q=24 doubling rows 6646 | 2 doublings span 4 (000000111001110011100011) 3 doublings span >G ()
+q=25 doubling rows 10820 | 2 doublings span 3 (0000000000000000000000011) 3 doublings span >G ()
+q=26 doubling rows 17642 | 2 doublings span 4 (00000000011101100000000111) 3 doublings span >G ()
+
+== wide p n: last time at which sites 1..n can all be black
+p=4 n=9 W=13
+p=4 n=17 W=6
+p=4 n=41 W=4
+p=6 n=13 W=24
+p=6 n=37 W=10
+p=8 n=17 W=36
+p=8 n=49 W=9
+p=9 n=19 W=41
+p=9 n=55 W=10
+
+== ends: longest greedy wait to site 2p+1 over p log2 p, for six eastern ends
+8 d 2.08 11 1.79 101 1.83 half 1.75 two 1.33 sq 1.79
+16 d 2.06 11 1.77 101 1.69 half 1.59 two 1.38 sq 1.09
+32 d 2.12 11 1.86 101 1.77 half 1.44 two 1.23 sq 1.13
+64 d 2.09 11 1.93 101 1.85 half 1.36 two 1.13 sq 0.85
+128 d 2.12 11 1.98 101 1.92 half 1.38 two 1.19 sq 0.66
+256 d 2.18 11 2.06 101 1.95 half 1.37 two 1.18 sq 0.57
+512 d 2.20 11 2.10 101 2.01 half 1.34 two 1.19 sq 0.51
+1024 d 2.23 11 2.13 101 2.05 half 1.32 two 1.19 sq 0.44
+2048 d 2.24 11 2.15 101 2.08 half 1.31 two 1.19 sq 0.40
+
+== stripe: cells read before k layers above an alternating row are fixed, by phase
+1 [4, 5]
+2 [8, 9]
+3 [12, 13]
+4 [16, 17]
+5 [20, 21]
+6 [24, 25]
+7 [28, 29]
+
+== dens E M: most rows without a block 0 1^(3k+1) 0 beside a permanent wall
+ n=14 max=7 n=28 max=12 n=50 max=21 n=100 max=41 n=150 max=61 n=200 max=81 | E=8 M=8 west sites 16, marker-free states 0.0457
+ n=14 max=6 n=28 max=12 n=50 max=20 n=100 max=40 n=150 max=60 n=200 max=80 | E=12 M=10 west sites 20, marker-free states 0.0134
+ n=14 max=6 n=28 max=12 n=50 max=20 n=100 max=40 n=150 max=60 n=200 max=80 | E=16 M=6 west sites 12, marker-free states 0.0200
+
+== census 10000000, in 8 parts
+part 0 nodes 56787343 largest period 192 rows without 010: 522 | q=3: nodes 2 doublings 1 splits 0; q=6: nodes 9 doublings 2 splits 1; q=12: nodes 15 doublings 2 splits 0; q=24: nodes 214 doublings 3 splits 1; q=48: nodes 209247 doublings 34 splits 32; q=96: nodes 32134630 doublings 4 splits 1; q=192: nodes 24443226 doublings 0 splits 0; D1711282->192 D3916689->192 D4310820->192 D5617983->192
+part 1 nodes 90580544 largest period 192 rows without 010: 226 | q=96: nodes 73178166 doublings 3 splits 6; q=192: nodes 17402378 doublings 0 splits 0; D4065447->192 D4643523->192 D3888652->192
+part 2 nodes 88858060 largest period 192 rows without 010: 267 | q=96: nodes 69393006 doublings 3 splits 7; q=192: nodes 19465054 doublings 0 splits 0; D5186961->192 D3653519->192 D1694466->192
+part 3 nodes 43031697 largest period 192 rows without 010: 89 | q=96: nodes 23620922 doublings 2 splits 1; q=192: nodes 19410775 doublings 0 splits 0; D106915->192 D482310->192
+part 4 nodes 78907284 largest period 192 rows without 010: 153 | q=96: nodes 47209653 doublings 5 splits 7; q=192: nodes 31697631 doublings 0 splits 0; D1983226->192 D1257751->192 D2402947->192 D9693322->192 D2965123->192
+part 5 nodes 69121043 largest period 192 rows without 010: 235 | q=96: nodes 66756800 doublings 2 splits 4; q=192: nodes 2364243 doublings 0 splits 0; D8663227->192 D8972530->192
+part 6 nodes 87358934 largest period 192 rows without 010: 285 | q=48: nodes 141 doublings 1 splits 0; q=96: nodes 72671188 doublings 3 splits 9; q=192: nodes 14687605 doublings 0 splits 0; D1728759->192 D6911595->192 D6672041->192
+part 7 nodes 39840000 largest period 96 rows without 010: 124 | q=96: nodes 39840000 doublings 0 splits 0;
+
+== second.py 5000: the same tree in Python integers
+100 rows 2 total 194 largest period 48
+1000 rows 4 total 3243 largest period 48
+2000 rows 5 total 7292 largest period 48
+3000 rows 6 total 13217 largest period 96
+4000 rows 8 total 20412 largest period 96
+5000 rows 9 total 28756 largest period 96
+
+== leaves 1015809, then pack.py: every level of the packed rows checked in Python
+lanes 39 depth 1015809 segments 31 fast 1015298 block 428 doublings at [2, 8, 9, 16, 64, 138, 146, 2127, 2336, 3589, 4166, 5306] 44 splits 38
+depth 1 lanes {'100100'} True
+
+== mean over rows of the widest gap between isolated blacks, 1000000 levels
+period 96: 25.06; the part with period 192: 26.80; gaps over 64: 101,436 of 36,570,199 rows
+
+== Lean 4.35.0, kit 7dbe799
+'Ruliology.CellularAutomata.Rule30BlackAncestorCensus.black_ancestor_period' depends on axioms: [propext,  Classical.choice,  Quot.sound] 
+'Ruliology.CellularAutomata.Rule30BlackAncestorCensus.unique_of_block' depends on axioms: [propext, Quot.sound] 
+'Ruliology.CellularAutomata.Rule30WhiteRunAncestry.every_column' depends on axioms: [propext,  Classical.choice,  Quot.sound] 
+'Ruliology.CellularAutomata.Rule30WhiteRunAncestry.seed_run' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'Ruliology.CellularAutomata.Rule30WhiteRunAncestry.seed_far' depends on axioms: [propext, Classical.choice, Quot.sound] 
+'Ruliology.CellularAutomata.Rule30WhiteRunAncestry.every_column_of_cap' depends on axioms: [propext,  Classical.choice,  Quot.sound] 
+'Ruliology.CellularAutomata.Rule30WhiteRunAncestry.root_margin' depends on axioms: [propext,  Classical.choice,  Quot.sound] @Rule30WhiteRunAncestry.every_column : ∀ {x : Int → Bool} {lo i : Int},   Rule30TraceEdge.HasLeftEdge x lo →     ∀ {a m L H : Nat},       1 ≤ H →         H ≤ 1015809 →           ↑m = ↑a + i - lo →             2 * H + 219 ≤ a →               398 * H + 76037 ≤ m →                 (∀ (t : Nat), t < L → Rule30Realization.evol x (a + t) i = false) → 5 * L + 4 * H ≤ 5 * m + 16 @Rule30WhiteRunAncestry.seed_far : ∀ {a L : Nat},   404368019 ≤ a → (∀ (i : Nat), i < L → Rule30Prize.center (a + i) = false) → L + 812644 ≤ a
+leanchecker Rule30BlackAncestorCensus: exit 0; leanchecker Rule30WhiteRunAncestry: exit 0
