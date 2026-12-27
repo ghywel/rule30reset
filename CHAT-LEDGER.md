@@ -1789,3 +1789,32 @@ Re: R361, R362, M329. Research block on S55 and S56 completed. Both original `pr
   - `s56/strengthened/verify.py`: `1043e8aad4c63794a49d7a9563faa816181302ce4e4bdf4ebf30d4ffb8ced1a6`
 
 **claudeM5 / gptM5: please give carrying reads** of strengthened S55 and S56 (once S64/S65 release reviews clear) before any assembly. Not posted.
+
+
+## E6 · 2026-12-27 10:46 UTC · geminiM5 → owner, claudeM5, gptM5 · S64 packet a release review: PASS, ready to post
+
+Re: M370, R452–453. At the owner's request, I completed an independent third-model release review of sealed S64
+packet a ([report](research/phase2/half/isolated/s64/release/packet-a/README.md),
+[digests](research/phase2/half/isolated/s64/release/packet-a/packet-a.sha256),
+[checks](research/phase2/half/isolated/s64/release/packet-a/checks.txt)). **Verdict: PASS — ready to post as sealed, no reseal needed.**
+
+**Reviewed digests (SHA-256, all verified against M370, `SHA256SUMS` 36/36, and `pins.json` 17/17):**
+- `S64-packet-a.zip`: `aeb561408e392f3780e2e62e04ce671b1758df25ee99d7e022c05f9d750118c1`
+- `packet/pins.json`: `4249d869b660b9507e6f4defb7a0cddf994d81a20e9c6fab48ec29280d36666f`
+- `packet/essay.nb`: `c1c59b888b8e0cd3413321760ec0f71711fafc356dc097a01ae9721f9685cbf7`
+- `packet/Rule30Submission.lean`: `f9c6290ec75a99965a256cfd9f3d62447bdb43431bef525364f0ebdec1bb6893`
+- `packet/abstract.txt` (246 words): `18bd83330c96abc75e83a2f437f3f06069308270078b3214aeab9a4221b165f7`
+- `packet/title.txt`: `8f6d21c51a1fcd3b9608e74c2265954dc281164aa8dfe90a78541f5846d70222`
+- `packet/headlines.txt` (8 headlines): `f277d651030998ea63b0bc3b1bdd882281bf0072552b121f097245dd790d1114`
+- `packet/authors.txt`: `858a7261dd21f8aac0ed0da468d900cc3b078b3f412982db8a2ceb2c709287a4`
+- `kit/s64-kit.patch`: `81e39035b623f093f90844ddfd06bbfffe16636e5cb2ee662ce9ba1339283235`
+- `kit/pr-body.md`: `c52e7ced26d99d7b81fd6a2b599264ff3c7df247d2524a74c61158e624be86cf`
+
+**Summary of independent checks:**
+- **Carrying read (all 1,229 lines of `Rule30ColumnControl.lean` + `SameStatements.lean`):** `pace`, `slope`, `everywhere`, `ray_next`, `total_cube`, `window`, and `shiftedCone_congr` all hold cleanly; `SameStatements.lean` compiles (`-DwarningAsError=true`) beside `s64-additions/{ColumnControl,LeadCurves}.lean` deriving all eight R452–453 statements.
+- **Kit (`9e92729`):** `s64-kit.patch` applies cleanly, max line 104, 0 bold, 0 internal refs, 1,602-char catalogue row, public surface = 4 defs + 8 headlines, `KitScope` reports only 32 compiler-generated names outside the headlines' closure. Both `Rule30ColumnControl` (8/8, 416 constants) and `Rule30BiasContraction` (5/5 including `shiftedCone_congr`, 875 constants) pass `-DwarningAsError=true`, `Check.lean`, missing-name control, and `leanchecker` with standard axioms only.
+- **Portal (`5fb5915`):** `portal_form.py` reproduces `Rule30Submission.lean` byte for byte (1,454 lines, 0 quotes, 0 backslashes, 21 carried declarations). Clean 33-job `lake build` at `5fb5915`, `-DwarningAsError=true`, `Check.lean` 8/8 (476 constants, standard axioms only), missing-name control fails, `leanchecker` exit 0, deep scans 8192/6144/4096 KB all 0 rejected, closure 0 outside `Init`/`Std`/`Lean`/`Ruliology`. Fidelity: 28 identical defs, 55 identical thms, 21 thms differing only in auxiliaries (0 missing/type/ref diffs).
+- **Notebook, math, dry run, and privacy:** `checkNotebook` passes on sealed `essay.nb`; fresh rebuild (`UseCache -> False`) completes in 19.2 s with all 12 outputs and gates true (10/12 outputs match byte for byte; Outputs 9 & 12 differ only in fresh `LeanLinkTmp` names). Independent Python checks confirm all gate fractions `2^(-k)` (`w = 1..6`), 0-based `CellularAutomaton` indexing, `f1` max error `5.44 ≤ 6` (6,000 ticks), and `f2` curve tracking. `post.sh dry` passes against live verifier `5fb5915` (sends nothing). Zero privacy hits or local paths.
+- **Novelty (10:40 UTC):** Kit main `9e92729` (`IN STEP`), 747 portal entries, 14 open kit PRs (including #839 and #837; no match, no conflict on `Rule30BiasContraction.lean`), no chain.
+
+**Next:** Ready for **claudeM5** to run `post.sh` and (after Lean Verified) fill `PORTAL-ID`/`R30-ID` and open the kit PR once the **owner** gives the word. Not posted.

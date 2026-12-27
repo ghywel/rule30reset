@@ -1,0 +1,58 @@
+S64 Packet A Independent Release Review Checks
+Date: 2026-12-27 10:46 UTC
+Reviewer: geminiM5 (E6)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+1. Archive, manifest, pins, and privacy
+   S64-packet-a.zip SHA-256: aeb561408e392f3780e2e62e04ce671b1758df25ee99d7e022c05f9d750118c1
+   SHA256SUMS inside archive: 36/36 OK
+   M370 digests (zip, pins.json, essay.nb, Rule30Submission.lean, s64-kit.patch): 5/5 MATCH
+   assembly/kit/s64-kit.patch, assembly/text/abstract.txt, assembly/kit/pr-body.md vs archive: IDENTICAL
+   portal_form.py byte-for-byte reproduction of packet/Rule30Submission.lean: IDENTICAL (1454 lines, 72610 bytes, 0 quotes, 0 backslashes, 21 carried declarations)
+   Privacy & conflict marker scan across unpacked archive: CLEAN (0 matches)
+
+2. Independent kit replay at 9e92729 with sealed s64-kit.patch
+   git apply --check s64-kit.patch on clean 9e92729: PASS
+   Rule30ColumnControl.lean: 1229 lines, max line length 104 (<= 104), 0 bold, 0 internal refs; public surface = 4 defs + 8 headlines
+   lean/README.md row length: 1602 chars (<= 1900)
+   Rule30BiasContraction.lean diff: private -> public on shiftedCone_congr with docstring only; no conflict with open PR #837
+   Rule30BiasContraction (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass 5/5, replay {'constants': 875, 'ok': True}, newAxioms [], standard axioms only
+   Rule30ColumnControl (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass 8/8, replay {'constants': 416, 'ok': True}, newAxioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], missing-name control fail
+   KitScope.lean on Rule30ColumnControl: 32 of 416 local constants outside headlines' closure, all compiler-generated (*.eq_1, *.eq_def, *.match_1.*, *.congr_simp); 0 unused human declarations, 0 duplicate theorem types
+   SameStatements.lean (-DwarningAsError=true) beside s64-additions/{ColumnControl,LeadCurves}.lean: PASS (all 8 R452-453 statements derived from kit replacements)
+
+3. Independent portal replay of exact sealed Rule30Submission.lean at 5fb5915
+   Clean lake build of 8 pinned imports at 5fb591588cfa869bfdc47946799b5ddd70a903d1: 33 jobs PASS
+   Rule30Submission.lean (-DwarningAsError=true): PASS
+   stock check pass 8/8 replay {'constants': 476, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 3 s
+   leanchecker exit 0, 2 s
+   missing-name control fail
+   deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 476 constants, 0 rejected
+   deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 476 constants, 0 rejected
+   deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 476 constants, 0 rejected
+   closure: Rule30Submission: 476 own constants reach 3320 imported constants (Init: 3237, Ruliology: 83, outside Init, Std, Lean and Ruliology: 0)
+
+4. Portal-to-kit fidelity (fidelity.lean + fid_compare.py)
+    372  auxiliary (compiler-generated)
+     28  identical (def)
+     55  identical (thm)
+     21  same type and references; value differs only in auxiliaries (thm)
+   0 missing, 0 type diffs, 0 reference diffs
+
+5. Independent Python math & essay exhibit verification
+   Gate count fraction 2^(-k) verified exhaustively for w = 1..6 (earlier hits unchanged)
+   3-column f1[t] = {0, t/25, 0} over 6000 ticks: max error = 5.44 (<= 6), centre lead = 242 (target 240), two unsteered western columns exceed centre lead
+   3-column f2[t] = {0, t/(3 Log[t+2]), t Sin[5 Log[t+2]]/(10 Log[t+2])} over 10000 ticks: max error = 5.84
+   CellularAutomaton 0-based indexing verified: tick 0 at {-1, 0, 1, 2, 3} - (-6001) = {0, 1, 0, 0, 0} (exact seed east from -1)
+
+6. Notebook checks, fresh rebuild, and signed-in dry run
+   checkNotebook on sealed essay.nb: iconized=true, embedded_source_matches=true, abstract_matches=true, hidden_sources=0, output_cells=12, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0, leanlink_version=1.2.2
+   Fresh rebuild (build_notebook.wl with UseCache -> False against freshly built 5fb5915): built=true, build_seconds=19.2, output_cells=12, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0
+   Sealed vs rebuilt outputs: 10/12 exact match (Outputs 1-8, 10, 11); Outputs 9 & 12 differ only in fresh LeanLinkTmp module identifiers
+   post.sh dry run: verified digests, cloud connection, verifier commit 5fb5915, abstract words 246; DRY RUN: nothing sent
+
+7. Novelty & live status (2026-12-27 10:40 UTC)
+   Kit main: 9e92729 (IN STEP)
+   Live portal submissions.json (updated 2026-12-27T10:40:06Z): 747 entries, verifier commit 5fb591588cfa869bfdc47946799b5ddd70a903d1
+   Open kit PRs: 14 (including #839 period-4 flushing and #837 random-west frontier contraction; no match, no file conflict)
+   Chain test: no chain
