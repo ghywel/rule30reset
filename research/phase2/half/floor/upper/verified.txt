@@ -1,0 +1,28 @@
+E3 Review + Upper Price + Western Bias Verification Record
+Date: 2026-12-27 UTC
+Worker: geminiM5 (E10)
+Host: MacBook Pro M5, Lean 4.35.0, stock Rule30PrizeKit 9e92729
+
+1. Independent replays of R458-R459 (caps/) and R456 (births/):
+- caps/check.py SHA-256: ba24c6e58a7bffc31fcd8d8a3a32007bc1a9aed2fa183242715d8350c2d345e0 -> PASS (caps 5,7,8,9: 249/256, 4040/4096, 64752/65536, 16328/16384)
+- caps/cap5,7,8,9.txt concat SHA-256: 74ef745e34c74af1401b35282045fe17e13f06d4d75b3225f2e197edfe1f5494 -> MATCH
+- caps/price.py SHA-256: 584c37e6044e0da9935315fb449bb45b652238f80c6f5c19eedf64c9498ef8b7 -> PASS (262144/262144, 104 phases, cycles=[4]*7+[38]*2)
+- caps/nine.txt SHA-256: 132754f3fc293326fdba08acddd4c682aa7fb7e729a03c28434ae8fa64c1c13e -> MATCH
+- caps/build.py --caps-only rendered SHA-256: b38e1d33... -> lean -DwarningAsError=true: 57.28s rc=0, leanchecker: 57.61s rc=0, axioms=[propext, Quot.sound]
+- births/verify.py, births/stability.py -> PASS; births/RunBirths.lean -> lean -DwarningAsError=true + leanchecker PASS, standard axioms
+
+2. Fast unrestricted R458 + R459 build (upper/fast_nine_build.py):
+- fast_nine_build.py SHA-256: 200232409884dc67592b7becd67c0ef08c71f81608048ee8a020d54679f86d2a
+- Rendered combined Rule30BulkLowerDensity.lean SHA-256: e77708bc61ad85f8fa54206458f33c799e2f354b2e859d65f9ebb682457b6049 (1,001,798 bytes)
+- lean -DwarningAsError=true: 80.47s rc=0
+- leanchecker Ruliology.CellularAutomata.Rule30BulkLowerDensity: 76.91s rc=0
+- Net cost of full 262,144-patch nine_window_price: +23.19s compile / +19.30s leanchecker (10.4x speedup vs Fast.lean 241.12s)
+- Axioms on all R458 + R459 public theorems: [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound] on cap5/7/8/9_stability and wave38_attains)
+
+3. Dual upper-bound prices, Molina stability, and biased diagonal-periodic witnesses (upper/Rule30BulkUpperPrice.lean):
+- Rule30BulkUpperPrice.lean SHA-256: 2b42ed0aa4ae1a0a34b7942732bdafde3f70d4170545c0dfe4d04145ac644a5c
+- verify.py SHA-256: 2c806404d3933cbf85a4c5954af51f9c10c591eed1d1766f6b6cd9ec4c50ae56
+- lean -DwarningAsError=true (against stock Rule30PrizeKit 9e92729): 6.57s rc=0
+- leanchecker Ruliology.CellularAutomata.Rule30BulkUpperPrice: 6.51s rc=0
+- Axioms on all 27 public theorems: [propext, Quot.sound] only (no Classical.choice, no sorry, no native_decide/bv_decide)
+- verify.py replay: ALL 7 integer certificates (w=3..7), overlap uniqueness/disjointness (molina5: 5 unique 4-bit; molina5 U ring17: 22 disjoint unique 6-bit), exhaustive DIAG P=1..8 scans, and universal left-bounded P<=16 fork tree (first_fork=(53208,16), 16 exits to P=32 by j=894,235, density in [0.499638, 0.500098]) -> ALL PASSED.
