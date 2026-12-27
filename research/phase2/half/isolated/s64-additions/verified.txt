@@ -1,0 +1,13 @@
+Kit 9e92729, leanprover/lean4:v4.35.0
+M366 as supplied
+ColumnControl · 499 constants · control, follow_alone, isolated, restless, stages, everywhere
+Proposed replacement and independent extensions
+ColumnControl · 520 constants · controlWeighted, control, soloScale_eq, follow_alone, isolated, restless, stages, everywhere
+LeadCurves · 50 constants · trackCurves
+Swings · 90 constants · swingTimes, oscillating
+Returns · 42 constants · lead_count, half_of_lead, allReturns
+Channel · 49 constants · channels, channel_separation
+Assembled eight-theorem core in the kit namespace
+Rule30ColumnControl · 566 constants · controlWeighted, control, follow_alone, isolated, restless, stages, everywhere, trackCurves
+All passed leanchecker and Check.lean as partial claims. Standard axioms only. All missing-name controls rejected.
+Every row, widths 1–9 · toggling input 2k preserves earlier hits and changes hit k on exactly 2^-k of rows.

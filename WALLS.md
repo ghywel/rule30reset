@@ -256,6 +256,14 @@ a positive share of right halves meets one finite left half's demand; the locks'
 serve no finite left half (K120, [the east side](research/phase2/wall4-front/east/README.md)). The seed is one row. Some local patterns recur there.
 The known recurrences leave open the specific events and growth rates that would decide its centre column.
 
+**[What a neighbourhood cannot force](research/phase2/half/isolated/s64-additions/README.md)** (R448–449, M365–366, R452–453).
+Even with the seed's east fixed, every finite band admits a nonzero centre bias with bounded
+neighbouring leads. In a band of radius r the guaranteed spin bias is 1/(4(4r+1)8^r).
+Across all fixed sites at once a single history can follow independent lead curves with uniformly
+sublinear increments to within any divergent allowance. One such history has half density and
+unbounded first returns to every level in every column. The initial west is free. It remains
+open whether one column can have fixed nonzero limiting bias with every other column balanced.
+
 **[Lag-two strip drift](research/phase2/nyquist/lag-two-strips/README.md)** (R431–R432).
 Two white cuts of clocks p and q with q/p even have an odd signed difference on every late
 2q-tick block, repeated at a fixed nonzero rate. At one parity the pair reads the white–black
