@@ -8,13 +8,18 @@ new module's source, if it is not in the checkout yet. Each reached module
 that the verifier's kit lacks is carried: its reached declarations, byte for byte in source order, each with its
 docstring, with the module system's public marks turned into private marks on the rest, in the same namespaces inside Rule30Submission, under the open, variable and include lines in force there.
 A declaration runs to the next top-level item. In the modules the verifier's kit has, every reached declaration must be
-there already, with the same text. Rule30BulkLowerDensity is carried whole.
+there already, with the same text, except that Rule30PaddedWords predates its encAt_unique lemma on the
+verifier. Carry only that lemma in its original namespace with the one required open line (kit PR #531).
+Rule30BulkLowerDensity is carried whole. GPT review revision for S65.
 """
 import collections, os, re, sys
 K = sys.argv[1] + '/Ruliology/CellularAutomata/'
 PIN = sys.argv[3] + '/Ruliology/CellularAutomata/'
 NS = 'Ruliology.CellularAutomata.'
 CARRY = [  # module, what
+ ('Rule30AntitheticGreenAndTauberian', 'the local spin identity (G.P.J.W. Quint with Gemini)'),
+ ('Rule30PaddedWords', 'uniqueness of a strip encoding (kit PR #531)'),
+ ('Rule30MultiStrainHealing', 'the checkerboard (G.P.J.W. Quint with Gemini)'),
  ('Rule30BulkStationaryDensity', 'counts in stationary rectangles (Mateo Molina with GPT)'),
  ('Rule30ConePacking', 'black cells in the light cone (Dusty Galindo with OpenAI Codex)'),
  ('Rule30LocalBlackMass', 'black cells about a black cell (Trevor Cappallo with OpenAI Codex and ChatGPT)'),
@@ -90,7 +95,13 @@ counts = {}
 
 
 def carry(mod):
-    assert not os.path.exists(path(PIN, mod)), ('in the pin', mod)
+    if mod == 'Rule30PaddedWords':
+        # The pin has the old module, without this lemma (kit PR #531).
+        lemma = NS + mod + '.encAt_unique'
+        assert {x for x in reach[mod] if not GEN.search(x)} == {lemma}
+        assert lemma not in {d[0] for d in decls(path(PIN, mod))}
+    else:
+        assert not os.path.exists(path(PIN, mod)), ('in the pin', mod)
     sealed = 'public section' not in open(path(K, mod)).read()  # there, only what is marked public is public
     ds = decls(path(K, mod)); own = {d[0] for d in ds}
     want = {n for n in reach[mod] if n in own or not (GEN.search(n) or any(n.startswith(o + '.') for o in own))}
@@ -106,6 +117,8 @@ def carry(mod):
     for name, ns, body, scope in ds:
         if name not in want: continue
         sc = tuple(x for x in map(scoped, scope) if x)
+        if mod == 'Rule30PaddedWords':
+            sc = ('open Rule30ParametricStripCertificates',)
         if sealed: body = re.sub(r'^(?=(?:theorem|def) )', 'private ', body, count=1, flags=re.M)
         body = re.sub(r'^(?:@\[expose\] )?public ', '', body, flags=re.M)
         if groups and groups[-1][:2] == (ns, sc): groups[-1][2].append(body)

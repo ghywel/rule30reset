@@ -3,8 +3,8 @@ import Ruliology.CellularAutomata.Rule30BulkLowerDensity
 /-! Each theorem of the module read in M368 follows, by definition unfolding only, from the theorem that replaces it. -/
 open Ruliology.CellularAutomata
 example : type_of% @CutM368.bulk_lower_no_white_run_local := @Rule30BulkLowerDensity.bulk_lower_no_white_run
-example : type_of% @CutM368.altZ_no_two_whites := @Rule30BulkLowerDensity.checkerRow_no_two_whites
-example : type_of% @CutM368.altZ_attains := @Rule30BulkLowerDensity.checkerRow_attains
+example : type_of% @CutM368.altZ_no_two_whites := @Rule30BulkLowerDensity.altZ_no_two_whites
+example : type_of% @CutM368.altZ_attains := @Rule30BulkLowerDensity.altZ_attains
 example : type_of% @CutM368.bulk_lower_asymptotic_local := @Rule30BulkLowerDensity.bulk_lower_of_black_mass
 example : type_of% @CutM368.bulk_lower_no_six_whites_local := @Rule30BulkLowerDensity.bulk_lower_no_six_whites
 example : type_of% @CutM368.wave25_no_six_whites := @Rule30BulkLowerDensity.wave25_no_six_whites

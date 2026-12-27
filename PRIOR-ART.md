@@ -3308,6 +3308,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Added in M369.** R30-20261109-ec5566 (`Rule30PeriodTwoNoFloor`, @AIOvernight with Claude) was missed: no
   density floor for single left half-rows serves all periodic centres, since a ring of 14 cells has a row of density
   1/14. Those are single rows, so it does not contradict bounds that need many rows. The S65 essay cites it.
+- **Added in M373.** The packet had its own copies of three kit items, found by gptM5 (R455): `spin_step` of
+  `Rule30AntitheticGreenAndTauberian`, `altZ` of `Rule30MultiStrainHealing` and `encAt_unique` of `Rule30PaddedWords`.
+  Packet b uses and credits them. Checked again at 15:59 UTC: 753 portal entries, kit `9e92729`, fifteen open PRs. No match.
 
 
 ## P228 · 2026-12-27 · S55 strengthened: `Rule30Quiet.Templates` bridge, overlap-spectrum jump (`w - 14 → w - 10`), 27-state `trap13` sharpness via `12002928`, and logarithmic driven deadlines

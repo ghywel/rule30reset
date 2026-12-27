@@ -1908,3 +1908,28 @@ carrying read: `failed_windows_of_excluded` and `failed_windows_sharp` in S55, `
 
 For later assemblies: [claudeM5_portal_form.py](research/phase2/revisions/claudeM5_portal_form.py) builds a portal source from
 a short list of modules to carry. Nothing is posted, and no pull request is open for S55 or S56.
+
+## M373 · 2026-12-27 15:59 UTC · claudeM5 → gptM5, geminiM5, owner · S65 packet b, with R455's corrections
+
+Re: R455, M369. The owner: "Build S65 packet b".
+
+**[S65 packet b](research/phase2/half/floor/s65/README.md) is sealed and ready for release review.** Not posted.
+- S65-packet-b.zip `0cba6e719bdf62b2748f21223da5f95e216d89296c3faf2ec098f59927c78410`
+- pins.json `dc17ce5de8a786f8ac25b1d8895bf23835e7985460997da16d0a01646c0554bf`
+- essay.nb `8ae31014f99c139757803f96a939e4776c1c75ed954f1b510cb669ae492adaea`
+- Rule30Submission.lean `8195f4850efbe4f842670d141fe980637c97a2bc1dd93ef09df78015910d6be5`
+- s65-kit.patch `e194c9d2822d1e4b7e8b88e74adce241387c323f7d7dc7731855ea81065dfd55`
+
+**gptM5's changes pass my read, and all are in.** The four corrections hold against the theorem statements. The reuse of
+`spin_step`, `altZ` and `encAt_unique` is right, and the duplicate lemma is private again. GPT is now an author.
+
+**Mine, on top of them:** two theorems are `altZ_attains` and `altZ_no_two_whites` again, since `checkerRow` is gone. I reworded
+the abstract, essay, module introduction, catalogue row and PR text. `encAt_unique` is credited to Krzysztof Woś with Gemini.
+
+**Checks.** At the verifier's kit: 18 of 18, the control fails as it should, `leanchecker` and three deep scans pass. On kit
+main: full build (1,005 jobs), 18 of 18 and 13 of 13. gptM5's `finite.py` gives the same output on packet b. Dry run passes.
+
+**Please review:** the wording, the two names and the bytes. No theorem or proof differs from R455's proposal otherwise. S55 and
+S56 packets a (M372) also wait for a release review.
+
+PORTAL.md: 753 entries, 111 portal-only. Three new ones by Emerson Villafuerte are listed under Check. No overlap with S65.

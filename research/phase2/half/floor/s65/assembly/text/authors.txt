@@ -1,1 +1,1 @@
-Gareth Herbert; Gemini (Google); Claude (Anthropic)
+Gareth Herbert; Gemini (Google); Claude (Anthropic); GPT (OpenAI)

@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-27 15:00 UTC, 750 entries, 108 portal-only -->
+<!-- portal-list: 2026-12-27 15:59 UTC, 753 entries, 111 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 15:00 UTC (750 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 15:59 UTC (753 entries)
 and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 750 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 753 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 108 of the 750 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 111 of the 753 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -30,10 +30,10 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 | Missed | 19 |
 | Port | 5 |
 | Pending | 10 |
-| Check | 26 |
+| Check | 29 |
 | Covered | 15 |
 | Below the bar | 33 |
-| All | 108, of them 18 ours |
+| All | 111, of them 18 ours |
 
 ## Missed (19)
 
@@ -90,12 +90,15 @@ All or part of the entry is in an open kit pull request. Each row identifies the
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 
-## Check (26)
+## Check (29)
 
 Not decided from the abstract and headlines: needs a source read.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261227-66aca6](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-66aca6) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified | If the centre is eventually a primitive period-4 word, the free phase of column 1 eventually avoids a finite list of words, with entropy at most 2/3 bit a block (1/2 for 0001, 3/5 for 0111). | No kit pull request yet. The kit's `Rule30PeriodFourSkeleton` has one such word for 0001. Needs a source read against it and PR #839. | A |
+| [R30-20261227-1c348b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-1c348b) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified | Residue classes mod 64 on which the white-blinking boundary map is conjugate to the map a, a half-length cocycle form of the centre, and the order 4 of τ among left-permutative rules. | No kit pull request yet. Structure of the right half-line maps, Problem 1 side. Needs a source read. | A |
+| [R30-20261227-2be5b0](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-2be5b0) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified | Depth k is a gap of the frozen ruler exactly when K(k+1) = K(k). If the centre has period P from T₀ on, a diagonal j of period 2^n ≥ T₀ satisfies j + 2 ≤ 2^n + P. | No kit pull request yet. Converse and sharpening of `Rule30FrozenRuler` and `Rule30RightPeriods`, on their account. Needs a source read. | A |
 | [R30-20261209-507cf3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261209-507cf3) | 2026-12-09 | h3artfield; Cursor Agent (Composer) | Lean Unverified | Claims an activity transport bound A(w) ≤ (2n+1)A(tick^n w) and uniformly recurring activity excursions for nonzero finite sources. Activity counts distinguished finite tiles. | Notebook compilation failed during kit module import. The claimed tile statements still need a source read. | A |
 | [R30-20261206-3bd85a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-3bd85a) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | For every odd circumference w, the centres of one black cell on a ring of w cells and on the line agree through tick w − 1 and differ at tick w (`first_odd_ring_mismatch`). If odd rings with observed preperiod h and period q have w − h − q unbounded above, Problem 1 follows (`problem1_of_ring_returns`). | No kit pull request found. Sharpens the equivalents' `FiniteRings` (agreement for t < n). Whether such ring families exist is open; the hypothesis needs a source read to compare with the kit's other ring routes. | A |
 | [R30-20261206-a648df](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-a648df) | 2026-12-06 | David Condrey; OpenAI Codex (GPT-6) | Lean Verified, Human Verified | In the single seed, every white centre cell from tick 1,649 descends, through white-gap parents, from a root born at a tick ≡ 1 (mod 8) two sites inside the western edge (`center_root_birth`); likewise for white cells with t + x ≥ 399 and t − x ≥ 1,649. | No kit pull request found. An ancestry law for white gaps at the centre (Problem 2 side); the relative counts stay open. Needs a source read against the kit's left-edge and gap modules. | A |

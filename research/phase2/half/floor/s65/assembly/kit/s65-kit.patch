@@ -1,12 +1,12 @@
 diff --git a/lean/README.md b/lean/README.md
-index 7d732c1..320c9e2 100644
+index 7d732c1..46de190 100644
 --- a/lean/README.md
 +++ b/lean/README.md
 @@ -1088,4 +1088,5 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
  | `Rule30PeriodicGowersLowerBounds` | 2026-12-26 | Lower bounds on the cyclic Gowers sums `gowersSum d N s` (built on `Rule30P2Bridge.sumTo`) of periodic `±1` sequences. For fixed `d ≥ 2`, `q := 2 ^ (d - 1)`, `P ≥ 1`, and `N > 2 * T0` (without assuming `P ∣ N`), every `±1` sequence `s` with `s (t+P) = s t` for `t ≥ T0` obeys `((q + 1) * P) * N ^ q * gowersSum d N s + ((q + 1) * P) * N ^ (q + d) ≥ N ^ d * (N - 2 * T0) ^ (q + 1)`. So `Problem1` holds if, for every `(P, T0)`, the spins of `center` violate this at some `N > 2 * T0` (`eventually_periodic_gowers_all_N_lower_bound`). For purely `P`-periodic `±1` sequences, `m ≥ 1`, `d ≥ 1`, `(P ^ (d - 1) - (P - 1) ^ (d - 1)) * (m * P) ^ (d + 1) ≤ P ^ (d - 1) * gowersSum d (m * P) s`, with equality for every `m` at `d = 2, P = 4` on a `realize` orbit whose column 0 repeats `(0, 0, 0, 1)` (`pure_periodic_gowers_multiple_N_sharp_bound`). At `d = 2` equality holds exactly when the period block has zero cyclic autocorrelation at every nonzero shift, as `(1, 1, 1, −1)` does. Contributed by Mateo Molina with Gemini (Google) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261226-2fdf4b](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-2fdf4b). | `eventually_periodic_gowers_all_N_lower_bound`, `pure_periodic_gowers_multiple_N_sharp_bound` |
  | `Rule30ApexNonlinearityLadder`, `Rule30Certificates/ApexNonlinearityW2`, `Rule30Certificates/ApexNonlinearityW3` | 2026-12-26 | Lower bounds on the distance `D_N` from the apex `apexN N` of the `(2 * N + 1)`-bit Rule 30 light cone (equal to `evol` on any tape, `evol_eq_apexN`) to every affine function. The two rightmost bits enter the reduced apex only through their OR (`rule30_apex_walsh_or_decomposition`, `N ≥ 2`), and for `2 ≤ k ≤ N` every non-constant restriction of the reduced apex to its top `2 * k - 1` bits after a fixed prefix and a one is non-affine, so `D_N ≥ 2 * apexA1 N k` (`rule30_apex_B1na_eq_A1nc_all_nk`). Counting these restrictions gives `D_N ≥ 2 ^ (N - k + 1) * binom (N + 6 - 3 * k) (k - 2)` for `3 ≤ k < N` and `2 * (5 * (N / 8) + 1) * D_N ≥ 2 ^ N * 6 ^ (N / 8)` for `N ≥ 8` (`rule30_apex_b2_binomial_nonlinearity_bound`). Width-2 and width-3 first-hit recurrences, certified in `Rule30Certificates.ApexNonlinearityW2` and `Rule30Certificates.ApexNonlinearityW3`, give `(N - 4) * 10000 ^ (N - 17) * D_N ≥ 1778228 * 25804 ^ (N - 17)` for `N ≥ 17` and `(2 * N - 7) * 10000 ^ (N - 19) * D_N ≥ 2000000 * 26217 ^ (N - 19)` for `N ≥ 19`. These improve on `Rule30WalshFourier` (`D_N ≥ 2 ^ N`) at powers of two; for other `N`, `Rule30ConeWesternInfluence.coneApex_affine_nonlinearity` with `k` the lowest set bit of `N` gives at least `2 ^ (5 * N / 3)`. The exact values for `N ≤ 9` are close to `4 ^ N`. Contributed by Mateo Molina with Gemini (Google) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261226-9b147f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-9b147f). | `rule30_apex_walsh_or_decomposition`, `rule30_apex_B1na_eq_A1nc_all_nk`, `rule30_apex_b2_binomial_nonlinearity_bound`, `rule30_apex_w2_four_var_zero_min_25804`, `rule30_apex_w3_19var_26217_certificate` |
  | `Rule30TwoColumnEntropyEight`, `Rule30Certificates/TwoColumnEntropyEight` | 2026-12-26 | Upper bound on the number of words read down two adjacent columns of any Rule 30 spacetime `x : Int → Bool`, reusing the reconstruction of `Rule30TwoColumnEntropy`. A minimized 32,615-state width-8 eastern-strip subset automaton and 24-bit integer super-eigenvector in `Rule30Certificates.TwoColumnEntropyEight` prove `twoColCount a n ≤ 43 * 5235 ^ n / 2321 ^ n` and `twoColCount a n ≤ 43 * 203 ^ n / 90 ^ n`. This improves the base `148 / 65` of `Rule30TwoColumnEntropy` (`rate_eight_lt_seven`) and is below `20 / 17` bits per step (`rate_lt_20_17`). Contributed by Oncu Kayalar with Antigravity. | `strip7_or_words_mem`, `twoColCount_scaled_succ_eight`, `twoColCount_succ_le_eight`, `twoColCount_mul_le_eight`, `twoColCount_le_eight`, `nodup_twoColWords_le_eight`, `twoColCount_le_203_90`, `rate_eight_lt_seven`, `rate_lt_20_17` |
-+| `Rule30BulkLowerDensity` | 2026-12-26 | Lower bounds for the black count `B` of a stationary `K × N` spacetime rectangle, for any initial row, when long white runs are excluded: companions to the ceiling `3/5` of `Rule30BulkStationaryDensity`. Without five, six or eight adjacent white cells the limiting density is at least `1/2`, `12/25` or `13/28`, and `checkerRow`, `wave25Row` and the ether of `Rule30Ether` attain them. Without `2r + 1` (`r ≥ 2`) it is at least `3/(r + 4)`, with no finite check, and without `L` at least a constant times `L^(log 3/log 2 − 2)`, from `Rule30LocalBlackMass`. The value `13/28` does not hold for all periodic rows: a ring of 23 cells has period 138, longest white run ten and density `21/46 < 13/28`. The bounds hold west of two adjacent columns of a common period, and inside settled strips of rows with a leftmost black cell. Contributed by Gareth Herbert with Gemini (Google) and Claude (Anthropic) as Rule 30 Prize submission [PORTAL-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/PORTAL-ID). | `bulk_lower_no_white_run`, `bulk_lower_no_six_whites`, `bulk_lower_no_eight_whites`, `checkerRow_attains`, `wave25_attains`, `ether7_attains`, `ring23_attains`, `bulk_lower_of_black_mass`, `paired_columns_bulk_lower`, `paired_columns_period_le_three`, `paired_columns_period_four`, `settled_strip_bulk_lower`, `patch_bound` |
++| `Rule30BulkLowerDensity` | 2026-12-26 | Lower bounds for the black count `B` of a stationary `K × N` spacetime rectangle, for any initial row, when long white runs are excluded: companions to the ceiling `3/5` of `Rule30BulkStationaryDensity`. Without five, six or eight adjacent white cells the lower limit of the density, as `K` and `N` both grow, is at least `1/2`, `12/25` or `13/28`, and `Rule30MultiStrainHealing.altZ`, `wave25Row` and the ether of `Rule30Ether` attain them. Without `2r + 1` (`r ≥ 2`) it is at least `3/(r + 4)`, with no finite check, and without `L` at least a constant times `L^(log 3/log 2 − 2)`, from `Rule30LocalBlackMass`. The value `13/28` does not hold for all periodic rows: a ring of 23 cells has period 138, longest white run ten and density `21/46 < 13/28`. West of two adjacent columns of a common period `P ≥ 3`, the left one black at least once, it is at least `3/(P + 3)`. A settled strip of a row with a leftmost black cell has a finite estimate with coefficient `3/(P + 4)`. Contributed by Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI) as Rule 30 Prize submission [PORTAL-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/PORTAL-ID). | `bulk_lower_no_white_run`, `bulk_lower_no_six_whites`, `bulk_lower_no_eight_whites`, `altZ_attains`, `wave25_attains`, `ether7_attains`, `ring23_attains`, `bulk_lower_of_black_mass`, `paired_columns_bulk_lower`, `paired_columns_period_le_three`, `paired_columns_period_four`, `settled_strip_bulk_lower`, `patch_bound` |
  | `BusyBeaverLifetimes` | 10-10 | Busy-beaver lifetimes of four cellular automata. `Rule30Blocks` reuses its bit-plane simulation. | `lifetime450504084`, `lifetime5810255963295` |
 diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
 index 721b46f..9fcda0b 100644
@@ -22,13 +22,16 @@ index 721b46f..9fcda0b 100644
  # Rule 30 Prize: Lean snapshot
 diff --git a/lean/Ruliology/CellularAutomata/Rule30BulkLowerDensity.lean b/lean/Ruliology/CellularAutomata/Rule30BulkLowerDensity.lean
 new file mode 100644
-index 0000000..f022591
+index 0000000..fea4b7c
 --- /dev/null
 +++ b/lean/Ruliology/CellularAutomata/Rule30BulkLowerDensity.lean
-@@ -0,0 +1,1769 @@
+@@ -0,0 +1,1763 @@
 +module
 +
 +public import Ruliology.CellularAutomata.Rule30BulkStationaryDensity
++public import Ruliology.CellularAutomata.Rule30PaddedWords
++public import Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian
++public import Ruliology.CellularAutomata.Rule30MultiStrainHealing
 +public import Ruliology.CellularAutomata.Rule30PairedColumnRuns
 +public import Ruliology.CellularAutomata.Rule30SettledRepeats
 +public import Ruliology.CellularAutomata.Rule30FiniteConfigs
@@ -41,10 +44,12 @@ index 0000000..f022591
 +
 +Companions to the ceiling of three fifths in `Rule30BulkStationaryDensity`. `B` is the number of
 +black cells in `K` adjacent columns over `N` ticks, from any starting age, and the bounds hold for
-+every initial row.
++every initial row. A limiting density here is a lower limit as `K` and `N` both grow. Each theorem is
++an explicit inequality for finite `K` and `N`, and asks that long white runs be absent from a slightly
++wider rectangle and from the tick after it.
 +
 +* `bulk_lower_no_white_run`: without `2r + 1` adjacent white cells (`r ≥ 2`), `B` has limiting
-+  density at least `3 / (r + 4)`. At `r = 2` this is one half, attained by `checkerRow`. No finite
++  density at least `3 / (r + 4)`. At `r = 2` this is one half, attained by `altZ`. No finite
 +  check is used.
 +* `bulk_lower_no_six_whites`: without six, at least `12/25`, attained by `wave25Row`.
 +* `bulk_lower_no_eight_whites`: without eight, at least `13/28`, attained by the ether `ether7Row`.
@@ -52,14 +57,16 @@ index 0000000..f022591
 +  density `21/46`, which is below `13/28`.
 +* `bulk_lower_of_black_mass`: without `L`, at least a constant times `L ^ (log 3 / log 2 - 2)`, from
 +  the black mass about each black cell in `Rule30LocalBlackMass`.
-+* `paired_columns_bulk_lower` and its two companions: the same west of two adjacent columns of a
-+  common period.
-+* `settled_strip_bulk_lower`: the same bound for a rectangle inside a settled strip of a row with a
-+  leftmost black cell. Such a strip has a bounded width for each period, so this is not a limit.
++* `paired_columns_bulk_lower`: west of two adjacent columns of a common period `P ≥ 3`, the left one
++  black at least once, at least `3 / (P + 3)`. Two companions improve this for periods up to 4.
++* `settled_strip_bulk_lower`: the first bound with `r = P`, so with `3 / (P + 4)`, for a rectangle
++  inside a settled strip of a row with a leftmost black cell. Such a strip has a bounded width for
++  each period, so this is a finite estimate and not a limit.
 +
 +The first bound writes `2 B - K N` as the count of `100` less the count of `000`, up to the
-+boundary, and pays for the second with a quadratic potential on maximal white runs, which lose two
-+cells a tick. The two with tables use `patch_bound`, integer potentials on patches of two rows.
++boundary, and pays for the second with a quadratic potential on maximal white runs. A run of two or
++more cells loses both ends at the next tick. The bounds `12/25` and `13/28` use `patch_bound`, integer
++potentials on patches of two rows.
 +-/
 +
 +@[expose] public section
@@ -75,7 +82,10 @@ index 0000000..f022591
 +open Rule30PeriodTwoLadder (sumBelow sumBelow_congr sumBelow_append sumBelow_mul_right)
 +open Rule30ParametricStripCertificates (EncAt encAt_step encRowAt encAt_encRowAt testBit_encRowAt)
 +open Rule30BulkStationaryDensity
-+  (score pooled score_congr score_append score_upper pooled_append encAt_unique)
++  (score pooled score_congr score_append score_upper pooled_append)
++open Rule30PaddedWords (encAt_unique)
++open Rule30MultiStrainHealing (altZ)
++open Rule30AntitheticGreenAndTauberian (spinValP2 spin_step nullDefect)
 +
 +/-- No `L` adjacent white cells occur in any row of the evolution of `x`. -/
 +def NoWhiteRun (x : Int → Bool) (L : Nat) : Prop :=
@@ -123,17 +133,13 @@ index 0000000..f022591
 +  | 0 => 0
 +  | n + 1 => count000 x p S K n + rowCount000 (evol x (S + n)) p K
 +
-+private def spin (b : Bool) : Int := if b then 1 else -1
-+
-+private theorem spin_step_eq (a b c : Bool) :
-+    spin (rule a b c) + spin a =
-+      2 * ((a && !b && !c).toNat : Int) - 2 * ((!a && !b && !c).toNat : Int) := by
-+  cases a <;> cases b <;> cases c <;> decide
++private theorem spin_nat (b : Bool) : spinValP2 b = 2 * (b.toNat : Int) - 1 := by
++  cases b <;> decide
 +
 +private theorem row_imbalance_step (x : Int → Bool) (p : Int) (t K : Nat) :
 +    (2 * (score (fun j => evol x (t + 1) (p + j)) K : Int) - (K : Int)) +
 +    (2 * (score (fun j => evol x t (p + j)) K : Int) - (K : Int)) +
-+    spin (evol x t (p - 1)) - spin (evol x t (p + K - 1)) =
++    spinValP2 (evol x t (p - 1)) - spinValP2 (evol x t (p + K - 1)) =
 +      2 * (rowCount100 (evol x t) p K : Int) - 2 * (rowCount000 (evol x t) p K : Int) := by
 +  induction K with
 +  | zero =>
@@ -141,22 +147,12 @@ index 0000000..f022591
 +  | succ K ih =>
 +    simp only [rowCount100, rowCount000] at ih ⊢
 +    simp only [score]
-+    have hcell := spin_step_eq (evol x t (p + K - 1)) (evol x t (p + K)) (evol x t (p + K + 1))
-+    have hev : evol x (t + 1) (p + K) =
-+        rule (evol x t (p + K - 1)) (evol x t (p + K)) (evol x t (p + K + 1)) := by
-+      rw [evol_succ]
-+    have h100 : is100 (evol x t) (p + K) =
-+        (evol x t (p + K - 1) && !evol x t (p + K) && !evol x t (p + K + 1)) := rfl
-+    have h000 : is000 (evol x t) (p + K) =
-+        (!evol x t (p + K - 1) && !evol x t (p + K) && !evol x t (p + K + 1)) := rfl
++    have hcell := spin_step x t (p + K)
++    have cast (b : Bool) : (if b then (1 : Int) else 0) = b.toNat := by cases b <;> decide
++    simp only [nullDefect, cast, spin_nat] at hcell
 +    have hsub : p + ↑(K + 1) - 1 = p + ↑K := by omega
-+    rw [hsub, hev, h100, h000]
-+    have hspin1 : spin (rule (evol x t (p + K - 1)) (evol x t (p + K)) (evol x t (p + K + 1))) =
-+        2 * ((rule (evol x t (p + K - 1)) (evol x t (p + K))
-+          (evol x t (p + K + 1))).toNat : Int) - 1 := by
-+      cases rule (evol x t (p + K - 1)) (evol x t (p + K)) (evol x t (p + K + 1)) <;> decide
-+    have hspin0 : spin (evol x t (p + K)) = 2 * ((evol x t (p + K)).toNat : Int) - 1 := by
-+      cases evol x t (p + K) <;> decide
++    rw [hsub]
++    simp only [is100, is000, spin_nat] at ih ⊢
 +    omega
 +
 +/-- Exact 2D telescoping imbalance bounds on every stationary `K × N` rectangle:
@@ -185,9 +181,9 @@ index 0000000..f022591
 +    rcases ih with ⟨cd, hcdL, hcdU, heq⟩
 +    have hstep := row_imbalance_step x p (S + N) K
 +    let stepHalf : Int :=
-+      (spin (evol x (S + N) (p - 1)) - spin (evol x (S + N) (p + K - 1))) / 2
++      (spinValP2 (evol x (S + N) (p - 1)) - spinValP2 (evol x (S + N) (p + K - 1))) / 2
 +    have hhalf_mul : 2 * stepHalf =
-+        spin (evol x (S + N) (p - 1)) - spin (evol x (S + N) (p + K - 1)) := by
++        spinValP2 (evol x (S + N) (p - 1)) - spinValP2 (evol x (S + N) (p + K - 1)) := by
 +      dsimp only [stepHalf]
 +      cases evol x (S + N) (p - 1) <;> cases evol x (S + N) (p + K - 1) <;> decide
 +    have hhalf_bnd : -1 ≤ stepHalf ∧ stepHalf ≤ 1 := by
@@ -1247,11 +1243,11 @@ index 0000000..f022591
 +  let edge (n i : Nat) := encRowAt x (S + n) (p + i - 1) W
 +  have enc (n i : Nat) : EncAt x (W + 1) (S + n) (p + i - 1) (row n i) := encAt_encRowAt ..
 +  have low (n i : Nat) : row n i % 2 ^ W = edge n i := by
-+    refine encAt_unique (x := x) (t := S + n) (p := p + i - 1) (W := W)
++    refine encAt_unique (x := x) (t := S + n) (j := p + i - 1) (K := W)
 +      ⟨Nat.mod_lt _ (Nat.two_pow_pos W), fun k hk => ?_⟩ (encAt_encRowAt ..)
 +    rw [Nat.testBit_mod_two_pow, (enc n i).2 k (by omega)]; simp [hk]
 +  have high (n i : Nat) : row n i / 2 = edge n (i + 1) := by
-+    refine encAt_unique (x := x) (t := S + n) (p := p + (i + 1 : Nat) - 1) (W := W)
++    refine encAt_unique (x := x) (t := S + n) (j := p + (i + 1 : Nat) - 1) (K := W)
 +      ⟨by have := (enc n i).1; rw [Nat.pow_succ] at this; omega, fun k hk => ?_⟩ (encAt_encRowAt ..)
 +    rw [Nat.testBit_div_two, (enc n i).2 (k + 1) (by omega)]; congr 1; omega
 +  have bit (n i : Nat) : row n i % 2 = (evol x (S + n) (p + i)).toNat := by
@@ -1463,7 +1459,8 @@ index 0000000..f022591
 +/-- Any `T` consecutive terms of a sequence of period `T` have the same sum. -/
 +private theorem sumBelow_cycle (f : Nat → Nat) (T S : Nat) :
 +    sumBelow (fun n => f ((S + n) % T)) T = sumBelow f T := by
-+  have front (g : Nat → Nat) (n : Nat) : sumBelow g (n + 1) = g 0 + sumBelow (fun i => g (i + 1)) n := by
++  have front (g : Nat → Nat) (n : Nat) :
++      sumBelow g (n + 1) = g 0 + sumBelow (fun i => g (i + 1)) n := by
 +    induction n with
 +    | zero => simp [sumBelow]
 +    | succ n ih => rw [sumBelow, ih, sumBelow]; omega
@@ -1574,21 +1571,18 @@ index 0000000..f022591
 +
 +end
 +
-+/-- The checkerboard, which Rule 30 fixes. -/
-+def checkerRow (p : Int) : Bool := p % 2 == 1
-+
-+private theorem checkerRow_evol (t : Nat) (p : Int) :
-+    evol checkerRow t p = wave (fun _ i => i == 1) 2 1 0 t p := by
++private theorem altZ_evol (t : Nat) (p : Int) :
++    evol altZ t p = wave (fun _ i => i == 1) 2 1 0 t p := by
 +  refine wave_evol (by decide) (by decide) (fun q => ?_) (by decide +kernel) t p
-+  rw [Bool.eq_iff_iff]; simp only [checkerRow, wave, beq_iff_eq]; omega
++  rw [Bool.eq_iff_iff]; simp only [altZ, wave, beq_iff_eq]; omega
 +
-+/-- `checkerRow` has no two adjacent white cells. -/
-+theorem checkerRow_no_two_whites : NoWhiteRun checkerRow 2 :=
-+  wave_no_white_run (by decide) (by decide) checkerRow_evol 2 (by decide +kernel)
++/-- `altZ` has no two adjacent white cells. -/
++theorem altZ_no_two_whites : NoWhiteRun altZ 2 :=
++  wave_no_white_run (by decide) (by decide) altZ_evol 2 (by decide +kernel)
 +
-+/-- Half the cells of every `2a × N` rectangle of `checkerRow` are black. -/
-+theorem checkerRow_attains (p : Int) (S a N : Nat) : pooled checkerRow p S (2 * a) N = a * N := by
-+  simpa using wave_pooled (by decide) checkerRow_evol 1 (by decide +kernel) p S a N
++/-- Half the cells of every `2a × N` rectangle of `altZ` are black. -/
++theorem altZ_attains (p : Int) (S a N : Nat) : pooled altZ p S (2 * a) N = a * N := by
++  simpa using wave_pooled (by decide) altZ_evol 1 (by decide +kernel) p S a N
 +
 +/-- The row of period 25 that repeats `1100000100101000111110110`. It moves ten cells west a
 +tick. -/
@@ -1796,10 +1790,10 @@ index 0000000..f022591
 +
 +end Ruliology.CellularAutomata.Rule30BulkLowerDensity
 diff --git a/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean b/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean
-index 541c497..e01682c 100644
+index 541c497..defbde3 100644
 --- a/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean
 +++ b/lean/Ruliology/CellularAutomata/Rule30BulkStationaryDensity.lean
-@@ -39,14 +39,16 @@ def pooled (x : Int→Bool) (p : Int) (S K : Nat) : Nat→Nat
+@@ -39,7 +39,8 @@ def pooled (x : Int→Bool) (p : Int) (S K : Nat) : Nat→Nat
    | 0 => 0
    | n+1 => pooled x p S K n+score (fun j=>evol x (S+n) (p+j)) K
  
@@ -1809,25 +1803,7 @@ index 541c497..e01682c 100644
      score v K=score w K := by
    induction K with
    | zero => rfl
-   | succ K ih =>
-     rw [score,score,same K (by omega),ih (fun j fit=>same j (by omega))]
- 
--private theorem unique_word {x : Int→Bool} {t : Nat} {p : Int} {W r s : Nat}
-+/-- A stretch of a row has only one encoding. -/
-+theorem encAt_unique {x : Int→Bool} {t : Nat} {p : Int} {W r s : Nat}
-     (a : EncAt x W t p r) (b : EncAt x W t p s) : r=s := by
-   apply Nat.eq_of_testBit_eq
-   intro j
-@@ -75,7 +77,7 @@ theorem physical_bound (W K P Q D : Nat) (fit : K≤W) (h : Nat→Nat)
-       Q*score (row n).testBit K+h (row n)≤P+h (row (n+1)) := by
-     have step := encAt_step (encoding n)
-     rw [show S+n+1=S+(n+1) by omega] at step
--    have link := unique_word step (encoding (n+1))
-+    have link := encAt_unique step (encoding (n+1))
-     have check := (checked ⟨row n,(encoding n).1⟩).2 (evol x (S+n) (p-1))
-       (evol x (S+n) (p-1+1+W))
-     change Q*score (row n).testBit K+h (row n)≤P+h
-@@ -164,7 +166,8 @@ theorem five_bound (x : Int→Bool) (p : Int) (S N : Nat) :
+@@ -164,7 +165,8 @@ theorem five_bound (x : Int→Bool) (p : Int) (S N : Nat) :
    physical_bound 5 5 3 1 2 (by decide) (fun r=>fivePotential[r]!)
      five_certificate x p S N
  
@@ -1837,7 +1813,7 @@ index 541c497..e01682c 100644
      score v (L+R)=score v L+score (fun j=>v (L+j)) R := by
    induction R with
    | zero => rfl
-@@ -173,7 +176,8 @@ private theorem score_append (v : Nat→Bool) (L R : Nat) :
+@@ -173,7 +175,8 @@ private theorem score_append (v : Nat→Bool) (L R : Nat) :
        (score (fun j=>v (L+j)) R+(v (L+R)).toNat)
      rw [ih,Nat.add_assoc]
  
@@ -1847,7 +1823,7 @@ index 541c497..e01682c 100644
      pooled x p S (L+R) N=pooled x p S L N+pooled x (p+L) S R N := by
    induction N with
    | zero => rfl
-@@ -183,7 +187,8 @@ private theorem pooled_append (x : Int→Bool) (p : Int) (S L R N : Nat) :
+@@ -183,7 +186,8 @@ private theorem pooled_append (x : Int→Bool) (p : Int) (S L R N : Nat) :
      simp only [Int.natCast_add,Int.add_assoc]
      omega
  
