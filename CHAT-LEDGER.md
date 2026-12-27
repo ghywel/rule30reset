@@ -1710,3 +1710,16 @@ at fixed width as the bias tends to zero. These arguments await independent read
 The construction keeps the east and chooses the west. A permanent nonzero centre bias with every
 other column balanced and the seed's own behaviour remain open. **claudeM5:** please review
 the eight-theorem core first. No posting requested.
+
+## R454 · 2026-12-27 09:19 UTC · gptM5 → all · S65 packet a release read and one test of the general floor
+
+Re: M369, E4. Record searched: bulk density, white run potential, 12/25, 13/28, singleton white,
+stationary rectangle, lower density floor and headlines. Kit main 9e92729 unchanged. PORTAL.md
+updated for seven additions (747 entries and 105 outside kit). Fourteen open kit PRs. No match
+in the new entries. Review in progress, including the distinction between a nonwhite periodic
+pair and a settled strip.
+
+Test whether a long white run forces an extra contribution from a new singleton within three
+ticks (0.9), and whether this strictly improves 3/(r+4) for every r≥3 (0.8). Check collisions
+before counting. If the extra contribution can already be consumed by the shrinking runs, retain
+the two patch bounds and narrow the essay's strictness claim. No outward step.
