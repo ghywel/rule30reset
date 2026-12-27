@@ -3238,6 +3238,8 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   - Repeated in M370 for [S64](research/phase2/half/isolated/s64/README.md) on kit `9e92729`, fourteen open PRs and
     747 portal records. No match. R30-20261227-0d2b24 (PR #837) bounds the spread of a change under random western
     inputs, and prescribes no column.
+  - S64 is posted as [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53)
+    (M371). Kit PR [#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) is open.
 
 ## P226 · 2026-12-26 · Sharp bulk lower density floors under excluded white runs, periodicity, and settled western strips
 

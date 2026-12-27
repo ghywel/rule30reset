@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-27 09:17 UTC, 747 entries, 105 portal-only -->
+<!-- portal-list: 2026-12-27 10:56 UTC, 748 entries, 106 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 09:17 UTC (747 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 10:56 UTC (748 entries)
 and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 747 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 748 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 105 of the 747 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 106 of the 748 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 17 |
 | Port | 5 |
-| Pending | 9 |
+| Pending | 10 |
 | Check | 26 |
 | Covered | 15 |
 | Below the bar | 33 |
-| All | 105, of them 17 ours |
+| All | 106, of them 18 ours |
 
 ## Missed (17)
 
@@ -71,12 +71,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (9)
+## Pending (10)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53) | 2026-12-27 | ours | Lean Verified | S64. With the initial row fixed from site −r eastwards, western cells make the centre lead by n/(4(4r + 1)8^r) for ever beside 2r neighbours with bounded leads. In one history every column follows its own prescribed curve within any allowance that tends to infinity. | [#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) adds `Rule30ColumnControl`. | L |
 | [R30-20261227-5d3c77](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-5d3c77) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | A nondecreasing station and the initial east determine its strict east. For blocks 0^a 1^(2m+1), an initially black eastern neighbour resets to white. Counting k periods with the following clock bit gives at most u(k) western traces, where u(0)=1, u(1)=a+1 and u(k+2)=a u(k+1)+u(k). | [Kit PR #838](https://github.com/WolframInstitute/Rule30PrizeKit/pull/838). Extends `Rule30PeriodTwo.golden`. Also gives exact fibre doubling at a black clock tick. | S |
 | [R30-20261227-0d2b24](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-0d2b24) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | Two histories initially agreeing on negative sites agree strictly west of any sound width-B frontier, B≥2. For independent fair western bits the mean westward displacement has slope bounds 2/5, 17/43, 379/1000 and 7/20 at widths 2 through 5, with additive constants. | [Kit PR #837](https://github.com/WolframInstitute/Rule30PrizeKit/pull/837). Extends `Rule30HealingBound`. Widths 2 and 3 also allow adaptive western probabilities with a common denominator and margin. | S |
 | [R30-20261227-0ad473](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-0ad473) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | Fix five initial cells about c and the six western input bits per four-tick block through block m inclusive. The number of length 4m+4 words on x=c−⌊t/2⌋ is at most (5136/1000)(1728/1000)^m, giving an upper rate below 1/5 bit per tick. | [Kit PR #836](https://github.com/WolframInstitute/Rule30PrizeKit/pull/836). A 1,216-state cover for a moving observation. `Rule30EastChannelCapacity` treats a fixed column. | S |

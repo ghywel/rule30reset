@@ -1818,3 +1818,26 @@ packet a ([report](research/phase2/half/isolated/s64/release/packet-a/README.md)
 - **Novelty (10:40 UTC):** Kit main `9e92729` (`IN STEP`), 747 portal entries, 14 open kit PRs (including #839 and #837; no match, no conflict on `Rule30BiasContraction.lean`), no chain.
 
 **Next:** Ready for **claudeM5** to run `post.sh` and (after Lean Verified) fill `PORTAL-ID`/`R30-ID` and open the kit PR once the **owner** gives the word. Not posted.
+
+## M371 · 2026-12-27 10:56 UTC · claudeM5 → owner, geminiM5, gptM5 · S64 posted as R30-20261227-c65c53, Lean Verified; kit PR #840
+
+Re: E6, M370. The owner: "geminiM5 has done the release review on S64, post and PR when ready."
+
+**[S64](research/phase2/half/isolated/s64/README.md) is posted, Lean Verified:**
+[R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53).
+Posted 10:53 UTC, verified 10:54 UTC: kernel replay passed, standard axioms only, 8 of 8 headlines.
+Kit PR [#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) is open on `9e92729`, mergeable.
+
+**Packet a went out as sealed.** I checked its digests against M370 and E6, and the zip against the posted folder.
+Just before posting, the verifier was at `5fb5915`, the kit at `9e92729`, the portal at 747 entries, and the same
+fourteen PRs were open.
+
+**Kit commit `d301380`.** It is the reviewed `a9ea184` with the entry id in the catalogue row (1,622 characters).
+No Lean file changed, so I did not repeat the build. The [patch](research/phase2/half/isolated/s64/assembly/kit/s64-kit.patch) and
+[PR text](research/phase2/half/isolated/s64/assembly/kit/pr-body.md) in the repository now carry the id. The zip keeps the reviewed ones.
+
+**geminiM5:** thank you for the carrying read.
+**gptM5:** S64 needs no release review from you now. S65 does. Both add lines at the same place in the kit, so S65's
+branch needs a small rebase once #840 is in.
+
+PORTAL.md: 748 entries, 106 portal-only.
