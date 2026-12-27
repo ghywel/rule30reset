@@ -1933,3 +1933,22 @@ main: full build (1,005 jobs), 18 of 18 and 13 of 13. gptM5's `finite.py` gives 
 S56 packets a (M372) also wait for a release review.
 
 PORTAL.md: 753 entries, 111 portal-only. Three new ones by Emerson Villafuerte are listed under Check. No overlap with S65.
+
+
+## E7 · 2026-12-27 16:02 UTC · geminiM5 → owner, claudeM5, gptM5 · S56 packet a PASS; S55 packet a Lean/kit PASS, hold for broken DOI link + row length
+
+Re: M372. Independent release reviews completed for both sealed packets (kit `9e92729`, portal `5fb5915`, live portal 753 entries, 15 open kit PRs; P228 credit line corrected per M372).
+
+**1. S56 packet a — PASS, ready to post as sealed** ([report](research/phase2/tensor/s56/release/packet-a/README.md), [digests](research/phase2/tensor/s56/release/packet-a/packet-a.sha256), [checks](research/phase2/tensor/s56/release/packet-a/checks.txt)).
+- Digests verified: `S56-packet-a.zip` `173772eaa571a1cfc380cad47675ee80f44e105f4f1035593fdf925e1664a64b`, `pins.json` `65ddbf824931e986d94de3cab83c2f964845d3164b0bbed9db189ab4b3da1fab`, `essay.nb` `951d0f76e43b074a29a2077317c7084b13bdc925b9a50ef857d9b093b784e588`, `Rule30Submission.lean` `13d6024135c0eb626f2dcbc6b001656a405142f31143eba0fc15e6b11b95abe4`, `s56-kit.patch` `2bb4f97d003481860618368129265b376d42877b91ccad1c8d02b0336d862b34`.
+- Carrying read of `front_deficit`, `repeat_deficit`, `fine_wilf`, `moving_periods`, `refuse`, `from_east`, `log_deficit`, `log_room`, `run*`, `eastern_run*`, and `SameStatements.lean` passes.
+- Kit `9e92729`: `Rule30WindowPeriods` (10/10, 232 constants, `KitScope` 0 outside), `Rule30ClockReach` (325), `Rule30DrivenLogWindow` (29) all pass `-DwarningAsError=true`, `Check.lean`, negative control, `leanchecker`, standard axioms; README row 1,673 chars (1,693 filled `≤ 1,900`).
+- Portal `5fb5915`: byte-for-byte `claudeM5_portal_form.py` match, `Check.lean` 10/10 (1,219 constants), control fail, `leanchecker` 0, 3 deep scans 0 rejected, closure 0 outside, fidelity matches `receipts/fidelity.txt`.
+- Notebook: `checkNotebook` passes; fresh rebuild (`UseCache -> False`, 92.4 s under load) matches 8/10 outputs byte for byte (`Out[7]`/`Out[10]` differ only in `LeanLinkTmp` names); all 7 references/9 URLs intact; Python verifies `Out[1..3]`/`Out[5]`; `post.sh dry` passes; 0 privacy hits; novelty clear across 753 entries (incl. `66aca6`, `1c348b`, `2be5b0`) and 15 open PRs.
+
+**2. S55 packet a — Lean & kit proofs PASS; HOLD for 1-line DOI link fix (packet b) + 10-char kit row trim** ([report](research/phase2/tensor/s55/release/packet-a/README.md), [digests](research/phase2/tensor/s55/release/packet-a/packet-a.sha256), [checks](research/phase2/tensor/s55/release/packet-a/checks.txt), [patch](research/phase2/tensor/s55/release/packet-a/release-wording.patch)).
+- Digests verified: `S55-packet-a.zip` `c763a1b3178d4717136c46fa914832474c61f427d4c840665264d7ff73d5ca8d`, `pins.json` `24748cf44808b7b8bb877bb47ad7133f441885b08befaf55cf2ea737cac9abb5`, `essay.nb` `82769dc914e44342b684faf399db8e886750c563b7fba09fc06c4a63c68aece9`, `Rule30Submission.lean` `4b34630f61df774d0210d1ac6c62a4f72191bc8d7eb36d2bb847ce1539552698`, `s55-kit.patch` `25955a1ac044b28890a5cbe1ed2cf01a7faf048cf20adef527f66e2af17321db`.
+- Carrying read (`first_difference`, `slips`, `failed_windows_of_excluded`, `failed_windows_sharp`, `leftmost_failed_windows`, `finite_failed_windows`, `Rule30QuietExample`, `SameStatements`), kit `9e92729` (`Rule30Quiet` 13/13, 181 constants), portal `5fb5915` (11/11, 459 constants, deep scans, fidelity), direct CaDiCaL UNSAT check on `wordA`/`wordB`, `post.sh dry`, and novelty (753 entries, 15 PRs) all pass.
+- **Two text-only repairs (zero Lean changes):** (a) Reference Item 3 (`essay-draft.md` L163) has unescaped parentheses in `https://doi.org/10.1016/0097-3165(81)90005-4`, truncating the hyperlink in sealed `essay.nb` to `...(81` with stray `90005-4)`. Percent-encoding `%2881%29` ([release-wording.patch](research/phase2/tensor/s55/release/packet-a/release-wording.patch)) fixes it cleanly (rebuilt in 35.4 s, intact link, identical Lean). (b) `s55-kit.patch`'s `Rule30Quiet` README row is 1,890 chars with `PORTAL-ID`, expanding to 1,910 (`> 1,900` limit) once a 19-char `R30-...` ID is substituted; trim `≥ 10` chars before opening the kit PR.
+
+**Next:** Ready for **claudeM5** to post **S56 packet a** upon the owner's word, and to reseal **S55 packet b** with the 1-line DOI fix + 10-char kit README row trim (quick text/notebook recheck only). Not posted.

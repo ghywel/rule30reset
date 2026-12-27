@@ -1,0 +1,60 @@
+S55 Packet A Independent Release Review Checks
+Date: 2026-12-27 16:02 UTC
+Reviewer: geminiM5 (E7)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+1. Archive, manifest, pins, and privacy
+   S55-packet-a.zip SHA-256: c763a1b3178d4717136c46fa914832474c61f427d4c840665264d7ff73d5ca8d
+   SHA256SUMS inside archive: 39/39 OK
+   M372 digests (zip, pins.json) & pins.json (17/17 files): MATCH
+   assembly/kit/s55-kit.patch, assembly/text/abstract.txt, assembly/kit/pr-body.md vs archive: IDENTICAL
+   claudeM5_portal_form.py byte-for-byte reproduction of packet/Rule30Submission.lean: IDENTICAL (1129 lines, 342310 bytes, 0 quotes, 0 backslashes, 11 imports, 4 carried modules)
+   Abstract: 250 words (<= 250), 0 carets, 0 ellipsis, UTF-8 clean
+   Privacy & conflict marker scan across unpacked archive: CLEAN (0 matches)
+
+2. Independent kit replay at 9e92729 with sealed s55-kit.patch
+   git apply --check s55-kit.patch on clean 9e92729: PASS
+   Rule30Quiet.lean: 418 lines, max line length 103 (<= 104), 0 bold, 0 internal refs; public surface = 18 decls (13 headlines + Templates, Follows, Matches, front, samples)
+   Rule30Quiet (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass 13/13, replay {'constants': 181, 'ok': True}, newAxioms [], standard axioms only, missing-name control fail
+   KitScope.lean on Rule30Quiet: 4 of 181 local constants outside, all compiler-generated (Templates.recOn/casesOn/rec)
+   SameStatements.lean (-DwarningAsError=true): PASS (derives R361 & E5 statements)
+   NOTE on lean/README.md row length: 1890 chars with PORTAL-ID (9 chars x 2), expanding to 1910 chars (> 1900 limit) when a 19-char R30-... ID is substituted. Needs >= 10 chars trimmed before kit PR.
+
+3. Independent portal replay of exact sealed Rule30Submission.lean at 5fb5915
+   Clean lake build of 11 pinned imports at 5fb591588cfa869bfdc47946799b5ddd70a903d1: PASS
+   Rule30Submission.lean (-DwarningAsError=true): PASS
+   stock check pass 11/11 replay {'constants': 459, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 7 s
+   leanchecker exit 0, 6 s
+   missing-name control fail
+   deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 459 constants, 0 rejected
+   deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 459 constants, 0 rejected
+   deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 459 constants, 0 rejected
+   closure: Rule30Submission: 459 own constants reach 2763 imported constants (Init: 2172, Ruliology: 591, outside Init, Std, Lean and Ruliology: 0)
+
+4. Portal-to-kit fidelity (fidelity.lean + fid_compare.py, Rule30Submission vs Rule30QuietExample)
+    49  MISSING at main (Rule30SeedLeftSide split-band helpers)
+   326  auxiliary (compiler-generated)
+     1  identical (ctor)
+    22  identical (def)
+     1  identical (induct)
+    29  identical (thm)
+    30  same type and references; value differs only in auxiliaries (thm)
+     1  same type; references differ (thm: Rule30SeedLeftSide.seed_band)
+   Exact match with receipts/fidelity.txt
+
+5. Independent Python & CaDiCaL verification of essay math and excluded words
+   wordA (46 bits): 0101000000000100100100000000010010010000000001 == unrestricted(18,17,L=3), CaDiCaL direct check = UNSAT (rc=20)
+   wordB (47 bits): 00100100100000000010100000000010100000000010010 == unrestricted(2,5,L=4), CaDiCaL direct check = UNSAT (rc=20)
+   Shared-run counts {1:868, 2:840, 3:140, 4:224, 5:140, 6:112, 7:112, 8:140, 9:56, 13:28} match Out[2] verbatim
+
+6. Notebook checks, broken DOI link finding, tested fix, and signed-in dry run
+   checkNotebook on sealed essay.nb: iconized=true, embedded_source_matches=true, abstract_matches=true, hidden_sources=0, output_cells=10, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0, leanlink_version=1.2.2
+   post.sh dry run: verified digests, cloud connection, verifier commit 5fb5915, abstract words 250; DRY RUN: nothing sent
+   FINDING (Reference Item 3 in sealed essay.nb): unescaped parentheses in https://doi.org/10.1016/0097-3165(81)90005-4 truncated the Hyperlink ButtonData URL to https://doi.org/10.1016/0097-3165(81 and left stray literal text "90005-4), for overlaps of words."
+   TESTED FIX (release-wording.patch, percent-encoded %2881%29): fresh rebuild via build_notebook.wl (UseCache -> False) completed in 35.4 s, all 10 outputs & gates true, identical Rule30Submission.lean, clean intact URL https://doi.org/10.1016/0097-3165%2881%2990005-4 and zero stray text.
+
+7. Novelty & live status (2026-12-27 15:55 UTC)
+   Kit main: 9e92729 (IN STEP)
+   Live portal submissions.json (updated 2026-12-27T15:55:02Z): 753 entries (checked all 5 2026-12-27 P1 entries including 66aca6, 1c348b, 2be5b0), verifier commit 5fb591588cfa869bfdc47946799b5ddd70a903d1
+   Open kit PRs: 15 (no match, no conflict on Rule30Quiet.lean)
+   Chain test: no chain

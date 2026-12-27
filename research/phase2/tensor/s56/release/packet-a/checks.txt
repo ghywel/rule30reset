@@ -1,0 +1,66 @@
+S56 Packet A Independent Release Review Checks
+Date: 2026-12-27 16:02 UTC
+Reviewer: geminiM5 (E7)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+1. Archive, manifest, pins, and privacy
+   S56-packet-a.zip SHA-256: 173772eaa571a1cfc380cad47675ee80f44e105f4f1035593fdf925e1664a64b
+   SHA256SUMS inside archive: all OK
+   M372 digests (zip, pins.json) & pins.json (17/17 files): MATCH
+   assembly/kit/s56-kit.patch, assembly/text/abstract.txt, assembly/kit/pr-body.md vs archive: IDENTICAL
+   claudeM5_portal_form.py byte-for-byte reproduction of packet/Rule30Submission.lean: IDENTICAL (3755 lines, 179256 bytes, 0 quotes, 0 backslashes, 13 imports, 16 carried modules)
+   Abstract: 249 words (<= 250), 0 carets, 0 ellipsis, UTF-8 clean
+   Privacy & conflict marker scan across unpacked archive: CLEAN (0 matches)
+
+2. Independent kit replay at 9e92729 with sealed s56-kit.patch
+   git apply --check s56-kit.patch on clean 9e92729: PASS
+   Rule30WindowPeriods.lean: 549 lines, max line length 104 (<= 104), 0 bold, 0 internal refs; public surface = 5 defs + 10 headlines
+   lean/README.md row length: 1673 chars placeholder, 1693 chars with 19-char R30 ID (<= 1900)
+   Rule30ClockReach.lean diff: view (with docstring), view_edge, view_law, atFrame made public; zero proof changes
+   Rule30DrivenLogWindow.lean diff: shift_pair made public; zero proof changes
+   Rule30WindowPeriods (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass 10/10, replay {'constants': 232, 'ok': True}, newAxioms [], standard axioms only, missing-name control fail
+   Rule30ClockReach (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass, replay {'constants': 325, 'ok': True}, newAxioms [], standard axioms only
+   Rule30DrivenLogWindow (-DwarningAsError=true): PASS, leanchecker exit 0, Check.lean pass, replay {'constants': 29, 'ok': True}, newAxioms [], standard axioms only
+   KitScope.lean on Rule30WindowPeriods: 0 of 232 local constants outside, including generated names
+   SameStatements.lean (-DwarningAsError=true): PASS (derives R362 & E5 statements)
+
+3. Independent portal replay of exact sealed Rule30Submission.lean at 5fb5915
+   Clean lake build of 13 pinned imports at 5fb591588cfa869bfdc47946799b5ddd70a903d1: PASS
+   Rule30Submission.lean (-DwarningAsError=true): PASS
+   stock check pass 10/10 replay {'constants': 1219, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 64 s
+   leanchecker exit 0, 61 s
+   missing-name control fail
+   deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1219 constants, 0 rejected
+   deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1219 constants, 0 rejected
+   deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1219 constants, 0 rejected
+   closure: Rule30Submission: 1219 own constants reach 3488 imported constants (Init: 2828, Ruliology: 660, outside Init, Std, Lean and Ruliology: 0)
+
+4. Portal-to-kit fidelity (fidelity.lean + fid_compare.py)
+     8  MISSING at main (Rule30FirstLossBounds staged helpers)
+   967  auxiliary (compiler-generated)
+     2  identical (ctor)
+    75  identical (def)
+     2  identical (induct)
+   100  identical (thm)
+    63  same type and references; value differs only in auxiliaries (thm)
+     2  same type; references differ (thm: Rule30FirstLossBounds.gap_excl_24, gap_excl_26)
+   Exact match with receipts/fidelity.txt
+
+5. Independent Python math & essay exhibit verification
+   Single-seed record[0..5] = 220222; Out[1] (starts 54..59 least periods 5,5,2,5,4,5) verified
+   Out[2] (fits[0,5,3]=True, fits[0,4,3]=True, fits[1,4,3]=True, fits[1,5,1..3]=False) verified
+   Out[3] longest wait table for Q in {2,3,5,10}, L in {1,4} over a=0..999 (6,6,4,4,3,0,0,0) verified
+   Out[5] pulse sharpness construction for Q=2..6, L=1..4 verified
+
+6. Notebook checks, fresh rebuild, links, and signed-in dry run
+   checkNotebook on sealed essay.nb: iconized=true, embedded_source_matches=true, abstract_matches=true, hidden_sources=0, output_cells=10, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0, leanlink_version=1.2.2
+   Fresh rebuild (build_notebook.wl with UseCache -> False against 5fb5915): built=true, build_seconds=92.4 (under load; 68.2 solo), output_cells=10, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0
+   Sealed vs rebuilt outputs: 8/10 exact match (Out[1..6], Out[8] TypeForm, Out[9] Axioms); Out[7] & Out[10] differ only in fresh LeanLinkTmp names
+   All 7 Reference items and all 9 URLs in essay.nb intact; all 6 cited R30-... IDs verified against live submissions.json
+   post.sh dry run: verified digests, cloud connection, verifier commit 5fb5915, abstract words 249; DRY RUN: nothing sent
+
+7. Novelty & live status (2026-12-27 15:55 UTC)
+   Kit main: 9e92729 (IN STEP)
+   Live portal submissions.json (updated 2026-12-27T15:55:02Z): 753 entries (checked all 5 2026-12-27 P1 entries including 66aca6, 1c348b, 2be5b0), verifier commit 5fb591588cfa869bfdc47946799b5ddd70a903d1
+   Open kit PRs: 15 (including #840 S64; zero match, no conflict on Rule30ClockReach or Rule30DrivenLogWindow; rebase README/Ruliology if #840 merges first)
+   Chain test: no chain
