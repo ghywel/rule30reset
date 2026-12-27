@@ -1,0 +1,6 @@
+carry SeedLeftSide | From the kit, newer than the verifier's commit (G.P.J.W. Quint)
+carry EdgeLocation | From the kit, newer than the verifier's commit (Trevor Cappallo)
+carry GateTrapBranching | From the kit, newer than the verifier's commit (Tigran Nersissian)
+carry Quiet | From the kit, extending submission R30-20261222-ce63a9
+bands SeedLeftSide
+whole Rule30QuietExample.lean | the 29 patterns

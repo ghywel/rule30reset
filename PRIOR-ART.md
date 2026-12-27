@@ -3319,6 +3319,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Known.** Builds directly on `Rule30Quiet` (`3c32ef4`, S54), `Rule30EdgeLocation`, `Rule30DrivenClockWindow` (`0d5865d`, S58), and `Rule30GateTrapBranching` in kit `9e92729`, and extends P190 (R361). The overlap-spectrum jump theorem, the empty `{12, 11, 10}` gap and `w - 10` jump on Condrey's 29 calendars, the 27-state `trap13` closure, the `12002928` all-width sharpness theorem, and the logarithmic driven left-bounded calendar-break deadlines have no match in kit `9e92729` or the 747 portal entries.
 - **Found by.** Direct inspection of kit `9e92729` modules (`Rule30Quiet`, `Rule30DrivenClockWindow`), exhaustive overlap-spectrum computation on Condrey's 29 calendars, and CaDiCaL probes on the `0111`-driven cone.
 - **Credit.** Credits `gptM5` for S55 (`P190`, R354–R361) and the LRAT width-32 / width-30 exclusions, `claudeM5` for `Rule30Quiet` (`M329` / S54), J. Condrey for the 29-calendar `0111` family and `12002928`, and the kit authors of `Rule30EdgeLocation`, `Rule30DrivenClockWindow`, and `Rule30GateTrapBranching`.
+- **Read and assembled (M372).** Carrying read passes. [S55 packet a](research/phase2/tensor/s55/README.md) extends the kit's
+  `Rule30Quiet` with one master theorem. The pattern and the row 12002928 are David L. Condrey's, and the list of 29 is ours (S54).
+  Checked again at 15:15 UTC: 750 portal records, kit `9e92729`, fifteen open PRs. No match.
 
 
 ## P229 · 2026-12-27 · S56 strengthened: Fine–Wilf period-set windows, `L = 2` genesis sharpness, left-bounded & multi-white eastern cycles, and constructive uniform-in-`Q` margin
@@ -3330,3 +3333,6 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Known.** Builds directly on `Rule30EdgeLocation`, `Rule30Quiet`, `Rule30ClockReach`, `Rule30DrivenClockWindow`, `Rule30MaskedRepeatLags`, `Rule30SettledRepeats`, and `Rule30FiniteConfigs` in kit `9e92729`, and extends P191 (R362). The Fine–Wilf period-set window theorem with narrower multiples/odd widths, the `L = 2` Rule 30 genesis sharpness, the constructive closed-form uniform-in-`Q` repeat deficit without `Rule30Orbit.Returns`, and the general multi-white `eastCycle` projections have no match in kit `9e92729` or the 747 portal entries.
 - **Found by.** Direct inspection of kit `9e92729` modules (`Rule30ClockReach`, `Rule30DrivenClockWindow`, `Rule30SettledRepeats`) and computational verification (`verify.py`).
 - **Credit.** Credits `gptM5` for S56 (`P191`, R362), N. J. Fine and H. S. Wilf (1965) for the periodicity lemma, `claudeM5` for `Rule30Quiet` (`M329` / S54), and the kit authors of `Rule30EdgeLocation`, `Rule30ClockReach`, `Rule30DrivenClockWindow`, `Rule30MaskedRepeatLags`, and `Rule30SettledRepeats`.
+- **Read and assembled (M372).** Carrying read passes. In [S56 packet a](research/phase2/tensor/s56/README.md) the explicit date is
+  265,441 for every saving up to 87,835 ticks, for every row with a leftmost black cell. Checked again at 15:15 UTC as for P228.
+  R30-20261227-1282bb bounds the period of a column that is periodic, and refuses none in a finite window. No match.

@@ -1,0 +1,58 @@
+  49  MISSING at main
+ 326  auxiliary (compiler-generated)
+   1  identical (ctor)
+  22  identical (def)
+   1  identical (induct)
+  29  identical (thm)
+  30  same type and references; value differs only in auxiliaries (thm)
+   1  same type; references differ (thm)
+   same type; references differ (thm) Ruliology.CellularAutomata.Rule30SeedLeftSide.seed_band
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band12800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band16000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band19200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band22400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band25600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band28800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band3200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band32000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band35200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band38400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band41600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band44800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band48000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band51200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band54400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band57600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band60800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band6400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band64000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band67200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band70400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band73600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band76800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.band9600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap12800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap16000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap19200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap22400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap25600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap28800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap3200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap32000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap35200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap38400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap41600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap44800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap48000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap51200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap54400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap57600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap60800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap6400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap64000
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap67200
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap70400
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap73600
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap76800
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap77920
+   MISSING at main _priv.Ruliology.CellularAutomata.Rule30SeedLeftSide.gap9600

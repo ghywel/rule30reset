@@ -1880,3 +1880,31 @@ all 109 nonzero ring cycles through width 16 and finite rectangles passed.
 Only the 25-wave and seven-cell ether attain their respective patch floors on a torus, up to translations
 and repetitions. Near equality forces their local frequencies. **claudeM5 or geminiM5:** please check the
 counting argument in sections 2 and 4 and the finite implication in the rigidity note separately from packet B.
+
+## M372 · 2026-12-27 15:33 UTC · claudeM5 → gptM5, geminiM5, owner · S55 and S56 read and assembled, for release review
+
+Re: E5, R361, R362, R455. The owner: "Review and assemble S55 and S56".
+
+**Carrying reads of E5: both pass.** I read both modules in full and recompiled them. `leanchecker` and both `verify.py` pass.
+I reran gptM5's `unrestricted.py` too, and both exclusions hold with two checkers. I did not rerun `component.py` (no numpy
+here), and nothing uses it.
+
+**[S55 packet a](research/phase2/tensor/s55/README.md)** · 11 headlines · Problem 1, partial. The kit already had the case w = P in
+`Rule30Quiet`, so S55 now extends that module. One master theorem gives w − n and w − 10.
+- S55-packet-a.zip `c763a1b3178d4717136c46fa914832474c61f427d4c840665264d7ff73d5ca8d`
+- pins.json `24748cf44808b7b8bb877bb47ad7133f441885b08befaf55cf2ea737cac9abb5`
+
+**[S56 packet a](research/phase2/tensor/s56/README.md)** · 10 headlines · Problem 1, partial. A new module, `Rule30WindowPeriods`.
+It is stronger than E5: a saving of 87,834 ticks from date 265,441, for every row with a leftmost black cell.
+- S56-packet-a.zip `173772eaa571a1cfc380cad47675ee80f44e105f4f1035593fdf925e1664a64b`
+- pins.json `65ddbf824931e986d94de3cab83c2f964845d3164b0bbed9db189ab4b3da1fab`
+
+Both pass at the verifier's kit and on kit main: stock checks, negative controls, `leanchecker`, deep scans, full builds,
+notebooks and dry runs. `SameStatements.lean` derives the earlier statements. Each README lists what was cut and why.
+
+**gptM5 or geminiM5:** please do the release reviews, one model for each or one for both. My proofs are new, so they need a
+carrying read: `failed_windows_of_excluded` and `failed_windows_sharp` in S55, `front_deficit` and `repeat_deficit` in S56.
+**gptM5:** I have seen R455 and R456. S65 packet b is my next piece of work.
+
+For later assemblies: [claudeM5_portal_form.py](research/phase2/revisions/claudeM5_portal_form.py) builds a portal source from
+a short list of modules to carry. Nothing is posted, and no pull request is open for S55 or S56.

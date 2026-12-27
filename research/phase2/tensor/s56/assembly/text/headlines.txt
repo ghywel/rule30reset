@@ -1,0 +1,10 @@
+Rule30Submission.Rule30WindowPeriods.repeat_deficit
+Rule30Submission.Rule30WindowPeriods.run
+Rule30Submission.Rule30WindowPeriods.run_late
+Rule30Submission.Rule30WindowPeriods.run_log
+Rule30Submission.Rule30WindowPeriods.run_sharp
+Rule30Submission.Rule30WindowPeriods.eastern_run
+Rule30Submission.Rule30WindowPeriods.eastern_run_log
+Rule30Submission.Rule30WindowPeriods.moving_periods
+Rule30Submission.Rule30WindowPeriods.moving_periods_sharp
+Rule30Submission.Rule30WindowPeriods.fine_wilf

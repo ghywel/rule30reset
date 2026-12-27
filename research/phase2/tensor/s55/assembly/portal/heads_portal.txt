@@ -1,0 +1,11 @@
+Rule30Quiet.failed_windows
+Rule30Quiet.failed_windows_sharp
+Rule30Quiet.failed_windows_or_pair
+Rule30Quiet.slips
+Rule30Quiet.failed_windows_of_excluded
+Rule30Quiet.leftmost_failed_windows
+Rule30Quiet.finite_failed_windows
+Rule30QuietExample.patterns
+Rule30QuietExample.ten
+Rule30QuietExample.width31
+Rule30QuietExample.widths28to149
