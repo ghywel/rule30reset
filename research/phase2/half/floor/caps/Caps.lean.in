@@ -1,0 +1,356 @@
+
+/-- Total cost of two-row patches whose top left cells lie in the counted rectangle
+with starting sites p through p+K-1. -/
+def patchCost (W : Nat) (cost : Nat → Nat → Nat) (x : Int → Bool) (p : Int)
+    (S K : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => patchCost W cost x p S K n + sumBelow (fun i =>
+      cost (encRowAt x (S + n) (p + i - 1) (W + 1))
+        (encRowAt x (S + (n + 1)) (p + i - 1) (W + 1))) K
+
+/-- Integer potentials on patches of two rows bound the black count from below. A patch is a word
+`r` of `W + 1` cells and the word below it, `stripStep (W + 1) a z r`, for the outside parents `a`
+and `z`. `h` is charged to each word, and `g` to the two `W`-cell words that neighbouring patches
+share. Only words that satisfy `allowed` are checked, so `allowed` must hold for every word of the
+padded rectangle. -/
+theorem patch_bound_with_cost (W P Q T U : Nat) (cost credit : Nat → Nat → Nat)
+    (allowed : Nat → Bool) (h : Nat → Nat) (g : Nat → Nat → Nat)
+    (checked : ∀ r : Fin (2 ^ (W + 1)), allowed r.val = true → ∀ a z : Bool,
+      allowed (stripStep (W + 1) a z r.val) = true →
+        h (stripStep (W + 1) a z r.val) ≤ T ∧ g (r.val / 2) (stripStep (W + 1) a z r.val / 2) ≤ U ∧
+        P + cost r.val (stripStep (W + 1) a z r.val) + h r.val + g (r.val % 2 ^ W) (stripStep (W + 1) a z r.val % 2 ^ W) ≤
+          Q * (r.val % 2) + credit r.val (stripStep (W + 1) a z r.val) + h (stripStep (W + 1) a z r.val) +
+            g (r.val / 2) (stripStep (W + 1) a z r.val / 2))
+    (x : Int → Bool) (p : Int) (S K N : Nat)
+    (seen : ∀ n ≤ N, ∀ i < K, allowed (encRowAt x (S + n) (p + i - 1) (W + 1)) = true) :
+    P * (K * N) + patchCost W cost x p S K N ≤ Q * pooled x p S K N + patchCost W credit x p S K N + T * K + U * N := by
+  let row (n i : Nat) := encRowAt x (S + n) (p + i - 1) (W + 1)
+  let edge (n i : Nat) := encRowAt x (S + n) (p + i - 1) W
+  have enc (n i : Nat) : EncAt x (W + 1) (S + n) (p + i - 1) (row n i) := encAt_encRowAt ..
+  have low (n i : Nat) : row n i % 2 ^ W = edge n i := by
+    refine encAt_unique (x := x) (t := S + n) (j := p + i - 1) (K := W)
+      ⟨Nat.mod_lt _ (Nat.two_pow_pos W), fun k hk => ?_⟩ (encAt_encRowAt ..)
+    rw [Nat.testBit_mod_two_pow, (enc n i).2 k (by omega)]; simp [hk]
+  have high (n i : Nat) : row n i / 2 = edge n (i + 1) := by
+    refine encAt_unique (x := x) (t := S + n) (j := p + (i + 1 : Nat) - 1) (K := W)
+      ⟨by have := (enc n i).1; rw [Nat.pow_succ] at this; omega, fun k hk => ?_⟩ (encAt_encRowAt ..)
+    rw [Nat.testBit_div_two, (enc n i).2 (k + 1) (by omega)]; congr 1; omega
+  have bit (n i : Nat) : row n i % 2 = (evol x (S + n) (p + i)).toNat := by
+    have := (enc n i).2 0 (by omega)
+    rw [Nat.testBit_zero, show p + (i : Int) - 1 + 1 + (0 : Nat) = p + i by omega] at this
+    rw [← this]; rcases Nat.mod_two_eq_zero_or_one (row n i) with e | e <;> simp [e]
+  have cell (n i : Nat) (hn : n < N) (hi : i < K) :
+      h (row (n + 1) i) ≤ T ∧ g (edge n (i + 1)) (edge (n + 1) (i + 1)) ≤ U ∧
+      P + cost (row n i) (row (n + 1) i) + h (row n i) + g (edge n i) (edge (n + 1) i) ≤ Q * (evol x (S + n) (p + i)).toNat + credit (row n i) (row (n + 1) i) +
+        h (row (n + 1) i) + g (edge n (i + 1)) (edge (n + 1) (i + 1)) := by
+    have next := encAt_unique (encAt_step (enc n i)) (enc (n + 1) i)
+    have := checked ⟨row n i, (enc n i).1⟩ (seen n (by omega) i hi) _ _ (by
+      rw [next]; exact seen (n + 1) (by omega) i hi)
+    simp only [next] at this
+    rwa [low, low, high, high, bit] at this
+  have line (n : Nat) (hn : n < N) (k : Nat) (hk : k ≤ K) :
+      P * k + sumBelow (fun i => cost (row n i) (row (n + 1) i)) k +
+        sumBelow (fun i => h (row n i)) k + g (edge n 0) (edge (n + 1) 0) ≤
+        Q * score (fun j => evol x (S + n) (p + j)) k + sumBelow (fun i => credit (row n i) (row (n + 1) i)) k + sumBelow (fun i => h (row (n + 1) i)) k +
+          g (edge n k) (edge (n + 1) k) := by
+    induction k with
+    | zero => simp [sumBelow, score]
+    | succ k ih =>
+      have := ih (by omega); have := (cell n k hn (by omega)).2.2
+      simp only [sumBelow, score, Nat.mul_succ, Nat.mul_add]; omega
+  rcases K with _ | K
+  · have hz (n : Nat) : patchCost W cost x p S 0 n = 0 := by
+      induction n with
+      | zero => rfl
+      | succ n ih => simp [patchCost, sumBelow, ih]
+    simp [hz]
+  have total (n : Nat) (hn : n ≤ N) : P * ((K + 1) * n) +
+      patchCost W cost x p S (K + 1) n + sumBelow (fun i => h (row 0 i)) (K + 1) ≤
+      Q * pooled x p S (K + 1) n + patchCost W credit x p S (K + 1) n + sumBelow (fun i => h (row n i)) (K + 1) + U * n := by
+    induction n with
+    | zero => simp [pooled, patchCost]
+    | succ n ih =>
+      have := ih (by omega); have := line n (by omega) (K + 1) (Nat.le_refl _)
+      have := (cell n K (by omega) (by omega)).2.1
+      simp only [pooled, patchCost, row, Nat.mul_succ, Nat.mul_add] at *; omega
+  rcases N with _ | N
+  · simp [patchCost]
+  have last (k : Nat) (hk : k ≤ K + 1) : sumBelow (fun i => h (row (N + 1) i)) k ≤ T * k := by
+    induction k with
+    | zero => simp [sumBelow]
+    | succ k ih =>
+      have := ih (by omega); have := (cell N k (by omega) (by omega)).1
+      simp only [sumBelow, Nat.mul_succ]; omega
+  have := total (N + 1) (Nat.le_refl _); have := last (K + 1) (Nat.le_refl _)
+  omega
+
+
+private theorem patchCost_zero (W : Nat) (x : Int → Bool) (p : Int) (S K N : Nat) :
+    patchCost W (fun _ _ => 0) x p S K N = 0 := by
+  have z (k : Nat) : sumBelow (fun _ => 0) k = 0 := by
+    induction k with
+    | zero => rfl
+    | succ k ih => simp [sumBelow, ih]
+  induction N with
+  | zero => rfl
+  | succ n ih => simp [patchCost, ih, z]
+
+/-- Integer potentials on patches of two rows bound the black count from below. A patch is a word
+`r` of `W + 1` cells and the word below it, `stripStep (W + 1) a z r`, for the outside parents `a`
+and `z`. `h` is charged to each word, and `g` to the two `W`-cell words that neighbouring patches
+share. Only words that satisfy `allowed` are checked, so `allowed` must hold for every word of the
+padded rectangle. -/
+theorem patch_bound (W P Q T U : Nat) (allowed : Nat → Bool) (h : Nat → Nat) (g : Nat → Nat → Nat)
+    (checked : ∀ r : Fin (2 ^ (W + 1)), allowed r.val = true → ∀ a z : Bool,
+      allowed (stripStep (W + 1) a z r.val) = true →
+        h (stripStep (W + 1) a z r.val) ≤ T ∧ g (r.val / 2) (stripStep (W + 1) a z r.val / 2) ≤ U ∧
+        P + h r.val + g (r.val % 2 ^ W) (stripStep (W + 1) a z r.val % 2 ^ W) ≤
+          Q * (r.val % 2) + h (stripStep (W + 1) a z r.val) +
+            g (r.val / 2) (stripStep (W + 1) a z r.val / 2))
+    (x : Int → Bool) (p : Int) (S K N : Nat)
+    (seen : ∀ n ≤ N, ∀ i < K, allowed (encRowAt x (S + n) (p + i - 1) (W + 1)) = true) :
+    P * (K * N) ≤ Q * pooled x p S K N + T * K + U * N := by
+  have := patch_bound_with_cost W P Q T U (fun _ _ => 0) (fun _ _ => 0) allowed h g
+    (by simpa using checked) x p S K N seen
+  simpa only [patchCost_zero, Nat.add_zero] using this
+
+-- E3 INSERT AFTER WAVES
+
+/-! ### Stability and the threshold between eight and nine white cells -/
+
+private def lookupCost (t : Nat → Nat) (b i : Nat) : Nat :=
+  (t (i / 1024) >>> (b * (i % 1024))) % 2 ^ b
+
+private abbrev RangeOK (f : Nat → Prop) (s n : Nat) := ∀ j : Fin n, f (s + j.val)
+
+private theorem joinOK {f : Nat → Prop} {s u n : Nat} (l : RangeOK f s n)
+    (r : RangeOK f u n) (eq : s + n = u) : RangeOK f s (n+n) := by
+  intro j
+  by_cases h : j.val < n
+  · exact l ⟨_,h⟩
+  · have := r ⟨j.val - n, by omega⟩
+    simp only [show u + (j.val - n) = s + j.val by omega] at this
+    exact this
+
+private theorem allOK {f : Nat → Prop} {n : Nat} (h : RangeOK f 0 n) (j : Fin n) : f j.val := by
+  simpa only [Nat.zero_add] using h j
+
+private abbrev validPatch (W P Q T U : Nat) (cost credit : Nat → Nat → Nat)
+    (allowed : Nat → Bool) (h : Nat → Nat) (g : Nat → Nat → Nat) (r : Nat) : Prop :=
+    allowed r = true → ∀ a z : Bool,
+      allowed (stripStep (W + 1) a z r) = true →
+        h (stripStep (W + 1) a z r) ≤ T ∧ g (r / 2) (stripStep (W + 1) a z r / 2) ≤ U ∧
+        P + cost r (stripStep (W + 1) a z r) + h r + g (r % 2 ^ W) (stripStep (W + 1) a z r % 2 ^ W) ≤
+          Q * (r % 2) + credit r (stripStep (W + 1) a z r) + h (stripStep (W + 1) a z r) +
+            g (r / 2) (stripStep (W + 1) a z r / 2)
+
+-- TABLE vertical
+
+-- TABLE horizontal
+
+/-- A unit for each patch outside the two waves. -/
+def outsideBoth (r s : Nat) : Nat :=
+  if (@mask16@ : Nat).testBit (4 * r + 2 * (s >>> 15) + s % 2) then 0 else 1
+
+/-- A credit of 2160 for a patch starting with nine whites. -/
+def nineCredit (r _s : Nat) : Nat := if r % 512 = 0 then 2160 else 0
+
+private abbrev validboth : Nat → Prop :=
+  validPatch 15 780 1680 3734 4890 outsideBoth nineCredit (fun _ => true)
+    (lookupCost vertical 12) (fun r s => lookupCost horizontal 13 (edgeIndex 15 r s))
+
+-- CHECK validboth
+
+/-- Every evolution, no cap. Count a nine-white window at every possible starting site. -/
+theorem nine_window_price (x : Int → Bool) (p : Int) (S K N : Nat) :
+    780 * (K * N) + patchCost 15 outsideBoth x p S K N ≤
+      1680 * pooled x p S K N + patchCost 15 nineCredit x p S K N + 3734 * K + 4890 * N :=
+  patch_bound_with_cost 15 780 1680 3734 4890 outsideBoth nineCredit (fun _ => true)
+    (lookupCost vertical 12) (fun r s => lookupCost horizontal 13 (edgeIndex 15 r s))
+    validboth_ok x p S K N (fun _ _ _ _ => rfl)
+
+-- TABLE vert5
+
+-- TABLE horiz5
+
+/-- Charge 2 for each 6-cell pair missing from the cap-5 wave. -/
+def cost5 (r s : Nat) : Nat :=
+  if (@mask6@ : Nat).testBit (4 * r + 2 * (s >>> 5) + s % 2) then 0 else 2
+
+private abbrev valid5 : Nat → Prop :=
+  validPatch 5 888 1850 4702 6367 cost5 (fun _ _ => 0) (noZeroRun 6 6) (lookupCost vert5 13)
+    (fun r s => lookupCost horiz5 13 (edgeIndex 5 r s))
+
+-- CHECK valid5
+
+/-- The cap-5 floor with the cost of patches outside its attaining wave. -/
+theorem cap5_stability (x : Int → Bool) (p : Int) (S K N : Nat)
+    (hno : NoWhiteRunOn x p S (K + 5) N 6) :
+    888 * (K * N) + patchCost 5 cost5 x p S K N ≤
+      1850 * pooled x p S K N + 4702 * K + 6367 * N := by
+  have hh := patch_bound_with_cost 5 888 1850 4702 6367 cost5 (fun _ _ => 0) (noZeroRun 6 6) (lookupCost vert5 13)
+    (fun r s => lookupCost horiz5 13 (edgeIndex 5 r s))
+    valid5_ok x p S K N (noZeroRun_of_noWhiteRunOn 5 6 hno)
+  simpa only [patchCost_zero, Nat.add_zero] using hh
+
+-- TABLE vert7
+
+-- TABLE horiz7
+
+/-- Charge 33 for each 10-cell pair missing from the cap-7 wave. -/
+def cost7 (r s : Nat) : Nat :=
+  if (@mask10@ : Nat).testBit (4 * r + 2 * (s >>> 9) + s % 2) then 0 else 33
+
+private abbrev valid7 : Nat → Prop :=
+  validPatch 9 8580 18480 121068 145547 cost7 (fun _ _ => 0) (noZeroRun 10 8) (lookupCost vert7 18)
+    (fun r s => lookupCost horiz7 18 (edgeIndex 9 r s))
+
+-- CHECK valid7
+
+/-- The cap-7 floor with the cost of patches outside its attaining wave. -/
+theorem cap7_stability (x : Int → Bool) (p : Int) (S K N : Nat)
+    (hno : NoWhiteRunOn x p S (K + 9) N 8) :
+    8580 * (K * N) + patchCost 9 cost7 x p S K N ≤
+      18480 * pooled x p S K N + 121068 * K + 145547 * N := by
+  have hh := patch_bound_with_cost 9 8580 18480 121068 145547 cost7 (fun _ _ => 0) (noZeroRun 10 8) (lookupCost vert7 18)
+    (fun r s => lookupCost horiz7 18 (edgeIndex 9 r s))
+    valid7_ok x p S K N (noZeroRun_of_noWhiteRunOn 9 8 hno)
+  simpa only [patchCost_zero, Nat.add_zero] using hh
+
+-- TABLE vert9
+
+-- TABLE horiz9
+
+/-- Charge 3 for each 12-cell pair missing from the cap-9 wave. -/
+def cost9 (r s : Nat) : Nat :=
+  if (@mask12@ : Nat).testBit (4 * r + 2 * (s >>> 11) + s % 2) then 0 else 3
+
+private abbrev valid9 : Nat → Prop :=
+  validPatch 11 459 1026 8607 9206 cost9 (fun _ _ => 0) (noZeroRun 12 10) (lookupCost vert9 14)
+    (fun r s => lookupCost horiz9 14 (edgeIndex 11 r s))
+
+-- CHECK valid9
+
+/-- The cap-9 floor with the cost of patches outside its attaining wave. -/
+theorem cap9_stability (x : Int → Bool) (p : Int) (S K N : Nat)
+    (hno : NoWhiteRunOn x p S (K + 11) N 10) :
+    459 * (K * N) + patchCost 11 cost9 x p S K N ≤
+      1026 * pooled x p S K N + 8607 * K + 9206 * N := by
+  have hh := patch_bound_with_cost 11 459 1026 8607 9206 cost9 (fun _ _ => 0) (noZeroRun 12 10) (lookupCost vert9 14)
+    (fun r s => lookupCost horiz9 14 (edgeIndex 11 r s))
+    valid9_ok x p S K N (noZeroRun_of_noWhiteRunOn 11 10 hno)
+  simpa only [patchCost_zero, Nat.add_zero] using hh
+
+-- TABLE vert8
+
+-- TABLE horiz8
+
+/-- Charge 1 for each 14-cell pair missing from the cap-8 wave. -/
+def cost8 (r s : Nat) : Nat :=
+  if (@mask14@ : Nat).testBit (4 * r + 2 * (s >>> 13) + s % 2) then 0 else 1
+
+private abbrev valid8 : Nat → Prop :=
+  validPatch 13 520 1120 3132 3205 cost8 (fun _ _ => 0) (noZeroRun 14 9) (lookupCost vert8 12)
+    (fun r s => lookupCost horiz8 12 (edgeIndex 13 r s))
+
+-- CHECK valid8
+
+/-- The cap-8 floor with the cost of patches outside its attaining wave. -/
+theorem cap8_stability (x : Int → Bool) (p : Int) (S K N : Nat)
+    (hno : NoWhiteRunOn x p S (K + 13) N 9) :
+    520 * (K * N) + patchCost 13 cost8 x p S K N ≤
+      1120 * pooled x p S K N + 3132 * K + 3205 * N := by
+  have hh := patch_bound_with_cost 13 520 1120 3132 3205 cost8 (fun _ _ => 0) (noZeroRun 14 9) (lookupCost vert8 12)
+    (fun r s => lookupCost horiz8 12 (edgeIndex 13 r s))
+    valid8_ok x p S K N (noZeroRun_of_noWhiteRunOn 13 9 hno)
+  simpa only [patchCost_zero, Nat.add_zero] using hh
+
+/-- Number of windows of nine whites starting at the counted sites. -/
+def nineWindows (x : Int → Bool) (p : Int) (S K N : Nat) : Nat :=
+  patchCost 15 (fun r _ => if r % 512 = 0 then 1 else 0) x p S K N
+
+private theorem credit_count (x : Int → Bool) (p : Int) (S K N : Nat) :
+    patchCost 15 nineCredit x p S K N = 2160 * nineWindows x p S K N := by
+  unfold nineWindows
+  induction N with
+  | zero => simp [patchCost]
+  | succ n ih =>
+    rw [patchCost, patchCost, ih, Nat.mul_add]
+    congr 1
+    clear ih
+    induction K with
+    | zero => simp [sumBelow]
+    | succ k ih =>
+      rw [sumBelow, sumBelow, ih, Nat.mul_add]
+      unfold nineCredit
+      split <;> simp
+
+/-- Nine consecutive whites have price 36. No restriction on any row. -/
+theorem nine_window_balance (x : Int → Bool) (p : Int) (S K N : Nat) :
+    13 * (K * N) ≤ 28 * pooled x p S K N + 36 * nineWindows x p S K N + 63 * K + 82 * N := by
+  have h := nine_window_price x p S K N
+  rw [credit_count] at h
+  omega
+
+/-- Cap eight via the nine-window inequality. -/
+theorem bulk_lower_no_nine_whites (x : Int → Bool) (p : Int) (S K N : Nat)
+    (hno : NoWhiteRunOn x p S (K + 8) N 9) :
+    13 * (K * N) ≤ 28 * pooled x p S K N + 63 * K + 82 * N := by
+  have h (n i : Nat) (ht : n < N) (hi : i < K) :
+      encRowAt x (S + n) (p + i - 1) 16 % 512 ≠ 0 := by
+    intro he
+    obtain ⟨j, hj, black⟩ := hno (S + n) (p + i) (by omega) (by omega) (by omega) (by omega)
+    change encRowAt x (S + n) (p + i - 1) 16 % 2 ^ 9 = 0 at he
+    have e := congrArg (Nat.testBit · j) he
+    simp only [Nat.testBit_mod_two_pow, testBit_encRowAt, Nat.zero_testBit, hj,
+      show j < 16 by omega, decide_true, Bool.true_and] at e
+    rw [show p + (i : Int) - 1 + 1 + j = p + i + j by omega, black] at e
+    cases e
+  have hz (n : Nat) (hn : n ≤ N) : nineWindows x p S K n = 0 := by
+    unfold nineWindows
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [patchCost, ih (by omega), Nat.zero_add]
+      suffices ∀ k ≤ K, sumBelow (fun i =>
+          if encRowAt x (S + n) (p + i - 1) 16 % 512 = 0 then 1 else 0) k = 0 from
+        this K (Nat.le_refl _)
+      intro k hk
+      induction k with
+      | zero => rfl
+      | succ k ih => rw [sumBelow, ih (by omega), ite_eq_right (h n k (by omega) (by omega))]
+  have := nine_window_balance x p S K N
+  rw [hz N (Nat.le_refl _)] at this
+  omega
+
+/-- The wave with nine whites that attains 17/38. -/
+def wave38Row (p : Int) : Bool := (0x292608a009 : Nat).testBit (p % 38).toNat
+
+private def wave38Rows : Array Nat := #[0x292608a009, 0x2ffb1db01e]
+
+private theorem wave38_evol (t : Nat) (p : Int) :
+    evol wave38Row t p = wave (fun s => (wave38Rows[s]!).testBit) 38 2 14 t p :=
+  wave_evol (by decide) (by decide) (fun q => by simp [wave, wave38Row, wave38Rows])
+    (by decide +kernel) t p
+
+theorem wave38_period (t : Nat) (p : Int) :
+    evol wave38Row (t + 38) p = evol wave38Row t p := by
+  rw [wave38_evol, wave38_evol, wave, wave, show (t + 38) % 2 = t % 2 by omega]
+  congr 1; omega
+
+theorem wave38_no_ten_whites : NoWhiteRun wave38Row 10 :=
+  wave_no_white_run (by decide) (by decide) wave38_evol 10 (by decide +kernel)
+
+theorem wave38_attains (p : Int) (S a b : Nat) :
+    pooled wave38Row p S (38 * a) (2 * b) = 34 * a * b :=
+  wave_pooled (by decide) wave38_evol 34 (by decide +kernel) p S a b
+
+-- E3 INSERT AFTER PAIRS
+/-- The nine-window estimate west of a pair with common period five. -/
+theorem paired_columns_period_five (x : Int → Bool) (c : Int)
+    (h0 : PerAll x c 5) (h1 : PerAll x (c + 1) 5) (hnz : ∃ t, evol x t c = true)
+    (p : Int) (S K N : Nat) (hR : p + (K : Int) + 8 ≤ c) :
+    13 * (K * N) ≤ 28 * pooled x p S K N + 63 * K + 82 * N := by
+  apply bulk_lower_no_nine_whites x p S K N
+  intro t i _ _ _ hi
+  exact paired_columns_no_white_run x 5 (by decide) c h0 h1 hnz t i (by omega)

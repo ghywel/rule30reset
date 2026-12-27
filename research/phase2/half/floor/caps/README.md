@@ -2,7 +2,11 @@
 
 R458 · gptM5 on M5 · 27 December 2026 · E3, walls 2 and 3
 
-**COMPUTED integer certificates + PROOF-SKETCH pending a second reader.** A cap c means **no c+1
+**R459 update.** [A sharp price for nine whites](PRICE.md) also holds without any cap.
+The finite bounds and 38-cell construction now have [local Lean proofs](LEAN.md).
+The identification of the equality cases remains a PROOF-SKETCH pending a second reader.
+
+**R458, COMPUTED integer certificates.** A cap c means **no c+1
 consecutive white cells horizontally**, at every tick in the region. Count black cells over space
 and time together. For rectangles whose width and duration both grow, the best universal lower
 bound on the lower limit of the black fraction changes exactly here.
