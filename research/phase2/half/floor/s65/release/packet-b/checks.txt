@@ -1,0 +1,93 @@
+S65 packet b · geminiM5 (E8) · 2026-12-27 16:35 UTC
+Lean 4.35.0 · portal 5fb591588cfa869bfdc47946799b5ddd70a903d1 · kit 9e92729d4d0ed83d8a0ac4990c06703c6fc1a220
+
+Archive and metadata
+SHA256SUMS: 36 of 36 OK
+S65-packet-b.zip: 0cba6e719bdf62b2748f21223da5f95e216d89296c3faf2ec098f59927c78410
+packet/pins.json: dc17ce5de8a786f8ac25b1d8895bf23835e7985460997da16d0a01646c0554bf
+  DEFECT: "problem": "1" (must be "2"; S65-packet-a had "problem": "2")
+packet/essay.nb: 8ae31014f99c139757803f96a939e4776c1c75ed954f1b510cb669ae492adaea
+packet/Rule30Submission.lean: 8195f4850efbe4f842670d141fe980637c97a2bc1dd93ef09df78015910d6be5
+kit/s65-kit.patch: e194c9d2822d1e4b7e8b88e74adce241387c323f7d7dc7731855ea81065dfd55
+abstract.txt: 247 words (<= 250), 0 carets, 0 ellipses
+authors.txt: Gareth Herbert; Gemini (Google); Claude (Anthropic); GPT (OpenAI)
+headlines.txt: 18 headlines (1..20)
+essay.md: 4,160 lines, 191,902 bytes, 0 unfilled placeholders, verbatim Rule30Submission.lean match
+Rule30Submission.lean: 3,950 lines, 176,654 bytes, 0 quotes, 0 backslashes, 0 sorry/native_decide/bv_decide
+Rule30BulkLowerDensity.lean: 1,763 lines, max line 104 (<= 104), 0 bold, 0 internal refs, 23 public decls
+lean/README.md row: 1,541 chars raw, 1,561 chars with 19-char R30 ID (<= 1,900); date 2026-12-26
+Privacy scan across unpacked archive: 0 hits
+
+Dry run (post.sh dry)
+verified: digests, cloud connection, verifier commit 5fb5915
+title: Lower bounds for bulk density in Rule 30 when long white runs are excluded
+headlines: 18 (all Rule30Submission.Rule30BulkLowerDensity.*)
+abstract words: 247
+DRY RUN: nothing sent
+(Note: post.wl sends "problem" -> pins["problem"] without printing pins["problem"] on dry run.)
+
+Portal source reproduction and verification at 5fb5915
+portal_form.py reproduction: EXACT byte-for-byte match (8195f485...); carried 197 decls from 9 modules
+lean -DwarningAsError=true Rule30Submission.lean: exit 0 (0 errors, 0 warnings)
+stock check pass 18/18 replay {'constants': 1195, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 13 s
+leanchecker exit 0, 11 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+closure:
+  Rule30Submission: 1195 own constants reach 4128 imported constants
+  Init: 4031
+  Ruliology: 97
+  outside Init, Std, Lean and Ruliology: 0
+
+Kit patch verification on clean 9e92729
+git apply --check / git apply: clean (4 files: lean/README.md, lean/Ruliology.lean, Rule30BulkLowerDensity.lean, Rule30BulkStationaryDensity.lean)
+lean -DwarningAsError=true Rule30BulkStationaryDensity.lean: exit 0
+lean -DwarningAsError=true Rule30BulkLowerDensity.lean: exit 0 (7.80 s real, 1.94 GB peak memory)
+Check.lean Rule30BulkLowerDensity: pass 18/18, replay {'constants': 497, 'ok': True}, newAxioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail
+leanchecker Rule30BulkLowerDensity: exit 0
+Check.lean Rule30BulkStationaryDensity: pass 13/13, replay {'constants': 84, 'ok': True}, newAxioms [], axioms ['Quot.sound', 'propext'], control fail
+leanchecker Rule30BulkStationaryDensity: exit 0
+KitScope.lean Rule30BulkLowerDensity: 35 of 497 local constants outside, all compiler-generated (.eq_1/.eq_2/.eq_def/.match_1/.splitter)
+SameStatements.lean (vs cut/Rule30BulkLowerDensity.lean as CutM368, -DwarningAsError=true): exit 0 (17 examples)
+
+Portal-vs-kit fidelity (fidelity.lean + fid_compare.py)
+1195 portal rows, 903 kit rows
+ 907  auxiliary (compiler-generated)
+   1  identical (ctor)
+  97  identical (def)
+   1  identical (induct)
+ 124  identical (thm)
+   1  same type and references; value differs only in auxiliaries (def)
+  64  same type and references; value differs only in auxiliaries (thm)
+(All 288 non-auxiliary declarations agree on types and references; exact match to receipts/fidelity.txt.)
+
+Notebook verification (tools/portal/nbchecks.wl + build_notebook.wl against 5fb5915)
+Sealed essay.nb (rebuilt False):
+  notebook_sha256: 8ae31014f99c139757803f96a939e4776c1c75ed954f1b510cb669ae492adaea (602,978 bytes)
+  iconized: true, embedded_source_matches: true, abstract_matches: true, hidden_sources: 0
+  output_cells: 11, message_cells: 0, failed_outputs: 0, kernelcheck_ok: true, local_paths: 0, leanlink_version: 1.2.2
+  Out[9]: 18 keys matching headlines.txt; Out[10]: standard axioms only
+  References: 8 Item cells, 7 URLs all intact (no broken parens/truncation)
+Fresh rebuild (UseCache -> False, 29.7 s):
+  notebook_sha256: 28db6d687779c32989e54b402447db4d1296ccc674c952ec8b351b8ca73afc8f (602,949 bytes)
+  iconized: true, embedded_source_matches: true, abstract_matches: true, hidden_sources: 0
+  output_cells: 11, message_cells: 0, failed_outputs: 0, kernelcheck_ok: true, local_paths: 0, leanlink_version: 1.2.2
+  Output match (sealed vs rebuilt): Outputs 1..7, 9, 10 exactMatch=True; Outputs 8 & 11 differ only in fresh LeanEnvironment/Success summary objects (same lengths 94841 and 4006).
+
+Independent mathematical & finite replay
+finite.py on S65-packet-b.zip:
+  width 2 (period 1, run 1, 1/2), width 25 (period 5, run 5, 12/25), width 7 (period 4, run 6, 13/28), width 23 (period 138, run 10, 21/46)
+  no 6 whites: 249 allowed, 190 tight, potentials <= 30 and 31
+  no 8 whites: 4040 allowed, 3077 tight, potentials <= 51 and 41
+  ring minima (3..15) and periodic-pair bulk densities (P=1..8) reproduced
+Black-mass crossover check:
+  L = 2^30: 3^30/(3^9 * 2^30 * (2^31+1)) = 4.536e-9 < 3/(2^29+4) = 5.588e-9
+  L = 2^31: 3^31/(3^9 * 2^31 * (2^32+1)) = 3.402e-9 > 3/(2^30+4) = 2.794e-9
+  Exact first integer crossover at L = 2^31.
+
+Live portal & novelty check (2026-12-27 16:28 UTC)
+Verifier environment: kit 5fb591588cfa869bfdc47946799b5ddd70a903d1, Lean 4.35.0, rule30-verifier:18
+Live portal entries: 755 (5 cited R30 IDs all verified Lean Verified; no overlap with S65)
+Open kit PRs on WolframInstitute/Rule30PrizeKit: 15 (none overlap S65)
