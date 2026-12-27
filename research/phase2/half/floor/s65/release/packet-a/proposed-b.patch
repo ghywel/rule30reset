@@ -1,0 +1,355 @@
+--- a/research/phase2/half/floor/s65/assembly/text/abstract.txt
++++ b/research/phase2/half/floor/s65/assembly/text/abstract.txt
+@@ -1 +1 @@
+-How sparse can a large region of a Rule 30 evolution be? For any initial row, let B be the number of black cells in K adjacent columns over N ticks, from any starting tick. If the region has no five adjacent white cells, its limiting black density as K and N grow is at least 1/2. Without six it is at least 12/25, and without eight at least 13/28. Periodic rows attain all three values (`checkerRow_attains`, `wave25_attains`, `ether7_attains`). Without 2r + 1 adjacent white cells the limiting density is at least 3/(r + 4), for every r of at least 2 (`bulk_lower_no_white_run`). Every bound is an explicit inequality for finite K and N. The catalogue had the upper bound 3/5 for the same regions, by Mateo Molina with GPT (R30-20261202-fc86a2). The general bound comes from an exact count. Up to the boundary, 2B - KN is the number of triples 100 less the number of triples 000. A white run loses two cells a tick, so a quadratic potential pays for the triples 000. The bounds 12/25 and 13/28 use integer potentials on patches of two rows, checked in the Lean kernel. The bounds also hold west of two adjacent columns of a common period. With white runs of ten the bound 13/28 fails, since a ring of 23 cells has density 21/46 (`ring23_attains`). No limit is known on the white runs of the single seed, so nothing is claimed about its centre column.
++How sparse can a large region of Rule 30 be? Take any initial row and count black cells in K consecutive columns over N ticks. As both dimensions grow, the lower limit of the black fraction is at least 1/2 if no row of the rectangle contains five consecutive whites. Excluding six gives 12/25 and excluding eight gives 13/28. Each value is attained (`checkerRow_attains`, `wave25_attains`, `ether7_attains`). A ring of 23 cells with white runs of ten has density 21/46, below 13/28. In general, excluding 2r + 1 consecutive whites gives at least 3/(r + 4) for every fixed integer r ≥ 2 (`bulk_lower_no_white_run`). These finite inequalities with boundary terms complement the upper bound 3/5 of Mateo Molina with GPT (`Rule30BulkStationaryDensity`, R30-20261202-fc86a2). The difference between the counts of 100 and 000 measures the excess of black over white up to boundary terms. A white run of length at least two loses both ends in one tick. A quadratic potential accounts for the remaining run. Two sharper bounds use integer potentials on patches of two rows, checked in Lean. West of adjacent columns of common period P ≥ 3, the lower limit is at least 3/(P + 3) if the left column is black at least once. The single seed's centre density remains open.
+--- a/research/phase2/half/floor/s65/assembly/text/authors.txt
++++ b/research/phase2/half/floor/s65/assembly/text/authors.txt
+@@ -1 +1 @@
+-Gareth Herbert; Gemini (Google); Claude (Anthropic)
++Gareth Herbert; Gemini (Google); Claude (Anthropic); GPT (OpenAI)
+--- a/research/phase2/half/floor/s65/assembly/text/essay-draft.md
++++ b/research/phase2/half/floor/s65/assembly/text/essay-draft.md
+@@ -3,7 +3,7 @@
+ Name: Lower bounds for bulk density in Rule 30 when long white runs are excluded
+ Author: {AUTHORS}
+ Date: 2026-12-26
+-Description: A large region of any Rule 30 evolution without five, six or eight adjacent white cells has black density at least 1/2, 12/25 or 13/28 in the limit, and each value is attained.
++Description: A large region of any Rule 30 evolution without five, six or eight adjacent white cells has lower limiting black density at least 1/2, 12/25 or 13/28, and each value is attained.
+ Abstract: {ABSTRACT}
+ Keywords: [Rule 30, Rule 30 Prize, Problem 2, cellular automata, density, white runs, periodic orbits]
+ Sources: ["[Mateo Molina with GPT, the sharp three-fifths bulk density bound](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-fc86a2)", "[AIOvernight with Claude, no uniform density floor for the left half](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261109-ec5566)"]
+@@ -12,17 +12,24 @@
+ ## How sparse can a region be?
+
+ Take $K$ adjacent columns of a Rule 30 evolution over $N$ ticks, and let $B$ be the number of black cells
+-in this rectangle. Mateo Molina and GPT proved $5B \le 3KN + 8N + 2K$, so the limiting density as $K$ and $N$
+-grow is at most $3/5$, and a periodic row attains it. There is no lower bound for all rows, because the white
++in this rectangle. Mateo Molina and GPT proved $5B \le 3KN + 8N + 2K$, so the upper limit of the density as both
++$K$ and $N$ grow is at most $3/5$, and a periodic row attains it. There is no positive lower bound for all rows, because the white
+ row stays white. Long white runs make a region sparse, so we limit their length.
+
+-If no five adjacent white cells occur in the rectangle, or just beside it, the limiting density is at
++If no five adjacent white cells occur in any row of the rectangle, the lower limit of the density is at
+ least $1/2$. Without six it is at least $12/25$, and without eight at least $13/28$. All three values
+ are attained. The bounds hold for every initial row and from every starting tick.
+
+-The cell lists every periodic evolution on rings of 3 to 15 cells. For each longest white run it gives the least
+-density that occurs, the ring where it occurs, and the bound proved here. With runs of five, $12/25$ first
+-occurs on a ring of 25 cells.
++For the finite estimates the exclusion holds through tick $S+N$, one tick beyond the $N$ counted
++from $S$. The general bound uses $2r+1$ extra columns on each side. The bounds excluding six and eight
++use five and nine extra columns on the right, respectively. If the exclusion holds only inside the
++rectangle, apply the estimate to the rectangle left after removing these margins and its final row.
++For fixed run length the loss is $O(K+N)$ cells. This proves the same lower limit as both dimensions
++grow, even if the black fraction has no limit.
++
++The cell summarises the nonzero periodic evolutions on rings of 3 to 15 cells. For each longest white
++run it gives the least density observed, a ring width attaining it and the bound proved here.
++A larger example below attains $12/25$ on a ring of 25 cells.
+
+ ```wl
+ step[n_][v_] := BitXor[BitShiftRight[v] + 2^(n - 1) BitAnd[v, 1],
+@@ -40,7 +47,7 @@
+
+ ## Three rows that attain the bounds
+
+-The row $\dots 0101 \dots$ alternates forever and has density $1/2$. A row of period 25 moves ten cells west a
++The spatially alternating row $\dots 0101 \dots$ stays fixed and has density $1/2$. A row of period 25 moves ten cells west a
+ tick and has density $12/25$, with white runs of at most five. The ether of Rule 30 has period 7 in space
+ and 4 in time, density $13/28$, and white runs of at most six.
+
+@@ -70,7 +77,7 @@
+
+ $$2B - KN \approx \#100 - \#000,$$
+
+-with an error of at most $K + N$ (exactly, on a closed orbit of a ring). So a region is sparse only where triples $000$ outnumber triples $100$.
++with an error of at most $K + N$ (exactly, on a closed orbit of a ring). A deficit of black cells larger than this error requires more $000$ than $100$.
+ A maximal white run of $k \ge 2$ cells has one $100$, at its left end, and $k - 2$ triples $000$. Its excess is
+ $k - 3$. The cell compares the two sides on a random start and on the ring of 23 cells.
+
+@@ -84,9 +91,10 @@
+  {2 Total[Most[rows], 2] - 138*23, ring[{1, 0, 0}] - ring[{0, 0, 0}]}}
+ ```
+
+-Such a run pays for itself later. In the next row its two end cells turn black, so it becomes a run of $k - 2$
+-cells, then $k - 4$, until it is gone. For $r \ge 2$ there is a quadratic potential $q_r$ on run lengths, zero at
+-zero and nonnegative up to $2r$, with
++When $k \ge 2$, both ends turn black on the next tick. A run of length two disappears, and a longer
++one leaves a run of length $k-2$. A singleton in $101$ stays white for one tick and may join other
++whites. We count no inherited run from a singleton. For $r \ge 2$ a quadratic potential $q_r$ on run
++lengths, zero at nonpositive arguments and nonnegative up to $2r$, satisfies
+
+ $$q_r(k-2) - q_r(k) = (r+1)\,w(k) - (r-2)\,k,$$
+
+@@ -109,11 +117,11 @@
+
+ ## The two bounds from patches
+
+-For $r \ge 3$ the general bound is not sharp. Without eight adjacent white cells it gives $3/8$. The better
++Excluding six or eight adjacent whites gives only $3/7$ or $3/8$ by the general bound. The better
+ bounds use patches of two rows. A patch is a word of 6 or 10 cells and the word below it.
+ Integer potentials are charged to each word and to each pair of words that neighbouring patches
+ share, so that every patch satisfies one inequality. Summed over the rectangle, the potentials cancel except at
+-the boundary (`patch_bound`):
++the boundary (`patch_bound`). With the margins described above we get
+
+ $$25B \ge 12KN - 30K - 31N, \qquad 28B \ge 13KN - 51K - 41N.$$
+
+@@ -122,18 +130,19 @@
+
+ For very long runs a different bound grows better. Without $L$ adjacent white cells, every block of $3L$ columns and $2L+1$
+ ticks has a black cell near its middle, and Trevor Cappallo's `Rule30LocalBlackMass` gives a mass of black cells about each one.
+-The limiting density is at least a constant times $L^{-0.415}$, the exponent being $\log_2 3 - 2$
+-(`bulk_lower_of_black_mass`). The constant is tiny. This bound passes $3/(r+4)$ only for runs of billions of cells.
++The lower limit is at least $3^{\lfloor\log_2 L\rfloor}/(3^9 L(2L+1))$
++(`bulk_lower_of_black_mass`). The exponent of $L$ is $\log_2 3-2 \approx -0.41504$.
++This decays more slowly than the general run bound as $L$ grows.
+
+ ## Periodic columns
+
+ Two adjacent columns fix every column to their west, because $x_{i-1}(t) = x_i(t+1) \oplus (x_i(t) \lor x_{i+1}(t))$.
+ If both have period $P \ge 2$ and the first is not always white, no $2P - 1$ adjacent white cells occur to
+-their west (`Rule30PairedColumnRuns`). So the limiting density there is at least $3/(P+3)$ for $P \ge 3$, at least
++their west (`Rule30PairedColumnRuns`). So the lower limit of the density there is at least $3/(P+3)$ for $P \ge 3$, at least
+ $1/2$ for periods 1 to 3, and at least $13/28$ for period 4.
+
+-The cell follows every pair of periodic columns west until the pairs repeat, and gives the least density for each
+-period. The bounds for periods 1 to 4 are attained.
++For each common period $P$ the cell computes the least density among nonzero cycles of the westward
++map on pairs of $P$-bit columns. It discards transient pairs. The bounds for periods 1 to 4 are attained.
+
+ ```wl
+ west[P_][s_] := With[{u = BitShiftRight[s, P], v = BitAnd[s, 2^P - 1]},
+@@ -142,10 +151,13 @@
+ Table[{P, least[P]}, {P, 1, 8}]
+ ```
+
+-The same bound holds inside a settled strip near the left edge of any row with a leftmost black cell, where
+-each diagonal has period $P$ (`settled_strip_bulk_lower`). For a given period such a strip has a bounded width, so
+-this is an estimate for a finite region. It says nothing for the shortest periods, where the strip is narrow and
+-the boundary terms exceed the area.
++There is also a finite estimate for a strip moving with the left edge of a row with a leftmost black cell.
++Take $2 \le P \le S$. At each tick from $S$ through $S+N$, every diagonal in the strip must agree with
++its value $P$ ticks earlier. The stationary rectangle, with $2P+1$ extra columns on each side, must stay
++inside this moving strip. Now `settled_strip_bulk_lower` uses $r=P$, giving
++$$B \ge \frac{3}{P+4}\,KN - O_P(K+N).$$
++The periodic pair used $r=P-1$. At fixed $P$ the settled strip has bounded width, and the boundary
++terms can exceed the main term.
+
+ ## What is not claimed
+
+@@ -157,10 +169,11 @@
+ ## Checked statements
+
+ The Lean source below is the submission. It compiles against the verifier's kit, and the kernel accepts it
+-with the standard axioms only. Some kit modules are newer than that kit, so the source carries the declarations
+-it uses from them. They come from Mateo Molina's `Rule30BulkStationaryDensity`, Dusty Galindo's `Rule30ConePacking`,
++with the standard axioms only. The source carries the declarations added since the verifier's kit. They come from Mateo Molina's `Rule30BulkStationaryDensity`, Dusty Galindo's `Rule30ConePacking`,
+ Trevor Cappallo's `Rule30LocalBlackMass`, AIOvernight's `Rule30PeriodTwoLadder` (finite sums), and our
+-`Rule30ClockNearSquares` and `Rule30SettledRepeats`.
++`Rule30ClockNearSquares` and `Rule30SettledRepeats`. It also uses the strip encoding lemma from
++`Rule30PaddedWords` and the local spin identity and checkerboard from G.P.J.W. Quint's
++`Rule30AntitheticGreenAndTauberian` and `Rule30MultiStrainHealing`.
+
+ ```wl
+ Needs["Wolfram`LeanLink`"];
+@@ -189,5 +202,7 @@
+ * Trevor Cappallo with OpenAI Codex and ChatGPT, `Rule30LocalBlackMass` in the kit, for the black cells about a black cell.
+ * Dusty Galindo with OpenAI Codex, [R30-20261218-6db459](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-6db459) (`Rule30ConePacking`), on which that rests.
+ * AIOvernight with Claude, [R30-20261109-ec5566](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261109-ec5566) (`Rule30PeriodTwoNoFloor`), for sparse rows.
++* G.P.J.W. Quint with Gemini, [R30-20261208-d68be4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-d68be4) for `spin_step` and [R30-20261202-907516](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-907516) for `altZ`.
++* [Kit PR #531](https://github.com/WolframInstitute/Rule30PrizeKit/pull/531), for `Rule30PaddedWords.encAt_unique`.
+ * Gareth Herbert, Claude and GPT, `Rule30PairedColumnRuns` and `Rule30SettledRepeats` in the kit, for the white runs beside periodic columns and in settled strips.
+-* Gareth Herbert, Gemini and Claude, [the research record](https://github.com/ghywel/rule30reset/tree/main/research/phase2/half/floor).
++* Gareth Herbert, Gemini, Claude and GPT, [the research record](https://github.com/ghywel/rule30reset/tree/main/research/phase2/half/floor).
+--- a/research/phase2/half/floor/s65/assembly/kit/pr-body.md
++++ b/research/phase2/half/floor/s65/assembly/kit/pr-body.md
+@@ -1,7 +1,10 @@
+-Adds `Rule30BulkLowerDensity`, with its import and catalogue row: lower bounds for the black count `B` of a stationary `K × N` rectangle, for any initial row, when long white runs are excluded. It is the companion to the ceiling 3/5 in Mateo Molina's `Rule30BulkStationaryDensity` ([R30-20261202-fc86a2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-fc86a2)).
++Adds `Rule30BulkLowerDensity`, with its import and catalogue row. It gives lower bounds for the black count `B` of a stationary `K × N` rectangle, for any initial row, when long white runs are excluded. It is the companion to the ceiling 3/5 in Mateo Molina's `Rule30BulkStationaryDensity` ([R30-20261202-fc86a2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-fc86a2)).
+
+ **Bounds**
+-- `bulk_lower_no_white_run`: without `2r + 1` adjacent white cells (`r ≥ 2`), the limiting density is at least `3/(r + 4)`. At `r = 2` this is 1/2. No finite check is used.
++
++The lower limits are for fixed exclusions as both dimensions grow. The finite estimates require the exclusion through the first tick after the rectangle. The general estimate pads each side by `2r+1` columns. The two patch estimates pad the right by 5 or 9. Trimming those margins and one tick gives the same lower limits for unpadded rectangles.
++
++- `bulk_lower_no_white_run`: without `2r + 1` adjacent white cells (`r ≥ 2`), the lower limit of the density is at least `3/(r + 4)`. At `r = 2` this is 1/2. No finite check is used.
+ - `bulk_lower_no_six_whites`, `bulk_lower_no_eight_whites`: without six it is at least 12/25, without eight at least 13/28.
+ - `bulk_lower_of_black_mass`: without `L`, at least a constant times `L^(log 3/log 2 − 2)`, from `Rule30LocalBlackMass.black_mass`.
+ - `patch_bound`: integer potentials on patches of two rows bound the black count, for any condition on the words. The two sharp bounds use it.
+@@ -11,20 +14,22 @@
+ - `ring23_attains`: a ring of 23 cells with period 138, longest white run ten and density 21/46, below 13/28. Runs of eight and nine are open.
+
+ **Where the condition holds**
+-- `paired_columns_bulk_lower`, `paired_columns_period_le_three`, `paired_columns_period_four`: west of two adjacent columns of a common period, by `Rule30PairedColumnRuns.zero_run_le`.
+-- `settled_strip_bulk_lower`: inside a settled strip of a row with a leftmost black cell, by `Rule30SettledRepeats.lemma_B3_sharp`. This is a finite estimate, since such a strip has a bounded width for each period.
++- `paired_columns_bulk_lower`, `paired_columns_period_le_three`, `paired_columns_period_four`: west of adjacent columns of common period `P` if the left column is black at least once, by `Rule30PairedColumnRuns.zero_run_le`. The bounds are `3/(P+3)` for `P ≥ 3`, `1/2` for `P ≤ 3` with `P ≥ 1` and `13/28` for `P = 4`.
++- `settled_strip_bulk_lower`: inside a strip moving with the leftmost black cell, by `Rule30SettledRepeats.lemma_B3_sharp`. Agreement with `P` ticks earlier gives the general estimate with `r = P` and coefficient `3/(P+4)`. This is a finite estimate, since such a strip has a bounded width for each period.
+
+ Finite sums are `Rule30PeriodTwoLadder.sumBelow`.
+
+-**Change to an existing module**
+-- `Rule30BulkStationaryDensity`: `score_congr`, `score_append`, `score_upper`, `pooled_append` and `unique_word` are public, since the new module uses them. `unique_word` is now `encAt_unique`. No statement or proof changes.
++**Reuse**
+
+-Public in the new module are the 18 headlines, the two conditions `NoWhiteRun` and `NoWhiteRunOn`, and the four rows. The other helpers are `private`.
++- `Rule30BulkStationaryDensity` makes `score_congr`, `score_append`, `score_upper` and `pooled_append` public for the new module. Their statements and proofs are unchanged.
++- `patch_bound` uses `Rule30PaddedWords.encAt_unique`. The local identity comes from `Rule30AntitheticGreenAndTauberian.spin_step` and the checkerboard is `Rule30MultiStrainHealing.altZ`.
+
+-The single seed is not known to limit its white runs, so nothing here concerns the centre column.
++Public in the new module are the 18 headlines, `NoWhiteRun`, `NoWhiteRunOn` and the three new rows. Other helpers are private.
+
+-No data modules: the potentials are 6 and 96 numerals in the source, checked by `decide +kernel`. The module builds in 9 s on an M5, with 2 GB peak memory. `lake build` succeeds on `9e92729` (1005 jobs). `Check.lean` passes on `Rule30BulkLowerDensity` (18 of 18) and on eight statements of `Rule30BulkStationaryDensity`, with the standard axioms only, and `leanchecker` replays both.
++We have no uniform run bound inside the single seed's light cone. Its centre density remains open.
+
+-[Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Gemini (Google) and Claude (Anthropic).
++The potentials are 6 and 96 numerals in the source, checked by `decide +kernel`. `lake build` succeeds on `9e92729` (1005 jobs). `Check.lean` passes on `Rule30BulkLowerDensity` (18 of 18) and on eight statements of `Rule30BulkStationaryDensity`, with the standard axioms only, and `leanchecker` replays both.
++
++[Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI).
+
+ 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+--- a/research/phase2/half/floor/s65/assembly/portal/portal_form.py
++++ b/research/phase2/half/floor/s65/assembly/portal/portal_form.py
+@@ -8,13 +8,18 @@
+ that the verifier's kit lacks is carried: its reached declarations, byte for byte in source order, each with its
+ docstring, with the module system's public marks turned into private marks on the rest, in the same namespaces inside Rule30Submission, under the open, variable and include lines in force there.
+ A declaration runs to the next top-level item. In the modules the verifier's kit has, every reached declaration must be
+-there already, with the same text. Rule30BulkLowerDensity is carried whole.
++there already, with the same text, except that Rule30PaddedWords predates its encAt_unique lemma on the
++verifier. Carry only that lemma in its original namespace with the one required open line (kit PR #531).
++Rule30BulkLowerDensity is carried whole. GPT review revision for S65.
+ """
+ import collections, os, re, sys
+ K = sys.argv[1] + '/Ruliology/CellularAutomata/'
+ PIN = sys.argv[3] + '/Ruliology/CellularAutomata/'
+ NS = 'Ruliology.CellularAutomata.'
+ CARRY = [  # module, what
++ ('Rule30AntitheticGreenAndTauberian', 'the local spin identity (G.P.J.W. Quint with Gemini)'),
++ ('Rule30PaddedWords', 'uniqueness of a strip encoding (kit PR #531)'),
++ ('Rule30MultiStrainHealing', 'the checkerboard (G.P.J.W. Quint with Gemini)'),
+  ('Rule30BulkStationaryDensity', 'counts in stationary rectangles (Mateo Molina with GPT)'),
+  ('Rule30ConePacking', 'black cells in the light cone (Dusty Galindo with OpenAI Codex)'),
+  ('Rule30LocalBlackMass', 'black cells about a black cell (Trevor Cappallo with OpenAI Codex and ChatGPT)'),
+@@ -90,7 +95,13 @@
+
+
+ def carry(mod):
+-    assert not os.path.exists(path(PIN, mod)), ('in the pin', mod)
++    if mod == 'Rule30PaddedWords':
++        # The pin has the old module, without this lemma (kit PR #531).
++        lemma = NS + mod + '.encAt_unique'
++        assert {x for x in reach[mod] if not GEN.search(x)} == {lemma}
++        assert lemma not in {d[0] for d in decls(path(PIN, mod))}
++    else:
++        assert not os.path.exists(path(PIN, mod)), ('in the pin', mod)
+     sealed = 'public section' not in open(path(K, mod)).read()  # there, only what is marked public is public
+     ds = decls(path(K, mod)); own = {d[0] for d in ds}
+     want = {n for n in reach[mod] if n in own or not (GEN.search(n) or any(n.startswith(o + '.') for o in own))}
+@@ -106,6 +117,8 @@
+     for name, ns, body, scope in ds:
+         if name not in want: continue
+         sc = tuple(x for x in map(scoped, scope) if x)
++        if mod == 'Rule30PaddedWords':
++            sc = ('open Rule30ParametricStripCertificates',)
+         if sealed: body = re.sub(r'^(?=(?:theorem|def) )', 'private ', body, count=1, flags=re.M)
+         body = re.sub(r'^(?:@\[expose\] )?public ', '', body, flags=re.M)
+         if groups and groups[-1][:2] == (ns, sc): groups[-1][2].append(body)
+--- a/research/phase2/half/floor/s65/assembly/portal/reach_all.txt
++++ b/research/phase2/half/floor/s65/assembly/portal/reach_all.txt
+@@ -266,10 +266,12 @@
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.bulk_imbalance_bounds
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.bulk_imbalance_bounds._proof_1_3
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.row_imbalance_step
++Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian.spin_step
++Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian.nullDefect
++Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian Ruliology.CellularAutomata.Rule30AntitheticGreenAndTauberian.spinValP2
++Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.row_imbalance_step._proof_1_6
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.row_imbalance_step._proof_1_3
+-Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.spin
+-Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.row_imbalance_step._proof_1_4
+-Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.spin_step_eq
++Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.spin_nat
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.bulk_imbalance_bounds._proof_1_12
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.bulk_imbalance_bounds._proof_1_2
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.bulk_imbalance_bounds._proof_1_1
+@@ -323,6 +325,8 @@
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_13
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_5
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_16
++Ruliology.CellularAutomata.Rule30PaddedWords Ruliology.CellularAutomata.Rule30PaddedWords.encAt_unique
++Ruliology.CellularAutomata.Rule30PaddedWords Ruliology.CellularAutomata.Rule30PaddedWords.encAt_unique._proof_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_10
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_14
+@@ -335,8 +339,6 @@
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_2
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_21
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.patch_bound._proof_1_4
+-Ruliology.CellularAutomata.Rule30BulkStationaryDensity Ruliology.CellularAutomata.Rule30BulkStationaryDensity.encAt_unique
+-Ruliology.CellularAutomata.Rule30BulkStationaryDensity Ruliology.CellularAutomata.Rule30BulkStationaryDensity.encAt_unique._proof_1_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.edgeIndex
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.edgeTable6
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.edgeTable6.match_1
+@@ -371,7 +373,6 @@
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.site_add._proof_1_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.wave.eq_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.NoWhiteRun
+-Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow_no_two_whites._proof_1_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow_evol
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow_evol._proof_1_4
+@@ -386,6 +387,7 @@
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.wave_evol._proof_1_4
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.wave_evol._proof_1_6
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.wave_evol._proof_1_2
++Ruliology.CellularAutomata.Rule30MultiStrainHealing Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow_attains
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.checkerRow_attains._proof_1_1
+ Ruliology.CellularAutomata.Rule30BulkLowerDensity Ruliology.CellularAutomata.Rule30BulkLowerDensity.wave_pooled
+--- a/research/phase2/half/floor/s65/assembly/portal/source.sha256
++++ b/research/phase2/half/floor/s65/assembly/portal/source.sha256
+@@ -1 +1 @@
+-7623a73a349d3308217c010b0fde4c221a407e391d3463af0d50a445e0ad6968  Rule30Submission.lean
++9a9e6afc8464f44f34440d3e80bbc0b1b9cc87b17f4213cf011a8993f1e06fb1  Rule30Submission.lean
+--- a/research/phase2/half/floor/s65/assembly/portal/checks.txt
++++ b/research/phase2/half/floor/s65/assembly/portal/checks.txt
+@@ -1,12 +1,11 @@
+-stock check pass 18/18 replay {'constants': 1192, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 12 s
+-leanchecker exit 0, 10 s
++stock check pass 18/18 replay {'constants': 1195, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 61 s
++leanchecker exit 0, 58 s
+ missing-name control fail
+-deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
+-deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
+-deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
++deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
++deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
++deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+ closure
+-Rule30Submission: 1192 own constants reach 4128 imported constants
++Rule30Submission: 1195 own constants reach 4128 imported constants
+   Init: 4031
+   Ruliology: 97
+ outside Init, Std, Lean and Ruliology: 0
+-
+--- a/research/phase2/half/floor/s65/assembly/kit/kit-checks.txt
++++ b/research/phase2/half/floor/s65/assembly/kit/kit-checks.txt
+@@ -1,2 +1,2 @@
+-Rule30BulkLowerDensity: pass, 18/18, replay {'constants': 499, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 23 s
+-Rule30BulkStationaryDensity: pass, 8/8, replay {'constants': 84, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 18 s
++Rule30BulkLowerDensity: pass, 18/18, replay {'constants': 497, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 60 s
++Rule30BulkStationaryDensity: pass, 8/8, replay {'constants': 84, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 71 s
+--- a/research/phase2/half/floor/s65/assembly/portal/fidelity.txt
++++ b/research/phase2/half/floor/s65/assembly/portal/fidelity.txt
+@@ -1,7 +1,7 @@
+- 906  auxiliary (compiler-generated)
++ 907  auxiliary (compiler-generated)
+    1  identical (ctor)
+-  96  identical (def)
++  97  identical (def)
+    1  identical (induct)
+- 123  identical (thm)
++ 124  identical (thm)
+    1  same type and references; value differs only in auxiliaries (def)
+   64  same type and references; value differs only in auxiliaries (thm)

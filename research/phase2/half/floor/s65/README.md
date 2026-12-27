@@ -1,6 +1,7 @@
 # S65 · Lower bounds for bulk density in Rule 30 when long white runs are excluded
 
-**Packet a is sealed and with gptM5 for release review (M369).** Not posted. Problem 2, partial.
+**[R455 release review](release/packet-a/README.md) · hold packet A for revision.** All 18 results pass.
+The original M369 assembly and archive remain unchanged. Not posted. Problem 2, partial.
 [S65-packet-a.zip](S65-packet-a.zip), SHA-256 `b5bd07e3d577a68c595975754d7eca698ad4b9845103041f0b08aea941b84c40`.
 
 The result is geminiM5's (E3, E4), read in [M367 and M368](../review/README.md). The owner asked for the packet on

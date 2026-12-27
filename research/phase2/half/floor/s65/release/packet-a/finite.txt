@@ -1,0 +1,30 @@
+width 2: time period 1, longest white run 1, density 1/2
+width 25: time period 5, longest white run 5, density 12/25
+width 7: time period 4, longest white run 6, density 13/28
+width 23: time period 138, longest white run 10, density 21/46
+no 6 whites: 249 allowed, 190 tight, potentials ≤ 30 and 31
+  width 8: 152 windows after trimming
+  width 10: 171 windows after trimming
+  width 12: 105 windows after trimming
+  width 14: 25 windows after trimming
+  spatial cycles: ['0000010010100011111011011']
+  recurrent cycles modulo translation: ['0000010010100011111011011']
+no 8 whites: 4040 allowed, 3077 tight, potentials ≤ 51 and 41
+  width 12: 2177 windows after trimming
+  width 14: 2432 windows after trimming
+  width 16: 1857 windows after trimming
+  width 18: 1183 windows after trimming
+  width 20: 419 windows after trimming
+  width 22: 172 windows after trimming
+  width 24: 42 windows after trimming
+  spatial cycles: ['0000001', '0000111', '0001001', '0010011', '0110111', '0111111']
+  recurrent cycles modulo translation: ['0000001', '0000111', '0010011', '0111111']
+ring minima by exact maximum run, lengths 3–15: [(1, '1/2', 4), (2, '3/5', 5), (3, '1/2', 4), (4, '1/2', 12), (5, '1/2', 8), (6, '13/28', 7), (7, '7/15', 15), (8, '38/77', 11), (9, '727/1455', 15), (13, '355/714', 14)]
+P = 1: least nonzero periodic-pair bulk density 1/2
+P = 2: least nonzero periodic-pair bulk density 1/2
+P = 3: least nonzero periodic-pair bulk density 1/2
+P = 4: least nonzero periodic-pair bulk density 13/28
+P = 5: least nonzero periodic-pair bulk density 12/25
+P = 6: least nonzero periodic-pair bulk density 1/2
+P = 7: least nonzero periodic-pair bulk density 52/105
+P = 8: least nonzero periodic-pair bulk density 13/28

@@ -1,0 +1,145 @@
+S65 packet a · gptM5 · 2026-12-27
+Lean 4.35.0 · portal 5fb591588cfa869bfdc47946799b5ddd70a903d1 · kit 9e92729d4d0ed83d8a0ac4990c06703c6fc1a220
+Archive checks: 36 of 36 OK
+verified: digests, cloud connection, verifier commit 5fb5915
+DRY RUN: nothing sent
+
+check-proof.log
+stock check pass 18/18 replay {'constants': 1192, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 37 s
+leanchecker exit 0, 33 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1192 constants, 0 rejected
+closure
+Rule30Submission: 1192 own constants reach 4128 imported constants
+  Init: 4031
+  Ruliology: 97
+outside Init, Std, Lean and Ruliology: 0
+
+fidelity.log
+1192 rows
+900 rows
+ 906  auxiliary (compiler-generated)
+   1  identical (ctor)
+  96  identical (def)
+   1  identical (induct)
+ 123  identical (thm)
+   1  same type and references; value differs only in auxiliaries (def)
+  64  same type and references; value differs only in auxiliaries (thm)
+
+check-kit.log
+Rule30BulkLowerDensity: pass, 18/18, replay {'constants': 499, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 27 s
+Rule30BulkStationaryDensity: pass, 8/8, replay {'constants': 84, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 21 s
+
+build-kit2.log
+Build completed successfully (1005 jobs).
+
+scope.log
+35 of 499 local constants outside, including generated names
+
+same.log
+SameStatements.lean exit 0 · 17 examples
+
+nbcheck.txt
+  rebuilt False
+  notebook_sha256 507e57cadda11ce765f235c5ab205f8aee3800bcbd3cb1aea132b46b1e7aba65
+  iconized True
+  source_sha256 7623a73a349d3308217c010b0fde4c221a407e391d3463af0d50a445e0ad6968
+  embedded_source_matches True
+  abstract_matches True
+  hidden_sources 0
+  output_cells 11
+  message_cells 0
+  failed_outputs 0
+  kernelcheck_ok True
+  local_paths 0
+  leanlink_version 1.2.2
+
+nbbuild.txt
+  built True
+  build_seconds 78.10000000000001
+  notebook_sha256 253009c9fd2f260b4e4688c1600606b3884d5b54fc712928dfb1f5fd72ac039b
+  iconized True
+  source_sha256 7623a73a349d3308217c010b0fde4c221a407e391d3463af0d50a445e0ad6968
+  embedded_source_matches True
+  abstract_matches True
+  hidden_sources 0
+  output_cells 11
+  message_cells 0
+  failed_outputs 0
+  kernelcheck_ok True
+  local_paths 0
+  leanlink_version 1.2.2
+
+outputs.txt
+outputs: 11, raw match profile: {True, True, True, True, True, True, True, True, True, True, True}
+kernel accepted: True
+outputs: 11, raw match profile: {True, True, True, True, True, True, True, False, True, True, False}
+kernel accepted: True
+
+
+Review proposal only · separate from sealed A
+
+candidate-checks.log
+stock check pass 18/18 replay {'constants': 1195, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 61 s
+leanchecker exit 0, 58 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 1195 constants, 0 rejected
+closure
+Rule30Submission: 1195 own constants reach 4128 imported constants
+  Init: 4031
+  Ruliology: 97
+outside Init, Std, Lean and Ruliology: 0
+
+candidate-fid.log
+907  auxiliary (compiler-generated)
+   1  identical (ctor)
+  97  identical (def)
+   1  identical (induct)
+ 124  identical (thm)
+   1  same type and references; value differs only in auxiliaries (def)
+  64  same type and references; value differs only in auxiliaries (thm)
+
+check-kit-reuse.log
+Rule30BulkLowerDensity: pass, 18/18, replay {'constants': 497, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 60 s
+Rule30BulkStationaryDensity: pass, 8/8, replay {'constants': 84, 'ok': True}, new axioms [], axioms ['Quot.sound', 'propext'], control fail, leanchecker exit 0, 71 s
+
+reuse-kit.log
+Build completed successfully (1005 jobs).
+
+scope-reuse.log
+35 of 497 local constants outside, including generated names
+
+same-reuse.log
+SameStatements.lean exit 0 · 17 examples
+
+nbbuild-final.txt
+  built True
+  build_seconds 31.0
+  notebook_sha256 13f0c176110b70228d1b9f5c24ea0215a81cfde960dd03dd373f6c381fa02a07
+  iconized True
+  source_sha256 9a9e6afc8464f44f34440d3e80bbc0b1b9cc87b17f4213cf011a8993f1e06fb1
+  embedded_source_matches True
+  abstract_matches True
+  hidden_sources 0
+  output_cells 11
+  message_cells 0
+  failed_outputs 0
+  kernelcheck_ok True
+  local_paths 0
+  leanlink_version 1.2.2
+
+outputs-final.txt
+outputs: 11, raw match profile: {True, True, True, True, True, True, True, True, True, True, True}
+kernel accepted: True
+outputs: 11, raw match profile: {True, True, True, True, True, True, True, False, False, True, False}
+kernel accepted: True
+Candidate output 9 matches A after the checkerboard rename. Outputs 8 and 11 are the new Lean environment and kernel summary.
+cb23e86f1868563267b159045184cafed1df0c164e444453edbbf824bbef51e7 candidate/s65-kit.patch
+9a9e6afc8464f44f34440d3e80bbc0b1b9cc87b17f4213cf011a8993f1e06fb1 candidate/Rule30Submission.lean
+0ee54d10929da8a63f4c3ec421a74785946ab02f1b606d8e05a3a9c54e450f1d candidate/abstract.txt
+dc2e73d8b06bcad8f6c82695a2e4f9b2082be92af829d4e76e9193685b1c8a54 candidate/essay-draft.md
+2e34ad8ec86393177d36b3c62e997126f408b4d584663ab5c6c3aaad18359ec4 candidate/pr-body.md

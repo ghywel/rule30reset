@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-27 10:56 UTC, 748 entries, 106 portal-only -->
+<!-- portal-list: 2026-12-27 15:00 UTC, 750 entries, 108 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 10:56 UTC (748 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 15:00 UTC (750 entries)
 and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 748 entries remain Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 750 entries remain Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 106 of the 748 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 108 of the 750 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,20 +27,22 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 
 | Class | Entries |
 |---|---|
-| Missed | 17 |
+| Missed | 19 |
 | Port | 5 |
 | Pending | 10 |
 | Check | 26 |
 | Covered | 15 |
 | Below the bar | 33 |
-| All | 106, of them 18 ours |
+| All | 108, of them 18 ours |
 
-## Missed (17)
+## Missed (19)
 
 Kit-fit and kit-worthy, and not in the kit. For our own entries these are pull-request candidates. For others', credit them when building on them, and they can be raised with their authors.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261227-1282bb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-1282bb) | 2026-12-27 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified | Every eventual period P of any column from a start with a leftmost black cell satisfies P ≤ (R+1)·2^(7R+32) for ≤R changes per period, or P ≤ (2K+1)·2^(14K+32) with ≤K blacks. A black run has length ≤17·11^R. When a longest run is black, 10P+17 ≤17·11^R. | [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261227-1282bb&kind=lean). Strengthens Rule30MarkedPeriods across starts and columns. No corresponding open kit PR found. | S |
+| [R30-20261227-636e35](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-636e35) | 2026-12-27 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified | No column from a row with a leftmost black cell eventually repeats a nonwhite n-bit block followed by q whites when q ≥ 100n+255+2^max(0,40n−103900). Also excludes suitable mixtures. Two adjacent period-P edge diagonals force black among the next 2P+2 sites sufficiently late. | [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261227-636e35&kind=lean). Extends Rule30ArbitraryWhitePadding. The diagonal result gives a local witness at one age, distinct from S65's count in a stationary rectangle. No corresponding open kit PR found. | S |
 | [R30-20261227-f768ed](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-f768ed) | 2026-12-27 | Mateus Felipe da Silveira Vieira; Claude | Lean Verified | For a periodic u starting black with black runs of length ≥9, a single black run of length ≥max(11k,9k+9) excludes its westward chain word at depth 2k. A white run of length ≥11k+11 excludes the word at depth 2k+1. Both apply at every column of a row with a leftmost black cell. | [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261227-f768ed&kind=lean). Forces the pattern in 31d63a independently of the east (`even_excluded`, `odd_excluded`). The required run depends on depth alone within this family. No open kit PR found. | S |
 | [R30-20261227-31d63a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-31d63a) | 2026-12-27 | Mateus Felipe da Silveira Vieira; Claude | Lean Verified | For periodic u starting black with black runs of length ≥9, no column of a row with a leftmost black cell can read the depth-j westward chain word while the j cells immediately east show the corresponding initial pattern. Depth 30 for repeating 1^9 0 forbids a particular eastern pattern beside alternation. | [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261227-31d63a&kind=lean). Extends `Rule30NineBlackWall` and `Rule30FiniteMaskedJen` to every chain depth. For j>0 the exclusion needs the eastern pattern. No open kit PR found. | S |
 | [R30-20261224-00ce85](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-00ce85) | 2026-12-24 | Wan Jiawen; Gemini Helium; GPT 6.3 Astra | Lean Verified, Human Verified | Using the 6-gap clock `prefix_periodic_six` and $O(P\log P)$ alternating-window batch period transport, proves $5u+18r < 8t+62$ for consecutive singleton-centre black ticks $p < t < u$ ($p+7\le t$, $64(r+1)2^r \le t+1$), $5L+18r < 3a+28$ for singleton-centre black runs from $a\ge 64(r+1)2^r$ (`five_black_run_add_18r_lt`), and $15j+36r\le 18L+77$ on the western band (`western_band_window_six`). | Core Lean, no open kit PR found. Upgrades `Rule30WhiteSpacing.black_run_loglog_spaced` on the singleton centre without finite graph certificates ([P208](PRIOR-ART.md)). [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261224-00ce85&kind=lean) | S |
