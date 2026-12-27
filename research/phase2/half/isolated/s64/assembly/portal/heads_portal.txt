@@ -1,0 +1,8 @@
+Rule30ColumnControl.control_suffix
+Rule30ColumnControl.control
+Rule30ColumnControl.follow_alone
+Rule30ColumnControl.isolated
+Rule30ColumnControl.restless
+Rule30ColumnControl.stages
+Rule30ColumnControl.track_curves
+Rule30ColumnControl.everywhere

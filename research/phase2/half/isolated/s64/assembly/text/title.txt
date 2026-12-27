@@ -1,0 +1,1 @@
+Steering any number of Rule 30 columns at once, with a biased centre beside balanced neighbours

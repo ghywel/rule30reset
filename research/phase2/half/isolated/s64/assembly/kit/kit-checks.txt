@@ -1,0 +1,2 @@
+Rule30ColumnControl: pass, 8/8, replay {'constants': 416, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 6 s
+Rule30BiasContraction: pass, 5/5, replay {'constants': 875, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 9 s

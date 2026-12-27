@@ -3235,6 +3235,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   - Repeated in M365 on kit `9e92729`, seven open PRs and 739 portal records. No match. The theorem
     is in core Lean, with radius 16^−w and changing targets, and M366 adds the form for every
     column at once ([read](research/phase2/half/isolated/review/README.md)).
+  - Repeated in M370 for [S64](research/phase2/half/isolated/s64/README.md) on kit `9e92729`, fourteen open PRs and
+    747 portal records. No match. R30-20261227-0d2b24 (PR #837) bounds the spread of a change under random western
+    inputs, and prescribes no column.
 
 ## P226 · 2026-12-26 · Sharp bulk lower density floors under excluded white runs, periodicity, and settled western strips
 

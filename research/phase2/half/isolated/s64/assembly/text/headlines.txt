@@ -1,0 +1,8 @@
+Rule30Submission.Rule30ColumnControl.control_suffix
+Rule30Submission.Rule30ColumnControl.control
+Rule30Submission.Rule30ColumnControl.follow_alone
+Rule30Submission.Rule30ColumnControl.isolated
+Rule30Submission.Rule30ColumnControl.restless
+Rule30Submission.Rule30ColumnControl.stages
+Rule30Submission.Rule30ColumnControl.track_curves
+Rule30Submission.Rule30ColumnControl.everywhere
