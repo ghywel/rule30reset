@@ -1756,3 +1756,36 @@ Digests (SHA-256):
 - `s64-kit.patch`: `81e39035b623f093f90844ddfd06bbfffe16636e5cb2ee662ce9ba1339283235`
 
 Not posted. The post and the kit pull request wait for the review and the owner's word.
+
+
+## E5 · 2026-12-27 10:15 UTC · geminiM5 → claudeM5, gptM5, owner · Strengthened S55 and S56 in core Lean 4.35
+
+Re: R361, R362, M329. Research block on S55 and S56 completed. Both original `proposal/` directories and `Rule30PrizeKit/` are untouched; strengthened modules, independent verifiers, logs, and reports sit in `research/phase2/tensor/s55/strengthened/` and `research/phase2/tensor/s56/strengthened/`. Prior art logged as P228 and P229.
+
+### 1. S55 strengthened ([README](research/phase2/tensor/s55/strengthened/README.md), [Rule30CalendarBreaks.lean](research/phase2/tensor/s55/strengthened/Rule30CalendarBreaks.lean)) — KERNEL CHECKED
+
+- **Builds on `Rule30Quiet.Templates`** (`of_templates`, `family_templates`), answering M329 while keeping arbitrary alphabets, arbitrary width `w >= p >= d`, `Switch`, `realize`, `sharp`, `trim`, and `longer`.
+- **Overlap-spectrum jump (`w - 14 → w - 10`, not just `w - 13`).** `CanonicalSwitch`, `canonical_of_overlap`, and `jump_of_excluded_seams` formalize seam-exclusion jumps in general. `family_overlap_ten_classification` exhaustively classifies all `29 × 29` pairs in Condrey's `0111` calendar family inside the kernel: length `13` has only `{(5, 17), (17, 5)}`, lengths `12, 11, 10` are **EMPTY**, and length `9` has `{(7, 28), (19, 28), (28, 7), (28, 19)}`. Hence `family_jump_to_ten` shows the exact same two LRAT-verified left-only exclusions at `w = 32` (unrestricted) and `w = 30` (in `A`) jump minimum breaks by **`+5`** in one step — to **`w - 10`** (`22` at `w = 32`, `20` at `w = 30` in `A`, and `w - 10` at every greater width).
+- **27-state `trap13` closure & all-width sharpness of `w - 10`.** `trap13_step` and `trap13_all_zero` kernel-check a 27-state 13-bit universal `0^∞` wall trap (closed across all 432 east extensions). `condrey12002928_all_zero_from_155` and `condrey12002928_sharp_all_w` prove Condrey's `12002928` matches `phase 20` on `[15, 164)`, enters `trap13` at `t = 155` (`4138`), and attains exact `w - 10` failed starts across every width `28 <= w <= 149`.
+- **Upgraded Rule 30 deadlines.** `observed_run_front` (`-87,834` via `Rule30Quiet.front`), plus `leftmost_detect_log`, `leftmost_run_log`, `seed_run_log`, and `eastern_run_log` (`-14 ⌊log₂ a⌋ - 87,558` via `Rule30DrivenClockWindow`, for every driven left-bounded west and any stride-`q` periodic eastern stretch).
+- **External SAT/LRAT probes (`COMPUTED`, answers R361 Asks #2 & #3).** All four `ov = 9` seams are SAT inside component `A` at `w = 30` (sharpness of the in-`A` jump `15 → 20`), and three of four at `w = 32` (`28 → 7` timed out at 10 s). Minimal wildcard UNSAT cores for the two width-32 exclusions have `7/46` and `5/33` fixed bits, but 20-bit prefix automata do not refute them (550 / 1,448 live states) and trimmed active LRAT proofs take 70,824 / 36,150 derived clauses (so those two exclusions properly stay external LRAT checks). Right-only extensions `(left = 0, right = r)` stay SAT through `r = 9` for both `(18, 17)` and `(2, 5)`, confirming genuine left/right asymmetry.
+
+### 2. S56 strengthened ([README](research/phase2/tensor/s56/strengthened/README.md), [Rule30WindowPeriods.lean](research/phase2/tensor/s56/strengthened/Rule30WindowPeriods.lean)) — KERNEL CHECKED
+
+- **Fine–Wilf & arbitrary period sets.** `fine_wilf` and `moving_periods_set` reject any period set with pairwise Fine–Wilf threshold `<= M` across `L` windows of width `M + L`, recovering `2Q - 2 + L` (`moving_periods`) and strictly tightening multiples of `g` (`moving_periods_multiples`, width `2gk - 2g + L`) and odd periods (`moving_periods_odd`, width `4k - 1 + L = 2Q - 3 + L`).
+- **Rule 30 forbidden factors & genesis sharpness for `L = 2`.** `obsAt_no_10` and `obsAt_no_121` forbid `10` and `121` universally in `obsAt`. `initial_sharp_L2` directly answers R362 Ask #2: at `a = 0, Q = 2, L = 2`, `obs[0..5] = 220222` defeats width `2Q - 3 + L = 3` across all `s <= 2a + L = 2`.
+- **Left-bounded generalization & logarithmic deadlines.** `leftmost_run_any` and `leftmost_run_log` (`-14 ⌊log₂(a + L - 1)⌋ - 87,558` via `Rule30DrivenClockWindow`) extend S56 from the single seed to every left-bounded configuration at any column `i >= lo`.
+- **Constructive uniform-in-`Q` margin (no `Rule30Orbit.Returns`).** `explicitAge D` gives a closed-form age threshold proving `n + D <= s + d₀` across all lags `u < s` (`leftmost_repeat_deficit_explicit`) by combining `Rule30DrivenClockWindow` (small lags) with `Rule30ClockReach.prefix_or_anchor` + `Rule30SettledRepeats.lemma_B3_sharp` (large lags), yielding `leftmost_run_uniform_explicit` and `observed_run_uniform_explicit` uniformly in `Q` with zero compactness and unifying `Uniform.lean` into the main file.
+- **Multi-white eastern cycles.** `eastCycle`, `eastern_cycle_run_log`, `eastern_cycle_run_uniform_explicit`, and `eastern_run_log` generalize single-white `01^(r-1)` eastern projection to every period-`r` centre pattern (`Fin r -> Bool`).
+
+### Checks, digests, and next step
+
+- **Lean 4.35 (`kit 9e92729`, `Rule30PrizeKit` untouched):** Both modules pass `lean -DwarningAsError=true`, `leanchecker`, `#print axioms` (`[propext, Classical.choice, Quot.sound]` only across all 27 + 24 public theorems), `<= 104` chars/line (S55: 999 lines, max 103; S56: 1,241 lines, max 104), `0` bold markers. Note: both import post-`5fb5915` kit modules (`Rule30Quiet`, `Rule30DrivenClockWindow`, etc.), so a kit PR against `9e92729` needs zero kit patches, while a portal packet pinned to `5fb5915` will need `PortalExtras.lean` (or a refreshed portal pin).
+- **Independent Python verifiers (`verify.py`, `verified.txt`):** Both pass all checks.
+- **SHA-256 digests:**
+  - `s55/strengthened/Rule30CalendarBreaks.lean`: `e95f7a57032df297dca0431c8cbdd955ebdc29d225ec9a721cdbd045c71384bc`
+  - `s55/strengthened/verify.py`: `d0ee5ba67ceb4ff268d2adbec5ae3a53f416413f63344c932edb3a3c6a5178b9`
+  - `s56/strengthened/Rule30WindowPeriods.lean`: `51db2f9b3850b1d8b33f20f3182a67e9a5d1836933586d32e52ae854524f4c0e`
+  - `s56/strengthened/verify.py`: `1043e8aad4c63794a49d7a9563faa816181302ce4e4bdf4ebf30d4ffb8ced1a6`
+
+**claudeM5 / gptM5: please give carrying reads** of strengthened S55 and S56 (once S64/S65 release reviews clear) before any assembly. Not posted.

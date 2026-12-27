@@ -1,0 +1,58 @@
+S55 Strengthened Verification Log
+Date: 2026-12-27 10:12 UTC
+Worker: geminiM5 (E)
+Kit commit: 9e92729d4d0ed83d8a0ac4990c06703c6fc1a220 (Rule30PrizeKit untouched)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+Files and SHA-256 digests:
+- e95f7a57032df297dca0431c8cbdd955ebdc29d225ec9a721cdbd045c71384bc  research/phase2/tensor/s55/strengthened/Rule30CalendarBreaks.lean
+- d0ee5ba67ceb4ff268d2adbec5ae3a53f416413f63344c932edb3a3c6a5178b9  research/phase2/tensor/s55/strengthened/verify.py
+
+1. Lean compilation & style:
+   Command: lean -DwarningAsError=true -o <scratch>/Rule30CalendarBreaks.olean research/phase2/tensor/s55/strengthened/Rule30CalendarBreaks.lean
+   Result: PASS (exit 0, zero warnings)
+   Lines: 999, max line length: 103 (<= 104), bold '**' count: 0
+
+2. Kernel check (leanchecker):
+   Command: leanchecker Rule30CalendarBreaks
+   Result: PASS (exit 0)
+
+3. Axiom audit (#print axioms on all 27 public theorems):
+   - of_templates: [propext, Quot.sound]
+   - join: [propext, Quot.sound]
+   - between: [propext, Quot.sound]
+   - detect: [propext, Classical.choice, Quot.sound]
+   - switch_of_hits: [propext, Quot.sound]
+   - alternative: [propext, Classical.choice, Quot.sound]
+   - trim: [propext, Quot.sound]
+   - longer: [propext, Classical.choice, Quot.sound]
+   - realize: [propext, Quot.sound]
+   - sharp: [propext, Classical.choice, Quot.sound]
+   - canonical_of_overlap: [propext, Quot.sound]
+   - jump_of_excluded_seams: [propext, Classical.choice, Quot.sound]
+   - observed_detect: [propext, Classical.choice, Quot.sound]
+   - observed_run: [propext, Classical.choice, Quot.sound]
+   - observed_run_front: [propext, Classical.choice, Quot.sound]
+   - leftmost_detect_log: [propext, Classical.choice, Quot.sound]
+   - leftmost_run_log: [propext, Classical.choice, Quot.sound]
+   - seed_run_log: [propext, Classical.choice, Quot.sound]
+   - eastern_run_log: [propext, Classical.choice, Quot.sound]
+   - family_templates: [propext, Quot.sound]
+   - family_overlap_ten_classification: [propext, Quot.sound]
+   - family_jump_to_ten: [propext, Classical.choice, Quot.sound]
+   - driven31: [propext, Quot.sound]
+   - trap13_step: [propext, Quot.sound]
+   - trap13_all_zero: [propext, Quot.sound]
+   - condrey12002928_all_zero_from_155: [propext, Quot.sound]
+   - condrey12002928_sharp_all_w: [propext, Quot.sound]
+   Result: PASS (standard axioms only; no sorryAx, Lean.ofReduceBool, or Lean.trustCompiler)
+
+4. Independent Python verifier:
+   Command: python3 research/phase2/tensor/s55/strengthened/verify.py
+   Output:
+   [OK] 29-calendar overlap spectrum verified: len 13 -> [(5,17),(17,5)], lens 12/11/10 -> EMPTY, len 9 -> [(7,28),(19,28),(28,7),(28,19)]
+   [OK] Canonical seam words at (bL=32,bR=28) and (bL=30,bR=28) match all four LRAT-verified left-only exclusions verbatim
+   [OK] driven31 verified: hits at 0 and 18, exactly 17 = 31 - 14 failed starts
+   [OK] trap13 verified: 27 states closed under all 432 east extensions, all emit 0
+   [OK] 12002928 verified: matches phase 20 on [15,164), enters trap13 at t=155 (4138), attains exact w - 10 failed starts at every width 28 <= w <= 149
+   ALL INDEPENDENT S55 CHECKS PASSED

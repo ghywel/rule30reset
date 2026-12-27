@@ -1,0 +1,54 @@
+S56 Strengthened Verification Log
+Date: 2026-12-27 10:12 UTC
+Worker: geminiM5 (E)
+Kit commit: 9e92729d4d0ed83d8a0ac4990c06703c6fc1a220 (Rule30PrizeKit untouched)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+Files and SHA-256 digests:
+- 51db2f9b3850b1d8b33f20f3182a67e9a5d1836933586d32e52ae854524f4c0e  research/phase2/tensor/s56/strengthened/Rule30WindowPeriods.lean
+- 1043e8aad4c63794a49d7a9563faa816181302ce4e4bdf4ebf30d4ffb8ced1a6  research/phase2/tensor/s56/strengthened/verify.py
+
+1. Lean compilation & style:
+   Command: lean -DwarningAsError=true -o <scratch>/Rule30WindowPeriods.olean research/phase2/tensor/s56/strengthened/Rule30WindowPeriods.lean
+   Result: PASS (exit 0, zero warnings)
+   Lines: 1241, max line length: 104 (<= 104), bold '**' count: 0
+
+2. Kernel check (leanchecker):
+   Command: leanchecker Rule30WindowPeriods
+   Result: PASS (exit 0)
+
+3. Axiom audit (#print axioms on all 24 public theorems):
+   - fine_wilf: [propext, Quot.sound]
+   - moving_periods_set: [propext, Classical.choice, Quot.sound]
+   - moving_periods: [propext, Classical.choice, Quot.sound]
+   - moving_periods_multiples: [propext, Classical.choice, Quot.sound]
+   - moving_periods_odd: [propext, Classical.choice, Quot.sound]
+   - moving_periods_sharp: [propext, Quot.sound]
+   - moving_deadline_sharp: [propext, Quot.sound]
+   - observed_run_of_margin: [propext, Classical.choice, Quot.sound]
+   - obsAt_no_10: [propext, Quot.sound]
+   - obsAt_no_121: [propext, Quot.sound]
+   - initial_sharp: [propext, Quot.sound]
+   - initial_sharp_L2: [propext, Quot.sound]
+   - leftmost_run_any: [propext, Classical.choice, Quot.sound]
+   - observed_run_of_settled: [propext, Classical.choice, Quot.sound]
+   - observed_run_front: [propext, Classical.choice, Quot.sound]
+   - observed_run_any: [propext, Classical.choice, Quot.sound]
+   - leftmost_run_log: [propext, Classical.choice, Quot.sound]
+   - observed_run_log: [propext, Classical.choice, Quot.sound]
+   - leftmost_repeat_deficit_explicit: [propext, Classical.choice, Quot.sound]
+   - leftmost_run_uniform_explicit: [propext, Classical.choice, Quot.sound]
+   - observed_run_uniform_explicit: [propext, Classical.choice, Quot.sound]
+   - eastern_cycle_run_log: [propext, Classical.choice, Quot.sound]
+   - eastern_cycle_run_uniform_explicit: [propext, Classical.choice, Quot.sound]
+   - eastern_run_log: [propext, Classical.choice, Quot.sound]
+   Result: PASS (standard axioms only; no sorryAx, Lean.ofReduceBool, or Lean.trustCompiler)
+
+4. Independent Python verifier:
+   Command: python3 research/phase2/tensor/s56/strengthened/verify.py
+   Output:
+   [OK] Fine-Wilf verified exhaustively across all binary words (p < q <= 8, w <= 14)
+   [OK] moving_periods_multiples and moving_periods_odd verified across 2,700 random trials
+   [OK] Forbidden factors (10, 121) and genesis sharpness verified for L=1 (22022) and L=2 (220222 defeats width 3 across all s <= 2)
+   [OK] Left-bounded leftmost_run_any (20 random starts, shifted columns) and multi-white eastCycle projection (001, 0011, 0101, 0111) verified
+   ALL INDEPENDENT S56 CHECKS PASSED
