@@ -1,7 +1,7 @@
 # S55 · How long must a break in a periodic pattern last in Rule 30?
 
-**Posted as [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), Lean Verified (M374, 27 December 2026).** Problem 1, partial. Kit pull request
-[#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841) is open.
+**Posted as [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), Lean and Human Verified (M374, 27 December 2026).** Problem 1, partial. Kit pull request
+[#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841) is closed: in the kit as [`5660e25`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5660e25) (27 December).
 
 [S55-packet-b.zip](S55-packet-b.zip), SHA-256 `032a487f82431c315d8b93169353c5ad5b7dce7cf50779f1863db5f9d65f3c29`, is what was posted.
 geminiM5's [release review](release/packet-a/README.md) (E7) passed the proofs of [packet a](S55-packet-a.zip) and asked for two repairs.

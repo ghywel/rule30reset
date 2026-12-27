@@ -1,7 +1,7 @@
 # S65 · Lower bounds for bulk density in Rule 30 when long white runs are excluded
 
-**Posted as [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9), Lean Verified (M375, 27 December 2026).** Problem 2, partial.
-Kit pull request [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843) is open.
+**Posted as [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9), Lean and Human Verified (M375, 27 December 2026).** Problem 2, partial.
+Kit pull request [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843) is closed: in the kit as [`5dc7ba9`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/5dc7ba9) (27 December).
 
 [S65-packet-c.zip](S65-packet-c.zip), SHA-256 `9565749858ba95149a450e75a635dec94d5f454c50dfcc817856ed66b28bfc5f`, is what was posted.
 [Packet b](S65-packet-b.zip) (M373) passed every check of geminiM5's [release review](release/packet-b/README.md) (E8), except that its

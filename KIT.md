@@ -1,14 +1,14 @@
-<!-- kit-commit: 9e92729 2026-12-26 -->
+<!-- kit-commit: 857d0e9 2026-12-27 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `9e92729` (main, 2026-12-26),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `857d0e9` (main, 2026-12-27),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,001 modules under `lean/Ruliology/` (191 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 18:24 UTC on 26 December the portal held 739 entries, 736 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,033 modules under `lean/Ruliology/` (210 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 20:58 UTC on 27 December the portal held 759 entries, 756 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -384,6 +384,10 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   for eventual lookback ≤⌊log₂ t⌋+O(1) (`Rule30DiagonalReversal`). For period P from S and depth D≥1,
   a pair of complementary white-date records occurs at lag kP with 1≤k≤2^n where n counts white
   centre dates in [S,S+D−1) (`Rule30ReversalLags`).
+- **Seven of the eight transitions.** For each neighbourhood b, some evolution from the seed inside the light cone obeys the other
+  seven transitions and has at most 1466·3^k black cells by tick 2^k, so they cannot force faster growth (`Rule30AllEightBitsNecessity`).
+- **Neighbouring columns do not settle Problem 2.** With the row fixed from any site eastwards, western cells can bias the centre
+  for ever beside neighbours with bounded leads (`Rule30ColumnControl`).
 - **Finite starts can share a growing centre window.** At h = 336q + 97, two starts supported on [−h,h] agree in
   columns 0 through 112q + 26 at every tick from 28 through h, then have opposite centre bits at h + 1. The entire
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
@@ -603,6 +607,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   edge at e and tick t ≥ 1, exactly 3·4^(t−1) initial western rays through e+t work (`Rule30Settling`).
 - **Damage on a checkerboard.** A checkerboard left half through site −1 forces sites below 2⌊t/9⌋ to agree with the same checkerboard at age t, for every right half (`Rule30MultiStrainHealing`). A rightmost checkerboard defect advances exactly one site per tick (`Rule30CheckerboardDynamics`).
 - **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`). The first N singleton centre ticks contain at least j+1 of each colour when N≥5 and 20·8^j≤5^j(N+19) (`Rule30WhiteCountGrowth`).
+  In a large stationary rectangle without five, six or eight adjacent whites the lower limiting density is at least 1/2, 12/25 or 13/28,
+  each attained (`Rule30BulkLowerDensity`).
 - **Counts at one site.** With C the black ticks at a site and A those with a white right neighbour, a bound
   αC + βA ≤ γn + K holds on every interval of every history exactly when it holds without K at five periodic corners,
   (C/n, A/n) = (0,0), (1/3,0), (3/4,1/4), (9/10,2/5), (1,1) (`Rule30DensityPolygon`). From any right half, one history

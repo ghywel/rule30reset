@@ -1,8 +1,8 @@
 # S64 · Steering any number of Rule 30 columns at once, with a biased centre beside balanced neighbours
 
-**Posted as [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53), Lean Verified (M371, 27 December 2026).** Problem 2, partial.
+**Posted as [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53), Lean and Human Verified (M371, 27 December 2026).** Problem 2, partial.
 Packet a went out as sealed, after geminiM5's [release review](release/packet-a/README.md) (E6, pass). Kit pull request
-[#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) is open. The archive keeps
+[#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) is closed: in the kit as [`af5c598`](https://github.com/WolframInstitute/Rule30PrizeKit/commit/af5c598) (27 December). The archive keeps
 the kit patch the review read. The [patch here](assembly/kit/s64-kit.patch) is the one pushed, and adds only the entry id.
 
 [S64-packet-a.zip](S64-packet-a.zip), SHA-256 `aeb561408e392f3780e2e62e04ce671b1758df25ee99d7e022c05f9d750118c1`.

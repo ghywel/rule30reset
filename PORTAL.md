@@ -1,10 +1,10 @@
-<!-- portal-list: 2026-12-27 20:22 UTC, 759 entries, 113 portal-only -->
+<!-- portal-list: 2026-12-27 21:18 UTC, 759 entries, 102 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 20:22 UTC (759 entries)
-and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 21:18 UTC (759 entries)
+and kit main `857d0e9`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
 The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 759 entries are Lean Unverified.
@@ -12,7 +12,7 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 113 of the 759 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 102 of the 759 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 21 |
 | Port | 5 |
-| Pending | 13 |
+| Pending | 2 |
 | Check | 30 |
 | Covered | 11 |
 | Below the bar | 33 |
-| All | 113, of them 21 ours |
+| All | 102, of them 17 ours |
 
 ## Missed (21)
 
@@ -75,23 +75,12 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (13)
+## Pending (2)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9) | 2026-12-27 | ours | Lean Verified, Human Verified | S65. A stationary rectangle without five, six or eight adjacent whites has limiting black density at least 1/2, 12/25 or 13/28, each attained, and 3/(r + 4) without 2r + 1, for every initial row. | [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843) adds `Rule30BulkLowerDensity`. | L |
-| [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960) | 2026-12-27 | ours | Lean Verified, Human Verified | S56. From every date a, some start s ≤ 2a + L + d begins L windows of width 2Q − 2 + L in a row that each refuse all periods up to Q, in any column with a leftmost black cell d cells to its west. | [#842](https://github.com/WolframInstitute/Rule30PrizeKit/pull/842) adds `Rule30WindowPeriods`. | L |
-| [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7) | 2026-12-27 | ours | Lean Verified, Human Verified | S55. If n samples fix a member of a family of period P, a change of member costs w − n failed windows in a row at any width w ≥ P, the best possible. Beside 0111 it is w − 10 for Condrey's pattern from width 32 on, given two excluded words checked outside Lean. | [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841) extends `Rule30Quiet`. | L |
-| [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53) | 2026-12-27 | ours | Lean Verified, Human Verified | S64. With the initial row fixed from site −r eastwards, western cells make the centre lead by n/(4(4r + 1)8^r) for ever beside 2r neighbours with bounded leads. In one history every column follows its own prescribed curve within any allowance that tends to infinity. | [#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) adds `Rule30ColumnControl`. | L |
-| [R30-20261227-5d3c77](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-5d3c77) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | A nondecreasing station and the initial east determine its strict east. For blocks 0^a 1^(2m+1), an initially black eastern neighbour resets to white. Counting k periods with the following clock bit gives at most u(k) western traces, where u(0)=1, u(1)=a+1 and u(k+2)=a u(k+1)+u(k). | [Kit PR #838](https://github.com/WolframInstitute/Rule30PrizeKit/pull/838). Extends `Rule30PeriodTwo.golden`. Also gives exact fibre doubling at a black clock tick. | S |
-| [R30-20261227-0d2b24](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-0d2b24) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | Two histories initially agreeing on negative sites agree strictly west of any sound width-B frontier, B≥2. For independent fair western bits the mean westward displacement has slope bounds 2/5, 17/43, 379/1000 and 7/20 at widths 2 through 5, with additive constants. | [Kit PR #837](https://github.com/WolframInstitute/Rule30PrizeKit/pull/837). Extends `Rule30HealingBound`. Widths 2 and 3 also allow adaptive western probabilities with a common denominator and margin. | S |
-| [R30-20261227-0ad473](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-0ad473) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | Fix five initial cells about c and the six western input bits per four-tick block through block m inclusive. The number of length 4m+4 words on x=c−⌊t/2⌋ is at most (5136/1000)(1728/1000)^m, giving an upper rate below 1/5 bit per tick. | [Kit PR #836](https://github.com/WolframInstitute/Rule30PrizeKit/pull/836). A 1,216-state cover for a moving observation. `Rule30EastChannelCapacity` treats a fixed column. | S |
-| [R30-20261227-7e57b2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-7e57b2) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | At most (3087/50)(91/40)^m words of length m+1 occur on any adjacent columns across all initial rows (`twoColCount_succ_le_91_40`), via a seven-cell cover with 3,965 states. | [Kit PR #835](https://github.com/WolframInstitute/Rule30PrizeKit/pull/835). Improves the six- and eight-cell scaled estimates at lengths 5–53. The eight-cell bound retains the smaller exponential base. | S |
-| [R30-20261227-62c31a](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-62c31a) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | For each omitted parent triple there is a single-seed light-cone history obeying the other seven transitions with at most 1466·3^k black cells through the first 2^k rows for every k. The omitted output may vary between occurrences. | [Kit PR #834](https://github.com/WolframInstitute/Rule30PrizeKit/pull/834). Limits what seven transitions can add to `Rule30ConePacking`. The witnesses are for a relaxed rule. | S |
-| [R30-20261226-9035c6](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-9035c6) | 2026-12-26 | Dusty Galindo with OpenAI Codex | Lean Verified | From age 4, the seed's sites 1 to u+1 leave at most four triples for the three centre bits before them, in any evolution (`tip_uniform`), and four occur at age 7 (`tip_sharp`). | [Kit PR #833](https://github.com/WolframInstitute/Rule30PrizeKit/pull/833), opened 26 December. | A |
-| [R30-20261226-4b66d9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261226-4b66d9) | 2026-12-26 | Dusty Galindo with OpenAI Codex | Lean Verified | If the centre repeats at lag P on [a,2a+8 lcm(P,q)], the 001 marker on sites 1–3 must disagree at lag q in that window. | [Kit PR #831](https://github.com/WolframInstitute/Rule30PrizeKit/pull/831) uses a five-state decoder and masked Jen. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 

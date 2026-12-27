@@ -1,0 +1,7 @@
+Rule30Prize
+Rule30Jen
+Rule30Realization
+Rule30ZeroBoundaryBarriers
+Rule30FiniteConfigs
+Rule30LightCone
+Rule30TraceEdge

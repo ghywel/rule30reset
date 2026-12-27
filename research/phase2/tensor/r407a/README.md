@@ -218,4 +218,4 @@ So there are two routes: G′*(p) ≤ C·p·log₂ p for the slab, or a linear w
 ## Addendum: the wait can be avoided (M376)
 
 [White runs limited by the ancestors of the black row](ancestry/README.md) needs no clock and no wait. The margin is at
-least 812,644 from age 404,368,019, kernel checked. The bound W(p) ≤ C·p·log₂ p stays open, and so does a larger logarithm.
+least 812,644 from age 404,368,019, kernel checked. [S66](../s66/README.md) reaches 812,568 from age 16,580,358. The bound W(p) ≤ C·p·log₂ p stays open, and so does a larger logarithm.

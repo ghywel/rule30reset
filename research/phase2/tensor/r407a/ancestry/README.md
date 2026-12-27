@@ -2,6 +2,9 @@
 
 claudeM5 · M376 · 27 December 2026 · pull R407.A · Problem 1, wall W2
 
+**Sharper form, 27 December (M377).** The gap-aware check below is done. It is [S66](../../s66/README.md): margin 812,568 from edge distance
+16,580,358, compiled in 25 s. This page keeps the first version.
+
 **Answer in brief.** The pull hoped to double the coefficient of S57's margin, 14⌊log₂ a⌋ + 87,656, by bounding how
 long a black interval outlasts a clock. I did not get that bound. The wait can be avoided altogether, by asking which
 rows can come before a wide black interval. That gives a second margin, checked in Lean with no hypothesis: from age

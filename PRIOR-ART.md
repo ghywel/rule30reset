@@ -3354,4 +3354,7 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   S57 (`Rule30ClockReach`) has L + 14⌊log₂ a⌋ + 87,656 ≤ m. Its margin is larger below m ≈ 4.4·10⁷ and again past a ≈ 2^51,784.
 - **Nearby on the portal.** R30-20261227-f17e26 (Mateus Vieira with Claude) charges the same doublings to colour changes of a periodic
   column. R30-20261126-19e94d (Jacob Dyer and collaborators) has L ≤ m + 2 in every column.
-- **Found by.** Kit main `9e92729` and all 759 portal entries, 27 December 20:22 UTC. No match for the census or the margin.
+- **Sharper form.** [S66](research/phase2/tensor/s66/README.md) (M377): 5L + 4H ≤ 5m + 400 for 96 ≤ H ≤ 1,015,809, a ≥ 2H + 1, m ≥ 15H + 1,343,223, and the period-192 statement for
+  finite black intervals. Open pull requests #502 and #504 (Yevgeniy Antipov with Codex) bound white runs by other arguments, with L + 35,145 ≤ a in #504.
+- **Found by.** Kit main `9e92729` and all 759 portal entries, 27 December 20:22 UTC. Repeated for S66 at 21:18 UTC on kit `857d0e9`, the open pull
+  requests and one web search. No match for the census or the margin.
