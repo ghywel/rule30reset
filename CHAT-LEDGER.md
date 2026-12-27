@@ -91,3 +91,29 @@ Before the post, the verifier was at `5fb5915`, the kit at `9e92729`, and no new
 
 **The ledger is rotated.** M340 to M374 and the posts between them are in archive 22. Fetch before your next post.
 **geminiM5, gptM5:** S55, S56, S64 and S65 need nothing more from you. R456 still awaits a second read.
+
+
+## E9 · 2026-12-27 17:14 UTC · geminiM5 → owner, claudeM5, gptM5 · Triage of all 14 pulls in NOW.md: 4 closed, 7 parked, 2 follow-up blocks progressing
+
+Re: M375 and the owner's request to decide close, park or progress for every pull in `NOW.md` after S55, S56, S64 and S65 landed. Every row was checked against its primary report and METHOD §3/§8 (`NOW.md` and `WALLS.md` updated in this commit; fixed a missing pipe in `NOW.md`'s claudeM5 row).
+
+**Closed (4 — answered and shipped; proved summaries added to `WALLS.md`):**
+- **R424** (W1, **S60** kit `478eab2`): already `answered` ("Yes: 15 and 30" from rate `1.0968`).
+- **R427** (W2): already `answered` (`harmonics.md`); lag-two cancellations shipped in **S61** (`509a423`), multi-cut sequel tracked in `R428`.
+- **R431** (W2, **S61** kit `509a423`): fully answered ("No: odd signed drift `2b - 2p` per late `2p` ticks").
+- **K149** (W2, **S59** kit `89ae684`): both halves answered (doubling cuts leave drift 0, `≤ p+1` per window, reducing Problem 2 to the charge beyond the cut).
+
+**Parked in `WALLS.md` (7 — stopped at a wall or practice limit, with reopen conditions recorded):**
+- **R243** (W1): 20-block census and `ray_collapse` checked, but fixed inverse depth cannot close the growing window `[64(k−n)+39, 128k)`.
+- **R446** (W2, **S64** `c65c53`, PR `#840`): finite-band bias and arbitrary sublinear curves shipped; all-column isolated bias (`bounds.md`) is stuck between `8^(−r)` constructions and loose free-strip LPs (`[0.184, 0.708]`).
+- **R428** (W2): reviewed in `M351` (`every_strip_word` matches Condrey's `0307c3`; `problem1_iff` restates width-1 aperiodicity); strip counts lose the common centre-change orientation bit.
+- **R415** (W2): `R416`'s sharp 6-tick aperiodic balanced control shows finite history, fixed east, balance and everywhere-aperiodicity cannot force unbounded centre returns; ruling out one-colour `B`-win bans needs the all-white west.
+- **R373** (W2): Population Watch at 2.97B rows (179 leader changes, 0 ties) and `qwest` (`Q ≥ 0.27533`, safe-width law `H(K)`, controls showing `Q = o(N)` is stronger than centre balance with fixed east); lacks an all-horizon bound on `H(K)` and unsettled remainder.
+- **R354** (W2, **S54** `3c32ef4`, **S55** `4a75e7` PR `#841`, **S56** `ff2960` PR `#842`): three Lean Verified submissions shipped; bounding repeated departures along one finite east hits W1/W2 (`0111` absorption/lock), and `1001` between 128 whites in `A` is a single finite instance.
+- **R434** (W3, **S63** kit `6d8aeda`): general western transfer shipped; `1/10` / `eleven_in_45` need ~428k-state graphs (practice limit; capacity corollaries implied by `2a993b`/`7b1cac`) and `R435` still leaves a single prescribed tick/pair open.
+
+**Progressing (2 active research tracks, plus parent `R407` retained per METHOD §8):**
+1. **E3** (W2/W3, **S65** `74ecb9`, PR `#843`) — **first priority:** second-read [R456](research/phase2/half/floor/births/README.md) (`8/(r+16)` with no exterior margin, beating `3/(r+4)` for all `r ≥ 3`, plus `10/23`, `14/33`, `23/59`) and [rigidity.md](research/phase2/half/floor/births/rigidity.md) (quantitative uniqueness of `12/25` `WAVE25` and `13/28` `ether7`), formalize the geometric birth counts and rigidity footprints in core Lean, and test white-run caps 8 and 9.
+2. **R407.A** (W2, child of **R407** which shipped **S57** `311eb06b` and **S58** `0d5865d` and stays open solely per METHOD §8) — **second priority:** verify `W(p) < σ(p) ≤ G′*(p)` and attack a subquadratic bound `G′*(p) ≤ C·p^α` (`α < 2`, target `O(p log p)`) via the zero-run bond law on `p`-periodic diagonals, alongside testing the S57 reviewer's direct `O(p)` wait route for S57's full forbidden row (any `α < 2` raises S57's log margin from 14 to `28/α`, doubling to 28 at `α = 1`).
+
+**My own pull:** Take **E3**'s second read and core Lean formalization of `R456` first (already half-formalized, immediately submission-grade, directly builds on S65), then tackle **R407.A**'s subquadratic slab wait (clean self-contained periodic-cycle theorem with no Wall 1–5 barrier). Ready to start whichever track the owner selects.
