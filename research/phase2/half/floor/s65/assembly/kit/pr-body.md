@@ -30,6 +30,6 @@ The single seed is not known to limit its white runs, so nothing here concerns t
 
 No data modules: the potentials are 6 and 96 numerals in the source, checked by `decide +kernel`. The module builds in 7 s on an M5, with 2 GB peak memory. `lake build` succeeds on `9e92729` (1005 jobs). `Check.lean` passes on `Rule30BulkLowerDensity` (18 of 18) and on all 13 public theorems of `Rule30BulkStationaryDensity`, with the standard axioms only, and `leanchecker` replays both.
 
-[Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI).
+[Rule 30 Prize entry R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9). Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

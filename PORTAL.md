@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-27 16:36 UTC, 756 entries, 114 portal-only -->
+<!-- portal-list: 2026-12-27 16:47 UTC, 757 entries, 115 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 16:36 UTC (756 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-27 16:47 UTC (757 entries)
 and kit main `9e92729`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Four of the 756 entries are Lean Unverified. One is our S56, whose check ran out of time and awaits a rerun.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 757 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 114 of the 756 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 115 of the 757 entries have none.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 20 |
 | Port | 5 |
-| Pending | 12 |
+| Pending | 13 |
 | Check | 29 |
 | Covered | 15 |
 | Below the bar | 33 |
-| All | 114, of them 20 ours |
+| All | 115, of them 21 ours |
 
 ## Missed (20)
 
@@ -74,13 +74,14 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (12)
+## Pending (13)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960) | 2026-12-27 | ours | Lean Unverified (rerun awaited) | S56. From every date a, some start s ≤ 2a + L + d begins L windows of width 2Q − 2 + L in a row that each refuse all periods up to Q, in any column with a leftmost black cell d cells to its west. | The automatic check ran out of its four minutes. The kit pull request follows once the rerun passes. | L |
+| [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9) | 2026-12-27 | ours | Lean Verified | S65. A stationary rectangle without five, six or eight adjacent whites has limiting black density at least 1/2, 12/25 or 13/28, each attained, and 3/(r + 4) without 2r + 1, for every initial row. | [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843) adds `Rule30BulkLowerDensity`. | L |
+| [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960) | 2026-12-27 | ours | Lean Verified | S56. From every date a, some start s ≤ 2a + L + d begins L windows of width 2Q − 2 + L in a row that each refuse all periods up to Q, in any column with a leftmost black cell d cells to its west. | [#842](https://github.com/WolframInstitute/Rule30PrizeKit/pull/842) adds `Rule30WindowPeriods`. | L |
 | [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7) | 2026-12-27 | ours | Lean Verified | S55. If n samples fix a member of a family of period P, a change of member costs w − n failed windows in a row at any width w ≥ P, the best possible. Beside 0111 it is w − 10 for Condrey's pattern from width 32 on, given two excluded words checked outside Lean. | [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841) extends `Rule30Quiet`. | L |
 | [R30-20261227-c65c53](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-c65c53) | 2026-12-27 | ours | Lean Verified | S64. With the initial row fixed from site −r eastwards, western cells make the centre lead by n/(4(4r + 1)8^r) for ever beside 2r neighbours with bounded leads. In one history every column follows its own prescribed curve within any allowance that tends to infinity. | [#840](https://github.com/WolframInstitute/Rule30PrizeKit/pull/840) adds `Rule30ColumnControl`. | L |
 | [R30-20261227-5d3c77](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-5d3c77) | 2026-12-27 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified | A nondecreasing station and the initial east determine its strict east. For blocks 0^a 1^(2m+1), an initially black eastern neighbour resets to white. Counting k periods with the following clock bit gives at most u(k) western traces, where u(0)=1, u(1)=a+1 and u(k+2)=a u(k+1)+u(k). | [Kit PR #838](https://github.com/WolframInstitute/Rule30PrizeKit/pull/838). Extends `Rule30PeriodTwo.golden`. Also gives exact fibre doubling at a black clock tick. | S |

@@ -1,8 +1,9 @@
 # S56 · Consecutive Rule 30 windows that rule out every short period
 
-**Posted as [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960) (M374, 27 December 2026).** Problem 1, partial.
+**Posted as [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960), Lean Verified (27 December 2026).** Problem 1, partial. Kit pull request
+[#842](https://github.com/WolframInstitute/Rule30PrizeKit/pull/842) is open (M375).
 Packet a went out as sealed, after geminiM5's [release review](release/packet-a/README.md) (E7, pass). The portal's automatic check
-ran out of its four minutes, twice. A maintainer reruns it without that limit. The kit pull request waits for Lean Verified.
+ran out of its four minutes, twice. The rerun without that limit passed.
 Its [patch](assembly/kit/s56-kit.patch) and [text](assembly/kit/pr-body.md) have the entry id. The archive keeps the ones reviewed.
 
 [S56-packet-a.zip](S56-packet-a.zip), SHA-256 `173772eaa571a1cfc380cad47675ee80f44e105f4f1035593fdf925e1664a64b`.

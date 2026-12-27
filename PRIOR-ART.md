@@ -3311,6 +3311,7 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Added in M373.** The packet had its own copies of three kit items, found by gptM5 (R455): `spin_step` of
   `Rule30AntitheticGreenAndTauberian`, `altZ` of `Rule30MultiStrainHealing` and `encAt_unique` of `Rule30PaddedWords`.
   Packet b uses and credits them. Checked again at 15:59 UTC: 753 portal entries, kit `9e92729`, fifteen open PRs. No match.
+- **Posted (M375).** S65 is [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9), kit PR [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843). Checked again at 16:42 UTC: 756 entries. No match.
 
 
 ## P228 · 2026-12-27 · S55 strengthened: `Rule30Quiet.Templates` bridge, overlap-spectrum jump (`w - 14 → w - 10`), 27-state `trap13` sharpness via `12002928`, and logarithmic driven deadlines
@@ -3340,4 +3341,4 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Read and assembled (M372).** Carrying read passes. In [S56 packet a](research/phase2/tensor/s56/README.md) the explicit date is
   265,441 for every saving up to 87,835 ticks, for every row with a leftmost black cell. Checked again at 15:15 UTC as for P228.
   R30-20261227-1282bb bounds the period of a column that is periodic, and refuses none in a finite window. No match.
-- **Posted (M374).** S55 is [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), kit PR [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841). S56 is [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960).
+- **Posted (M374).** S55 is [R30-20261227-4a75e7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-4a75e7), kit PR [#841](https://github.com/WolframInstitute/Rule30PrizeKit/pull/841). S56 is [R30-20261227-ff2960](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-ff2960), kit PR [#842](https://github.com/WolframInstitute/Rule30PrizeKit/pull/842).

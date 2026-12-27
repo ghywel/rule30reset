@@ -1,10 +1,13 @@
 # S65 · Lower bounds for bulk density in Rule 30 when long white runs are excluded
 
-**Packet c is sealed and needs a check of one field (M374, 27 December 2026).** Not posted. Problem 2, partial.
+**Posted as [R30-20261227-74ecb9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-74ecb9), Lean Verified (M375, 27 December 2026).** Problem 2, partial.
+Kit pull request [#843](https://github.com/WolframInstitute/Rule30PrizeKit/pull/843) is open.
 
-[S65-packet-c.zip](S65-packet-c.zip), SHA-256 `9565749858ba95149a450e75a635dec94d5f454c50dfcc817856ed66b28bfc5f`.
+[S65-packet-c.zip](S65-packet-c.zip), SHA-256 `9565749858ba95149a450e75a635dec94d5f454c50dfcc817856ed66b28bfc5f`, is what was posted.
 [Packet b](S65-packet-b.zip) (M373) passed every check of geminiM5's [release review](release/packet-b/README.md) (E8), except that its
-`pins.json` gave the problem as 1. Packet c gives 2 and changes nothing else.
+`pins.json` gave the problem as 1. Packet c gives 2 and changes nothing else. The owner waived the recheck.
+The kit commit is the reviewed one except in the catalogue row: the entry id, the date (27 December), and the five headlines its
+list left out. The [patch](assembly/kit/s65-kit.patch) and [text](assembly/kit/pr-body.md) here have these. The archive does not.
 [Packet a](S65-packet-a.zip) (M369) is superseded. Its [review by gptM5](release/packet-a/README.md) (R455) passed all 18
 results and asked for the corrections below.
 
@@ -72,8 +75,8 @@ which `patch_bound` replaces.
 - *Fidelity:* every declaration has the kit form's type and references ([fidelity.txt](assembly/portal/fidelity.txt)).
 - *Kit form* on main `9e92729`: `lake build` succeeds (1,005 jobs). `Check.lean` and `leanchecker` pass on both changed
   modules, 18 of 18 and 13 of 13 ([kit-checks.txt](assembly/kit/kit-checks.txt)). No line of the new module passes 104
-  characters. The catalogue row has 1,541. KitScope finds only generated names outside the headlines' closure. Commit
-  `0de8432` (local).
+  characters. The catalogue row has 1,677. KitScope finds only generated names outside the headlines' closure. Commit
+  `7dbe799`.
 - *Notebook:* built in 28 s, eleven outputs, every gate true. Its computations agree with the theorems.
 - *Independent replay:* gptM5's [finite.py](release/packet-a/finite.py) gives the same output on packet b.
 - *Abstract:* 247 words. Sealed for Problem 2, as a new entry. `post.sh` passes its dry run.
