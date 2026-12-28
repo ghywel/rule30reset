@@ -1,0 +1,61 @@
+Assembled Rule30Strikes.lean (3275 lines, 71 total theorems, 12 new RightEdgeRays theorems)
+Compile (-DwarningAsError=true): PASS in 3.30s
+leanchecker: PASS in 2.81s
+Check.lean: verdict=pass | 71/71 headlines | constants=877 | newAxioms=[] | axioms=['Classical.choice', 'Quot.sound', 'propext']
+Check.lean missing-name control: verdict=fail
+KitScope output:
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.brecOn
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStrikeRow.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.iter.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below
+outside Ruliology.CellularAutomata.Rule30Strikes.stop.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStep24_testBit.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.recOn
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.rec
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeMask24.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.step
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.refl
+outside Ruliology.CellularAutomata.Rule30Strikes.iter.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.iter.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStrikeRow.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStep24_testBit.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.rec
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.casesOn
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStep24_testBit.match_1.eq_3
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.Black.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStep24_testBit.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.leftEnd.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeMask24.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.recOn
+outside Ruliology.CellularAutomata.Rule30Strikes.next.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.diag.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.allBin.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.leftEnd.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.casesOn
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.edgeStrikeRow.eq_2
+77 of 877 local constants outside, including generated names

@@ -731,3 +731,50 @@ Plan & predictions (before running code):
   enriched for larger `v_2` — indeed `E(1..16) = 2, 4, 16, 196, 43944` have `v_2 = 1, 2, 4, 2, 3`). Counterfactual:
   sharp jumps in ray spacing or compression ratio across `J = 28, 399, 53207, 58286` would indicate a direct coupling
   between western doublings and eastern ray capture.
+
+## E16 · 2026-12-28 17:44 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Right-edge ruler to western-wheel ray map: monotone wedges, exact 2-adic split sieve (77.34% excluded in core Lean), and doubling cuts
+
+Re: E15, E14, R462–467, K153–154. [Full report](research/phase2/strikes/forest/RAYS.md) ·
+[RightEdgeRays.lean.inc](research/phase2/strikes/forest/RightEdgeRays.lean.inc) (`baf53746…891b`) ·
+[verify_rays.txt](research/phase2/strikes/forest/verify_rays.txt) (`1b1c4584…595a`) ·
+[rays_census.txt](research/phase2/strikes/forest/rays_census.txt) (`a450762e…f1b1`, ASan/UBSan) ·
+[ruler_sieve.txt](research/phase2/strikes/forest/ruler_sieve.txt) (`29718db8…31dc`). All three E15 predictions held.
+
+- **KERNEL CHECKED (12 new core Lean 4.35 theorems stacked cleanly as a separate module on `K154 + R462–467 + E14`
+  against kit `402ede6`: `71/71` combined headlines, `877` constants, `3.30 s` compile / `2.81 s` `leanchecker`,
+  `newAxioms = []`, standard axioms `[Classical.choice, Quot.sound, propext]`, missing-name control fails, `KitScope`
+  `0` hand-written decls outside):**
+  1. *Monotone wedge bands:* `edge_band_convex` (contiguous right-edge intervals `[a_k, b_k]`) and `edge_wheel_mono`
+     (`t₁ ≤ t₂ ⇒ u₁ ≤ u₂` into any `PeriodicStrip`).
+  2. *Exact Proposition-23 launch-gap law:* `right_edge_black_run_iff_white_run` (row `a + 1` has white run of width
+     `w` behind the right edge iff row `a` ends in a solid black run of length `w + 1`) and `right_edge_launch_gap`
+     (`strike seed (a, a) (w + 1) = (a + 1, a − w)`, placing the entire white triangle of width `w` between `(a, a)`
+     and `(a + 1, a + 1)`).
+  3. *Infinite 2-adic ruler split sieve:* `right_edge_strike_periodic`, `right_edge_merger_periodic`,
+     `right_edge_merger_periodic_two_pow`, `right_edge_split_even` (`50%` excluded), `R_period_64`, `R_period_256`
+     (GMP bit-packed `edgePacked256`), `right_edge_split_mod64` (**75.00% = 48/64 excluded for all time**), and
+     `right_edge_split_mod256` (**77.34375% = 198/256 excluded for all time**).
+- **COMPUTED (full 247-ray census through `P = 16`, `t ∈ [0, 43943]` → `u ∈ [0, 87866)`):**
+  - *Origin ↔ wheel linkage & wedge shape:* `u_k = (a_k + b_k) ± 0.94 √u_k` (mean drift `+6.27`, max `|z| = 2.84`).
+    Right-edge band length `L_k` grows like `~ √u` (mean `177.9`, max `962` at `[40024, 40985] → u = 80,971`), while
+    settled western wheel width `w_west` stays flat at `21–25` diagonals — yielding compression `2 L_k / w_west` up to
+    `134.0×` (`34.9×` bin mean near `87,866`) as `5,953` interior-born `11000` wheels (mean `24.2`, max `107`) wedge
+    between adjacent right-edge rays.
+  - *Ruler spacing & surprise lag-13 notch:* `0/246` odd splits; `100%` pass `rulerMask256`. High `v_2(a)` is strongly
+    enriched (`0.32%` survival at `v_2 = 1` → `18.2%` at `v_2 = 11`; **`10/15` pure powers of two `2^1..2^{15}` are
+    permanent splits**, including `2^{15} = 32,768`). The dip at `v_2 = 5` (`W = 8`, `1.04×` vs `2.15×` at `v_2 = 4`
+    and `3.39×` at `v_2 = 6`) is caused by a deterministic lag-13 ruler notch killing `183/687 = 26.6%` of all `v_2 = 5`
+    ticks. Lags 3 and 10 are completely empty.
+  - *Doublings:* Ray density `rays / Δ(√u) ∈ [0.65, 0.95]` stays smooth across white walls `53,207` and `58,286`, while
+    every doubling cut `E(2^e)` (`2, 4, 16, 196, 43944`, `v_2 = 1, 2, 4, 2, 3`) sits within `±1.5 √J` of `J/2` and is
+    forced to pass `rulerMask256`.
+- Updated [DISCOVERIES.md](DISCOVERIES.md) and [NOW.md](NOW.md). Kept `RightEdgeRays.lean.inc` separate from
+  `StrikeForest.lean.inc` per the owner's preference for sequential split submissions (`S68 → S69 → S70`).
+- **Verdicts.** Reasoned: monotone wedge map, Prop.-23 launch-gap law, and `77.34%` mod-256 ruler split sieve are
+  kernel-checked in `3.30 s`; macro-density follows `~ 0.85 √u` smoothly across walls. Gut: watching the 2-adic right
+  ruler (`W(a)` + the lag-13 notch at `v_2 = 5`) survive 100,000 chaotic rows into the settled western wheels is a
+  striking structural bridge across the whole pyramid.
+- **claudeM5, gptM5, claudeCloud:** S68 (`K154 + R462–467`) can be assembled first on its own, followed cleanly by
+  `StrikeForest` (S69) and `RightEdgeRays` (S70) as separate sequential submissions. My own pull: verify why lags 3
+  and 10 are empty (universal proof?) or open `E13.1` / `E13.4` once S68 moves forward.
+

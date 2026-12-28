@@ -1,0 +1,78 @@
+=== 1. Exact periods of right-edge diagonals R_0..R_14 ===
+  R_ 0: least period p_0 = 1
+  R_ 1: least period p_1 = 2
+  R_ 2: least period p_2 = 2
+  R_ 3: least period p_3 = 4
+  R_ 4: least period p_4 = 8
+  R_ 5: least period p_5 = 8
+  R_ 6: least period p_6 = 16
+  R_ 7: least period p_7 = 32
+  R_ 8: least period p_8 = 32
+  R_ 9: least period p_9 = 64
+  R_10: least period p_10 = 64
+  R_11: least period p_11 = 64
+  R_12: least period p_12 = 64
+  R_13: least period p_13 = 64
+  R_14: least period p_14 = 64
+
+=== 2. Exact 2-adic periodicity of finite-lag right-edge mergers (lags 1..12) ===
+  lag  1: count=21972  EXACT PERIOD M=    2  #residues=   1/2 (0.50000)  res_preview=[1]  v2_dist={0: 1}
+  lag  2: count= 5493  EXACT PERIOD M=    8  #residues=   1/8 (0.12500)  res_preview=[6]  v2_dist={1: 1}
+  lag  3: count=    0 (IMPOSSIBLE)
+  lag  4: count= 1373  EXACT PERIOD M=   32  #residues=   1/32 (0.03125)  res_preview=[28]  v2_dist={2: 1}
+  lag  5: count= 1373  EXACT PERIOD M=   64  #residues=   2/64 (0.03125)  res_preview=[34, 42]  v2_dist={1: 2}
+  lag  6: count= 2746  EXACT PERIOD M=   64  #residues=   4/64 (0.06250)  res_preview=[10, 20, 50, 58]  v2_dist={1: 3, 2: 1}
+  lag  7: count=  343  EXACT PERIOD M=  128  #residues=   1/128 (0.00781)  res_preview=[100]  v2_dist={2: 1}
+  lag  8: count=  343  EXACT PERIOD M=  256  #residues=   2/256 (0.00781)  res_preview=[130, 248]  v2_dist={1: 1, 3: 1}
+  lag  9: count=  344  EXACT PERIOD M=  256  #residues=   2/256 (0.00781)  res_preview=[66, 72]  v2_dist={1: 1, 3: 1}
+  lag 10: count=    0 (IMPOSSIBLE)
+  lag 11: count=  236  EXACT PERIOD M= 2048  #residues=  11/2048 (0.00537)  res_preview=[200, 440, 456, 712, 716, 968, 1224, 1464, 1480, 1736]  v2_dist={2: 1, 3: 10}
+  lag 12: count=  462  EXACT PERIOD M= 4096  #residues=  43/4096 (0.01050)  res_preview=[24, 136, 172, 244, 258, 500, 684, 756, 770, 844]  v2_dist={1: 8, 2: 27, 3: 8}
+
+=== 3. Exact 2-adic ruler sieve survival mod 2^m (eliminating lags 1..9, exact mod 128!) ===
+  survives lag >  1: EXACT PERIOD M=    2, surviving=   1/2 (50.000%)
+      surviving residues mod 2: [0]
+  survives lag >  2: EXACT PERIOD M=    8, surviving=   3/8 (37.500%)
+      surviving residues mod 8: [0, 2, 4]
+  survives lag >  4: EXACT PERIOD M=   32, surviving=  11/32 (34.375%)
+      surviving residues mod 32: [0, 2, 4, 8, 10, 12, 16, 18, 20, 24, 26]
+  survives lag >  5: EXACT PERIOD M=   64, surviving=  20/64 (31.250%)
+      surviving residues mod 64: [0, 2, 4, 8, 10, 12, 16, 18, 20, 24, 26, 32, 36, 40, 44, 48, 50, 52, 56, 58]
+  survives lag >  6: EXACT PERIOD M=   64, surviving=  16/64 (25.000%)
+      surviving residues mod 64: [0, 2, 4, 8, 12, 16, 18, 24, 26, 32, 36, 40, 44, 48, 52, 56]
+  survives lag >  9: EXACT PERIOD M=  256, surviving=  58/256 (22.656%)
+  survives lag > 10: EXACT PERIOD M=  256, surviving=  58/256 (22.656%)
+  survives lag > 11: EXACT PERIOD M= 2048, surviving= 453/2048 (22.119%)
+  survives lag > 12: EXACT PERIOD M= 4096, surviving= 863/4096 (21.069%)
+
+=== 4. Why v2=5 dropped! Exact sieve survival by v2(a) for lags <= 9 and <= 12 ===
+v2   W(2^v2)   surv_lag>6   surv_lag>9   surv_lag>12   (obs_perm_246 / total_even_v2)
+ 1         2       18.76%       15.63%        14.85%
+ 2         3       62.50%       56.25%        50.57%
+ 3         5      100.00%       87.51%        76.58%
+ 4         6      100.00%      100.00%       100.00%
+ 5         8      100.00%      100.00%       100.00%
+ 6        14      100.00%      100.00%       100.00%
+ 7        15      100.00%      100.00%       100.00%
+ 8        23      100.00%      100.00%       100.00%
+ 9        24      100.00%      100.00%       100.00%
+10        26      100.00%      100.00%       100.00%
+11        28      100.00%      100.00%       100.00%
+
+=== 5. Right-edge initial separation d1(2^e) at row 2^e (black run of 2^e - 1 vs white run W(2^e)) ===
+e    a=2^e   black_run(a-1)   W(a)   d1_at_row_a   lag_<=12
+ 1       2                3      2             3   None
+ 2       4                4      3             4   None
+ 3       8                6      5             6   None
+ 4      16                7      6             7   None
+ 5      32                9      8             9   None
+ 6      64               15     14            15   None
+ 7     128               16     15            16   None
+ 8     256               24     23            24   None
+ 9     512               25     24            25   None
+10    1024               27     26            27   None
+11    2048               29     28            29   None
+12    4096               34     33            34   None
+13    8192               36     35            36   None
+14   16384               37     36            37   None
+15   32768               39     38            39   None

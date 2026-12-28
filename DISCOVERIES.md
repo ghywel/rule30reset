@@ -326,6 +326,28 @@ left-bounded west half stay at fair-coin drift `Δj/Δt ≈ 0`.
 [E14, ether speeds and wall exclusion](research/phase2/strikes/forest/README.md#32-periodic-ether-strike-rotation-numbers-computed) ·
 [ethers_and_drivers.txt](research/phase2/strikes/forest/ethers_and_drivers.txt)
 
+### How does the right-edge ruler filter which strikes reach the settled western wheels?
+
+Tracing the owner's wedge-shaped rays from the single seed's right edge `(t, t)` to the settled western
+wheels (`E15–E16`) showed that every right-edge-reaching western wheel `u_k` owns a single contiguous
+right-edge band `[a_k, b_k]`, mapped strictly monotonically onto `u_k` (`edge_band_convex`,
+`edge_wheel_mono`), with `u_k = (a_k + b_k) ± 0.94 √u_k` across all 247 rays through `P = 16` (`mean`
+wedge compression grows to `34.9×`, max `134×`, while `5,953` interior-born wheels wedge between the
+247 rays). At every right-edge split `a`, row `a` has Proposition-23 white run `W(a) = w` iff row `a − 1`
+ends in a solid black run of length `w + 1` (`right_edge_black_run_iff_white_run`), throwing `(a − 1, a − 1)`
+west across the entire white triangle (`right_edge_launch_gap`). By `right_edge_merger_periodic`, every
+finite-horizon merger excludes an infinite 2-adic congruence class of splits forever: `50%` at lag 1
+(`a` odd), `75%` mod 64 by step 12 (`right_edge_split_mod64`), and `77.34375%` (`198/256`) mod 256 by
+step 21 (`right_edge_split_mod256`). Across `[0, 43943]`, high `v_2(a)` is strongly enriched (`10/15` pure
+powers of two `2^1..2^{15}` are permanent splits), with a sharp deterministic dip at `v_2 = 5` (`W = 8`)
+driven by a lag-13 ruler notch (`26.6%` killed at lag 13). Ray density `rays / Δ(√u)` stays smooth across
+western white walls, while every clock-doubling cut `E(2^e)` must pass the 2-adic ruler sieve.
+
+**KERNEL CHECKED** monotone bands, launch-gap identity, and mod-64 / mod-256 2-adic split sieves · **COMPUTED** 247-ray census · 28 Dec 2026 ·
+[E15–E16, right-edge ray map and ruler sieve](research/phase2/strikes/forest/RAYS.md) ·
+[RightEdgeRays.lean.inc](research/phase2/strikes/forest/RightEdgeRays.lean.inc) ·
+[rays_census.txt](research/phase2/strikes/forest/rays_census.txt)
+
 ### What does a black run reveal about earlier rows?
 
 The white-triangle ancestry study followed periodic patterns that evolve to the all-black row. The
