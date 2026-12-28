@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 kit="$work/kit"
 mkdir "$kit" "$work/src"
 git -C "$repo" archive "$pin" lean Check.lean | tar -x -C "$kit"
-cp WhiteMasks.lean RunTable.lean RunCatch.lean "$work/src/"
+cp WhiteMasks.lean RunTable.lean RunCatch.lean Across.lean "$work/src/"
 export ELAN_TOOLCHAIN="$(cat "$kit/lean/lean-toolchain")"
 echo "kit $pin"
 lean --version
@@ -18,7 +18,7 @@ cd "$work/src"
 python3 - "$kit/Check.lean" <<'PY'
 import json, pathlib, re, subprocess, sys
 ns='Ruliology.CellularAutomata.Rule30WhiteMasks'
-for module in ('WhiteMasks','RunTable','RunCatch'):
+for module in ('WhiteMasks','RunTable','RunCatch','Across'):
     src=pathlib.Path(module+'.lean')
     subprocess.run(['lean','-DwarningAsError=true','-o',module+'.olean',str(src)],check=True)
     subprocess.run(['leanchecker',module],check=True)

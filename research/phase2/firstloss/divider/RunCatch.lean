@@ -73,7 +73,7 @@ theorem exact_block (hk : 2 ≤ k) (z : Bits) :
     · intro j hj
       simp [pulse,Nat.testBit_xor,win,testBit_pack,hj]
 
-theorem short_exact (hk : 2 ≤ k) (hi : k < 130) (hz : z 0 = false) :
+theorem short_exact (hk : 2 ≤ k) (hi : k < 34) (hz : z 0 = false) :
     Admits (pad true z k) (k+4) ↔ listed k (win z 4 0) = false := by
   rw [exact_block hk]
   let m := win z 4 0
@@ -91,16 +91,32 @@ theorem short_exact (hk : 2 ≤ k) (hi : k < 130) (hz : z 0 = false) :
 /-- Complete classification in the free two-source model. -/
 theorem four_exact (hk : 2 ≤ k) (hz : z 0 = false) :
     Admits (pad true z k) (k+4) ↔ listed k (win z 4 0) = false := by
+  have shorten (n : Nat) (hn : 2 ≤ n) (c : Bool) (u : Bits) :
+      Live (pad c u (n+32)) (n+32+4) ↔ Live (pad c u n) (n+4) := by
+    rw [live_tail c _ (by omega),live_tail c _ hn]
+    constructor
+    · rintro a j l h ⟨r,h0,h1,h2⟩
+      refine a j l h ⟨r,(tail32 _ _ _ hn _ (by omega)).trans h0,
+        fun i hi => (tail32 _ _ _ hn _ (by omega)).trans (h1 i hi),
+        (tail32 _ _ _ hn _ (by omega)).trans h2⟩
+    · rintro a j l h ⟨r,h0,h1,h2⟩
+      refine a j l h ⟨r,(tail32 _ _ _ hn _ (by omega)).symm.trans h0,
+        fun i hi => (tail32 _ _ _ hn _ (by omega)).symm.trans (h1 i hi),
+        (tail32 _ _ _ hn _ (by omega)).symm.trans h2⟩
   induction k using Nat.strongRecOn with
   | ind k ih =>
-    by_cases small : k < 130
+    by_cases small : k < 34
     · exact short_exact hk small hz
-    have eq : k = k-128+128 := by omega
-    have per := admits_period z (k:=k-128) (by omega) 4
-    rw [show 2^(2*4-1)=128 by decide,←eq] at per
-    rw [per,ih (k-128) (by omega) (by omega)]
-    unfold listed
-    rw [show (k-128)%32=k%32 by omega,show (k-128)%16=k%16 by omega]
+    have per : Admits (pad true z k) (k+4) ↔ Admits (pad true z (k-32)) (k-32+4) := by
+      have short (n : Nat) (hn : 2 ≤ n) :
+          Admits (pad true z (n+32)) (n+32+4) ↔ Admits (pad true z n) (n+4) := by
+        rw [admits_pad z (by omega),admits_pad z hn]
+        simp only [shorten n hn]
+      exact (show k-32+32 = k by omega) ▸ short (k-32) (by omega)
+    have chain := per.trans (ih (k-32) (by omega) (by omega))
+    unfold listed at chain
+    rw [show (k-32)%32=k%32 by omega,show (k-32)%16=k%16 by omega] at chain
+    exact chain
 
 /-- The same two dates in an actual strip. No lower bound on either clock. -/
 theorem run_catch {d : Nat → Column} {a b s t : Nat} (hd : Recurrence d) (wb : White d b)
