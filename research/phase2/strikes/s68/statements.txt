@@ -1,0 +1,2 @@
+300 random rows, 16 rows deep: exceptions {'outlet': 0, 'convex': 0} over 509230 triples
+20 random right halves: the 2^8 left words give 2^8 different turn words each time

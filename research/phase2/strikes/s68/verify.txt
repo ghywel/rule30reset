@@ -1,0 +1,38 @@
+Portal form, sha256 a22365231f1f10c2, kit 5fb591588cfa869bfdc47946799b5ddd70a903d1, Lean 4.35.0, Linux x86_64
+verdict pass | 11 of 11 headlines | 260 constants | new axioms []
+   Rule30Submission.Rule30Strikes.join_iff_next ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.linked_iff_meet ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.one_outlet ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.cluster_convex ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.reaches_column ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.turns_agree_iff ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.turns_realize ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.wheel_separates ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.infinitely_many_clusters ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.bounded_strike_periodic ['propext', 'Classical.choice', 'Quot.sound']
+   Rule30Submission.Rule30Strikes.bounded_strike_leaves_columns ['propext', 'Classical.choice', 'Quot.sound']
+missing-name control: fail
+leanchecker accepts
+deep scan, 8192 KB stack: Rule30Submission at maxRecDepth 0: 260 constants, 0 rejected
+deep scan, 6144 KB stack: Rule30Submission at maxRecDepth 0: 260 constants, 0 rejected
+deep scan, 4096 KB stack: Rule30Submission at maxRecDepth 0: 260 constants, 0 rejected
+Rule30Submission: 260 own constants reach 2170 imported constants
+  Init: 2050
+  Ruliology: 120
+outside Init, Std, Lean and Ruliology: 0
+compile alone: 4.3 s, 684 MB peak
+
+Kit form, sha256 d71a214cf5441312, kit main cfece340a246bcd6dc87e8072f76de533a8bdcba
+verdict pass | 11 of 11 headlines | 194 constants | new axioms [] | axioms ['Classical.choice', 'Quot.sound', 'propext']
+leanchecker accepts
+KitScope: 21 of 194 local constants outside, including generated names
+
+Both forms compared with fidelity.lean of S61: 67 declarations, types or constants used that differ: 0
+
+Essay cells, Wolfram Language 15.0 (Wolfram connector), 28 December 2026
+{row, clusters, runs, runs per cluster}: {{50, 27, 27, {1}}, {100, 54, 54, {1}}, {200, 91, 91, {1}}, {400, 199, 199, {1}}}
+{row, black centre cells, clusters, blocks}: {{50, 27, 8, 8}, {100, 52, 11, 11}, {200, 106, 16, 16}, {400, 208, 24, 24}}
+turn words over 2^8 left halves: 256
+white diagonals to 419: {2, 7, 28, 399}; strikes from 9 and 30: {{9, {8, 10}, 4}, {30, {29, 31}, 8}}
+36 centre starts; diagonals of their strikes at row 2400: {1, 4, 10, 13, 25, 31, 36, 58}
+Both pictures were produced (Image, Graphics). LeanLink cells not run.

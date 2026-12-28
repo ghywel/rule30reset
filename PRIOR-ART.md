@@ -3371,3 +3371,16 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by** searching KIT-INDEX, PORTAL, both prior-art records and the kit's Lean for forest, cluster, connected, percolation, river,
   Scheidegger, coalescing and random walk, and one web search. Open pull requests were not searched.
 - **Closed.** The number of separate strikes does not tell a periodic centre from the real one.
+
+## P232 · 2026-12-28 · The strike package (S68): clusters, outlets, turns and white walls
+
+- **Ours.** [S68](research/phase2/strikes/s68/README.md), Lean, for every initial row unless noted: clusters are the trees of the walk "left if black,
+  otherwise down"; one black run of row T for each cluster of the rows down to T; clusters are convex in the order of rows and columns; the first n turns
+  and the n cells to the left determine each other. With a leftmost black cell: infinitely many clusters whose walks stay between white diagonals.
+- **Known.** `Mixing` in `equivalents` (`measurePreserving_path`): cells along a fixed path that never moves right are fair coins. `Rule30FlipReachEntropy`
+  (S44): reads along the healing front are fair coins. `Rule30Realization`, `Rule30NullStokesAndTwins`: left halves biject with column words.
+  `Rule30RootedWhiteReturns`, `Rule30ClockReach`: white diagonals beyond any depth. `Rule30HealingBound`: a sharper seal than K153's. [Placego L1279](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/reports/rule30-genealogy.md):
+  descent through black parents, corners included, a different graph. River model: Scheidegger 1967, not read.
+- **Found by** the kit at `cfece34`, 768 portal entries (list of 12:48 UTC), the changes of pull requests #700 to #860 not in main, KIT, KIT-INDEX, PORTAL,
+  DISCOVERIES, both prior-art records and two web searches (summaries only). This completes P231, which had not searched the pull requests.
+- **Open.** Whether every strike of the single seed keeps a bounded distance from its left diagonal.

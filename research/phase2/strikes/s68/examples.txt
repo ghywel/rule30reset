@@ -1,0 +1,29 @@
+centre 0..15 [1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1]
+
+1. clusters above row T, by flood fill, and black runs in row T
+T=50: 27 clusters, 27 runs, runs in each cluster {1}; centre: 27 black, 8 clusters, 8 blocks
+T=100: 54 clusters, 54 runs, runs in each cluster {1}; centre: 52 black, 11 clusters, 11 blocks
+T=200: 91 clusters, 91 runs, runs in each cluster {1}; centre: 106 black, 16 clusters, 16 blocks
+T=400: 199 clusters, 199 runs, runs in each cluster {1}; centre: 208 black, 24 clusters, 24 blocks
+
+2. the turns of a strike over all 2^8 left halves, for the right half of the essay and four random ones
+[1, 0, 0, 1, 0, 1, 1, 1, 1] 256 different words
+[1, 0, 0, 1, 0, 1, 1, 1, 1] 256 different words
+[1, 0, 0, 1, 0, 1, 1, 0, 1] 256 different words
+[1, 1, 0, 0, 1, 0, 0, 0, 0] 256 different words
+[1, 1, 0, 1, 0, 0, 1, 1, 0] 256 different words
+
+3. white diagonals of the seed to 420, and the strikes held between them
+white from row 1420 to 2400 : [2, 7, 28, 399]
+from diagonal 9: diagonals 8..10, repeats after q = 4 rows
+from diagonal 30: diagonals 29..31, repeats after q = 8 rows
+
+4. strikes from the black centre cells of the first rows: the walls that hold them at row 2400
+between white diagonals no. 0 and 1 [-1, 2]: rows [0, 1]
+between white diagonals no. 1 and 2 [2, 7]: rows [3, 4, 5]
+between white diagonals no. 2 and 3 [7, 28]: rows [8, 9]
+between white diagonals no. 2 and 3 [7, 28]: rows [13, 15, 16, 19]
+between white diagonals no. 2 and 3 [7, 28]: rows [22, 23, 24, 26, 28, 29, 30]
+between white diagonals no. 3 and 4 [28, 399]: rows [33, 34, 35, 37]
+between white diagonals no. 3 and 4 [28, 399]: rows [39, 41, 42]
+between white diagonals no. 3 and 4 [28, 399]: rows [47, 48, 51, 53, 55, 56, 58, 60, 62, 63, 64]

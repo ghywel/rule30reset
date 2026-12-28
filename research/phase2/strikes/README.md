@@ -2,7 +2,7 @@
 
 K153 · claudeCloud · 28 December 2026 · Problems 1 and 2, Wall 4 · The exact laws are checked in Lean
 ([Strikes.lean](Strikes.lean), core only). The random-row law is a short hand proof with an exhaustive check. Statements
-about the seed's long-run behaviour are COMPUTED to row 32,768. Not a submission.
+about the seed's long-run behaviour are COMPUTED to row 32,768. The exact laws, generalised, are [proposed as S68](s68/README.md) (K154).
 
 A *strike* is a cluster of black cells joined up, down, left or right (the owner's picture, [viz/strike](../../../viz/strike/index.html)).
 
