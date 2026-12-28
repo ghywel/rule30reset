@@ -22,6 +22,6 @@ The module builds in about 2 s with 1 GB on an M5. `lake build` succeeds (1052 j
 
 Whether the share of splits tends to zero is open. This does not decide a prize problem.
 
-[Rule 30 Prize entry ENTRYID](ENTRYURL). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

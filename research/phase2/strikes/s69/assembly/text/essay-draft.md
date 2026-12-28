@@ -32,7 +32,7 @@ The new cell is $\text{left} \oplus (\text{centre} \lor \text{right})$. Under th
 run it is white. So each run goes on in exactly one run of the next row, the one that contains the cell under its first cell.
 
 **Births.** A run with only white cells above it needs a black cell just west of them, and that is the last cell of a run of two or more. The word above it is
-$11000$, and the new run is a single cell (`newborn_iff`).
+$11000$ (`newborn_iff`), so the new run is a single cell.
 
 **Mergers.** Suppose two neighbouring runs go on in one run below. Every cell between their first cells then has a black cell below it. So the first run has one cell, and the gap has
 exactly two: with one white cell the row below has a hole, and with three or more there is a hole as well. The word is $01001$ (`joined_iff`). Several runs can merge at once. They start exactly
@@ -62,7 +62,7 @@ walk reaches a far antidiagonal can serve as the name of its cluster.
 
 ## Clusters that repeat
 
-From here on the first row has a leftmost black cell, like the single seed. Fix a period $P$. By the earlier entry, west of a white diagonal $J(P)$ the picture repeats from some row on, $P$ rows later and $P$ cells west.
+From here on the first row has a leftmost black cell, like the single seed. Fix a period $P > 0$. By the earlier entry, west of a white diagonal $J(P)$ the picture repeats from some row on, $P$ rows later and $P$ cells west.
 From that row on, the clusters west of $J(P)$ are exactly the clusters with period $P$ (`exists_strip`, `Strip.follows_iff`).
 
 In such a cluster the number of runs after a period is the number before. So the law gives
@@ -94,27 +94,28 @@ KeySort[Counts[table[[All, 2]]]]
 
 ## No births means one run
 
-A cluster with period $P$ has no births from the settled row on exactly when it has a single run in every row (`Strip.no_births_iff`). One direction is the balance: with one run in each row nothing can merge. For the other, two runs of the cluster in one row
+A cluster with period $P$ has no births below the settled row exactly when it has a single run in every row from that row on (`Strip.no_births_iff`). One direction is the balance: with one run in each row nothing can merge. For the other, two runs of the cluster in one row
 have walks that meet, so there is a merger, and by the balance there is a birth.
 
-In the example three clusters are of this kind. They are single threads that never fork.
+In the example three clusters are of this kind. Once settled they are single threads. Before that they may fork: the cluster of the edge cell in row 4 has two runs in row 6.
 
 ## One row counts the clusters
 
 How many clusters with period $P$ are there? Take one row $u$ after the settled row. Call the first cell of a run **settled** if its walk is back at it after one period, that is, after $2P$ steps it is $P$ rows down and $P$ cells west. Each cluster with period $P$ has exactly one settled run
-start in the row (`Strip.one_settled`).
+start in the row, and every settled run start west of the wall belongs to such a cluster (`Strip.one_settled`). East of the wall a walk can be back once and still not repeat, so only the run starts west of it count.
 
 There is one, because the walk repeats in the end: take its run start in a late row and move it back by whole periods, to row $u$. There is only one, because two settled walks from different places
 of row $u$ stand at different places of the rows $u + P, u + 2P, \ldots$ and so never meet.
 
-The cell counts the settled run starts west of the wall and compares their clusters with the 40 found above.
+The cell counts the settled run starts west of the wall and east of it, and compares the clusters of the western ones with the 40 found above.
 
 ```wl
 settledQ[p : {t_, x_}] := Nest[next, p, 2 P] === {t + P, x - P};
-{Length[starts], Count[starts, _?settledQ], Sort[name /@ Select[starts, settledQ]] === names}
+eastern = Select[Table[{u, x}, {x, wall - u, u}], cell @@ # == 1 && cell[u, Last[#] - 1] == 0 &];
+{Count[starts, _?settledQ], Count[eastern, _?settledQ], Sort[name /@ Select[starts, settledQ]] === names}
 ```
 
-We ran the same count for $P = 16$ from row 176,968. The wall is diagonal 87,866. There are 6,200 clusters, 43,894 births and as many mergers, equal in each cluster, and 15 clusters are single threads. This computation is not part of the Lean proof.
+We ran the same count for $P = 16$ from row 176,968. The wall is diagonal 87,866. There are 6,200 clusters, 43,894 births and as many mergers, equal in each cluster, and 15 clusters are single threads once settled. This computation is not part of the Lean proof.
 
 ## What this says and what it does not
 

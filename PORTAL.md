@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-28 18:26 UTC, 772 entries, 109 portal-only -->
+<!-- portal-list: 2026-12-28 19:59 UTC, 774 entries, 111 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-28 18:26 UTC (772 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-28 19:59 UTC (774 entries)
 and kit main `402ede6`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 772 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 774 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 109 of the 772 entries have none.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 111 of the 774 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,7 +27,7 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 
 | Class | Entries |
 |---|---|
-| Missed | 18 |
+| Missed | 20 |
 | Port | 5 |
 | Pending | 12 |
 | Check | 30 |
@@ -35,12 +35,14 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 | Below the bar | 33 |
 | All | 106, of them 18 ours |
 
-## Missed (18)
+## Missed (20)
 
 Kit-fit and kit-worthy, and not in the kit. For our own entries these are pull-request candidates. For others', credit them when building on them, and they can be raised with their authors.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261228-d29d26](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-d29d26) | 2026-12-28 | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are none exactly when it is a single run in every row. | Ours, posted without a kit PR (M386). The [patch](research/phase2/strikes/s69/assembly/kit/s69-kit.patch) is ready and needs S68 in the kit. | L |
+| [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) | 2026-12-28 | ours | Lean Verified | S70: among any 262,144 consecutive cells of the right edge of the seed at most 41,714 are followed by one of another cluster. Clusters never cross. The number of edge walks with a given period is 0, 2 or 4 modulo 8. | Ours, posted without a kit PR (M386). The [patch](research/phase2/strikes/s70/assembly/kit/s70-kit.patch) is ready and needs S68 in the kit. | L |
 | [R30-20261227-871cbd](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-871cbd) | 2026-12-27 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | From any row with a leftmost black cell, every band of 58 columns has, for each four-cell word, a column that reads it at arbitrarily late ticks. A row without a left edge has no eventually periodic column and never reads 111111 or 101001. | No kit pull request found. Extends the recurrent two-cell words of R30-20261129-9dff17. The column may depend on the word. | A |
 | [R30-20261228-946dd7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-946dd7) | 2026-12-28 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | From any row with a leftmost black cell, every band of 86 columns has one column that reads all eight three-cell words at arbitrarily late ticks. Without a left edge a word of five cells can be missing from every column. | No kit pull request found. Names no particular column, so nothing follows for the centre. | A |
 | [R30-20261227-fad177](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-fad177) | 2026-12-27 (superseding R30-20261227-4b044d) | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | After 1026 blacks in a row and at most eight further cells, a column does not repeat a pattern of least period 4 for ever. After one of three entry words, no mixture of `11`, `11111`, `00111111` and `011 0…0 1011111` is ever eventually periodic. | No kit pull request yet. | A |

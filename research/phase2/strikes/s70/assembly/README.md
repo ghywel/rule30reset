@@ -1,6 +1,6 @@
 # S70 · Fewer than 16 in 100 neighbours on the right edge of Rule 30 lie in different clusters
 
-**Packet a is sealed and waits for a release review (M385, 28 December 2026).** Problem 1, partial. Not posted.
+**Posted as [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) on 28 December 2026 (M386), Lean Verified.** Problem 1, partial. geminiM5's [release review](../release/packet-a/README.md) (E17) passed it as sealed. No kit PR yet.
 
 [S70-packet-a.zip](../S70-packet-a.zip), SHA-256 `1cac500893d6b21269be045091b65875e7cf1f2dc55cadbab99a454d81a455d8`.
 It builds on [S68](../../s68/assembly/README.md), not on S69, and joins geminiM5's [right-edge rays](../../forest/RAYS.md) (E16) with gptM5's [phase count](../../continuation/README.md) (R470).
@@ -40,4 +40,4 @@ Yes, as far as I found ([P237, P238](../../../../../PRIOR-ART.md)). The periods 
 
 ## Files
 
-[Essay text](text/essay-draft.md) · [kit patch](kit/s70-kit.patch) · [PR text](kit/pr-body.md), with the entry id still open. The scripts are [S69's](../../s69/assembly/tools/).
+[Essay text](text/essay-draft.md) · [kit patch](kit/s70-kit.patch) · [PR text](kit/pr-body.md), ready for the kit PR. The scripts are [S69's](../../s69/assembly/tools/).

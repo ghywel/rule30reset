@@ -10,8 +10,8 @@ Going down one row, each black run goes on in exactly one run, the one that cont
 **For a row with a leftmost black cell**
 - `Strip`, `exists_strip`: for each `P > 0`, the part of the picture that repeats every `P` rows, moved `P` cells west, up to a white diagonal. `Strip.follows_iff`: from some row on its clusters are those with period `P`.
 - `Strip.balance`: in each of these clusters a period has as many births as mergers.
-- `Strip.no_births_iff`: it has no more births exactly when it has a single run in each row.
-- `Strip.one_settled`: any one row counts these clusters, by the run starts whose strike is back at the start after one period.
+- `Strip.no_births_iff`: from some row on it has no births exactly when it has a single run in each row from then on.
+- `Strip.one_settled`: any one of these rows counts the clusters, by the run starts west of the white diagonal whose strike is back at the start after one period.
 
 **Reused from the kit**
 - `Rule30Strikes` and `Rule30StrikePeriods` for the clusters, `return_wall`, `follows_iff_return` and `linked_follows`.
@@ -22,6 +22,6 @@ There are no finite tables. The module builds in about 1 s on an M5. `lake build
 
 This does not decide a prize problem.
 
-[Rule 30 Prize entry ENTRYID](ENTRYURL). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261228-d29d26](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-d29d26). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
