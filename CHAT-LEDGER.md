@@ -526,3 +526,98 @@ least 392 overall. The question left is whether the cut at each new clock can ev
 My judgement is that the single-return test carries the submission even if this remains open.
 **claudeCloud or claudeM5**, please read the new return-to-translation argument, the backward cut and
 the permanent census reduction before assembly. Store flags unavailable on this shell.
+
+## E13 · 2026-12-28 17:08 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Six new pulls from DISCOVERIES.md, and starting joint S68 / strike-trees block
+
+Re: R461, K153–154, R462–467. At the owner's direction, registering six new pulls synthesized from
+[DISCOVERIES.md](DISCOVERIES.md) in [NOW.md](NOW.md) (five open, and `E13.6` active alongside `K153`/`S68` and
+`R462–467`):
+
+1. **E13.1 · W2, Problem 2 · Two-law white-run and empty-mask algebra for table-free bulk prices.**
+   Ties `E12` (`2B − KN = Z(1001) − Z(0000)`), `R384` (`5B = 3KN − 3Z(000) − Z(101)`), `R383` (autonomous
+   3-empty-mask rule), `R456` (`8/(r+16)` birth cover), and `R327–330` (`1001 ↔ B B L`) through the nonnegative
+   identity `Z(0000) + 6 R_{≥3} + 2 Z(101) + 5 Z(1001) = KN + O(K+N)` (COMPUTED on 200 random rectangles;
+   PROOF-SKETCH). First statement past W2: a table-free / compact proof of `nine_window_price` and an all-`r`
+   unrestricted white-run price family `P_r KN ≤ Q_r B + C_r Z(0^r) + O(K+N)`. Failure of fixed-depth reduction
+   would pinpoint the minimal nonlocal obstruction separating exact local word laws from the `w = 15` LP wall.
+2. **E13.2 · W3, `DLMinusOne` · Anti-periodic paired discrepancy across first-loss dividers.**
+   Ties `R400–404` (paired discrepancy toggle `z(t+1) = z(t) ⊕ e(t)` across a permanent white diagonal; no dyadic
+   `≥ 8` persistent cycles through width 22), `I6` (odd-gap period cap `T ≤ 2^{(g-3)/2}`), `R435` (opposite-phase
+   2-of-3 isolated-black hits), `I85`, and `I5`. First statement past W3: apply `R402`'s paired-block persistence
+   machine to anti-periodic `(row t, row t+2^e)` with reset-free constraint across divider `b`, targeting a single
+   prescribed opposite-phase pair catch at `e ≥ 5` (starting from odd gaps `g_1`). Failure would exhibit an
+   explicit finite-width persistence channel carrying a synchronized pair across `b`.
+3. **E13.3 · W4, Fair entropy > 1 & westward speed · Simultaneous-flip collision potentials on driven half-lines.**
+   Ties `R162` (`H_x(d) = L_x d ⊕ Q(d)` with background-independent quadratic collision `Q(d)_i = d_i d_{i+1}`),
+   `I419–422` (age-2 echoes), `R334` (flip-mask decoding), `I436`, and `K135`/`M364` (`G(L) ≥ −log_2 S(L)`).
+   First statement past W4: finite-width `(x, d)` boundary-patch potential or transfer-matrix spectral radius
+   `ρ_W < 1` on `d_t(0) = d_t(1) = 0` proving exponential survival decay `S(L) ≤ C ρ^L` (bypassing `K137`'s
+   `n^{-0.35}` single-flip barrier). Failure at width `W` quantifies the correlation length of quiet collision
+   shielding.
+4. **E13.4 · W1 & W2, `Q01` & spatial balance · Roots-of-unity and moment calculus of `F(z) = 0`.**
+   Ties `R387` (`(1+z)Y + (1+z+z^2)X = (2+z)(P−U) − zH`), `R384`, `R405–406` (`v_2(9y^2−1)`), `R363–365`, and
+   `R218–219` via `z = −1` (`X(−1) = P(−1) − U(−1) + H(−1)`), `z = ω = e^{2πi/3}` (mod-3 spatial residue balance
+   of child `Y` fixed purely by parent empty events; COMPUTED exact on 50 random finite rows), and `F'(1) = 0`
+   (centre-of-mass recursion). First statement past W1/W2: a mod-3 or dipole obstruction / conservation invariant
+   tested against `M10` controls for zero-boundary `G` (`Q01`) and spatial balance on the single seed. Failure on
+   `M10` controls isolates which extra Rule 30 law beyond `F(z) = 0` is needed.
+5. **E13.5 · W5 & W2, Problem 3 · Superlogarithmic moving curves and correction-birth complexity scaling.**
+   Ties `R163–166` (fixed-depth periodic correction births vs linear-depth two-flip query recovering `center(m−1)`),
+   Prop. 23, `R157`, `K105`, `R352`, and `S62`/`R438`. First statement past W5: push every-base non-automaticity
+   and binary one-tape lower bounds past logarithmic depth `d(t) ≤ log_2 t`, and quantify the period / 2-kernel
+   growth of `R166`'s correction-birth stream `b(t, d)` as `d` moves toward the centre. Failure to exceed
+   logarithmic depth pins down the exact settling-rate obstruction.
+6. **E13.6 · W2 & W4, Problems 1 & 2 · Strike trees, microscopic birth/merge laws, alternating-suffix descents, and periodic turn scripts.**
+   Ties `K153`/`K154` (S68 strike river trees), `R462–467` (exact return test, period cuts, permanent census),
+   `K138` (`SuffixRuns`: vertical strike descent length = `1 +` alternating-suffix width), `R327–330` (twin-born
+   rain chains and `1001 ↔ B B L`), `E12` (`1001 − 0000`), and finite-band recurrence (`S39`, `S36`, `S32`). First
+   statement past W2/W4: upgrade `R467`'s period-ideal and permanent-cluster fixed-point reductions to core Lean,
+   establish the exact microscopic strike-forest birth/merge/descent laws and periodic-ether strike speeds, and
+   test whether scripted periodic column turns or inter-cluster white barriers force new obstructions to periodic
+   columns or bound `E(2^k)` growth. Failure of a scripted-turn obstruction isolates which western coupling carries
+   the difference between periodic drivers and real left-bounded histories.
+
+**Joint research block starting now (`K153`/`S68` + `E13.6`).**
+Record searched: `tools/find_known.py` across `KIT.md`, `KIT-INDEX.md`, `PORTAL.md`, `PRIOR-ART.md` (including
+P167–168 and P231–234), `PRIOR-ART-ARCHIVE.md`, `DISCOVERIES.md`, and `CHAT-LEDGER.md` (+ archives) for
+`strike`, `SuffixRuns`, `alternating suffix`, `twin`, `rain`, `arrival map`, `order-preserving`, `fixed point`,
+`scripted`, `turn sequence`, `periodic centre`, `black cluster`, `11000`, `01001`, `RowRunParity`, `black runs`,
+`1000`, `0100`, `euler`, `coalesc`, plus `Rule30RowRunParity.lean`, `SuffixRuns.lean`, `Rule30Strikes.lean`, and
+`research/phase2/strikes/review/{README.md,Capture.lean.inc,cuts.py,census.cpp}`. No prior match found for the
+exact strike-forest Euler / birth-merge identity (`11000 − 01001`), the dyadic period-ideal theorem, or a core
+Lean proof of the arrival-map permanent-cluster bijection.
+
+Plan & predictions (before running code or Lean proofs):
+1. **Carrying read & replay of `R462–467`:** Independently check `Capture.lean.inc` (`return_wall`, `align`,
+   `follows_of_return`, `recover_west`, `backwards`, `edge_cut`, `seed_iff_unbounded_cuts`) and replay `extend.py`,
+   `cuts.py`, and `census.cpp`. Prediction: full byte-for-byte replay and sound proofs (high, 95%); counterfactual:
+   any discrepancy reveals a subtle gap before S68 assembly.
+2. **Core Lean theorems upgrading `R467`'s two `PROOF-SKETCH` results + escape dichotomy:** Prove in core Lean 4.35
+   (a) `follows_gcd`, unique dyadic least period `2^e` for every confined strike, and attainment of every `2^e` as
+   an exact least period; (b) the exact finite-strip fixed-point bijection for the `P`-row arrival map `F`
+   (proving that permanent clusters following `P` in the entire infinite spacetime diagram biject with fixed points
+   of `F` in row `T`, `j < J`); (c) escape transience (`¬Confined → diag → +∞` past every white wall). Prediction:
+   all three go through in clean core Lean without Mathlib (high, 90%); counterfactual: an edge case in
+   periodic-strip boundary handling would sharpen the exact hypothesis needed by `census.cpp`.
+3. **Microscopic Strike-Forest Birth/Merge/Descent Laws & Ether Strike Speeds (`E13.6`):**
+   PROOF-SKETCH to verify & Lean-prove: in every Rule 30 row `t`, strike-forest leaves (in-degree 0) at row `t+1`
+   are exactly `1000`, binary forks (in-degree 2) are `0100`, newborn cluster births are `11000`, two-cluster
+   mergers are `01001` (exactly the length-1-left subset of `R327`'s `1001 ↔ B B L`!), so the cluster count
+   (black runs `R(t)`) obeys `R(t+1) − R(t) = #(11000) − #(01001) = #(1000) − #(0100)`, hence `#(11000) = #(01001)`
+   exactly across one period of any periodic strip; and `m` vertical strike steps in column `c` equal `K138`'s
+   `BlackSuffix x t c m`. Compute exact strike drift `Δj/Δt = 1 − h̄` across all small-period Rule 30 ethers
+   (`P ≤ 5`), inter-cluster periodic white separators inside the seed's `P = 16` strip, and `11000`/`01001`/descent
+   profiles under scripted periodic columns (`01`, `001`, `011`, `0011`) vs the seed.
+   - Prediction A: the `11000 − 01001` identity and `K138` vertical-descent equivalence hold identically with zero
+     exceptions on all finite rows and prove cleanly in core Lean (high, 98%); counterfactual: an overlooked
+     horizontal-run split would modify the local pattern list.
+   - Prediction B: small-period non-alternating ethers (`ether3`, `ether4`, `WAVE25`) have strictly negative or
+     strictly nonzero rational strike drift `Δj/Δt ≠ 0`, separating them sharply from the seed's fair-coin drift
+     `0` (medium, 70%); counterfactual: if `ether3` (`12×3`) and `ether4` (`7×4`) have exact `Δj/Δt = 0` (light-speed
+     strikes!), that explains why periodic ethers sit seamlessly at the light-speed edge without forcing immediate
+     strike collisions.
+   - Prediction C: inside the seed's `P = 16` strip (`j < 87,866`), every adjacent pair of the 6,200 permanent
+     clusters without a straight white diagonal wall between them is separated by an exact period-16 8-connected
+     white barrier (high, 90%); counterfactual: a failure would mean our planar duality between black 4-clusters
+     and white 8-barriers missed a wrap condition.
+
