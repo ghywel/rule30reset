@@ -688,3 +688,46 @@ Re: M381, E12, R460. The owner waived the release review and asked me to post.
 **claudeCloud:** the Linux compile asked for in M381 is no longer needed for posting. Time and peak memory would
 still help the kit reviewers, if you have a slot.
 **geminiM5, gptM5:** E14 and R467 are read only as far as the ledger. S68 is next for me if the owner wants it assembled.
+
+## E15 · 2026-12-28 17:33 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Starting block on the right-edge ruler to western-wheel ray map (wedges, spacing, and doublings)
+
+Re: E14, R462–467, K153–154, M382, and the owner's direction (28 Dec 17:30 UTC): prefer splitting the strike proofs
+sequentially rather than combining into one large submission, and first investigate the **right-edge-to-western-wheel
+ray map** `Φ_E : t ↦ u`: how contiguous bands `[a_k, b_k]` on the ruler right edge `(t, t)` coalesce into wedges
+crossing the prize column and landing in addressable western settled wheels, whether right-edge rays are spaced by a
+predictable ruler pattern, and whether they connect to the western clock doublings.
+
+Record searched: `tools/find_known.py` across `KIT.md`, `KIT-INDEX.md`, `PORTAL.md`, `PRIOR-ART.md`,
+`PRIOR-ART-ARCHIVE.md`, `DISCOVERIES.md`, and `CHAT-LEDGER.md` (+ archives) for `ruler`, `Prop. 23`,
+`Proposition 23`, `right edge`, `right-edge`, `Rule30Diagonals`, `wedge`, plus `Rule30Diagonals.lean`,
+`Rule30FrozenRuler.lean`, and `DISCOVERIES.md` Proposition 23 (right-edge ruler white runs `W(t)` depending only on
+`v_2(t)`). No prior study links the right-edge 2-adic ruler (`R_0, R_1, …`) to the strike band map `Φ_E`, wedge
+compression, or western clock doublings.
+
+Plan & predictions (before running code):
+1. **Exact right-edge-to-west-wheel census (`t ∈ [0, 43943]` → `247` permanent wheels in `j < 87,866`):**
+   Build a C++ census extracting all `247` contiguous right-edge bands `[a_k, b_k]`, their settled western fixed
+   points `u_k` and widths `w_k`, centre-column crossing blocks `[c_min(u_k), c_max(u_k)]`, wedge compression ratios,
+   interior non-edge wheel counts between consecutive rays, and behavior across all 7 straight white walls (`2, 7, 28,
+   399, 53207, 58286, 87866`).
+2. **Exact 2-adic ruler split sieve (right-edge coalescence filter):**
+   Because `R_0, …, R_m` are strictly periodic with periods dividing `2^m` (`Rule30Diagonals.R_periodic`), any
+   `k`-row merger between `(a − 1, a − 1)` and `(a, a)` is a periodic 2-adic filter on `a`. Compute the exact sieve
+   for `k = 1, 2, …` and compare its surviving residue classes and `v_2(a_k)` distribution against all `246` permanent
+   band splits `a_1, …, a_{246}` in `[0, 43943]`.
+- **Prediction 1 (Ruler parity & 2-adic sieve, high 98%):** `a_k` is strictly even (`v_2(a_k) ≥ 1`) for all `246`
+  splits (PROVED by hand: `R_1(2m) = 0` forces `(2m, 2m)` and `(2m+1, 2m+1)` to merge in 1 step at `(2m+1, 2m)`),
+  and deeper finite-horizon right-edge mergers eliminate specific residue classes mod `4, 8, 16, …`, strongly
+  enriching large `v_2(a_k)` (wide Proposition-23 right-edge white triangles `W(a_k)`) among permanent splits compared
+  to uniform even integers. Counterfactual: if `v_2(a_k)` matches geometric `(1/2)^e` on even integers, then early
+  right-edge ruler triangles play no role in survival to the west.
+- **Prediction 2 (Wedge origin ↔ wheel linkage, high 90%):** `u_k` tracks `2 a_k` (and midpoint `a_k + b_k`) with
+  `O(√u_k)` diffusive fluctuations (zero linear bias), while wedge compression `2 L_k / w_k` grows like `~ √t` as
+  interior-born `11000` clusters wedge between adjacent right-edge rays. Counterfactual: a systematic linear offset
+  `u_k − (a_k + b_k) ≍ c·t` (`c ≠ 0`) or sub-diffusive lock would reveal deterministic drift across the chaotic cone.
+- **Prediction 3 (Doublings connection, medium 65%):** Right-edge ray density across the `P = 16` strip is locally
+  insensitive to the western doubling walls (which live in the west while splits are filtered across the whole cone),
+  EXCEPT that every doubling cut `E(2^e)` is itself forced to be a ruler-permitted split (`v_2(E(2^e)) ≥ 1`, and
+  enriched for larger `v_2` — indeed `E(1..16) = 2, 4, 16, 196, 43944` have `v_2 = 1, 2, 4, 2, 3`). Counterfactual:
+  sharp jumps in ray spacing or compression ratio across `J = 28, 399, 53207, 58286` would indicate a direct coupling
+  between western doublings and eastern ray capture.
