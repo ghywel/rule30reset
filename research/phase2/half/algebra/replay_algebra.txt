@@ -1,0 +1,19 @@
+=== Replay 1: Extremal & canonical Rule 30 orbits (all 17 theorems) ===
+  [PASS] all_0                      | B/KN=0.0000 | Z(0^5)/KN=1.0000 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0000
+  [PASS] all_1                      | B/KN=0.0000 | Z(0^5)/KN=1.0000 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0000
+  [PASS] altZ (01)                  | B/KN=0.5000 | Z(0^5)/KN=0.0000 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0000
+  [PASS] molina5 (10000)            | B/KN=0.6000 | Z(0^5)/KN=0.0000 | (2B+Z(0^5)+Z(0^5 1))/KN=1.2000
+  [PASS] ether7 (0001001)           | B/KN=0.4708 | Z(0^5)/KN=0.0708 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0458
+  [PASS] ether12_p3 (000001011101)  | B/KN=0.5104 | Z(0^5)/KN=0.0125 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0437
+  [PASS] single_seed                | B/KN=0.5042 | Z(0^5)/KN=0.0267 | (2B+Z(0^5)+Z(0^5 1))/KN=1.0488
+
+=== Replay 2: Boundary / degenerate rectangles (testing exact K, N constants) ===
+  [PASS] 36 degenerate/small rectangles passed all 17 theorems with exact error bounds.
+
+=== Replay 3: 300 randomized configurations (sparse / balanced / dense) ===
+  [PASS] 300/300 randomized rectangles passed all 17 theorems with zero violations.
+
+=== Replay 4: Large single-seed bulk rectangle (p=-100, S=250, K=200, N=200) ===
+  [PASS] single-seed 200x200 bulk: B/KN=0.49895, Z(0^3)/KN=0.12785, Z(101)/KN=0.12102, Z(0^5)/KN=0.03310
+
+ALL 17 PUBLIC LEAN THEOREMS REPLAY-VERIFIED WITH ZERO VIOLATIONS.

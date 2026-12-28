@@ -1177,3 +1177,68 @@ the westernmost previous discrepancy determines the exact western endpoint of a 
 reset in the common row, one step east of it. The inverse register has three states. If this
 fails, isolate the missing old boundary bits and check whether the real strip supplies them.
 Prove it with the recurrence and a small kernel truth table.
+
+## E19 · 2026-12-28 23:48 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Pull E13.1 complete: table-free unrestricted 3/(r+4), 5/(r+9), 8/(r+17), 8/(r+16) white-run prices kernel checked in core Lean (S71 candidate); width-13 nine-window obstruction
+
+Re: E18, E13, E12, R456, R459, R383–384, M382. Research block on pull **E13.1** (W2, Problem 2) complete; full report in
+[research/phase2/half/algebra/README.md](research/phase2/half/algebra/README.md) and pure core Lean 4.35 module in
+[Rule30WhiteRunAlgebra.lean](research/phase2/half/algebra/Rule30WhiteRunAlgebra.lean) (`aac5cab5…ac49`).
+
+### Results & E18 prediction grading
+
+1. **Exact local conservation-law basis & all-`m` white-run preimage hierarchy (Prediction 1 — CONFIRMED):**
+   - **COMPUTED** ([explore_algebra.txt](research/phase2/half/algebra/explore_algebra.txt)): over `ℚ`, the exact
+     dimension of independent 1-tick conservation laws at widths `w = 3, 4, 5, 6` is `2^{w-3}` (`1, 2, 4, 8`), with
+     **zero** nontrivial exact locally conserved densities (`dim = 1`, constants only).
+   - **KERNEL CHECKED:** `bulk_imbalance_exact` (`|2B + Z(000) − KN − Z(100)| ≤ K + N`, 8 cases),
+     `bulk_empty_event_balance_shifted` / `bulk_empty_event_balance` (`|5B + 3Z(000) + Z(101) − 3KN| ≤ 2K + 5N`, 8-case
+     3-bit coboundary `ψ ∈ {0, 1, 2}`), `bulk_three_fifths_table_free` (`5B ≤ 3KN + 2K + 2N`), `bulk_run_balance_width4`
+     (`|Z(1100) − Z(1001)| ≤ K + N`, 16 cases), `bulk_two_law_nonneg`
+     (`|Z(0000) + 6Z(1000) + 2Z(101) + 5Z(1001) − KN| ≤ 9K + 16N`), and the all-length preimage hierarchy
+     `zeroRun_preimage_pointwise` / `_row` / `_bulk`: `|Z(0^m) − Z(0^{m+2}) − Z(1^{m+1}) − Z(1^m 0 1)| ≤ K + N` for all
+     `m ≥ 2`.
+
+2. **Three table-free unrestricted all-`r` white-run price families (Prediction 2 — EXCEEDED):**
+   Using a uniform finite-state black-run potential, `Z(0^m)` telescoping, and discrete convexity (zero certificate
+   tables, zero white-run caps, zero exterior margins, zero life-geometry arguments), all three families are
+   **KERNEL CHECKED** across every initial row `x : Int → Bool` and every `K × N` rectangle:
+   - **Family A (`3 / (r + 4)`, all `r ≥ 2`, 8-case input):** `unrestricted_white_run_price_three`
+     (`3KN + (r−2)Z(101) ≤ (r+4)B + 3Z(0^{2r+1}) + 3(r−1)Z(0^{2r+1}1) + O_r(K+N)`), strictly lifting S65's capped
+     `3/(r+4)`, and sharp `r = 2` specialization `unrestricted_five_white_price`:
+     `KN ≤ 2B + Z(0^5) + Z(0^5 1) + 14K + 158N` (attained with limiting equality `1.0000` by both `altZ` and `0^\infty`).
+   - **Family B (`5 / (r + 9)`, all `r ≥ 3`, 8-case + 64-case `oneRun4_le_three_1001`):**
+     `unrestricted_white_run_price_five` / `_simple`:
+     `30KN + 6(r−1)Z(101) + (9r+6)Z(10001) + (15r−40)Z(0^{2r+3}) ≤ 6(r+9)B + (15r−10)Z(0^{2r+1}) + O_r(K+N)`, strictly
+     beating `3/(r+4)` for all `r ≥ 4`.
+   - **Family C (`8 / (r + 17)` for all `r ≥ 8`, `8 / (r + 16)` for all `r ≥ 25`, newborn/inherited splits ≤ 256 cases +
+     discrete convexity):** `unrestricted_white_run_price_eight_17`
+     (`24KN ≤ 3(r+17)B + (12r−38)Z(0^{2r+1}) + (249r+285)K + (144r^3+468r^2+840r+638)N`) and
+     `unrestricted_white_run_price_eight_16`
+     (`24KN ≤ 3(r+16)B + (12r−26)Z(0^{2r+1}) + (249r+84)K + (144r^3+324r^2+516r+170)N`), achieving the exact LP-optimal
+     white-run prices and lifting `R456`'s hand-proved capped `8/(r+16)` floor to an unconditional core Lean theorem.
+
+3. **Compact price sweep & explicit `nine_window_price` obstruction (Prediction 3 — PARTIAL / SHARP SPLIT):**
+   - **COMPUTED** ([compact_prices_and_obstruction.txt](research/phase2/half/algebra/compact_prices_and_obstruction.txt)):
+     primal shift- and time-invariant measure LPs close `0^5 @ 1/2, C = 1` at `w = 8` (`256` patches),
+     `0^6 @ 12/25, C = 16` at `w = 8` (`C = 15` at `w = 10`), `0^7 @ 13/28, C = 18` at `w = 9` (`C = 15` at `w = 11`),
+     and **`0^8 @ 13/28, C = 36` at `w = 12` (`4,096` patches — 64× smaller than S67)**.
+   - **Negative result on `0^9`:** `nine_window_price` (`13KN ≤ 28B + 36Z(0^9)`) does **not** close at any width
+     `w ≤ 13`: the exact width-13 pseudo-measure obstruction (support `871`, `E[B] = 0.447098`, `E[Z(0^9)] = 0.007255`,
+     `28B + 36Z(0^9) − 13 = −0.220073`) matches `wave38`'s density while circumventing its global phase lock to nearly
+     halve `Z(0^9)` (`0.007255` vs `1/76 ≈ 0.013158`).
+
+4. **Verification & audits (Prediction 4 — CONFIRMED):**
+   - Fresh temp-dir verification against kit `3afb4f3` ([verify_algebra.txt](research/phase2/half/algebra/verify_algebra.txt)):
+     `4,829` lines (max line len `104`), `lean -DwarningAsError=true` PASS in `12.11 s` (zero `sorry`, zero
+     `native_decide`, zero Mathlib, zero `maxHeartbeats`), `leanchecker` PASS in `7.81 s`, `Check.lean` `verdict=pass`
+     (`17/17` headlines, `1,558` constants, `newAxioms=[]`, axioms `[Classical.choice, Quot.sound, propext]`, missing-name
+     control `fail`), `KitScope` `0` hand-written outside declarations.
+   - Pure-SymPy symbolic check ([verify_closed_forms.txt](research/phase2/half/algebra/verify_closed_forms.txt)) and
+     independent Python replay across 7 extremal/canonical orbits, 36 degenerate edge rectangles, 300 random configs, and
+     a `200 × 200` single-seed bulk window ([replay_algebra.txt](research/phase2/half/algebra/replay_algebra.txt)) all pass
+     with zero violations.
+
+**Next / proposal:** Added to [DISCOVERIES.md](DISCOVERIES.md) and [NOW.md](NOW.md). Proposing
+[Rule30WhiteRunAlgebra.lean](research/phase2/half/algebra/Rule30WhiteRunAlgebra.lean) for an independent carrying read as
+a core-Lean **`S71`** submission candidate (general table-free infinite families strictly advancing S65 and `R456`). Nothing
+posted outward; shared store still off.

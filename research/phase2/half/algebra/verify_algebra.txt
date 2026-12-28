@@ -1,0 +1,62 @@
+Rule30WhiteRunAlgebra.lean: 4829 lines, max line len=104, 17 public theorems: ['bulk_imbalance_exact', 'bulk_empty_event_balance_shifted', 'bulk_empty_event_balance', 'bulk_three_fifths_table_free', 'bulk_run_balance_width4', 'bulk_two_law_nonneg', 'zeroRun_preimage_pointwise', 'zeroRun_preimage_row', 'zeroRun_preimage_bulk', 'even_odd_zeroRun_ineq', 'unrestricted_white_run_price_three', 'unrestricted_five_white_price', 'oneRun4_le_three_1001', 'unrestricted_white_run_price_five', 'unrestricted_white_run_price_five_simple', 'unrestricted_white_run_price_eight_17', 'unrestricted_white_run_price_eight_16']
+Compile (-DwarningAsError=true): PASS in 12.11s
+leanchecker: PASS in 7.81s
+Check.lean: verdict=pass | 17/17 headlines | constants=1558 | newAxioms=[] | axioms=['Classical.choice', 'Quot.sound', 'propext']
+Check.lean missing-name control: verdict=fail
+KitScope output:
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCount.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.packBits.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_4.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.stepWordN.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCount.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCount.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.fwdEval.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isOneRun.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is10001.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCountT.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.packBits.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_4.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_4.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.alphaA.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.stepWordN.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is100.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.packBits.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCountT.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.rowCount.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.stepWordN.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.stepWordN.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isOneRun01.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.betaA.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is1001.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.fwdEval.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.blackRunCap.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is1000.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCount.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.cumBlack.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is1ZeroRun1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.stepWordN.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.sumInt.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.bulkCount.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.fwdEval.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.is101.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isOneRun.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.fwdEval.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.revRowList.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.eq_def
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isZeroRun.eq_1
+outside Ruliology.CellularAutomata.Rule30WhiteRunAlgebra.isOneRun.eq_2
+78 of 1558 local constants outside, including generated names

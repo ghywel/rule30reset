@@ -57,6 +57,26 @@ This improves the general `3/(r+4)` from r = 4. At r = 3 the finer count gives `
 [R456, counting run births](research/phase2/half/floor/births/README.md) ·
 [E10, review](research/phase2/half/floor/upper/README.md)
 
+### Can white-run density floors be lifted to table-free unrestricted prices for every length?
+
+Every horizontal white block `0^m` (`m ≥ 2`) has exact Rule 30 parent set `{0^{m+2}, 1^{m+2}, 1^{m+1}0, 1^m01}`,
+giving the exact bulk telescoping law `|Z(0^m) − Z(0^{m+2}) − Z(1^{m+1}) − Z(1^m01)| ≤ K + N`. Combining this
+hierarchy with exact 8-case and 16-case local conservation laws (`|5B + 3Z(000) + Z(101) − 3KN| ≤ 2K + 5N`,
+`|Z(1100) − Z(1001)| ≤ K + N`, `|Z(0000) + 6Z(1000) + 2Z(101) + 5Z(1001) − KN| ≤ 9K + 16N`), a uniform
+finite-state black-run potential, and newborn/inherited word splits of at most 256 cases yields three
+table-free, cap-free, zero-exterior-margin unrestricted white-run price families in pure core Lean 4.35:
+`3/(r+4)` for all `r ≥ 2` (with sharp `r = 2` price `KN ≤ 2B + Z(0^5) + Z(0^5 1) + 14K + 158N`), `5/(r+9)`
+for all `r ≥ 3` (`30KN ≤ 6(r+9)B + (15r−10)Z(0^{2r+1}) + O_r(K+N)`), `8/(r+17)` for all `r ≥ 8`
+(`24KN ≤ 3(r+17)B + (12r−38)Z(0^{2r+1}) + O_r(K+N)`), and `8/(r+16)` for all `r ≥ 25`
+(`24KN ≤ 3(r+16)B + (12r−26)Z(0^{2r+1}) + O_r(K+N)`). By contrast, primal invariant-measure LPs show that
+`0^8 @ 13/28, C = 36` closes at cone width `12` (`4,096` patches), while `0^9 @ 13/28, C = 36` fails through
+width `13` via an explicit 871-support pseudo-measure (`28B + 36Z(0^9) − 13 = −0.2201`) that mimics `wave38`'s
+density while dodging its global phase lock.
+
+**KERNEL CHECKED** 17 theorems (`Rule30WhiteRunAlgebra.lean`) · **COMPUTED** `w = 3..6` basis and `0^5..0^9` LPs · 28 Dec 2026 ·
+[E18–E19, white-run preimage algebra and unrestricted price families](research/phase2/half/algebra/README.md) ·
+[Rule30WhiteRunAlgebra.lean](research/phase2/half/algebra/Rule30WhiteRunAlgebra.lean)
+
 ### Which short words account for the population imbalance?
 
 While looking for a shorter proof of the nine-white bound, we found a 32-case five-cell calculation, later
