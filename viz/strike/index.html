@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rule 30 lightning strikes</title>
-<meta name="claude:search" content="Interactive Rule 30 pyramid grown from a single black cell. Click any black cell and a blue flood fill walks up, down, left and right through touching black cells, revealing a forked diagonal like a lightning strike. Places where it reaches the right edge are marked with their row numbers, and routes back to them can be traced. Cellular automaton cluster explorer with zoom, pan and depths from 256 to 65,536 rows.">
+<meta name="claude:search" content="Interactive Rule 30 pyramid grown from a single black cell. Click any black cell and a blue flood fill walks up, down, left and right through touching black cells, revealing a forked diagonal like a lightning strike. Places where it reaches the right edge are marked with their row numbers, and routes back to them can be traced. Cellular automaton cluster explorer with zoom, pan and depths from 256 to 65,536 rows. The centre column can come from the single-cell seed, alternate, or repeat any pattern.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#55585e,#a9adb5);--line:light-dark(#c9ccd1,#3b3e44);--blue:light-dark(#1450ff,#7da0ff);--paper:light-dark(#fff,#d5d8de)}
@@ -16,6 +16,7 @@ header{padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-ite
 h1{margin:0;font-size:clamp(22px,3.2vw,34px);line-height:1.05;font-weight:800;font-stretch:112%}
 #say{margin:0;flex:1 1 320px;font-variant-numeric:tabular-nums;min-height:2.8em}
 #say b{color:var(--blue)}
+#say .mid{color:light-dark(#a34700,#ffa94d)}
 #stage{flex:1;position:relative;background:var(--paper);min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
 canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
@@ -29,7 +30,10 @@ button:hover,select:hover{border-color:currentColor}
 #next{background:#1450ff;color:#fff;border-color:#1450ff;font-weight:600}
 label{display:inline-flex;gap:8px;align-items:center;min-height:44px}
 input{width:20px;height:20px;accent-color:#e4002b;margin:0}
-@media(max-width:600px){header{padding-top:10px}#say{font-size:15px}footer{gap:6px 10px}button,select{padding:0 10px}#tip{display:none}}
+#own{width:11em;height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 10px}
+#note{margin:0;flex:1 1 100%;font-size:14px;color:var(--soft);max-width:80ch}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding-top:10px}#say{font-size:15px}footer{gap:6px 10px}button,select{padding:0 10px}#tip{display:none}body{overflow:auto}html,body{height:auto}#stage{flex:none;height:46vh;height:46svh}#centre{max-width:52vw}}
 </style>
 </head>
 <body>
@@ -44,17 +48,21 @@ input{width:20px;height:20px;accent-color:#e4002b;margin:0}
 </div>
 <footer>
   <button id="next">Next strike to the right edge</button>
+  <button id="across">Next strike across the centre</button>
   <button id="zcells">Zoom to cells</button>
   <button id="zstrike">Zoom to strike</button>
   <button id="replay">Replay</button>
   <label><input type="checkbox" id="routes" checked>Trace routes to the right edge</label>
+  <label>Centre <select id="centre"><option value="seed" selected>Single-cell seed<option value="10">Alternating, period 2<option value="1">All black, period 1<option value="110">Period 3: 110<option value="100">Period 3: 100<option value="1100">Period 4: 1100<option value="1000">Period 4: 1000<option value="11010">Period 5: 11010<option value="11110000">Period 8: 11110000<option value="own">Your own pattern</select></label>
+  <label id="ownbox" hidden>Pattern <input type="text" id="own" value="1101110" maxlength="64" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="note"></label>
   <label>Rows <select id="depth"><option value="256">256<option value="1024">1,024<option value="4096">4,096<option value="16384" selected>16,384<option value="32768">32,768<option value="65536">65,536</select></label>
   <label>Walk <select id="speed"><option value="6">Slow</option><option value="2.5" selected>Normal</option><option value="0">Instant</option></select></label>
+  <p id="note" hidden>A true Rule 30 history: row 0 is white to the right of the centre, and its left half is the only one that makes the centre repeat. 1 is black, 0 is white, read downwards.</p>
 </footer>
 <script>
 {
 const $ = id => document.getElementById(id), cv = $('cv'), cx = cv.getContext('2d'), say = $('say');
-const RED = '#e4002b', INK = 0, BLUE = 0xff5014, HOT = 0x2b00e4;           // pixel colours are 0xBBGGRR
+const RED = '#e4002b', MID = '#ff8a00', INK = 0, BLUE = 0xff5014, HOT = 0x2b00e4;           // pixel colours are 0xBBGGRR
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const num = n => n.toLocaleString('en-GB');
 const off = document.createElement('canvas'), ox = off.getContext('2d');
@@ -62,26 +70,32 @@ const POP = new Uint8Array(256); for (let i = 1; i < 256; i++) POP[i] = POP[i >>
 
 /* The pyramid, one bit per cell. Row t has columns c = T-t .. T+t (c = T is the centre).
    Word j holds columns 32j .. 32j+31 and sits at bits[S[t] + j]. Two white words guard each end of a row. */
-let T, bits, S, mips, strikes = [], strikeNo = -1;
+let T, bits, S, mips, word = '', strikes = [], strikeNo = -1, blocks = 0;
+const lo = t => word ? 0 : T - t;                      // a repeating centre needs a left half, so its rows start at column 0
 const bit = (t, c) => bits[S[t] + (c >> 5)] >>> (c & 31) & 1;
 
-function build(depth) {
-  bits = S = mips = null; T = depth;
+function build(depth, pattern) {
+  bits = S = mips = null; T = depth; word = pattern;
   let size = 0; const st = new Int32Array(T + 1);
-  for (let t = 0; t <= T; t++) { const lo = T - t >> 5, hi = T + t >> 5; st[t] = size + 2 - lo; size += hi - lo + 5; }
+  for (let t = 0; t <= T; t++) { const a = lo(t) >> 5, b = T + t >> 5; st[t] = size + 2 - a; size += b - a + 5; }
   const a = new Uint32Array(size), w4 = (2 * T >> 4) + 2, m4 = new Uint8Array(w4 * ((T >> 4) + 1)), acc = new Uint16Array(w4 + 2);
-  a[st[0] + (T >> 5)] = 1 << (T & 31) >>> 0;
+  // With a repeating centre each row is grown M columns further west than it is kept, as the unknown cells beyond move in one a row.
+  const M = T + 31 & ~31, m = M >> 5, line = word && firstRow(M);
+  if (!word) a[st[0] + (T >> 5)] = 1 << (T & 31) >>> 0;
   for (let t = 0; t <= T; t++) {
-    const lo = T - t >> 5, hi = T + t >> 5, me = st[t];
-    if (t) {
-      const up = st[t - 1]; let left = 0, mid = a[up + lo];
-      for (let j = lo; j <= hi; j++) {                // new cell = left xor (centre or right), 32 at a time
+    const from = lo(t) >> 5, to = T + t >> 5, me = st[t];
+    if (word) {
+      if (t) step(line, t >> 5, m + to);
+      for (let j = 0; j <= to; j++) a[me + j] = line[m + j];
+    } else if (t) {
+      const up = st[t - 1]; let left = 0, mid = a[up + from];
+      for (let j = from; j <= to; j++) {              // new cell = left xor (centre or right), 32 at a time
         const right = a[up + j + 1];
         a[me + j] = (mid << 1 | left >>> 31) ^ (mid | mid >>> 1 | right << 31);
         left = mid; mid = right;
       }
     }
-    for (let j = lo; j <= hi; j++) {                  // black cells in each 16 by 16 block, for the far view
+    for (let j = from; j <= to; j++) {                // black cells in each 16 by 16 block, for the far view
       let v = a[me + j]; v -= v >>> 1 & 0x55555555; v = (v & 0x33333333) + (v >>> 2 & 0x33333333);
       v = v + (v >>> 4) & 0x0f0f0f0f; v = v + (v >>> 8) & 0x00ff00ff;
       acc[2 * j] += v & 255; acc[2 * j + 1] += v >>> 16;
@@ -100,28 +114,55 @@ function build(depth) {
   findStrikes();
 }
 
-/* From any black cell the way on is left if black, otherwise down. It ends at the left end of a black run in the last row.
-   The path takes one stretch of columns in each row. */
+function step(row, from, to) {
+  let left = from ? row[from - 1] : 0, mid = row[from];
+  for (let j = from; j <= to; j++) { const right = row[j + 1]; row[j] = (mid << 1 | left >>> 31) ^ (mid | mid >>> 1 | right << 31); left = mid; mid = right; }
+}
+/* Row 0 for a repeating centre: white to the right, and to the left the one choice of cells that gives this centre.
+   The centre fixes everything to its right. Then the rule, read sideways, gives each column from the two to its east:
+   left(t) = centre(t+1) xor (centre(t) or right(t)). Columns are packed 32 rows to a word. */
+function firstRow(M) {
+  const K = M + T, N = K + 2, n = (N >> 5) + 2, want = t => +word[t % word.length];
+  let A = new Uint32Array(n), B = new Uint32Array(n); const half = new Uint32Array((N >> 6) + 4);
+  half[0] = want(0);
+  for (let t = 0; t <= N; t++) {
+    if (want(t)) A[t >> 5] |= 1 << (t & 31);
+    if (half[0] & 2) B[t >> 5] |= 1 << (t & 31);
+    step(half, 0, Math.min(t + 1, N - t + 2) >> 5);
+    half[0] = (half[0] & ~1 | want(t + 1)) >>> 0;
+  }
+  const row = new Uint32Array((K + T >> 5) + 3);
+  if (want(0)) row[K >> 5] |= 1 << (K & 31);
+  for (let k = 1; k <= K; k++) {
+    for (let j = 0, e = N - k >> 5; j <= e; j++) B[j] = (A[j] >>> 1 | A[j + 1] << 31) ^ (A[j] | B[j]);
+    [A, B] = [B, A];
+    if (A[0] & 1) row[K - k >> 5] |= 1 << (K - k & 31);
+  }
+  return row;
+}
+
+/* From any black cell the way on is left if black, otherwise down. It ends at the left end of a black run in the last
+   row, or, with a repeating centre, where it leaves the picture on the left. The path takes one stretch of columns in each row. */
 function descend(t, c) {
   const l = new Int32Array(T + 1).fill(1), r = new Int32Array(T + 1);       // l > r: empty
-  for (r[t] = c; ;) { if (bit(t, c - 1)) c--; else { l[t] = c; if (t === T) return { l, r, c }; r[++t] = c; } }
+  for (r[t] = c; ;) { if (bit(t, c - 1)) c--; else { l[t] = c; if (t === T || !bit(t + 1, c)) return { l, r, t, c }; r[++t] = c; } }
 }
-/* The whole cluster above that run. In each row its black cells are consecutive, so one stretch l..r describes them.
-   A run of row t joins the row below only under its left end, so it belongs when that end lies in the stretch below. */
-function cluster(c) {
-  const l = new Int32Array(T + 1).fill(1), r = new Int32Array(T + 1); let t = T, L = c, R = c, cells = 0;
-  while (bit(T, R + 1)) R++;
+/* The whole cluster above that end. In each row its black cells are consecutive, so one stretch l..r describes them.
+   A run joins the row below only under its left end, so it belongs when that end lies in the stretch below. */
+function cluster(end, c) {
+  const l = new Int32Array(T + 1).fill(1), r = new Int32Array(T + 1); let t = end, L = c, R = c, cells = 0;
+  while (bit(t, R + 1)) R++;
   for (; ;) {
     l[t] = L; r[t] = R; cells += count(t, L, R);
     if (!t) break;
     const u = t - 1; let a = L, b = R;
-    while (a <= R && !(bit(u, a) && !bit(u, a - 1))) a++;
+    while (a <= R && !(bit(u, a) && bit(t, a))) a++;
     if (a > R) break;
-    while (!(bit(u, b) && !bit(u, b - 1))) b--;
+    while (!(bit(u, b) && bit(t, b))) b--;
     while (bit(u, b + 1)) b++;
     t = u; L = a; R = b;
   }
-  return { l, r, top: t, cells, out: c };
+  return { l, r, top: t, end, cells, out: end * (2 * T + 1) + c };
 }
 function count(t, a, b) {
   let n = 0;
@@ -135,11 +176,17 @@ function count(t, a, b) {
 function findStrikes() {
   const seen = new Uint8Array(T + 1); strikes = []; strikeNo = -1;
   for (let t = T; t >= 0; t--) if (!seen[t]) {
-    const k = cluster(descend(t, T + t).c); let first = t;
+    const w = descend(t, T + t), k = cluster(w.t, w.c); let first = t;
     for (let u = t; u >= k.top; u--) if (k.r[u] === T + u) { seen[u] = 1; first = u; }
     strikes.push({ t: first, c: T + first, out: k.out, cells: k.cells });
   }
   strikes.sort((a, b) => b.cells - a.cells);
+  blocks = 0;                                          // a strike's black cells in one column are consecutive ones, so count from the bottom up
+  for (let t = T; t >= 0; t--) if (bit(t, T)) {
+    const w = descend(t, T), k = cluster(w.t, w.c); blocks++;
+    let u = t; while (u > k.top && !(bit(u - 1, T) && (k.l[u - 1] > T || k.r[u - 1] < T))) u--;
+    t = u;
+  }
 }
 /* Ways from the right edge to the outlet. All start on one antidiagonal and keep their order, so each new one
    can only run into the one before it. way.rows[d] is the row after d steps; its column is T + row - d. */
@@ -151,7 +198,7 @@ function edgeWays(k) {
       while (near >= 0 && d >= ways[near].rows.length) near = ways[near].into;
       if (near >= 0 && ways[near].rows[d] === row) break;
       rows.push(row);
-      if (bit(row, T + row - d - 1)) d++; else if (row === T) break; else { row++; d++; }
+      if (bit(row, T + row - d - 1)) d++; else if (row === T || !bit(row + 1, T + row - d)) break; else { row++; d++; }
     }
     ways.push({ rows, into: near });
   }
@@ -162,12 +209,13 @@ function edgeWays(k) {
 let cur = null, raf = 0;
 function strike(t, c, instant) {
   cancelAnimationFrame(raf);
-  const way = descend(t, c), k = cluster(way.c); cur = { t, c, way, ...k };
+  const way = descend(t, c), k = cluster(way.t, way.c); cur = { t, c, way, ...k };
   cur.hits = []; for (let u = k.top; u <= T; u++) if (k.r[u] === T + u && k.l[u] <= k.r[u]) cur.hits.push(u);
   cur.runs = []; for (const u of cur.hits) { const r = cur.runs[cur.runs.length - 1]; if (r && u - r[1] <= 1) r[1] = u; else cur.runs.push([u, u]); }
+  cur.mid = []; for (let u = k.top; u <= k.end; u++) if (k.l[u] <= T && T <= k.r[u] && bit(u, T)) cur.mid.push(u);
   cur.ways = null;
   strikeNo = strikes.findIndex(s => s.out === k.out);
-  const from = t - c + T, end = 2 * T - way.c, secs = instant || still ? 0 : +$('speed').value, t0 = performance.now();
+  const from = t - c + T, end = way.t - way.c + T, secs = instant || still ? 0 : +$('speed').value, t0 = performance.now();
   let first = end; for (let u = k.top; u <= T; u++) if (k.l[u] <= k.r[u]) first = Math.min(first, u - k.r[u] + T);
   const tick = now => {
     const f = secs ? Math.max(0, now - t0) / 1000 / secs : 1;
@@ -184,8 +232,10 @@ function report(walking) {
   if (walking) { say.textContent = `Striking from ${place(cur.t, cur.c)}…`; return; }
   const h = cur.hits.length, b = document.createElement('b');
   b.textContent = h ? `Reaches the right edge at ${num(h)} cell${h > 1 ? 's' : ''}, first at row ${num(cur.hits[0])}. ` : 'Not joined to the right edge in this pyramid. ';
-  say.replaceChildren(b, `${num(cur.cells)} cell${cur.cells > 1 ? 's' : ''}, rows ${num(cur.top)} to ${num(T)}, from ${place(cur.t, cur.c)}.` +
-    ' Every strike runs on below the last row.');
+  const n = cur.mid.length, m = document.createElement('b'); m.className = 'mid';
+  m.textContent = n ? `Holds ${num(n)} black centre cell${n > 1 ? 's' : ''}, ${n > 1 ? `rows ${num(cur.mid[0])} to ${num(cur.mid[n - 1])}` : `row ${num(cur.mid[0])}`}. ` : 'Does not touch the centre column. ';
+  say.replaceChildren(m, b, `${num(cur.cells)} cell${cur.cells > 1 ? 's' : ''}, rows ${num(cur.top)} to ${num(cur.end)}. ` +
+    (cur.end < T ? 'It leaves the picture on the left. ' : '') + `${num(blocks)} separate strike${blocks > 1 ? 's cross' : ' crosses'} this centre.`);
 }
 
 /* View: screen = cell * z + offset, in CSS pixels */
@@ -194,12 +244,12 @@ function box(x0, x1, y0, y1, l, r, t, b) {
   z = Math.min((cw - l - r) / (x1 - x0), (ch - t - b) / (y1 - y0), 40);
   vx = l + (cw - l - r - z * (x1 - x0)) / 2 - x0 * z; vy = t + (ch - t - b - z * (y1 - y0)) / 2 - y0 * z;
 }
-const fit = () => { fitted = true; box(0, 2 * T + 1, 0, T + 1, 12, 56, 12, 10); draw(); };
+const fit = () => { fitted = true; box(0, 2 * T + 1, 0, T + 1, 12, 56, word ? 58 : 12, 10); draw(); };
 function zoomStrike() {
   if (!cur) return;
   let a = 1e9, b = 0;
-  for (let t = cur.top; t <= T; t++) { a = Math.min(a, cur.l[t]); b = Math.max(b, cur.r[t]); }
-  fitted = false; box(a, b + 1, cur.top, T + 1, 24, 90, 24, 24); draw();
+  for (let t = cur.top; t <= cur.end; t++) { a = Math.min(a, cur.l[t]); b = Math.max(b, cur.r[t]); }
+  fitted = false; box(a, b + 1, cur.top, cur.end + 1, 24, 90, 24, 24); draw();
 }
 function zoomCells() {
   if (!cur) return;
@@ -238,14 +288,21 @@ function paint() {
   if (z >= 9) {                                        // cell lines once cells are large
     cx.strokeStyle = 'rgba(140,146,156,.45)'; cx.lineWidth = 1; cx.beginPath();
     for (let t = Math.max(0, Math.floor(-vy / z)); t <= T && t * z + vy < ch; t++) {
-      const a = Math.max(-9, (T - t) * z + vx), b = Math.min(cw + 9, (T + t + 1) * z + vx);
+      const a = Math.max(-9, lo(t) * z + vx), b = Math.min(cw + 9, (T + t + 1) * z + vx);
       if (a < b) for (const y of [t, t + 1]) { cx.moveTo(a, y * z + vy); cx.lineTo(b, y * z + vy); }
     }
     for (let c = Math.max(0, Math.floor(-vx / z)); c <= 2 * T + 1 && c * z + vx < cw; c++) {
-      const a = Math.max(-9, (c <= T ? T - c : c - T - 1) * z + vy), b = Math.min(ch + 9, (T + 1) * z + vy);
+      const a = Math.max(-9, (c <= T ? (word ? 0 : T - c) : c - T - 1) * z + vy), b = Math.min(ch + 9, (T + 1) * z + vy);
       if (a < b) { cx.moveTo(c * z + vx, a); cx.lineTo(c * z + vx, b); }
     }
     cx.stroke();
+  }
+  const mx = (T + .5) * z + vx, my = Math.max(0, vy), mb = Math.min(ch, (T + 1) * z + vy);     // the centre column
+  if (mx > -z && mx < cw + z && mb > my) {
+    const gaps = z >= 5 ? [-z / 2, z / 2] : [0];         // beside the cells once they are large enough
+    cx.strokeStyle = MID; cx.lineWidth = z >= 5 ? 2 : 1; cx.globalAlpha = z >= 5 ? 1 : .8; cx.beginPath();
+    for (const g of gaps) { cx.moveTo(mx + g, my); cx.lineTo(mx + g, mb); }
+    cx.stroke(); cx.globalAlpha = 1;
   }
   if (cur) {                                           // right-edge arrivals, with row numbers
     cx.fillStyle = cx.strokeStyle = RED; cx.lineWidth = 4; cx.lineCap = 'round';
@@ -270,7 +327,7 @@ function paintCells(smooth) {
   if (c1 < c0 || t1 < t0) return;
   const w = c1 - c0 + 1, h = t1 - t0 + 1, px = sheet(w, h), ink = 0xff000000 | INK, blue = 0xff000000 | BLUE, red = 0xff000000 | HOT;
   for (let t = t0; t <= t1; t++) {
-    const o = (t - t0) * w - c0, s = S[t], a = Math.max(c0, T - t), b = Math.min(c1, T + t);
+    const o = (t - t0) * w - c0, s = S[t], a = Math.max(c0, lo(t)), b = Math.min(c1, T + t);
     for (let c = a; c <= b; c++) if (bits[s + (c >> 5)] >>> (c & 31) & 1) px[o + c] = ink;
     if (!cur) continue;
     for (let c = Math.max(a, wayFrom(t)), e = Math.min(b, cur.way.r[t]); c <= e; c++) px[o + c] = blue;
@@ -297,11 +354,11 @@ function paintFar(s, r) {
   const wide = size < 1.3 ? Math.ceil(.45 / size) : 0, solid = 0xff000000 | BLUE;
   const mark = (a, b, v) => { a = Math.max(0, (a >> L) - x0 - wide); b = Math.min(w - 1, (b >> L) - x0 + wide); for (; a <= b; a++) lit[a] = v; };
   for (let y = y0; y <= y1; y++) {
-    const o = (y - y0) * w, ta = y << L, tb = Math.min(T, ta + B - 1), a = Math.max(x0, T - tb >> L), b = Math.min(x1, T + tb >> L);
+    const o = (y - y0) * w, ta = y << L, tb = Math.min(T, ta + B - 1), a = Math.max(x0, lo(tb) >> L), b = Math.min(x1, T + tb >> L);
     if (m) for (let x = a; x <= b; x++) px[o + x - x0] = base[m.d[y * m.w + x]];
     else {
       n.fill(0);
-      for (let t = ta; t <= tb; t++) for (let x = Math.max(x0, T - t >> L), e = Math.min(x1, T + t >> L), q = S[t], k = (1 << B) - 1; x <= e; x++) n[x - x0] += POP[bits[q + (x << L >> 5)] >>> (x << L & 31) & k];
+      for (let t = ta; t <= tb; t++) for (let x = Math.max(x0, lo(t) >> L), e = Math.min(x1, T + t >> L), q = S[t], k = (1 << B) - 1; x <= e; x++) n[x - x0] += POP[bits[q + (x << L >> 5)] >>> (x << L & 31) & k];
       for (let x = a - x0; x <= b - x0; x++) px[o + x] = base[n[x]];
     }
     if (!cur || tb < Math.min(cur.top, cur.t)) continue;
@@ -328,11 +385,11 @@ function pick(px, py, reach) {
   let x = (px - vx) / z, y = (py - vy) / z; const slack = reach / z;
   if (y < -slack || y > T + 1 + slack) return null;
   y = Math.max(0, Math.min(T + .5, y));
-  const t0 = Math.floor(y), a = T - t0, b = T + t0 + 1;
+  const t0 = Math.floor(y), a = lo(t0), b = T + t0 + 1;
   if (x < a - slack || x > b + slack) return null;
   x = Math.max(a, Math.min(b - .01, x));
   const c0 = Math.floor(x), R = Math.min(24, Math.max(z < 1 ? 24 : 1, Math.ceil(slack))); let best = null, bd = 1e9;
-  for (let t = Math.max(0, t0 - R); t <= Math.min(T, t0 + R); t++) for (let c = Math.max(T - t, c0 - R); c <= Math.min(T + t, c0 + R); c++) {
+  for (let t = Math.max(0, t0 - R); t <= Math.min(T, t0 + R); t++) for (let c = Math.max(lo(t), c0 - R); c <= Math.min(T + t, c0 + R); c++) {
     if (!bit(t, c)) continue;
     const d = t === t0 && c === c0 ? 0 : Math.hypot(c + .5 - x, t + .5 - y);
     if (d < bd) { bd = d; best = { t, c }; }
@@ -370,7 +427,7 @@ cv.addEventListener('keydown', e => {
   if (!cursor) cursor = cur ? { t: cur.t, c: cur.c } : { t: 0, c: T };
   if (m) {
     const far = Math.max(1, Math.round(6 / z)), t = cursor.t + m[0] * far, c = cursor.c + m[1] * far;      // a visible step at any zoom
-    if (t >= 0 && t <= T && Math.abs(c - T) <= t) cursor = { t, c };
+    if (t >= 0 && t <= T && c >= lo(t) && c <= T + t) cursor = { t, c };
   } else if (e.key === 'Enter' || e.key === ' ') {
     const p = pick((cursor.c + .5) * z + vx, (cursor.t + .5) * z + vy, 0); if (p) strike(p.t, p.c); else say.textContent = 'That cell is white. Choose a black one.';
   } else if (e.key === '+' || e.key === '=') zoomAt(1.6, cw / 2, ch / 2); else if (e.key === '-') zoomAt(1 / 1.6, cw / 2, ch / 2); else return;
@@ -386,19 +443,41 @@ $('zcells').onclick = zoomCells;
 $('replay').onclick = () => cur && strike(cur.t, cur.c);
 $('next').onclick = () => { const s = strikes[(strikeNo + 1) % strikes.length]; strike(s.t, s.c); };
 $('routes').onchange = () => draw();
+$('across').onclick = () => {
+  const n = cur ? cur.mid.length : 0; let t = n ? cur.mid[n - 1] + 1 : 0;
+  while (t <= T && !bit(t, T)) t++;
+  if (t > T) for (t = 0; !bit(t, T);) t++;
+  strike(t, T);
+};
+/* The chosen centre: '' for the seed, else a word of 0 and 1, turned so that it starts black as the seed does. */
+function chosen() {
+  let w = $('centre').value; if (w === 'seed') return '';
+  if (w === 'own') w = $('own').value.replace(/[^01]/g, '');
+  const k = w.indexOf('1'); return k < 0 ? null : w.slice(k) + w.slice(0, k);
+}
+function recentre() {
+  const own = $('centre').value === 'own', deep = $('depth').querySelector('[value="65536"]'), seed = $('centre').value === 'seed';
+  $('ownbox').hidden = !own; $('note').hidden = seed; deep.disabled = !seed;
+  if (!seed && $('depth').value === '65536') $('depth').value = 32768;
+}
 
 /* Grow a pyramid, then strike. Growing holds the page for up to a second or two, so the message is shown first. */
-function grow(cell, instant, then) {
+function grow(cell, instant, then, centred) {
+  const w = chosen(); if (w === null) { say.textContent = 'Type a pattern of 1s and 0s with at least one 1.'; return; }
+  const row = centred && cur ? cur.mid[0] ?? T >> 2 : 0, stay = centred && !fitted;      // a new centre keeps the view and starts near the same row
   cancelAnimationFrame(raf); cur = null; cursor = null;
   const depth = +$('depth').value; say.textContent = `Growing ${num(depth)} rows…` + (depth > 4e4 ? ' This takes a few seconds and about 540 MB of memory.' : '');
   setTimeout(() => {
-    try { build(depth); }
-    catch { $('depth').value = 4096; build(4096); then?.(); fit(); strike(strikes[0].t, strikes[0].c, true); say.textContent = `This device has no room for ${num(depth)} rows. Showing 4,096.`; return; }
-    then?.(); fit();
-    if (cell && cell[0] <= T && Math.abs(cell[1]) <= cell[0] && bit(cell[0], T + cell[1])) strike(cell[0], T + cell[1], instant); else strike(strikes[0].t, strikes[0].c);
+    try { build(depth, w); }
+    catch { $('depth').value = 4096; build(4096, w); then?.(); fit(); strike(strikes[0].t, strikes[0].c, true); say.textContent = `This device has no room for ${num(depth)} rows. Showing 4,096.`; return; }
+    then?.(); if (stay) draw(); else fit();
+    if (centred) { let t = Math.min(row, T); while (t < T && !bit(t, T)) t++; while (!bit(t, T)) t--; strike(t, T); }
+    else if (cell && cell[0] <= T && cell[1] <= cell[0] && T + cell[1] >= lo(cell[0]) && bit(cell[0], T + cell[1])) strike(cell[0], T + cell[1], instant); else strike(strikes[0].t, strikes[0].c);
   }, 40);
 }
 const kept = () => cur && [cur.t, cur.c - T];
+$('centre').onchange = () => { recentre(); grow(null, false, null, true); };
+$('own').onchange = () => grow(null, false, null, true);
 $('depth').onchange = () => grow(strikeNo < 0 ? kept() : null);
 
 function size() {
@@ -409,13 +488,16 @@ function size() {
 function start(s) {
   s = s || {};
   if (s.depth && [...$('depth').options].some(o => o.value === String(s.depth))) $('depth').value = s.depth;
+  if (s.own) $('own').value = s.own;
+  if (s.centre && [...$('centre').options].some(o => o.value === s.centre)) $('centre').value = s.centre;
+  recentre();
   if (s.speed) $('speed').value = s.speed;
   if ('routes' in s) $('routes').checked = s.routes;
   size(); const ro = new ResizeObserver(size);
   grow(s.cell, true, () => ro.observe($('stage')));
 }
 const hot = window.claude?.hot;
-hot?.snapshot?.(() => ({ depth: $('depth').value, speed: $('speed').value, routes: $('routes').checked, cell: kept() }));
+hot?.snapshot?.(() => ({ depth: $('depth').value, centre: $('centre').value, own: $('own').value, speed: $('speed').value, routes: $('routes').checked, cell: kept() }));
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>

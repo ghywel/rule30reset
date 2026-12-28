@@ -346,6 +346,16 @@ left-bounded west half stay at fair-coin drift `Δj/Δt ≈ 0`.
 [E14, ether speeds and wall exclusion](research/phase2/strikes/forest/README.md#32-periodic-ether-strike-rotation-numbers-computed) ·
 [ethers_and_drivers.txt](research/phase2/strikes/forest/ethers_and_drivers.txt)
 
+### Does a repeating centre change how many strikes cross it?
+
+The owner asked how strikes interact with an alternating centre. In true histories, white to the right at row 0, 45 of the
+53 primitive words of period 1 to 6 starting black have 41 to 59 separate strikes crossing the centre above row 4,096. The seed has 93,
+but only because its starting west is white: with a random west its own centre column gives 49 to 55. The exceptions are `1`,
+`100` and all period-four words, whose nearby columns become periodic. A period-four centre has one strike for each black run.
+
+**COMPUTED** to row 4,096, four random wests for each centre tried · 28 Dec 2026 ·
+[K157, strikes across a repeating centre](research/phase2/strikes/centres/README.md)
+
 ### How does the right-edge ruler filter which strikes reach the settled western wheels?
 
 Tracing the owner's wedge-shaped rays from the single seed's right edge `(t, t)` to the settled western

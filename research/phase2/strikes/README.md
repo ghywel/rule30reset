@@ -66,7 +66,8 @@ statement as open as Problem 2.
 not ([driven.txt](driven.txt)). A west half driven by any of nine periodic columns, by random columns, or by the seed's own
 centre has 118 to 137 separate strikes at column −1 above row 8,192, near the fair-coin 1.37·√8192 = 124. The merging happens in the west
 and does not depend on the driver's pattern. (Counted at column 0 the driven runs grow linearly, which is an artefact: an
-imposed column can cut a strike off, and no real history does.)
+imposed column can cut a strike off, and no real history does.) Real histories with a repeating centre give the same answer:
+see [centres](centres/README.md) (K157).
 
 **What is left.** Law 1 is where a real centre differs from an imposed one: at each black centre cell the strike's
 turn, left or down, is dictated by the centre's next cell. So an eventually periodic centre is a coin at column 0

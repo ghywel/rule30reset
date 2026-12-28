@@ -1,0 +1,16 @@
+seed      4096 black centre 2029 strikes 93 reach right edge 56 (holding 73.0% of black centre cells) most in one 87 rows 2972-3138 exit rows<T 0
+seed      16384 black centre 8277 strikes 192 reach right edge 111 (holding 69.1% of black centre cells) most in one 176 rows 11542-11863 exit rows<T 0
+10        4096 black centre 2049 strikes 51 reach right edge 33 (holding 85.7% of black centre cells) most in one 132 rows 566-828 exit rows<T 0
+10        16384 black centre 8193 strikes 106 reach right edge 64 (holding 84.4% of black centre cells) most in one 378 rows 424-1178 exit rows<T 1
+110       4096 black centre 2732 strikes 57 reach right edge 31 (holding 78.5% of black centre cells) most in one 324 rows 408-892 exit rows<T 0
+110       16384 black centre 10924 strikes 102 reach right edge 58 (holding 85.6% of black centre cells) most in one 430 rows 5919-6562 exit rows<T 0
+100       4096 black centre 1366 strikes 193 reach right edge 61 (holding 33.7% of black centre cells) most in one 21 rows 72-132 exit rows<T 5
+100       16384 black centre 5462 strikes 778 reach right edge 131 (holding 17.4% of black centre cells) most in one 21 rows 72-132 exit rows<T 31
+1100      4096 black centre 2049 strikes 1025 reach right edge 73 (holding 7.1% of black centre cells) most in one 2 rows 0-1 exit rows<T 439
+1100      16384 black centre 8193 strikes 4097 reach right edge 140 (holding 3.4% of black centre cells) most in one 2 rows 0-1 exit rows<T 1756
+1000      4096 black centre 1025 strikes 1024 reach right edge 73 (holding 7.2% of black centre cells) most in one 2 rows 0-4 exit rows<T 438
+1000      16384 black centre 4097 strikes 4096 reach right edge 140 (holding 3.4% of black centre cells) most in one 2 rows 0-4 exit rows<T 1755
+11010     4096 black centre 2459 strikes 54 reach right edge 31 (holding 78.9% of black centre cells) most in one 138 rows 585-813 exit rows<T 0
+11010     16384 black centre 9831 strikes 104 reach right edge 63 (holding 81.3% of black centre cells) most in one 390 rows 2635-3283 exit rows<T 0
+11110000  4096 black centre 2049 strikes 55 reach right edge 30 (holding 85.5% of black centre cells) most in one 172 rows 1400-1739 exit rows<T 0
+11110000  16384 black centre 8193 strikes 96 reach right edge 58 (holding 81.6% of black centre cells) most in one 292 rows 2672-3251 exit rows<T 1

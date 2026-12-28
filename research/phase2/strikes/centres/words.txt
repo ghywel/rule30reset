@@ -1,0 +1,54 @@
+seed 93
+1       strikes 1 period of column -1 from row 2000: 1
+10      strikes 51 period of column -1 from row 2000: none to 64
+100     strikes 193 period of column -1 from row 2000: 21
+101     strikes 50 period of column -1 from row 2000: none to 64
+110     strikes 57 period of column -1 from row 2000: none to 64
+1000    strikes 1024 period of column -1 from row 2000: 4
+1001    strikes 1025 period of column -1 from row 2000: 4
+1011    strikes 1024 period of column -1 from row 2000: 4
+1100    strikes 1025 period of column -1 from row 2000: 4
+1101    strikes 1025 period of column -1 from row 2000: 4
+1110    strikes 1025 period of column -1 from row 2000: 4
+10000   strikes 49 period of column -1 from row 2000: none to 64
+10001   strikes 52 period of column -1 from row 2000: none to 64
+10010   strikes 59 period of column -1 from row 2000: none to 64
+10011   strikes 46 period of column -1 from row 2000: none to 64
+10100   strikes 51 period of column -1 from row 2000: none to 64
+10101   strikes 41 period of column -1 from row 2000: none to 64
+10110   strikes 46 period of column -1 from row 2000: none to 64
+10111   strikes 52 period of column -1 from row 2000: none to 64
+11000   strikes 59 period of column -1 from row 2000: none to 64
+11001   strikes 54 period of column -1 from row 2000: none to 64
+11010   strikes 54 period of column -1 from row 2000: none to 64
+11011   strikes 57 period of column -1 from row 2000: none to 64
+11100   strikes 55 period of column -1 from row 2000: none to 64
+11101   strikes 57 period of column -1 from row 2000: none to 64
+11110   strikes 57 period of column -1 from row 2000: none to 64
+100000  strikes 53 period of column -1 from row 2000: none to 64
+100001  strikes 55 period of column -1 from row 2000: none to 64
+100010  strikes 48 period of column -1 from row 2000: none to 64
+100011  strikes 54 period of column -1 from row 2000: none to 64
+100101  strikes 53 period of column -1 from row 2000: none to 64
+100110  strikes 54 period of column -1 from row 2000: none to 64
+100111  strikes 49 period of column -1 from row 2000: none to 64
+101000  strikes 50 period of column -1 from row 2000: none to 64
+101001  strikes 55 period of column -1 from row 2000: none to 64
+101011  strikes 53 period of column -1 from row 2000: none to 64
+101100  strikes 52 period of column -1 from row 2000: none to 64
+101110  strikes 55 period of column -1 from row 2000: none to 64
+101111  strikes 50 period of column -1 from row 2000: none to 64
+110000  strikes 53 period of column -1 from row 2000: none to 64
+110001  strikes 51 period of column -1 from row 2000: none to 64
+110010  strikes 57 period of column -1 from row 2000: none to 64
+110011  strikes 56 period of column -1 from row 2000: none to 64
+110100  strikes 54 period of column -1 from row 2000: none to 64
+110101  strikes 52 period of column -1 from row 2000: none to 64
+110111  strikes 52 period of column -1 from row 2000: none to 64
+111000  strikes 51 period of column -1 from row 2000: none to 64
+111001  strikes 56 period of column -1 from row 2000: none to 64
+111010  strikes 52 period of column -1 from row 2000: none to 64
+111011  strikes 53 period of column -1 from row 2000: none to 64
+111100  strikes 56 period of column -1 from row 2000: none to 64
+111101  strikes 52 period of column -1 from row 2000: none to 64
+111110  strikes 52 period of column -1 from row 2000: none to 64
