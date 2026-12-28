@@ -1,0 +1,4 @@
+apart = occupied rows for (P, d) = (8,4), (64,12), (256,21), (256,23): 3, 16, 58, 55
+period 262144, depth 47: apart 41714 occupied rows 41714
+residues modulo 8 of launches still apart [1, 3, 7]
+cuts 2, 4, 16, 196, 43944 modulo 8: [2, 4, 0, 4, 0] and E-1 among the launches still apart: True

@@ -1,0 +1,9 @@
+Rule30Submission.Rule30StrikeRuns.newborn_iff
+Rule30Submission.Rule30StrikeRuns.joined_iff
+Rule30Submission.Rule30StrikeRuns.member_onClusters
+Rule30Submission.Rule30StrikeRuns.run_law
+Rule30Submission.Rule30StrikeRuns.exists_strip
+Rule30Submission.Rule30StrikeRuns.Strip.follows_iff
+Rule30Submission.Rule30StrikeRuns.Strip.balance
+Rule30Submission.Rule30StrikeRuns.Strip.one_settled
+Rule30Submission.Rule30StrikeRuns.Strip.no_births_iff

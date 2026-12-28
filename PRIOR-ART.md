@@ -3446,3 +3446,11 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   Euler balance, kit at 402ede6, open PRs through #865, 772 live portal entries as of 18:35 UTC.
   No matching Rule 30 theorem beyond the overlaps listed. The new public contribution is the
   run-pair and uniform image laws. Larger finite sieve fractions are examples.
+
+## P238 · 2026-12-28 · Recheck of P237 for the S69 and S70 packets
+
+- **Ours.** [S69](research/phase2/strikes/s69/assembly/README.md): births and mergers balance in each repeating cluster, and no births means a single run in every row.
+  [S70](research/phase2/strikes/s70/assembly/README.md): at most 41,714 of any 262,144 consecutive right-edge cells are splits, and two clusters never cross.
+- **Known.** As in P237. `Rule30RowRunParity` has the parity of black cells against runs of the row before, a different count.
+- **Checked.** `find_known.py` for merger, births, 11000, 01001, connected cluster, right edge, splits, run count and coalescence. 772 portal entries
+  (19:28 UTC), kit main at `8ef935c`, and the open kit PRs through [#865](https://github.com/WolframInstitute/Rule30PrizeKit/pull/865). No match. The searches read titles, abstracts and catalogue text, not every proof.

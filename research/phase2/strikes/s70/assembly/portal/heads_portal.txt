@@ -1,0 +1,13 @@
+Rule30Strikes.clusters_ordered
+Rule30StrikeEdge.edge_linked_iff
+Rule30StrikeEdge.edge_between
+Rule30StrikeEdge.edge_order
+Rule30StrikeEdge.arrival_succ
+Rule30StrikeEdge.arrival_add
+Rule30StrikeEdge.merged_add
+Rule30StrikeEdge.occupied_succ
+Rule30StrikeEdge.count_apart
+Rule30StrikeEdge.splits_le
+Rule30StrikeEdge.split_mod_eight
+Rule30StrikeEdge.cut_split
+Rule30StrikeEdge.cut_mod_eight

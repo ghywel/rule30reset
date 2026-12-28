@@ -1,0 +1,1 @@
+Rule30StrikeRuns: pass, 9/9, replay {'constants': 201, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s

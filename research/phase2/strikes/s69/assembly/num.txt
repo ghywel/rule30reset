@@ -1,0 +1,5 @@
+P=1 J=2 T=20: clusters 1, births 0, mergers 0, one run per row 1
+P=2 J=7 T=60: clusters 2, births 0, mergers 0, one run per row 2
+P=4 J=28 T=200: clusters 6, births 3, mergers 3, one run per row 3
+P=8 J=399 T=1200: clusters 40, births 103, mergers 103, one run per row 3
+P=16 J=87866 T=176968: clusters 6200, births 43894, mergers 43894, one run per row 15

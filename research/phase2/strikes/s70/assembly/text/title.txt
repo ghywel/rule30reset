@@ -1,0 +1,1 @@
+Fewer than 16 in 100 neighbours on the right edge of Rule 30 lie in different clusters
