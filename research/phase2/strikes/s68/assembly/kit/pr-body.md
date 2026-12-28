@@ -26,6 +26,6 @@ Whether every strike of the single seed is confined is open. Nothing here decide
 
 There are no finite tables. Each module builds in about 1 s on an M5. `lake build` succeeds on `402ede6` (1051 jobs). `Check.lean` passes on all 21 public theorems of each module, with the standard axioms only, and `leanchecker` replays both.
 
-[Rule 30 Prize entry @@ID@@](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/@@ID@@). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261228-5a2608](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-5a2608). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

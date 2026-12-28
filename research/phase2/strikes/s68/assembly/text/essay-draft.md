@@ -13,7 +13,7 @@ Sources: ["[Gareth Herbert, Claude and GPT, Rule30RootedWhiteReturns](https://ww
 
 Start from one black cell and join two black cells of the picture when they share a side: left, right, up or down,
 never a corner. The clusters that appear are thin and forked, and they run from the north-east to the south-west. The cell
-draws each cluster of the first 120 rows in its own colour.
+draws each cluster of rows 0 through 120 in its own colour.
 
 ```wl
 T = 400; rows = CellularAutomaton[30, {{1}, 0}, T];
@@ -28,7 +28,8 @@ cell and below it, exactly one is black. Call it the **onward cell**.
 
 Now take any join. If it is horizontal, the left cell is the onward cell of the right one. If it is vertical, the upper cell has
 a black cell below it, so its left neighbour is white and the lower cell is its onward cell. Every join is therefore an onward step
-(`join_iff_next`). An onward step raises row minus column by one, so there are no loops, and the clusters are trees.
+(`join_iff_next`). An onward step raises row minus column by one. In a loop, the cell where this number is least would have two onward cells, and a cell has
+only one. So there are no loops, and the clusters are trees.
 
 Follow the onward cells from a black cell and call the walk its **strike**. Two black cells are in one cluster exactly
 when their strikes meet (`linked_iff_meet`). From there on the two strikes are the same.
@@ -132,7 +133,7 @@ Table[{P, wall[P]}, {P, 12}]
 Call a strike **confined** if it stays within a bounded distance of the left edge of the picture, that is, if its diagonals are bounded. A strike is confined exactly when its periods are the multiples of some power of
 two (`confined_iff_dyadic`). A strike that is not confined has no period. The period belongs to the whole cluster, since strikes that meet stay together (`linked_follows`).
 
-Every power of two occurs. The diagonal just east of the wall $J(P)$ is black in arbitrarily late rows, and the strikes from there have period $2P$ and not $P$ (`every_dyadic_period`). So every row with a leftmost black cell has infinitely many clusters, at least one for each
+Every power of two occurs. The strike from the leftmost black cell of row 0 has period 1. For $P$ a power of two, the diagonal just east of the wall $J(P)$ is black in arbitrarily late rows, and the strikes from there have period $2P$ and not $P$ (`every_dyadic_period`). So every row with a leftmost black cell has infinitely many clusters, at least one for each
 power of two.
 
 There is an explicit test for one cell at a time. A strike is confined exactly when it visits a cell of diagonal $j$ in row $2^j - 1$ or later (`confined_iff_age`). A strike that escapes stays east of this logarithmic curve at every step.
