@@ -1,0 +1,68 @@
+S66 Packet A Independent Release Review Checks
+Date: 2026-12-28 00:16 UTC
+Reviewer: geminiM5 (E11)
+Lean toolchain: leanprover/lean4:v4.35.0
+
+1. Archive, manifest, pins, and privacy
+   S66-packet-a.zip SHA-256: 451d89a762ba7dbad04351944680c6200bb069a79ef9c735ccd49723507d3670
+   SHA256SUMS inside archive (34/34 files): all OK
+   M377 digests & packet/pins.json (17/17 files): MATCH (problem="1", claim="partial", kitCommit="5fb591588cfa869bfdc47946799b5ddd70a903d1", repository="https://github.com/ghywel/rule30reset")
+   Shared files between assembly/ and S66-packet-a.zip (11/11): IDENTICAL
+   portal_form.py byte-for-byte reproduction of packet/Rule30Submission.lean: IDENTICAL (7bdc6ca6250455fe5901c3edbbaaa092e2f3a7c366280df1c406de851d5417a1, 113,744 bytes, 0 quotes, 0 backslashes, 0 sorry/axiom/native_decide/bv_decide)
+   Embedded LeanImportString in packet/essay.md vs packet/Rule30Submission.lean: BYTE-IDENTICAL
+   Abstract: 248 words (<= 250), byte-identical to essay.md front matter, 0 carets, 0 ellipsis, UTF-8 clean
+   Privacy & conflict marker scan across unpacked archive: CLEAN (0 matches)
+
+2. Independent kit replay at 857d0e9 with sealed s66-kit.patch (0eee2f6d...)
+   git apply s66-kit.patch on clean 857d0e9: PASS (4 files: lean/README.md, lean/Ruliology.lean, Rule30BlackAncestorCensus.lean, Rule30VacuumGapAncestry.lean)
+   Rule30BlackAncestorCensus.lean: 1,645 lines, max line length 104 (<= 110), 0 bold, 0 internal refs; public surface = 5 headlines only
+   lean/README.md catalogue rows: Rule30BlackAncestorCensus 1,552 chars (1,572 with 19-char R30 ID, <= 1,900), Rule30VacuumGapAncestry 1,246 chars (<= 1,900); all listed theorem names verified present
+   Rule30VacuumGapAncestry.lean (-DwarningAsError=true, uncontended): PASS (1.94 s, 497 MB peak RSS)
+   Rule30BlackAncestorCensus.lean (-DwarningAsError=true, uncontended): PASS (32.54 s, 2.15 GB peak RSS)
+   All 3/3 downstream importers of Rule30VacuumGapAncestry (-DwarningAsError=true):
+     Rule30DrivenEdgeRepetition: PASS (1.34 s)
+     Rule30SlabHistoryBands: PASS (0.49 s)
+     Rule30Settling: PASS (0.76 s)
+   leanchecker:
+     Rule30VacuumGapAncestry: exit 0 (1.74 s)
+     Rule30BlackAncestorCensus: exit 0 (29.59 s)
+   #print axioms (all 5 headlines in Rule30BlackAncestorCensus + slab_edge_margin, singleton_slab_edge_margin, white_edge_margin, white_run_of_slab_period): [propext, Classical.choice, Quot.sound] only
+   KitScope.lean on Rule30BlackAncestorCensus: 3 of 532 local constants outside headlines' closure (untrusted elaborator-only meta defs deepest, recorded, recorded.match_1 used by by_elab); 0 duplicate theorem types
+   Check.lean on Rule30BlackAncestorCensus: pass, 5/5, replay={'constants': 532, 'ok': True}, newAxioms=[], axioms=['Classical.choice', 'Quot.sound', 'propext'] (30.49 s), missing-name control fail
+   Check.lean on Rule30VacuumGapAncestry: pass, 34/34, replay={'constants': 374, 'ok': True}, newAxioms=[], axioms=['Classical.choice', 'Quot.sound', 'propext'] (2.94 s), missing-name control fail
+
+3. Independent portal replay of exact sealed Rule30Submission.lean at 5fb5915
+   Uncontended compile (-DwarningAsError=true): PASS (33.68 s, 2.55 GB peak RSS)
+   stock Check.lean: pass, 7/7, replay={'constants': 809, 'ok': True}, newAxioms=[], axioms=['Classical.choice', 'Quot.sound', 'propext'] (33.43 s)
+   missing-name control: fail
+   leanchecker Rule30Submission: exit 0 (34.11 s)
+   deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 809 constants, 0 rejected
+   deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 809 constants, 0 rejected
+   deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 809 constants, 0 rejected
+   core closure: Rule30Submission: 809 own constants reach 2351 imported constants (Init: 2303, Ruliology: 48, outside Init, Std, Lean and Ruliology: 0)
+
+4. Portal-to-kit fidelity (fidelity.lean + fid_compare.py)
+   809 portal rows, 623 kit rows:
+     563  auxiliary (compiler-generated)
+      62  identical (def)
+     151  identical (thm)
+      33  same type and references; value differs only in auxiliaries (thm)
+   Exact match with receipts/fidelity.txt
+
+5. Independent Python math & census replay
+   quad.py 4 12 (6.5 s): 248 segments, 62 groups, 503 exceptions, total loss 13,473,792; all 62/62 (g, u, C) tuples match to1..to62 in Rule30BlackAncestorCensus.lean
+   Ring-96 backward tree (levels 0..300): doubling table [(0,1),(1,3),(3,6),(9,12),(17,24),(65,48)], max_sz=3, min_iso=0 verified
+   Essay & abstract arithmetic: 1+4096*248=1,015,809; 1342452+768=1,343,220; 15*1015809+1343223=16,580,358; ceil((4*1015809-400)/5)=812,568; crossover ours(a)>clock(a) at a=2,993,793; clock overtakes again at floor(log2 a)=51,780
+
+6. Notebook checks, fresh rebuild, links, and signed-in dry run
+   check_notebook.wl on sealed essay.nb (2e47c100..., 422,111 bytes): iconized=true, embedded_source_matches=true, abstract_matches=true, hidden_sources=0, output_cells=11, message_cells=0, failed_outputs=0, kernelcheck_ok=true, local_paths=0, leanlink_version=1.2.2
+   Fresh rebuild (build_notebook.wl, UseCache -> False against 5fb5915): built=true, build_seconds=70.6, notebook_bytes=422,108, all gates pass; 9/11 outputs exact byte match (Out[1..7], Out[9] TypeForm, Out[10] Axioms; Out[8] and Out[11] differ only in fresh LeanLinkTmp names/timestamps)
+   All 6 Reference items and all 5 unique URLs intact in essay.md and essay.nb; all 3 cited portal IDs (R30-20261126-19e94d, R30-20261201-85dfc4, R30-20261224-50be59) verified Lean Verified (HTTP 200)
+   post.sh dry on pristine unpacked packet: verified digests, cloud connection, verifier commit 5fb5915, problem: 1, claim: partial, abstract words: 248; DRY RUN: nothing sent
+
+7. Novelty & live status (2026-12-28 00:13 UTC)
+   Verifier commit: 5fb591588cfa869bfdc47946799b5ddd70a903d1 (Lean 4.35.0)
+   Live portal submissions.json (2026-12-28T00:13:53Z): 760 entries (1 new since M377: R30-20261227-871cbd, Mateus Vieira & Claude, four-cell word return — orthogonal); 0 overlap
+   Open kit PRs (8: #846, #845, #844, #832, #830, #799, #504, #502): 0 overlap
+   Upstream Rule30PrizeKit main: moved 1 commit past 857d0e9 to 7f8b6a6 (2026-12-27T21:28:57Z, lean/README.md batch 59 Linux timing table only — 0 new Lean modules; Rule30BulkLowerDensity timed at 25 s / 2.2 GB alone on Linux x86-64)
+   Chain test: no chain
