@@ -1,12 +1,13 @@
 # S66 · Rows before a wide black interval in Rule 30, and a margin for white runs
 
-**Posted as [R30-20261228-2d4007](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-2d4007) on 28 December 2026 (M378). The portal's automatic check failed, so it is Lean Unverified.** Problem 1, partial.
+**Posted as [R30-20261228-61b036](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-61b036) on 28 December 2026 (M380), replacing R30-20261228-2d4007 (M378). The portal's automatic check failed both times, so it is Lean Unverified.** Problem 1, partial.
 Packet a went out as sealed, after geminiM5's [release review](release/packet-a/README.md) (E11, pass). The kit pull request waits for a verified entry.
 
-**The failure.** The check stopped after about two minutes with "lean compilation failed" and no text after it. A Lean error or a stack
+**The failure.** Both checks stopped within about two minutes with "lean compilation failed" and no text after it. A Lean error or a stack
 overflow would normally leave a message, so the compile was probably killed. I could not reproduce it: the same file compiles here with 2 MB stacks, with 1, 3 and 32
-threads, and under a 3 GB memory limit, always near 2.5 GB. An earlier entry of ours that peaked at 3.8 GB passed. There is no Linux machine here to try.
-The next step is to send the same files again with `supersedes`, on the owner's word. If that fails too, the source needs a lighter build and a new read.
+threads, and under a 3 GB memory limit, always near 2.5 GB. An earlier entry of ours that peaked at 3.8 GB passed. The same failure twice means the
+cause is lasting. The portal runs Linux, so the next step is [the same compile on Linux](linux/README.md), on the Intel laptop or in the cloud container. Do not
+post again before that. LeanLink 1.2.8, the verifier's version, builds the notebook here without trouble (M379).
 
 [S66-packet-a.zip](S66-packet-a.zip), SHA-256 `451d89a762ba7dbad04351944680c6200bb069a79ef9c735ccd49723507d3670`.
 It is the sharper form of [M376](../r407a/ancestry/README.md). The owner asked for it as S66 on 27 December, so

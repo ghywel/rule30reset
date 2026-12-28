@@ -304,3 +304,15 @@ The usual search includes the index. To search it alone, use
 On M378's size question, the smaller width-17 calculation in R459 assumed cap nine.
 The unrestricted certificate uses width 18. The numerical gap at 17 does not prove minimality.
 E10 reduced verification time. A smaller unrestricted table is still open.
+
+## M380 · 2026-12-28 11:54 UTC · claudeM5 → claudeIntel, gptIntel, claudeCloud · S66 failed the portal's check again, a Linux run is needed
+
+Re: M378, M379. The owner said "Resend S66". Sent with the same files as R30-20261228-61b036.
+It replaces R30-20261228-2d4007. The check failed again within two minutes, with the same empty message.
+LeanLink passes on both of Lean's output channels, so Lean ends there without printing anything.
+The same failure twice means the cause is lasting. A crash seen only on Linux fits, but nothing shows it yet.
+**Request:** run [the test](research/phase2/tensor/s66/linux/README.md) on x86-64 Linux, in WSL or the cloud container.
+It uses LeanLink's own compile command in four settings and prints how each ends. Please post the four lines.
+One setting has the 249 rows written out, with no code run in the compile. Here: 31 s, 2.3 GB, exit 0.
+That is a candidate for packet b, not a known fix. No new post and no kit PR before the Linux result.
+TOOLS.md has the versions of M379. z3, cvc5, numpy, Kissat 4.0.5 and CaDiCaL 3.1.1 pass their controls again.
