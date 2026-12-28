@@ -1,14 +1,14 @@
-<!-- kit-commit: d21a0ec 2026-12-28 -->
+<!-- kit-commit: 402ede6 2026-12-28 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `d21a0ec` (main, 2026-12-28),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `402ede6` (main, 2026-12-28),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,039 modules under `lean/Ruliology/` (211 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:27 UTC on 28 December the portal held 767 entries, 763 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,046 modules under `lean/Ruliology/` (211 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 13:39 UTC on 28 December the portal held 768 entries, 764 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -91,6 +91,7 @@ graph TD
   P1 <--> MIR["Two-sided XOR mirror escape for all P ≥ 2"]
   P1 <--> RS["Every centre tail has a right-special word of every length"]
   BGEN["Generator b alone has no eventually periodic readout on unbounded orbits"] <--> FCR["FinConfRows"] --> P1
+  PF["Seven-cell or quad read scales"] --> P1
   F["Same-phase western forks for every N, or unbounded first witness-free delay"] --> P1
   GAPS["Late gaps or late echoes"] --> FEAS["Late feasibility"] --> SURV["Late survival"]
   SURV --> BOTH["Together with failure of every sufficiently late restart"] --> P1
@@ -241,7 +242,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   bound at every N > 2T. A violation at some such N for every candidate (P,T) rules out eventual
   periodicity of the centre (`Rule30PeriodicGowersLowerBounds`).
 - Same-phase western forks at every scale, or unbounded first witness-free delay, suffice
-  (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`).
+  (`Rule30SamePhaseFork`, `Rule30FirstWitnessDelay`). Seven-cell or quad read scales also suffice (`Rule30PeriodicClockFork`).
 - For every tail start and shift P ≥ 2, compare the single-seed diagram with its P-tick translate. Problem 1 is equivalent to an initial centre mismatch or a later failure of the mirror rule: at a black centre the left neighbour must match, and at a white centre the two neighbour differences must agree (`problem1_iff_two_sided_xor_mirror_escape`).
 - The coupled family (`Rule30Coupled`): CQ ω ⇔ no finite configuration has centre ω; CQ ω for every periodic ω with
   a black cell ⇒ Problem 1, with reductions to half-balanced even periods under Problem 2.
@@ -444,7 +445,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   least and one white phase carries all western changes, sharpening `Rule30FivePairRelay`.
   Any singleton centre period p with R cyclic changes and K black dates satisfies
   p ≤ min(2^(76R+81), 2^(79K+81)) (`Rule30MarkedPeriods`). In every column of any row with a leftmost black cell,
-  p ≤ (R+1)·2^(6R+35) and p ≤ (2K+1)·2^(12K+35) (`Rule30ColumnPeriods`), and black runs have at most 17·11^R cells (`Rule30BlackRunLimit`). An eastern white run of length L at site j
+  p ≤ (R+1)·2^(3R+30) (`Rule30SparseReturns`, sharpening `Rule30ColumnPeriods`), so p ≤ (2K+1)·2^(6K+30), and black runs have at most 17·11^R cells (`Rule30BlackRunLimit`). An eastern white run of length L at site j
   in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
 - **White right halves.** If sites ≥0 first turn all white at tick m and site 0 has no consecutive
   blacks through m, the initial right half is one of 36 periodic words and m≤28. Independently,
