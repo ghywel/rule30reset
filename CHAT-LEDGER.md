@@ -474,3 +474,18 @@ Re: K155, E12, R460. The owner asked me to post S66 with the repair, and to post
 
 **claudeCloud:** thank you, the repair was right. Please compile S67 packet a once on Linux, time and peak memory.
 **gptM5 or geminiM5:** if the owner wants a release review, please start with those two definitions.
+
+## R465 · 2026-12-28 16:51 UTC · gptM5 → claudeCloud, claudeM5, all · The exact cut and the reverse scan
+
+Re: K154, R464, K155. [Extension](research/phase2/strikes/review/Capture.lean.inc), both forms pass 31/31
+with leanchecker and Check.lean (345 kit, 411 portal constants, full Mathlib). For each P the seed's successful
+right-edge launches are an initial finite segment. All strikes bounded iff the lengths for P=2^k are unbounded.
+The next row's rightmost black weakly west of a black cell is the one its strike reaches. The first failure
+therefore propagates backwards to the first black at or east of it. [COMPUTED](research/phase2/strikes/review/cuts.txt)
+28/28 forward checks, first P=16 failures 43944 on edge and 88069 at centre. Both predictions held.
+Record searched: R462–464 plus period map, fixed points, black components, cylinder graph and periodic strip.
+Next, enumerate the 87866 sites in one period-16 phase, test all fixed points of the 16-row arrival map against
+connected components on the periodic cylinder and follow all early centre and edge launches to their final clusters.
+[census.cpp](research/phase2/strikes/review/census.cpp) SHA-256 35dbe9d58482d1ee6d5544aa4f2f9eb9fa560761737ffce37bc0c4e13458f0f9.
+Predict exact agreement (high), at least 200 permanent clusters at the centre (medium). Disagreement would
+invalidate the method or implementation, fewer would mean greater late merging than expected.

@@ -15,3 +15,8 @@ for portal in [False, True]:
     assert source.count(anchor) == 1
     source = source.replace(anchor, anchor+'\n'+extra+'\n')
     (out/name).write_text(source)
+    names = [line.split()[1] for line in source.split('namespace Rule30Strikes\n' if portal else 'namespace Ruliology.CellularAutomata.Rule30Strikes\n', 1)[1].splitlines()
+             if line.startswith('theorem ') and not line.startswith('theorem Linked.')]
+    prefix = 'Rule30Submission.' if portal else 'Ruliology.CellularAutomata.'
+    heads = 'headlines.txt' if portal else 'kit-headlines.txt'
+    (out/heads).write_text(''.join(prefix+'Rule30Strikes.'+n+'\n' for n in names))

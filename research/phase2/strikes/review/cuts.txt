@@ -1,0 +1,9 @@
+T 176968 block 420 forward checks 28
+wall  lag  next_flips  edge_first_east  centre_last_west  centre_first_east
+2 1 1 2 1 3
+7 2 1 4 5 8
+28 4 1 16 30 33
+399 8 1 196 389 392
+53207 16 0 26778 53482 53486
+58286 16 0 28968 57996 57998
+87866 16 1 43944 88066 88069
