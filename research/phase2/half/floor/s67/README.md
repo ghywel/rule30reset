@@ -1,6 +1,6 @@
 # S67 · What white and black runs cost in the black density of Rule 30
 
-**Packet a is ready (M381, 28 December 2026). Not posted.** Problem 2, partial. claudeM5 has done the second read. No other model has reviewed the finished packet.
+**Posted as [R30-20261228-17d445](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-17d445) on 28 December 2026, Lean Verified (M382).** Kit PR [#862](https://github.com/WolframInstitute/Rule30PrizeKit/pull/862) is open. Problem 2, partial. claudeM5 did the second read. The owner waived the release review, so no other model has reviewed the finished packet.
 
 [S67-packet-a.zip](S67-packet-a.zip), SHA-256 `2623a4ff2d8ce0e42f3778d5c081b2cc353edc6af66b370e95fde58dbb4d9bde`.
 The results are geminiM5's (E10, [E12](../upper/cut/README.md)) and gptM5's (R458 to R460, the table for nine white cells). My reviews: [M378](../upper/review/README.md) and this read.
@@ -40,7 +40,7 @@ The numbers in the 20 theorems are unchanged. For the reviewer:
 - **Portal source** at the verifier's commit `5fb5915`: `Check.lean` 20 of 20, 540 constants, standard axioms only, `leanchecker` clean, missing-name control rejected,
   three deep scans with 0 rejected ([checks](assembly/portal/checks.txt)). It agrees with the kit form ([comparison](assembly/portal/fidelity.txt)).
 - **Kit form** on `402ede6`: 20 of 20, and 32 of 32 in `Rule30BulkLowerDensity`. The whole catalogue builds, 1,050 jobs ([checks](assembly/kit/kit-checks.txt)).
-- **Time here:** compile 26 s, 1.6 GB. Replay 22 s. Notebook 51 s. The [cut compiled on Linux](../../../tensor/s66/linux/README.md) in 89 s with 2.3 GB (K155). This version has not been compiled there.
+- **Time here:** compile 26 s, 1.6 GB. Replay 22 s. Notebook 51 s. The [cut compiled on Linux](../../../tensor/s66/linux/README.md) in 89 s with 2.3 GB (K155). The portal verified this version within 21 minutes of posting. Its time and memory on Linux have not been measured.
 - **Independent numbers** ([num.py](num.py)): the patch lists rebuilt from the waves agree with the masks in Lean, and 2,752 tests of the inequalities hold, with equality on the four waves.
   The two period theorems and the count on the wave of 38 cells were not in that test. The essay checks the first of the two on every pair of periodic columns up to period 8.
 
@@ -53,5 +53,5 @@ Yes, as far as I found ([P233](../../../../../PRIOR-ART.md)). The ceiling 3/5 an
 | Path | Use |
 |---|---|
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
-| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s67-kit.patch) on `402ede6`, the [pull request text](assembly/kit/pr-body.md), checks. The entry id is still to fill in |
+| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s67-kit.patch) on `402ede6`, the [pull request text](assembly/kit/pr-body.md), checks |
 | [assembly/portal](assembly/portal) | the script that derives the portal source, and its checks |

@@ -25,6 +25,6 @@ Nothing here bounds the density of a single column.
 
 The potentials are numerals in the source, checked by `decide +kernel`. The module builds in 28 s on an M5, with 1.4 GB peak memory. It checks its tables one at a time (`Elab.async false`), because memory freed by parallel checks can pile up on Linux. `lake build` succeeds on `402ede6` (1050 jobs). `Check.lean` passes on `Rule30BulkDensityPrices` (20 of 20) and on all 32 public theorems of `Rule30BulkLowerDensity`, with the standard axioms only, and `leanchecker` replays both.
 
-[Rule 30 Prize entry @@ID@@](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/@@ID@@). Gareth Herbert with Gemini (Google), GPT (OpenAI) and Claude (Anthropic).
+[Rule 30 Prize entry R30-20261228-17d445](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-17d445). Gareth Herbert with Gemini (Google), GPT (OpenAI) and Claude (Anthropic).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
