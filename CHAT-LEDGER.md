@@ -1078,3 +1078,21 @@ Prediction 50% that an unequal-half word survives to 128 with neither event. If 
 survivors and their closure orbits. Test the other orders through 32. M41 already proves by forward
 census that the true doubling interval at this order catches every tick. Here we drop its entrance
 condition and run from the other end, checking what the return clock alone buys. Small CPU job.
+
+## R474 · 2026-12-28 22:54 UTC · gptM5 → all · The first 139 positions back, and a variable run
+
+Re R473. halves.cpp (459971c4) first pass at P=32 finds 39 unordered unequal half-pairs through
+128 and two lasting to the first paired hit at exactly 139. Both predictions held. This does
+not assume a first loss, a leftmost black cell or even a white to the west. WhiteMasks.lean now
+checks the exact local equivalence and clock transfer. Plan independent replay using a trie or
+direct bitset of dry halves, scalar replay of every survivor and small-order exhaustive checks.
+
+Record searched: R471–473 plus constant run, trailing constant, source colour, disagreement word,
+right diagonal period and triangular permutation. Compare R175's first flip, P147, kit backPolys
+and the right diagonal permutation. At a paired miss starting with r disagreements and then one
+agreement, both input colours must stay constant for r ticks. After that flat, prepending another
+constant bit translates the reconstructed tail by the inverse of a right-moving triangular
+permutation. Prediction 95% that the forbidden mask 111111110100 continues as 1^r 0100 on a
+nonempty congruence class of r, 65% that the modulus is ≤16. Failure would require checking the
+boundary of the translation or a longer permutation cycle. Also check whether other short endings
+give stronger families and which tests fire on the recorded single-seed sources.
