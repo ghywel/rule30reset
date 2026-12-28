@@ -1,0 +1,23 @@
+=== 1. Periodic Ethers (exhaustive L<=14, P<=10 + named waves) ===
+  prim L=2, P=1            L= 2 P= 1 dens=1/2     meanRun=1       Δx/Δt=0       Δj/Δt=1       b=m= 0 l=f= 0 tComp=1
+  prim L=12, P=3           L=12 P= 3 dens=1/2     meanRun=3       Δx/Δt=-4      Δj/Δt=-3      b=m= 3 l=f= 3 tComp=1
+  prim L=7, P=4            L= 7 P= 4 dens=13/28   meanRun=13/5    Δx/Δt=-7/4    Δj/Δt=-3/4    b=m= 1 l=f= 2 tComp=1
+  prim L=5, P=5            L= 5 P= 5 dens=3/5     meanRun=3       Δx/Δt=-2      Δj/Δt=-1      b=m= 0 l=f= 0 tComp=1
+  prim L=4, P=8            L= 4 P= 8 dens=1/2     meanRun=2       Δx/Δt=-1/2    Δj/Δt=1/2     b=m= 0 l=f= 4 tComp=1
+  prim L=15, P=5           L=15 P= 5 dens=8/15    meanRun=2       Δx/Δt=-3      Δj/Δt=-2      b=m= 5 l=f= 5 tComp=1
+  WAVE25 (12/25)           L=25 P= 5 dens=12/25   meanRun=2       Δx/Δt=-5/3    Δj/Δt=-2/3    b=m= 5 l=f=10 tComp=1
+  ring17 (9/17)            L=17 P=17 dens=9/17    meanRun=9/5     Δx/Δt=-3/5    Δj/Δt=2/5     b=m= 0 l=f=17 tComp=1
+  wave38 (17/38)           L=38 P=38 dens=17/38   meanRun=17/8    Δx/Δt=-2/3    Δj/Δt=1/3     b=m=38 l=f=95 tComp=2
+
+=== 2. Driven West Half: Strike drift, 11000/01001, and K138 vertical descents ===
+  seed_centre    launches= 971 mean_Δj(1000)=  -9.34 11000/01001=1.00042 col-1_meanRun=1.994 maxRun=13
+  random_0.5     launches= 996 mean_Δj(1000)= +12.14 11000/01001=1.00037 col-1_meanRun=1.991 maxRun=10
+  per_01         launches=1002 mean_Δj(1000)=  +1.35 11000/01001=1.00019 col-1_meanRun=2.013 maxRun=13
+  per_001        launches= 986 mean_Δj(1000)=  -3.57 11000/01001=1.00029 col-1_meanRun=2.026 maxRun=13
+  per_011        launches= 992 mean_Δj(1000)=  +1.45 11000/01001=1.00020 col-1_meanRun=1.952 maxRun=10
+  per_0011       launches= 968 mean_Δj(1000)=  -0.26 11000/01001=1.00042 col-1_meanRun=2.028 maxRun=13
+  per_0001       launches= 999 mean_Δj(1000)=  +1.44 11000/01001=1.00024 col-1_meanRun=1.968 maxRun=14
+  per_01011      launches=1005 mean_Δj(1000)=  +2.28 11000/01001=1.00042 col-1_meanRun=2.052 maxRun=10
+  per_11100      launches=1006 mean_Δj(1000)=  -7.15 11000/01001=0.99983 col-1_meanRun=2.066 maxRun=10
+  per_1          launches=1022 mean_Δj(1000)=  +6.78 11000/01001=1.00000 col-1_meanRun=1.983 maxRun=13
+  per_0          launches=   0 mean_Δj(1000)=  +0.00 11000/01001=0.00000 col-1_meanRun=0.000 maxRun= 0

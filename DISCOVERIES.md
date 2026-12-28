@@ -280,11 +280,51 @@ While testing whether every single-seed walk settles, we turned a repeating west
 finite ordered map. Its fixed points count permanent clusters. For launches before row 32768,
 274 centre clusters in the truncated picture become 237 permanently, and 354 edge clusters become
 217. Among all clusters with translation period dividing 16, exactly 391 meet the centre and
-247 meet the right edge. So 144 of these centre clusters never touch that edge.
+247 meet the right edge. So 144 of these centre clusters never touch that edge. E14 upgraded the
+fixed-point bijection for the infinite diagram (`permanent_cluster_bijection`,
+`linked_row_T_iff_same_fixed`) and the exact dyadic ideal of translation periods
+(`follows_gcd`, `confined_least_dyadic`, `attains_every_dyadic_least_period`) to core Lean, and
+found that all 6,199 gaps between adjacent `P = 16` permanent clusters carry a period-16
+8-connected white barrier (pinching to width 1; only 6 contain straight white walls) while all
+6,200 clusters individually satisfy `births(11000) == mergers(01001)`.
 
-**COMPUTED** counts · **PROOF-SKETCH** finite reduction · 28 Dec 2026 ·
+**COMPUTED** counts · **KERNEL CHECKED** finite reduction and dyadic period ideal · 28 Dec 2026 ·
 [R465–467, argument and comparison](research/phase2/strikes/review/README.md#permanent-components) ·
-[census](research/phase2/strikes/review/census.txt)
+[census](research/phase2/strikes/review/census.txt) ·
+[E14, Lean upgrades and strip anatomy](research/phase2/strikes/forest/README.md)
+
+### What local patterns create and merge black clusters in Rule 30?
+
+Extending S68's strike trees to microscopic forest structure (`E13.6`) showed that in every Rule 30
+row `t`, strike-forest leaves (in-degree 0) at row `t + 1` are precisely `1000`, binary forks
+(in-degree 2) are `0100`, isolated newborn clusters are `11000` (no wider newborn run can exist),
+and two-cluster mergers are `01001` (the length-1-left subset of `R327`'s `1001 ↔ B B L`). An exact
+4-bit `{0, 1}` boundary potential `eulerPhi` (`0010, 0011, 0100, 1001`) yields pointwise and window
+Euler laws `R(t + 1) + #(0100) = R(t) + #(1000)` and `R(t + 1) + #(01001) = R(t) + #(11000)` with
+zero boundary error on padded windows, spatially periodic rings, and white-walled periodic strips
+(even when `D_{J+1}` flips), forcing `#(11000) = #(01001)` over every period. Vertical strike
+descents of length `m` at column `c` coincide exactly with `K138`'s black-ending alternating
+suffixes of width `m`.
+
+**KERNEL CHECKED** · 28 Dec 2026 ·
+[E14, microscopic strike-forest laws](research/phase2/strikes/forest/README.md) ·
+[StrikeForest.lean.inc](research/phase2/strikes/forest/StrikeForest.lean.inc)
+
+### How fast do black strikes travel inside periodic ethers and extremal density waves?
+
+Testing whether periodic columns or ethers impose a distinct strike drift (`E13.6`) showed that
+every primitive small-period Rule 30 ether (`L ≤ 14, P ≤ 10` and `L ≤ 16, P ≤ 6`) and every extremal
+bulk-density wave from S65/S67 has strictly nonzero moving-diagonal strike drift `Δj/Δt ≠ 0`:
+superluminal (`Δj/Δt < 0`, faster than light speed west) for `ether3` (`-3`), `L=15, P=5` (`-2`),
+`Molina 11100` (`-1`), `ether4` (`-3/4`), and `WAVE25` (`-2/3`), and subluminal (`Δj/Δt > 0`) for
+`alt` (`+1`), `4×8` (`+1/2`), `ring17` (`+2/5`), and `wave38` (`+1/3`). By
+`superluminal_wall_collision`, no superluminal ether can persist immediately east of a permanent
+white wall beyond `width / |Δj/Δt|` ticks. By contrast, one-way periodic column drivers on a
+left-bounded west half stay at fair-coin drift `Δj/Δt ≈ 0`.
+
+**COMPUTED** rotation numbers · **KERNEL CHECKED** wall-collision exclusion · **MEASURED** one-way drivers · 28 Dec 2026 ·
+[E14, ether speeds and wall exclusion](research/phase2/strikes/forest/README.md#32-periodic-ether-strike-rotation-numbers-computed) ·
+[ethers_and_drivers.txt](research/phase2/strikes/forest/ethers_and_drivers.txt)
 
 ### What does a black run reveal about earlier rows?
 

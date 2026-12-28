@@ -1,0 +1,20 @@
+Straight white walls in [0, 87866]: count=7 : 2 7 28 399 53207 58286 87866
+P=16 strip Euler law: births(11000)=43894 == mergers(01001)=43894, leaves(1000)=88157 == forks(0100)=88157, runs(T)=22002
+Permanent clusters (fixed points of F): 6200
+Adjacent cluster pairs: 6199, strict_order=6199, 8-conn_white_sep=6199, straight_wall_gaps=6, min_gap_width=1, max_min_gap_width=1, max_wiggle=10
+Cluster anatomy (n=6200): max_diag_span=72, max_cells_per_period=539, zero_birth_clusters=15, per_cluster_(births==mergers)=6200/6200
+
+First 12 permanent clusters:
+cid  fp_j  span_j  cells/16  births  mergers
+0  1  [0,1]  32  0  0
+1  4  [3,6]  40  0  0
+2  10  [8,10]  32  0  0
+3  13  [11,17]  60  4  4
+4  23  [18,23]  48  4  4
+5  25  [23,27]  40  4  4
+6  31  [29,34]  42  2  2
+7  36  [32,39]  50  2  2
+8  43  [40,47]  64  2  2
+9  51  [48,54]  52  2  2
+10  58  [53,62]  66  4  4
+11  73  [62,83]  166  8  8

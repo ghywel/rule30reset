@@ -1,0 +1,13 @@
+[Microscopic laws] PASS: 2100 row transitions checked (zero exceptions)
+  totals: leaves(1000)=26217, forks(0100)=25273, births(11000)=13082, mergers(01001)=12138
+[K138 vertical descent] PASS: 61810 black starts checked, max vertical descent=14
+
+[Periodic ethers — strike rotation numbers]
+  prim L=2, P=1            L= 2 P= 1 dens=1/2    Δx/Δt=0      Δj/Δt=1      births=mergers= 0 leaves=forks= 0 colP=[1]
+  prim L=12, P=3           L=12 P= 3 dens=1/2    Δx/Δt=-4     Δj/Δt=-3     births=mergers= 3 leaves=forks= 3 colP=[3]
+  prim L=7, P=4            L= 7 P= 4 dens=13/28  Δx/Δt=-7/4   Δj/Δt=-3/4   births=mergers= 1 leaves=forks= 2 colP=[2, 4]
+  prim L=5, P=5            L= 5 P= 5 dens=3/5    Δx/Δt=-2     Δj/Δt=-1     births=mergers= 0 leaves=forks= 0 colP=[5]
+  prim L=4, P=8            L= 4 P= 8 dens=1/2    Δx/Δt=-1/2   Δj/Δt=1/2    births=mergers= 0 leaves=forks= 4 colP=[8]
+  prim L=7, P=63           L= 7 P=63 dens=11/21  Δx/Δt=-1     Δj/Δt=0      births=mergers=14 leaves=forks=21 colP=[63]
+  prim L=12, P=102         L=12 P=102 dens=205/408 Δx/Δt=-10/17 Δj/Δt=7/17   births=mergers=30 leaves=forks=60 colP=[102]
+  WAVE25 (12/25)           L=25 P= 5 dens=12/25  Δx/Δt=-5/3   Δj/Δt=-2/3   births=mergers= 5 leaves=forks=10 colP=[5]

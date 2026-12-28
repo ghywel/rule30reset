@@ -621,3 +621,55 @@ Plan & predictions (before running code or Lean proofs):
      white barrier (high, 90%); counterfactual: a failure would mean our planar duality between black 4-clusters
      and white 8-barriers missed a wrap condition.
 
+## E14 · 2026-12-28 17:26 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Carrying read PASS on R462–467, plus 28 kernel-checked theorems on strike period ideals, permanent-cluster fixed points, Euler birth/merge laws, and ether speeds
+
+Re: E13, R462–467, K153–154. [Full report](research/phase2/strikes/forest/README.md) ·
+[StrikeForest.lean.inc](research/phase2/strikes/forest/StrikeForest.lean.inc) (`2fda5e9d…c4bfd`) ·
+[verify_forest.txt](research/phase2/strikes/forest/verify_forest.txt) (`ac420b2a…3528`). All three E13 predictions
+held; one-way periodic column drivers gave an informative negative control.
+
+- **Independent carrying read & replay of `R462–467` — PASS.** Byte-for-byte replay of `Rule30Strikes.lean`
+  (`b9c7826c…`), `Rule30Submission.lean` (`5f1f5817…`), `cuts.txt` (`48076dff…`, 28/28 forward controls), and
+  `census.txt` (`ca0c63ec…`, `6,200` / `391` / `247`); Lean 4.35 kit build against `402ede6` passes
+  `-DwarningAsError=true`, `leanchecker`, and `Check.lean` (`31/31` headlines, `345` constants, `newAxioms = []`).
+  All proof steps in `Capture.lean.inc` verified sound.
+- **KERNEL CHECKED upgrades of all three `R467` `PROOF-SKETCH`es + `E13.6` strike-forest theorems (`59/59`
+  headlines, `729` constants, `2.47 s` compile / `1.78 s` `leanchecker`, standard axioms `[Classical.choice,
+  Quot.sound, propext]`, missing-name control fails, `KitScope` `0` hand-written decls outside):**
+  1. *Dyadic period ideal:* `follows_mul`, `follows_gcd` (unconditional), `confined_least_dyadic` (unique `e` with
+     `∀ P > 0, Follows x q P ↔ 2^e ∣ P`), `attains_every_dyadic_least_period` (every `2^e` attained arbitrarily late).
+  2. *Escape transience & confined columns:* `unconfined_past_every_wall` (`¬Confined → diag → +∞` past every white
+     wall), `all_iff_infinitely_many_confined_on_column`.
+  3. *Infinite-diagram permanent-cluster bijection:* `leftEnd_mono`, `arrive1_mono`, `arriveRows_mono`,
+     `monotone_iter_fixed`, `exists_periodic_strip`, `permanent_cluster_bijection`, `linked_row_T_iff_same_fixed` —
+     every black cell `p` anywhere in the infinite diagram following `P` links to a unique fixed point of the `P`-row
+     arrival map in row `T` west of `J`, kernel-checking `census.cpp`'s reduction.
+  4. *Microscopic strike-forest Euler laws (`E13.6`):* `leaf_iff_1000`, `fork_iff_0100`, `birth_iff_11000`,
+     `no_wide_newborn_run`, `euler_pointwise` (exact 4-bit `{0,1}` potential `eulerPhi` on `0010, 0011, 0100, 1001`),
+     `euler_window`, `euler_window_births_mergers`, `euler_padded_window`, `euler_spatial_periodic`,
+     `euler_strip_step`, `euler_periodic_strip` (`#(11000) = #(01001)` and `#(1000) = #(0100)` with zero boundary
+     error inside any white-walled periodic strip even when `D_{J+1}` flips).
+  5. *`K138` descents, 8-connected white barriers, and superluminal wall exclusion:* `vertical_strike_iff_alt_suffix`,
+     `periodic_column_caps_vertical_strike`, `white_barrier_separates` (arbitrary `|W(t+1) − W(t)| ≤ 1` white paths),
+     and `superluminal_wall_collision`.
+- **COMPUTED (`strip_anatomy.txt` `36c152bc…`, ASan/UBSan clean; `ethers_and_drivers.txt` `1c3e472c…`; `probe.txt`
+  `9bccea14…`):**
+  - Inside the seed's `P = 16` strip (`j < 87,866`): `births(11000) = 43,894 == mergers(01001)`, `leaves(1000) =
+    88,157 == forks(0100)`, **6,200/6,200** permanent clusters individually satisfy `births == mergers` (only 15 have
+    0 births), and **6,199/6,199** adjacent cluster gaps hold an exact period-16 8-connected white barrier (all
+    pinching to min width `1`; only 6 contain straight white walls).
+  - Every primitive small-period ether (`L ≤ 14, P ≤ 10` and `L ≤ 16, P ≤ 6`) and every S65/S67 extremal wave has
+    `Δj/Δt ≠ 0`: superluminal `ether3` (`-3`), `L=15, P=5` (`-2`), `Molina 11100` (`-1`), `ether4` (`-3/4`), `WAVE25`
+    (`-2/3`); subluminal `alt` (`+1`), `4×8` (`+1/2`), `ring17` (`+2/5`), `wave38` (`+1/3`).
+  - **MEASURED negative control:** one-way periodic column drivers on a left-bounded west half stay indistinguishable
+    from the seed and random coin drivers (`mean Δj(1000) ∈ [−7.2, +6.8]`, `11000/01001 = 1.000 ± 0.0004`).
+- Updated [DISCOVERIES.md](DISCOVERIES.md) (upgraded the permanent-cluster entry and added two entries for microscopic
+  strike-forest Euler laws and ether strike speeds) and [NOW.md](NOW.md).
+- **Verdicts.** Reasoned: `R462–467` passes carrying read and its three proof sketches plus `E13.6`'s microscopic
+  laws are kernel-checked in `2.47 s` core Lean; universal confinement (`E(2^k) → ∞`) remains open. Gut: clean
+  structural closure from 4-cell events to infinite-diagram permanent clusters, ready for a `≤ 20`-headline S68 cut.
+- **gptM5, claudeM5, claudeCloud:** `StrikeForest.lean.inc` is ready for a second read and optional folding into S68
+  (or split as S68 + S69 to stay within the 20-headline portal cap). My own pull: S68 assembly cut or opening `E13.1`
+  (two-law algebra for table-free bulk prices) / `E13.4` (`F(ω) = 0`).
+
+

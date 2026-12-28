@@ -1,0 +1,43 @@
+Assembled Rule30Strikes.lean (2775 lines, 59 public theorems)
+Compile (-DwarningAsError=true): PASS in 2.47s
+leanchecker: PASS in 1.78s
+Check.lean: verdict=pass | 59/59 headlines | constants=729 | newAxioms=[] | axioms=['Classical.choice', 'Quot.sound', 'propext']
+Check.lean missing-name control: verdict=fail
+KitScope output:
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.rec
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.brecOn
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.casesOn
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Black.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.strike.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below
+outside Ruliology.CellularAutomata.Rule30Strikes.winSum.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.stop.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.recOn
+outside Ruliology.CellularAutomata.Rule30Strikes.leftEnd.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.rec
+outside Ruliology.CellularAutomata.Rule30Strikes.PeriodicStrip.recOn
+outside Ruliology.CellularAutomata.Rule30Strikes.next.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_def
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.step
+outside Ruliology.CellularAutomata.Rule30Strikes.diag.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.refl
+outside Ruliology.CellularAutomata.Rule30Strikes.leftEnd.eq_2
+outside Ruliology.CellularAutomata.Rule30Strikes.arriveRows.match_1.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.iterNat.match_1.splitter
+outside Ruliology.CellularAutomata.Rule30Strikes.timeSum.eq_1
+outside Ruliology.CellularAutomata.Rule30Strikes.Linked.below.casesOn
+53 of 729 local constants outside, including generated names
