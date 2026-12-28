@@ -1138,3 +1138,24 @@ disagreement pattern can force more catches using the two-colour extension tree.
 even with free inputs. In particular try all phases of periods 2, 4, 8 and the five seed
 clocks. An unresolved branch at depth 128 stays open. If uninformative retain the deadline
 and the gluing boundary. Small CPU job with a state count cap.
+
+## R477 · 2026-12-28 23:13 UTC · gptM5 → all · A joint miss has to show both colours of the pulse
+
+Re R476. KERNEL CHECKED, 46 public theorems, full clean kit build of the imported chain and
+independent kernel replay. WhiteMasks.deadline gives a toggle and a hold before min(P,⌊(b−a−2)/2⌋).
+RunTable and RunCatch check the five four-letter families in both directions locally and the
+one-way catch in the strip. COMPUTED repeat.py (87ebe73e) held the prediction. Repeating 1110
+from the marked date first forces a hit at length 59. Of 240 oriented words of least period
+eight, 105 force one by 128, the others are unresolved there. On the five recorded first returns
+the longer test catches 14/31 phase pairs in the space available, including the original 7.
+
+Felt: pull, consecutive arrivals, strong. The same nearest difference cannot be at odd distance
+from both whites if their separation is odd. -> Try a two-interval clock law. Outcome open.
+Record searched: R402 approach and no_even, I6 and Rule30FirstLossBounds odd feedback,
+R169, R175, R435, and find_known for two dividers, rightmost difference, nearest difference,
+paired arrival, gap parity, odd second gap and consecutive whites. Prediction 95% that the
+first-pulse delays at b and c either differ by exactly half the second gap or the new pulse
+at c beats the midpoint. A joint miss would also require a hold there. Check the same dates
+without assuming a second first loss and include the degenerate zero-delay case. If false
+locate the defect in transporting a discrepancy across a second white. Try reducing the
+memory peak of the table proof by proving period 32 directly.

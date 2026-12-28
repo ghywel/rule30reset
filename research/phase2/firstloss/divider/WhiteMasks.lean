@@ -65,10 +65,9 @@ theorem read_source (hd : Recurrence d) (wb : White d b) (s k : Nat) (h : k ≤ 
   unfold row source
   rw [shift_back,Nat.add_zero,backCol_eq_strip hd wb k h]
 
-/-- Both bounding whites count. The rightmost 2n steps lie in the interval
-when a + 2n ≤ b. This equivalence also covers dates before one full clock. -/
-theorem live_iff (hd : Recurrence d) (wb : White d b) (s : Nat) (h : 2*n ≤ b) :
-    Live (source d b s) n ↔ ¬ Catch d (b-2*n) b s := by
+/-- Both bounding whites count. The reversal is valid for odd widths too. -/
+theorem dry_iff (hd : Recurrence d) (wb : White d b) (s : Nat) (h : w ≤ b) :
+    Dry (row (source d b s)) w ↔ ¬ Catch d (b-w) b s := by
   constructor
   · rintro dry ⟨j,l,hj,hl,hr,u,v,w'⟩
     let i := b-(j+1+l)
@@ -93,14 +92,21 @@ theorem live_iff (hd : Recurrence d) (wb : White d b) (s : Nat) (h : 2*n ≤ b) 
     · rw [read_source hd wb _ _ (by omega),show b-j=i+1+l by unfold i; omega] at u
       exact u
 
+theorem live_iff (hd : Recurrence d) (wb : White d b) (s : Nat) (h : 2*n ≤ b) :
+    Live (source d b s) n ↔ ¬ Catch d (b-2*n) b s := dry_iff hd wb s h
+
+theorem miss_dry (hd : Recurrence d) (wb : White d b) (room : a+w ≤ b)
+    (miss : ¬ Catch d a b s) : Dry (row (source d b s)) w := by
+  apply (dry_iff hd wb s (by omega)).mpr
+  rintro ⟨j,l,hj,hl,hr⟩
+  exact miss ⟨j,l,by omega,hl,hr⟩
+
 /-- Rejection of the observed XOR forces a catch on a specified pair of dates. -/
 theorem forced (hd : Recurrence d) (wb : White d b) (room : a+2*n ≤ b)
     (bad : ¬ Admits (pulse (source d b s) (source d b t)) n) :
     Catch d a b s ∨ Catch d a b t := by
-  have fit (k : Nat) (miss : ¬ Catch d a b k) : Live (source d b k) n := by
-    apply (live_iff hd wb k (by omega)).mpr
-    rintro ⟨j,l,hj,hl,hr⟩
-    exact miss ⟨j,l,by omega,hl,hr⟩
+  have fit (k : Nat) (miss : ¬ Catch d a b k) : Live (source d b k) n :=
+    miss_dry hd wb room miss
   apply Classical.byContradiction
   intro h
   exact bad ⟨_,_,fit s (fun v => h (.inl v)),fit t (fun v => h (.inr v)),fun _ _ => rfl⟩
@@ -170,9 +176,10 @@ theorem extend (u : Live x n) (h : n ≤ m) : ∃ y, Same x y n ∧ Live y m := 
     exact ⟨f,fun i hi => (hv i hi).trans (hf i (by omega)),af⟩
 
 def offset (x : Bits) (p : Nat) : Bits := fun i => x (p+i)
-def ClockMiss (q : Bits) (p n : Nat) : Prop :=
+def ClockMissAt (q : Bits) (p w : Nat) : Prop :=
   (∀ i, q (i+2*p) = q i) ∧ (∃ j, j < p ∧ q j ≠ q (p+j)) ∧
-    Live q n ∧ Live (offset q p) n
+    Dry (row q) w ∧ Dry (row (offset q p)) w
+def ClockMiss (q : Bits) (p n : Nat) : Prop := ClockMissAt q p (2*n)
 
 /-- Any two independent, surviving records of length m can occur on one
 clock with unequal halves if the half-period is strictly greater than m.
@@ -223,12 +230,10 @@ private theorem unequal_at_loss (hd : Recurrence d) (wb : White d b)
       show b-(b-(a+1))=a+1 by omega,loss.flip] at eq
   cases l : d (a+1) s <;> simp [l] at eq
 
-/-- Any closing-source test proving the absence of ordered pairs at clock
-2p transfers to the original dates. No assumption on the second interval. -/
-theorem at_loss (hd : Recurrence d) (clocks : PrefixClocks d)
-    (loss : FirstLoss d a e) (ab : NextWhite d a b) (s : Nat)
-    (room : a+2*n ≤ b) (exclude : ∀ q, ¬ ClockMiss q (2^e) n) :
-    Catch d a b s ∨ Catch d a b (s+2^e) := by
+theorem loss_clock (hd : Recurrence d) (clocks : PrefixClocks d)
+    (loss : FirstLoss d a e) (ab : NextWhite d a b) (s : Nat) :
+    (∀ i, source d b s (i+2*2^e) = source d b s i) ∧
+    (∃ j, j < 2^e ∧ source d b s j ≠ source d b s (2^e+j)) := by
   let p := 2^e
   let q := source d b s
   have child : PeriodFrom (d (a+1)) 0 (2*p) := by
@@ -258,15 +263,28 @@ theorem at_loss (hd : Recurrence d) (clocks : PrefixClocks d)
     apply unequal_at_loss hd ab.2.1 loss lt s
     rw [←trans]
     exact fun i _ => same i
-  have fit (k : Nat) (miss : ¬ Catch d a b k) : Live (source d b k) n := by
-    apply (live_iff hd ab.2.1 k (by omega)).mpr
-    rintro ⟨j,l,hj,hl,hr⟩
-    exact miss ⟨j,l,by omega,hl,hr⟩
+  exact ⟨per,different⟩
+
+/-- Any exclusion on one clock transfers to the original two dates.
+No assumption on the second interval. -/
+theorem at_loss_width (hd : Recurrence d) (clocks : PrefixClocks d)
+    (loss : FirstLoss d a e) (ab : NextWhite d a b) (s : Nat)
+    (room : a+w ≤ b) (exclude : ∀ q, ¬ ClockMissAt q (2^e) w) :
+    Catch d a b s ∨ Catch d a b (s+2^e) := by
+  have trans : offset (source d b s) (2^e) = source d b (s+2^e) := by
+    funext i; simp only [offset,source,Nat.add_assoc]
+  obtain ⟨per,ne⟩ := loss_clock hd clocks loss ab s
   apply Classical.byContradiction
   intro h
-  refine exclude q ⟨per,different,fit s (fun v => h (.inl v)),?_⟩
-  rw [show offset q (2^e) = source d b (s+2^e) from trans]
-  exact fit _ (fun v => h (.inr v))
+  refine exclude _ ⟨per,ne,miss_dry hd ab.2.1 room (fun v => h (.inl v)),?_⟩
+  rw [trans]
+  exact miss_dry hd ab.2.1 room (fun v => h (.inr v))
+
+theorem at_loss (hd : Recurrence d) (clocks : PrefixClocks d)
+    (loss : FirstLoss d a e) (ab : NextWhite d a b) (s : Nat)
+    (room : a+2*n ≤ b) (exclude : ∀ q, ¬ ClockMiss q (2^e) n) :
+    Catch d a b s ∨ Catch d a b (s+2^e) :=
+  at_loss_width hd clocks loss ab s room exclude
 
 /-- Prepend k copies of the same source bit. -/
 def pad (c : Bool) (v : Bits) (k : Nat) : Bits :=
@@ -567,3 +585,86 @@ theorem catch_masks (hd : Recurrence d) (wb : White d b)
   · apply forced hd wb (n:=6) room
     apply rejects_sound (n:=5)
     exact h.symm ▸ no001100
+
+/-! A discrepancy at depth j ≥ 3 forces *both* pulse values if the pair misses.
+The second conclusion uses the two dry readings together. -/
+theorem mixed_at (u : Live x n) (v : Live y n) {j : Nat} (lo : 3 ≤ j)
+    (hi : j ≤ 2*n) (ne : row x j ≠ row y j) (c : Bool) :
+    ∃ i, i < n ∧ pulse x y i = c := by
+  apply Classical.byContradiction
+  intro bad
+  have avoid (i) (hi : i < n) : xor (x i) (y i) ≠ c := fun eq => bad ⟨i,hi,eq⟩
+  cases c with
+  | true =>
+    have f : Same x y n := by
+      intro i h
+      have p := avoid i h
+      revert p; cases x i <;> cases y i <;> decide
+    exact ne (row_eq f j hi)
+  | false =>
+    have f (i) (h : i < n) : x i ≠ y i := by
+      intro eq
+      have p := avoid i h
+      simp [eq] at p
+    obtain ⟨h,g⟩ := flat_of_pulses u v (Nat.le_refl _) f
+    exact ne ((blank h j lo hi).trans (blank g j lo hi).symm)
+
+theorem pulse_period (hd : Recurrence d) (clocks : PrefixClocks d)
+    (loss : FirstLoss d a e) (ab : NextWhite d a b) (s i : Nat) :
+    pulse (source d b s) (source d b (s+2^e)) (i+2^e) =
+    pulse (source d b s) (source d b (s+2^e)) i := by
+  have tr (j : Nat) : source d b (s+2^e) j = source d b s (j+2^e) := by
+    unfold source; rw [show s+2^e+j=s+(j+2^e) by omega]
+  rw [pulse,pulse,tr,tr,show i+2^e+2^e=i+2*2^e by omega,
+      (loss_clock hd clocks loss ab s).1]
+  exact Bool.xor_comm _ _
+
+private theorem reduce_period {p : Nat} (pos : p > 0) (per : ∀ j, x (j+p) = x j) (i : Nat) :
+    ∃ r, r ≤ i ∧ r < p ∧ x r = x i := by
+  induction i using Nat.strongRecOn with
+  | ind i ih =>
+    by_cases lt : i < p
+    · exact ⟨i,Nat.le_refl _,lt,rfl⟩
+    obtain ⟨j,u,v,w⟩ := ih (i-p) (by omega)
+    exact ⟨j,by omega,v,w.trans ((per (i-p)).symm.trans (by rw [show i-p+p=i by omega]))⟩
+
+/-- On an actual first loss, any simultaneous miss has an agreement AND
+a disagreement in the first min(P, floor((b-a-2)/2)) measurements. -/
+theorem deadline (hd : Recurrence d) (clocks : PrefixClocks d)
+    (he : 1 ≤ e) (loss : FirstLoss d a e) (ab : NextWhite d a b)
+    (u : ¬ Catch d a b s) (v : ¬ Catch d a b (s+2^e)) (c : Bool) :
+    ∃ i, i < min (2^e) ((b-a-2)/2) ∧ pulse (source d b s) (source d b (s+2^e)) i = c := by
+  have wide := firstLoss_gap_ge_21_of_pos hd clocks he loss ab
+  have ne : d (a+3) s ≠ d (a+3) (s+2^e) := by
+    obtain ⟨_,delay,_⟩ := firstLoss_cascade_and_immediate_catch hd clocks loss ab
+    obtain ⟨p,hp,H⟩ := clocks (a+3)
+    rw [← H (a+3) (by omega) s (by omega),← H (a+3) (by omega) (s+2^e) (by omega),
+        show s+2^e+p=s+p-1+2^e+1 by omega,show s+p=s+p-1+1 by omega]
+    -- Both delayed readings use the same previous phase.
+    simp only [Nat.add_sub_cancel,delay,loss.flip,Bool.not_not]
+    cases d (a+1) (s+p-1) <;> decide
+  let n := (b-a-2)/2
+  have room : a+2*n ≤ b := by unfold n; omega
+  have neq : row (source d b s) (b-(a+3)) ≠ row (source d b (s+2^e)) (b-(a+3)) := by
+    rw [read_source hd ab.2.1 _ _ (by omega),read_source hd ab.2.1 _ _ (by omega),
+      show b-(b-(a+3))=a+3 by omega]
+    exact ne
+  obtain ⟨i,hi,h⟩ := mixed_at (n:=n) (miss_dry hd ab.2.1 room u)
+    (miss_dry hd ab.2.1 room v) (by omega) (by unfold n; omega) neq c
+  obtain ⟨j,l,r,u'⟩ := reduce_period (Nat.two_pow_pos e) (pulse_period hd clocks loss ab s) i
+  exact ⟨j,by unfold n at hi; omega,u'.trans h⟩
+
+/-- A conditional hit on the original pair, for unbounded clocks.
+In particular, a complementary closing source always suffices. -/
+theorem hit_of_constant (hd : Recurrence d) (clocks : PrefixClocks d)
+    (he : 1 ≤ e) (loss : FirstLoss d a e) (ab : NextWhite d a b)
+    (allSame : ∀ i, i < min (2^e) ((b-a-2)/2) →
+      pulse (source d b s) (source d b (s+2^e)) i = c) :
+    Catch d a b s ∨ Catch d a b (s+2^e) := by
+  apply Classical.byContradiction
+  intro bad
+  obtain ⟨i,hi,h⟩ := deadline hd clocks he loss ab (s:=s)
+    (fun h => bad (.inl h)) (fun h => bad (.inr h)) (!c)
+  rw [allSame i hi] at h
+  cases c <;> contradiction
+end Ruliology.CellularAutomata.Rule30WhiteMasks
