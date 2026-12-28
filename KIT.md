@@ -1,14 +1,14 @@
-<!-- kit-commit: 402ede6 2026-12-28 -->
+<!-- kit-commit: 3afb4f3 2026-12-28 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `402ede6` (main, 2026-12-28),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `3afb4f3` (main, 2026-12-28),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,046 modules under `lean/Ruliology/` (211 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 13:39 UTC on 28 December the portal held 768 entries, 764 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,060 modules under `lean/Ruliology/` (217 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 22:38 UTC on 28 December the portal held 775 entries, 772 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -274,7 +274,13 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   hypotheses for Problem 1. They require cofinal windows under their own endpoint and observation assumptions.
 - `Rule30WesternPhaseReturns` converts the western return hypothesis into an exclusion at periods 2 to 8.
 
+With a leftmost black cell, a fixed-width test on a column's past that eventually decides its eastern neighbour at
+every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). This condition is open at the centre.
+
 ## 4. Barriers: what cannot work
+
+- Without a leftmost black cell, all columns can be aperiodic and omit both 111111 and 101001.
+  Another example has each column omit at least one of four five-bit words (`Rule30SilentColumns`).
 
 - At period nine even one fixed infinite strict west can serve two phases (`Rule30WesternPhaseAmbiguity`).
   A single input bit per tick cannot drive a finite-state decoder of every four-mirror report (`Rule30MirrorLowerBound`).
@@ -548,6 +554,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   (`Rule30BlackRuns`, `Rule30ParametricStripCertificates`); periodic mixtures of black runs of eight or more with
   short white tails, and thirteen families inside a permanent white diode (`Rule30ShieldDiodeMixtures`); 30 certified
   words (`Rule30StripCertificateTable`).
+  For every leftmost-black start and every column, `Rule30BlocksBeforeWhite` excludes u followed by q whites as
+  an eventual period when u contains black, n is its length and q ≥ 100n+255+2^max(0,40n−103900).
+  `Rule30WestwardChains` excludes specified starting neighbours for westward chains of long black runs, and
+  `Rule30ChainWords` removes the neighbour condition given a sufficiently long run of the appropriate colour.
+  `Rule30TwoBlockMixtures` excludes repetitions of any mixture of 000001011111011 and that block followed by 00000101011.
   A mixture of arbitrary payloads with sufficiently long black shields or 0110000 followed by linear white padding transfers its period one column east and is excluded at the singleton centre (`Rule30LinearShieldMixtures`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   If the initial row has a leftmost black, `Rule30PaddedWords` excludes in every column
@@ -648,6 +659,9 @@ In `Rule30TwoBlockCounts`, a black centre with a white left neighbour takes the 
   falls cofinally at each of two distinct residues modulo m. A four-row strip loop shows why checking lag two alone fails for modulus two (`Rule30FallResidues`). With any lag allowed, every 27 consecutive singleton columns
   contain two with falls arbitrarily late on both parities, and every 23 contain one (`Rule30FallParityBands`).
   For any leftmost-black start one site in every five reads every temporal doublet cofinally (`Rule30TemporalPairs`).
+  Each word of length ≤4 returns cofinally in some column of each 58-column band, possibly different columns
+  for different words. Every 50-column band has a single column reading all triples except possibly 111
+  cofinally (`Rule30BandWords`, `Rule30ReturningWords`, leftmost black cell).
   Among any four adjacent horizontal 11 bond streams on the singleton, one is aperiodic. Each records the falls of its right endpoint (`Rule30FourBondAperiodicity`).
 - **Horizontal vocabulary.** In the singleton, the words on sites 0 through −w satisfy H(w) ≥ w + ⌊6w/59⌋ + 1 at
   every width. Proportional width bands give limsup H(w)/w ≥ 117/100, and every fixed extension of the initial age
