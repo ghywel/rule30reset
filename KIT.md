@@ -1,14 +1,14 @@
-<!-- kit-commit: 857d0e9 2026-12-27 -->
+<!-- kit-commit: d21a0ec 2026-12-28 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `857d0e9` (main, 2026-12-27),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `d21a0ec` (main, 2026-12-28),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,033 modules under `lean/Ruliology/` (210 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 20:58 UTC on 27 December the portal held 759 entries, 756 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,039 modules under `lean/Ruliology/` (211 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:27 UTC on 28 December the portal held 767 entries, 763 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -296,6 +296,7 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   Only Rule 30 and its colour conjugate Rule 135 occur as nonconstant elementary targets on all
   rows (`Rule30ElementaryFactors`). No minimal-span window of positive width, sampled with positive
   space and time strides on all rows, evolves affinely over an abelian group (`Rule30AffineFactors`).
+  In the other direction, no group or affine automaton over a finite group has Rule 30 as a factor (`Rule30NoGroupCover`).
   For minimal-span Boolean observations of width w≥2 on all rows, right permutivity excludes
   any local update at positive lag. Bipermutivity excludes even a nonlocal update
   (`Rule30RightPermutiveFactors`). At unit stride and any positive lag k, left permutivity with
@@ -442,7 +443,8 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
   `Rule30SparsePhase` bounds every white count recursively. Above its sparse threshold, the period is
   least and one white phase carries all western changes, sharpening `Rule30FivePairRelay`.
   Any singleton centre period p with R cyclic changes and K black dates satisfies
-  p ≤ min(2^(76R+81), 2^(79K+81)) (`Rule30MarkedPeriods`). An eastern white run of length L at site j
+  p ≤ min(2^(76R+81), 2^(79K+81)) (`Rule30MarkedPeriods`). In every column of any row with a leftmost black cell,
+  p ≤ (R+1)·2^(6R+35) and p ≤ (2K+1)·2^(12K+35) (`Rule30ColumnPeriods`), and black runs have at most 17·11^R cells (`Rule30BlackRunLimit`). An eastern white run of length L at site j
   in that tail obeys log₂ p < 1560(j+p−L)+intercept (`Rule30EasternDeficits`).
 - **White right halves.** If sites ≥0 first turn all white at tick m and site 0 has no consecutive
   blacks through m, the initial right half is one of 36 periodic words and m≤28. Independently,
@@ -725,7 +727,7 @@ fixed score on sites −2 through 9 with Walsh terms only of order ≥4. Its sum
 centre spin sum by at most 296 on any interval (`Rule30FixedWalsh`). One-step scores give the same
 criterion on nine sites at order ≥4 and eleven at order ≥5, with errors at most 24 and 106 against
 the centre sum and twice that sum respectively. No potential of the form spin₀·g(east) reaches
-order four (`Rule30OneStepWalshBarriers`). Problem 2 is also equivalent to sublinear imbalance on [qn,(q+1)n)
+order four (`Rule30OneStepWalshBarriers`). Thirteen sites reach order six, and orders d = 2 to 6 need width at least 2d−1 (`Rule30OrderSixWalsh`). Problem 2 is also equivalent to sublinear imbalance on [qn,(q+1)n)
 for any one fixed positive integer q (`Rule30DilationAndHigherMoments`). In the equivalents catalogue,
 `RowlandConjecture` characterizes the edge-run conjecture by the integer points of the seed orbit
 closure. Equivalently, for 2B≤L the deficit from 2B in the number of seed-cycle states

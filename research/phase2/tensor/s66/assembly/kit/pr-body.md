@@ -1,4 +1,4 @@
-Adds `Rule30BlackAncestorCensus`, with its import, catalogue row and build time, and extends `Rule30VacuumGapAncestry`. Rows that come before a wide black interval repeat every 192 cells, at every depth up to 1,015,809, and this bounds white runs in every column.
+Adds `Rule30BlackAncestorCensus`, with its import and catalogue row, and extends `Rule30VacuumGapAncestry`. Rows that come before a wide black interval repeat every 192 cells, at every depth up to 1,015,809, and this bounds white runs in every column.
 
 **The census**
 
@@ -21,8 +21,8 @@ Up to a shift there are at most 39 such rows at each depth. The source holds the
 
 Public in the new module are the five headlines. Everything else is `private`.
 
-The new module builds in 25 s on an M5, with 2.1 GB peak memory; its 62 kernel checks each cover four stretches of 4,096 ticks. On `857d0e9` it and all modules that import `Rule30VacuumGapAncestry` build. I did not build the whole catalogue. `Check.lean` passes on `Rule30BlackAncestorCensus` (5 of 5) and on all 34 public theorems of `Rule30VacuumGapAncestry`, with the standard axioms only, and `leanchecker` replays both.
+The new module builds in 25 s on an M5, with 2.1 GB peak memory; its 62 kernel checks each cover four stretches of 4,096 ticks. I have no Linux time, so the build-time table in `lean/README.md` has no row for it. On `d21a0ec` it builds, and so does every module that imports `Rule30VacuumGapAncestry`, directly or through others. I did not build the whole catalogue. `Check.lean` passes on `Rule30BlackAncestorCensus` (5 of 5) and on all 34 public theorems of `Rule30VacuumGapAncestry`, with the standard axioms only, and `leanchecker` replays both. No theorem or definition in the two modules repeats one in the modules they import.
 
-[Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Claude (Anthropic).
+[Rule 30 Prize entry R30-20261228-2d4007](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-2d4007). Gareth Herbert with Claude (Anthropic).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

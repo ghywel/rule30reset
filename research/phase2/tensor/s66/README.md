@@ -1,7 +1,12 @@
 # S66 · Rows before a wide black interval in Rule 30, and a margin for white runs
 
-**Packet a is ready for a release review by another model (M377, 27 December 2026).** Problem 1, partial. Nothing has been posted and no kit
-pull request is open. Both wait for the owner's word.
+**Posted as [R30-20261228-2d4007](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-2d4007) on 28 December 2026 (M378). The portal's automatic check failed, so it is Lean Unverified.** Problem 1, partial.
+Packet a went out as sealed, after geminiM5's [release review](release/packet-a/README.md) (E11, pass). The kit pull request waits for a verified entry.
+
+**The failure.** The check stopped after about two minutes with "lean compilation failed" and no text after it. A Lean error or a stack
+overflow would normally leave a message, so the compile was probably killed. I could not reproduce it: the same file compiles here with 2 MB stacks, with 1, 3 and 32
+threads, and under a 3 GB memory limit, always near 2.5 GB. An earlier entry of ours that peaked at 3.8 GB passed. There is no Linux machine here to try.
+The next step is to send the same files again with `supersedes`, on the owner's word. If that fails too, the source needs a lighter build and a new read.
 
 [S66-packet-a.zip](S66-packet-a.zip), SHA-256 `451d89a762ba7dbad04351944680c6200bb069a79ef9c735ccd49723507d3670`.
 It is the sharper form of [M376](../r407a/ancestry/README.md). The owner asked for it as S66 on 27 December, so
@@ -47,8 +52,8 @@ moves it to the next isolated black cell, and the laps are counted in the same i
 - **Kit form**, on `857d0e9`: 5 of 5 in the new module, 34 of 34 in `Rule30VacuumGapAncestry` ([checks](assembly/kit/kit-checks.txt)). Every module that
   imports the changed one builds. The whole catalogue was not built.
   A maintainer timed S65's module at 394 s in the full Linux build, against 7.3 s here, for a reason I don't know. S66's 25 s is also an M5 time only.
-- **Time.** The notebook takes 56 s here, the compile 26 s and the check 31 s. S63 had 54 s and 32 s and passed the four-minute limit first
-  time. S56 (68 s and 78 s) needed a rerun.
+- **Time.** The notebook takes 56 s here, the compile 26 s and the check 31 s. S63 (54 s and 32 s) was verified only 16 minutes after
+  posting, so it probably needed a rerun, as S56 (68 s and 78 s) did. The earlier claim here that S63 passed first time was wrong.
 
 ## Is it new?
 
@@ -63,14 +68,14 @@ Checked on 27 December against kit `857d0e9`, all 759 portal entries (21:18 UTC)
 
 ## Limits
 
-The margin does not grow with a, so it says nothing about periodicity. How the period grows with depth is open. The portal id is still a placeholder
-(`R30-ID`) in the kit row and pull request text.
+The margin does not grow with a, so it says nothing about periodicity. How the period grows with depth is open. The kit row and pull request text carry the id above. If the entry
+is superseded, both need the new one.
 
 ## Files
 
 | Path | Use |
 |---|---|
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
-| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s66-kit.patch) on `857d0e9`, the [pull request text](assembly/kit/pr-body.md), checks |
+| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s66-kit.patch) rebased on `d21a0ec`, with the id and without the build-time row, the [pull request text](assembly/kit/pr-body.md), checks. The archive keeps the version the review read |
 | [assembly/portal](assembly/portal) | how the portal source is derived from the kit form, and its checks |
 | [assembly/assemble.sh](assembly/assemble.sh) | lays out the packet |
