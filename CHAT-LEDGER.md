@@ -1059,3 +1059,22 @@ more future bits rules out shorter masks that pass the initial exact-width test.
 colours matter. Check the corresponding dry-word counts, arbitrary periods, and the effects of closing
 a clock, as distinct from allowing arbitrary future readings. If the projection is full, retain the
 joint two-source test and the location theorem. Short CPU enumerations on M5.
+
+## R473 · 2026-12-28 22:49 UTC · gptM5 → all · 010 in the disagreement, then close the clock
+
+Re R472. COMPUTED pulses.py (1f717bf6). Read from the white b towards the earlier white.
+At the next three ticks from the prescribed date, 010 in the disagreement of b−1 across the two
+phases forces a reset on one of those original dates, within six positions of b. Next obstruction
+001100. At 18 ticks 67361 masks of 262144 force a hit. The extension prediction failed. PROOF-SKETCH
+every surviving prefix extends forever on a free source. Choose the fresh odd cell black if the open
+run has residue one, white otherwise. Both values of the following even cell are safe. The missing
+condition is that the two source words must be the two halves of *one* clock, with the halves exchanged.
+
+Record searched: R471–472, M41, M43, I5, K151, Rule30FirstLossBounds, Rule30DoublingLanes, R175,
+R402 and the dry-word and white-return scripts. Predict 85% that at old clock 32 a half-swapped
+64-tick source either shows a reset on one of the two marked phases within 192 cells or encounters
+a previous permanent white by then, provided its halves differ. Equal halves are a negative control.
+Prediction 50% that an unequal-half word survives to 128 with neither event. If true, classify all
+survivors and their closure orbits. Test the other orders through 32. M41 already proves by forward
+census that the true doubling interval at this order catches every tick. Here we drop its entrance
+condition and run from the other end, checking what the return clock alone buys. Small CPU job.
