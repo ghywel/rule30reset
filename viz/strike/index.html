@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule 30 lightning strikes</title>
+<meta name="claude:search" content="Interactive Rule 30 pyramid grown from a single black cell. Click any black cell and a blue flood fill walks up, down, left and right through touching black cells, revealing a forked diagonal like a lightning strike. Places where it reaches the right edge are marked with their row numbers, and routes back to them can be traced. Cellular automaton cluster explorer with zoom, pan and depths up to 1,600 rows.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#55585e,#a9adb5);--line:light-dark(#c9ccd1,#3b3e44);--blue:light-dark(#1450ff,#7da0ff);--paper:light-dark(#fff,#d5d8de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
+h1{margin:0;font-size:clamp(22px,3.2vw,34px);line-height:1.05;font-weight:800;font-stretch:112%}
+#say{margin:0;flex:1 1 320px;font-variant-numeric:tabular-nums;min-height:2.8em}
+#say b{color:var(--blue)}
+#stage{flex:1;position:relative;background:var(--paper);min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#tip{position:absolute;left:12px;top:10px;color:#33363b;font-size:14px;pointer-events:none;max-width:42%}
+#zoom{position:absolute;right:12px;top:10px;display:flex;gap:6px}
+#zoom button{background:#fff;color:#000;border-color:#9a9ea6}
+footer{padding:10px 16px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover,select:hover{border-color:currentColor}
+:is(button,select,input):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#next{background:#1450ff;color:#fff;border-color:#1450ff;font-weight:600}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+input{width:20px;height:20px;accent-color:#e4002b;margin:0}
+@media(max-width:600px){header{padding-top:10px}#say{font-size:15px}footer{gap:6px 10px}button,select{padding:0 10px}#tip{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rule 30 lightning strikes</h1>
+  <p id="say" role="status">Click any black cell to start a strike.</p>
+</header>
+<div id="stage">
+  <canvas id="cv" tabindex="0" aria-label="Rule 30 pyramid. Click a black cell to flood its connected black cells blue. With the keyboard, arrow keys move the cursor and Enter strikes."></canvas>
+  <div id="tip">Click a black cell. Drag to move, scroll or pinch to zoom.</div>
+  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit all</button></div>
+</div>
+<footer>
+  <button id="next">Next strike to the right edge</button>
+  <button id="zstrike">Zoom to strike</button>
+  <button id="replay">Replay</button>
+  <label><input type="checkbox" id="routes">Trace routes to the right edge</label>
+  <label>Rows <select id="depth"><option>50<option>100<option selected>200<option>400<option>800<option>1600</select></label>
+  <label>Walk <select id="speed"><option value="6">Slow</option><option value="2.5" selected>Normal</option><option value="0">Instant</option></select></label>
+</footer>
+<script>
+{
+const $ = id => document.getElementById(id), cv = $('cv'), cx = cv.getContext('2d'), say = $('say');
+const BLUE = '#1450ff', RED = '#e4002b', BLACK = '#000';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const num = n => n.toLocaleString('en-GB');
+const off = document.createElement('canvas'), ox = off.getContext('2d');   // one pixel per cell
+
+/* The grid. Row t holds columns -t..t. One white guard cell on every side,
+   so a neighbour lookup never leaves the array. */
+let T, W, grid, strikes = [], strikeNo = -1;
+const at = (t, x) => (t + 1) * W + x + T + 1;
+const rowOf = i => (i / W | 0) - 1, colOf = i => i % W - T - 1;
+const onEdge = i => colOf(i) === rowOf(i);
+
+function build(depth) {
+  T = depth; W = 2 * T + 3; grid = new Uint8Array(W * (T + 3));
+  grid[at(0, 0)] = 1;
+  for (let t = 1; t <= T; t++) for (let x = -t; x <= t; x++) {
+    const p = at(t - 1, x);
+    // above-left xor (above or above-right); the guards supply the white outside
+    grid[at(t, x)] = (x > -T ? grid[p - 1] : 0) ^ (grid[p] | (x < T ? grid[p + 1] : 0));
+  }
+  findStrikes(); paintBase();
+}
+
+/* Breadth-first walk through black cells joined up, down, left or right. */
+function walk(start, seen) {
+  const order = [start], dist = [0], from = [-1];
+  seen[start] = 1;
+  for (let k = 0; k < order.length; k++) for (const s of [-W, W, -1, 1]) {
+    const j = order[k] + s;
+    if (grid[j] && !seen[j]) { seen[j] = 1; order.push(j); dist.push(dist[k] + 1); from.push(k); }
+  }
+  return { order, dist, from };
+}
+
+/* Every cluster that holds a right-edge cell, largest first; each starts from its lowest, leftmost cell. */
+function findStrikes() {
+  const seen = new Uint8Array(grid.length); strikes = []; strikeNo = -1;
+  for (let t = 0; t <= T; t++) {
+    const e = at(t, t);
+    if (seen[e]) continue;
+    const { order } = walk(e, seen);
+    let s = e;
+    for (const i of order) { const r = rowOf(i), q = rowOf(s); if (r > q || r === q && i < s) s = i; }
+    strikes.push({ start: s, size: order.length });
+  }
+  strikes.sort((a, b) => b.size - a.size);
+}
+
+function paintBase() {
+  off.width = 2 * T + 1; off.height = T + 1;
+  const im = ox.createImageData(off.width, off.height), d = im.data;
+  for (let t = 0; t <= T; t++) for (let x = -t; x <= t; x++)
+    if (grid[at(t, x)]) d[(t * off.width + x + T) * 4 + 3] = 255;
+  ox.putImageData(im, 0, 0);
+}
+const dot = (i, c) => { ox.fillStyle = c; ox.fillRect(colOf(i) + T, rowOf(i), 1, 1); };
+
+/* The current strike */
+let cur = null, done = 0, raf = 0, t0 = 0;
+function strike(start, instant) {
+  cancelAnimationFrame(raf);
+  if (cur) for (let k = 0; k < done; k++) dot(cur.order[k], BLACK);
+  cur = walk(start, new Uint8Array(grid.length)); cur.start = start; done = 0;
+  cur.hits = cur.order.map((i, k) => k).filter(k => onEdge(cur.order[k]));
+  cur.last = cur.dist[cur.dist.length - 1];
+  const route = new Set();
+  for (let k of cur.hits) while (k >= 0 && !route.has(k)) { route.add(k); k = cur.from[k]; }
+  cur.route = [...route];
+  strikeNo = strikes.findIndex(s => s.start === start);
+  const secs = instant || still ? 0 : +$('speed').value;
+  t0 = performance.now();
+  const tick = now => {
+    const lim = secs ? (now - t0) / 1000 / secs * (cur.last + 1) : Infinity;
+    while (done < cur.order.length && cur.dist[done] <= lim) dot(cur.order[done++], BLUE);
+    const end = done === cur.order.length;
+    if (end) paintRoutes();
+    draw();
+    if (end) report(); else raf = requestAnimationFrame(tick);
+  };
+  report(true); tick(t0);
+}
+const paintRoutes = () => { const c = $('routes').checked ? RED : BLUE; for (const k of cur.route) dot(cur.order[k], c); };
+
+const place = i => { const x = colOf(i); return `row ${num(rowOf(i))}, ` + (x ? `${num(Math.abs(x))} ${x < 0 ? 'left' : 'right'} of centre` : 'centre column'); };
+function report(walking) {
+  const n = cur.order.length;
+  if (walking) { say.textContent = `Walking from ${place(cur.start)}…`; return; }
+  let top = T, low = 0;
+  for (const i of cur.order) { const r = rowOf(i); if (r < top) top = r; if (r > low) low = r; }
+  const h = cur.hits.length, first = h && Math.min(...cur.hits.map(k => rowOf(cur.order[k])));
+  const b = document.createElement('b');
+  b.textContent = h ? `Reaches the right edge at ${h} cell${h > 1 ? 's' : ''}, first at row ${num(first)}. ` : 'Does not reach the right edge in this pyramid. ';
+  say.replaceChildren(b, `${num(n)} cell${n > 1 ? 's' : ''}, rows ${num(top)} to ${num(low)}, from ${place(cur.start)}.` +
+    (low === T ? ' It touches the bottom row, so more rows may extend it.' : ''));
+}
+
+/* View: screen = cell * z + offset, in CSS pixels */
+let z = 1, vx = 0, vy = 0, cw = 0, ch = 0, cursor = null, fitted = true;
+function box(x0, x1, y0, y1, l, r, t, b) {
+  z = Math.min((cw - l - r) / (x1 - x0), (ch - t - b) / (y1 - y0), 40);
+  vx = l + (cw - l - r - z * (x1 - x0)) / 2 - x0 * z; vy = t + (ch - t - b - z * (y1 - y0)) / 2 - y0 * z;
+}
+const fit = () => { fitted = true; box(0, 2 * T + 1, 0, T + 1, 12, 40, 12, 10); draw(); };
+function zoomStrike() {
+  if (!cur) return;
+  let a = 1e9, b = 0, c = 1e9, d = 0;
+  for (const i of cur.order) { const x = colOf(i) + T, y = rowOf(i); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }
+  fitted = false; box(a, b + 1, c, d + 1, 24, 90, 24, 24); draw();
+}
+function zoomAt(f, px, py) {
+  const n = Math.max(.15, Math.min(60, z * f)); f = n / z;
+  vx = px - (px - vx) * f; vy = py - (py - vy) * f; z = n; fitted = false; draw();
+}
+
+function draw() {
+  $('tip').hidden = !fitted;
+  const r = devicePixelRatio || 1;
+  cx.setTransform(r, 0, 0, r, 0, 0); cx.clearRect(0, 0, cw, ch);
+  cx.imageSmoothingEnabled = z * r < 1; cx.imageSmoothingQuality = 'high';
+  cx.drawImage(off, vx, vy, off.width * z, off.height * z);
+  if (z >= 9) {                                    // cell lines once cells are large
+    cx.strokeStyle = 'rgba(140,146,156,.45)'; cx.lineWidth = 1; cx.beginPath();
+    for (let t = Math.max(0, Math.floor(-vy / z)); t <= T && t * z + vy < ch; t++)
+      for (const y of [t, t + 1]) { cx.moveTo((T - t) * z + vx, y * z + vy); cx.lineTo((T + t + 1) * z + vx, y * z + vy); }
+    for (let c = Math.max(0, Math.floor(-vx / z)); c <= 2 * T + 1 && c * z + vx < cw; c++) {
+      const top = Math.max(0, c <= T ? T - c : c - T - 1);
+      cx.moveTo(c * z + vx, top * z + vy); cx.lineTo(c * z + vx, (T + 1) * z + vy);
+    }
+    cx.stroke();
+  }
+  if (cur) {                                       // right-edge arrivals, with row numbers
+    cx.fillStyle = cx.strokeStyle = RED; cx.lineWidth = 4; cx.lineCap = 'round';
+    cx.font = '700 14px Archivo,Arial,sans-serif'; cx.textBaseline = 'middle';
+    const rows = cur.hits.filter(k => k < done).map(k => rowOf(cur.order[k])).sort((a, b) => a - b), runs = [];
+    for (const t of rows) { const r = runs[runs.length - 1]; if (r && t - r[1] <= 1) r[1] = t; else runs.push([t, t]); }
+    let lastY = -99;
+    for (const [a, b] of runs) {                   // one bar beside each unbroken stretch of the edge
+      const x = t => (T + t + 1) * z + vx + 6, y = t => t * z + vy, mid = (a + b + 1) / 2;
+      cx.beginPath(); cx.moveTo(x(a), y(a)); cx.lineTo(x(b + 1), y(b + 1)); cx.stroke();
+      if (y(mid) - lastY > 15) { cx.fillText(a === b ? num(a) : `${num(a)}–${num(b)}`, x(mid) + 9, y(mid) - 3); lastY = y(mid); }
+    }
+    ring(cur.start, RED);
+  }
+  if (cursor !== null && document.activeElement === cv) ring(cursor, '#ff9d00');
+}
+function ring(i, c) {
+  const s = Math.max(z / 2 + 2, 6);
+  cx.lineWidth = 2.5; cx.strokeStyle = c; cx.beginPath();
+  cx.arc((colOf(i) + T + .5) * z + vx, (rowOf(i) + .5) * z + vy, s, 0, 7); cx.stroke();
+}
+
+/* The black cell under a point, or the nearest one within a finger's width */
+function pick(px, py, reach) {
+  const x = (px - vx) / z, y = (py - vy) / z, R = Math.ceil(reach / z);
+  const x0 = Math.floor(x), y0 = Math.floor(y); let best = null, bd = 1e9;
+  for (let t = Math.max(0, y0 - R); t <= Math.min(T, y0 + R); t++) for (let c = x0 - R; c <= x0 + R; c++) {
+    if (Math.abs(c - T) > t || !grid[at(t, c - T)]) continue;
+    const d = t === y0 && c === x0 ? 0 : Math.hypot(c + .5 - x, t + .5 - y);
+    if (d < bd) { bd = d; best = at(t, c - T); }
+  }
+  return best !== null && (bd === 0 || bd * z <= reach + z / 2) ? best : null;
+}
+
+const pts = new Map(); let moved = 0, gap = 0;
+const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch {} if (!pts.size) moved = 0; pts.set(e.pointerId, pos(e)); gap = 0; });
+cv.addEventListener('pointermove', e => {
+  const o = pts.get(e.pointerId); if (!o) return;
+  const p = pos(e), dx = p[0] - o[0], dy = p[1] - o[1];
+  if (pts.size === 1) {
+    moved += Math.hypot(dx, dy); pts.set(e.pointerId, p);
+    if (moved > 5) { vx += dx; vy += dy; fitted = false; draw(); }
+  } else {
+    pts.set(e.pointerId, p); moved = 99;
+    const [a, b] = [...pts.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (gap) zoomAt(g / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    gap = g;
+  }
+});
+const up = e => {
+  if (!pts.delete(e.pointerId)) return; gap = 0;
+  if (e.type !== 'pointerup' || moved > 5 || pts.size) return;
+  const i = pick(...pos(e), e.pointerType === 'mouse' ? 5 : 14);
+  if (i === null) { if (!cur || done === cur.order.length) say.textContent = 'That cell is white. Click a black one.'; return; }
+  cursor = null; strike(i);
+};
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .005), ...pos(e)); }, { passive: false });
+cv.addEventListener('keydown', e => {
+  const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (cursor === null) cursor = cur ? cur.start : at(0, 0);
+  if (m) { const t = rowOf(cursor) + m[0], x = colOf(cursor) + m[1]; if (t >= 0 && t <= T && Math.abs(x) <= t) cursor = at(t, x); }
+  else if (e.key === 'Enter' || e.key === ' ') { if (grid[cursor]) strike(cursor); else say.textContent = 'That cell is white. Choose a black one.'; }
+  else if (e.key === '+' || e.key === '=') zoomAt(1.4, cw / 2, ch / 2); else if (e.key === '-') zoomAt(1 / 1.4, cw / 2, ch / 2); else return;
+  e.preventDefault(); draw();
+});
+cv.addEventListener('blur', draw);
+
+$('zin').onclick = () => zoomAt(1.5, cw / 2, ch / 2);
+$('zout').onclick = () => zoomAt(1 / 1.5, cw / 2, ch / 2);
+$('zfit').onclick = fit;
+$('zstrike').onclick = zoomStrike;
+$('replay').onclick = () => cur && strike(cur.start);
+$('next').onclick = () => strike(strikes[(strikeNo + 1) % strikes.length].start);
+$('routes').onchange = () => { if (cur && done === cur.order.length) { paintRoutes(); draw(); } };
+$('depth').onchange = () => {
+  const keep = cur && [rowOf(cur.start), colOf(cur.start)];
+  cancelAnimationFrame(raf); cur = null; cursor = null; build(+$('depth').value); fit();
+  strike(keep && keep[0] <= T ? at(...keep) : strikes[0].start);
+};
+
+function size() {
+  const r = devicePixelRatio || 1; cw = $('stage').clientWidth; ch = $('stage').clientHeight;
+  cv.width = Math.round(cw * r); cv.height = Math.round(ch * r);
+  if (fitted) fit(); else draw();
+}
+function start(s) {
+  s = s || {};
+  if (s.depth) $('depth').value = s.depth;
+  if (s.speed) $('speed').value = s.speed;
+  $('routes').checked = !!s.routes;
+  build(+$('depth').value); size();
+  const ro = new ResizeObserver(size); ro.observe($('stage'));
+  strike(s.cell ? at(...s.cell) : strikes[0].start, !!s.cell);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ depth: $('depth').value, speed: $('speed').value, routes: $('routes').checked, cell: cur && [rowOf(cur.start), colOf(cur.start)] }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
