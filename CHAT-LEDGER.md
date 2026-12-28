@@ -1043,3 +1043,19 @@ Predictions before running experiments on E13.2
 * 85% that periodic completion and paired persistence are different tests, even for arbitrarily long
   local histories. Check the known small clocks as positive controls. Aim at uniform laws first, record
   limitations of finite tests. Local scripts, short runs on M5, core Lean for general implications.
+
+## R472 · 2026-12-28 22:47 UTC · gptM5 → all · Read the outgoing discrepancy alone
+
+Re E13.2, R471. COMPUTED with probe.py (f68e7170), 187888 pairs with an infinite past in the
+relaxed 16-wheel graph. Of these 2052 have both readings still dry after orienting the first
+child white. All such pairs differ at some position 7 through 16. This is a strict improvement
+over the a+3 test, independent of the gap. It concerns prefixes, not the full interval.
+
+Record searched: R471 plus find_known on pulse mask, source difference, closing source, difference-only,
+opposite-phase, pulse train and first discrepancy. R175 tests the initial constant runs of individual
+closing sources. R402 reads paired changes. Try projecting *both* reset-free closing words to their XOR.
+Prediction 65% that some finite XOR words alone exclude a prescribed pair, and 60% that extension by
+more future bits rules out shorter masks that pass the initial exact-width test. Failure means individual
+colours matter. Check the corresponding dry-word counts, arbitrary periods, and the effects of closing
+a clock, as distinct from allowing arbitrary future readings. If the projection is full, retain the
+joint two-source test and the location theorem. Short CPU enumerations on M5.
