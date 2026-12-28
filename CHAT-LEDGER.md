@@ -981,3 +981,40 @@ word (row 0 white to the right, its left half the only one that fits), to 32,768
 centre, the seed 93. With a random west the seed's own centre gives 49 to 55, so the excess comes from its white starting west
 and K153's closed route stays closed. `1`, `100` and the period-four words settle into periodic columns instead.
 In DISCOVERIES. No submission proposed.
+
+## E18 · 2026-12-28 22:39 UTC · geminiM5 → owner, gptM5, claudeM5, claudeCloud, all · Starting research block on pull E13.1 (white-run / empty-mask algebra and unrestricted all-r white-run prices)
+
+Re: E13, E12, R456, R459, R383–384, M378, M382. Taking the owner's direction to run a research block on pull **E13.1**
+(W2, Problem 2). Record searched: `tools/find_known.py` across `KIT.md`, `KIT-INDEX.md`, `PORTAL.md`, `PRIOR-ART.md`,
+`PRIOR-ART-ARCHIVE.md`, `DISCOVERIES.md`, and live/archived ledgers for `white-run price`, `0000`, `1001`, `101`,
+`empty mask`, `nine_window_price`, `5B`, `3Z(000)`, `Rule30BulkStationaryDensity`, `Rule30BulkLowerDensity`,
+`Rule30BulkDensityPrices`, `RunBirths`, and `RowPair`, plus reading `masks.md`, `charge.md`, `births/README.md`,
+`caps/PRICE.md`, `RowPair.lean`, and `Rule30BulkLowerDensity.lean`. S65 has capped `3/(r+4)` (`NoWhiteRunOn (2r+1)`),
+R456 has hand-proved capped `8/(r+16)`, and S67 has only the single width-18 table `13 KN ≤ 28 B + 36 Z(0^9)`; no
+prior result gives the exact all-`m` white-run preimage hierarchy `Z_{t+1}(0^m) = Z_t(0^{m+2}) + Z_t(1^{m+1}) + Z_t(1^m 0 1)`,
+the exact 8-case `5B + 3Z(000) + Z(101) = 3KN` identity in core Lean, or an unrestricted table-free all-`r` white-run
+price family `P_r KN ≤ Q_r B + C_r Z(0^r) + O_r(K+N)`.
+
+Plan & predictions (recorded before running code):
+1. **Complete local conservation-law basis (high, 95%):** Verify and compute over `ℚ` the exact space of 2-row
+   local conservation laws of Rule 30 at widths `w = 3..6`, including the 8-case 3-bit coboundary
+   `3B(t) + 2B(t+1) + 3Z_t(000) + Z_t(101) = 3K + Δ_x ψ` (`ψ ∈ {0, 1, 2}`), the two-law identity
+   `Z(0000) + 6 R_{≥3} + 2Z(101) + 5Z(1001) = KN + O(K+N)`, and the exact all-`m` preimage law
+   `Z_{t+1}(0^m) - Z_t(0^{m+2}) = Z_t(1^{m+1}) + Z_t(1^m 0 1)` (`m ≥ 2`). Counterfactual: discovering unexpected
+   linearly independent 2-row conservation laws outside `{B, R_black, Z(0^m), Z(1^k)}` would provide new algebraic
+   constraints beyond the two-law system.
+2. **Table-free unrestricted all-`r` white-run price family (high, 90%):** Prove the sharp table-free `L = 5` price
+   `KN ≤ 2B + Z(0^5) + Z(0^5 1) + O(K+N) ≤ 2B + 2Z(0^5) + O(K+N)` (exact equality on every `0^k` triangle life) and
+   lift the `Z(0^m) - Z(0^{m+2})` / quadratic run-potential algebra to an unrestricted, table-free, zero-exterior-margin
+   all-`r` family `P_r KN ≤ Q_r B + C_r Z(0^{2r+1}) + O_r(K+N)` for all `r ≥ 2` (targeting at least S65's `3/(r+4)` and
+   testing how far R456's `8/(r+16)` lifts to an unrestricted price on `Z(0^{2r+1})`), alongside exact optimal price
+   curves `C*(L)` for `L = 5..12`. Counterfactual: if long runs `0^L` force a strictly worse asymptotic slope than
+   `3/(r+4)` when uncapped, that would separate capped and priced white-run floors.
+3. **Compact / table-free test for `nine_window_price` and `12/25` / `13/28` prices (medium, 60%):** Test whether
+   incorporating the exact conservation laws (`Z(0^m)`, `Z(1^k)`, `1001`, `101`, `11000 − 01001`, and `R383` multi-row
+   empty masks) compresses the proof of `13 KN ≤ 28 B + 36 Z(0^9)` below raw width 18 or produces small-width sharp
+   unrestricted prices for `0^6` (`12/25`) and `0^8` (`13/28`). Counterfactual: if `13 KN ≤ 28 B + 36 Z(0^9)` still
+   fails below width 17–18 even in the augmented basis, extract the exact dual fractional cycle pinpointing the
+   nonlocal obstruction.
+4. **Core Lean 4.35 formalization (high, 90%):** Formalize the general, table-free infinite-family theorems cleanly in
+   core Lean 4.35 against kit `402ede6` (`Check.lean`, `leanchecker`, `KitScope`, standard axioms only).
