@@ -22,6 +22,6 @@ There are no finite tables. The module builds in about 1 s on an M5. `lake build
 
 This does not decide a prize problem.
 
-[Rule 30 Prize entry R30-20261228-d29d26](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-d29d26). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
+[Rule 30 Prize entry R30-20261228-53977c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-53977c). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

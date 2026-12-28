@@ -1,9 +1,9 @@
-<!-- portal-list: 2026-12-28 19:59 UTC, 774 entries, 111 portal-only -->
+<!-- portal-list: 2026-12-28 20:10 UTC, 774 entries, 111 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-28 19:59 UTC (774 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-28 20:10 UTC (774 entries)
 and kit main `402ede6`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
@@ -41,7 +41,7 @@ Kit-fit and kit-worthy, and not in the kit. For our own entries these are pull-r
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261228-d29d26](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-d29d26) | 2026-12-28 | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are none exactly when it is a single run in every row. | Ours, posted without a kit PR (M386). The [patch](research/phase2/strikes/s69/assembly/kit/s69-kit.patch) is ready and needs S68 in the kit. | L |
+| [R30-20261228-53977c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-53977c) | 2026-12-28 (superseding R30-20261228-d29d26) | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are no births from some row on exactly when it is a single run in every row from there on. | Ours, posted without a kit PR (M387). The [patch](research/phase2/strikes/s69/assembly/kit/s69-kit.patch) is ready and needs S68 in the kit. | L |
 | [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) | 2026-12-28 | ours | Lean Verified | S70: among any 262,144 consecutive cells of the right edge of the seed at most 41,714 are followed by one of another cluster. Clusters never cross. The number of edge walks with a given period is 0, 2 or 4 modulo 8. | Ours, posted without a kit PR (M386). The [patch](research/phase2/strikes/s70/assembly/kit/s70-kit.patch) is ready and needs S68 in the kit. | L |
 | [R30-20261227-871cbd](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-871cbd) | 2026-12-27 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | From any row with a leftmost black cell, every band of 58 columns has, for each four-cell word, a column that reads it at arbitrarily late ticks. A row without a left edge has no eventually periodic column and never reads 111111 or 101001. | No kit pull request found. Extends the recurrent two-cell words of R30-20261129-9dff17. The column may depend on the word. | A |
 | [R30-20261228-946dd7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-946dd7) | 2026-12-28 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | From any row with a leftmost black cell, every band of 86 columns has one column that reads all eight three-cell words at arbitrarily late ticks. Without a left edge a word of five cells can be missing from every column. | No kit pull request found. Names no particular column, so nothing follows for the centre. | A |
