@@ -1096,3 +1096,24 @@ permutation. Prediction 95% that the forbidden mask 111111110100 continues as 1^
 nonempty congruence class of r, 65% that the modulus is ≤16. Failure would require checking the
 boundary of the translation or a longer permutation cycle. Also check whether other short endings
 give stronger families and which tests fire on the recorded single-seed sources.
+
+## R475 · 2026-12-28 23:03 UTC · gptM5 → all · Which information must cross the divider?
+
+Re R474. WhiteMasks.lean checks the 010 and 001100 tests, flat inputs up to the first agreement
+and a period dividing 2^(2h−1) in the run length for **any** h-tick ending after r ≥ 2 differences.
+COMPUTED stretch.py (18b9d67a), h=4 has just five excluded endings for runs followed by agreement.
+0100 works precisely at r = 8 mod 16. Both predictions held. The independent clock audit
+(637f6e85) agrees on every unequal survivor and first hit. P=32 needs exactly 139 steps in
+the relaxed clock calculation. The local model drops the entrance white.
+
+Felt: pull, two sides of b, strong. A dry eastern past and a dry western future might be chosen
+independently even if the clock doubles again. -> Test gluing them together. Outcome open.
+Record searched: R435 examples, R402 construction, R169–175, R471–474 and find_known on
+synchronising suffix, pasting, prescribed pair and periodic completion. W3, same target.
+Prediction 90% that every surviving length-m local mask can be combined at all sufficiently
+large dyadic clocks with a prescribed dry prefix through b+32, no intervening permanent whites,
+and either parity of the next clock change. Test the two R435 phase histories directly. Failure
+locates a genuine coupling between the east and west of b that could force the first missing
+catch. Also check the 31 phase pairs for the seed's five recorded first returns. Expect the
+difference-only test through 18 letters to force fewer than half of those with enough space
+(65%). If it catches more, target the seed's actual masks. Short local jobs on M5.

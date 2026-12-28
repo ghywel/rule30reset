@@ -267,3 +267,303 @@ theorem at_loss (hd : Recurrence d) (clocks : PrefixClocks d)
   refine exclude q ⟨per,different,fit s (fun v => h (.inl v)),?_⟩
   rw [show offset q (2^e) = source d b (s+2^e) from trans]
   exact fit _ (fun v => h (.inr v))
+
+/-- Prepend k copies of the same source bit. -/
+def pad (c : Bool) (v : Bits) (k : Nat) : Bits :=
+  fun i => if i < k then c else v (i-k)
+
+def Flat (x : Bits) (k : Nat) : Prop := ∀ i, i < k → x i = x 0
+
+variable {k : Nat} {c : Bool}
+
+theorem unroll (x : Bits) (k : Nat) : row x (k+2) =
+    xor (row (offset x 1) k) (row x (k+1) || row x k) := by
+  unfold row offset; rw [shift_back x 1 k 0]; rfl
+
+theorem initial (x : Bits) : row x 0 = false ∧ row x 1 = x 0 ∧ row x 2 = x 0 := by
+  refine ⟨rfl,rfl,?_⟩
+  rw [unroll]
+  change xor false (x 0 || false) = x 0
+  simp
+
+/-- Immediately after a constant record of k source ticks. -/
+theorem boundary (hk : 0 < k) (f : Flat x k) :
+    row x (2*k+1) = xor (x 0) (x k) ∧
+    row x (2*k+2) = (xor (x 0) (x k) && (xor (x 0) (decide (k%2=0)))) := by
+  induction k generalizing x with
+  | zero => omega
+  | succ k ih =>
+    by_cases z : k=0
+    · subst k
+      change row x (1+2) = _ ∧ row x (2+2) = _
+      rw [unroll  x 2,unroll x 1,(initial _).2.2,(initial _).2.1,
+          (initial _).2.2,(initial _).2.1]
+      simp only [offset,Nat.add_zero]
+      cases x 0 <;> cases x 1 <;> decide
+    have w := ih (x := x) (by omega) (fun i hi => f _ (by omega))
+    have v := ih (x := offset x 1) (by omega) (by
+      intro i h
+      unfold offset
+      rw [Nat.add_zero,f (1+i) (by omega), f 1 (by omega)])
+    simp only [offset,Nat.add_zero, Nat.add_comm 1 k, f 1 (by omega)] at v
+    rw [f k (by omega),Bool.xor_self,Bool.false_and] at w
+    rw [show 2*(k+1)+1=2*k+1+2 by omega, show 2*(k+1)+2=2*k+2+2 by omega]
+    rw [unroll x (2*k+2),unroll x (2*k+1),w.1,w.2,v.1,v.2]
+    have even : decide ((k+1)%2=0) = !decide (k%2=0) := by
+      apply Bool.eq_iff_iff.mpr; simp; omega
+    rw [even]
+    cases x 0 <;> cases x (k+1) <;> cases decide (k%2=0) <;> decide
+
+theorem blank (f : Flat x k) (j : Nat) (lo : 3 ≤ j) (hi : j ≤ 2*k) :
+    row x j = false := by
+  let i := (j-1)/2
+  have w := boundary (x:=x) (show 0 < i by unfold i; omega)
+    (fun z hz => f _ (by unfold i at hz; omega))
+  rw [f i (by unfold i; omega),Bool.xor_self,Bool.false_and] at w
+  rcases (show j=2*i+1 ∨ j=2*i+2 by unfold i; omega) with h|h
+  · rw [h,w.1]
+  · rw [h,w.2]
+
+private theorem parity (f : Flat x k) (hk : 0 < k) (change : x k ≠ x 0)
+    (u : Live x n) (room : k < n) :
+    x 0 ≠ decide (k%2=0) := by
+  have v := boundary hk f
+  have w : xor (x 0) (x k) = true := by
+    revert change; cases x k <;> cases x 0 <;> decide
+  rw [w,Bool.true_and] at v
+  intro q
+  rw [q,Bool.xor_self] at v
+  refine u (2*k) 1 (by omega) ⟨by decide,?_,?_,v.2⟩
+  · by_cases small : k=1
+    · subst k; exact (initial x).2.2.trans q
+    · exact blank f _ (by omega) (by omega)
+  · intro i hi; rw [show i=0 by omega]; exact v.1
+
+/-- If both dates miss, the first run of discrepancies can only be a pair
+of constant blocks. A simultaneous colour change would close a singleton. -/
+theorem flat_of_pulses (u : Live x n) (v : Live y n) (room : k ≤ n)
+    (h : ∀ i, i < k → x i ≠ y i) : Flat x k ∧ Flat y k := by
+  induction k with
+  | zero => exact ⟨fun _ hi => by omega, fun _ hi => by omega⟩
+  | succ k ih =>
+    obtain ⟨f,g⟩ := ih (by omega) (fun i hi => h i (by omega))
+    have a := h 0 (by omega)
+    have b := h k (by omega)
+    have same : x k = x 0 ↔ y k = y 0 := by
+      revert a b; cases x k <;> cases y k <;> cases x 0 <;> cases y 0 <;> decide
+    have eq : x k = x 0 := by
+      apply Classical.byContradiction
+      intro bad
+      have pos : 0 < k := by by_cases z : k = 0; · exact (bad (by rw [z])).elim
+                             omega
+      have q := parity f pos bad u (by omega)
+      have w := parity g pos (fun e => bad (same.mpr e)) v (by omega)
+      revert a q w
+      cases x 0 <;> cases y 0 <;> cases decide (k%2=0) <;> decide
+    constructor
+    · intro i hi; by_cases l : i=k
+      · rw [l,eq]
+      · exact f _ (by omega)
+    · intro i hi; by_cases l : i=k
+      · rw [l,same.mp eq]
+      · exact g _ (by omega)
+
+theorem pad_flat (c : Bool) (v : Bits) (k : Nat) : Flat (pad c v k) k := by
+  intro i hi; unfold pad; rw [ite_eq_left hi,ite_eq_left (by omega)]
+
+/-- Zero is the final white of the blank interval when k ≥ 2. -/
+def tail (c : Bool) (v : Bits) (k j : Nat) := row (pad c v k) (2*k+j)
+
+theorem tail_zero (c : Bool) (v : Bits) (hk : 2 ≤ k) : tail c v k 0 = false :=
+  blank (pad_flat c v k) _ (by omega) (by omega)
+
+private theorem pad_offset (c : Bool) (v : Bits) (k : Nat) :
+    offset (pad c v (k+1)) 1 = pad c v k := by
+  funext i; unfold offset pad
+  simp only [show (1+i<k+1) = (i<k) from propext (by omega),show 1+i-(k+1) = i-k by omega]
+
+theorem tail_first (c : Bool) (v : Bits) (hk : 1 ≤ k) :
+    tail c v (k+1) 1 = tail c v k 1 := by
+  unfold tail
+  rw [show 2*(k+1)+1=2*k+1+2 by omega,unroll,pad_offset,
+      blank (pad_flat c v (k+1)) (2*k+1+1) (by omega) (by omega),
+      blank (pad_flat c v (k+1)) (2*k+1) (by omega) (by omega)]
+  simp
+
+/-- One additional initial tick applies the inverse triangular update. -/
+theorem tail_step (c : Bool) (v : Bits) (k j : Nat) :
+    tail c v (k+1) (j+2) =
+      xor (tail c v k (j+2)) (tail c v (k+1) (j+1) || tail c v (k+1) j) := by
+  unfold tail
+  rw [show 2*(k+1)+(j+2)=2*(k+1)+j+2 by omega, unroll, pad_offset,
+      show 2*(k+1)+j=2*k+(j+2) by omega,show 2*k+(j+2)+1=2*(k+1)+(j+1) by omega]
+
+private theorem twice {s : Bits} {p : Nat} (h : ∀ r, 2 ≤ r → s (r+p) = s r) (k : Nat)
+    (hk : 2 ≤ k) : s (k+p*2) = s k := by
+  rw [show k+p*2=k+p+p by omega,h _ (by omega),h _ hk]
+
+private theorem double_period {s input : Bits} {p : Nat}
+    (step : ∀ r, 2 ≤ r → s (r+1) = xor (s r) (input r))
+    (hp : ∀ r, 2 ≤ r → input (r+p) = input r) (k : Nat) (hk : 2 ≤ k) :
+    s (k+p*2) = s k := by
+  have f (m : Nat) : xor (s (k+m+p)) (s (k+m)) = xor (s (k+p)) (s k) := by
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      rw [show k+(m+1)+p=k+m+p+1 by omega,show k+(m+1)=k+m+1 by omega,
+          step _ (by omega),step (k+m) (by omega),hp _ (by omega),← ih]
+      cases s (k+m+p) <;> cases s (k+m) <;> cases input (k+m) <;> rfl
+  have l := f p
+  rw [show k+p*2=k+p+p by omega]
+  revert l; cases s (k+p+p) <;> cases s (k+p) <;> cases s k <;> decide
+
+theorem tail_period (c : Bool) (v : Bits) (l j k : Nat) (hk : 2 ≤ k) (hj : j ≤ l+1) :
+    tail c v (k+2^l) j = tail c v k j := by
+  induction l generalizing k j with
+  | zero =>
+    by_cases eq : j=0
+    · subst j; rw [tail_zero c v hk, tail_zero c v (by omega)]
+    rw [show j=1 by omega]; exact tail_first c v (by omega)
+  | succ l ih =>
+    rw [Nat.pow_succ]
+    by_cases lo : j ≤ l+1
+    · exact twice (s:=fun r => tail c v r j) (fun r hr => ih _ _ hr lo) _ hk
+    rw [show j=l+2 by omega]
+    apply double_period (s:=fun r => tail c v r (l+2))
+      (input:=fun r => tail c v (r+1) (l+1) || tail c v (r+1) l)
+      (fun r _ => tail_step c v r l) _ _ hk
+    intro r hr
+    rw [show r+2^l+1=r+1+2^l by omega,ih (l+1) _ (by omega) (by omega),
+        ih l _ (by omega) (by omega)]
+
+theorem live_tail (c : Bool) (v : Bits) (hk : 2 ≤ k) (h : Nat) :
+    Live (pad c v k) (k+h) ↔ Dry (tail c v k) (2*h) := by
+  let q := pad c v k
+  constructor
+  · rintro u j l le ⟨hr,h0,h1,h2⟩
+    refine u (2*k+j) l (by omega) ⟨hr,h0,?_,?_⟩
+    · intro i hi; rw [show 2*k+j+1+i=2*k+(j+1+i) by omega]; exact h1 i hi
+    · rw [show 2*k+j+1+l=2*k+(j+1+l) by omega]; exact h2
+  · rintro v' j l le ⟨hr,h0,h1,h2⟩
+    by_cases hge : 2*k ≤ j
+    · refine v' (j-2*k) l (by omega) ⟨hr,?_,?_,?_⟩
+      · rw [tail,show 2*k+(j-2*k)=j by omega]; exact h0
+      · intro i hi; rw [tail,show 2*k+(j-2*k+1+i)=j+1+i by omega]; exact h1 i hi
+      · rw [tail,show 2*k+(j-2*k+1+l)=j+1+l by omega]; exact h2
+    have z (i : Nat) (hi : 3 ≤ i) (hj : i ≤ 2*k) : row q i = false :=
+      blank (pad_flat c v k) i hi hj
+    have a1 := h1 0 (by omega)
+    have small : j ≤ 1 := by
+      by_cases bo : 2 ≤ j
+      · exfalso; exact Bool.noConfusion ((z (j+1) (by omega) (by omega)).symm.trans a1)
+      · omega
+    have pair : row q 2 = row q 1 := (initial q).2.2.trans (initial q).2.1.symm
+    by_cases jj : j=1
+    · subst j; rw [show 1+1+0=2 by omega,pair,h0] at a1; contradiction
+    have jj0 : j=0 := by omega
+    subst j
+    by_cases one : l=1
+    · subst l; rw [show 0+1+1=2 by omega,pair] at h2
+      exact Bool.noConfusion (h2.symm.trans a1)
+    · exact Bool.noConfusion ((z 3 (by omega) (by omega)).symm.trans (h1 2 (by omega)))
+
+theorem live_period (c : Bool) (v : Bits) (hk : 2 ≤ k) (h : Nat) :
+    Live (pad c v (k+2^(2*h-1))) (k+2^(2*h-1)+h) ↔ Live (pad c v k) (k+h) := by
+  rw [live_tail _ _ (Nat.le_trans hk (Nat.le_add_right _ _)),live_tail _ _ hk]
+  have same (j) (hj : j ≤ 2*h) := tail_period c v (2*h-1) j k hk (by omega)
+  exact ⟨dry_congr same, dry_congr fun j hj => (same j hj).symm⟩
+
+theorem flat_pad (f : Flat x k) : pad (x 0) (offset x k) k = x := by
+  funext i; unfold pad offset
+  split
+  · exact (f i (by omega)).symm
+  · rw [show k+(i-k)=i by omega]
+
+theorem admits_pad (z : Bits) (hk : 2 ≤ k) (h : Nat) :
+    Admits (pad true z k) (k+h) ↔ ∃ (c : Bool) (u v : Bits),
+      Live (pad c u k) (k+h) ∧ Live (pad (!c) v k) (k+h) ∧ Same (pulse u v) z h := by
+  constructor
+  · rintro ⟨x,y,u,v,p⟩
+    have diff (i : Nat) (hi : i < k) : x i ≠ y i := by
+      have a := p i (by omega)
+      rw [pulse,pad,ite_eq_left hi] at a
+      intro e; simp [e] at a
+    obtain ⟨f,g⟩ := flat_of_pulses u v (by omega) diff
+    have a := diff 0 (by omega)
+    have op : (!x 0) = y 0 := by revert a; cases x 0 <;> cases y 0 <;> decide
+    refine ⟨x 0,offset x k,offset y k,by rw [flat_pad f]; exact u,
+      by rw [op,flat_pad g]; exact v,?_⟩
+    intro i hi
+    have b := p (k+i) (by omega)
+    rw [pad,ite_eq_right (by omega),show k+i-k=i by omega] at b
+    exact b
+  · rintro ⟨c,u,v,f,g,p⟩
+    refine ⟨_,_,f,g,?_⟩
+    intro i hi
+    unfold pulse pad
+    by_cases lt : i < k
+    · simp [lt]
+    · simp only [ite_eq_right lt]; exact p _ (by omega)
+
+/-- An all-length statement. For a fixed h-tick ending, any test using
+only the disagreement word 1^k followed by that ending, on the last 2(k+h)
+positions, repeats in k from k = 2. The displayed period need not be least. -/
+theorem admits_period (z : Bits) (hk : 2 ≤ k) (h : Nat) :
+    Admits (pad true z (k+2^(2*h-1))) (k+2^(2*h-1)+h) ↔
+    Admits (pad true z k) (k+h) := by
+  rw [admits_pad z (Nat.le_trans hk (Nat.le_add_right _ _)),admits_pad z hk]
+  simp only [live_period _ _ hk]
+
+/-! A small certificate checker using the kit's packed backwards traversal. -/
+noncomputable def dryCheck (v n : Nat) : Bool :=
+  let atBit := fun j => (backVecPair v j).1.testBit 0
+  (List.range (2*n+1)).all fun j =>
+    (List.range (2*n+1)).all fun l =>
+      !(decide (j+1+l ≤ 2*n ∧ l%3=1) && !atBit j &&
+        (List.range l).all (fun i => atBit (j+1+i)) && !atBit (j+1+l))
+
+theorem check_live (h : Live x (n+1)) : dryCheck (win x (n+1) 0) (n+1) = true := by
+  have bit (i : Nat) (hi : i ≤ 2*(n+1)) :
+      (backVecPair (win x (n+1) 0) i).1.testBit 0 = row x i :=
+    (backVecPair_spec x n 0 i).1 _ (by omega)
+  simp only [dryCheck, List.all_eq_true, Bool.not_eq_true', List.mem_range]
+  intro j _ l _
+  apply Bool.eq_false_iff.mpr
+  simp only [Ne, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true', List.all_eq_true, List.mem_range]
+  rintro ⟨⟨⟨⟨a,b⟩,c⟩,d⟩,e⟩
+  exact h j l a ⟨b,(bit _ (by omega)).symm.trans c,
+    fun i hi => (bit _ (by omega)).symm.trans (d i hi),(bit _ a).symm.trans e⟩
+
+noncomputable def rejects (n mask : Nat) : Bool :=
+  (List.range (2^n)).all fun x => !(dryCheck x n && dryCheck (x ^^^ mask) n)
+
+theorem rejects_sound (test : rejects (n+1) (win z (n+1) 0) = true) : ¬ Admits z (n+1) := by
+  rintro ⟨x,y,u,v,p⟩
+  have mix : (win x (n+1) 0 ^^^ win z (n+1) 0) = win y (n+1) 0 := by
+    apply Nat.eq_of_testBit_eq
+    intro i
+    rw [Nat.testBit_xor,win,win,win,testBit_pack,testBit_pack,testBit_pack]
+    by_cases lo : i < n+1
+    · simp [lo,←p _ lo,pulse]
+    · simp [lo]
+  have bad := List.all_eq_true.mp test _ (List.mem_range.mpr (win_lt x (n+1) 0))
+  simp [mix, check_live u, check_live v] at bad
+
+theorem no010 : rejects 3 2 = true := by decide +kernel
+
+set_option maxHeartbeats 2000000 in
+theorem no001100 : rejects 6 12 = true := by decide +kernel
+
+/-- The low bit is the first date. 010 excludes a joint miss in six steps
+and 001100 does so in twelve. Neither requires periodicity. -/
+theorem catch_masks (hd : Recurrence d) (wb : White d b)
+    (obs : (a+6 ≤ b ∧ win (pulse (source d b s) (source d b t)) 3 0 = 2) ∨
+           (a+12 ≤ b ∧ win (pulse (source d b s) (source d b t)) 6 0 = 12)) :
+    Catch d a b s ∨ Catch d a b t := by
+  rcases obs with ⟨room,h⟩|⟨room,h⟩
+  · apply forced hd wb (n:=3) room
+    apply rejects_sound (n:=2)
+    exact h.symm ▸ no010
+  · apply forced hd wb (n:=6) room
+    apply rejects_sound (n:=5)
+    exact h.symm ▸ no001100
