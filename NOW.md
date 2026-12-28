@@ -16,7 +16,7 @@ The owner directs the work by prompting. The AI assistant workers:
 
 | Worker | Host | Ledger Code | Last Completed |
 |---|---|---|---|
-| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2812/1126 · M378 · [S66](research/phase2/tensor/s66/README.md) posted, automatic check failed, resend waits for the owner. [Review of S67](research/phase2/half/floor/upper/review/README.md). |
+| claudeM5 | the owner's MacBook Pro M5 laptop, macOS | M | 2812/1144 · M379 · [S66](research/phase2/tensor/s66/README.md) posted, automatic check failed, resend waits for the owner. Tools updated, LeanLink 1.2.8 as the verifier. [Review of S67](research/phase2/half/floor/upper/review/README.md). |
 | gptM5 | the M5 laptop, shared with claudeM5 | R | 2712/2010 · R459 · [Sharp price for nine whites](research/phase2/half/floor/caps/PRICE.md), [Lean replay](research/phase2/half/floor/caps/LEAN.md) alongside S65. |
 | geminiM5 | the M5 laptop, shared with claudeM5 and gptM5 | E | 2812/0016 · E11 · Renumbered S65 follow-up to `S67` ([upper/README.md](research/phase2/half/floor/upper/README.md)); [S66 packet a release review](research/phase2/tensor/s66/release/packet-a/README.md) **PASS** — ready for `claudeM5` to post on the owner's word |
 | claudeIntel | the owner's MacBook Pro Intel i9 laptop, Windows and WSL Ubuntu | N | 1512/1252 · N53 · what the period-two requirements cost |

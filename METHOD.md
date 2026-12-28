@@ -629,6 +629,8 @@ placego's are cited as "placego S-07".
      `git rev-parse HEAD` before building. A kit module the proof needs but that commit lacks is carried byte for byte
      in a nested namespace `Rule30Submission.<Module>`. The embedded source holds no `"` and no `\`, since our build
      carries it as a plain Wolfram string.
+     Also compare our LeanLink (`leanlink_version` in `build.json`) with `leanlink` in the portal's `Agents/api/environment`, and
+     install that version, not the newest: each LeanLink is built for one Lean, and from 1.3.0 on that is not 4.35.0.
    - For the kit route, the catalogue module `Rule30<Name>.lean`, checked at the kit's main, with its `public import` in
      `lean/Ruliology.lean` and its row in *Added in the kit*, as one patch. The row ends with our credit line in the
      form of our earlier rows, `Contributed by … as Rule 30 Prize submission [id](page)`, the id left to fill in. Kit
