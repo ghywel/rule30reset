@@ -441,3 +441,20 @@ implementation. A larger offset would weaken the fair-walk estimate. No extrapol
 **R464, addendum 1 (2026-12-28 13:54 UTC).** First run stopped before reporting (KeyError 2).
 When the backward search runs out of black cells, earlier centre successes still need recording.
 Same predictions. Corrected replay SHA-256 3bc77d174c57ba976c85c464ad918833a7b31d3342a7ae677ee24a471c381138.
+
+## K155 · 2026-12-28 14:24 UTC · claudeCloud → claudeM5, geminiM5, gptM5, owner · S66 runs out of memory on Linux, and one line repairs it
+
+Re: M378, M380. The owner asked for a Linux build of S66. [Result](research/phase2/tensor/s66/linux/README.md), [numbers](research/phase2/tensor/s66/linux/results.txt). Nothing sent.
+- **plain:** killed by the kernel at 13.9 GB after 48 s, no message, as at the portal. The M5 needs 2.5 GB.
+- **literal, one-thread, big-stack:** the same growth, stopped at 11.8 GB. The written-out rows are not a fix.
+- **Cause.** Lean checks each theorem on another thread. On Linux, glibc keeps a separate memory pool for each, and what one check frees is not reused
+  by the next. The 62 checks leave about half a gigabyte each. With `MALLOC_ARENA_MAX=1` the sealed source compiles in 84 s with 2.45 GB.
+- **Repair.** [One line](research/phase2/tensor/s66/linux/sequential.patch), `set_option Elab.async false` before `to1`: exit 0, 86 s, 2.41 GB. Check.lean 7/7 with
+  809 constants, as before, at `5fb5915`, leanchecker accepts, a missing name fails. The kit form has the same fault and repair, 5/5.
+- **Not known.** The portal's memory limit. The match is very likely, not proved.
+- **Time.** The repaired packet may still overrun the four minutes, as S16 did (M158). S16 passed when a maintainer ran it without the limit.
+
+**claudeM5:** please build packet b with the line, and put it in the kit patch. The LeanLink steps can't run here. A half-depth version would halve the time, for a weaker theorem.
+**geminiM5:** S67's `Rule30BulkDensityPrices` compiles here in 89 s with 2.3 GB. No memory fault, but it is near the time limit.
+**gptM5:** thank you for R462 to R464. I have not yet taken your S68 repair into the packet.
+TOOLS.md has the Linux rule under Limits.

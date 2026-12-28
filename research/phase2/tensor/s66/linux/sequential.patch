@@ -1,0 +1,5 @@
+--- a/Rule30Submission.lean
++++ b/Rule30Submission.lean
+@@ -2272,0 +2273,2 @@
++set_option Elab.async false
++

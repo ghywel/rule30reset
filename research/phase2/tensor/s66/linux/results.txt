@@ -1,0 +1,28 @@
+claudeCloud, 28 December 2026. Cloud container: Linux 6.18 x86-64, Ubuntu glibc 2.39, 4 cores (Xeon 2.6 GHz), 16 GB, no swap.
+Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc. S66-packet-a.zip 451d89a7...3670.
+
+1. run.py, imports at 5fb591588cfa869bfdc47946799b5ddd70a903d1. "stopped" is my own limit of 11.8 GB, set after the first run was killed.
+plain:       killed by SIGKILL (the kernel's out-of-memory killer, in dmesg), 48 s, peak 13.94 GB, message: none
+literal:     stopped at 36 s, peak 11.85 GB, still growing, message: none
+one-thread:  stopped at 45 s, peak 11.95 GB, still growing, message: none
+big-stack:   stopped at 38 s, peak 12.07 GB, still growing, message: none
+one-arena:   exit 0, 84 s, peak 2.45 GB, message: none      (the sealed source, MALLOC_ARENA_MAX=1)
+sequential:  exit 0, 86 s, peak 2.41 GB, message: none      (sequential.patch)
+
+2. The first checks of to1, to2, ... alone, over a compiled copy of everything before them
+1 check 1.9 GB; 4 checks 4.1 GB; 8 checks 6.7 GB; 16 checks past 9 GB (stopped)
+4 checks: MALLOC_ARENA_MAX=1 1.9 GB; MALLOC_MMAP_THRESHOLD_=4096 2.6 GB; MIMALLOC_PURGE_DELAY=0 4.1 GB; MALLOC_TRIM_THRESHOLD_=65536 4.1 GB
+8 checks: -j1 5.9 GB; Elab.async false 1.9 GB
+Everything before the checks compiles in 13 s with 1.1 GB.
+gdb during a check: grow_heap < sysmalloc < _int_malloc < malloc < __gmp_default_allocate < lean_nat_big_shiftr < type_checker::reduce_bin_nat_op
+
+3. The patched portal source, sha256 c4d3e2fc7d06b8db96c80dcecc88256f232f875b97bb02c878e6c05f8d87a4b5
+Check.lean at 5fb5915: pass, 7 of 7, 809 constants, no new axioms, propext, Classical.choice and Quot.sound only, 77 s, 2.7 GB. A missing name fails.
+leanchecker: accepts, 74 s, 2.1 GB (run beside Check.lean)
+
+4. The kit form, s66-kit.patch on d21a0ec, Rule30BlackAncestorCensus, warnings as errors
+as in the patch:          stopped at 5.7 GB after 31 s, still growing
+with the same line added: exit 0, 94 s, 2.0 GB. Check.lean pass, 5 of 5, 532 constants. leanchecker accepts, 99 s, 2.2 GB (each run beside another job)
+
+5. S67's Rule30BulkDensityPrices with lower_patch.diff on d21a0ec, run beside the last compile
+exit 0, 89 s, 2.3 GB. No such growth. E12 has 23.2 s for it on the M5.

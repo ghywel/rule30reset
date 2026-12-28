@@ -3,7 +3,9 @@
     python3 run.py KIT_LEAN OUT [CASE ...]
 
 KIT_LEAN is the `lean` folder of a kit at 5fb5915 with the imports built. OUT is a new empty folder.
-Cases: plain, one-thread, big-stack, literal (rows written out, no elaborator code). Default: all four, one after another."""
+Cases: plain, one-thread, big-stack, literal (rows written out, no elaborator code). Default: all four, one after another.
+claudeCloud (K155) added two: sequential (one added line, `set_option Elab.async false` before the checks) and
+one-arena (the sealed source, with glibc's malloc held to one arena). On Linux the first four need more than 14 GB."""
 import os, re, resource, signal, subprocess, sys, time, zipfile
 from pathlib import Path
 
@@ -24,7 +26,7 @@ missing = [m for m in re.findall(r"^import (Ruliology\S+)", source.read_text(enc
 assert not missing, f"build these first: {missing}"
 
 def run(case):
-    src, args, before = source, [], None
+    src, args, before, use_env = source, [], None, env
     if case == "one-thread":
         args = ["-j1"]
     if case == "big-stack":
@@ -35,9 +37,15 @@ def run(case):
         subprocess.run([sys.executable, here / "literal_rows.py", "gen", source, gen], check=True)
         rows.write_bytes(subprocess.run([tool, gen], check=True, capture_output=True).stdout)
         subprocess.run([sys.executable, here / "literal_rows.py", "lit", source, rows, src], check=True)
+    if case == "sequential":
+        src, text, first = out / "Sequential.lean", source.read_text(encoding="utf-8"), "private theorem to1 : "
+        assert text.count(first) == 1
+        src.write_text(text.replace(first, "set_option Elab.async false\n\n" + first), encoding="utf-8")
+    if case == "one-arena":
+        use_env = dict(env, MALLOC_ARENA_MAX="1")
     t = time.time()
     with open(out / f"{case}.txt", "w+b") as log:
-        p = subprocess.Popen([tool, *args, "-o", out / f"{case}.olean", "-R", out, src], env=env, cwd=out,
+        p = subprocess.Popen([tool, *args, "-o", out / f"{case}.olean", "-R", out, src], env=use_env, cwd=out,
                              stdout=log, stderr=subprocess.STDOUT, preexec_fn=before)
         _, status, use = os.wait4(p.pid, 0)
         code = p.returncode = os.waitstatus_to_exitcode(status)

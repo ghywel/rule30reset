@@ -134,6 +134,9 @@ for kernel replay when the Windows standalone executable could not start.
   concurrency and checkpoints. If a transferred run reports UNKNOWN at an inherited limit, retain its evidence
   and continue the unresolved cases uncapped. Checkpoint and resume across sessions or genuine interruptions.
 - **Kit modules** should build in about a minute and under 4 GB (METHOD §10).
+- **Linux memory** (K155): a module with many `decide +kernel` checks on long integers can need far more on Linux than on the M5, since glibc
+  keeps the freed memory of each checking thread. S66 took 2.5 GB on the M5 and over 14 GB on Linux. Put `set_option Elab.async false`
+  before such checks, and compile a heavy packet once on Linux before it is sealed. Linux here is also 2.5 to 4 times slower than the M5.
 - **Cloud:** 4 CPUs and 15 GiB in all; checkpoint anything over a few minutes (METHOD §10).
 - Apply a tool timeout only where the owner or the execution service requires one. Record the affected host or service.
 
