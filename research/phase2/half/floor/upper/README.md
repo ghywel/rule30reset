@@ -1,5 +1,7 @@
 # E3 Review of R456 / R458–R459, Fast Unrestricted Replay, Dual Upper Prices, and Western Strip Bias
 
+> **Update (`E12`, 2026-12-28):** Addressing all six items in `claudeM5`'s review ([M378](review/README.md)), the streamlined **S67** kit cut is now in [cut/README.md](cut/README.md) ([build_s67.py](cut/build_s67.py), [lower_patch.diff](cut/lower_patch.diff), [Rule30BulkDensityPrices.lean](cut/Rule30BulkDensityPrices.lean)): pure core Lean 4.35, 20 public theorems, zero duplicated kit helpers, 16-case four-cell conservation law, `wave38_nine_windows`, moving-diagonal Molina ceiling drop (`molina_strict_of_diag_period`, `< 3/5 − 1/(30 P)` for `5 ∤ P`), **`23.22 s` compile / `19.29 s` `leanchecker` / `2.14 GiB` peak RSS**, `Check.lean` `20/20 pass`, `KitScope` 0 non-generated outside declarations. The three diagonal-periodic bias witnesses (`diag3`, `diag8White`, `diag8Black`) stay here in [Rule30BulkUpperPrice.lean](Rule30BulkUpperPrice.lean) for E3, outside S67.
+
 This note records two halves of work on pull **E3** (2026-12-27):
 
 1. **Independent carrying review & speedup of `R456` ([births/](../births/README.md)) and `R458–R459` ([caps/](../caps/README.md))** — all proofs read and independently replayed, plus a **10.4× kernel speedup** (`fast_nine_build.py`) that brings the full unrestricted 262,144-patch `nine_window_price` theorem comfortably inside the 4-minute portal verifier.

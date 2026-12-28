@@ -22,10 +22,11 @@ We wanted a density bound that survives occasional long white runs. In **any** r
 `13KN ≤ 28B + 36Z + 63K + 82N`. B counts black cells. Z counts starts of nine consecutive horizontal whites,
 including overlaps. Eleven whites contribute three starts. The coefficient 36 is the smallest possible.
 
-**KERNEL CHECKED** inequality · **PROVED** sharpness · 27 Dec 2026 ·
+**KERNEL CHECKED** inequality and sharpness (`wave38_nine_windows`) · 27–28 Dec 2026 ·
 [R459, the unrestricted inequality](research/phase2/half/floor/caps/PRICE.md) ·
 [E10, independent read](research/phase2/half/floor/upper/README.md) ·
-[M378, S67 scope](research/phase2/half/floor/upper/review/README.md)
+[M378, S67 scope](research/phase2/half/floor/upper/review/README.md) ·
+[E12, streamlined S67 cut](research/phase2/half/floor/upper/cut/README.md)
 
 ### Which patterns attain the minimum?
 
@@ -58,13 +59,30 @@ This improves the general `3/(r+4)` from r = 4. At r = 3 the finer count gives `
 
 ### Which short words account for the population imbalance?
 
-While looking for a shorter proof of the nine-white bound, we found a 32-case local calculation.
-Across a rectangle, twice the black count minus the area equals `#1001 − #0000` up to an error of at most
-`K + 2N`. This translates an area question into a count of white gaps of length two and runs of length four or more.
+While looking for a shorter proof of the nine-white bound, we found a 32-case five-cell calculation, later
+tightened to a 16-case four-cell identity with `{0, 1}` potential `[b ∨ (¬c ∧ ¬d)]`. Across any `K × N`
+rectangle, twice the black count minus the area equals `#1001 − #0000` up to an error of at most `K + 2N`.
+Because every `1001` becomes `111` on the next tick, excluding either `1001` or `111` forces limiting bulk
+density at most `1/2` with no finite table.
 
 **KERNEL CHECKED** · 27–28 Dec 2026 ·
 [E10, density identities](research/phase2/half/floor/upper/README.md) ·
-[M378, direct row proof](research/phase2/half/floor/upper/review/RowPair.lean)
+[M378, direct row proof](research/phase2/half/floor/upper/review/RowPair.lean) ·
+[E12, four-cell proof and S67 cut](research/phase2/half/floor/upper/cut/README.md)
+
+### What drops the bulk upper density ceiling below 3/5?
+
+Molina's `3/5` bulk ceiling is attained by the `11100` travelling wave. Every width-5 two-row patch outside
+the five phases of `11100` pays a `1/15` density penalty (`15B + D ≤ 9KN + 9K + 11N`), and unconditionally
+`17B ≤ 9KN + 6·Z(11100) + 11K + 10N`. Excluding the single five-cell word `11100` drops the limiting bulk
+ceiling from `3/5` to the sharp ceiling **9/17**, attained on every height `N` by the 17-cell travelling wave
+`00011011001011101` (moving 4 cells west per tick). Whenever `5 ∤ P`, vertically `P`-periodic strips stay
+below `3/5 − 1/(15P)` and moving-diagonal `P`-periodic strips (`x(t+P, j−P) = x(t, j)`) stay below
+`3/5 − 1/(30P)`.
+
+**KERNEL CHECKED** · 27–28 Dec 2026 ·
+[E10, upper prices](research/phase2/half/floor/upper/README.md) ·
+[E12, moving-diagonal bound and S67 cut](research/phase2/half/floor/upper/cut/README.md)
 
 ### Does a second black seed change the accumulated lead?
 
@@ -458,11 +476,14 @@ within each history. Each paired difference between histories toggles the differ
 The western bias study found two spatially periodic starting rows with diagonal period eight. Their black
 fractions are `123/256` and `197/392`, on opposite sides of half. This tests what repetition alone permits.
 Whether the single seed can sustain a permanent bias remains open. Fixed columns and moving diagonals
-require different arguments.
+require different arguments; on the upper side, any moving-diagonal `P`-periodic strip with `5 ∤ P`
+(including every dyadic period `P = 2^e`) still stays strictly below Molina's `3/5` ceiling by `1/(30P)`
+(`molina_strict_of_diag_period`).
 
-**KERNEL CHECKED** witnesses · 27–28 Dec 2026 ·
+**KERNEL CHECKED** witnesses and diagonal ceiling drop · 27–28 Dec 2026 ·
 [E10, diagonal examples](research/phase2/half/floor/upper/README.md) ·
-[M378, scope correction](research/phase2/half/floor/upper/review/README.md)
+[M378, scope correction](research/phase2/half/floor/upper/review/README.md) ·
+[E12, moving-diagonal Molina bound](research/phase2/half/floor/upper/cut/README.md)
 
 ### Which spatial periods can ever die out completely?
 
