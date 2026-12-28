@@ -1,0 +1,4 @@
+Kit 402ede6 with s67-kit.patch, M5, Lean 4.35.0. lake build: 1050 jobs, no error (then one option line was added to the new module, which was rebuilt).
+Rule30BulkDensityPrices: pass, 20/20, replay {'constants': 399, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 63 s
+Rule30BulkLowerDensity: pass, 32/32, replay {'constants': 504, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 25 s
+KitScope on the 20 theorems: generated names, and countWord_zero and countWord_succ, which hold by rfl and are used in simp calls.

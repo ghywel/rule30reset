@@ -21,8 +21,8 @@ Up to a shift there are at most 39 such rows at each depth. The source holds the
 
 Public in the new module are the five headlines. Everything else is `private`.
 
-The new module builds in 25 s on an M5, with 2.1 GB peak memory; its 62 kernel checks each cover four stretches of 4,096 ticks. I have no Linux time, so the build-time table in `lean/README.md` has no row for it. On `d21a0ec` it builds, and so does every module that imports `Rule30VacuumGapAncestry`, directly or through others. I did not build the whole catalogue. `Check.lean` passes on `Rule30BlackAncestorCensus` (5 of 5) and on all 34 public theorems of `Rule30VacuumGapAncestry`, with the standard axioms only, and `leanchecker` replays both. No theorem or definition in the two modules repeats one in the modules they import.
+The new module has 62 kernel checks, each covering four stretches of 4,096 ticks. It builds in 32 s on an M5, and in 94 s with 2.0 GB peak memory on a four-core x86-64 Linux container, beside another job. `Elab.async` is off for the 62 checks: with it on, glibc keeps the memory each checking thread frees, and the build on Linux passed 5.7 GB in 31 s and was still growing. I have added no row to the build-time table in `lean/README.md`, since the Linux time was not measured alone. On `402ede6` it builds, and so does every module that imports `Rule30VacuumGapAncestry`, directly or through others. I did not build the whole catalogue. `Check.lean` passes on `Rule30BlackAncestorCensus` (5 of 5) and on all 34 public theorems of `Rule30VacuumGapAncestry`, with the standard axioms only, and `leanchecker` replays both. No theorem or definition in the two modules repeats one in the modules they import.
 
-[Rule 30 Prize entry R30-20261228-61b036](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-61b036). Gareth Herbert with Claude (Anthropic).
+[Rule 30 Prize entry R30-20261228-71b178](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-71b178). Gareth Herbert with Claude (Anthropic).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -3384,3 +3384,14 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by** the kit at `cfece34`, 768 portal entries (list of 12:48 UTC), the changes of pull requests #700 to #860 not in main, KIT, KIT-INDEX, PORTAL,
   DISCOVERIES, both prior-art records and two web searches (summaries only). This completes P231, which had not searched the pull requests.
 - **Open.** Whether every strike of the single seed keeps a bounded distance from its left diagonal.
+
+## P233 · 2026-12-28 · Word prices for the bulk density (S67)
+
+- **Ours.** [S67](research/phase2/half/floor/s67/README.md), Lean, for every initial row and rectangle: 2B + Z(0000) against KN + Z(1001), the price 36 of nine
+  adjacent whites, the floor 17/38 without ten, the price of 11100 with the ceiling 9/17, and ceilings below 3/5 for strips of period P, 5 ∤ P.
+- **Known.** `Rule30BulkStationaryDensity` (R30-20261202-fc86a2): the ceiling 3/5 and its wave 11100. `Rule30BulkLowerDensity` (S65): the floors without five, six
+  and eight whites. `Rule30AntitheticGreenAndTauberian`: the count of 100 and 000 at one cell. `Rule30LocalConservation`, `Rule30IterateConservation`: a density of
+  words that is exactly conserved is trivial. The new balance is a relation between counts, not a conserved density.
+- **Found by** the 769 entries of the portal list (14:51 UTC, abstracts and headlines), the catalogue at `402ede6`, titles and texts of the open pull requests, KIT-INDEX,
+  PORTAL, both prior-art records and DISCOVERIES. No new web search.
+- **Open.** Whether two-row patches of width 15 reach the constant 13. Whether 3/5 − 1/(15P) is sharp.

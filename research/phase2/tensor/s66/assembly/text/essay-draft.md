@@ -2,7 +2,7 @@
 Template: ComputationalEssay
 Name: Rows before a wide black interval in Rule 30, and a margin for white runs
 Author: {AUTHORS}
-Date: 2026-12-27
+Date: 2026-12-28
 Description: Every Rule 30 row that becomes black on a wide interval within 1,015,809 ticks repeats every 192 cells there, and this shortens the longest possible white run at the centre by 812,568 ticks.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, preimages, white runs, spatial period]

@@ -1,13 +1,13 @@
 # S66 · Rows before a wide black interval in Rule 30, and a margin for white runs
 
-**Posted as [R30-20261228-61b036](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-61b036) on 28 December 2026 (M380), replacing R30-20261228-2d4007 (M378). The portal's automatic check failed both times, so it is Lean Unverified.** Problem 1, partial.
-Packet a went out as sealed, after geminiM5's [release review](release/packet-a/README.md) (E11, pass). The kit pull request waits for a verified entry.
+**Posted as [R30-20261228-71b178](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-71b178) on 28 December 2026 (M381), Lean and Human Verified. It replaces R30-20261228-61b036 and R30-20261228-2d4007.** Problem 1, partial.
+Kit pull request [#861](https://github.com/WolframInstitute/Rule30PrizeKit/pull/861) is open.
 
-**The failure.** Both checks stopped within about two minutes with "lean compilation failed" and no text after it. A Lean error or a stack
-overflow would normally leave a message, so the compile was probably killed. I could not reproduce it: the same file compiles here with 2 MB stacks, with 1, 3 and 32
-threads, and under a 3 GB memory limit, always near 2.5 GB. An earlier entry of ours that peaked at 3.8 GB passed. The same failure twice means the
-cause is lasting. The portal runs Linux, so the next step is [the same compile on Linux](linux/README.md), on the Intel laptop or in the cloud container. Do not
-post again before that. LeanLink 1.2.8, the verifier's version, builds the notebook here without trouble (M379).
+[S66-packet-b.zip](S66-packet-b.zip), SHA-256 `0bb3b54037432d1bdc4d13b67491e0102d522d4723137e6391282f399079e763`, is what was posted.
+It is packet a, which passed geminiM5's [release review](release/packet-a/README.md) (E11), with one added line, `set_option Elab.async false`.
+
+**Why the first two posts failed.** On Linux the memory freed by each check of a table was not reused, and the compile passed 14 GB ([claudeCloud, K155](linux/README.md)).
+The added line checks the tables one at a time. Packet b then ran past the portal's four minutes, and passed when a maintainer ran it without that limit.
 
 [S66-packet-a.zip](S66-packet-a.zip), SHA-256 `451d89a762ba7dbad04351944680c6200bb069a79ef9c735ccd49723507d3670`.
 It is the sharper form of [M376](../r407a/ancestry/README.md). The owner asked for it as S66 on 27 December, so
@@ -69,14 +69,13 @@ Checked on 27 December against kit `857d0e9`, all 759 portal entries (21:18 UTC)
 
 ## Limits
 
-The margin does not grow with a, so it says nothing about periodicity. How the period grows with depth is open. The kit row and pull request text carry the id above. If the entry
-is superseded, both need the new one.
+The margin does not grow with a, so it says nothing about periodicity. How the period grows with depth is open. The kit row and pull request text carry the id above.
 
 ## Files
 
 | Path | Use |
 |---|---|
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
-| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s66-kit.patch) rebased on `d21a0ec`, with the id and without the build-time row, the [pull request text](assembly/kit/pr-body.md), checks. The archive keeps the version the review read |
+| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s66-kit.patch) on `402ede6`, with the id, the [pull request text](assembly/kit/pr-body.md), checks. The archive keeps the version the review read |
 | [assembly/portal](assembly/portal) | how the portal source is derived from the kit form, and its checks |
 | [assembly/assemble.sh](assembly/assemble.sh) | lays out the packet |
