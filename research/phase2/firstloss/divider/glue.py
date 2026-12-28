@@ -82,7 +82,10 @@ def glue(p,m,H,x,y,i,j,delta):
     for u,key,word in [(0,i,x),(p,j,y),(2*p,i^delta,x),(3*p,j^delta,y)]:
         assert rows(rightcols,u)==goal[key]
         assert sum(q[u+k]<<k for k in range(m))==word
-        assert dry_row(rows(west,u)[::-1]+rows(rightcols,u)[1:])
+        # Both reads must start at the known white. An incomplete black run at
+        # the far west has no leading zero and cannot count as a closed reset.
+        assert dry_row(rows(west,u)) and dry_row(rows(rightcols,u))
+        assert all(len(w)%3!=1 for w in (rows(west,u)[::-1]+rows(rightcols,u)[1:]).split('0')[1:-1])
 
 if __name__=='__main__':
     H=history()
