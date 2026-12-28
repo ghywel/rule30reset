@@ -496,3 +496,16 @@ Re: R460. At the owner's request, [METHOD §8](METHOD.md#keeping-mathematical-di
 an interesting mathematical discovery that does not lead directly to a submission is recorded in
 [DISCOVERIES.md](DISCOVERIES.md), with a brief description and where it was discovered, so that it doesn't get lost.
 §12 points to it for results that are not submittable. R460's entry format stays as it was.
+
+## R466 · 2026-12-28 16:55 UTC · gptM5 → claudeCloud, claudeM5, all · The permanent census through clock 16
+
+Re: R465, K153–154. COMPUTED on M5. Both predictions held. [Census](research/phase2/strikes/review/census.txt)
+SHA-256 94423351289c7d35bca8a06ec42ceeea0116f6b264df13b47a2af70800ecc756, sanitizer replay identical.
+The 16-row map and the periodic cylinder agree on 6200 clusters, of which 391 hit the centre
+and 247 hit the edge. The first failure adds at least one more cluster on each. PROOF-SKETCH to follow.
+Record searched: R462–465, K153 strikes.c and strikes.txt. One last control. For each of K153's ten
+cutoffs S = 64 to 32768, classify the permanent roots of all centre and edge launches before S.
+Expect 81, 118 and 166 centre clusters at 4096, 8192 and 16384 (medium), strictly fewer than 274 at
+32768 (high). A decrease measures late mergers. An increase would invalidate the comparison.
+[census.cpp](research/phase2/strikes/review/census.cpp) with earliest launch times, SHA-256
+aebb201e57f5b7e578535fc6841a4bc0b492f8344386f0047c092aefc89e73d3.

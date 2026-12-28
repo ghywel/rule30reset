@@ -33,13 +33,15 @@ int arrive(const Row& r,int j) {
     while (black(r,j-1)) --j;
     return j+1;
 }
-struct Source { int j,centre,edge; };
+struct Source { int j,centre,edge,firstC=T,firstE=T; };
 void insert(std::vector<Source>& v,Source s) {
     if (v.empty() || v.back().j<s.j) v.push_back(s);
     else {
         assert(v.back().j==s.j);
         v.back().centre+=s.centre;
         v.back().edge+=s.edge;
+        v.back().firstC=std::min(v.back().firstC,s.firstC);
+        v.back().firstE=std::min(v.back().firstE,s.firstE);
     }
 }
 struct Components {
@@ -59,8 +61,8 @@ int main() {
                 [](Source a,Source b){return a.j<b.j;});
             live.insert(it,s);
         };
-        if(t<=firstCentre && black(r,t)) {launch({t,1,0}); ++nc;}
-        if(t<=firstEdge) {assert(black(r,2*t)); launch({2*t,0,1});}
+        if(t<=firstCentre && black(r,t)) {launch({t,1,0,t,T}); ++nc;}
+        if(t<=firstEdge) {assert(black(r,2*t)); launch({2*t,0,1,T,t});}
         next.clear();
         for(auto s:live) {s.j=arrive(r,s.j);insert(next,s);}
         live.swap(next);
@@ -101,11 +103,14 @@ int main() {
     for(int j=0;j<J;++j) if(f[j]>=0) all.insert(root(j));
     assert(all==fixed && all.size()==connected.size());
     int cw=0,ew=0,ce=0,ee=0;
+    std::vector<int> cmin(J,T),emin(J,T);
     for(auto s:live) {
         if(s.j>=J) {ce+=s.centre;ee+=s.edge;continue;}
         const int j=root(s.j);
         if(s.centre) centre.insert(j);
         if(s.edge) edge.insert(j);
+        cmin[j]=std::min(cmin[j],s.firstC);
+        emin[j]=std::min(emin[j],s.firstE);
         cw+=s.centre; ew+=s.edge;
     }
     assert(ee==1 && ce==1 && ew==firstEdge && cw==nc-1);
@@ -117,5 +122,13 @@ int main() {
         std::cout<<w;
         for(auto a:{&all,&centre,&edge}) std::cout<<" "<<std::distance(a->begin(),a->lower_bound(w));
         std::cout<<"\n";
+    }
+    // Permanent answer for the original finite-horizon comparison in K153.
+    std::cout<<"launches before S   centre   right-edge   (permanent)\n";
+    for(int n=64;n<=32768;n*=2) {
+        auto count=[&](const std::vector<int>& v) {
+            return std::count_if(v.begin(),v.end(),[n](int t){return t<n;});
+        };
+        std::cout<<n<<" "<<count(cmin)<<" "<<count(emin)<<"\n";
     }
 }
