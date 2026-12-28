@@ -274,6 +274,18 @@ plus one. The genealogy's collision record is aperiodic. Its speed was measured 
 [Placego L1279 and L1284, genealogy proofs and review](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/reports/rule30-genealogy.md) ·
 [K153, later study of edge-connected black clusters](research/phase2/strikes/README.md)
 
+### How many apparent black clusters stay separate forever?
+
+While testing whether every single-seed walk settles, we turned a repeating western strip into a
+finite ordered map. Its fixed points count permanent clusters. For launches before row 32768,
+274 centre clusters in the truncated picture become 237 permanently, and 354 edge clusters become
+217. Among all clusters with translation period dividing 16, exactly 391 meet the centre and
+247 meet the right edge. So 144 of these centre clusters never touch that edge.
+
+**COMPUTED** counts · **PROOF-SKETCH** finite reduction · 28 Dec 2026 ·
+[R465–467, argument and comparison](research/phase2/strikes/review/README.md#permanent-components) ·
+[census](research/phase2/strikes/review/census.txt)
+
 ### What does a black run reveal about earlier rows?
 
 The white-triangle ancestry study followed periodic patterns that evolve to the all-black row. The

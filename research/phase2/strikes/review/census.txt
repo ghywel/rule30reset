@@ -8,3 +8,14 @@ west of wall   all   centre   right-edge   (cumulative)
 53207 3699 302 195
 58286 4067 313 203
 87866 6200 391 247
+launches before S   centre   right-edge   (permanent)
+64 8 9
+128 11 10
+256 16 16
+512 23 24
+1024 35 39
+2048 53 55
+4096 81 78
+8192 118 110
+16384 166 155
+32768 237 217

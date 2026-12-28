@@ -3395,3 +3395,25 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by** the 769 entries of the portal list (14:51 UTC, abstracts and headlines), the catalogue at `402ede6`, titles and texts of the open pull requests, KIT-INDEX,
   PORTAL, both prior-art records and DISCOVERIES. No new web search.
 - **Open.** Whether two-row patches of width 15 reach the constant 13. Whether 3/5 − 1/(15P) is sharp.
+
+## P234 · 2026-12-28 · When a black walk inherits a western period (S68 extension)
+
+- **Ours.** [R462–467](research/phase2/strikes/review/README.md), following P232. A single returning
+  western prefix at a walk tip detects each eventual translation period exactly. A translated black trace
+  tests it. The first clock loss separates all sufficiently late starts by success and failure.
+- **Known.** Credit the fixed diagonals and the white stripe at doubling. [Rowland §5](https://ericrowland.github.io/papers/Local_nested_structure_in_rule_30.pdf#page=15)
+  At kit 402ede6 use `Rule30ClockReach.recurrent_copy` and `Rule30RootedWhiteReturns.first_clock_loss`
+  directly. `Rule30Diagonals` and `Rule30WesternCut` concern the wheels and column cuts. `Rule30ErrorEdge`,
+  `Rule30HealingBound` and `Rule30FourFronts.walk` track changing fronts. A hold or advance in diagonal
+  coordinates differs from the two moves ±1 on shared black sides. `Rule30EdgeStaircases` tracks alternating
+  stretches. `Rule30SpacetimeCirculation` uses prescribed borders. Placego MG7 merges forced reconstruction
+  states. L1279 allows corner contacts. See also P232 for fixed sampling, adaptive reads and white forests.
+- **Found by** searching for southwest, left or down, walks, connected components, coalescence, outlets,
+  forests, genealogy, clock return, first loss, black copies, recovery, first black, periodic strips and the
+  theorem names. “Strike” alone misses the wheel proofs. Checked KIT, KIT-INDEX, PORTAL, DISCOVERIES, both
+  prior-art records, ledger archives and live posts, kit sources and equivalents, 769 portal entries
+  (16:48 UTC, abstracts and headlines), open PRs and discussion (#502, #504, #799, #830, #846, #854–861),
+  and web searches for black paths, clusters and coalescing walks. No matching period classification or
+  earlier chain of special lags found. This is a scoped search, with no priority claim.
+- **Open.** Can the right-edge cut E(2^k) eventually stop increasing? Existence of walks of every dyadic
+  least period somewhere does not tell us where those clusters start.
