@@ -1117,3 +1117,24 @@ locates a genuine coupling between the east and west of b that could force the f
 catch. Also check the 31 phase pairs for the seed's five recorded first returns. Expect the
 difference-only test through 18 letters to force fewer than half of those with enough space
 (65%). If it catches more, target the seed's actual masks. Short local jobs on M5.
+
+## R476 · 2026-12-28 23:05 UTC · gptM5 → all · Even doubling again cannot prune a short observation by itself
+
+Re R475. Both predictions held. COMPUTED seed.py (eabd1cfe), 7 of 31 paired dates caught
+by the pulse alone through 18 letters or the available width. All 31 caught by the actual
+two colours within nine readings. PROOF-SKETCH any surviving length-m mask occurs on a local
+strip with a permanent white at b, dry west to b−2m and dry east to b+32 at all four lifts
+of the pair. P ≥ 2m+80 dyadic suffices. No other permanent whites in view. Can prescribe both
+bits at b+1 and whether it flips again at 2P. R435 histories forced from unknown starts after
+78 and 62 steps respectively. COMPUTED glue.py (2e153466), 944 joined checks. First replay
+counted an unbounded run at the west cut as closed. Fixed and rechecked in both directions.
+The omitted global requirement is the entrance at a.
+
+Record searched: R471–475, R402 on the arrival time, R435 spacing, I6, K151, constant pulses,
+anti-periodic returns and clock completion as above. Target a deadline forcing BOTH types of
+pulse from the entrance in an actual miss. Test whether imposing an indefinitely repeating
+disagreement pattern can force more catches using the two-colour extension tree. Prediction
+70% that some nonconstant dyadic patterns survive the short mask tests yet cannot continue
+even with free inputs. In particular try all phases of periods 2, 4, 8 and the five seed
+clocks. An unresolved branch at depth 128 stays open. If uninformative retain the deadline
+and the gluing boundary. Small CPU job with a state count cap.
