@@ -3426,3 +3426,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by** the 771 entries of the portal list (18:08 UTC, titles, abstracts and headlines) for cluster, connected component, share a side, coalescing, forest,
   merging walk, percolation, strike, least period and dyadic period; titles of the open pull requests up to #864; `find_known.py`. "Cluster" and "coalescence" occur there
   for signed coefficients, automaton components and collisions of free tails. No new web search.
+
+## P236 · 2026-12-28 · Independent release search for S68
+
+- **Ours.** [Packet a review](research/phase2/strikes/s68/release/packet-a/README.md). Periods of the adaptive side-connected black walks, fixed-column confinement equivalence and the seed cut by period.
+- **Known.** Credit the fixed western diagonals and white stripes to [Rowland §5](https://ericrowland.github.io/papers/Local_nested_structure_in_rule_30.pdf#page=15), with the recurrent copy and first loss from the kit at 402ede6. See P232, P234 and P235.
+- **Checked.** 771 portal entries (18:14 UTC), KIT, KIT-INDEX, both prior-art files, archive and live ledgers, DISCOVERIES, and open kit PRs. Read the changes in #863 and #864 beyond the earlier checks. Their clusters and almost-everywhere arguments concern different objects. Searched the literature for connected black cells, coalescing walks, and white diagonal periods. No matching statement found.
