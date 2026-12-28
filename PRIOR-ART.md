@@ -3358,3 +3358,16 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   finite black intervals. Open pull requests #502 and #504 (Yevgeniy Antipov with Codex) bound white runs by other arguments, with L + 35,145 ≤ a in #504.
 - **Found by.** Kit main `9e92729` and all 759 portal entries, 27 December 20:22 UTC. Repeated for S66 at 21:18 UTC on kit `857d0e9`, the open pull
   requests and one web search. No match for the census or the margin.
+
+## P231 · 2026-12-28 · Black clusters as trees, and strikes as fair coalescing walks
+
+- **Ours.** [K153](research/phase2/strikes/README.md). Lean (core, not a kit module): of a black cell's left neighbour and the cell below it
+  exactly one is black; the clusters joined up, down, left or right are therefore trees with one way out; every strike crosses every
+  column to its west; the part west of a strike ignores everything east of it. By hand with an exhaustive check: on a
+  uniform row the strike is a fair left-or-down path. COMPUTED on the seed: the same shares, √S separate strikes, basin law a^(−1/3).
+- **Known.** `Rule30HealingBound.healing_bound` is a sharper seal. `Rule30RowRunParity` counts black runs per row modulo two.
+  `Rule30RowForest` is a forest on the *whites*, moving east. The coalescing-walk network is Scheidegger's river model
+  (exponent 4/3: [MIT notes](https://ocw.mit.edu/courses/12-009j-theoretical-environmental-analysis-spring-2015/a92ccc451a7a542e70120095796518c6_MIT12_009JS15_10-12rivers.pdf), search summary only).
+- **Found by** searching KIT-INDEX, PORTAL, both prior-art records and the kit's Lean for forest, cluster, connected, percolation, river,
+  Scheidegger, coalescing and random walk, and one web search. Open pull requests were not searched.
+- **Closed.** The number of separate strikes does not tell a periodic centre from the real one.

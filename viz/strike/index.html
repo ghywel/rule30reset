@@ -144,9 +144,9 @@ function report(walking) {
   for (const i of cur.order) { const r = rowOf(i); if (r < top) top = r; if (r > low) low = r; }
   const h = cur.hits.length, first = h && Math.min(...cur.hits.map(k => rowOf(cur.order[k])));
   const b = document.createElement('b');
-  b.textContent = h ? `Reaches the right edge at ${h} cell${h > 1 ? 's' : ''}, first at row ${num(first)}. ` : 'Does not reach the right edge in this pyramid. ';
+  b.textContent = h ? `Reaches the right edge at ${h} cell${h > 1 ? 's' : ''}, first at row ${num(first)}. ` : 'Not joined to the right edge in this pyramid. ';
   say.replaceChildren(b, `${num(n)} cell${n > 1 ? 's' : ''}, rows ${num(top)} to ${num(low)}, from ${place(cur.start)}.` +
-    (low === T ? ' It touches the bottom row, so more rows may extend it.' : ''));
+    ' Every strike runs on below the last row.');
 }
 
 /* View: screen = cell * z + offset, in CSS pixels */

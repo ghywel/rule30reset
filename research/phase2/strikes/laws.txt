@@ -1,0 +1,6 @@
+law 1, exceptions in 600 rows: 0
+T=50: cells 1379, joins 1352, clusters 27, cells-joins 27, black runs in row T 27
+T=100: cells 5299, joins 5245, clusters 54, cells-joins 54, black runs in row T 54
+T=200: cells 20581, joins 20490, clusters 91, cells-joins 91, black runs in row T 91
+T=400: cells 81045, joins 80846, clusters 199, cells-joins 199, black runs in row T 199
+seal failures: 0 | mean speed west: strike 0.994, healing front 0.497, actual first difference 0.241

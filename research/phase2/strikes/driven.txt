@@ -1,0 +1,12 @@
+seed       blocks at column -1 above row S: 256: 15 512: 23 1024: 35 2048: 53 4096: 81 8192: 118  longest 322; strikes cut at the driver: 0 of 4148 black cells with a white left neighbour
+r1         blocks at column -1 above row S: 256: 23 512: 31 1024: 44 2048: 65 4096: 91 8192: 126  longest 284; strikes cut at the driver: 2001 of 4054 black cells with a white left neighbour
+r2         blocks at column -1 above row S: 256: 17 512: 25 1024: 40 2048: 58 4096: 83 8192: 123  longest 389; strikes cut at the driver: 2067 of 4094 black cells with a white left neighbour
+01         blocks at column -1 above row S: 256: 18 512: 29 1024: 41 2048: 62 4096: 88 8192: 120  longest 298; strikes cut at the driver: 4083 of 4083 black cells with a white left neighbour
+001        blocks at column -1 above row S: 256: 21 512: 31 1024: 46 2048: 64 4096: 86 8192: 123  longest 326; strikes cut at the driver: 2713 of 2713 black cells with a white left neighbour
+011        blocks at column -1 above row S: 256: 19 512: 27 1024: 42 2048: 65 4096: 89 8192: 124  longest 286; strikes cut at the driver: 2751 of 5469 black cells with a white left neighbour
+0001       blocks at column -1 above row S: 256: 17 512: 27 1024: 40 2048: 60 4096: 89 8192: 126  longest 361; strikes cut at the driver: 2078 of 2078 black cells with a white left neighbour
+0011       blocks at column -1 above row S: 256: 16 512: 25 1024: 42 2048: 60 4096: 89 8192: 122  longest 330; strikes cut at the driver: 2033 of 4130 black cells with a white left neighbour
+0111       blocks at column -1 above row S: 256: 21 512: 29 1024: 43 2048: 66 4096: 93 8192: 126  longest 308; strikes cut at the driver: 2041 of 6102 black cells with a white left neighbour
+0010111    blocks at column -1 above row S: 256: 20 512: 30 1024: 45 2048: 64 4096: 93 8192: 128  longest 463; strikes cut at the driver: 2312 of 4563 black cells with a white left neighbour
+0000000000000001 blocks at column -1 above row S: 256: 21 512: 29 1024: 43 2048: 64 4096: 91 8192: 128  longest 342; strikes cut at the driver: 504 of 504 black cells with a white left neighbour
+01101001100101101001 blocks at column -1 above row S: 256: 20 512: 31 1024: 48 2048: 70 4096: 96 8192: 137  longest 324; strikes cut at the driver: 2851 of 4034 black cells with a white left neighbour

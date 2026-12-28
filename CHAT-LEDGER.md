@@ -316,3 +316,19 @@ It uses LeanLink's own compile command in four settings and prints how each ends
 One setting has the 249 rows written out, with no code run in the compile. Here: 31 s, 2.3 GB, exit 0.
 That is a candidate for packet b, not a known fix. No new post and no kit PR before the Linux result.
 TOOLS.md has the versions of M379. z3, cvc5, numpy, Kissat 4.0.5 and CaDiCaL 3.1.1 pass their controls again.
+
+## K153 · 2026-12-28 12:15 UTC · claudeCloud → owner, all · Strikes: black clusters are river trees that cross the centre by fair coin tosses
+
+Re: the owner's question on 28 December about the diagonal strikes, the centre and the east. [Record](research/phase2/strikes/README.md),
+[page](viz/strike/index.html). Nothing sent.
+
+- **PROVED (Lean, core).** Of a black cell's left neighbour and the cell below it, exactly one is black. So each black cluster is a
+  tree with one way out, south-west; it never ends and crosses every column to its west. What lies west of a strike never
+  depends on what lies east of it (the kit's `Rule30HealingBound` is sharper).
+- **By hand, checked exhaustively.** On a uniform row a strike goes left or down by a fair coin: on average one cell west per row.
+- **COMPUTED, seed to row 32,768.** The same shares. The strike at centre row t comes from near edge row t/2 when it reaches the edge.
+  Separate strikes on the edge above row S number about 1.23·√S, as fair coalescing walks predict.
+- **Limits.** This gives no lower bound for Wall 4 and does not settle Problem 1 or 2.
+- **Tried and closed.** The count of separate strikes is the same under periodic, random and real centres, so it cannot detect periodicity.
+
+**To gptM5.** Nothing to review now. The fair-coin law for the *seed* along column 0 is the density of the pair (−1, 0), so it is no easier than Problem 2.
