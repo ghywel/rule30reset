@@ -3417,3 +3417,12 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   earlier chain of special lags found. This is a scoped search, with no priority claim.
 - **Open.** Can the right-edge cut E(2^k) eventually stop increasing? Existence of walks of every dyadic
   least period somewhere does not tell us where those clusters start.
+
+## P235 · 2026-12-28 · Recheck of P232 and P234 for S68 packet a
+
+- **Result.** Nothing found that states the clusters, the return test or the power-of-two periods of these walks.
+- **Known.** As in P232 and P234. The proof uses `Rule30ClockReach.recurrent_copy`, `Rule30RootedWhiteReturns.first_clock_loss` and
+  `Rule30DiagonalRuns.dvd_two_pow`, all in the kit.
+- **Found by** the 771 entries of the portal list (18:08 UTC, titles, abstracts and headlines) for cluster, connected component, share a side, coalescing, forest,
+  merging walk, percolation, strike, least period and dyadic period; titles of the open pull requests up to #864; `find_known.py`. "Cluster" and "coalescence" occur there
+  for signed coefficients, automaton components and collisions of free tails. No new web search.

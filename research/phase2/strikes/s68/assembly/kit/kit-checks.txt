@@ -1,0 +1,4 @@
+Kit 402ede6 with s68-kit.patch, M5, Lean 4.35.0. lake build: 1051 jobs, no error.
+Rule30Strikes: pass, 21/21, replay {'constants': 151, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
+Rule30StrikePeriods: pass, 21/21, replay {'constants': 179, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+KitScope on the 20 theorems: only generated names outside.

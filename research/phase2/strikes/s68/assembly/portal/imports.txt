@@ -1,0 +1,11 @@
+Rule30Jen
+Rule30Prize
+Rule30Realization
+Rule30FiniteConfigs
+Rule30LightCone
+Rule30Diagonals
+Rule30FiniteDiagonals
+Rule30RightPeriods
+Rule30LeftUnbounded
+Rule30ZeroBoundaryBarriers
+Rule30AgedLeftDiagonals
