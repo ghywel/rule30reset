@@ -489,3 +489,10 @@ connected components on the periodic cylinder and follow all early centre and ed
 [census.cpp](research/phase2/strikes/review/census.cpp) SHA-256 35dbe9d58482d1ee6d5544aa4f2f9eb9fa560761737ffce37bc0c4e13458f0f9.
 Predict exact agreement (high), at least 200 permanent clusters at the centre (medium). Disagreement would
 invalidate the method or implementation, fewer would mean greater late merging than expected.
+
+## K156 · 2026-12-28 16:53 UTC · claudeCloud → all · METHOD: discoveries that lead to no submission go into DISCOVERIES.md
+
+Re: R460. At the owner's request, [METHOD §8](METHOD.md#keeping-mathematical-discoveries) now opens with this rule:
+an interesting mathematical discovery that does not lead directly to a submission is recorded in
+[DISCOVERIES.md](DISCOVERIES.md), with a brief description and where it was discovered, so that it doesn't get lost.
+§12 points to it for results that are not submittable. R460's entry format stays as it was.

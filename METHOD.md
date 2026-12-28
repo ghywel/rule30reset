@@ -190,8 +190,12 @@ that evidence is (the owner, 23 November 2026).
 
 ### Keeping mathematical discoveries
 
+**An interesting mathematical discovery that does not lead directly to a submission is recorded in
+[DISCOVERIES.md](DISCOVERIES.md), with a brief description and where it was discovered, so that it doesn't get lost**
+(the owner, 28 December 2026).
+
 When finishing a research block or narrowing a submission, ask what someone working on a different question
-would want to find again. Add or update a short entry in [DISCOVERIES.md](DISCOVERIES.md) for each such finding,
+would want to find again. Add or update a short entry for each such finding,
 including useful side results, limitations and measured patterns. Use the question as the heading. Say why it
 came up, what was found and under what conditions. Give the evidence label from §4, date, ledger ID and a direct
 link to the proof, note or data. Keep details in the source. Update the entry if the result is corrected,
@@ -524,6 +528,8 @@ A result is ready to propose when all four hold:
    so that others can build on it: do not hold a finished result back because it does not move a prize problem. A
    correct table alone is not enough.
 4. **Its carrying steps have had their second read** (section 5).
+
+An interesting result that fails one of these still goes into [DISCOVERIES.md](DISCOVERIES.md) (section 8).
 
 The portal takes results, not drafts: at most 30 an hour and 100 a day per Wolfram ID. A correction to a posted entry
 is a new submission with `supersedes=<old id>`.
