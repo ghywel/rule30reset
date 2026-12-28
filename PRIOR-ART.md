@@ -3432,3 +3432,17 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Ours.** [Packet a review](research/phase2/strikes/s68/release/packet-a/README.md). Periods of the adaptive side-connected black walks, fixed-column confinement equivalence and the seed cut by period.
 - **Known.** Credit the fixed western diagonals and white stripes to [Rowland §5](https://ericrowland.github.io/papers/Local_nested_structure_in_rule_30.pdf#page=15), with the recurrent copy and first loss from the kit at 402ede6. See P232, P234 and P235.
 - **Checked.** 771 portal entries (18:14 UTC), KIT, KIT-INDEX, both prior-art files, archive and live ledgers, DISCOVERIES, and open kit PRs. Read the changes in #863 and #864 beyond the earlier checks. Their clusters and almost-everywhere arguments concern different objects. Searched the literature for connected black cells, coalescing walks, and white diagonal periods. No matching statement found.
+
+## P237 · 2026-12-28 · Run parents and surviving edge phases (S69/S70)
+
+- **Ours.** [R469–470](research/phase2/strikes/continuation/README.md). A local word characterizes consecutive parents of one run.
+  Restriction to a permanent component gives its own birth and merger identity. A cyclic image
+  counts the adjacent edge launches still separate at each depth, and two first-merger lags are excluded.
+- **Known.** E14 proves the bulk Euler identity and the fixed-point census and computes the balance
+  of each component. E16 proves periodicity of the partial strike and the mod-256 sieve.
+  `Rule30Diagonals.R_periodic` supplies the driving periods. The elementary routing cardinality
+  and graph identities are general facts.
+- **Checked.** `find_known.py --all` for mergers, phase images, source indicators, right edge and
+  Euler balance, kit at 402ede6, open PRs through #865, 772 live portal entries as of 18:35 UTC.
+  No matching Rule 30 theorem beyond the overlaps listed. The new public contribution is the
+  run-pair and uniform image laws. Larger finite sieve fractions are examples.

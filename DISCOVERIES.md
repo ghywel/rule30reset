@@ -310,6 +310,26 @@ suffixes of width `m`.
 [E14, microscopic strike-forest laws](research/phase2/strikes/forest/README.md) ·
 [StrikeForest.lean.inc](research/phase2/strikes/forest/StrikeForest.lean.inc)
 
+### How can one black run take in arbitrarily many parents?
+
+Consecutive parent runs feeding the same child run are recognized exactly by `01001`.
+A child run with k parents has length at least 3k−2. The finite initial word
+`10(100)^(k−1)101` attains the bound. On a periodic strip the run-parent account
+also gives equal births and mergers in each permanent cluster over a period.
+
+**KERNEL CHECKED** parent-pair test and counting identity · **PROOF-SKETCH**
+sharpness and per-component application · 28 Dec 2026 · [R469–470](research/phase2/strikes/continuation/README.md#s69--count-births-and-mergers-in-each-permanent-cluster)
+
+### Which first-meeting rows are impossible for adjacent edge launches?
+
+The two walks launched at rows a and a+1 never meet for the first time at rows
+a+3 and a+10. A kernel-checked phase table proves this for all launches. Counting
+the images of all launches on each diagonal also bounds the permanent split
+density by 13.652%, using the exact phase cycle at depth 65.
+
+**KERNEL CHECKED** missing lags and phase count law · **COMPUTED** depth-65 bound ·
+28 Dec 2026 · [R469–470](research/phase2/strikes/continuation/README.md#the-missing-first-merger-lags)
+
 ### How fast do black strikes travel inside periodic ethers and extremal density waves?
 
 Testing whether periodic columns or ethers impose a distinct strike drift (`E13.6`) showed that
