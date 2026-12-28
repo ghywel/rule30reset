@@ -49,14 +49,21 @@ def run():
         if u + BLOCK >= T:
             part.append(rows[0])
         for t, r in reversed(list(enumerate(part, u))):
-            for j in list(bad):
+            center_black = (r >> t) & 1
+            for j in WALLS:
+                if j not in bad:
+                    if center_black:
+                        last.setdefault(j, t)
+                    continue
                 z = first(r, j if t == T else t + bad[j])
                 if z is None:
+                    if center_black:
+                        last.setdefault(j, t)
                     del bad[j]
                     continue
                 bad[j] = z-t
                 edge[j] = t
-                if (r >> t) & 1:
+                if center_black:
                     if z <= t:
                         centre[j] = t
                     elif j not in last:

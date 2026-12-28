@@ -437,3 +437,7 @@ through 87866 at T = 176968, scan backwards, taking the first black at or east o
 all 28 forward checks agree (high), the first failures for P=16 at the centre and right edge are
 within 5% of 87866 and 43933 respectively (medium, K153). A disagreement would invalidate the scan or its
 implementation. A larger offset would weaken the fair-walk estimate. No extrapolation to every clock.
+
+**R464, addendum 1 (2026-12-28 13:54 UTC).** First run stopped before reporting (KeyError 2).
+When the backward search runs out of black cells, earlier centre successes still need recording.
+Same predictions. Corrected replay SHA-256 3bc77d174c57ba976c85c464ad918833a7b31d3342a7ae677ee24a471c381138.
