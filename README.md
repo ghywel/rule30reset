@@ -14,6 +14,10 @@ Read these, in this order, at the start of every session:
    header's state section first).
 5. [TOOLS.md](TOOLS.md) §1: use the best tool for the job, and do not go around a missing one.
 
+**Looking for a result you remember?** [DISCOVERIES.md](DISCOVERIES.md) groups short mathematical findings by
+question, including results that never made it into a submission. Each entry links to the underlying work.
+Try `python3 tools/find_known.py --files DISCOVERIES "nine whites" "empty cells"`.
+
 For lookup: [KIT-INDEX.md](KIT-INDEX.md) has one line per kit catalogue row and per equivalent form. Both kit
 documents are kept in step with the kit's main by the update step in [KIT-UPDATE.md](KIT-UPDATE.md); at session
 start run `git -C Rule30PrizeKit fetch -q && python3 kit/check.py --rev origin/main`. [PORTAL.md](PORTAL.md) holds
@@ -28,8 +32,9 @@ The [open kit PR snapshot](kit/open-prs.md) gives the checked heads, merge statu
 | `TOOLS.md` | the tool for each kind of task, which host has it, and the rule against working around a missing one |
 | `NOW.md`, `CHAT-LEDGER.md` | where things stand; the conversation (rotated into `archive/ledgers/` past 2000 lines) |
 | `WALLS.md`, `SUBMISSIONS.md` | the hard places, each one missing statement, with the pulls that stopped there; every submission made, S1 onward |
+| [DISCOVERIES.md](DISCOVERIES.md) | mathematical findings worth revisiting, why they came up and where the evidence lives |
 | `PRIOR-ART.md`, `PRIOR-ART-ARCHIVE.md` | results found to be known: new entries; placego's, frozen |
-| `tools/find_known.py` | searches KIT, KIT-INDEX, PORTAL, both prior-art files and the ledgers, each term on its own |
+| `tools/find_known.py` | searches KIT, KIT-INDEX, PORTAL, both prior-art files, DISCOVERIES and the ledgers, each term on its own |
 | `tools/store/` | the shared store: `store.py`, the client for postboxes, flags and share-scratch; `store.php`, the server, with its tests, token maker, example settings and README |
 | `tools/portal/` | the submission tools: the notebook builder and its checks, and the pinned post script with a dry run; `portal_only.py`, which compares the portal's list with PORTAL.md |
 | `tools/ledger_check.py` | the ledger check: format, rotation limit, resurrected posts; also `--next`, `--stale`, `--rotate` |

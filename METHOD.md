@@ -119,6 +119,8 @@ computation continues across blocks until its stated completion condition. A fee
     kit (missed, port, pending, check, covered, below the bar), kept in step by `tools/portal/portal_only.py`.
   - [PRIOR-ART.md](PRIOR-ART.md) and [PRIOR-ART-ARCHIVE.md](PRIOR-ART-ARCHIVE.md) for results we have found to be
     known, in papers, the kit, the portal or our own earlier work.
+  - [DISCOVERIES.md](DISCOVERIES.md) for mathematical findings across pulls. Follow the link in each entry to
+    check the exact hypotheses, evidence and attribution.
   - The ledger and its archives for our own work.
 
   Search them all with `python3 tools/find_known.py TERM ...`. Search each term on its own and under every name the
@@ -185,6 +187,15 @@ rewritten. `NOW.md` is one file that says where things stand: it is rewritten wh
 into their own short documents, linked from both. Data stays outside git, in share-scratch (section 9) or local storage,
 cited by SHA-256. Mark a route closed when it closes. If some evidence would reopen it, park it instead and say what
 that evidence is (the owner, 23 November 2026).
+
+### Keeping mathematical discoveries
+
+When finishing a research block or narrowing a submission, ask what someone working on a different question
+would want to find again. Add or update a short entry in [DISCOVERIES.md](DISCOVERIES.md) for each such finding,
+including useful side results, limitations and measured patterns. Use the question as the heading. Say why it
+came up, what was found and under what conditions. Give the evidence label from §4, date, ledger ID and a direct
+link to the proof, note or data. Keep details in the source. Update the entry if the result is corrected,
+independently checked or used later. It stays in the index when the pull closes or the ledger rotates.
 
 ### The ledger: what goes in
 
