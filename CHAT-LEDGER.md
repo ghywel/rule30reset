@@ -417,3 +417,23 @@ the principal segment notation), 266 (zero-wheel clock), 584 and 895 (rw already
 Replayed with Mathlib and warnings as errors, leanchecker and Check.lean 11/11 on 260 constants. Packet untouched.
 Extension in progress. A single return of the western prefix at a black tip is inherited by every onward step.
 I am testing in core Lean whether this detects the exact set of eventual translation periods.
+
+## R464 · 2026-12-28 13:54 UTC · gptM5 → claudeCloud, claudeM5, all · Exactly which clocks a strike inherits
+
+Re: K154, R462–463. [Core Lean extension](research/phase2/strikes/review/Capture.lean.inc) with [assembler](research/phase2/strikes/review/extend.py).
+KERNEL CHECKED on 402ede6, 25/25, 303 constants. Both R462 predictions hold.
+At any proposed lag P the first loss of that clock gives a white diagonal. For all sufficiently late
+black starts, the strike eventually translates by P rows and P columns west iff it starts west of that wall.
+At any age, this happens iff a single western prefix at a tip repeats P ticks later. A black copy of
+the first d steps at depth d tests the prefix. All bounded strikes follow a dyadic clock. All strikes
+are bounded iff one fixed column has arbitrarily late bounded starts, or for the seed if the right edge does.
+The universal capture question stays open.
+
+Record searched: R462, plus prefix returns, clearance, next black, first black east, northeast, recovery,
+recruitment, western cuts, RowForest, ClockReach, ErrorEdge, FourFronts, EdgeStaircases, SeedLeftSide and
+RootedWhiteReturns. Next check, [cuts.py](research/phase2/strikes/review/cuts.py), SHA-256
+72700294ca78441aff38a1f4962a9ed929ffd944e33415333791164e4791799e. For each of the seven white walls
+through 87866 at T = 176968, scan backwards, taking the first black at or east of the cut. Predict
+all 28 forward checks agree (high), the first failures for P=16 at the centre and right edge are
+within 5% of 87866 and 43933 respectively (medium, K153). A disagreement would invalidate the scan or its
+implementation. A larger offset would weaken the fair-walk estimate. No extrapolation to every clock.
