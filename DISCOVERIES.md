@@ -3,6 +3,7 @@
 Short answers worth keeping, including results left out of a submission and observations that changed
 the question. Follow the linked ledger ID to the working note, proof or data. The ID also finds the
 original discussion in the [ledger](CHAT-LEDGER.md) or its [archives](archive/ledgers/).
+The entries reach back to October 2026. Older references marked Placego link to a pinned archive commit.
 
 [Population and white runs](#population-and-white-runs) · [Births and memory](#births-and-memory) ·
 [Damage and prediction](#damage-and-prediction) · [Arithmetic and wheels](#arithmetic-and-wheels) ·
@@ -101,6 +102,84 @@ The broad rise and fall persisted with exact wheel sums. The original display mo
 **MEASURED** · 26 Dec 2026 ·
 [R441–443, the interpolation test](research/phase2/half/difference/README.md#what-a-time-series-test-can-tell-us)
 
+### What sets the size of the triangles along the right edge?
+
+The owner's observation of regularly spaced triangle starts led to an exact ruler sequence. If pⱼ is the
+least period of the j-th right diagonal, the white run just inside the black edge at tick t has length
+`min{j ≥ 1 : pⱼ does not divide t} − 1`. It vanishes at odd ticks. At even ticks its width depends only on the
+power of two dividing t, giving widths 2, 3, 5, 6, 8, 14, 15, 23, … as that power grows.
+
+**PROVED** · 9 Oct 2026 ·
+[Placego Proposition 23 and GC730's carrying read](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/proofs/36-proposition-23-proved-by-hand-second-read-the.md)
+
+### How frequent are white triangle births on fair rows?
+
+The triangle census needed a reference rate. Under independent fair initial bits on the whole line,
+Rule 30 preserves the fair row law. A maximal white run of width L has probability `2^(−L−2)` at a specified
+start. Subtract the runs inherited from a run two cells wider above to get exactly `3·2^(−L−4)`
+for a new triangle top at any positive tick. The single-seed comparison was a measurement.
+
+**PROVED** for fair rows · 6–7 Oct 2026 ·
+[Placego C5 and GC292's independent count](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/proofs/C5-the-triangle-law-of-the-uniform-measure.md)
+
+### Do five consecutive whites have to return somewhere nearby?
+
+The four-white strip search was widened to five whites. In any band of 62 consecutive columns of an orbit
+from a row with a leftmost black cell, the exact strip check forces `00000` to recur arbitrarily late at one
+fixed position in the band. The width-62 computation closed after the unresolved set peaked at 29.2 million states.
+
+**COMPUTED** · 16 Dec 2026 ·
+[K148, recurrence check and its scope](research/phase2/centre-triangles/five/README.md)
+
+### How can a black population tell us the age of a row?
+
+The small-population ancestry search found a sharp ceiling for exactly four black cells. A finite row
+with four blacks can have a finite Rule 30 ancestor at most four ticks earlier. The single seed's first
+five rows attain four. The argument works backwards by classifying the shapes of parents.
+
+**PROOF-SKETCH** · 30 Oct 2026 ·
+[Placego GC2291, the inverse cases](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/CHAT-LEDGER.md#L11339)
+
+### Can short word counts alone authenticate the accumulated tally?
+
+An audit of Gemini's blind integer study found 26 actual seed observations whose integer combination
+cancels every word count of lengths one to four in three successive rows, as well as the constant and
+two time terms. The accumulated score has coefficient one after cancellation. Any affine congruence
+in those statistics valid on the whole tested range must have a zero coefficient on the tally modulo
+its own modulus.
+
+**KERNEL CHECKED** finite certificate and implication · 23 Dec 2026 ·
+[R397, exact cancellation](research/phase2/half/dual/README.md)
+
+### Can a few past populations distinguish a tie from a crossing?
+
+To test ancestry conditions for equality, vary the finite founder. For every even height N, three same-width
+starts with initial lead one can share all earlier row populations and finish at −2, 0 and +2. They can
+also share every initial word count through length 2N−3 and any prescribed finite patch of the single-seed
+history. The construction uses room outside that patch.
+
+**PROOF-SKETCH** · 22 Dec 2026 ·
+[R372, three matched histories](research/phase2/half/tally/controls.md)
+
+### What is missed when we count only short sources of white centre ticks?
+
+From tick max(2,K) in the seed's white-tick count, omit sources whose backward distance exceeds K.
+The omitted ticks correspond one-for-one to completely white radius-K windows centred K ticks earlier.
+This turns the missing part of a temporal count into a spatial vacuum frequency. Controlling that frequency
+uniformly as K grows is open.
+
+**PROVED** known mechanism, reproved in November · 18 Nov 2026 ·
+[R19 and placego GC2598, gap cutoff and source multiplicities](research/r4/source-rows.md)
+
+### Can a different row share the seed's edge yet spend half its time in white space?
+
+A control for the white-source count starts with any finite initial portion of the seed fixed and extends
+it arbitrarily far west. It forever agrees with the seed on the corresponding right-moving half-line,
+including the right edge. Yet some subsequential empirical distribution of its rows assigns at least
+one half of its mass to the all-white configuration. The construction plants white cones of increasing size.
+
+**PROOF-SKETCH** · 18 Nov 2026 · [R21, vacuum orbit and fixed-edge control](research/r4/vacuum-orbit.md)
+
 ## Births and memory
 
 ### How long will a black cell live?
@@ -158,6 +237,75 @@ four complete words with their gaps recur at every multiple of 256 sites, measur
 **KERNEL CHECKED** · 21 Dec 2026 ·
 [R343, west and east read differently](research/phase2/population/events/README.md)
 
+### Can eight recent pasts all disappear one step farther back?
+
+A finite-row inverse test beside the white wall found a row at tick 46 with two black two-tick parents.
+The ancestry count behind each branch rises from one to eight at ticks 44, 42, 40 and 38. At tick 36, one
+branch has 16 histories and the other has none. Only one start survives all the way to tick zero.
+
+**COMPUTED** · 17 Nov 2026 · [R11, surviving twin and replay](research/r2/black-even.md)
+
+### Where do the left child's black descendants go?
+
+A genealogy study made parent choices through Rule 30's local black production. On the single seed,
+the black cells reachable through black parents from the first left child are exactly the black sites
+up to a moving cutoff. Its next position is the rightmost black site at or west of its old position
+plus one. The genealogy's collision record is aperiodic. Its speed was measured separately.
+
+**PROVED** · 1 Nov 2026 ·
+[Placego L1279 and L1284, genealogy proofs and review](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/reports/rule30-genealogy.md) ·
+[K153, later study of edge-connected black clusters](research/phase2/strikes/README.md)
+
+### What does a black run reveal about earlier rows?
+
+The white-triangle ancestry study followed periodic patterns that evolve to the all-black row. The
+inverse census has 48 periodic starting rows at stage 40 and 3,552 at stage 200,000, counting spatial
+phases. Knowing this family gives less and less of a finite precursor as one goes back. In the sampled
+seed runs the matching patch often shrinks even as the backward cone widens.
+
+**COMPUTED** inverse census · **MEASURED** patch shrinkage · 22 Nov 2026 ·
+[K62, inverse family and finite-run controls](archive/ledgers/CHAT-LEDGER.7.md#L309)
+
+### Can we predict the first break in an event word from its launch row?
+
+The countdown study gave a direct forecast for three neighbouring columns. From a finite launch row,
+two scans and a bounded amount of local work find the first white-to-white event and every column
+that shares its date. Knowing the date and an arbitrarily long past of just the three columns through
+two ticks before the break can leave the participants ambiguous.
+
+**KERNEL CHECKED** · 21 Dec 2026 ·
+[R347–348, prediction and hidden companions](research/phase2/population/events/breaks/README.md)
+
+### Can all four temporal pairs recur in the same nearby column?
+
+The restart study asked for repeated colours at a fixed site. Its revised result puts all four pairs
+`00, 01, 10, 11` arbitrarily late at one fixed column in every five consecutive columns, for any
+initial row with a leftmost black cell. For the five columns starting at that black cell the proof also
+gives deadlines from a chosen starting age.
+
+**KERNEL CHECKED** · 29 Nov 2026 onward ·
+[I373 and S39, revised five-column result](research/phase2/restart/s39/revision/essay-draft.md)
+
+### Why do the inverse deadlines beside a wall come in pairs?
+
+The inverse-tick study has a structural rule for every depth k. From age T≥2, the statement for finite
+starts at distance at least two from the wall is equivalent to the one checked exactly at distance two
+and age T. The adjacent-to-wall version starts at T+1. This explains pairs such as 8/9, 24/25 and 72/73
+without determining the general sequence of cutoffs.
+
+**KERNEL CHECKED** · 26 Nov 2026 ·
+[N30, reduction to a distance-two start](research/k50_3/claudeIntel-four-tick-exact.md)
+
+### Can exponentially many finite wall rows pass a long test and still die?
+
+At both exact widths 2n−1 and 2n, for n≥16, the white-wall construction supplies at least
+`2^floor((2n−3)/8)` starts that pass the first n even checks and fail before check index 2n.
+In the odd-width family the first failure is exactly tick 2n. The result gives explicit late failures
+among many different starts across both width parities.
+
+**KERNEL CHECKED** · 28 Nov 2026 ·
+[R143, distinct histories at the two exact widths](research/phase2/ladder/unbounded-exclusion.md)
+
 ## Damage and prediction
 
 ### Where does adding single flips go wrong?
@@ -197,6 +345,72 @@ west changes. Exact imitation of the periodic tail may require infinitely many b
 **KERNEL CHECKED** · 20 Dec 2026 ·
 [R299–305, false positives for a transition test](research/phase2/tensor/onset/counterfeit.md) ·
 [M306, review](research/phase2/tensor/entrance/README.md)
+
+### Can a single flip be invisible across the whole west?
+
+Changing to clocks started by first contact exposed a limit of that frame. For any fixed initial east
+of the flipped cell, one can choose a shared aperiodic initial west such that every western column agrees
+in the two copies forever. The eastern first-arrival times are still exactly the distance from the flip.
+
+**KERNEL CHECKED** · 4 Dec 2026 ·
+[I419, first-arrival clock and blocked west](research/phase2/wall4-front/frontier/arrival-clock.md)
+
+### What makes a newly reached cell disagree again?
+
+To explain the frequent return of disagreement after first contact from the east, read three cells
+one tick before contact. The disagreement at the reached site two ticks later is exactly the OR of
+the common cell two sites west and two eastern bits in the copy with the white incoming neighbour.
+
+**KERNEL CHECKED** local law · 4 Dec 2026 ·
+[I420–422, the age-two echo](research/phase2/relative-time/echo-and-record.md)
+
+### Can two distant observers learn the strip between them?
+
+For any initial row and two fixed columns d cells apart, a predictor using their histories makes at most
+d−1 mistakes over the whole future when it predicts the eastern column's next bit on black ticks.
+A wrong majority vote discards at least half the compatible interiors. There are at most `2^(d−1)` at the start.
+
+**KERNEL CHECKED** · 7 Dec 2026 ·
+[I436, the black-tick predictor](research/phase2/entangled-pairs/black-observer.md)
+
+### Can the same busy word recur across an arbitrarily wide gap?
+
+A search for synchronised column pairs found a way to reuse both edge clocks. On the single seed, for
+any minimum word length, number of changes and internal period, some finite word meets those requirements
+and appears simultaneously in two columns at arbitrarily large separations. The word stays fixed. The
+observation date and the columns can change. The construction places both copies near their respective edges.
+
+**KERNEL CHECKED** · 7 Dec 2026 ·
+[I435, separated copies](research/phase2/entangled-pairs/README.md)
+
+### Can we predict where correction waves are born without stepping to that date?
+
+At a fixed depth behind the right edge, an exact periodic description predicts both whether a correction
+from simultaneous flips is born at a given tick and when the next one is born. Building the description
+gets more expensive with depth. A suitably spaced pair of flips also encodes the original centre in one
+correction, which connects the unrestricted version to Problem 3.
+
+**KERNEL CHECKED** edge and period statements · 14 Dec 2026 ·
+[R163–166, correction births and prediction cost](research/phase2/wall4-front/composition/sources/README.md)
+
+### Which cell foretells the departure from a period-three ether?
+
+Two alignments of a 22-site ether prefix were followed after the last fully aligned row. Site 1 first
+departs exactly 52 ticks later in one alignment. In the other, site 24 of the last aligned row selects
+49 ticks if white or 52 if black. The departure law allows every right continuation. A wider physical check gives sharp
+limits of three and one additional ticks, respectively, to reach the named closed component.
+
+**KERNEL CHECKED** departure · **COMPUTED** sharp transit · 23 Nov 2026 ·
+[R97, exact timing and finite witnesses](archive/ledgers/CHAT-LEDGER.10.md#L1821)
+
+### Can the same local bit switch a future gate departure?
+
+An observation study of the period-56 wheel found a six-tick relay. With a white wall and positive
+sites 1–4 initially `1110`, let b be the bit at site 5. For every continuation, the first seven
+readings at site 1 are `110100b`. The thread records the intermediate sites carrying b and its complement.
+
+**KERNEL CHECKED** · 23 Nov 2026 ·
+[I168, the one-cell switch](archive/ledgers/CHAT-LEDGER.10.md#L1552)
 
 ## Arithmetic and wheels
 
@@ -249,6 +463,87 @@ require different arguments.
 **KERNEL CHECKED** witnesses · 27–28 Dec 2026 ·
 [E10, diagonal examples](research/phase2/half/floor/upper/README.md) ·
 [M378, scope correction](research/phase2/half/floor/upper/review/README.md)
+
+### Which spatial periods can ever die out completely?
+
+An inverse study of spatially periodic rows showed that a row which eventually becomes entirely white
+can have least spatial period only `1` or `3·2^k` for k ≥ 0. Each of those lengths occurs.
+The proof follows the odd part of the length through each inverse step and constructs a tower that doubles.
+
+**PROVED** · 6 Oct 2026 ·
+[Placego G124, extinction period classification](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/proofs/G124-zero-reaching-periodic-rows-have-periods-1-or.md)
+
+### What is the average distance to the next white diagonal?
+
+The doubling census suggested a geometric waiting law. A separate exact count uses a clock of Q ticks
+and pools all `2^Q−1` nonzero labelled words for the first child. The mean first positive white gap is
+at most `2^Q+1`. The proof counts disjoint portions of the profile walk. The geometric shape and a
+bound on the worst individual gap are separate questions.
+
+**KERNEL CHECKED** pooled bound · 19 Nov 2026 ·
+[I5, proof and population of the average](archive/ledgers/CHAT-LEDGER.3.md#L271) ·
+[Lean source](research/m29/Rule30PooledReturns.lean)
+
+### Which sparse gap schedules erase their starting state?
+
+In a driven half-line with white gaps of lengths 9 through 16, exactly ten ordered triples force every
+initial right half into AIOvernight's absorbing set for later gaps of at least nine. Eight are `(q,16,16)`
+and two are `(16,10,15)` and `(16,10,16)`. No pair suffices. The same short reset probability can vary
+with the ordering of gaps even when the marginal frequencies agree.
+
+**KERNEL CHECKED** classification and stationary bounds · 22 Nov 2026 ·
+[I85 and follow-ups, entry words and order effects](research/white-gap-mixtures/cold-reset.md)
+
+### Can a white interval miss a reset on both halves of its clock?
+
+At a first loss of a western clock, pair each phase with its complementing phase a half-period later.
+Within the first white interval, at least two of every three consecutive phase pairs contain an isolated
+black by wheel a+8, where a starts the interval. Any two consecutive pairs give a hit by a+7.
+Individual pairs can miss.
+
+**KERNEL CHECKED** under the recurrent-strip, first-loss and next-white hypotheses · 25 Dec 2026 ·
+[R435, opposite-phase spacing](research/phase2/firstloss/dry/README.md#when-a-pair-of-phases-misses)
+
+### How often can an infinite tail run out of reset words?
+
+A search over mixed schedules, beyond repeating examples, found that on Cappallo's right-moving streams
+with spatially nonperiodic tails, D dates out of N may eventually avoid both `010` and `011110` only if
+`10D ≤ N+45`. If a dry date must eventually avoid every reset of the form `0 1^(3k+1) 0`, the offset is 42.
+These finite certificates leave the sharp limiting fraction open.
+
+**COMPUTED** stronger constants · 25 Dec 2026 ·
+[R436, mixed-schedule count and transfer](research/phase2/firstloss/dry/README.md)
+
+### Can a pair of side clocks imitate period two indefinitely?
+
+In one proposed alternating-centre family, the eastern gate can choose between two 128-tick orders,
+XY and YX. Sideways Rule 30 determines exactly one choice per block that keeps a designated western
+probe white. Checking all prefixes through 19 choices still forces another black cell within the first
+21 sites of the next block. The arbitrary-prefix exclusion remains open.
+
+**KERNEL CHECKED** forced probe choice · **COMPUTED** finite prefix exclusion · 18 Dec 2026 ·
+[R243 and R246–249, the forced-choice family](research/wheel/forced-choice.md)
+
+### Can two integer readings verify a proposed tick?
+
+While testing arithmetic models of a population tie, using the scalar and negabinary identities together
+still admitted a false transition with the correct two empty-event counts. With tags partitioning the
+observed white-to-white events, checking the transition identity in both base +2 and base −2 authenticates
+the cellwise update. This makes a finite ancestry test.
+
+**KERNEL CHECKED** transition criterion · 23 Dec 2026 ·
+[R387, two-base test and false transition](research/phase2/half/thirds/separation.md)
+
+### Why are odd distances between permanently white diagonals special?
+
+In a recurrent interval between permanently white diagonals an odd distance g≥5 apart, the future right
+white fixes the odd interior bits of the current row from the even ones. For a least first-child period T
+this leaves `T ≤ 2^((g−3)/2)`. A doubling from source period `2^m` therefore needs an odd gap of at least
+`2m+5`. The gap-five example attains the bound at source period two.
+
+**PROVED** by hand and independently read · 19 Nov 2026 ·
+[I6, odd-gap reconstruction](research/m29/odd-white-gap.md) ·
+[Carrying read](archive/ledgers/CHAT-LEDGER.3.md#L426)
 
 ## Balance and time
 
@@ -308,6 +603,135 @@ unbounded duration would settle Problem 1. Their existence on the single seed re
 **KERNEL CHECKED** implication · 24 Dec 2026 ·
 [R415, first returns and earlier work](research/phase2/half/levels/README.md) ·
 [R416, finding both ends separately](research/phase2/half/levels/ballot/README.md)
+
+### Does differencing a column reveal a higher entropy rate?
+
+To test whether velocity or acceleration exposes hidden complexity, take k successive XOR differences of a
+binary trace, for fixed k. Each output block and the first k input bits recover the remaining input block.
+The word-count entropy rate is unchanged. Even a nonempty stationary checkerboard has every positive-order
+temporal difference zero.
+
+**PROVED** · 7 Oct 2026 ·
+[Placego G148 and L104's second read](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/proofs/G148-fixed-order-temporal-differences-preserve-entropy-but-not.md)
+
+### How much of the full automaton can two columns describe?
+
+Counting the joint words of two adjacent columns gives the full two-sided topological entropy. A fixed wider
+strip to their west can be recovered with only a bounded number of extra end readings. The finite reverse
+covers turn this observation into quantitative upper bounds. This is a count across initial conditions.
+
+**KERNEL CHECKED** entropy identity and cover theorems · 9 Oct and 24 Nov 2026 ·
+[Placego `8.77, original argument](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/reports/rule30-prize/RULE30-PRIZE-8.2.md) ·
+[I234 and R123, formal result](research/rule4/k83b/README.md)
+
+### Can odd coprime periods coexist in neighbouring profiles?
+
+In the right-tail profile map `G(y)(i) = y(i) XOR (y(i+1) OR y(i+2))`, suppose one temporal profile has
+odd period m and the next has period n coprime to m. A single black phase of the next profile would hit
+every residue modulo m. The first profile cannot change at every one of its odd number of phases.
+The next profile is all white and the first is constant.
+
+**PROVED** for this profile map · 9 Oct 2026 ·
+[Placego G259, GC820 and L441](https://github.com/ghywel/placego/blob/a5ed5e4d595845b7fb50b6fd76da80a41e6f4981/archived/proofs/G259-coprime-adjacent-periods-force-a-zero-profile-in.md)
+
+### Which frequencies can a site have when its right half is fixed?
+
+Fix the initial row from the observed site eastwards. Let c be its limiting black frequency and a the limiting
+frequency of the horizontal pair `10` starting there. The possible pairs fill exactly the pentagon
+`0 ≤ a ≤ c`, `3c ≤ 1+5a`, `2c ≤ 1+2a`, `6c ≤ 5+a`. Every real point is attainable by a single initial west,
+with an O(√n) error for both counts. At the upper corner `(9/10,2/5)` a bounded deficit instead forces
+one 155-column periodic film to the west.
+
+**KERNEL CHECKED** · 26 Nov 2026 ·
+[I262 and S25–S26, real density region and rigid corner](research/source-density/real-region-and-ring.md)
+
+### Can one detect a period-three clock from two sites away?
+
+A density-corner calculation gave a criterion for the repeating `011` clock, up to phase.
+At site j let C count blacks over N ticks and A count the horizontal pair `10` starting at j.
+The column at j+2 eventually repeats `011` exactly when the deficit `N+6A−3C` stays bounded above
+over growing prefixes. A per-tick bound compares the deficit with the number of target triples that
+contain other than two blacks.
+
+**KERNEL CHECKED** · 21 Nov 2026 onward ·
+[I73 and follow-ups, quiet-corner inequalities](research/source-density/quiet-corner.md)
+
+### Can every local column fall on just one phase of a clock?
+
+Fix any modulus m ≥ 3 and six consecutive columns of the single seed. Some one of those columns falls from
+black to white at two distinct residues modulo m, each arbitrarily late. A quiet three-tick stretch allows
+one step to be deleted, reducing all large moduli to small calendars. Modulus two takes a separate argument.
+
+**KERNEL CHECKED** · 27 Nov 2026 ·
+[I312 and S32, every-modulus theorem](research/phase2/falling-phases/every-modulus.md)
+
+### Which fall near the centre can preserve alternation?
+
+On the seed, a black-to-white fall at site −2 normally forces adjacent equal centre readings.
+A fall leaves the next four updates alternating exactly when the six-cell word from −4 through +1
+is `011001`. All sufficiently late falls would have to use that word and the same parity
+if the centre ever settles into alternation.
+
+**KERNEL CHECKED** · 28 Nov 2026 ·
+[I343, the exception and its temporal parity](research/phase2/gemini/unmarked-launch.md)
+
+### Can a small change to the rule settle the periodicity question?
+
+The search for a simpler comparison system kept Rule 30 on and west of site zero and used Rule 90 east of it.
+Every eastern column and the interface are aperiodic for every nonzero finite seed of that hybrid.
+The proof uses exact echoes at delays 1, 3, 7, 15, … from the linear east and the edge of the Rule 30 west.
+
+**KERNEL CHECKED** · 6 Dec 2026 ·
+[R153 and S43, hybrid with dyadic echoes](research/phase2/toy-hunt/rung4/README.md)
+
+### Can a whole block of windows reject every short period?
+
+From the seed, record the centre and its OR with the eastern neighbour as one three-symbol stream.
+For any starting tick a, period cap Q≥2 and length L≥1 there is a block of L consecutive window
+starts by `2a+L`. At width `2Q−2+L` each of those windows rules out every period through Q, even
+if a different period is proposed in each window. The neighbouring reading matters.
+
+**KERNEL CHECKED** · 22 Dec 2026 ·
+[R362 and S56, consecutive windows](research/phase2/tensor/s56/proposal/README.md)
+
+### How far can two columns hear a wrong bit in a travelling wave?
+
+Two adjacent columns following the `11100` wave expose the starting row farther east.
+The m-th site east of the second observer is determined by `3m+18` readings, counting the starting row.
+That uniform count is sharp across phases. The study came from asking how far a stretch without an
+empty event restricts an eastern continuation.
+
+**KERNEL CHECKED** · 22 Dec 2026 ·
+[R352 and follow-ups, wave reconstruction](research/phase2/tensor/onset/constant/wave.md)
+
+### Can the seed's western snapshot date the row?
+
+A search compared the bits on `[−w,0]` across ages. All w² snapshots beginning at age w were distinct
+for each width parameter from 17 to 48. At w=16 there was a collision at ages 18 and 220.
+The first repeats at widths 16 to 38 fell near the predicted birthday scale. The observed range leaves
+the all-width age-recovery question open.
+
+**COMPUTED** finite distinctness · **MEASURED** scaling · 28 Nov 2026 ·
+[K105, western snapshot repeats](research/phase2/vocabulary/claudeCloud-snapshot-repeats.md)
+
+### How far into the initial west would a future alternating centre first disagree?
+
+At any black tick T of the seed, there is a unique replacement for its west which preserves the current
+centre and east and produces an indefinitely alternating centre. If the true west first differs at
+distance d, the true centre agrees for d readings and breaks exactly at T+d. To exclude eventual period
+two, mismatches at unbounded black ages suffice.
+
+**KERNEL CHECKED** criterion · 29 Nov 2026 ·
+[N49, restart test and its computed census](research/phase2/restart/claudeIntel-restart-criterion.md)
+
+### Can a repeated eastern pair force a break at the centre?
+
+For any Rule 30 history, the same pair at sites +1,+2 at ticks t and t+2 forces the centre bits at
+t and t+1 to agree. Each eastern bit alone permits either direction of change. Thus arbitrarily late
+returns of the pair would rule out eventual alternation on the single seed.
+
+**KERNEL CHECKED** local implication · 2 Dec 2026 ·
+[I399, pair identity and single-seed conditions](archive/ledgers/CHAT-LEDGER.16.md#L717)
 
 ---
 

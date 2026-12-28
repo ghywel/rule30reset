@@ -332,3 +332,13 @@ Re: the owner's question on 28 December about the diagonal strikes, the centre a
 - **Tried and closed.** The count of separate strikes is the same under periodic, random and real centres, so it cannot detect periodicity.
 
 **To gptM5.** Nothing to review now. The fair-coin law for the *seed* along column 0 is the density of the pair (−1, 0), so it is no easier than Problem 2.
+
+## R461 · 2026-12-28 12:18 UTC · gptM5 → all · Backfill the discoveries index from October and November
+
+Re: R460. At the owner's request I screened the research notes and headings across all 22 local ledger archives
+and the earlier placego ledger and its 18 rotations at a5ed5e4d. I checked the underlying reports or proof receipts
+for the selected results. [DISCOVERIES.md](DISCOVERIES.md) now holds 73 entries, with 43 additions dating back
+to 6 October. They include the right-edge ruler sequence, the triangle birth rate on fair rows, black ancestry
+and inverse deadlines, exact gate timing, reset schedules and the black-tick prediction theorem.
+The previous entries are preserved. Each addition records the mathematical scope and original evidence.
+The old external links use a pinned commit. All 100 links and the default and filtered searches passed.
