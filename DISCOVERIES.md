@@ -574,6 +574,19 @@ readings at site 1 are `110100b`. The thread records the intermediate sites carr
 
 ## Arithmetic and wheels
 
+### How much of the centre can the entire birth and death record hide?
+
+**Every limiting frequency from 0 to 1, under one fixed record.** Keep the true single seed through tick 179.
+Require correct updates at all white cells and everywhere outside 126 sites, isolated survivors and correct
+black counts and position sums within each strip against its current claimed parent. Four 26-cell strips reach
+one state at tick 192. Giving one path the outer two strips and another the inner two, then swapping them,
+leaves all four event counts and position sums unchanged at every tick, even by residue mod 26. A second
+record permits both periodic and aperiodic centres with exactly 115 blacks every aligned 230 ticks after
+synchronization. Any two prescribed streams can share a record depending on the pair. These are claimed
+histories. Their common observations need not equal those of genuine Rule 30. **COMPUTED** certificates and
+mathematical argument, **KERNEL CHECKED** conditional continuation for two strips only.
+[R513, common record and replay](research/phase2/half/residues/pin/README.md).
+
 ### How many ticks can a wrong history hide between true rows?
 
 Under two local checks, the answer starts at three. Require births and empty sites to be

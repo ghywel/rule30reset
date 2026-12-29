@@ -1,0 +1,4 @@
+true seed through 179, four strips synchronized at 192, state 47379193
+bit 0 centre on approach / loop / return 100010 00 00111111111
+bit 1 centre on approach / loop / return 110111 11 00101010011
+all four event counts and first moments match on every paired edge

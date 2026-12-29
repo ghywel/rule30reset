@@ -3539,3 +3539,19 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by.** `find_known` for weighted sum, linear statistic, polynomial weight, pigeonhole, Thue–Morse, Prouhet, legal, certified
   history, two tick, three tick, unique maximiser and isolated survivors. The 787 portal entries at 12:17 UTC, searched for moment, centre of
   mass, weighted sum, two and three ticks, counterfeit, survive and pigeonhole. The nine open kit PRs by title. The literature was not searched again.
+
+## P245 · 2026-12-29 · One event record, every centre density (R504–513)
+
+- **Ours.** [Four synchronized strips](research/phase2/half/residues/pin/README.md) from the true single seed.
+  Each history passes the white-site, survivor, count and dipole tests against its own parents. Distinct histories
+  agree with each other on the complete observed count and dipole record, even by residue mod 26. Finite checks
+  plus proof. Only the conditional two-strip continuation is kernel checked.
+- **Known.** [Rule30Realization](https://github.com/WolframInstitute/Rule30PrizeKit/blob/0577c34/lean/Ruliology/CellularAutomata/Rule30Realization.lean#L187)
+  supplies an arbitrary centre with exact updates by choosing the initial west. Density mixtures and S64 also vary
+  initial data. P243–244 fix later checkpoints or work with a chosen start. The three-tick return by itself
+  gives no repeated choice affecting the centre. The new step is a closed set of positions of surviving cells
+  with a response to both western inputs, then four paths from one actual row to a common state. The equal-sum
+  partition of four equally spaced origins and the finite safety game are standard devices.
+- **Search.** R504–512, including kit 0577c34, the 787-entry portal snapshot, prior-art files and archived ledgers.
+  Rechecked with find_known for same/fixed event record, arbitrary centre trace, isolated survivors, counterfeit,
+  centre realization and programmable. No matching statement found in this record. No general priority claim.
