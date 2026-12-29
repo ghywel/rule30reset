@@ -246,4 +246,157 @@ theorem first_loss_common {a e : Nat} (hd : Recurrence d) (clocks : PrefixClocks
   obtain ⟨j,n,lo,hi,r,r'⟩ := both_from_source hd clocks ab.2.1 bc.2.1 bc.1 lt ne pulseNow silent
   exact ⟨⟨j,n,by omega,hi,r⟩,⟨j,n,by omega,hi,r'⟩⟩
 
+
+/-! The common part may stop anywhere. The incoming pulse distinguishes
+the two histories at c−1. The outgoing register detects a reset exactly. -/
+
+private theorem length_eq {r : Bits} {l m j : Nat}
+    (x : r (j+l) = false) (u : ∀ i, i < l → r (j+i) = true)
+    (y : r (j+m) = false) (v : ∀ i, i < m → r (j+i) = true) : l=m := by
+  rcases Nat.lt_trichotomy l m with lt|same|gt
+  · have z := v _ lt;rw [x] at z;contradiction
+  · exact same
+  · have z := u _ gt;rw [y] at z;contradiction
+
+private theorem suffix (hd : Recurrence d) (wc : White d c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d b c (s+1) (t+1))
+    (lo : b ≤ j+2) (hi : j+2 ≤ c) :
+    reg d s j = reg d t j ↔ Catch d (j+2) c (s+1) := by
+  suffices aux : ∀ k j, b ≤ j+2 → j+2+k=c →
+      (reg d s j = reg d t j ↔ Catch d (j+2) c (s+1)) by
+    exact aux (c-j-2) j lo (by omega)
+  intro k
+  induction k with
+  | zero =>
+    intro j _ fit
+    have twin (u) : d j u = d (c-1) u := by
+      have g := hd.2.2 j u
+      rw [show j+2=c by omega,show j+1=c-1 by omega,wc,wc] at g
+      revert g;cases d j u <;> cases d (c-1) u <;> decide
+    constructor
+    · intro same
+      exact (incoming ((twin s).symm.trans ((congrArg Prod.fst same).trans (twin t)))).elim
+    · rintro ⟨a,l,x,y,_⟩;omega
+  | succ k ih =>
+    intro j lj fit
+    have rest := ih (j+1) (by omega) (by omega)
+    rw [reg_step hd j s,reg_step hd j t,←eq (j+2) lj (by omega)]
+    by_cases same : reg d s (j+1) = reg d t (j+1)
+    · obtain ⟨u,l,lu,hi,h⟩ := rest.mp same
+      exact ⟨fun _ => ⟨u,l,by omega,hi,h⟩,fun _ => by rw [same]⟩
+    rcases scan hd wc eq (j:=j+1) (by omega) (by omega) with v|⟨m,l,z,ones,h⟩
+    · contradiction
+    obtain ⟨_,off,_,on⟩ := transducer _ _ _ h
+    constructor
+    · intro out
+      cases bit : d (j+2) (s+1) with
+      | true => rw [bit] at out;contradiction
+      | false =>
+        rw [bit] at out
+        exact ⟨j+2,m,by omega,l,off.mp out,bit,ones,z⟩
+    · rintro ⟨u,n,lower,upper,H⟩
+      by_cases e : u=j+2
+      · subst u
+        obtain ⟨res,zero,body,last⟩ := H
+        have len := length_eq (r:=fun i => d i (s+1)) (j:=j+1+2) z ones last body
+        change d (j+2) (s+1) = false at zero;rw [zero];exact off.mpr (len.symm ▸ res)
+      · exact (same (rest.mpr ⟨u,n,by omega,upper,H⟩)).elim
+
+/-- For an incoming difference and a common child suffix: a reset exists
+iff the two old two-bit registers agree. On detection the same word occurs
+on both phases, because every child cell used in it agrees. -/
+theorem suffix_iff (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1)) :
+    reg d s j = reg d t j ↔
+      Catch d (j+2) c (s+1) ∧ Catch d (j+2) c (t+1) := by
+  have now := suffix hd wc incoming eq (Nat.le_refl _) fit
+  have flip : Quiet d (j+2) c (t+1) (s+1) := fun k x y => (eq k x y).symm
+  exact ⟨fun e => ⟨now.mp e,(suffix hd wc (Ne.symm incoming) flip (Nat.le_refl _) fit).mp e.symm⟩,
+    fun e => now.mpr e.1⟩
+
+/-- In the dry case the old agreement bits are determined by the common
+row alone. Count black cells east from j+2 until the first white. -/
+theorem dry_profile (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1))
+    (dry : ¬Catch d (j+2) c (s+1)) :
+    ∃ n, j+2+n ≤ c ∧ d (j+2+n) (s+1) = false ∧
+      (∀ k, k < n → d (j+2+k) (s+1) = true) ∧
+      (d j s = d j t ↔ n%3=2) ∧ (n%3=2 → d j s = false ∧ d j t = false) := by
+  rcases scan hd wc eq (Nat.le_refl _) fit with same|⟨n,l,z,ones,h⟩
+  · exact (dry ((suffix_iff hd wc fit incoming eq).mp same).1).elim
+  refine ⟨n,l,z,ones,?_⟩
+  change ((reg d s j).1 = (reg d t j).1 ↔ n%3=2) ∧
+    (n%3=2 → (reg d s j).1 = false ∧ (reg d t j).1 = false)
+  generalize hp : reg d s j = p at h ⊢
+  generalize hq : reg d t j = q at h ⊢
+  rcases (show n%3=0 ∨ n%3=1 ∨ n%3=2 by omega) with r|r|r <;>
+    simp [r,stage,sides] at h <;> rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> simp [r]
+
+/-- A single old shared black suffices to force a shared reset,
+even if there are differences elsewhere in the interval. -/
+theorem shared_black (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1))
+    (x : d j s = true) (y : d j t = true) :
+    Catch d (j+2) c (s+1) ∧ Catch d (j+2) c (t+1) :=
+  (suffix_iff hd wc fit incoming eq).mp (by simp [reg,x,y])
+
+/-- Each old agreement inside a dry common suffix is followed by two
+old differences, provided both positions are in the range tested. -/
+theorem spaced (hd : Recurrence d) (wc : White d c) (fit : j+4 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1))
+    (dry : ¬Catch d (j+2) c (s+1)) (same : d j s = d j t) :
+    d (j+1) s ≠ d (j+1) t ∧ d (j+2) s ≠ d (j+2) t := by
+  have one : d (j+1) s ≠ d (j+1) t := by
+    intro u
+    apply dry
+    exact ((suffix_iff hd wc (by omega) incoming eq).mp (by simp [reg,same,u])).1
+  refine ⟨one,?_⟩
+  intro two
+  have current := eq (j+2) (by omega) (by omega)
+  rw [hd.2.2,hd.2.2,same,two] at current
+  have black : d (j+2) t = true := by
+    revert one current
+    cases d j t <;> cases d (j+1) s <;> cases d (j+1) t <;> cases d (j+2) t <;> decide
+  obtain ⟨⟨u,l,x,y,H⟩,_⟩ := shared_black hd wc fit incoming
+    (fun i a b => eq i (by omega) b) (two.trans black) black
+  exact dry ⟨u,l,by omega,y,H⟩
+
+theorem previous_iff (hd : Recurrence d) (wb : White d b) (wc : White d c) (bc : b+2 ≤ c)
+    (eq : Quiet d b c (s+1) (t+1)) :
+    Quiet d b c s t ↔ d (c-1) s = d (c-1) t := by
+  constructor
+  · intro prev; exact prev _ (by omega) (by omega)
+  · intro same
+    have h := (quiet_iff hd wb wc (by omega) _ _).mp eq
+    apply (quiet_iff hd wb wc (by omega) _ _).mpr
+    intro i hi
+    cases i with
+    | zero => exact same
+    | succ i =>
+      have v := h i (by omega)
+      unfold source at v ⊢
+      rwa [show s+1+i=s+(i+1) by omega,show t+1+i=t+(i+1) by omega] at v
+
+/-- The reset found one cell east of w is the easternmost one. -/
+theorem last_reset (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1))
+    (diff : d j s ≠ d j t) : ¬ Catch d (j+2) c (s+1) := by
+  intro yes
+  exact diff (congrArg Prod.fst ((suffix hd wc incoming eq (Nat.le_refl _) fit).mpr yes))
+
+/-- It is enough for the two incoming readings to coincide up to
+the fourth wheel after b. They may still differ at b+1 and b+3. -/
+theorem partial_common (hd : Recurrence d) (clocks : PrefixClocks d)
+    (wb : White d b) (wc : White d c) (bc : b<c) (lt : i<b) (ne : d i s ≠ d i t)
+    (incoming : d (c-1) s ≠ d (c-1) t)
+    (h : Same (source d c (s+1)) (source d c (t+1)) ((c-b-3)/2)) :
+    Catch d (b+4) c (s+1) ∧ Catch d (b+4) c (t+1) := by
+  obtain ⟨width,black⟩ := geometry hd clocks wb wc bc lt ne
+  apply shared_black hd wc (by omega) incoming _ (black s) (black t)
+  intro j lo hi
+  have x := row_eq h (c-j) (by omega)
+  rw [read_source hd wc _ _ (by omega),read_source hd wc _ _ (by omega),
+      show c-(c-j)=j by omega] at x
+  exact x
+
 end Ruliology.CellularAutomata.Rule30WhiteMasks

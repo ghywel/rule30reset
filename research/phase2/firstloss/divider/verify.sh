@@ -2,13 +2,13 @@
 # Run from this directory. Build only the imported kit chain in a fresh copy.
 set -euo pipefail
 repo=$(cd ../../../../Rule30PrizeKit && pwd -P)
-pin=3afb4f3caeb240826042bb250dfc3f9dcf4b0950
+pin=6379d23068ef448474afa075fd9c3c71b2ab02c8
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 kit="$work/kit"
 mkdir "$kit" "$work/src"
 git -C "$repo" archive "$pin" lean Check.lean | tar -x -C "$kit"
-cp WhiteMasks.lean RunTable.lean RunCatch.lean Across.lean "$work/src/"
+cp WhiteMasks.lean RunTable.lean RunCatch.lean Across.lean Merge.lean QuietClock.lean "$work/src/"
 export ELAN_TOOLCHAIN="$(cat "$kit/lean/lean-toolchain")"
 echo "kit $pin"
 lean --version
@@ -18,7 +18,7 @@ cd "$work/src"
 python3 - "$kit/Check.lean" <<'PY'
 import json, pathlib, re, subprocess, sys
 ns='Ruliology.CellularAutomata.Rule30WhiteMasks'
-for module in ('WhiteMasks','RunTable','RunCatch','Across'):
+for module in ('WhiteMasks','RunTable','RunCatch','Across','Merge','QuietClock'):
     src=pathlib.Path(module+'.lean')
     subprocess.run(['lean','-DwarningAsError=true','-o',module+'.olean',str(src)],check=True)
     subprocess.run(['leanchecker',module],check=True)
