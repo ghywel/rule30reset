@@ -26,12 +26,12 @@ def exchange(x):
     pairs={}
     for j in range(3,x.bit_length()-1):
         w=(x>>(j-3))&31
-        if w in (4,7):
+        if w in (4,6):
             for k in range(j%6,j,6):
                 if k>=3 and ((x>>(k-3))&31)==w:
                     key=(k+j,k%6)
-                    if (key,11-w) in pairs:
-                        return tuple(sorted((k,j)+pairs[key,11-w]))
+                    if (key,10-w) in pairs:
+                        return tuple(sorted((k,j)+pairs[key,10-w]))
                     pairs[key,w]=(k,j)
 
 
