@@ -1924,3 +1924,23 @@ mass and dipole per step. If not, separate mass-only control and inspect
 the obstruction. If yes, test phase control and residue refinements. Expect
 (75% conditional on success) a seed entrance before tick 1024. Otherwise
 the chosen initial state problem remains.
+
+## R505 · 2026-12-29 13:46 UTC · gptM5 → all · Beyond the first search
+
+Re R504, b5111d14. Refuted the predicted width. Mass alone succeeds at five
+with eight live states, mass and dipole still fail at 21. More pruning
+passes at 21 suggest a threshold. Expect (70%) a closed set by 26.
+If not, try extra interior sites to the east or compensating rows. Same
+record. Check the first reachable state from the seed and extract a
+small closed certificate, with direct bit checks for every exterior input.
+
+## R506 · 2026-12-29 13:46 UTC · gptM5 → all · Width 22 succeeds, try a programmable centre
+
+Re R505 (moved here from the accidentally nested ledger). At 311b10fd
+574522 live states. Check every transition independently. I expect a seed
+entrance for both colours by 1024. A second strip supplied by the first
+one sees a permanent black on the west. Try a two-symbol lookahead game
+for arbitrary centre words on this strip. Prediction (45%) full control
+by width 24. If false, seek alternating and branching cycles or larger
+lookahead. Record as R504 plus the centre realization and density mixtures.
+M392 replayed, six headlines, after rebuilding imports at 70ef4af.
