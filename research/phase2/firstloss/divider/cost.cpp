@@ -29,6 +29,8 @@ static int cost(U* column,int w,int t){
 using Result=std::array<U,4>; // cost, driver, pair phase, second phase if individual
 struct Stats{
     U n=0;
+    // Distribution of minimum certificate costs, truncated to p-1.
+    U hist[4][32]={};
     Result worst[4]{};
     void test(int p,U x){
         U mask=(1ULL<<p)-1,y=x;
@@ -71,6 +73,8 @@ struct Stats{
             assert(u||v);
             Result lo={u&&v?std::min(u,v):std::max(u,v),x,U(t),U(v&&(!u||v<u))};
             Result hi={std::max(u,v),x,U(t),U(u<v)};
+            if(lo[0]<U(p))hist[2*k][lo[0]]++;
+            if(u&&v&&hi[0]<U(p))hist[2*k+1][hi[0]]++;
             worst[2*k]=std::max(worst[2*k],lo);
             if(u&&v)worst[2*k+1]=std::max(worst[2*k+1],hi);
         }
@@ -89,11 +93,22 @@ int main(int argc,char**argv){
         for(auto& t:pool)t.join();
         for(auto& s:r){
             total.n+=s.n;
+            for(int i=0;i<4;++i)for(int j=0;j<p;j++)total.hist[i][j]+=s.hist[i][j];
             for(int i=0;i<4;++i)total.worst[i]=std::max(total.worst[i],s.worst[i]);
         }
         assert(total.n*p==1ULL<<(p-1));
         printf("p %d classes %llu\n",p,total.n);
         for(auto &a:total.worst)printf("steps %llu driver %llx pair %llu half %llu\n",a[0],a[1],a[2],a[3]);
+        U sum[4]={};
+        for(int j=0;j<p;++j){
+            printf("hist %d %d",p,j+1);
+            for(int i=0;i<4;++i){
+                sum[i]+=total.hist[i][j];
+                assert(sum[i]%(1ULL<<(p-1-j))==0);
+                printf(" %llu",sum[i]>>(p-1-j));
+            }
+            puts("");
+        }
         fflush(stdout);
     }
 }
