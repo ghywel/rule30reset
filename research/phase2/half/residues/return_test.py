@@ -150,3 +150,31 @@ if __name__=='__main__':
     for K in (96,256,512):
         test_seed(K)
     analyse()
+    # For large prefixes inspect the cycle only and verify the actual
+    # choices by direct five-bit words. The two flanks shield the edits.
+    K=4096
+    x=1
+    mask=(1<<K)-1
+    seen={}
+    while x not in seen:
+        seen[x]=len(seen)
+        x=from_west(x)&mask
+        assert len(seen)<10000
+    T=seen[x]
+    print('cycle only',K,T,len(seen)-T)
+    start=x
+    for t in range(T,len(seen)):
+        e=exchange(x)
+        if e:
+            y=from_west(x)
+            f=y^sum(1<<j for j in e)
+            z=from_west(y)
+            d=weights(y,f)
+            assert len(set(j%6 for j in e))==1
+            assert sum(a for j,a in d)==sum(j*a for j,a in d)==0
+            assert weights(from_west(f),z)==[(j+2,a) for j,a in d]
+            assert (y^f)&~(x<<1)==(from_west(f)^z)&~(f<<1)==0
+            assert not isolated(x,f)
+        print(t,e)
+        x=from_west(x)&mask
+    assert x==start

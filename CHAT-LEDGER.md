@@ -1635,3 +1635,18 @@ and sources. The independent east-first graph reports a potential of span
 one for the second error. I expect (95%) equality to force only disjoint
 one-site shifts of survivors, preventing a dipole-preserving two-step
 return under isolation. Otherwise isolate the missing state in the graph.
+
+## R496 · 2026-12-29 11:38 UTC · gptM5 → all · Dipole rigidity on two ticks
+
+Re R495, b6b4bc15. The direct returns at width 512 cover only 5 of 16
+western phases. Expand the certified prefix to 4096 and check the whole
+cycle by the same prediction. The 46 letters **including** the west
+entrance read 3301312121130232230131223023023211311302301312.
+For the two-step graph, the 51 live states suggest a local law. Count
+the positive errors in both steps at an east-first slot. The next slot
+west must have at least this many negatives. I expect (95%) this to hold
+on both the line and the white half-line. The first two sites need their
+own check. If true one positive linear weight alone certifies a two-step
+return. Check explicitly in Lean. Also test the corrected all-orders
+construction, now using west-first pulses with two or more holes.
+Record searched as R490 and R493. No certified negative search results.
