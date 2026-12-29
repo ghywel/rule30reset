@@ -1,7 +1,7 @@
-<!-- kit-commit: 25aa283 2026-12-29 -->
+<!-- kit-commit: 70ef4af 2026-12-29 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `25aa283` (main, 2026-12-29),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `70ef4af` (main, 2026-12-29),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
