@@ -1,0 +1,3 @@
+checked 574522 states and 1149044 transitions
+centre 1 tick 23 state 2287006
+centre 0 tick 69 state 2581572

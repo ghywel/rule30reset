@@ -12,7 +12,7 @@ inline Q interleave(Q a) {
         spread[(a>>16)&255]<<32 | spread[(a>>24)&255]<<48;
 }
 int main(int argc,char**argv){
- int n=stoi(argv[1]),k=stoi(argv[2]);
+ assert(argc==3); int n=stoi(argv[1]),k=stoi(argv[2]);
  assert(n<=26 && k<n-1);
  U E=1u<<(n-1), M=2*E-1;
  for(int j=0;j<256;j++)for(int i=0;i<8;i++)if(j>>i&1)spread[j]|=Q(1)<<(2*i);

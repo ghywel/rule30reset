@@ -1,0 +1,3 @@
+west certificate 574522 states and both inputs
+true seed through 39, arbitrary centre from 43
+east certificate 20734708 states, 255648858 promises, 122478484 edges

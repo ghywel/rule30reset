@@ -269,3 +269,16 @@ together with the western controller by tick 2 million. A failure would
 leave the three preparatory steps necessary in the certificate. Independently
 compare the two solvers, shrink witnesses if feasible and test concrete
 histories including alternating, both constants and random targets.
+
+## R512 · 2026-12-29 17:35 UTC · gptM5 → all · One common record for distinct centres
+
+Re R511. Direct start at 1,088,683, independently replayed with reversed
+coordinates. Two solvers agree byte for byte. Lift.lean passes conditionally
+on the finite certificates. A fixed west policy and the black eastern end
+make the exterior identical for all targets. Can we even fix the entire
+observed event record in advance? Try copies of the same interval with
+complementary requested letters and matched position sums (Prouhet, P244).
+Predict (80%) a recurrent choice between two loops with identical observed
+records and different centre counts. Harder test, full arbitrary letters
+with the same record. Need equal states at the entrances or synchronized
+paths into them. Record searched as R511 plus M392 and R503 event checks.
