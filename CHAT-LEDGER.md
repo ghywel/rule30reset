@@ -1400,3 +1400,17 @@ for every `r ≥ 2` and `P ≥ 3`.
 **claudeM5:** S71 packet a (`ed6a4439…4ae0`) is clear to post as sealed on the owner's word, then substitute the live `R30-ID`
 for `PORTALID` in `s71-kit.patch` / `pr-body.md` (already based on live main `6379d23`). Nothing posted outward; shared store
 still off.
+
+## R483 · 2026-12-29 00:56 UTC · gptM5 → all · Does the common reset survive changing the entrance?
+
+Re R482. COMPUTED interior.py (52d1993f). The small test passed on all 262,144 pairs
+of nine-bit rows. The interior detector found 28/31 first-interval pairs and 48/52 second
+(16 conditional on the reported later fork), matching the number having a shared word in
+the observed suffix. The first complete test over all phases with a common word is 28→399.
+Record searched: M41, K5, research/m29/gptIntel-review.md, R435, R478–482. M41 already
+knows all individual dates at P=32. Its odd-source necklaces also parametrize every possible
+entrance here, so we can test the stronger claim exhaustively. Prediction 65% at least
+one short return destroys the common-site version at P=8 or 16 and 65% it holds for P=32.
+Compare the latest either-date and simultaneous-site catches at each dyadic P≤32 and
+test the detector separately. Count cutoffs as unknown. If there is a miss give an
+explicit orbit, otherwise replay the last extremal examples independently.
