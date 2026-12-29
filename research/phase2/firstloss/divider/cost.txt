@@ -1,0 +1,30 @@
+p 1 classes 1
+steps 3 driver 0 pair 0 half 0
+steps 6 driver 0 pair 0 half 1
+steps 3 driver 0 pair 0 half 0
+steps 0 driver 0 pair 0 half 0
+p 2 classes 1
+steps 10 driver 0 pair 1 half 0
+steps 20 driver 0 pair 1 half 1
+steps 10 driver 0 pair 1 half 0
+steps 31 driver 0 pair 0 half 1
+p 4 classes 2
+steps 23 driver 0 pair 2 half 1
+steps 67 driver 2 pair 3 half 1
+steps 23 driver 0 pair 2 half 1
+steps 67 driver 2 pair 3 half 1
+p 8 classes 16
+steps 43 driver 0 pair 2 half 1
+steps 85 driver 18 pair 4 half 0
+steps 43 driver 0 pair 2 half 1
+steps 141 driver 0 pair 4 half 1
+p 16 classes 2048
+steps 69 driver c70 pair 11 half 0
+steps 147 driver 62e pair 13 half 1
+steps 80 driver 4de pair 15 half 0
+steps 191 driver e pair 2 half 0
+p 32 classes 67108864
+steps 151 driver 1466ce5a pair 18 half 0
+steps 316 driver 7638b08 pair 13 half 0
+steps 185 driver 6388f8 pair 4 half 0
+steps 366 driver 6cee19e pair 26 half 0

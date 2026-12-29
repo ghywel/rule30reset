@@ -8,7 +8,7 @@ trap 'rm -rf "$work"' EXIT
 kit="$work/kit"
 mkdir "$kit" "$work/src"
 git -C "$repo" archive "$pin" lean Check.lean | tar -x -C "$kit"
-cp WhiteMasks.lean RunTable.lean RunCatch.lean Across.lean Merge.lean QuietClock.lean "$work/src/"
+cp WhiteMasks.lean RunTable.lean RunCatch.lean Across.lean Merge.lean QuietClock.lean Trail.lean "$work/src/"
 export ELAN_TOOLCHAIN="$(cat "$kit/lean/lean-toolchain")"
 echo "kit $pin"
 lean --version
@@ -18,11 +18,12 @@ cd "$work/src"
 python3 - "$kit/Check.lean" <<'PY'
 import json, pathlib, re, subprocess, sys
 ns='Ruliology.CellularAutomata.Rule30WhiteMasks'
-for module in ('WhiteMasks','RunTable','RunCatch','Across','Merge','QuietClock'):
+for module in ('WhiteMasks','RunTable','RunCatch','Across','Merge','QuietClock','Trail'):
     src=pathlib.Path(module+'.lean')
     subprocess.run(['lean','-DwarningAsError=true','-o',module+'.olean',str(src)],check=True)
     subprocess.run(['leanchecker',module],check=True)
     heads=[ns+'.'+h for h in re.findall(r'^theorem (\w+)',src.read_text(),re.M)]
+    if module=='Trail': heads[:2]=[ns+'.Visits.positive',ns+'.Visits.seen']
     def check(heads):
         p=subprocess.run(['lean','--run',sys.argv[1],module,'--claim','partial',*[x for h in heads for x in ('--headline',h)]],capture_output=True,text=True)
         return json.loads(p.stdout[p.stdout.index('{"claim"'):])
