@@ -1,4 +1,4 @@
-<!-- portal-list: 2026-12-29 11:14 UTC, 787 entries, 98 portal-only -->
+<!-- portal-list: 2026-12-29 13:42 UTC, 787 entries, 98 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
