@@ -657,6 +657,18 @@ at least two show an isolated black on one of their halves by a+8, inside the fi
 If both halves miss the full two intervals, the next pair hits by a+7 and the following one by a+8
 (core Lean). This leaves the original tick open.
 
+**[A shared reset and the history of a prescribed pair](research/phase2/firstloss/divider/README.md)
+(E13.2, R471–489, 29 December).** For P = 32 every opposite pair has a common `010`
+by a+1,531 in the first interval, and either date has a reset by a+70 (exhaustive).
+M41 already had the individual result. At arbitrary order, a shared old black detects
+a common reset exactly under the incoming-difference condition. New agreement across
+the second interval forces a reset. Inherited agreement without one costs an even gap
+at most 6P−4, or 2P−4 without another doubling (core Lean).
+The forward scan joined to R435 certifies 99.5929% of 32-letter histories up to
+complement. An actual pair may lie in the remaining set. The missing condition
+couples that entrance to the closing clock, including a new difference inside
+the second interval. Neither the prescribed pair for all P nor DL⁻₁ follows.
+
 **[Which starting phases can scan eleven layers?](research/phase2/firstloss/dry/README.md#eleven-layers-within-45-phases)
 (R436, 25 December).** On a recurrent black-edged strip, Cappallo's 2/7 bound transfers to dates
 lacking arbitrarily deep short resets (core Lean). Two computations lower the bound to 1/10.

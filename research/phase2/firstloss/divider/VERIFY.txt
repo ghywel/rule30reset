@@ -1,0 +1,21 @@
+kit 6379d23068ef448474afa075fd9c3c71b2ab02c8
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Build completed successfully (34 jobs).
+WhiteMasks 38 headlines {'constants': 241, 'ok': True} new axioms [] missing control fail
+RunTable 6 headlines {'constants': 40, 'ok': True} new axioms [] missing control fail
+RunCatch 5 headlines {'constants': 29, 'ok': True} new axioms [] missing control fail
+Across 8 headlines {'constants': 51, 'ok': True} new axioms [] missing control fail
+Merge 17 headlines {'constants': 143, 'ok': True} new axioms [] missing control fail
+QuietClock 6 headlines {'constants': 57, 'ok': True} new axioms [] missing control fail
+Trail 7 headlines {'constants': 62, 'ok': True} new axioms [] missing control fail
+Frontier 6 headlines {'constants': 44, 'ok': True} new axioms [] missing control fail
+
+721741f95cce805fcc5467a2503e83726492fb585ac00fa5fb7ae108847b8c08  Across.lean
+460326e8388d1eb81918bd97a447b45f71e5e9a635f97e3af14b5870008af6f7  Frontier.lean
+7ff6d7eac7d71e3aef7b2ad30033335ebca697e2a79a3607649a7bfe8052a6f4  Merge.lean
+88e679b4d75086aae54a1d7b697965db7ed86f4381303516a7f5b7a2849a6edb  QuietClock.lean
+3cd2614661e795adc0e4e2f39029013b209f103b97c4cfc001497aaa6c15bf6c  RunCatch.lean
+f0728a03f5fb72b5d2cf8c5da7f951f65279b98e5a2b678e176da7236c55e66b  RunTable.lean
+e197a8d0b4cc99d45ba74fe8db34ebd4e1f4304a50873aaf8deb9d4d250ce42d  Trail.lean
+6edde1721af628d8de803fc7eab51e33293b77ffda6cb8a5d32ca2839f2c5f65  WhiteMasks.lean
+b4cc478a6ec6533b51ece8d7c8e37f8c0f36fc258de28641e87d49923765037d  verify.sh

@@ -28,3 +28,5 @@ steps 151 driver 1466ce5a pair 18 half 0
 steps 316 driver 7638b08 pair 13 half 0
 steps 185 driver 6388f8 pair 4 half 0
 steps 366 driver 6cee19e pair 26 half 0
+cap 70 steps 151 driver 1466ce5a pair 18 half 0
+cap 88 steps 206 driver 6388f8 pair 4 half 1

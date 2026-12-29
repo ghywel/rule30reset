@@ -44,6 +44,18 @@ def run():
     n=0
     for line in Path('cost.txt').read_text().splitlines():
         w=line.split()
+        if w[0]=='cap':
+            cap,m,x,s,h=int(w[1]),int(w[3]),int(w[5],16),int(w[7]),int(w[9])
+            cols=data(32,x,256)
+            choices=[]
+            for t in [s,s+32]:
+                ends=[j for i,j in row_hits(cols,t) if cap==70 or j-i==2]
+                assert ends
+                choices.append((min(ends),cost(cols,t,32,cap==88)))
+            print('joint cap',cap,'first endpoints and costs',choices)
+            assert min(c for end,c in choices if end<=cap)==m
+            assert choices[h][0]<=cap and choices[h][1]==m
+            continue
         if w[0]=='p':
             p=int(w[1]); k=0
             continue

@@ -3475,3 +3475,30 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Ours.** [S71 packet a review](research/phase2/half/algebra/s71/release/packet-a/README.md) (`Rule30WhiteRunPrices`: `white_run_law` `2 Z(0^m) ≤ (n+1)(Z(1^m) + Z(0^(m+2n)))` for all `m` and `n ≥ 1`, sharp `five_white_price` `KN ≤ 2B + Z(0^5)`, `black_five_price` `5 Z(1^5) ≤ B`, `black_seven_price` `7 Z(1^7) ≤ B`, all-`r` `white_run_price` `14 KN ≤ (r+29)B + 7r Z(0^(2r+1))`, `bulk_lower_no_long_white_run` `14/(r+29)`, and `paired_columns_floor` `14/(P+28)`).
 - **Known.** `Rule30BulkLowerDensity` (S65, `R30-20261227-74ecb9`: `3/(r+4)`, `3/(P+3)`, `bulk_lower_of_black_mass`); `Rule30BulkDensityPrices` (S67, `R30-20261228-17d445`: `13/28` for no `0^9`, `17/38` for no `0^{10}`); `Rule30VacuumGapAncestry.white_predecessor` (one direction of white-run predecessor); `R456` (hand-proved `8/(r+16)` under a cap) and `E19` (earlier 3-family `Rule30WhiteRunAlgebra.lean` superseded by S71). See P240.
 - **Checked.** Live portal `submissions.json` (`778` entries as of 00:38 UTC), verifier commit (`5fb5915`, LeanLink `1.2.8`), live kit main (`6379d23`), all 15 open kit PRs (`#502`, `#504`, `#799`, `#830`, `#846`, `#857`, `#858`, `#863`, `#866–#872`), and `find_known.py --all` across KIT, KIT-INDEX, PORTAL, both prior-art files, DISCOVERIES, and all ledgers. No overlapping result and no existing catalogue chain.
+
+## P242 · 2026-12-29 · A reset in both opposite phases at the same position
+
+- **Ours.** [E13.2, R471–489](research/phase2/firstloss/divider/README.md).
+  The shared old black criterion on a common segment with differing incoming
+  parents, the delayed versus new difference at the next white, the comparison
+  masks, and the ordered visit test with an arbitrary starting width.
+  The same-location census and the 32-letter coverage counts are computations.
+- **Known.** Kit `6379d23`. `Rule30RelaxedWindows` sets the target.
+  `Rule30DoublingLanes` handles e ≤ 4. `Rule30FirstLossBounds` already
+  reconstructs the western row, bounds odd gaps and checks causal words
+  by branching over carries, including nine whites and eight blacks.
+  `Rule30PreimageResetLanguage`, `Rule30NatPreimageCollisions` and
+  `Rule30EveryKCascade` already identify synchronizing words, collisions
+  and the forced old bit. The two-register scan here uses the particular
+  incoming pair, giving the iff and location even at a temporary white.
+- **Internal.** [M41 and K5](research/m29/gptIntel-review.md) already cover
+  P = 32 **individually**. R169–175 handle adjacent phases and individual
+  source runs. [R402](research/phase2/half/paired/proof.md) proves the arrival
+  and parity law at one white. [R435](research/phase2/firstloss/dry/README.md)
+  proves the two-of-three guarantee and supplies the 150-state constraint.
+  K151 strengthens finite gap bounds. K138–140's forward lock concerns
+  checkerboard windows. See also I5, I6 and I85.
+- **Scope.** R471, R479 and subsequent ledger searches covered the catalogues,
+  portal list, prior-art files, open kit PRs, ledger and local research.
+  Separate the exact shared-site question from the known individual hit.
+  No external novelty claim or release recommendation.

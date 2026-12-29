@@ -654,10 +654,53 @@ with the ordering of gaps even when the marginal frequencies agree.
 At a first loss of a western clock, pair each phase with its complementing phase a half-period later.
 Within the first white interval, at least two of every three consecutive phase pairs contain an isolated
 black by wheel a+8, where a starts the interval. Any two consecutive pairs give a hit by a+7.
-Individual pairs can miss.
+An individual pair can miss a finite prefix. A miss across a full first interval remains open.
 
 **KERNEL CHECKED** under the recurrent-strip, first-loss and next-white hypotheses · 25 Dec 2026 ·
 [R435, opposite-phase spacing](research/phase2/firstloss/dry/README.md#when-a-pair-of-phases-misses)
+
+### Can two dates be forced to reset at the same place?
+
+In testing the prescribed pair at a clock doubling, P = 32 gave three different latest
+right endpoints. Either date catches by 70, each catches separately by 152 (M41), and
+both have the **same isolated black** by 1,531. All 67,108,864 entrance classes passed.
+At P = 4 a width-88 return has both individual hits but no shared one on phases 2 and 6.
+
+**COMPUTED** in the free entrance model · 29 Dec 2026 ·
+[R483–484, both enumerations and extremal examples](research/phase2/firstloss/divider/README.md#1-both-dates-one-location)
+
+### How much of a row can be known from one entrance history?
+
+A black at the end of a known prefix fixes one new site next tick. A model's last
+known position is exactly the furthest reachable by visiting successive columns on
+strictly increasing black dates. This cannot pass a permanent white. With the R435
+recurrent starting states this certifies a reset on either date for 99.5929% of
+32-letter histories modulo complement. The fraction concerns words, not orbit frequency.
+
+**KERNEL CHECKED** transfer and equivalence · **COMPUTED** coverage · 29 Dec 2026 ·
+[R485–489, ordered visits](research/phase2/firstloss/divider/README.md#2-what-transfers-to-an-arbitrarily-large-clock)
+
+### Where do two old histories merge inside a common child segment?
+
+If the common segment ends white at c and the old bits at c−2 differ, a reset occurs
+exactly when the old rows share a black in the segment shifted two positions west.
+The easternmost such black pinpoints the easternmost reset start two places east.
+The white can be temporary. At consecutive permanent whites, whole-interval agreement
+delays the first discrepancy by half the even gap. An odd gap requires a new difference.
+
+**KERNEL CHECKED** · 29 Dec 2026 ·
+[R478–482, shared black and two-white law](research/phase2/firstloss/divider/README.md#4-where-two-histories-become-one)
+
+### Can the difference between two source records force a hit without the colours?
+
+A temporal XOR starting 010 or 001100 forces a reset on one of the dates within
+six or twelve positions of a closing white. For a run of k differences followed
+by a fixed ending, even the exact local test is periodic in k from 2. Every locally
+admissible prefix extends if the half-clock may grow. That explains why local
+extension alone cannot impose the missing constraint from the first white.
+
+**KERNEL CHECKED** · 29 Dec 2026 ·
+[R472–477, comparison words and scope](research/phase2/firstloss/divider/README.md#3-reading-a-loss-backwards-from-the-next-white)
 
 ### How often can an infinite tail run out of reset words?
 
