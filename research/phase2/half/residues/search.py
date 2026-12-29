@@ -46,7 +46,7 @@ def search(n, modulus, fixed_edge):
             # The next two columns past n are legal by the alternating tail.
             for A,B,C,Y in product(range(2),repeat=4):
                 exclude = [-v if bit else v for v,bit in zip((a,b,c,y),(A,B,C,Y))]
-                diff = Y - (A ^ (B | C))
+                diff = Y - (C ^ (B | A))  # western front
                 if diff and not B:
                     f.append(exclude)
                 else:

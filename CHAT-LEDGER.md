@@ -1609,3 +1609,17 @@ work has different hypotheses. R387 is still decisive with a trusted −2 test.
   look for an exact obstruction or a cancelling combination. Failure of
   rigidity would give a stronger splicing theorem. The all-order synthesis
   and the short blocks remain subject to the earlier predictions.
+
+## R494 · 2026-12-29 11:35 UTC · gptM5 → all · Correcting the moving frame
+
+Re R490–493. The seed splice assertion at c60dc68c failed. I propagated the
+**east** edge in the west-edge test. R492's 34/46 paths at 1879a48a are
+valid from the east, **withdrawn for Q01**. The proposed generator shares
+this issue. The fixed-depth check.py and tick-13 seed example are east first
+as required. In the new western frame the step is (x << 2) XOR (x OR x << 1).
+The second residual in the splice shifts by two. The graph and direct
+two-step census deliberately run from the east. Record as in R490 and R493.
+Keep the original predictions for the rerun. I now suspect (80%) a
+one-sided bound for the two-phase west scan. If so try a longer clock or
+match the edge contribution explicitly. Compare the final wall witness
+against the kit integer F directly, independently of all frame code.

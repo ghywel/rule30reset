@@ -6,23 +6,23 @@ from itertools import product
 from collections import defaultdict
 
 
-def edges():
+def edges(from_west=True, isolated=True):
     for a,b,c in product(range(4),repeat=3):
         v=[]
         for i in (0,1):
             l,mid,r,y,prev=[(z>>t)&1 for z,t in ((c,i),(b,i),(a,i),(c,1-i),(b,1-i))]
-            d=y-(l^(mid|r))
-            if (d and not mid) or mid*y*prev*r:
+            d=y-((r^(mid|l)) if from_west else (l^(mid|r)))
+            if (d and not mid) or (isolated and mid*y*prev*r):
                 break
             v.append(d)
         else:
             yield (a,b),(b,c),tuple(v)
 
 
-def join(n,m,classes):
+def join(n,m,classes,from_west,isolated):
     # n equal halves. Closed at the alternating pair A,B.
     f,b=defaultdict(list),defaultdict(list)
-    for a,c,d in edges():
+    for a,c,d in edges(from_west,isolated):
         f[a].append((c,d))
         b[c].append((a,d))
     def walk(adj,i,path,h,v):
@@ -47,11 +47,13 @@ def join(n,m,classes):
 
 
 if __name__=='__main__':
-    for m,c in [(1,1),(2,1),(2,2),(6,1)]:
-        for n in range(7,24):
-            p=join(n,m,c)
-            if p:
-                print(m,c,len(p),p,flush=True)
-                break
-        else:
-            print('no pair in this list',m,c,flush=True)
+    for west,isol in [(True,True),(True,False),(False,True)]:
+        print('from west',west,'isolated',isol,flush=True)
+        for m,c in [(1,1),(2,1),(2,2),(6,1)]:
+            for n in range(7,24 if isol else 18):
+                p=join(n,m,c,west,isol)
+                if p:
+                    print(m,c,len(p),p,flush=True)
+                    break
+            else:
+                print('no pair in this list',m,c,flush=True)

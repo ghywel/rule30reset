@@ -1,9 +1,14 @@
-"""Check genuine two-step splices. Coordinates now increase EAST from the growing WEST edge."""
+"""Seed cycles scan from the west. The separate return graph scans from the east."""
 from itertools import combinations,product
 from math import gcd
 
 
+def from_west(x):
+    return (x<<2) ^ (x|(x<<1))
+
+
 def F(x):
+    # From the EAST, as for the graph and census.
     return x ^ ((x<<1)|(x<<2))
 
 
@@ -41,16 +46,16 @@ def test_seed(K=512):
         if not e:
             miss.append(t)
         else:
-            y=F(x)
+            y=from_west(x)
             f=y^sum(1<<j for j in e)
-            z=F(y)
+            z=from_west(y)
             d=weights(y,f)
             assert len(set(j%6 for j in e))==1
             assert sum(a for j,a in d)==sum(j*a for j,a in d)==0
-            assert weights(F(f),z)==d
-            assert (y^f)&~(x<<1)==(F(f)^z)&~(f<<1)==0
+            assert weights(from_west(f),z)==[(j+2,a) for j,a in d]
+            assert (y^f)&~(x<<1)==(from_west(f)^z)&~(f<<1)==0
             samples.append((t,e,d))
-        x=F(x)&mask
+        x=from_west(x)&mask
         assert t<10000
     T=seen[x]
     print('width, preperiod, period, last failure',K,T,len(seen)-T,max(miss,default=-1))
