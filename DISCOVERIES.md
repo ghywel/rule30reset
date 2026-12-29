@@ -809,7 +809,7 @@ right-edge doubling recurrence blind to the centre (`east_right_edge_doubling_bl
 pushes back against period 2 through a sharp **even-vs-odd white-wheel parity split**: whereas every even-separation
 permanent white wheel (`2q + t`) admits eternal `InX` solutions via the deterministic feedback machine `WFM`, an
 **odd-separation** permanent white wheel (`2q + 1 + t`) turns bare `InX` with arbitrary infinite west into a critical
-branching process (`p0 ≈ 1/4, p1 ≈ 1/2, p2 ≈ 1/4`, `E[k] ≈ 1`) that dies out completely — kernel-checked unconditionally
+branching process (`p0 ≈ 1/4, p1 ≈ 1/2, p2 ≈ 1/4`, `E[k] ≈ 1`) that died out at every distance tried (M393 below) — kernel-checked unconditionally
 at `k0 = 1, 3, 5, 7, 9, 11` (all branches dead by ticks `0, 6, 64, 62, 60, 58`) and by exact BFS through `k0 = 21`
 (`max_s = 247`, `0` alive) — and drops to strongly subcritical (`E[k] ≈ 0.85`) under `InX + golden`, kernel-checked at
 `k0 = 13, 15` and `0` alive through `k0 = 27` (`max_s = 16`). Because every finite `zrow` start forms permanent white
@@ -823,6 +823,18 @@ flat `H_max(P, k0)` for odd-weight doubling drivers through `P = 512`), and the 
 two-white collisions & `P ≤ 512` drivers · 29 Dec 2026 ·
 [E25–E26, Wall 1 / Wall 3 doubling bridge](research/phase2/wall1-doubling/README.md) ·
 [Wall1Doubling.lean](research/phase2/wall1-doubling/Wall1Doubling.lean)
+
+### How much can one white diagonal tell us about an alternating centre?
+
+Period two would be impossible if no left half beside an alternating centre could have a permanently white left-moving
+diagonal at an odd distance. Every odd distance through 33 is excluded. At 35 and 37 some starts are still alive after 20,000
+ticks. Each tick supplies one free choice and the diagonal uses up exactly one, so the search sits at break-even, and
+random colourings do as well as white. At even distance the diagonal can carry any sequence at all.
+
+A second prescribed diagonal, or the words the east allows, tips the balance. Every such search ended within 36 ticks.
+
+**COMPUTED** odd distances · **KERNEL CHECKED** even distances · 29 Dec 2026 ·
+[M393, one left-moving diagonal](research/phase2/wall1-doubling/review/README.md)
 
 ### How do the western wheels interact with a blind period-two centre?
 

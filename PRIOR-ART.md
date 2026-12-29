@@ -3555,3 +3555,17 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Search.** R504–512, including kit 0577c34, the 787-entry portal snapshot, prior-art files and archived ledgers.
   Rechecked with find_known for same/fixed event record, arbitrary centre trace, isolated survivors, counterfeit,
   centre realization and programmable. No matching statement found in this record. No general priority claim.
+
+## P246 · 2026-12-29 · One left-moving diagonal beside an alternating centre (M393)
+
+- **Ours.** [Review of E23–E26](research/phase2/wall1-doubling/review/README.md). At even distance one diagonal can carry any sequence, and one cell
+  chosen on every antidiagonal with a free bit can be coloured freely (KERNEL CHECKED). At odd distance one white diagonal is at
+  break-even (COMPUTED). With fair free bits no diagonal is eventually periodic, with probability one (PROOF-SKETCH).
+- **Known.** The kit's `Rule30ZeroBoundary` has the rows, `Theta` and its uniqueness. E24 has the white diagonal at even distance and
+  E26 the question at odd distance. `Rule30PrescribedDiagonals.side_flip` and `Rule30FirstCheckDegree.diag` are the flips in other settings.
+  Two white diagonals: `Rule30RayEntropyAndDryCollapse` ([R30-20261218-c019a9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261218-c019a9)) and
+  [I6](research/m29/odd-white-gap.md). `Rule30UndisturbedStarts` and [R30-20261229-a7e582](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-a7e582) have
+  statements for almost every start of an undisturbed pattern, by the same argument from events that cannot overlap.
+- **Found by.** `find_known`, the 787 portal entries at 19:03 UTC, and the kit at `0577c34`, for white diagonal, prescribed diagonal, free
+  word, transversal, almost every, critical, branching, left-moving, odd distance and alternating centre (control). The open kit PRs by
+  title. The literature was not searched again.

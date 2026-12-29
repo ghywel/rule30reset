@@ -1,0 +1,16 @@
+kit 70ef4af981d7036cdf1d96917bff5ab7bcafeaeb, toolchain leanprover/lean4:v4.35.0
+Build completed successfully (51 jobs).
+both files compile without warnings
+leanchecker: ok
+Check.lean: pass | new axioms: [] | headlines: 9
+   chosen_pivot
+   chosen_solution
+   transversal
+   even_diagonal
+   odd_cell_flip
+   odd_children
+   white_shift
+   golden_white_le
+   two_black_no_run
+control with a missing name: fail
+./verify.sh  130.31s user 10.79s system 218% cpu 1:04.57 total

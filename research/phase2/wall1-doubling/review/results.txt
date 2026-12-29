@@ -1,0 +1,158 @@
+Outputs of the programs in this folder, 29 December 2026, M5 laptop. A step is one tick along the diagonal.
+
+== one_diagonal, white, all free words
+distance   3 colour w, all words: roots 1, nodes 2, with 0/1/2 children 1/1/0, mean 0.5000, last step 1 (0.0 s)
+distance   5 colour w, all words: roots 2, nodes 57, with 0/1/2 children 14/31/12, mean 0.9649, last step 29 (0.0 s)
+distance   7 colour w, all words: roots 3, nodes 58, with 0/1/2 children 15/31/12, mean 0.9483, last step 27 (0.0 s)
+distance   9 colour w, all words: roots 4, nodes 72, with 0/1/2 children 20/36/16, mean 0.9444, last step 25 (0.0 s)
+distance  11 colour w, all words: roots 17, nodes 294, with 0/1/2 children 94/123/77, mean 0.9422, last step 23 (0.0 s)
+distance  13 colour w, all words: roots 38, nodes 1301, with 0/1/2 children 349/641/311, mean 0.9708, last step 37 (0.0 s)
+distance  15 colour w, all words: roots 57, nodes 1584, with 0/1/2 children 424/793/367, mean 0.9640, last step 35 (0.0 s)
+distance  17 colour w, all words: roots 112, nodes 5875, with 0/1/2 children 1489/3009/1377, mean 0.9809, last step 120 (0.0 s)
+distance  19 colour w, all words: roots 251, nodes 22384, with 0/1/2 children 5648/11339/5397, mean 0.9888, last step 118 (0.0 s)
+distance  21 colour w, all words: roots 498, nodes 51830, with 0/1/2 children 13174/25980/12676, mean 0.9904, last step 247 (0.0 s)
+distance  23 colour w, all words: roots 1029, nodes 306424, with 0/1/2 children 77035/153383/76006, mean 0.9966, last step 380 (0.0 s)
+distance  25 colour w, all words: roots 2008, nodes 411255, with 0/1/2 children 104170/204923/102162, mean 0.9951, last step 378 (0.0 s)
+distance  27 colour w, all words: roots 4119, nodes 2824350, with 0/1/2 children 709361/1409747/705242, mean 0.9985, last step 2068 (0.1 s)
+distance  29 colour w, all words: roots 8282, nodes 19248320, with 0/1/2 children 4818877/9618848/4810595, mean 0.9996, last step 5593 (0.5 s)
+distance  31 colour w, all words: roots 16153, nodes 18503334, with 0/1/2 children 4637518/9244451/4621365, mean 0.9991, last step 5591 (1.2 s)
+distance  33 colour w, all words: roots 32850, nodes 130941771, with 0/1/2 children 32765096/65444429/32732246, mean 0.9997, last step 13221 (16.2 s)
+distance  35 colour w, all words: roots 9249, nodes 251005095, with 0/1/2 children 62782427/125460181/62762487, mean 0.9999, last step 20000, ALIVE at the step limit, STOPPED at the time limit (50.0 s)
+distance  37 colour w, all words: roots 4290, nodes 124368142, with 0/1/2 children 31115357/62151047/31101738, mean 0.9999, last step 20000, ALIVE at the step limit, STOPPED at the time limit (50.0 s)
+
+== the same with twelve pseudo-random colourings at distance 23
+distance  23 colour 1, all words: roots 1029, nodes 1553582, with 0/1/2 children 388960/776691/387931, mean 0.9993, last step 1555 (0.1 s)
+distance  23 colour 2, all words: roots 1019, nodes 113794, with 0/1/2 children 28890/57033/27871, mean 0.9910, last step 261 (0.0 s)
+distance  23 colour 3, all words: roots 1029, nodes 6915734, with 0/1/2 children 1725198/3466367/1724169, mean 0.9999, last step 4983 (0.7 s)
+distance  23 colour 4, all words: roots 1019, nodes 408732, with 0/1/2 children 102369/205013/101350, mean 0.9975, last step 681 (0.0 s)
+distance  23 colour 5, all words: roots 1029, nodes 1075566, with 0/1/2 children 268989/538617/267960, mean 0.9990, last step 1855 (0.1 s)
+distance  23 colour 6, all words: roots 1029, nodes 762590, with 0/1/2 children 190878/381863/189849, mean 0.9987, last step 1555 (0.0 s)
+distance  23 colour 7, all words: roots 1019, nodes 18074367, with 0/1/2 children 4519346/9036694/4518327, mean 0.9999, last step 10323 (4.9 s)
+distance  23 colour 8, all words: roots 1019, nodes 26178852, with 0/1/2 children 6546067/13087737/6545048, mean 1.0000, last step 7775 (4.1 s)
+distance  23 colour 9, all words: roots 1019, nodes 298805, with 0/1/2 children 75221/149382/74202, mean 0.9966, last step 923 (0.0 s)
+distance  23 colour 10, all words: roots 1029, nodes 24411410, with 0/1/2 children 6104371/12203697/6103342, mean 1.0000, last step 7527 (6.6 s)
+distance  23 colour 11, all words: roots 1029, nodes 3731542, with 0/1/2 children 934316/1863939/933287, mean 0.9997, last step 2227 (0.2 s)
+distance  23 colour 12, all words: roots 1019, nodes 306943, with 0/1/2 children 77147/153668/76128, mean 0.9967, last step 421 (0.0 s)
+
+== white, free words without 00
+distance  21 colour w, no 00: roots 77, nodes 577, with 0/1/2 children 199/256/122, mean 0.8666, last step 13 (0.0 s)
+distance  25 colour w, no 00: roots 189, nodes 1345, with 0/1/2 children 426/682/237, mean 0.8595, last step 18 (0.0 s)
+distance  29 colour w, no 00: roots 482, nodes 2518, with 0/1/2 children 866/1268/384, mean 0.8086, last step 16 (0.0 s)
+distance  33 colour w, no 00: roots 1340, nodes 6233, with 0/1/2 children 2233/3107/893, mean 0.7850, last step 30 (0.0 s)
+distance  37 colour w, no 00: roots 3556, nodes 18607, with 0/1/2 children 6345/9473/2789, mean 0.8089, last step 34 (0.0 s)
+distance  41 colour w, no 00: roots 9023, nodes 47955, with 0/1/2 children 16315/24348/7292, mean 0.8118, last step 33 (0.0 s)
+distance  45 colour w, no 00: roots 23306, nodes 127482, with 0/1/2 children 43321/64146/20015, mean 0.8172, last step 34 (0.0 s)
+distance  47 colour w, no 00: roots 37634, nodes 202512, with 0/1/2 children 70038/100070/32404, mean 0.8142, last step 36 (0.0 s)
+
+== white, gaps between zeros 3 or 5
+distance  23 colour w, gaps 3,5: roots 12, nodes 38, with 0/1/2 children 14/22/2, mean 0.6842, last step 6 (0.0 s)
+distance  43 colour w, gaps 3,5: roots 68, nodes 162, with 0/1/2 children 78/74/10, mean 0.5802, last step 12 (0.0 s)
+distance  63 colour w, gaps 3,5: roots 310, nodes 755, with 0/1/2 children 345/375/35, mean 0.5894, last step 8 (0.0 s)
+distance  83 colour w, gaps 3,5: roots 1984, nodes 4875, with 0/1/2 children 2241/2377/257, mean 0.5930, last step 11 (0.0 s)
+distance 103 colour w, gaps 3,5: roots 12131, nodes 30155, with 0/1/2 children 13668/14950/1537, mean 0.5977, last step 15 (0.0 s)
+distance 123 colour w, gaps 3,5: roots 70837, nodes 175537, with 0/1/2 children 79426/87522/8589, mean 0.5965, last step 18 (0.0 s)
+distance 143 colour w, gaps 3,5: roots 418043, nodes 1039409, with 0/1/2 children 468451/520550/50408, mean 0.5978, last step 21 (0.1 s)
+
+== white, with the next diagonal to the west prescribed too
+distance  33 colour w second w, all words: roots 32850, nodes 63437, with 0/1/2 children 32850/30587/0, mean 0.4822, last step 16 (0.0 s)
+distance  33 colour w second b, all words: roots 32850, nodes 66013, with 0/1/2 children 32850/33163/0, mean 0.5024, last step 14 (0.0 s)
+distance  33 colour w second 1, all words: roots 32850, nodes 63510, with 0/1/2 children 32850/30660/0, mean 0.4828, last step 11 (0.0 s)
+distance  33 colour w second 2, all words: roots 32850, nodes 64905, with 0/1/2 children 32850/32055/0, mean 0.4939, last step 10 (0.0 s)
+distance  45 colour w second w, no 00: roots 23306, nodes 40117, with 0/1/2 children 23306/16811/0, mean 0.4190, last step 11 (0.0 s)
+distance  45 colour w second b, no 00: roots 23306, nodes 38554, with 0/1/2 children 23306/15248/0, mean 0.3955, last step 8 (0.0 s)
+distance  45 colour w second 1, no 00: roots 23306, nodes 39579, with 0/1/2 children 23306/16273/0, mean 0.4112, last step 8 (0.0 s)
+distance  45 colour w second 2, no 00: roots 23306, nodes 39401, with 0/1/2 children 23306/16095/0, mean 0.4085, last step 9 (0.0 s)
+distance 123 colour w second w, gaps 3,5: roots 70837, nodes 101213, with 0/1/2 children 70837/30376/0, mean 0.3001, last step 8 (0.0 s)
+distance 123 colour w second b, gaps 3,5: roots 70837, nodes 100533, with 0/1/2 children 70837/29696/0, mean 0.2954, last step 8 (0.0 s)
+distance 123 colour w second 1, gaps 3,5: roots 70837, nodes 101382, with 0/1/2 children 70837/30545/0, mean 0.3013, last step 8 (0.0 s)
+distance 123 colour w second 2, gaps 3,5: roots 70837, nodes 100851, with 0/1/2 children 70837/30014/0, mean 0.2976, last step 7 (0.0 s)
+
+== cuts
+mode 2, 40 x 64 words, pairs (x(t,d),x(t,d+1)) missing at depth d (even ticks / odd ticks), bits 1:00 2:01 4:10 8:11
+  d=1 even missing 3 odd missing 9
+  d=2 even missing 9 odd missing 4
+  d=3 even missing 2 odd missing 10
+  d=4 even missing 4 odd missing 12   <-- white-wall cut
+  d=5 even missing 1 odd missing 8
+  d=6 even missing 1 odd missing 8
+  d=7 even missing 1 odd missing 10
+  d=8 even missing 5 odd missing 12   <-- white-wall cut
+  d=9 even missing 3 odd missing 9
+  d=10 even missing 9 odd missing 0
+  d=11 even missing 0 odd missing 8
+  d=12 even missing 0 odd missing 4
+  d=15 even missing 1 odd missing 0
+mode 1, 40 x 64 words, pairs (x(t,d),x(t,d+1)) missing at depth d (even ticks / odd ticks), bits 1:00 2:01 4:10 8:11
+  d=1 even missing 3 odd missing 9
+  d=2 even missing 9 odd missing 4
+  d=3 even missing 2 odd missing 10
+  d=4 even missing 4 odd missing 12   <-- white-wall cut
+  d=5 even missing 0 odd missing 8
+  d=6 even missing 1 odd missing 8
+  d=7 even missing 1 odd missing 8
+  d=8 even missing 1 odd missing 8
+  d=9 even missing 1 odd missing 0
+
+== periodic 25 3000
+period 1: words with a constant black diagonal 0, white 0
+period 2: words with a constant black diagonal 0, white 0
+period 3: words with a constant black diagonal 0, white 0
+period 4: words with a constant black diagonal 0, white 0
+period 5: words with a constant black diagonal 0, white 0
+period 6: words with a constant black diagonal 0, white 0
+period 7: words with a constant black diagonal 0, white 0
+period 8: words with a constant black diagonal 0, white 0
+period 9: words with a constant black diagonal 0, white 0
+period 10: words with a constant black diagonal 0, white 0
+period 11: words with a constant black diagonal 0, white 0
+period 12: words with a constant black diagonal 0, white 0
+period 13: words with a constant black diagonal 0, white 0
+period 14: words with a constant black diagonal 0, white 0
+period 15: words with a constant black diagonal 0, white 0
+period 16: words with a constant black diagonal 0, white 0
+period 17: words with a constant black diagonal 0, white 0
+period 18: words with a constant black diagonal 0, white 0
+period 19: words with a constant black diagonal 0, white 0
+period 20: words with a constant black diagonal 0, white 0
+period 21: words with a constant black diagonal 0, white 0
+period 22: words with a constant black diagonal 0, white 0
+period 23: words with a constant black diagonal 0, white 0
+period 24: words with a constant black diagonal 0, white 0
+period 25: words with a constant black diagonal 0, white 0
+
+== two_constant M 0 0 (both diagonals white, 2M apart)
+m= 2 lanes 0=0,2m=0: states 2, edges 3, infinite future 2, two-sided 2, cycles comps 2, rich comps 0 (largest 0), entropy 0.00072 bits
+m= 3 lanes 0=0,2m=0: states 4, edges 3, infinite future 2, two-sided 2, cycles comps 2, rich comps 0 (largest 0), entropy 0.00000 bits
+m= 4 lanes 0=0,2m=0: states 8, edges 11, infinite future 7, two-sided 6, cycles comps 3, rich comps 1 (largest 4), entropy 0.40569 bits
+m= 5 lanes 0=0,2m=0: states 16, edges 17, infinite future 7, two-sided 4, cycles comps 3, rich comps 0 (largest 0), entropy 0.00000 bits
+m= 6 lanes 0=0,2m=0: states 32, edges 31, infinite future 20, two-sided 11, cycles comps 4, rich comps 0 (largest 0), entropy 0.00072 bits
+m= 7 lanes 0=0,2m=0: states 64, edges 63, infinite future 26, two-sided 12, cycles comps 4, rich comps 1 (largest 8), entropy 0.22318 bits
+m= 8 lanes 0=0,2m=0: states 128, edges 139, infinite future 59, two-sided 27, cycles comps 4, rich comps 1 (largest 19), entropy 0.26690 bits
+m= 9 lanes 0=0,2m=0: states 256, edges 259, infinite future 7, two-sided 4, cycles comps 3, rich comps 0 (largest 0), entropy 0.00000 bits
+m=10 lanes 0=0,2m=0: states 512, edges 519, infinite future 54, two-sided 7, cycles comps 4, rich comps 0 (largest 0), entropy 0.00000 bits
+m=11 lanes 0=0,2m=0: states 1024, edges 931, infinite future 7, two-sided 4, cycles comps 3, rich comps 0 (largest 0), entropy 0.00000 bits
+m=12 lanes 0=0,2m=0: states 2048, edges 2201, infinite future 189, two-sided 12, cycles comps 5, rich comps 0 (largest 0), entropy 0.00000 bits
+m=13 lanes 0=0,2m=0: states 4096, edges 3777, infinite future 60, two-sided 8, cycles comps 4, rich comps 0 (largest 0), entropy 0.00000 bits
+m=14 lanes 0=0,2m=0: states 8192, edges 8563, infinite future 1431, two-sided 15, cycles comps 5, rich comps 0 (largest 0), entropy 0.00000 bits
+m=15 lanes 0=0,2m=0: states 16384, edges 15917, infinite future 1823, two-sided 17, cycles comps 5, rich comps 0 (largest 0), entropy 0.00000 bits
+m=16 lanes 0=0,2m=0: states 32768, edges 33707, infinite future 4526, two-sided 128, cycles comps 7, rich comps 1 (largest 73), entropy 0.14856 bits
+m=17 lanes 0=0,2m=0: states 65536, edges 65397, infinite future 87, two-sided 8, cycles comps 4, rich comps 0 (largest 0), entropy 0.00000 bits
+m=18 lanes 0=0,2m=0: states 131072, edges 131347, infinite future 8270, two-sided 45, cycles comps 8, rich comps 0 (largest 0), entropy 0.00000 bits
+
+== audit.py
+distinct (first q bits, diagonal at distance 2q+1), of 256 words: [80, 99, 101, 125]
+after the cut at 4, black at every even tick: False
+after the cut at 8, black at every even tick: True with gaps [1, 2, 3]
+statements: ok
+3 w 0 (1, 2, 1) (1, 2, 1)
+5 w 0 (2, 57, 29) (2, 57, 29)
+7 w 0 (3, 58, 27) (3, 58, 27)
+9 w 0 (4, 72, 25) (4, 72, 25)
+11 w 0 (17, 294, 23) (17, 294, 23)
+7 b 0 (5, 69, 26) (5, 69, 26)
+11 b 0 (15, 170, 22) (15, 170, 22)
+21 w 1 (77, 577, 13) (77, 577, 13)
+25 b 1 (188, 1148, 17) (188, 1148, 17)
+43 w 2 (68, 162, 12) (68, 162, 12)
+63 b 2 (387, 894, 9) (387, 894, 9)
+counts: ok

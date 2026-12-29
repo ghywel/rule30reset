@@ -41,6 +41,14 @@ of gate words each decoded cell is white half the time (K88, measured). After th
 by white cells, that is by the row's own past, and an all-width survival law is missing. The kit digest has it in one line: the
 fair-coin laws are exact at the start and unproved after a finite row's support ends.
 
+**[One white diagonal](research/phase2/wall1-doubling/review/README.md)** (E23–E26, M393, 29 December).
+If the centre alternated for ever, a finite row would leave permanently white left-moving diagonals at even and at odd
+distance from the centre ([E24](research/phase2/wall1-wheels/README.md), [E26](research/phase2/wall1-doubling/README.md)).
+Excluding every odd distance would therefore rule out period two. Distances through 33 are excluded, but the count is
+exactly break-even: at 35 and 37 words are alive after 20,000 ticks, and random colourings do as well as white. At even
+distance any sequence occurs (kernel checked). Retire the single diagonal as a target. Reopen with an argument for every
+distance that also uses the next diagonal or the words the east allows. There the count has a margin.
+
 **[Sparse periodic tails at the white wall](research/phase2/sparsebulk/README.md)** (R418–423, 24 December).
 A G trace over the proposed sparse 8-, 15-, 16- or 20-site rings requires disturbance to penetrate linearly
 far into the ring. With at most 40 arbitrary initial cells and a repeated block of density below 1/7 with
