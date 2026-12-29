@@ -1,0 +1,104 @@
+== Part A: Even gap g = 2m (m = 1..24) ==
+m= 1 (g= 2): N=       1 edges=       1 | cycles= 1 (tail= 1, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m= 1 P= 1 word=0 -> WHITE_TAIL at r=0
+m= 2 (g= 4): N=       2 edges=       3 | cycles= 2 (tail= 2, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m= 2 P= 1 word=1 -> WHITE_TAIL at r=3
+    CYCLE m= 2 P= 1 word=0 -> WHITE_TAIL at r=0
+m= 3 (g= 6): N=       4 edges=       3 | cycles= 2 (tail= 2, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m= 3 P= 1 word=0 -> WHITE_TAIL at r=0
+    CYCLE m= 3 P= 1 word=1 -> WHITE_TAIL at r=3
+m= 4 (g= 8): N=       8 edges=      11 | cycles= 2 (tail= 2, inf= 0) | rich=1 (max_sz=    4, h=0.40569)
+    RICH m= 4 sz=4 edges=5 | const_white: 8 | const_black: 6
+    CYCLE m= 4 P= 1 word=0 -> WHITE_TAIL at r=0
+    CYCLE m= 4 P= 1 word=1 -> WHITE_TAIL at r=3
+m= 5 (g=10): N=      16 edges=      17 | cycles= 3 (tail= 3, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m= 5 P= 1 word=0 -> WHITE_TAIL at r=0
+    CYCLE m= 5 P= 2 word=10 -> WHITE_TAIL at r=8
+    CYCLE m= 5 P= 1 word=1 -> WHITE_TAIL at r=3
+m= 6 (g=12): N=      32 edges=      31 | cycles= 4 (tail= 3, inf= 1) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m= 6 P= 3 word=110 -> INFINITE_ETHER (pre=0, per=36)
+    CYCLE m= 6 P= 1 word=0 -> WHITE_TAIL at r=0
+    CYCLE m= 6 P= 2 word=10 -> WHITE_TAIL at r=8
+    CYCLE m= 6 P= 1 word=1 -> WHITE_TAIL at r=3
+m= 7 (g=14): N=      64 edges=      63 | cycles= 3 (tail= 3, inf= 0) | rich=1 (max_sz=    8, h=0.22318)
+    RICH m= 7 sz=8 edges=9 | const_white: 14 | const_black: 12
+m= 8 (g=16): N=     128 edges=     139 | cycles= 3 (tail= 3, inf= 0) | rich=1 (max_sz=   19, h=0.26690)
+    RICH m= 8 sz=19 edges=24 | const_white: 16 | const_black: 14
+m= 9 (g=18): N=     256 edges=     259 | cycles= 3 (tail= 3, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+m=10 (g=20): N=     512 edges=     519 | cycles= 4 (tail= 3, inf= 1) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=10 P= 3 word=100 -> INFINITE_ETHER (pre=8, per=36)
+m=11 (g=22): N=    1024 edges=     931 | cycles= 3 (tail= 3, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+m=12 (g=24): N=    2048 edges=    2201 | cycles= 5 (tail= 3, inf= 2) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=12 P= 3 word=110 -> INFINITE_ETHER (pre=0, per=36)
+    CYCLE m=12 P= 5 word=10100 -> INFINITE_ETHER (pre=0, per=8)
+m=13 (g=26): N=    4096 edges=    3777 | cycles= 4 (tail= 4, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=13 P= 1 word=0 -> WHITE_TAIL at r=0
+    CYCLE m=13 P= 2 word=10 -> WHITE_TAIL at r=8
+    CYCLE m=13 P= 4 word=1110 -> WHITE_TAIL at r=29
+    CYCLE m=13 P= 1 word=1 -> WHITE_TAIL at r=3
+m=14 (g=28): N=    8192 edges=    8563 | cycles= 5 (tail= 3, inf= 2) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=14 P= 4 word=1100 -> INFINITE_ETHER (pre=0, per=28)
+    CYCLE m=14 P= 7 word=1011000 -> INFINITE_ETHER (pre=-1, per=-1)
+m=15 (g=30): N=   16384 edges=   15917 | cycles= 5 (tail= 4, inf= 1) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=15 P= 9 word=111111100 -> INFINITE_ETHER (pre=-1, per=-1)
+m=16 (g=32): N=   32768 edges=   33707 | cycles= 6 (tail= 4, inf= 2) | rich=1 (max_sz=   73, h=0.14991)
+    RICH m=16 sz=73 edges=81 | const_white: 32 | const_black: 30
+    CYCLE m=16 P= 8 word=10010000 -> INFINITE_ETHER (pre=0, per=128)
+    CYCLE m=16 P= 3 word=100 -> INFINITE_ETHER (pre=8, per=36)
+m=17 (g=34): N=   65536 edges=   65397 | cycles= 4 (tail= 4, inf= 0) | rich=0 (max_sz=    0, h=0.00000)
+m=18 (g=36): N=  131072 edges=  131347 | cycles= 8 (tail= 4, inf= 4) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=18 P= 4 word=1000 -> INFINITE_ETHER (pre=29, per=28)
+    CYCLE m=18 P= 9 word=110100000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=18 P=21 word=110110001101100010000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=18 P= 3 word=110 -> INFINITE_ETHER (pre=0, per=36)
+m=19 (g=38): N=  262144 edges=  258223 | cycles= 5 (tail= 4, inf= 1) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=19 P=14 word=11010101000000 -> INFINITE_ETHER (pre=-1, per=-1)
+m=20 (g=40): N=  524288 edges=  532979 | cycles= 6 (tail= 4, inf= 2) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=20 P=10 word=1110110100 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=20 P= 5 word=10100 -> INFINITE_ETHER (pre=0, per=8)
+m=21 (g=42): N= 1048576 edges= 1033107 | cycles= 6 (tail= 4, inf= 2) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=21 P=13 word=1100111101000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=21 P= 4 word=1100 -> INFINITE_ETHER (pre=0, per=28)
+m=22 (g=44): N= 2097152 edges= 2117129 | cycles=10 (tail= 4, inf= 6) | rich=1 (max_sz=   65, h=0.00000)
+    RICH m=22 sz=65 edges=66 | const_white: 44 | const_black: 42
+    CYCLE m=22 P=13 word=1101100110100 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=22 P=31 word=1111100001111011000111001100000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=22 P= 7 word=1111000 -> INFINITE_ETHER (pre=93, per=980)
+    CYCLE m=22 P=20 word=10011010000101000000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=22 P=12 word=101110011000 -> INFINITE_ETHER (pre=-1, per=-1)
+    CYCLE m=22 P= 3 word=100 -> INFINITE_ETHER (pre=8, per=36)
+m=23 (g=46): N= 4194304 edges= 4179693 | cycles= 5 (tail= 4, inf= 1) | rich=0 (max_sz=    0, h=0.00000)
+    CYCLE m=23 P=10 word=1111111000 -> INFINITE_ETHER (pre=-1, per=-1)
+m=24 (g=48): N= 8388608 edges= 8403439 | cycles= 7 (tail= 4, inf= 3) | rich=1 (max_sz=  231, h=0.15842)
+    RICH m=24 sz=231 edges=248 | const_white: 48 | const_black: 46
+    CYCLE m=24 P= 7 word=1101000 -> INFINITE_ETHER (pre=188, per=980)
+    CYCLE m=24 P= 5 word=10100 -> INFINITE_ETHER (pre=0, per=8)
+    CYCLE m=24 P= 3 word=110 -> INFINITE_ETHER (pre=0, per=36)
+
+== Part B: Odd gap g = 2r + 1 (r = 0..16, g = 1..33) ==
+r= 0 (g= 1): states=    1 | cycles=   1 (tail=   1, inf=   0) | max_P=1
+r= 1 (g= 3): states=    2 | cycles=   2 (tail=   2, inf=   0) | max_P=1
+r= 2 (g= 5): states=    4 | cycles=   3 (tail=   3, inf=   0) | max_P=2
+    INF_ODD g= 7 P=4 word=1001 (pre=0, per=28)
+r= 3 (g= 7): states=    8 | cycles=   3 (tail=   2, inf=   1) | max_P=4
+r= 4 (g= 9): states=   16 | cycles=   3 (tail=   3, inf=   0) | max_P=2
+    INF_ODD g=11 P=11 word=10000111100 (pre=-1, per=-1)
+r= 5 (g=11): states=   32 | cycles=   4 (tail=   3, inf=   1) | max_P=11
+    INF_ODD g=13 P=8 word=01001011 (pre=-1, per=-1)
+r= 6 (g=13): states=   64 | cycles=   4 (tail=   3, inf=   1) | max_P=8
+    INF_ODD g=15 P=20 word=00011001010000101111 (pre=-1, per=-1)
+r= 7 (g=15): states=  128 | cycles=   4 (tail=   3, inf=   1) | max_P=20
+    INF_ODD g=17 P=12 word=010010110001 (pre=-1, per=-1)
+r= 8 (g=17): states=  256 | cycles=   4 (tail=   3, inf=   1) | max_P=12
+    INF_ODD g=19 P=5 word=01111 (pre=0, per=260)
+r= 9 (g=19): states=  512 | cycles=   4 (tail=   3, inf=   1) | max_P=5
+    INF_ODD g=21 P=10 word=0001011001 (pre=-1, per=-1)
+    INF_ODD g=21 P=8 word=01001001 (pre=-1, per=-1)
+    INF_ODD g=21 P=4 word=0011 (pre=0, per=28)
+r=10 (g=21): states= 1024 | cycles=   7 (tail=   4, inf=   3) | max_P=10
+r=11 (g=23): states= 2048 | cycles=   5 (tail=   3, inf=   2) | max_P=12
+r=12 (g=25): states= 4096 | cycles=   6 (tail=   3, inf=   3) | max_P=18
+r=13 (g=27): states= 8192 | cycles=   4 (tail=   3, inf=   1) | max_P=14
+r=14 (g=29): states=16384 | cycles=   6 (tail=   4, inf=   2) | max_P=30
+r=15 (g=31): states=32768 | cycles=   6 (tail=   4, inf=   2) | max_P=34
+r=16 (g=33): states=65536 | cycles=   8 (tail=   4, inf=   4) | max_P=79

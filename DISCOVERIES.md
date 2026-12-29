@@ -799,7 +799,7 @@ the cellwise update. This makes a finite ancestry test.
 **KERNEL CHECKED** transition criterion · 23 Dec 2026 ·
 [R387, two-base test and false transition](research/phase2/half/thirds/separation.md)
 
-### Does period two stop wheel doubling — and why do odd-separation white wheels die unconditionally?
+### Does period two stop wheel doubling — and how do white wheels split by parity?
 
 Period two cannot stop unbounded period doubling on either side of the pyramid: even inside a hypothetical eternal
 period-2 left half `zrow` (`InX L`), every exponent `e` still forces a first doubling white wheel `w` with `0..w`
@@ -835,6 +835,28 @@ A second prescribed diagonal, or the words the east allows, tips the balance. Ev
 
 **COMPUTED** odd distances · **KERNEL CHECKED** even distances · 29 Dec 2026 ·
 [M393, one left-moving diagonal](research/phase2/wall1-doubling/review/README.md)
+
+### What happens when a left half carries two permanently white diagonals — and can fair free bits make any diagonal periodic?
+
+Under a fair coin on the free bits beside an alternating centre, almost surely no left-moving diagonal at any distance
+`d ≥ 1` is eventually periodic (upgrading `M393` Section 4 from proof sketch to pure core Lean `NullCoins`, via the
+exact right-to-left Pascal flip law `C(m - 1 - r, k - 1) mod 2` and a finite Bonferroni + superset-inclusion step at
+odd distance; every finite prefix extends to a solution with no eventually periodic left-moving diagonal anywhere).
+For two permanently white diagonals at separation `g`, every walk collapses further west to a permanent white tail
+(`FinSupp`) at odd gaps `1, 3, 5, 9` and even gaps `2, 4, 6, 10, 18, 22, 26, 34` — giving exact Wall 1 equivalences
+`Q01 ↔ ¬ TwoWhite(5)` (lanes `≥ 8` white from tick `0`) and `Q01 ↔ ¬ TwoWhite(26)` (all four orbits of the `4,096`-state
+SFT collapse to white from lane `29`, recovering the single seed's `(w = 2, w = 28)` strip without finite support).
+Extending the even-gap scan through `g = 50` finds two new positive-entropy channels at `g = 44` (`m = 22`, figure-eight
+`{len 19, len 56}^*`, `h ≈ 0.0293`) and `g = 48` (`m = 24`, `231` states, `h ≈ 0.0853`), and shows that all six
+positive-entropy separations (`g = 8, 14, 16, 32, 44, 48`) carry a forced permanently black lane at `g - 2` (`g = 14`
+`{0011, 10011}^*` black-wall channel and all zero-entropy even gaps up to `26` are kernel-checked). Adding a second
+white diagonal restores a strong subcritical margin inside `InX` (`0` survivors through `d = 37` bare, `d = 56` golden,
+`d = 126` `{3, 5}`; `d ≤ 21` bare and `d ≤ 29` golden kernel-checked), though all-`d` mortality remains open at Wall 1.
+
+**KERNEL CHECKED** 22 theorems (`TwoDiagonals.lean`) · **COMPUTED** Section 4 worst-case rates (`m ≤ 8`), even-gap
+anatomy (`g ≤ 50`), and two-diagonal `InX` sweeps · 29 Dec 2026 ·
+[E27–E28, two left-moving diagonals and white-tail collapse](research/phase2/wall1-doubling/two-diagonals/README.md) ·
+[TwoDiagonals.lean](research/phase2/wall1-doubling/two-diagonals/TwoDiagonals.lean)
 
 ### How do the western wheels interact with a blind period-two centre?
 
