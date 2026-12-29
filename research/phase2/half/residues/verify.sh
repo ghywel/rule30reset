@@ -1,12 +1,18 @@
 #!/usr/bin/env bash
-# bash verify.sh BUILT_KIT_CHECKOUT OUTPUT_DIRECTORY
+# bash verify.sh KIT_CHECKOUT OUTPUT_DIRECTORY
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 kit=$(cd "$1" && pwd)
 mkdir -p "$2"
 cd "$2"
 export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.35.0
-export LEAN_PATH="$PWD:$kit/lean/.lake/build/lib/lean"
+export LEAN_PATH="$PWD"
+base=Ruliology/CellularAutomata
+mkdir -p "$base"
+for module in Rule30Jen Rule30Prize; do
+  cp "$kit/lean/$base/$module.lean" "$base"
+  lean -o "$base/$module.olean" "$base/$module.lean"
+done
 check() {
   local mod=$1 ns="Ruliology.CellularAutomata.Rule30$1" h
   shift

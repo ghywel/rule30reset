@@ -39,7 +39,7 @@ def clipped(p,n):
     return int(''.join(str(((p[j] if j<len(p) else alt(j))>>(n%2))&1) for j in range(w)),2)
 
 
-def wall_check(p,m,d,steps):
+def wall_check(p,m,d,steps,dipole=True):
     assert p[0]==3
     ds=inspect(p,True)
     for n in range(steps):
@@ -50,7 +50,8 @@ def wall_check(p,m,d,steps):
         assert not (x&y&((x&y)<<1))
         err={i: ((y>>i)&1)-((f>>i)&1) for i in range(y.bit_length()) if ((y^f)>>i)&1}
         assert err=={x.bit_length()-j:s for j,t,s in ds if t==n%2}
-        assert sum(i*v for i,v in err.items())==0
+        if dipole:
+            assert sum(i*v for i,v in err.items())==0
         for k in range(d+1):
             for r in range(m):
                 assert sum(v*i**k for i,v in err.items() if i%m==r)==0
@@ -186,7 +187,7 @@ class Builder:
         assert not any(map(any,b.moments))
         if b.bits is not None:
             assert self.read(b.bits,True).moments==b.moments
-            wall_check(b.bits,m,self.D,6)
+            wall_check(b.bits,m,self.D,6,self.D>=1)
         return b
 
 

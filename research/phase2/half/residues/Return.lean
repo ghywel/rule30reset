@@ -1,5 +1,5 @@
 module
-public import Ruliology.CellularAutomata.Rule30Jen
+public import Ruliology.CellularAutomata.Rule30Prize
 
 /-! Rigidity of a two-tick return. Physical coordinates increase to the west.
     If wall is true, depth one is i = 0 and sites i < 0 are held white.
