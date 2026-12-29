@@ -566,6 +566,28 @@ readings at site 1 are `110100b`. The thread records the intermediate sites carr
 
 ## Arithmetic and wheels
 
+### How many ticks can a wrong history hide between true rows?
+
+Under two local checks, the answer starts at three. Require births and empty sites to be
+correct and forbid adjacent survivors. If two ticks reach the right endpoint, each added
+black across the two updates forces a missing one a slot farther west. A single weighted
+total identifies the middle row (KERNEL CHECKED). Three ticks allow a different history
+at **every single-seed date from 44,481**. Four flips under 011010000 and 011110000,
+one ordinary update, then eight corrections restore the true row. Even the four event
+counts and first moments in every sixth agree with the genuine history (PROOF-SKETCH
+and COMPUTED). The changes lie near the west edge. The centre question stays open.
+[R503, proof and 16-phase certificate](research/phase2/half/residues/returns.md).
+
+### Can a black neighbour at a white wall fool the spatial checks forever?
+
+Yes for the relaxed tests. A 47-bit example gains one site per tick and keeps a black
+wall neighbour while every birth and empty site is right, survivors are isolated,
+six residue counts and the overall dipole agree, and some black updates are wrong
+at **every** tick (KERNEL CHECKED). A construction handles any fixed finite moduli and
+moment orders using a different start (PROOF-SKETCH). The mod-6 first moments within
+classes were also checked on explicit rows 11 million bits wide. Q01 concerns genuine
+updates and remains open. [R503, infinite histories](research/phase2/half/residues/synthesis.md).
+
 ### How much of the negabinary correction does the centre need?
 
 We wanted to sum the `101` corrections to tripling in base −2 without identifying every one. Given a sufficiently

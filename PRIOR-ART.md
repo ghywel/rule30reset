@@ -3502,3 +3502,27 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   portal list, prior-art files, open kit PRs, ledger and local research.
   Separate the exact shared-site question from the known individual hit.
   No external novelty claim or release recommendation.
+
+## P243 · 2026-12-29 · E13.4, moment tests with genuine white-site behaviour
+
+- **Ours.** [R490–503](research/phase2/half/residues/README.md). A two-tick return inequality and a 47-bit
+  infinite false history at the white wall (KERNEL CHECKED), a three-tick return certificate in the
+  actual seed's western prefix (COMPUTED with a local proof sketch), and arbitrary-order extensions
+  with a chosen start (PROOF-SKETCH).
+- **Known.** [R387](research/phase2/half/thirds/bridge.md) already has the common polynomial and
+  [periodic counterfeits](research/phase2/half/thirds/periodic.md) when labels can change.
+  Its trusted −2 test fixes the child. E13 proposed the cube-root and dipole evaluations.
+  [M10](research/m10/control-laws.md) and the kit's Rule30HybridWall and Rule30PlantedSurvivor give
+  immortal controls. Molina's [centre split](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261220-e076aa)
+  covers spatial congruences and Rule30NegabinaryCenterSplit.bulk_splice_surjective_mod_three_pow
+  prescribes residues of the split modulo powers of 3. Ulrey's [spatial anti-conservation](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-cefcc1)
+  lists dipole_center_flux and altCenterDiscrepancy_telescoping. The familiar binary digit-sum
+  product supplies the equal sums of powers in the three-step free-start extension.
+- **Found by.** find_known across both prior-art files, the two kit indexes, portal, discoveries
+  and ledgers, plus portal abstracts, open PRs, comment and literature spot checks. Searching
+  “dipole” alone misses the centre-split splicing result. Also tried spatial moments, cube root,
+  negabinary, alternating, survivor, rejoin, reset, splice, two-tick and three-tick.
+- **Credit.** Use the existing identity, controls and residue methods as background. The question
+  here fixes both true endpoints for returns and enforces every locally correct white update
+  throughout. No matching return threshold or persistent white-wall witness surfaced in those
+  checks. This is an internal comparison, with no claim to literature priority.

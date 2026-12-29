@@ -1,0 +1,3 @@
+all 16 phases, all four events plus both tags, compared with the true history
+512 deterministic random backgrounds, orders 0 through 4, seven moduli
+every control with one missing edit failed
