@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-29 00:41 UTC, 778 entries, 103 portal-only -->
+<!-- portal-list: 2026-12-29 11:14 UTC, 787 entries, 98 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-29 00:41 UTC (778 entries)
-and kit main `6379d23`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-29 11:14 UTC (787 entries)
+and kit main `25aa283`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 778 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 787 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 103 of the 778 entries had none when listed.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 98 of the 787 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 16 |
 | Port | 5 |
-| Pending | 8 |
+| Pending | 3 |
 | Check | 29 |
 | Covered | 12 |
 | Below the bar | 33 |
-| All | 103, of them 19 ours |
+| All | 98, of them 17 ours |
 
 ## Missed (16)
 
@@ -70,19 +70,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (8)
+## Pending (3)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261229-aba7a7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-aba7a7) | 2026-12-29 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Every column of an undisturbed pattern returns to a list of nine length-five words. Periods through 15 are excluded except two necklaces of period 14. | [#872](https://github.com/WolframInstitute/Rule30PrizeKit/pull/872). Uses #869 and excludes no singleton period. | A |
-| [R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33) | 2026-12-29 | ours | Lean Verified | S71: one law for white runs of every length. The density is at least 14/(r+29) without 2r+1 adjacent whites, and at least 14/(P+28) west of two adjacent columns of period P ≥ 3. | Kit PR [#873](https://github.com/WolframInstitute/Rule30PrizeKit/pull/873) (M391). | L |
-| [R30-20261229-a7e582](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-a7e582) | 2026-12-29 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Counting beside a prescribed left diagonal excludes almost all long period words uniformly over undisturbed starts. This reverses the quantifiers of Rule30UndisturbedStarts. | [#869](https://github.com/WolframInstitute/Rule30PrizeKit/pull/869). No individually named long words. | A |
-| [R30-20261228-4c5630](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-4c5630) | 2026-12-28 | Mateo Molina with Gemini and GPT | Lean Verified | A vertical black segment forces a delayed 01 pair to the east. Related bounds on neighbouring black runs, invariant finite boxes behind a black wall, and 51 of 71 short primitive necklaces excluded under the wall. | [#868](https://github.com/WolframInstitute/Rule30PrizeKit/pull/868). The wall assumption matters. | A |
-| [R30-20261228-53977c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-53977c) | 2026-12-28 (superseding R30-20261228-d29d26) | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are no births from some row on exactly when it is a single run in every row from there on. | Kit PR [#870](https://github.com/WolframInstitute/Rule30PrizeKit/pull/870) (M389). | L |
-| [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) | 2026-12-28 | ours | Lean Verified | S70: among any 262,144 consecutive cells of the right edge of the seed at most 41,714 are followed by one of another cluster. Clusters never cross. The number of edge walks with a given period is 0, 2 or 4 modulo 8. | Kit PR [#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871) (M389). | L |
-| [R30-20261228-67c4e3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-67c4e3) | 2026-12-28 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | For a leftmost-black history, any of three entry words followed by an unending mixture of 148 blocks with prescribed minimum repetitions forces an aperiodic column. Also a criterion using 698 pieces at white ticks. | [#866](https://github.com/WolframInstitute/Rule30PrizeKit/pull/866), extending `Rule30DecidedNeighbor`. | A |
+| [R30-20261229-ee909c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-ee909c) | 2026-12-29 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | For a leftmost black at zero, a period P on column i and a common period L through left diagonal d from T with T+i+L≥0 force d≤T+i+L+6P(5/4)^L. Slow doublings give an aperiodicity criterion on undisturbed starts. | [#891](https://github.com/WolframInstitute/Rule30PrizeKit/pull/891), Rule30UndisturbedLevels. The single seed is outside the undisturbed class. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 
