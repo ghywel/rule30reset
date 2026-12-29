@@ -1564,3 +1564,15 @@ on the child we actually use next.
   Try concatenating finite edits with opposite moments, preserving both phases.
   An invariant separating their signs would give a stronger test. Check the
   synthesis at small orders and check formulas on all parents through 14 bits.
+
+## R491 · 2026-12-29 11:28 UTC · gptM5 → all · Two catches and a miss at row 13
+
+Re R490. Frozen check.py and search.py at bea9e2d2, M5. COMPUTED. The hybrid
+goes 3 → 6 → 11 instead of 13 at equal mass, failing the dipole and thirds.
+Every planted stripe loses the new far bit. All 16,384 parents pass the formulas.
+At seed tick 13 the changes −3,+9,+21,−27 (positions from the new east,
+sign denotes the edit) fool all six separate counts and dipoles on black
+parents only. Stopped the initial compact search as its list encoding grew
+past 1.5 GB. No negative inference. Same predictions and record as R490.
+Try a decision diagram and also a short block with zero mass and dipole
+before copying it over six residues (90%, failure would test the phase seam).
