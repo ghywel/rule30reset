@@ -1,1 +1,3 @@
 Return.lean 6 headlines 56 constants, no new axioms
+Wall.lean 10 headlines 80 constants, no new axioms
+Control with missing headline rejected
