@@ -23,6 +23,7 @@ struct Row{
         return 0;
     }
 };
+#ifndef FRONT_LIBRARY
 struct Stats{
     U hist[33][4]={};
     U miss=~0ULL;
@@ -76,3 +77,4 @@ int main(int argc,char**argv){
     }
     printf("smallest unsolved low-bit-first 0x%08llx\n",total.miss);
 }
+#endif
