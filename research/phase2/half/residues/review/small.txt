@@ -1,0 +1,9 @@
+all conditions width 11 false middle rows 1725, pairing fails 0 [], count and moment tie 0 0.0
+('i1',) width 11 false middle rows 3870, pairing fails 2145 [('0b11', '0b1111', '0b1101', 2, 6), ('0b1011', '0b110111', '0b110101', 2, 6)], count and moment tie 0 0.1
+('i2',) width 11 false middle rows 1914, pairing fails 189 [('0b1111', '0b101011', '0b110001', 2, 5), ('0b111111', '0b10101011', '0b11000001', 2, 4)], count and moment tie 0 0.1
+('i1', 'i2') width 11 false middle rows 8231, pairing fails 6506 [('0b11', '0b1111', '0b1101', 2, 6), ('0b111', '0b11111', '0b11001', 5, 19)], count and moment tie 0 0.1
+('w2',) width 11 false middle rows 33476, pairing fails 20185 [('0b111', '0b10101', '0b11001', 1, 3), ('0b1101', '0b110001', '0b110011', -1, -1)], count and moment tie 53 0.3
+('w1',) width 6 false middle rows 121, pairing fails 40 [('0b101', '0b11111', '0b11011', 2, 8), ('0b1011', '0b111101', '0b110101', 2, 10)], count and moment tie 0 0.3
+('w1', 'i1', 'i2') width 6 false middle rows 274, pairing fails 193 [('0b11', '0b1111', '0b1101', 2, 6), ('0b101', '0b11111', '0b11011', 2, 8)], count and moment tie 0 0.3
+one-step false rows with right count and moment, width 13: 1466 without a dead run and a double run: 0 first ('0b1111101', [0, 2])
+two-tick returns tested 2232 violations 0 least slack 0 most missing cells 6

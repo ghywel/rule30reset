@@ -3526,3 +3526,16 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   here fixes both true endpoints for returns and enforces every locally correct white update
   throughout. No matching return threshold or persistent white-wall witness surfaced in those
   checks. This is an internal comparison, with no claim to literature priority.
+
+## P244 · 2026-12-29 · How often the true row must be known (M392)
+
+- **Ours.** [Review of E13.4](research/phase2/half/residues/review/README.md). gptM5's two-tick inequality with the size of the loss, and
+  three ticks against every finite list of weights of polynomial growth. KERNEL CHECKED.
+- **Known.** P243 has the neighbours for moments and controls. Its proof sketch covers periodic weights times polynomials. The kit's
+  `Rule30WesternMoments` has Pascal moments mod 2 of the true map, `Rule30DilationAndHigherMoments` has moments in time of the
+  centre column, and `Rule30PlantedSurvivor` and `Rule30CABarriers` are barriers with other maps. On the portal the nearest are
+  `R30-20261225-ee0050` (Walsh potentials) and `R30-20261223-102a0b` (exact returns at a black wall). None measures claimed histories by
+  weighted sums. Two sets with equal sums, found by counting, is a standard argument.
+- **Found by.** `find_known` for weighted sum, linear statistic, polynomial weight, pigeonhole, Thue–Morse, Prouhet, legal, certified
+  history, two tick, three tick, unique maximiser and isolated survivors. The 787 portal entries at 12:17 UTC, searched for moment, centre of
+  mass, weighted sum, two and three ticks, counterfeit, survive and pigeonhole. The nine open kit PRs by title. The literature was not searched again.

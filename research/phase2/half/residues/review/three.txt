@@ -1,0 +1,8 @@
+count and first moment: 4 edited blocks of 20, {'legal': True, 'wrong': True, 'sums': True}
+count and first moment in each class mod 3: 4 edited blocks of 20, {'legal': True, 'wrong': True, 'sums': True}
+degrees 0, 1, 2: 6 edited blocks of 20, {'legal': True, 'wrong': True, 'sums': True}
+one random weight in 0..9: 3 edited blocks of 20, {'legal': True, 'wrong': True, 'sums': True}
+two random weights in 0..3: 8 edited blocks of 20, {'legal': True, 'wrong': True, 'sums': True}
+one random weight in 0..99: no pair among 2^20 subsets
+control, weight 2^b on the edited cell of block b: no pair among 2^20 subsets
+one random weight in 0..99: 9 edited blocks of 26, {'legal': True, 'wrong': True, 'sums': True}

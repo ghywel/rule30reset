@@ -578,6 +578,11 @@ counts and first moments in every sixth agree with the genuine history (PROOF-SK
 and COMPUTED). The changes lie near the west edge. The centre question stays open.
 [R503, proof and 16-phase certificate](research/phase2/half/residues/returns.md).
 
+Suppose we may choose the starting row. Then three ticks defeat **every** finite list of weighted sums whose weights
+grow no faster than a power of the position. Between true rows two ticks apart, any increasing weight puts
+the true middle row first, ahead by at least the number of missing cells. **KERNEL CHECKED** · 29 Dec 2026 ·
+[M392, both halves](research/phase2/half/residues/review/README.md)
+
 ### Can a black neighbour at a white wall fool the spatial checks forever?
 
 Yes for the relaxed tests. A 47-bit example gains one site per tick and keeps a black

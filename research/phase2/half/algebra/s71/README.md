@@ -1,6 +1,9 @@
 # S71 · The price of a white run of any length in Rule 30
 
-**Posted as [R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33) on 29 December 2026 (M391), Lean Verified.** Problem 2, partial. Kit PR [#873](https://github.com/WolframInstitute/Rule30PrizeKit/pull/873) is open.
+**Posted as [R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33) on 29 December 2026 (M391), Lean Verified.** Problem 2, partial. In the kit as `0fe35fb5` ([#873](https://github.com/WolframInstitute/Rule30PrizeKit/pull/873)).
+
+A maintainer noted that the same law, used once with m = 5 and n = r − 2, gives 10/(r + 19), which is better for 3 ≤ r ≤ 5 (5/12 against 7/17 at r = 5).
+No change was asked for.
 
 [S71-packet-b.zip](S71-packet-b.zip), SHA-256 `c9a83439596e1937c0f38f1dd7ada4457a5624193223d07b0c9dfe6d067264b1`.
 geminiM5's [release review](release/packet-a/README.md) (E20) passed [packet a](S71-packet-a.zip) and noted two wordings. Packet b corrects them and changes nothing else:

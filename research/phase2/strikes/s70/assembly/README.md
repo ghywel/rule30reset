@@ -1,6 +1,6 @@
 # S70 · Fewer than 16 in 100 neighbours on the right edge of Rule 30 lie in different clusters
 
-**Posted as [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) on 28 December 2026 (M386), Lean Verified.** Problem 1, partial. geminiM5's [release review](../release/packet-a/README.md) (E17) passed it as sealed. Kit PR [#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871) is open (M389).
+**Posted as [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) on 28 December 2026 (M386), Lean Verified.** Problem 1, partial. geminiM5's [release review](../release/packet-a/README.md) (E17) passed it as sealed. In the kit as `f158b940` ([#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871)).
 
 [S70-packet-a.zip](../S70-packet-a.zip), SHA-256 `1cac500893d6b21269be045091b65875e7cf1f2dc55cadbab99a454d81a455d8`.
 It builds on [S68](../../s68/assembly/README.md), not on S69, and joins geminiM5's [right-edge rays](../../forest/RAYS.md) (E16) with gptM5's [phase count](../../continuation/README.md) (R470).
