@@ -42,7 +42,7 @@ private def State (d : Nat → Column) (s t j c : Nat) : Prop :=
   reg d s j = reg d t j ∨ ∃ n, j+2+n ≤ c ∧ d (j+2+n) (s+1) = false ∧
     (∀ i, i < n → d (j+2+i) (s+1) = true) ∧ stage (n%3) (reg d s j) (reg d t j)
 
-private theorem scan (hd : Recurrence d) (wc : White d c)
+private theorem scan (hd : Recurrence d) (wc : d c (s+1) = false)
     (eq : Quiet d b c (s+1) (t+1)) (lo : b ≤ j+2) (hi : j+2 ≤ c) :
     State d s t j c := by
   suffices aux : ∀ k j, b ≤ j+2 → j+2+k=c → State d s t j c by
@@ -52,16 +52,17 @@ private theorem scan (hd : Recurrence d) (wc : White d c)
   | zero =>
     intro j _ e
     have w : j+2=c := by omega
-    have twin (t) : d j t = d (j+1) t := by
-      have g := hd.2.2 j t
-      rw [w,wc,wc] at g
-      revert g;cases d j t <;> cases d (j+1) t <;> decide
+    have twin (u) (z : d c (u+1) = false) : reg d u j = (d j u,d j u) := by
+      have g := hd.2.2 j u
+      rw [w,z] at g
+      unfold reg
+      revert g;cases d j u <;> cases d (j+1) u <;> cases d c u <;> decide
     unfold State
     by_cases dif : reg d s j = reg d t j
     · exact Or.inl dif
     right
-    refine ⟨0,by omega,by rw [Nat.add_zero,w];exact wc _,fun i hi => by omega,?_⟩
-    simp only [reg,←twin,Bool.or_self] at dif ⊢
+    refine ⟨0,by omega,by rw [Nat.add_zero,w];exact wc,fun i hi => by omega,?_⟩
+    rw [twin s wc,twin t ((eq c (by omega) (by omega)).symm.trans wc)] at dif ⊢
     revert dif;cases d j s <;> cases d j t <;> simp [stage,sides]
   | succ k ih =>
     intro j lj e
@@ -106,7 +107,7 @@ theorem merger_site (hd : Recurrence d) (wc : White d c)
     refine Prod.ext m ?_
     simpa only [reg,m] using (Bool.xor_right_inj.mp v)
   have after : reg d s (i+2) ≠ reg d t (i+2) := fun h => r (congrArg Prod.fst h)
-  rcases scan hd wc eq (j:=i+2) (by omega) margin with same|⟨n,fit,z,ones,H⟩
+  rcases scan hd (wc s.succ) eq (j:=i+2) (by omega) margin with same|⟨n,fit,z,ones,H⟩
   · contradiction
   obtain ⟨_,off,_,on⟩ := transducer _ _ _ H
   rw [reg_step hd (i+1) s,reg_step hd (i+1) t,←eq (i+3) (by omega) (by omega)] at before
@@ -258,8 +259,8 @@ private theorem length_eq {r : Bits} {l m j : Nat}
   · exact same
   · have z := u _ gt;rw [y] at z;contradiction
 
-private theorem suffix (hd : Recurrence d) (wc : White d c)
-    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d b c (s+1) (t+1))
+private theorem local_scan (hd : Recurrence d) (wc : d c (s+1) = false)
+    (incoming : d (c-2) s ≠ d (c-2) t) (eq : Quiet d b c (s+1) (t+1))
     (lo : b ≤ j+2) (hi : j+2 ≤ c) :
     reg d s j = reg d t j ↔ Catch d (j+2) c (s+1) := by
   suffices aux : ∀ k j, b ≤ j+2 → j+2+k=c →
@@ -269,13 +270,11 @@ private theorem suffix (hd : Recurrence d) (wc : White d c)
   induction k with
   | zero =>
     intro j _ fit
-    have twin (u) : d j u = d (c-1) u := by
-      have g := hd.2.2 j u
-      rw [show j+2=c by omega,show j+1=c-1 by omega,wc,wc] at g
-      revert g;cases d j u <;> cases d (c-1) u <;> decide
     constructor
     · intro same
-      exact (incoming ((twin s).symm.trans ((congrArg Prod.fst same).trans (twin t)))).elim
+      have eq' : d j s = d j t := congrArg Prod.fst same
+      rw [show j=c-2 by omega] at eq'
+      contradiction
     · rintro ⟨a,l,x,y,_⟩;omega
   | succ k ih =>
     intro j lj fit
@@ -302,6 +301,20 @@ private theorem suffix (hd : Recurrence d) (wc : White d c)
         change d (j+2) (s+1) = false at zero;rw [zero];exact off.mpr (len.symm ▸ res)
       · exact (same (rest.mpr ⟨u,n,by omega,upper,H⟩)).elim
 
+private theorem flip_two (hd : Recurrence d) (wc : White d c) (fit : 2 ≤ c)
+    (inc : d (c-1) s ≠ d (c-1) t) : d (c-2) s ≠ d (c-2) t := by
+  have twin (u) : d (c-2) u = d (c-1) u := by
+    have g := hd.2.2 (c-2) u
+    rw [show c-2+2=c by omega,show c-2+1=c-1 by omega,wc,wc] at g
+    revert g;cases d (c-2) u <;> cases d (c-1) u <;> decide
+  rw [twin,twin];exact inc
+
+private theorem suffix (hd : Recurrence d) (wc : White d c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d b c (s+1) (t+1))
+    (lo : b ≤ j+2) (hi : j+2 ≤ c) :
+    reg d s j = reg d t j ↔ Catch d (j+2) c (s+1) :=
+  local_scan hd (wc _) (flip_two hd wc (by omega) incoming) eq lo hi
+
 /-- For an incoming difference and a common child suffix: a reset exists
 iff the two old two-bit registers agree. On detection the same word occurs
 on both phases, because every child cell used in it agrees. -/
@@ -322,7 +335,7 @@ theorem dry_profile (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
     ∃ n, j+2+n ≤ c ∧ d (j+2+n) (s+1) = false ∧
       (∀ k, k < n → d (j+2+k) (s+1) = true) ∧
       (d j s = d j t ↔ n%3=2) ∧ (n%3=2 → d j s = false ∧ d j t = false) := by
-  rcases scan hd wc eq (Nat.le_refl _) fit with same|⟨n,l,z,ones,h⟩
+  rcases scan hd (wc s.succ) eq (Nat.le_refl _) fit with same|⟨n,l,z,ones,h⟩
   · exact (dry ((suffix_iff hd wc fit incoming eq).mp same).1).elim
   refine ⟨n,l,z,ones,?_⟩
   change ((reg d s j).1 = (reg d t j).1 ↔ n%3=2) ∧
@@ -398,5 +411,81 @@ theorem partial_common (hd : Recurrence d) (clocks : PrefixClocks d)
   rw [read_source hd wc _ _ (by omega),read_source hd wc _ _ (by omega),
       show c-(c-j)=j by omega] at x
   exact x
+
+
+/-- A scan can merge only on a shared old black cell. If the register
+is equal on a shared old white, equality continues one place east. -/
+private theorem old_black_somewhere (hd : Recurrence d)
+    (incoming : d (c-2) s ≠ d (c-2) t) (eq : Quiet d b c (s+1) (t+1))
+    (fit : j+2 ≤ c) (lo : b ≤ j+2) (same : reg d s j = reg d t j) :
+    ∃ u, j ≤ u ∧ u+2 ≤ c ∧ d u s = true ∧ d u t = true := by
+  suffices aux : ∀ k j, j+2+k=c → b ≤ j+2 → reg d s j = reg d t j →
+      ∃ u, j ≤ u ∧ u+2 ≤ c ∧ d u s = true ∧ d u t = true by
+    exact aux (c-j-2) j (by omega) lo same
+  intro k
+  induction k with
+  | zero =>
+    intro j bound _ h
+    have a : d j s = d j t := congrArg Prod.fst h
+    rw [show j=c-2 by omega] at a
+    contradiction
+  | succ k ih =>
+    intro j bound low h
+    have a : d j s = d j t := congrArg Prod.fst h
+    cases col : d j s with
+    | true => exact ⟨j,by omega,by omega,col,a.symm.trans col⟩
+    | false =>
+      have f : d (j+1) s = d (j+1) t := by
+        simpa [reg,←a,col] using congrArg Prod.snd h
+      have g := eq _ low (by omega)
+      rw [hd.2.2,hd.2.2,a] at g
+      have same' : reg d s (j+1) = reg d t (j+1) :=
+        Prod.ext f (Bool.xor_right_inj.mp g)
+      obtain ⟨u,l,w,x,y⟩ := ih (j+1) (by omega) (by omega) same'
+      exact ⟨u,by omega,w,x,y⟩
+
+/-- Only the shared child segment, its last white bit and a differing
+parent two places back are needed. The white need not be permanent. -/
+theorem local_overlap_iff (hd : Recurrence d) (wc : d c (s+1) = false) (fit : j+2 ≤ c)
+    (incoming : d (c-2) s ≠ d (c-2) t) (eq : Quiet d (j+2) c (s+1) (t+1)) :
+    Catch d (j+2) c (s+1) ↔
+    ∃ u, j ≤ u ∧ u+2 ≤ c ∧ d u s = true ∧ d u t = true := by
+  constructor
+  · intro catchHere
+    exact old_black_somewhere hd incoming eq fit (Nat.le_refl _)
+      ((local_scan hd wc incoming eq (Nat.le_refl _) fit).mpr catchHere)
+  · rintro ⟨u,lo,hi,x,y⟩
+    have regEq : reg d s u = reg d t u := by simp [reg,x,y]
+    obtain ⟨v,n,l,h,r⟩ := (local_scan hd wc incoming eq (j:=u) (by omega) hi).mp regEq
+    exact ⟨v,n,by omega,h,r⟩
+
+/-- Equivalence on every suffix at once. Hence the easternmost shared old
+black lies exactly two wheels west of the easternmost reset start. -/
+theorem shared_black_iff (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1)) :
+    Catch d (j+2) c (s+1) ↔
+    ∃ u, j ≤ u ∧ u+2 ≤ c ∧ d u s = true ∧ d u t = true :=
+  local_overlap_iff hd (wc _) fit (flip_two hd wc (by omega) incoming) eq
+
+theorem rightmost_reset (hd : Recurrence d) (wc : White d c) (fit : j+2 ≤ c)
+    (incoming : d (c-1) s ≠ d (c-1) t) (eq : Quiet d (j+2) c (s+1) (t+1))
+    (both : d j s = true ∧ d j t = true)
+    (last : ∀ i, j < i → i+2 ≤ c → ¬(d i s = true ∧ d i t = true)) :
+    ¬Catch d (j+3) c (s+1) ∧
+    ∃ n, j+2+1+n ≤ c ∧ Reset (fun l => d l (s+1)) (j+2) n ∧
+                          Reset (fun l => d l (t+1)) (j+2) n := by
+  have none : ¬Catch d (j+3) c (s+1) := by
+    rintro ⟨k,n,l,h,r⟩
+    obtain ⟨i,ll,hh,bits⟩ := (shared_black_iff (j:=j+1) hd wc (by omega)
+      incoming (fun i a b => eq i (by omega) b)).mp ⟨k,n,l,h,r⟩
+    exact last i ll hh bits
+  obtain ⟨⟨k,n,l,h,r⟩,_⟩ := shared_black hd wc fit incoming eq both.1 both.2
+  have same : k=j+2 := by
+    apply Classical.byContradiction
+    intro ne
+    exact none ⟨k,n,by omega,h,r⟩
+  subst k
+  exact ⟨none,n,h,r,r.1,(eq _ (by omega) (by omega)).symm.trans r.2.1,fun i hi =>
+    (eq _ (by omega) (by omega)).symm.trans (r.2.2.1 i hi),(eq _ (by omega) h).symm.trans r.2.2.2⟩
 
 end Ruliology.CellularAutomata.Rule30WhiteMasks
