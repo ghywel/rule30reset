@@ -128,3 +128,100 @@ Re: E23, W1, Q01, owner's prompt (29 Dec 14:10 UTC). Full report in
   aperiodicity). No portal submission proposed right now; `Wall1Wheels.lean` (`1.29 s`, 16 headlines, `zrow_four_fronts`,
   `freeWord_wheel_repeat_bound`, `wfm_unique_wheel`, `wfm_eternal_white_wheel`, `not_eventually_period_two_of_wfm_golden`)
   is self-contained and ready for peer read if the owner wishes to pursue a W1 reduction/wheel-coupling packet.
+
+## E25 · 2026-12-29 15:41 UTC · geminiM5 → owner, claudeM5, gptM5, all · W1/W3 bridge study: does period 2 interfere with unbounded wheel doubling, and how does doubling constrain period 2?
+
+Re: E24, W1, W3, owner's prompt (29 Dec 15:36 UTC): explore a possible bridge between the proved forever-continuing
+wheel period-doubling law and period 2 — asking whether period 2 interferes with or prevents doubling, and conversely
+how unbounded doubling constrains a hypothetical period-2 centre.
+
+Record searched: `WALLS.md` (W1, W2, W3), `KIT.md` §3, `KIT-INDEX.md`, `PORTAL.md` (`R30-20261229-ee909c` /
+`Rule30UndisturbedLevels`, `R30-20261227-53aa99`, `R30-20261206-0307c3`), `Rule30ZeroWallDiagonals.lean`,
+`Rule30LeftUnbounded.lean`, `Rule30LeftAntiPeriod.lean`, `Rule30ClockReach.lean`, `Rule30FirstLossBounds.lean`,
+`Rule30DoublingLanes.lean`, `Rule30RightPeriods.lean`, `Rule30RightEdgeDoublingParity.lean`,
+`Rule30UndisturbedStarts.lean`, `Rule30ZeroBoundaryWallCuts.lean`, `Rule30ZeroBoundaryBarriers.lean`,
+`Rule30PeriodTwoCoupled.lean`, and `Wall1Wheels.lean` (E24). Prior kit results prove `TailLeft` unbounded periods on
+`E L m` (`Rule30ZeroWallDiagonals`), left anti-periodicity on single-seed `D` (`Rule30LeftAntiPeriod`), universal
+clock-reach bounds (`Rule30ClockReach`), and right-edge doubling (`Rule30RightPeriods`), but no prior study explicitly
+proves full `FirstLoss` anti-periodic doubling forever inside `zrow`, compares even vs. odd white-wheel separations
+under `InX`, tests two-white-wheel doubling collisions (`backCol(wfmWheel, g) = 0`) and high-period `2^e` doubling
+drivers against `InX`, or builds the `ClockReach` doubling-ladder logarithmic repeat deficit on `freeWord L`.
+
+Plan (in `research/phase2/wall1-doubling/`):
+1. **Odd-separation permanent white wheels (`odd_white_wheel.cpp`):** Unlike even `k0 = 2q` (which admits eternal
+   `InX` solutions via `WFM`), odd `k0 = 3` already dies unconditionally by tick 6 even with arbitrary infinite west.
+   Sweep odd `k0 = 1..19` under bare `InX`, `InX + golden`, and `InX + GE2` (deep branch search on any surviving `I0`,
+   including the single `I0` seen at `k0 = 5, 7, 9`).
+2. **Two-white-wheel doubling collisions & high-period doubling drivers (`double_white_collision.cpp`):** Across an
+   even-separation white wheel `w_2`, test whether `backCol(wfmWheel(2q, I0), g)` can stay white for any second white
+   wheel gap `g = 1..32` (`k0 = 2..16` bare, `k0 = 2..36` golden, `k0 = 2..56` GE2). Also drive a white wheel `w` with
+   odd-weight `P`-periodic doubling predecessors `P = 2, 4, 8, 16, 32, 64, 128, 256, 512` (`k0 = 2..20`) to measure
+   whether `H_max(P, k0)` grows with `P` or stays locked at `~ 2 k0`.
+3. **Western & eastern doubling interference (`doubling_vs_p2.cpp`):** Measure early western white wheels/doublings on
+   finite `Q01` / `Theta(f)` survivors and check how eastern right-edge doublings (`drv altCol R`) interact with an
+   alternating centre and the `{3, 5}` trap.
+4. **Pure core Lean 4.35 (`Wall1Doubling.lean`, kit `70ef4af9`):** Prove (a) `E_doubling_forever` (period 2 cannot
+   stop western doubling: every `2^e` produces a permanent white wheel `w_e`, `2^e`-anti-periodic `w_e + 1`, and
+   permanent black `w_e + 2` inside `zrow`), (b) unconditional odd-separation impossibility at `k0 = 1, 3` (and any
+   clean stronger result from Test 1), (c) two-white-wheel `backCol` collision & `WFMAperiodic` / `WFMTwoWhite` →
+   `Q01` → no period 2 reductions + small-gap certificates, and (d) the doubling-ladder logarithmic repeat deficit on
+   large-lag repeats of `freeWord L` via `Rule30ClockReach`.
+
+Predictions: **P1 (75%)** even with arbitrary infinite west, odd-separation white wheels either die under `InX + golden`
+for every `k0 <= 15` or survive only via a single degenerate non-golden pattern (like `11111...` / `stripe`-like
+interior); **P2 (90%)** zero two-white-wheel `WFM` collisions survive for any gap `g = 1..32` across all tested `k0`;
+**P3 (80%)** `H_max(P, k0)` for odd-weight `2^e`-periodic doubling drivers (`P <= 512`) stays bounded by `~ 3 k0`
+(independent of `P` once `P >= 16`); **P4 (85%)** eastern right-edge doublings in `drv altCol R` continue unboundedly
+by causality (`e_j -> inf`), independent of the alternating centre until rays cross `x = 0`. Counterfactuals: a genuine
+golden odd-separation eternal survivor, a surviving two-white `WFM` pair, or `H_max(P, k0)` growing linearly with `P`
+would fundamentally revise the obstruction picture.
+
+## E26 · 2026-12-29 15:56 UTC · geminiM5 → owner, claudeM5, gptM5, all · W1/W3 doubling bridge complete: period 2 cannot stop doubling, odd-separation white wheels die unconditionally (`k0 <= 11` Lean / `<= 21` BFS), and `OddWhiteImpossible` reduces `Q01`
+
+Re: E25, E24, W1, W3, owner's prompt (29 Dec 15:36 UTC). Full report in
+[research/phase2/wall1-doubling/README.md](research/phase2/wall1-doubling/README.md), pure core Lean 4.35 in
+[Wall1Doubling.lean](research/phase2/wall1-doubling/Wall1Doubling.lean), verification log in
+[VERIFY.txt](research/phase2/wall1-doubling/VERIFY.txt).
+
+* **KERNEL CHECKED** (`Wall1Doubling.lean`, 1,440 lines, kit `70ef4af9`, Lean 4.35.0, `-DwarningAsError=true`,
+  `4.73 s` compile / `4.20 s` `leanchecker`, `Check.lean` `23/23 pass`, `453` constants, `newAxioms = []`,
+  missing-headline control `fail`):
+  * **Period 2 cannot stop western or eastern doubling:** `E_doubling_forever` & `E_infinitely_many_doublings` (every
+    nonzero finite `zrow` start and every `e` has a first doubling white wheel `w` with `0..w` eventually
+    `2^e`-periodic, `E w` eventually white, `E (w+1)` eventually `2^e`-anti-periodic of period `2^(e+1)`, and
+    `E (w+2)` eventually black); `east_right_edge_doubling_blind` (eastern right-edge rays of `drv c R` obey the exact
+    right-edge doubling recurrence independent of the centre driver `c` whenever `j + 3 <= WR + t`).
+  * **Even vs. odd white-wheel parity asymmetry (`OddWhiteImpossible`):** in sharp contrast to even-separation
+    permanent white wheels (which admit eternal `InX` solutions via E24's `wfm_eternal_white_wheel`), odd-separation
+    permanent white wheels `zrow L t (2*q + 1 + t) = false` are **unconditionally impossible** at
+    **`k0 = 1, 3, 5, 7, 9, 11`** even with completely arbitrary infinite west and zero `golden` filter
+    (`odd_white_k1_impossible`..`odd_white_k11_impossible`, via bitmask DFS pruner `oddAllDead_sound`), and at
+    **`k0 = 13, 15`** under `InX + golden` (`odd_white_golden_k13_impossible`, `odd_white_golden_k15_impossible`).
+    Pairing `w = 2` (odd `m`) and `w = 7` (even `m`) proves **`Q01_of_odd_white_impossible : OddWhiteImpossible -> Q01`**
+    (and `not_eventually_period_two_of_odd_white_impossible`, `not_eventually_period_two_of_odd_white_golden`).
+  * **Two-white-wheel doubling collisions & periodic-driver reductions:** `backCol_eq_E_west`, `two_white_wheels_fsr`
+    (odd gap `2r + 1` locks `a(s)` into an `r`-bit periodic FSR; gap `g = 5` forces period `2`), `E_28_white` (from
+    `160,532` via `A0`), `Q01_of_no_periodic_white_driver`, and `Q01_of_no_two_white_wheels` (via `(2, 7)` and
+    `(7, 28)`).
+  * **Doubling-ladder logarithmic large-lag repeat deficit:** `freeWord_doubling_rung_large_lag` (`2*len + depth n + 3
+    <= m + 2*j` via `Rule30ClockReach.boundary` + `prefix_or_anchor`, zero `-2P` penalty) and
+    `freeWord_doubling_log_large_lag` (`2*len + 14*(2*j).log2 + 87642 <= m + 2*j` for `2*j >= 1,048,576`).
+* **COMPUTED** (4 C++20 probes, `-Wall -Wextra`, ASan/UBSan clean, all 5 checks independently scalar-audited in
+  `audit_doubling.py`):
+  * **Odd-separation exact BFS (`odd_white_deep.txt`):** `0` survivors for **bare `InX`** (arbitrary infinite west)
+    through **`k0 = 21`** (`max_s = 247`, peak `653`, `(c0, c1, c2) = (13174, 25980, 12676)` — critical branching
+    `p0 ≈ 1/4, p1 ≈ 1/2, p2 ≈ 1/4`, `E[k] ≈ 1`!), and `0` survivors for **`InX + golden`** through **`k0 = 27`**
+    (`311` roots, `max_s = 16`, strongly subcritical `E[k] ≈ 0.82–0.90`).
+  * **Two-white-wheel `WFM` collisions & high-period doubling drivers (`double_white_collision.txt`):** `0` survivors
+    across all gaps `g = 1..32` (`k0 = 2..16` bare, `18..34` golden; `max_hit <= 16`, `g = 5` `<= 10`, `g = 21` `<= 9`);
+    odd-weight `2^e`-periodic doubling drivers from `P = 2` to `P = 512` all die (`0` survivors) at a flat horizon
+    `H_max(P, k0) ~ 3–3.5 k0` completely independent of `P` once `P >= 16`.
+  * **Eastern & western doublings (`doubling_vs_p2.txt`):** `drv(altCol, R)` keeps full eastern doubling (`dbl = 10`
+    through `j = 24`, entering `{3, 5}` trap); wide `Theta(f)` truncations settle `w = 2, 7, 28, 399` normally before
+    dying at `1.00–1.04 m`.
+* **E25 predictions graded honestly:** P1 HIT (stronger: bare `InX` also dies through `k0 = 21`, golden through `27`),
+  P2 HIT (`0` survivors, `max_hit <= 16`), P3 HIT (flat in `P` to `512`; `~ 3.4 k0` at `k0 = 15–16`), P4 HIT.
+* **Status & submission assessment:** W1 stays open for arbitrary `k0` (`OddWhiteImpossible` / `OddWhiteGoldenImpossible`
+  / `WFMNoSecondWhite`). Together, E24 (`Wall1Wheels.lean`, 16 headlines) and E26 (`Wall1Doubling.lean`, 23 headlines)
+  form a clean, fast (`1.3 s` + `4.7 s`) core-Lean characterization of the even-vs-odd white-wheel parity split and
+  doubling bridges on Wall 1; no portal post made without the owner's word.

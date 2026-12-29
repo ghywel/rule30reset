@@ -1,0 +1,87 @@
+kit 70ef4af981d7036cdf1d96917bff5ab7bcafeaeb
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/51] Built Ruliology.CellularAutomata.Rule30BinaryLimits (200ms)
+✔ [3/51] Built Ruliology.CellularAutomata.Rule30Jen (356ms)
+✔ [4/51] Built Ruliology.CellularAutomata.Rule30Prize (237ms)
+✔ [5/51] Built Ruliology.CellularAutomata.Rule30Diagonals (435ms)
+✔ [6/51] Built Ruliology.CellularAutomata.Rule30Realization (571ms)
+✔ [7/51] Built Ruliology.CellularAutomata.Rule30MaskedJen (524ms)
+✔ [8/51] Built Ruliology.CellularAutomata.Rule30LeftReset (725ms)
+✔ [9/51] Built Ruliology.CellularAutomata.Rule30RecordCharge (910ms)
+✔ [10/51] Built Ruliology.CellularAutomata.Rule30EdgeLocation (798ms)
+✔ [11/51] Built Ruliology.CellularAutomata.Rule30FrontLaw (885ms)
+✔ [12/51] Built Ruliology.CellularAutomata.Rule30DifferenceOrder (681ms)
+✔ [13/51] Built Ruliology.CellularAutomata.Rule30LeftUnbounded (1.1s)
+✔ [14/51] Built Ruliology.CellularAutomata.Rule30DrivenLeft (1.6s)
+✔ [15/51] Built Ruliology.CellularAutomata.Rule30ThreePhaseReturn (2.4s)
+✔ [16/51] Built Ruliology.CellularAutomata.Rule30StripCertificates (2.2s)
+✔ [17/51] Built Ruliology.CellularAutomata.Rule30Window (3.9s)
+✔ [18/51] Built Ruliology.CellularAutomata.Rule30DiagonalWords (3.7s)
+✔ [19/51] Built Ruliology.CellularAutomata.Rule30RightPeriods (994ms)
+✔ [20/51] Built Ruliology.CellularAutomata.Rule30Ether (2.0s)
+✔ [21/51] Built Ruliology.CellularAutomata.Rule30BlackRuns (6.7s)
+✔ [22/51] Built Ruliology.CellularAutomata.Rule30PeriodTwo (564ms)
+✔ [23/51] Built Ruliology.CellularAutomata.Rule30ZeroBoundary (1.9s)
+✔ [24/51] Built Ruliology.CellularAutomata.Rule30ZeroBoundaryLanes (621ms)
+✔ [25/51] Built Ruliology.CellularAutomata.Rule30ZeroWallDiagonals (1.3s)
+✔ [26/51] Built Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers (2.0s)
+✔ [27/51] Built Ruliology.CellularAutomata.Rule30PeriodTwoCoupled (665ms)
+✔ [28/51] Built Ruliology.CellularAutomata.Rule30LightCone (770ms)
+✔ [29/51] Built Ruliology.CellularAutomata.Rule30PeriodTwoSideways (884ms)
+✔ [30/51] Built Ruliology.CellularAutomata.Rule30FiniteConfigs (398ms)
+✔ [31/51] Built Ruliology.CellularAutomata.Rule30FiniteDiagonals (394ms)
+✔ [32/51] Built Ruliology.CellularAutomata.Rule30AgedLeftDiagonals (433ms)
+✔ [33/51] Built Ruliology.CellularAutomata.Rule30CenterRuns (1.3s)
+✔ [34/51] Built Ruliology.CellularAutomata.Rule30RootedWhiteReturns (417ms)
+✔ [35/51] Built Ruliology.CellularAutomata.Rule30ErrorEdge (817ms)
+✔ [36/51] Built Ruliology.CellularAutomata.Rule30RecurrentStrip (412ms)
+✔ [37/51] Built Ruliology.CellularAutomata.Rule30UniversalLeftSide (988ms)
+✔ [38/51] Built Ruliology.CellularAutomata.Rule30EveryKStatement (391ms)
+✔ [39/51] Built Ruliology.CellularAutomata.Rule30EveryKCascade (594ms)
+✔ [40/51] Built Ruliology.CellularAutomata.Rule30FourLeftSides (1.3s)
+✔ [41/51] Built Ruliology.CellularAutomata.Rule30EveryKInverse (957ms)
+✔ [42/51] Built Ruliology.CellularAutomata.Rule30ResetCompactness (300ms)
+✔ [43/51] Built Ruliology.CellularAutomata.Rule30FourFrontsBase (1.0s)
+✔ [44/51] Built Ruliology.CellularAutomata.Rule30RelaxedWindows (575ms)
+✔ [45/51] Built Ruliology.CellularAutomata.Rule30EveryKLine (421ms)
+✔ [46/51] Built Ruliology.CellularAutomata.Rule30DoublingLanes (3.5s)
+✔ [47/51] Built Ruliology.CellularAutomata.Rule30FourFronts (5.4s)
+✔ [48/51] Built Ruliology.CellularAutomata.Rule30SeedLeftSide (3.8s)
+✔ [49/51] Built Ruliology.CellularAutomata.Rule30ForcingSets (803ms)
+✔ [50/51] Built Ruliology.CellularAutomata.Rule30FirstLossBounds (17s)
+✔ [51/51] Built Ruliology.CellularAutomata.Rule30ClockReach (1.7s)
+Build completed successfully (51 jobs).
+
+real	0m4.726s
+user	0m7.999s
+sys	0m0.719s
+
+real	0m4.198s
+user	0m3.818s
+sys	0m0.304s
+Checking 23 public headlines:
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.E_doubling_forever
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.E_infinitely_many_doublings
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.east_right_edge_doubling_blind
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.oddAllDead_sound
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.oddGoldAllDead_sound
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k1_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k3_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k5_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k7_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k9_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_k11_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_golden_k13_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.odd_white_golden_k15_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.Q01_of_odd_white_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.not_eventually_period_two_of_odd_white_impossible
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.not_eventually_period_two_of_odd_white_golden
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.backCol_eq_E_west
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.two_white_wheels_fsr
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.E_28_white
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.Q01_of_no_periodic_white_driver
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.Q01_of_no_two_white_wheels
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.freeWord_doubling_rung_large_lag
+  Ruliology.CellularAutomata.Rule30Wall1Doubling.freeWord_doubling_log_large_lag
+verdict: pass replay: {'constants': 453, 'ok': True} newAxioms: []
+missing-headline control: fail

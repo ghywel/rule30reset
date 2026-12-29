@@ -1,0 +1,32 @@
+=== PART A: Two-white-wheel WFM collisions (backCol(wfmWheel, g) == 0) for g = 1..32 ===
+bare   k0= 2 | I0=    1 | surv(g=1..32)=0 | max_hit(g=5)= 0 max_hit(g=21)= 3 max_hit(all)= 6(g=8)
+bare   k0= 4 | I0=    2 | surv(g=1..32)=0 | max_hit(g=5)= 4 max_hit(g=21)= 1 max_hit(all)= 4(g=8)
+bare   k0= 6 | I0=    4 | surv(g=1..32)=0 | max_hit(g=5)= 6 max_hit(g=21)= 0 max_hit(all)= 6(g=5)
+bare   k0= 8 | I0=    8 | surv(g=1..32)=0 | max_hit(g=5)= 4 max_hit(g=21)= 3 max_hit(all)= 5(g=19)
+bare   k0=10 | I0=   16 | surv(g=1..32)=0 | max_hit(g=5)= 5 max_hit(g=21)= 4 max_hit(all)=11(g=4)
+bare   k0=12 | I0=   32 | surv(g=1..32)=0 | max_hit(g=5)= 7 max_hit(g=21)= 9 max_hit(all)= 9(g=1)
+bare   k0=14 | I0=   64 | surv(g=1..32)=0 | max_hit(g=5)= 6 max_hit(g=21)= 9 max_hit(all)=11(g=29)
+bare   k0=16 | I0=  128 | surv(g=1..32)=0 | max_hit(g=5)= 6 max_hit(g=21)= 7 max_hit(all)=16(g=8)
+
+--- Exhaustive golden I0 for k0 = 18..34 (g = 1..32) ---
+golden k0=18 | I0=   55 | surv(g=1..32)=0 | max_hit(g=5)= 5 max_hit(g=21)= 8 max_hit(all)= 9(g=8)
+golden k0=20 | I0=   89 | surv(g=1..32)=0 | max_hit(g=5)= 7 max_hit(g=21)= 9 max_hit(all)=14(g=16)
+golden k0=22 | I0=  144 | surv(g=1..32)=0 | max_hit(g=5)= 6 max_hit(g=21)= 8 max_hit(all)=12(g=8)
+golden k0=24 | I0=  233 | surv(g=1..32)=0 | max_hit(g=5)= 7 max_hit(g=21)= 6 max_hit(all)=15(g=4)
+golden k0=26 | I0=  377 | surv(g=1..32)=0 | max_hit(g=5)= 8 max_hit(g=21)= 7 max_hit(all)=16(g=14)
+golden k0=28 | I0=  610 | surv(g=1..32)=0 | max_hit(g=5)= 9 max_hit(g=21)= 7 max_hit(all)=14(g=8)
+golden k0=30 | I0=  987 | surv(g=1..32)=0 | max_hit(g=5)=10 max_hit(g=21)= 7 max_hit(all)=16(g=8)
+golden k0=32 | I0= 1597 | surv(g=1..32)=0 | max_hit(g=5)= 8 max_hit(g=21)= 8 max_hit(all)=14(g=8)
+golden k0=34 | I0= 2584 | surv(g=1..32)=0 | max_hit(g=5)= 8 max_hit(g=21)= 8 max_hit(all)=16(g=8)
+
+=== PART B: Odd-weight 2^e-periodic doubling drivers a(s) (P = 2..512) behind white wheel w ===
+   P | drv_cnt | k0=4  k0=8 k0=12 k0=16 | k0=5  k0=9 k0=13 k0=15 | surv>=400
+   2 |       2 |   16    20    28    32 |   12    16    28    34 | 0
+   4 |       8 |   12    16    26    32 |   24    20    32    30 | 0
+   8 |     128 |   20    28    30    48 |   20    28    50    48 | 0
+  16 |     200 |   24    36    46    46 |   30    30    46    44 | 0
+  32 |     200 |   34    34    44    50 |   30    36    46    54 | 0
+  64 |     200 |   28    36    42    50 |   24    30    40    52 | 0
+ 128 |     200 |   40    32    40    54 |   26    32    46    48 | 0
+ 256 |     200 |   28    40    42    52 |   30    32    40    50 | 0
+ 512 |     200 |   24    32    46    50 |   22    32    42    46 | 0

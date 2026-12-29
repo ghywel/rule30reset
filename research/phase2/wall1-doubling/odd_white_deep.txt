@@ -1,0 +1,27 @@
+=== 1. Exact BFS for bare InX at odd k0 = 3..21 (max_s = 300, max_layer = 200000) ===
+bare k0= 3 | I0=    1 | max_s=  1 | peak=     1 [EXACT] | (c0=     1, c1=     1, c2=     0) E[k]=0.5000 | end_alive=0
+bare k0= 5 | I0=    2 | max_s= 29 | peak=     5 [EXACT] | (c0=    14, c1=    31, c2=    12) E[k]=0.9649 | end_alive=0
+   k0=5 longest witness: I0=0x3 len=29 a=10111011111111000011101110000
+bare k0= 7 | I0=    3 | max_s= 27 | peak=     5 [EXACT] | (c0=    15, c1=    31, c2=    12) E[k]=0.9483 | end_alive=0
+bare k0= 9 | I0=    4 | max_s= 25 | peak=     8 [EXACT] | (c0=    20, c1=    36, c2=    16) E[k]=0.9444 | end_alive=0
+bare k0=11 | I0=   17 | max_s= 23 | peak=    28 [EXACT] | (c0=    94, c1=   123, c2=    77) E[k]=0.9422 | end_alive=0
+bare k0=13 | I0=   38 | max_s= 37 | peak=    65 [EXACT] | (c0=   349, c1=   641, c2=   311) E[k]=0.9708 | end_alive=0
+bare k0=15 | I0=   57 | max_s= 35 | peak=   102 [EXACT] | (c0=   424, c1=   793, c2=   367) E[k]=0.9640 | end_alive=0
+bare k0=17 | I0=  112 | max_s=120 | peak=   163 [EXACT] | (c0=  1489, c1=  3009, c2=  1377) E[k]=0.9809 | end_alive=0
+bare k0=19 | I0=  251 | max_s=118 | peak=   468 [EXACT] | (c0=  5648, c1= 11339, c2=  5397) E[k]=0.9888 | end_alive=0
+bare k0=21 | I0=  498 | max_s=247 | peak=   653 [EXACT] | (c0= 13174, c1= 25980, c2= 12676) E[k]=0.9904 | end_alive=0
+
+=== 2. Exact BFS for InX + golden at odd k0 = 3..27 (max_s = 120, max_layer = 200000) ===
+gold k0= 3 | I0=    1 | max_s=  1 | peak=     1 [EXACT] | (c0=     1, c1=     1, c2=     0) E[k]=0.5000 | end_alive=0
+gold k0= 5 | I0=    1 | max_s=  8 | peak=     2 [EXACT] | (c0=     2, c1=     8, c2=     1) E[k]=0.9091 | end_alive=0
+gold k0= 7 | I0=    1 | max_s=  6 | peak=     2 [EXACT] | (c0=     2, c1=     6, c2=     1) E[k]=0.8889 | end_alive=0
+gold k0= 9 | I0=    1 | max_s=  4 | peak=     2 [EXACT] | (c0=     2, c1=     4, c2=     1) E[k]=0.8571 | end_alive=0
+gold k0=11 | I0=    7 | max_s=  2 | peak=     7 [EXACT] | (c0=     7, c1=    12, c2=     0) E[k]=0.6316 | end_alive=0
+gold k0=13 | I0=   12 | max_s=  7 | peak=    12 [EXACT] | (c0=    20, c1=    14, c2=     8) E[k]=0.7143 | end_alive=0
+gold k0=15 | I0=   13 | max_s=  8 | peak=    13 [EXACT] | (c0=    28, c1=    28, c2=    15) E[k]=0.8169 | end_alive=0
+gold k0=17 | I0=   21 | max_s= 15 | peak=    27 [EXACT] | (c0=    51, c1=    72, c2=    30) E[k]=0.8627 | end_alive=0
+gold k0=19 | I0=   39 | max_s= 15 | peak=    44 [EXACT] | (c0=   131, c1=   183, c2=    92) E[k]=0.9039 | end_alive=0
+gold k0=21 | I0=   77 | max_s= 13 | peak=    77 [EXACT] | (c0=   199, c1=   256, c2=   122) E[k]=0.8666 | end_alive=0
+gold k0=23 | I0=  117 | max_s= 11 | peak=   117 [EXACT] | (c0=   232, c1=   296, c2=   115) E[k]=0.8180 | end_alive=0
+gold k0=25 | I0=  189 | max_s= 18 | peak=   189 [EXACT] | (c0=   426, c1=   682, c2=   237) E[k]=0.8595 | end_alive=0
+gold k0=27 | I0=  311 | max_s= 16 | peak=   311 [EXACT] | (c0=   588, c1=   900, c2=   277) E[k]=0.8238 | end_alive=0

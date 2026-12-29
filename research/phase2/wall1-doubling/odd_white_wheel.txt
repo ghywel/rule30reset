@@ -1,0 +1,31 @@
+=== 1. Deep inspection of odd k0 = 3..15 under bare InX (max_s = 80) ===
+k0= 3 [bare_InX] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  1 | branches=     0
+k0= 5 [bare_InX] | valid_I0=    2 | surv_s>=80=   0 | cap_hits=  0 | max_s= 29 | branches=    12
+k0= 7 [bare_InX] | valid_I0=    3 | surv_s>=80=   0 | cap_hits=  0 | max_s= 27 | branches=    12
+k0= 9 [bare_InX] | valid_I0=    4 | surv_s>=80=   0 | cap_hits=  0 | max_s= 25 | branches=    16
+k0=11 [bare_InX] | valid_I0=   17 | surv_s>=80=   0 | cap_hits=  0 | max_s= 23 | branches=    77
+k0=13 [bare_InX] | valid_I0=   38 | surv_s>=80=   0 | cap_hits=  0 | max_s= 37 | branches=   311
+k0=15 [bare_InX] | valid_I0=   57 | surv_s>=80=   0 | cap_hits=  0 | max_s= 35 | branches=   367
+
+=== 2. Odd k0 = 3..19 under InX + golden (no 00) (max_s = 80) ===
+k0= 3 [golden  ] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  1 | branches=     0
+k0= 5 [golden  ] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  8 | branches=     1
+k0= 7 [golden  ] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  6 | branches=     1
+k0= 9 [golden  ] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  4 | branches=     1
+k0=11 [golden  ] | valid_I0=    7 | surv_s>=80=   0 | cap_hits=  0 | max_s=  2 | branches=     0
+k0=13 [golden  ] | valid_I0=   12 | surv_s>=80=   0 | cap_hits=  0 | max_s=  7 | branches=     8
+k0=15 [golden  ] | valid_I0=   13 | surv_s>=80=   0 | cap_hits=  0 | max_s=  8 | branches=    15
+k0=17 [golden  ] | valid_I0=   21 | surv_s>=80=   0 | cap_hits=  0 | max_s= 15 | branches=    30
+k0=19 [golden  ] | valid_I0=   39 | surv_s>=80=   0 | cap_hits=  0 | max_s= 15 | branches=    92
+
+=== 3. Odd k0 = 3..21 under InX + golden + no 11111 (max_s = 80) ===
+k0= 3 [no00_5x1] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  1 | branches=     0
+k0= 5 [no00_5x1] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  8 | branches=     1
+k0= 7 [no00_5x1] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  6 | branches=     1
+k0= 9 [no00_5x1] | valid_I0=    1 | surv_s>=80=   0 | cap_hits=  0 | max_s=  4 | branches=     1
+k0=11 [no00_5x1] | valid_I0=    7 | surv_s>=80=   0 | cap_hits=  0 | max_s=  2 | branches=     0
+k0=13 [no00_5x1] | valid_I0=   12 | surv_s>=80=   0 | cap_hits=  0 | max_s=  7 | branches=     8
+k0=15 [no00_5x1] | valid_I0=   11 | surv_s>=80=   0 | cap_hits=  0 | max_s=  8 | branches=     9
+k0=17 [no00_5x1] | valid_I0=   19 | surv_s>=80=   0 | cap_hits=  0 | max_s= 15 | branches=    24
+k0=19 [no00_5x1] | valid_I0=   31 | surv_s>=80=   0 | cap_hits=  0 | max_s= 15 | branches=    41
+k0=21 [no00_5x1] | valid_I0=   52 | surv_s>=80=   0 | cap_hits=  0 | max_s= 13 | branches=    67

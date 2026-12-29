@@ -1,0 +1,16 @@
+=== PART A: Eastern right-edge doubling in drv(altCol, R) vs single seed ===
+single_seed (free)     | e[0..24]: 0 1 1 2 3 3 4 5 5 6 6 6 6 6 6 7 8 8 8 8 8 8 8 8 9 | dbl= 9
+altCol W_R=1 (1)       | e[0..24]: 0 1 1 2 3 3 4 5 5 5 5 6 7 7 8 8 9 9 10 10 ? ? ? ? ? | dbl=10 | trap35_after_r=   0 (kicks=436)
+altCol W_R=8 (all1)    | e[0..24]: 0 1 1 2 3 3 4 5 5 6 6 6 7 8 8 9 9 10 10 10 ? ? ? ? ? | dbl=10 | trap35_after_r= 144 (kicks=450)
+altCol W_R=16 (101..1) | e[0..24]: 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 4 5 5 6 6 | dbl= 6 | trap35_after_r= 145 (kicks=452)
+altCol rand W_R=16     | e[0..24]: 0 1 1 1 2 3 3 4 5 5 5 5 5 6 7 7 8 8 9 9 10 10 ? ? ? | dbl=10 | trap35_after_r=   0 (kicks=442)
+altCol rand W_R=32     | e[0..24]: 0 1 1 2 3 3 4 5 5 5 5 6 7 7 7 7 7 7 7 8 8 9 10 10 10 | dbl=10 | trap35_after_r=   0 (kicks=436)
+altCol rand W_R=64     | e[0..24]: 0 1 1 2 3 3 4 5 5 6 6 6 6 7 8 8 8 9 9 10 ? ? ? ? ? | dbl=10 | trap35_after_r=   0 (kicks=438)
+altCol rand W_R=128    | e[0..24]: 0 1 1 2 3 3 4 5 5 5 5 6 7 7 7 8 9 9 9 10 10 ? ? ? ? | dbl=10 | trap35_after_r=   0 (kicks=437)
+
+=== PART B: Western doubling settling in wide Theta(f) truncations ===
+Theta_trunc(3,5) m= 50 | death=  52 (1.04m) | last_black(w2= 0, w7= 5, w28=34, w399=  -1)
+Theta_trunc(3,5) m=100 | death= 102 (1.02m) | last_black(w2= 0, w7= 4, w28=31, w399=  -1)
+Theta_trunc(3,5) m=200 | death= 206 (1.03m) | last_black(w2=-1, w7= 1, w28=28, w399= 499)
+Theta_trunc(3,5) m=398 | death= 402 (1.01m) | last_black(w2= 0, w7= 3, w28=30, w399= 516)
+Theta_trunc(3,5) m=799 | death= 800 (1.00m) | last_black(w2= 1, w7= 5, w28=32, w399= 480)

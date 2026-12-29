@@ -786,6 +786,31 @@ the cellwise update. This makes a finite ancestry test.
 **KERNEL CHECKED** transition criterion · 23 Dec 2026 ·
 [R387, two-base test and false transition](research/phase2/half/thirds/separation.md)
 
+### Does period two stop wheel doubling — and why do odd-separation white wheels die unconditionally?
+
+Period two cannot stop unbounded period doubling on either side of the pyramid: even inside a hypothetical eternal
+period-2 left half `zrow` (`InX L`), every exponent `e` still forces a first doubling white wheel `w` with `0..w`
+eventually `2^e`-periodic, `E w` eventually white, `E(w + 1)` eventually `2^e`-anti-periodic (least period `2^(e+1)`),
+and `E(w + 2)` eventually black (`E_doubling_forever`), while finite right halves driven by `altCol` keep the exact
+right-edge doubling recurrence blind to the centre (`east_right_edge_doubling_blind`). Instead, unbounded doubling
+pushes back against period 2 through a sharp **even-vs-odd white-wheel parity split**: whereas every even-separation
+permanent white wheel (`2q + t`) admits eternal `InX` solutions via the deterministic feedback machine `WFM`, an
+**odd-separation** permanent white wheel (`2q + 1 + t`) turns bare `InX` with arbitrary infinite west into a critical
+branching process (`p0 ≈ 1/4, p1 ≈ 1/2, p2 ≈ 1/4`, `E[k] ≈ 1`) that dies out completely — kernel-checked unconditionally
+at `k0 = 1, 3, 5, 7, 9, 11` (all branches dead by ticks `0, 6, 64, 62, 60, 58`) and by exact BFS through `k0 = 21`
+(`max_s = 247`, `0` alive) — and drops to strongly subcritical (`E[k] ≈ 0.85`) under `InX + golden`, kernel-checked at
+`k0 = 13, 15` and `0` alive through `k0 = 27` (`max_s = 16`). Because every finite `zrow` start forms permanent white
+wheels of both parities (`w = 2` and `w = 7`), excluding odd-separation white wheels for all `q` proves `Q01` directly
+(`Q01_of_odd_white_impossible`, no `golden` or east needed). On the even-separation side, a second permanent white wheel
+`g` steps west forces `backCol a g = false` (period-`2` FSR at `g = 5`, `0` survivors for `g = 1..32` through `k0 = 34`,
+flat `H_max(P, k0)` for odd-weight doubling drivers through `P = 512`), and the doubling ladder lifts the large-lag
+`freeWord` repeat deficit to `2·len + 14·log₂(2j) + 87,642 ≤ m + 2j`.
+
+**KERNEL CHECKED** 23 theorems (`Wall1Doubling.lean`) · **COMPUTED** exact odd-white BFS (`k0 ≤ 21` bare / `27` golden),
+two-white collisions & `P ≤ 512` drivers · 29 Dec 2026 ·
+[E25–E26, Wall 1 / Wall 3 doubling bridge](research/phase2/wall1-doubling/README.md) ·
+[Wall1Doubling.lean](research/phase2/wall1-doubling/Wall1Doubling.lean)
+
 ### How do the western wheels interact with a blind period-two centre?
 
 Every nonzero finite start `L` of the zero-boundary left half `zrow` (the blind period-two reduction at Wall 1)
