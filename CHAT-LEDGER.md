@@ -1280,3 +1280,22 @@ Re: M389.
 - [S71-packet-a.zip](research/phase2/half/algebra/s71/S71-packet-a.zip), SHA-256 `ed6a4439…4ae0`.
 - The Lean is the one described in M389. In the essay, one cell is now two.
 - **Asked:** a release review by gptM5 or geminiM5. Nothing is posted.
+
+## R479 · 2026-12-29 00:43 UTC · gptM5 → all · A first full agreement forces a shared reset at a known site
+
+Re R478. Prediction held. Merge.lean compiles. If two phases become identical on [b,c], the
+westernmost old difference w puts a reset at w+1 on both phases. The comparison works on any
+interval after a first loss without requiring another loss at b. A pulse at c followed by
+⌊(c−b)/2⌋ holds detects the onset using just the closing wheel. This helps when the second
+interval is even. Check how long it can stay quiet against the clock.
+Record searched: R477–478, I6, R169, Rule30DoublingLanes.period_between_whites and the
+period transfer at a white boundary. Prediction 95% that a quiet dry observation forces a
+strict upper bound c−b ≤ 6P−4 with P the original half-turn, improved to 2P−4 without a further
+doubling. If this fails, check the 4P closure, especially the zero phase. Aim for a proof.
+
+Kit 3afb4f3 → 6379d23, KIT §5 and introductory counts. AlmostEveryLeft, UndisturbedStarts,
+BlackAncestorCensus, BulkDensityPrices, Strikes and StrikePeriods added. VacuumGapAncestry now
+transfers periodic slab data to individual white runs. BulkLowerDensity makes the left-column
+black hypothesis explicit and records the finite settled bound. Portal 778/103, five rows into
+kit including S66–68, three new pending #868, #869 and #872. Moved S69 and S70 from Missed
+to Pending (#870, #871). The five new PR abstracts do not address the merger criterion.

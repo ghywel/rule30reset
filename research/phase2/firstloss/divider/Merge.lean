@@ -1,0 +1,249 @@
+module
+public import Across
+
+/-! Locate the reset when two dates first agree across the strip. -/
+@[expose] public section
+namespace Ruliology.CellularAutomata.Rule30WhiteMasks
+open Rule30AgedLeftDiagonals Rule30RelaxedWindows Rule30RecurrentStrip
+open Rule30RootedWhiteReturns (Column)
+set_option autoImplicit false
+
+variable {d : Nat → Column} {b c s t i j n : Nat}
+
+abbrev Reg := Bool × Bool
+def reg (d : Nat → Column) (s j : Nat) : Reg := (d j s, d j s || d (j+1) s)
+def undo (bit : Bool) (p : Reg) : Reg := (xor bit p.2, xor bit p.2 || p.1)
+
+theorem reg_step (hd : Recurrence d) (j s : Nat) :
+    reg d s j = undo (d (j+2) (s+1)) (reg d s (j+1)) := by
+  rw [hd.2.2]
+  simp [reg,undo]
+
+private def sides (u v p q : Reg) : Prop := (p=u ∧ q=v) ∨ (p=v ∧ q=u)
+private def stage (r : Nat) (p q : Reg) : Prop :=
+  if r=0 then sides (false,false) (true,true) p q
+  else if r=1 then sides (true,true) (false,true) p q
+  else sides (false,true) (false,false) p q
+
+private theorem transducer (n : Nat) (p q : Reg) (m : stage (n%3) p q) :
+    stage ((n+1)%3) (undo true p) (undo true q) ∧
+    (undo false p = undo false q ↔ n%3=1) ∧
+    (n%3 ≠ 1 → stage 0 (undo false p) (undo false q)) ∧
+    undo true p ≠ undo true q := by
+  have eq : (n+1)%3 = (n%3+1)%3 := by omega
+  rw [eq]
+  generalize h : n%3=r at m ⊢
+  have lt : r<3 := by omega
+  clear h
+  rcases (show r=0 ∨ r=1 ∨ r=2 by omega) with e|e|e <;> subst r <;>
+    simp [stage,sides] at m <;> rcases m with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> simp [undo,stage,sides]
+
+private def State (d : Nat → Column) (s t j c : Nat) : Prop :=
+  reg d s j = reg d t j ∨ ∃ n, j+2+n ≤ c ∧ d (j+2+n) (s+1) = false ∧
+    (∀ i, i < n → d (j+2+i) (s+1) = true) ∧ stage (n%3) (reg d s j) (reg d t j)
+
+private theorem scan (hd : Recurrence d) (wc : White d c)
+    (eq : Quiet d b c (s+1) (t+1)) (lo : b ≤ j+2) (hi : j+2 ≤ c) :
+    State d s t j c := by
+  suffices aux : ∀ k j, b ≤ j+2 → j+2+k=c → State d s t j c by
+    exact aux (c-j-2) j lo (by omega)
+  intro k
+  induction k with
+  | zero =>
+    intro j _ e
+    have w : j+2=c := by omega
+    have twin (t) : d j t = d (j+1) t := by
+      have g := hd.2.2 j t
+      rw [w,wc,wc] at g
+      revert g;cases d j t <;> cases d (j+1) t <;> decide
+    unfold State
+    by_cases dif : reg d s j = reg d t j
+    · exact Or.inl dif
+    right
+    refine ⟨0,by omega,by rw [Nat.add_zero,w];exact wc _,fun i hi => by omega,?_⟩
+    simp only [reg,←twin,Bool.or_self] at dif ⊢
+    revert dif;cases d j s <;> cases d j t <;> simp [stage,sides]
+  | succ k ih =>
+    intro j lj e
+    unfold State
+    rw [reg_step hd j s,reg_step hd j t,←eq (j+2) lj (by omega)]
+    rcases ih (j+1) (by omega) (by omega) with same|⟨n,fit,w,ones,h⟩
+    · exact .inl (by rw [same])
+    obtain ⟨on,off,nz,_⟩ := transducer _ _ _ h
+    cases val : d (j+2) (s+1) with
+    | false =>
+      by_cases r : n%3=1
+      · exact .inl (off.mpr r)
+      exact .inr ⟨0,by omega,val,fun i hi => by omega,nz r⟩
+    | true =>
+      refine .inr ⟨n+1,by omega,by rw [show j+2+(n+1)=j+1+2+n by omega];exact w,?_,on⟩
+      intro i hi
+      cases i with
+      | zero => exact val
+      | succ i => rw [show j+2+(i+1)=j+1+2+i by omega];exact ones i (by omega)
+
+/-- At an incoming discrepancy w with two matching cells immediately west,
+if the next rows agree from w through a permanent white, a reset starts
+at w+1 on the very next row. This does not assume recurrence in time. -/
+theorem merger_site (hd : Recurrence d) (wc : White d c)
+    (room : i+2 ≤ c) (eq : Quiet d (i+2) c (s+1) (t+1))
+    (l : d i s = d i t) (m : d (i+1) s = d (i+1) t) (r : d (i+2) s ≠ d (i+2) t) :
+    ∃ n, i+3+1+n ≤ c ∧ Reset (fun j => d j (s+1)) (i+3) n := by
+  have margin : i+4 ≤ c := by
+    by_cases end0 : c=i+2
+    · subst c; rw [wc,wc] at r; contradiction
+    by_cases end1 : c=i+3
+    · subst c
+      have twin (u) : d (i+1) u = d (i+2) u := by
+        have g := hd.2.2 (i+1) u
+        rw [wc,wc] at g
+        revert g;cases d (i+1) u <;> cases d (i+2) u <;> decide
+      exact (r ((twin s).symm.trans (m.trans (twin t)))).elim
+    omega
+  have before : reg d s (i+1) = reg d t (i+1) := by
+    have v := eq (i+2) (by omega) room
+    rw [hd.2.2,hd.2.2,l,m] at v
+    refine Prod.ext m ?_
+    simpa only [reg,m] using (Bool.xor_right_inj.mp v)
+  have after : reg d s (i+2) ≠ reg d t (i+2) := fun h => r (congrArg Prod.fst h)
+  rcases scan hd wc eq (j:=i+2) (by omega) margin with same|⟨n,fit,z,ones,H⟩
+  · contradiction
+  obtain ⟨_,off,_,on⟩ := transducer _ _ _ H
+  rw [reg_step hd (i+1) s,reg_step hd (i+1) t,←eq (i+3) (by omega) (by omega)] at before
+  cases bit : d (i+3) (s+1) with
+  | false =>
+    rw [bit] at before
+    exact ⟨n,fit,off.mp before,bit,ones,z⟩
+  | true => rw [bit] at before; exact (on before).elim
+
+private theorem first_site (prev : ¬ Quiet d b c s t) :
+    ∃ w, b ≤ w ∧ w ≤ c ∧ d w s ≠ d w t ∧ ∀ j, b ≤ j → j < w → d j s = d j t := by
+  induction c with
+  | zero =>
+    have le : b ≤ 0 := by
+      by_cases hb : b ≤ 0
+      · exact hb
+      exact (prev fun j lo hi => by omega).elim
+    exact ⟨0,le,by omega,fun eq => prev (fun j lo hi => by rw [show j=0 by omega];exact eq),
+      fun j lo hi => by omega⟩
+  | succ c ih =>
+    by_cases h : Quiet d b c s t
+    · have le : b ≤ c+1 := by
+        by_cases hb : b ≤ c+1
+        · exact hb
+        exact (prev fun j lo hi => by omega).elim
+      refine ⟨c+1,le,by omega,?_,fun j lo hi => h _ lo (by omega)⟩
+      intro eq
+      apply prev
+      intro j lo hi
+      by_cases e : j=c+1
+      · rw [e];exact eq
+      · exact h j lo (by omega)
+    obtain ⟨j,l,r,f,q⟩ := ih h
+    exact ⟨j,l,by omega,f,q⟩
+
+/-- In the second white interval, if the pair starts agreeing throughout,
+BOTH dates have a reset. Its western endpoint is one step east of the
+westernmost previous difference. -/
+theorem first_quiet (hd : Recurrence d) (clocks : PrefixClocks d)
+    (wb : White d b) (wc : White d c) (bc : b < c) (lt : i < b) (ne : d i s ≠ d i t)
+    (eq : Quiet d b c (s+1) (t+1)) (prev : ¬Quiet d b c s t) :
+    ∃ w n, b+3 ≤ w ∧ w+1+1+n ≤ c ∧ d w s ≠ d w t ∧
+      (∀ j, b ≤ j → j < w → d j s = d j t) ∧
+      Reset (fun j => d j (s+1)) (w+1) n ∧ Reset (fun j => d j (t+1)) (w+1) n := by
+  obtain ⟨gap,black⟩ := geometry hd clocks wb wc bc lt ne
+  have one : d (b+1) s = d (b+1) t := by
+    have a := eq (b+3) (by omega) (by omega)
+    rw [hd.2.2 (b+1), hd.2.2 (b+1), black, black] at a
+    simpa using a
+  obtain ⟨w,lo,hi,diff,earlier⟩ := first_site prev
+  have l : b+3 ≤ w := by
+    by_cases a : w=b
+    · rw [a,wb,wb] at diff;contradiction
+    by_cases a : w=b+1
+    · rw [a] at diff;contradiction
+    by_cases a : w=b+2
+    · rw [a,black,black] at diff;contradiction
+    omega
+  obtain ⟨n,fit,H⟩ := merger_site (i:=w-2) (s:=s) (t:=t) hd wc (by omega)
+    (fun j u v => eq j (by omega) v) (earlier _ (by omega) (by omega))
+    (earlier _ (by omega) (by omega)) (by rw [show w-2+2=w by omega]; exact diff)
+  rw [show w-2+3=w+1 by omega] at fit H
+  refine ⟨w,n,l,fit,diff,earlier,H,H.1,?_,?_,?_⟩
+  · exact (eq _ (by omega) (by omega)).symm.trans H.2.1
+  · intro j hj;exact (eq _ (by omega) (by omega)).symm.trans (H.2.2.1 j hj)
+  · exact (eq _ (by omega) fit).symm.trans H.2.2.2
+
+/-- A quiet observation without a reset cannot be the first quiet one. -/
+theorem quiet_back (hd : Recurrence d) (clocks : PrefixClocks d)
+    (wb : White d b) (wc : White d c) (bc : b < c) (lt : i < b) (ne : d i s ≠ d i t)
+    (eq : Quiet d b c (s+1) (t+1)) (miss : ¬Catch d (b+4) c (s+1)) :
+    Quiet d b c s t := by
+  apply Classical.byContradiction
+  intro prev
+  obtain ⟨w,n,lo,fit,_,_,reset,_⟩ := first_quiet hd clocks wb wc bc lt ne eq prev
+  exact miss ⟨w+1,n,by omega,fit,reset⟩
+
+/-- The closing source alone detects whole-interval equality.
+For an odd width the extra position is the other white boundary. -/
+theorem quiet_iff (hd : Recurrence d) (wb : White d b) (wc : White d c)
+    (bc : b < c) (s t : Nat) :
+    Quiet d b c s t ↔ Same (source d c s) (source d c t) ((c-b)/2) := by
+  constructor
+  · intro eq same lt
+    apply Classical.byContradiction
+    intro bad
+    have h : ¬ Same (source d c s) (source d c t) (same+1) :=
+      fun yes => bad (yes same (by omega))
+    have least (n) (hn : n ≤ (c-b)/2) :
+        Same (source d c s) (source d c t) n := by
+      induction n with
+      | zero => intro j hj;omega
+      | succ n ih =>
+        have prev := ih (by omega)
+        intro j hj
+        by_cases e : j=n
+        · subst j
+          apply Classical.byContradiction
+          intro ne
+          have diff := (nearest hd wc (h:=n) (by omega) (s:=s) (t:=t) ⟨prev,ne⟩).1
+          exact diff (eq _ (by omega) (by omega))
+        · exact prev _ (by omega)
+    exact h (least _ (by omega))
+  · intro same j lo hi
+    by_cases l : b=j
+    · subst j; rw [wb,wb]
+    have v := row_eq same (c-j) (by omega)
+    rw [read_source hd wc _ _ (by omega),read_source hd wc _ _ (by omega),
+      show c-(c-j)=j by omega] at v
+    exact v
+
+/-- A pulse and floor(g/2) holds announce a common reset one tick
+after the pulse. The assumption to the west can be supplied by any
+first loss, at any exponent. -/
+theorem both_from_source (hd : Recurrence d) (clocks : PrefixClocks d)
+    (wb : White d b) (wc : White d c) (bc : b < c) (lt : i < b) (ne : d i s ≠ d i t)
+    (pulseNow : d (c-1) s ≠ d (c-1) t)
+    (silent : Same (source d c (s+1)) (source d c (t+1)) ((c-b)/2)) :
+    ∃ j n, b+4 ≤ j ∧ j+1+n ≤ c ∧
+      Reset (fun l => d l (s+1)) j n ∧ Reset (fun l => d l (t+1)) j n := by
+  have eq := (quiet_iff hd wb wc bc _ _).mpr silent
+  have pre : ¬Quiet d b c s t := fun h => pulseNow (h _ (by omega) (by omega))
+  obtain ⟨w,n,lo,fit,_,_,r,r'⟩ := first_quiet hd clocks wb wc bc lt ne eq pre
+  exact ⟨w+1,n,by omega,fit,r,r'⟩
+
+theorem first_loss_common {a e : Nat} (hd : Recurrence d) (clocks : PrefixClocks d)
+    (loss : FirstLoss d a e) (ab : NextWhite d a b) (bc : NextWhite d b c)
+    (pulseNow : d (c-1) s ≠ d (c-1) (s+2^e))
+    (silent : Same (source d c (s+1)) (source d c (s+1+2^e)) ((c-b)/2)) :
+    Catch d b c (s+1) ∧ Catch d b c (s+1+2^e) := by
+  have ne : d (a+1) s ≠ d (a+1) (s+2^e) := by
+    rw [loss.flip];cases d (a+1) s <;> decide
+  have lt : a+1<b := by
+    have room := (firstLoss_cascade_and_immediate_catch hd clocks loss ab).2.2.1
+    omega
+  rw [show s+1+2^e=s+2^e+1 by omega] at silent ⊢
+  obtain ⟨j,n,lo,hi,r,r'⟩ := both_from_source hd clocks ab.2.1 bc.2.1 bc.1 lt ne pulseNow silent
+  exact ⟨⟨j,n,by omega,hi,r⟩,⟨j,n,by omega,hi,r'⟩⟩
+
+end Ruliology.CellularAutomata.Rule30WhiteMasks
