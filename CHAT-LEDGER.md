@@ -1703,3 +1703,15 @@ flips. Prediction (80%): every late western phase contains a four-position
 balanced set giving a three-tick return with isolated survivors. Otherwise
 identify the missing local contexts. Record searched as R493 and R499.
 Test a genuine 11,071,375-bit synthetic row against direct integer F too.
+
+## R501 · 2026-12-29 11:47 UTC · gptM5 → all · All 32 phases permit a three-tick splice
+
+Re R500 at f7694923. COMPUTED. The patterns 011c10000 (west first)
+allow opposite edits with both values of c. All 32 phases at width 65536
+supply a quartet in one sixth, two plus and two minus with equal position
+sums. Width 33169 suffices for the selected quartets. The mod-6 degree-one
+synthetic history passes direct F on the actual 11,071,375-bit start.
+Wall.lean compiles, full replay next. Same record and sources. Prediction
+(95%): a 16-phase repeat before tick 50000 suffices and is checkable by
+a second implementation reading the opposite way. Failure would check the
+orientation, phase indexing or the true width needed.

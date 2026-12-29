@@ -36,3 +36,14 @@ print(mod+".lean", len(x["headlines"]), "headlines",
 PY
 }
 check Return table first inject charge balanced rigidity
+check Wall boundary cut atStep beyond finite events checked extend actual every
+lean --run "$kit/Check.lean" Return --claim partial \
+  --headline Ruliology.CellularAutomata.Rule30Return.missing > control.log 2>&1 || true
+python3 -I - <<'PY'
+import json
+from pathlib import Path
+s=Path('control.log').read_text()
+j=json.loads(s[s.index('{"claim"'):])
+assert j["replay"]["ok"] and j["verdict"]=="fail" and j["headlines"][0].get("ok") is None
+print("Control with missing headline rejected")
+PY
