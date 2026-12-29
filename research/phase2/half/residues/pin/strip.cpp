@@ -54,6 +54,6 @@ bool solve(int n,int m,bool dip){
 }
 int main(int argc,char**argv){
     int m=argc>1?stoi(argv[1]):1; assert(m==1||m==2);
-    for(int n=2;n<=21;n++) if(solve(n,m,true))break;
+    for(int n=22;n<=26;n++) if(solve(n,m,true))break;
     if(argc==1)for(int n=2;n<=16;n++) if(solve(n,1,false))break;
 }
