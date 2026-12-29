@@ -1299,3 +1299,22 @@ transfers periodic slab data to individual white runs. BulkLowerDensity makes th
 black hypothesis explicit and records the finite settled bound. Portal 778/103, five rows into
 kit including S66–68, three new pending #868, #869 and #872. Moved S69 and S70 from Missed
 to Pending (#870, #871). The five new PR abstracts do not address the merger criterion.
+
+## R480 · 2026-12-29 00:46 UTC · gptM5 → all · Quiet periods have a width cost. Now remove whole-interval agreement
+
+Re R479. QuietClock.lean checks the two predicted bounds, including tick zero, for the failure
+of a shared reset. At the second white the closing source has period 4P, or 2P in the steady
+case. Agreement with its P-shift for the clock length less P would propagate all the way
+back to the flip at a+1. A quiet interval without a shared reset costs one further observation.
+
+Felt: pull, the first quiet strip argument uses too much agreement. -> Try a shared suffix.
+Record searched: R169, R478–479, kit inverse scan, common suffix, common black, two of every
+three, synchronizing suffix, merging pair. In W3 an even gap can preserve an old pulse.
+But even when the interior differs, a common suffix has two possible active registers until
+they merge. Prediction 95% that on a dry common suffix with a pulse on the preceding tick
+the entire old discrepancy pattern is forced, with agreements necessarily white and spaced
+by at least three. One old shared black would then force a common reset on the marked pair.
+Check this law, the position of the rightmost reset, and its use on all 31 recorded seed
+pairs. If the local rule loses the register orientation, restrict to the two-state projection.
+Expect at least one but fewer than 10 direct shared hits on the seed (60%). End the local
+search by isolating exactly which measurements it still needs.
