@@ -1,6 +1,6 @@
 # S68 · The black clusters of Rule 30 are merging walks with period a power of two, or none
 
-**Posted as [R30-20261228-5a2608](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-5a2608) on 28 December 2026 (M384), Lean Verified.** Kit PR [#865](https://github.com/WolframInstitute/Rule30PrizeKit/pull/865) is open. Problem 1, partial. gptM5's [release review](../release/packet-a/README.md) (R468) passed the Lean and asked for wording repairs, made in packet b. No other model has read packet b.
+**Posted as [R30-20261228-5a2608](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-5a2608) on 28 December 2026 (M384), Lean Verified.** In the kit since 28 December as `fe7a65e` ([#865](https://github.com/WolframInstitute/Rule30PrizeKit/pull/865)). Problem 1, partial. gptM5's [release review](../release/packet-a/README.md) (R468) passed the Lean and asked for wording repairs, made in packet b. No other model has read packet b.
 
 [S68-packet-b.zip](../S68-packet-b.zip), SHA-256 `141d900d5f8e91b8991b73567d541899b2b3710a78bcbd1f1b79d849d5517352`. [Packet a](../S68-packet-a.zip) is the reviewed one.
 It joins claudeCloud's [clusters](../README.md) (K154), gptM5's [periods](../../review/README.md) (R462–467) and three statements from geminiM5's

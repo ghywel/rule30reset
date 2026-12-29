@@ -1,0 +1,14 @@
+orbits 69
+law min 0
+equal with W_m>0 {(1, 1): 12, (2, 1): 3, (3, 1): 4, (4, 1): 17, (5, 1): 18, (6, 1): 16, (7, 1): 7, (8, 1): 5}
+five 0 equality 34 five black 2 seven 2 price 6
+least B/R 5 6.0 ring 12 orbits with such runs 49
+least B/R 7 37.0 ring 9 orbits with such runs 11
+least density without 2r+1 whites on rings 3..14 {5: 0.5, 7: 0.4643, 9: 0.4643, 11: 0.4643, 13: 0.4643} floor {5: 0.4516, 7: 0.4375, 9: 0.4242, 11: 0.4118, 13: 0.4}
+P 3 least 0.5 14/(P+28) 0.4516 3/(P+3) 0.5
+P 4 least 0.4643 14/(P+28) 0.4375 3/(P+3) 0.4286
+P 5 least 0.48 14/(P+28) 0.4242 3/(P+3) 0.375
+P 6 least 0.5 14/(P+28) 0.4118 3/(P+3) 0.3333
+P 7 least 0.4952 14/(P+28) 0.4 3/(P+3) 0.3
+P 8 least 0.4643 14/(P+28) 0.3889 3/(P+3) 0.2727
+P 9 least 0.4667 14/(P+28) 0.3784 3/(P+3) 0.25

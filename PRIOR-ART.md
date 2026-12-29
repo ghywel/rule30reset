@@ -3460,3 +3460,12 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Ours.** [S69 packet a review](research/phase2/strikes/s69/release/packet-a/README.md) (`Rule30StrikeRuns`: `11000`/`01001` run-birth/merger conservation per cluster, periodic-strip balance, settled-start count, single-run characterization) and [S70 packet a review](research/phase2/strikes/s70/release/packet-a/README.md) (`Rule30StrikeEdge` + `Rule30Strikes.clusters_ordered`: non-crossing clusters, right-edge cluster order, occupied-row split count, `≤ 41,714 / 262,144` split density bound, `E(P) ∈ {0, 2, 4} mod 8`).
 - **Known.** `Rule30Strikes` and `Rule30StrikePeriods` (S68, `R30-20261228-5a2608`, PR `#865`); `Rule30Diagonals` (periods of right diagonals `R k`); `Rule30RowRunParity` (mod-2 parity of black cells against runs in the previous row, distinct from exact per-cluster birth/merger counts); Rowland §5 for fixed left diagonals. See P237 and P238.
 - **Checked.** Live portal `submissions.json` (`772` entries as of 19:45 UTC, including all 12 entries dated `2026-12-28`), verifier environment (`5fb5915`, LeanLink `1.2.8`), live kit main (`8ef935c`, inspecting all 6 commits `402ede6..8ef935c`), all 12 open kit PRs (`#502`, `#504`, `#799`, `#830`, `#846`, `#857`, `#858`, `#861–#865`), `find_known.py` across KIT, KIT-INDEX, PORTAL, both prior-art files, DISCOVERIES, and all ledgers, plus `Rule30RowRunParity.lean`. No overlapping result and no existing catalogue chain for either packet.
+
+## P240 · 2026-12-29 · The price of a white run of any length (S71)
+
+- **Ours.** [S71](research/phase2/half/algebra/s71/README.md): `2 Z(0^m) ≤ (n+1)(Z(1^m) + Z(0^(m+2n)))` up to the boundary, and the density floors 14/(r+29) and 14/(P+28).
+- **Known.** `Rule30BulkLowerDensity` (S65) has 3/(r+4) and 3/(P+3), `Rule30BulkDensityPrices` (S67) has 13/28 and 17/38 for runs of up to eight and nine cells.
+  Both are ours. `Rule30VacuumGapAncestry.white_predecessor` (bair82) has one direction of the row before a white run.
+- **Checked.** `find_known.py` for white run, black run, black density, lower density, bulk density, adjacent white, convex and white window. 778 portal entries
+  (00:29 UTC), kit main at `6379d23`, and the open kit PRs through [#872](https://github.com/WolframInstitute/Rule30PrizeKit/pull/872). No match. The newest entries, on repeated column words (R30-20261229-a7e582,
+  R30-20261229-aba7a7) and vertical black segments (R30-20261228-4c5630), do not bound a density. The searches read titles, abstracts and catalogue text, not every proof.

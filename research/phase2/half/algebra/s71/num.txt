@@ -1,0 +1,7 @@
+14625 tests, no exception
+closest to equality: five_white_price 0.9868 white 300x300
+closest to equality: white_run_law 0.9885 white 300x300
+closest to equality: white_run_price 0.9589 white 300x300
+closest to equality: black_five_price 0.3846 wave 1100000100101000111110110 300x300
+closest to equality: black_seven_price 0.3333 black 300x300
+floor for no 2r+1 white cells, 14/(r+29): {5: 0.4516, 7: 0.4375, 9: 0.4242, 11: 0.4118, 13: 0.4, 17: 0.3784, 21: 0.359, 41: 0.2857, 101: 0.1772, 201: 0.1085}

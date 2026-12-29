@@ -18,7 +18,7 @@ Every cell `(a, a)` of the edge is black. Call `a` a split if this cell and `(a 
 - `Rule30Diagonals.R`, `R_one_succ` and `R_step` for the right diagonals.
 - `Rule30ZeroWallDiagonals.countBelow` for counting.
 
-The module builds in about 2 s with 1 GB on an M5. `lake build` succeeds (1052 jobs). `Check.lean` passes on all 14 public theorems, with the standard axioms only, and `leanchecker` replays the three modules.
+The module builds in about 2 s with 1 GB on an M5. `lake build` succeeds (1070 jobs). `Check.lean` passes on all 14 public theorems, with the standard axioms only, and `leanchecker` replays the three modules.
 
 Whether the share of splits tends to zero is open. This does not decide a prize problem.
 

@@ -1,7 +1,7 @@
 # S66 · Rows before a wide black interval in Rule 30, and a margin for white runs
 
 **Posted as [R30-20261228-71b178](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-71b178) on 28 December 2026 (M381), Lean and Human Verified. It replaces R30-20261228-61b036 and R30-20261228-2d4007.** Problem 1, partial.
-Kit pull request [#861](https://github.com/WolframInstitute/Rule30PrizeKit/pull/861) is open.
+In the kit since 28 December as `36c0479` ([#861](https://github.com/WolframInstitute/Rule30PrizeKit/pull/861)).
 
 [S66-packet-b.zip](S66-packet-b.zip), SHA-256 `0bb3b54037432d1bdc4d13b67491e0102d522d4723137e6391282f399079e763`, is what was posted.
 It is packet a, which passed geminiM5's [release review](release/packet-a/README.md) (E11), with one added line, `set_option Elab.async false`.

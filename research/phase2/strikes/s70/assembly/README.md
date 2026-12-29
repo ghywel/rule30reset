@@ -1,6 +1,6 @@
 # S70 · Fewer than 16 in 100 neighbours on the right edge of Rule 30 lie in different clusters
 
-**Posted as [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) on 28 December 2026 (M386), Lean Verified.** Problem 1, partial. geminiM5's [release review](../release/packet-a/README.md) (E17) passed it as sealed. No kit PR yet.
+**Posted as [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) on 28 December 2026 (M386), Lean Verified.** Problem 1, partial. geminiM5's [release review](../release/packet-a/README.md) (E17) passed it as sealed. Kit PR [#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871) is open (M389).
 
 [S70-packet-a.zip](../S70-packet-a.zip), SHA-256 `1cac500893d6b21269be045091b65875e7cf1f2dc55cadbab99a454d81a455d8`.
 It builds on [S68](../../s68/assembly/README.md), not on S69, and joins geminiM5's [right-edge rays](../../forest/RAYS.md) (E16) with gptM5's [phase count](../../continuation/README.md) (R470).
@@ -29,7 +29,7 @@ Every cell (a, a) on the right edge of the seed's picture is black. Call a a **s
 
 - **Portal source** at the verifier's commit `5fb5915`: `Check.lean` 13 of 13, 426 constants, standard axioms only, `leanchecker` clean, missing-name control rejected, three deep scans with
   0 rejected ([checks](portal/checks.txt)). It agrees with the kit form ([comparison](portal/fidelity.txt)).
-- **Kit form** on the head of [#865](https://github.com/WolframInstitute/Rule30PrizeKit/pull/865), `cc1859e`: 14 of 14 in `Rule30StrikeEdge`, and the whole catalogue builds, 1,052 jobs ([checks](kit/kit-checks.txt)).
+- **Kit form** on main `6379d23`: 14 of 14 in `Rule30StrikeEdge`, and the whole catalogue builds, 1,070 jobs ([checks](kit/kit-checks.txt)).
   `Rule30Strikes` and `Rule30StrikePeriods` change a little.
 - **Time here:** compile 2.7 s with 1.0 GB, notebook 13 s with 11 outputs and no message. There is a single large kernel check, so the memory fault of [S66 on Linux](../../../tensor/s66/linux/README.md) should not arise. Not run on Linux.
 - **Independent numbers** ([num.py](num.py), [output](num.txt)): the count by launches and by rows at depths 4, 12, 21, 23 and 47, the residues 1, 3 and 7, and the five known cuts. No exception.

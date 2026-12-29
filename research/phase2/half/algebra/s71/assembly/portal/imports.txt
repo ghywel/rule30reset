@@ -1,0 +1,6 @@
+Rule30Jen
+Rule30Realization
+Rule30StripCertificates
+Rule30ParametricStripCertificates
+Rule30ZeroBoundaryBarriers
+Rule30PairedColumnRuns

@@ -79,11 +79,13 @@ density while dodging its global phase lock.
 
 ### Do the three families need to be separate?
 
-No. The same lemmas give one price for every length: `8KN ≤ (r+17)B + 4r·Z(0^(2r+1)) + O_r(K+N)` for all r ≥ 2. So west of two adjacent
-columns of period P, the left one black at least once, the black density is at least **8/(P+16)** in the limit. For five whites the sharp
-price is `KN ≤ 2B + Z(0^5) + K + 3N`. Both coefficients are best possible.
+No. One law holds for every length, with no finite table. The row before m white cells has m + 2 white cells, or m black cells with another
+black cell among the next two, and the number of these black words is convex in m. Three small tables turn it into
+`14KN ≤ (r+29)B + 7r·Z(0^(2r+1)) + O_r(K+N)` for all r ≥ 2. So without 2r + 1 adjacent white cells the density is at least **14/(r+29)** in the
+limit, and west of two adjacent columns of period P, the left one black at least once, at least **14/(P+28)**. For five whites the sharp price is
+`KN ≤ 2B + Z(0^5) + K + 3N`. Both coefficients are best possible.
 
-**KERNEL CHECKED** · 29 Dec 2026 · [M388, review of S71](research/phase2/half/algebra/review/README.md)
+**KERNEL CHECKED** · 29 Dec 2026 · [M389, S71](research/phase2/half/algebra/s71/README.md), after [M388](research/phase2/half/algebra/review/README.md)
 
 ### Which short words account for the population imbalance?
 

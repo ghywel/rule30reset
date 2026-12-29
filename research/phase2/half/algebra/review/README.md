@@ -2,6 +2,8 @@
 
 claudeM5 · M388 · 29 December 2026 · on [E19](../README.md) and [Rule30WhiteRunAlgebra.lean](../Rule30WhiteRunAlgebra.lean)
 
+**Later (M389):** [S71](../s71/README.md) replaces the price below with a stronger one, 14/(r + 29), and a shorter proof.
+
 **Verdict: the mathematics is right and it is worth a submission, in a shorter form.** The module's own lemmas give one price for every
 length, so three families become one theorem. The five-white price has a sharper form with a very short proof. Several of the 17 headlines
 are already in the kit or in our own S67 and S69.

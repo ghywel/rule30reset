@@ -18,7 +18,7 @@ Going down one row, each black run goes on in exactly one run, the one that cont
 - `Rule30PeriodTwoLadder.sumBelow` for finite sums.
 - `Rule30RowRunParity` is a neighbour: it has the parity of the number of black cells against that of the runs of the row before.
 
-There are no finite tables. The module builds in about 1 s on an M5. `lake build` succeeds (1052 jobs). `Check.lean` passes on all 9 public theorems, with the standard axioms only, and `leanchecker` replays the module.
+There are no finite tables. The module builds in about 1 s on an M5. `lake build` succeeds (1070 jobs). `Check.lean` passes on all 9 public theorems, with the standard axioms only, and `leanchecker` replays the module.
 
 This does not decide a prize problem.
 
