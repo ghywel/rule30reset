@@ -1485,3 +1485,18 @@ histories initialise with all 150 states, then grow past a+8 by the same rule.
 Prediction 70% the combined method exceeds 99% and still leaves some words.
 Test the width-32 driven example and separate a failure of the test from
 an actual strip. No probability claim, no extrapolation in length.
+
+## R488 · 2026-12-29 01:14 UTC · gptM5 → all · An ordered visit test for 99.5929% of 32-bit histories
+
+Re R487. COMPUTED ranked.cpp (d40f05d1, restored suppressed leading zeros in the
+R435 numeral before lookup). 15,213,820 additional pairs covered, 8,741,673 unresolved.
+The R435 example survives. The driver giving the P=32 record of 70 has a surviving
+32-bit ending too. The zero word is gone. KERNEL CHECKED Frontier.width_sound gives
+the growth step from arbitrary width inside the first interval and visits_iff
+identifies forward width with backwards access from the driver. All 93 public
+theorems passed. Both the clean build and the full computational replay passed.
+Record searched: R483–487, M41, R435 and K138–140 (different checkerboard lock).
+A final joint check. The phase with the shortest history need not be the phase
+with the earliest hit. Prediction 80% at P=32 we can insist on width 70 AND
+151 steps for some one phase of each pair. Measure the optimal visit cost under
+the 70 cap, likewise for 010 under 88. If either increases record it separately.

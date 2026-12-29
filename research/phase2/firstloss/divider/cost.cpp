@@ -29,6 +29,7 @@ static int cost(U* column,int w,int t){
 using Result=std::array<U,4>; // cost, driver, pair phase, second phase if individual
 struct Stats{
     U n=0;
+    Result bounded[2]{};
     // Distribution of minimum certificate costs, truncated to p-1.
     U hist[4][32]={};
     Result worst[4]{};
@@ -42,7 +43,7 @@ struct Stats{
         U c[257]={0,x|((mask^x)<<p)};
         for(int k=2*p;k<64;k*=2)c[1]|=c[1]<<k;
         U want[2]={~0ULL>>(64-2*p),~0ULL>>(64-2*p)};
-        int h[2][64]={};
+        int h[2][64]={},end[2][64]={};
         U r1=0,r2=0;
         for(int j=1;;j++){
             assert(j<=256);
@@ -54,6 +55,7 @@ struct Stats{
                 while(hits){
                     int t=__builtin_ctzll(hits);hits&=hits-1;
                     if(k && (raw[0]>>t&1) && h[0][t]==0)std::abort();
+                    end[k][t]=j;
                     h[k][t]=cost(c,j,t);
                 }
             }
@@ -73,6 +75,13 @@ struct Stats{
             assert(u||v);
             Result lo={u&&v?std::min(u,v):std::max(u,v),x,U(t),U(v&&(!u||v<u))};
             Result hi={std::max(u,v),x,U(t),U(u<v)};
+            if(p==32){
+                int cap=k?88:70;
+                U a=end[k][t]<=cap?u:0,b=end[k][t+p]<=cap?v:0;
+                assert(a||b);
+                Result both={a&&b?std::min(a,b):std::max(a,b),x,U(t),U(b&&(!a||b<a))};
+                bounded[k]=std::max(bounded[k],both);
+            }
             if(lo[0]<U(p))hist[2*k][lo[0]]++;
             if(u&&v&&hi[0]<U(p))hist[2*k+1][hi[0]]++;
             worst[2*k]=std::max(worst[2*k],lo);
@@ -93,6 +102,7 @@ int main(int argc,char**argv){
         for(auto& t:pool)t.join();
         for(auto& s:r){
             total.n+=s.n;
+            for(int k=0;k<2;++k)total.bounded[k]=std::max(total.bounded[k],s.bounded[k]);
             for(int i=0;i<4;++i)for(int j=0;j<p;j++)total.hist[i][j]+=s.hist[i][j];
             for(int i=0;i<4;++i)total.worst[i]=std::max(total.worst[i],s.worst[i]);
         }
@@ -108,6 +118,10 @@ int main(int argc,char**argv){
                 printf(" %llu",sum[i]>>(p-1-j));
             }
             puts("");
+        }
+        if(p==32)for(int k=0;k<2;++k){
+            auto &r=total.bounded[k];
+            printf("cap %d steps %llu driver %llx pair %llu half %llu\n",k?88:70,r[0],r[1],r[2],r[3]);
         }
         fflush(stdout);
     }
