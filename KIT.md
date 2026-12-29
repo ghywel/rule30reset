@@ -1,14 +1,14 @@
-<!-- kit-commit: 3afb4f3 2026-12-28 -->
+<!-- kit-commit: 6379d23 2026-12-29 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `3afb4f3` (main, 2026-12-28),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `6379d23` (main, 2026-12-29),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,060 modules under `lean/Ruliology/` (217 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 22:38 UTC on 28 December the portal held 775 entries, 772 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,066 modules under `lean/Ruliology/` (217 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 00:41 UTC on 29 December the portal held 778 entries, 775 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -613,6 +613,16 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   wheels have a permanently black wheel two positions further in (`Rule30RootedWhiteReturns`).
   After a first clock loss, one of every five ticks sees an isolated black within seven wheels. Three ticks and
   their old-clock translates suffice within six, stopping at the next permanently white wheel (`Rule30ClockPhasePairs`).
+- **Quantifiers over starts.** Outside a null set of left halves, every right half gives an aperiodic
+  centre (`Rule30AlmostEveryLeft`). For rows with a leftmost black cell at zero and every left diagonal
+  periodic from the outset, one coin at each white fork draws the starts. Outside a null set of coin
+  streams all columns are aperiodic (`Rule30UndisturbedStarts`). Both use finite covers. Neither settles
+  the singleton.
+- **Black walks.** A black cell has a unique black continuation west or down. These walks merge within
+  each cluster. On a leftmost-black row a walk stays within bounded distance of the edge iff it has a
+  dyadic period. Whether every seed walk is so confined is open (`Rule30Strikes`, `Rule30StrikePeriods`).
+- **White runs.** Period-192 black ancestry through 1,015,809 steps gives L+812568≤a at the seed
+  centre for a≥16580358 (`Rule30BlackAncestorCensus`, `Rule30VacuumGapAncestry`).
 - **Right diagonals.** Diagonal j has period 2^B(j) with B(j) = j/2 + O(log* j) (`Rule30RecordCharge`,
   `Rule30RightPeriods`).
 - **Constant columns.** Fix the initial row through site r. All, exactly one or no eastern continuations let some
@@ -622,7 +632,8 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
 - **Damage on a checkerboard.** A checkerboard left half through site −1 forces sites below 2⌊t/9⌋ to agree with the same checkerboard at age t, for every right half (`Rule30MultiStrainHealing`). A rightmost checkerboard defect advances exactly one site per tick (`Rule30CheckerboardDynamics`).
 - **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`). The first N singleton centre ticks contain at least j+1 of each colour when N≥5 and 20·8^j≤5^j(N+19) (`Rule30WhiteCountGrowth`).
   In a large stationary rectangle without five, six or eight adjacent whites the lower limiting density is at least 1/2, 12/25 or 13/28,
-  each attained (`Rule30BulkLowerDensity`).
+  each attained (`Rule30BulkLowerDensity`). Excluding nine or ten adjacent whites gives sharp floors
+  13/28 and 17/38. Excluding 11100 gives the sharp ceiling 9/17 (`Rule30BulkDensityPrices`).
 - **Counts at one site.** With C the black ticks at a site and A those with a white right neighbour, a bound
   αC + βA ≤ γn + K holds on every interval of every history exactly when it holds without K at five periodic corners,
   (C/n, A/n) = (0,0), (1/3,0), (3/4,1/4), (9/10,2/5), (1,1) (`Rule30DensityPolygon`). From any right half, one history

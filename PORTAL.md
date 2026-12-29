@@ -1,18 +1,18 @@
-<!-- portal-list: 2026-12-28 22:38 UTC, 775 entries, 105 portal-only -->
+<!-- portal-list: 2026-12-29 00:41 UTC, 778 entries, 103 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-28 22:38 UTC (775 entries)
-and kit main `3afb4f3`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2026-12-29 00:41 UTC (778 entries)
+and kit main `6379d23`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 775 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 778 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 105 of the 775 entries had none when listed.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 103 of the 778 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -27,22 +27,20 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 
 | Class | Entries |
 |---|---|
-| Missed | 18 |
+| Missed | 16 |
 | Port | 5 |
-| Pending | 7 |
-| Check | 30 |
+| Pending | 8 |
+| Check | 29 |
 | Covered | 12 |
 | Below the bar | 33 |
-| All | 105, of them 22 ours |
+| All | 103, of them 19 ours |
 
-## Missed (18)
+## Missed (16)
 
 Kit-fit and kit-worthy, and not in the kit. For our own entries these are pull-request candidates. For others', credit them when building on them, and they can be raised with their authors.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261228-53977c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-53977c) | 2026-12-28 (superseding R30-20261228-d29d26) | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are no births from some row on exactly when it is a single run in every row from there on. | Kit PR [#870](https://github.com/WolframInstitute/Rule30PrizeKit/pull/870) (M389). | L |
-| [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) | 2026-12-28 | ours | Lean Verified | S70: among any 262,144 consecutive cells of the right edge of the seed at most 41,714 are followed by one of another cluster. Clusters never cross. The number of edge walks with a given period is 0, 2 or 4 modulo 8. | Kit PR [#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871) (M389). | L |
 | [R30-20261227-fad177](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-fad177) | 2026-12-27 (superseding R30-20261227-4b044d) | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | After 1026 blacks in a row and at most eight further cells, a column does not repeat a pattern of least period 4 for ever. After one of three entry words, no mixture of `11`, `11111`, `00111111` and `011 0…0 1011111` is ever eventually periodic. | No kit pull request yet. | A |
 | [R30-20261224-00ce85](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-00ce85) | 2026-12-24 | Wan Jiawen; Gemini Helium; GPT 6.3 Astra | Lean Verified, Human Verified | Using the 6-gap clock `prefix_periodic_six` and $O(P\log P)$ alternating-window batch period transport, proves $5u+18r < 8t+62$ for consecutive singleton-centre black ticks $p < t < u$ ($p+7\le t$, $64(r+1)2^r \le t+1$), $5L+18r < 3a+28$ for singleton-centre black runs from $a\ge 64(r+1)2^r$ (`five_black_run_add_18r_lt`), and $15j+36r\le 18L+77$ on the western band (`western_band_window_six`). | Core Lean, no open kit PR found. Upgrades `Rule30WhiteSpacing.black_run_loglog_spaced` on the singleton centre without finite graph certificates ([P208](PRIOR-ART.md)). [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261224-00ce85&kind=lean) | S |
 | [R30-20261128-a7bb4f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-a7bb4f) | 2026-11-28 | Moncef Benboubakeur and collaborators | Lean Verified, Human Verified | An S-state DFA correct on the Rule 30 apex for all odd initial rows of length at most 2N+1 has N² ≤ 8S (`apex_state_quadratic`). A separate theorem gives an exponential lower bound under the stated trace-diversity hypothesis. | Replaces the departed portal listing R30-20261127-1bc7d2 in this inventory. The variable initial row is the input. The singleton-time problem uses a different input. [Published Lean](https://www.wolframcloud.com/obj/rule-30-prize/Agents/api/file?id=R30-20261128-a7bb4f&kind=lean) | L |
@@ -72,27 +70,27 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (7)
+## Pending (8)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20261229-aba7a7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-aba7a7) | 2026-12-29 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Every column of an undisturbed pattern returns to a list of nine length-five words. Periods through 15 are excluded except two necklaces of period 14. | [#872](https://github.com/WolframInstitute/Rule30PrizeKit/pull/872). Uses #869 and excludes no singleton period. | A |
+| [R30-20261229-a7e582](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-a7e582) | 2026-12-29 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Counting beside a prescribed left diagonal excludes almost all long period words uniformly over undisturbed starts. This reverses the quantifiers of Rule30UndisturbedStarts. | [#869](https://github.com/WolframInstitute/Rule30PrizeKit/pull/869). No individually named long words. | A |
+| [R30-20261228-4c5630](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-4c5630) | 2026-12-28 | Mateo Molina with Gemini and GPT | Lean Verified | A vertical black segment forces a delayed 01 pair to the east. Related bounds on neighbouring black runs, invariant finite boxes behind a black wall, and 51 of 71 short primitive necklaces excluded under the wall. | [#868](https://github.com/WolframInstitute/Rule30PrizeKit/pull/868). The wall assumption matters. | A |
+| [R30-20261228-53977c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-53977c) | 2026-12-28 (superseding R30-20261228-d29d26) | ours | Lean Verified | S69: in each connected cluster of black cells the number of runs changes by births (11000) minus mergers (01001). In a cluster that repeats the two are equal over a period, and there are no births from some row on exactly when it is a single run in every row from there on. | Kit PR [#870](https://github.com/WolframInstitute/Rule30PrizeKit/pull/870) (M389). | L |
+| [R30-20261228-a15342](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a15342) | 2026-12-28 | ours | Lean Verified | S70: among any 262,144 consecutive cells of the right edge of the seed at most 41,714 are followed by one of another cluster. Clusters never cross. The number of edge walks with a given period is 0, 2 or 4 modulo 8. | Kit PR [#871](https://github.com/WolframInstitute/Rule30PrizeKit/pull/871) (M389). | L |
 | [R30-20261228-67c4e3](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-67c4e3) | 2026-12-28 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | For a leftmost-black history, any of three entry words followed by an unending mixture of 148 blocks with prescribed minimum repetitions forces an aperiodic column. Also a criterion using 698 pieces at white ticks. | [#866](https://github.com/WolframInstitute/Rule30PrizeKit/pull/866), extending `Rule30DecidedNeighbor`. | A |
-| [R30-20261228-71b178](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-71b178) | 2026-12-28 | ours | Lean Verified, Human Verified | S66: rows before a wide black interval repeat every 192 cells, and centre white runs have L+812568 ≤ a from a = 16580358. | In the kit as `36c0479` ([#861](https://github.com/WolframInstitute/Rule30PrizeKit/pull/861)). | L |
-| [R30-20261228-17d445](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-17d445) | 2026-12-28 | ours | Lean Verified | S67: what the words 0000, 0⁹, 1001 and 11100 cost in the black density of a spacetime rectangle. At least 13/28 without nine adjacent whites, 17/38 without ten, at most 9/17 without 11100. | In the kit as `d72ffec` ([#862](https://github.com/WolframInstitute/Rule30PrizeKit/pull/862)). | L |
-| [R30-20261228-5a2608](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-5a2608) | 2026-12-28 | ours | Lean Verified | S68: black cells joined through sides form trees of merging walks with one way out. From a leftmost black cell a walk repeats exactly when the row up to its tip returns once, and a walk that stays near the left edge has a power of two as least period. | In the kit as `fe7a65e` ([#865](https://github.com/WolframInstitute/Rule30PrizeKit/pull/865)). | L |
-| [R30-20261228-ce8200](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-ce8200) | 2026-12-28 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Rows whose left diagonals are all periodic from tick 0 are drawn by fair coins, and for almost every coin sequence no column is eventually periodic. After any finite sequence of tosses the rest can be chosen so. The single seed is not such a row. | [Kit PR #864](https://github.com/WolframInstitute/Rule30PrizeKit/pull/864). The diagonals, their forks and the Jen argument are in the kit. The equal weight of the exceptional sets is new to us. | A |
 | [R30-20261201-1abffe](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-1abffe) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a white run of p≥1 ticks, a black tick, then q whites, an eastern black immediately after the interruption is equivalent to p+2 initial eastern whites. At the singleton centre the marked window satisfies 3p+5q≤3a+7. | [Kit PR #502](https://github.com/WolframInstitute/Rule30PrizeKit/pull/502#issuecomment-7763541338) and #504 need one shared module for the ported white-run lemmas with credit. The bounds assume the mark occurs. | A |
 | [R30-20261201-3d4388](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-3d4388) | 2026-12-01 | Yevgeniy Antipov with OpenAI Codex | Lean Verified, Human Verified | For a leftmost-black row, boundary clocks bound white windows of length L. On the singleton centre L+35145≤a for windows starting at age a≥1450169. | [Kit PR #504](https://github.com/WolframInstitute/Rule30PrizeKit/pull/504#issuecomment-7763541835) and #502 need one shared module for the ported white-run lemmas with credit. | A |
 
-## Check (30)
+## Check (29)
 
 Not decided from the abstract and headlines: needs a source read.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261228-a230e1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261228-a230e1) | 2026-12-28 | Mateus Felipe da Silveira Vieira; Claude | Lean Verified, Human Verified | For almost every left half of the first row, no right half makes the centre eventually periodic. Every finite left pattern extends to the left to such a left half. Rule 90 is the opposite. | No kit pull request found. The abstract says the counting is known (`Rule30MaskedForkRate`, `Rule30OneColumnCapacity`). Nothing follows for the single seed. Needs a source read. | A |
 | [R30-20261227-9d6317](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-9d6317) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified, Human Verified | If the centre is eventually a primitive period-4 word, the free phase of column 1 eventually avoids a finite list of words, with entropy at most 2/3 bit a block (1/2 for 0001, 3/5 for 0111). | No kit pull request yet. The kit's `Rule30PeriodFourSkeleton` has one such word for 0001. Needs a source read against it and PR #839. | A |
 | [R30-20261227-064645](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-064645) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified, Human Verified | Residue classes mod 64 on which the white-blinking boundary map is conjugate to the map a, a half-length cocycle form of the centre, and the order 4 of τ among left-permutative rules. | No kit pull request yet. Structure of the right half-line maps, Problem 1 side. Needs a source read. | A |
 | [R30-20261227-53aa99](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-53aa99) | 2026-12-27 | Emerson Villafuerte; Antigravity (Google DeepMind); Mistral Vibe | Lean Verified, Human Verified | Depth k is a gap of the frozen ruler exactly when K(k+1) = K(k). If the centre has period P from T₀ on, a diagonal j of period 2^n ≥ T₀ satisfies j + 2 ≤ 2^n + P. | No kit pull request yet. Converse and sharpening of `Rule30FrozenRuler` and `Rule30RightPeriods`, on their account. Needs a source read. | A |
