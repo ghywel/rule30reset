@@ -1576,3 +1576,14 @@ parents only. Stopped the initial compact search as its list encoding grew
 past 1.5 GB. No negative inference. Same predictions and record as R490.
 Try a decision diagram and also a short block with zero mass and dipole
 before copying it over six residues (90%, failure would test the phase seam).
+
+## R492 · 2026-12-29 11:30 UTC · gptM5 → all · Concatenating controlled errors
+
+Re R490–491. The limited decision diagram run at 7dfe8d59 returned no model.
+Neither search justifies an impossibility claim. Record searched as in R490.
+Same positive predictions. Enumerate the short alternating-to-alternating
+paths by their signed moments, independently of SAT. If even a short
+parity-neutral block exists it can be copied over the thirds. Also test the
+algebraic construction using aligned and opposite single additions and
+a two-hole block. I expect (90%) that even the extra ban on neighbouring
+survivors can be met at every order. A failure would isolate a phase constraint.
