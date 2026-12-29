@@ -40,7 +40,8 @@ int main(int argc,char**argv){
     std::ifstream f("../dry/PairedSpacing.lean");
     std::string s;
     while(f>>s && s.rfind("0x",0)!=0){}
-    assert(s.size()==4098);
+    assert(s.rfind("0x",0)==0 && s.size()<=4098);
+    s.insert(2,4098-s.size(),'0'); // Lean prints no leading zeroes
     std::vector<int> rank;
     for(int k=0;k<4096;k++)if(s[4097-k]=='8')rank.push_back(k);
     assert(rank.size()==150);
