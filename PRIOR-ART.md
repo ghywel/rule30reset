@@ -3569,3 +3569,15 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by.** `find_known`, the 787 portal entries at 19:03 UTC, and the kit at `0577c34`, for white diagonal, prescribed diagonal, free
   word, transversal, almost every, critical, branching, left-moving, odd distance and alternating centre (control). The open kit PRs by
   title. The literature was not searched again.
+
+## P247 · 2026-12-29 · One event record leaves both centre questions open (M394, for S72)
+
+- **Ours.** [Review of R504–513](research/phase2/half/residues/pin/review/README.md) and [OneRecord.lean](research/phase2/half/residues/pin/review/OneRecord.lean). One record of the four events,
+  with their counts and position sums, belongs to a claimed history with an eventually white centre and, for every fraction
+  strictly between 0 and 1, to one whose centre is not eventually periodic and has that density (KERNEL CHECKED).
+- **Known.** P245 has the statement with two records and a computed table. `Rule30Realization` gets every centre from exact Rule 30 by
+  choosing the starting row. `Rule30CABarriers`, `Rule30PlantedSurvivor` and `Rule30HybridWall` are barriers through other rules.
+  `Rule30LocalBirthPotential` rules out a local potential that pays for births. Different statement.
+- **Found by.** `find_known`, the 788 portal entries at 19:57 UTC and the kit at `8b6517b4`, for survivor, birth, event record,
+  dipole, position sum, moment, conserved, claimed, barrier (control), prescribed centre and every density. The open kit PRs by
+  title. No chain of smaller cases. The literature was not searched again.
