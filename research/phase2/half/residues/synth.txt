@@ -1,0 +1,14 @@
+wall 27 mod 1 dipole mod 1 128 steps direct F, 12 errors in two ticks
+wall 27 mod 2 dipole mod 1 128 steps direct F, 12 errors in two ticks
+wall 49 mod 2 dipole mod 2 128 steps direct F, 20 errors in two ticks
+wall 47 mod 6 dipole mod 1 128 steps direct F, 18 errors in two ticks
+phase 0 +6 -10 +11 -18 +22 -25 -28 -33 +34 +37 -41 +45
+phase 1 -12 +17 -23 +24 +32 -38
+start from wall, low bit first 10111010011111101001001001110100100111010111011
+mod 2 order 0 width 531 errors / two ticks 146 direct F
+mod 6 order 0 width 1915 errors / two ticks 434 direct F
+mod 2 order 1 width 315461 errors / two ticks 3026 block algebra
+mod 6 order 1 width 11071375 errors / two ticks 29810 block algebra
+mod 6 order 2 width 241332497310691 errors / two ticks 1439858 block algebra
+mod 10 order 3 width 14180311068603953018027633475701 errors / two ticks 559959122 block algebra
+mod 12 order 4 width 139219079071175527337501447110283860679862602298365132435653350409 errors / two ticks 109689084578 block algebra
