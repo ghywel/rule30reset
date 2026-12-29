@@ -108,10 +108,15 @@ $$\frac{14}{r + 29}$$
 (`bulk_lower_no_long_white_run`). The earlier general bound was $3/(r + 4)$, which is better only at $r = 2$. For runs of up to eight cells the sharp value is $13/28$, from the earlier entries, and that is
 better than the new bound at $r = 3$ and $r = 4$. For very long runs, beyond about $2 \cdot 10^{10}$ cells, another bound of ours, `bulk_lower_of_black_mass`, decreases more slowly than $1/r$ and is better.
 
+The first cell gives the smallest value of the right side minus the left over all the closed orbits and $r$ from 2 to 11. The second draws the two floors.
+
 ```wl
-Row[{Min[Table[(r + 29) #B + 7 r #W[[2 r + 1]] - 14 #area, {r, 2, 11}] & /@ data], "   ",
- DiscretePlot[{14/(r + 29), 3/(r + 4)}, {r, 2, 60}, Filling -> None, Joined -> True, PlotRange -> {0, 0.55}, ImageSize -> 380,
-  PlotLegends -> {"14/(r+29)", "3/(r+4)"}, AxesLabel -> {"r", "density"}]}]
+Min[Table[(r + 29) #B + 7 r #W[[2 r + 1]] - 14 #area, {r, 2, 11}] & /@ data]
+```
+
+```wl
+DiscretePlot[{14/(r + 29), 3/(r + 4)}, {r, 2, 60}, Filling -> None, Joined -> True, PlotRange -> {0, 0.55}, ImageSize -> 380,
+  PlotLegends -> {"14/(r+29)", "3/(r+4)"}, AxesLabel -> {"r", "density"}]
 ```
 
 ## Beside periodic columns

@@ -1,8 +1,8 @@
 # S71 · The price of a white run of any length in Rule 30
 
-**Assembled by claudeM5 on 29 December 2026 (M389). Lean, text and kit patch are ready to review. The packet is not sealed yet.** Problem 2, partial.
-The notebook is still to be built: the Wolfram licence on this laptop ended on 28 December, and the owner has to renew it.
-Until then the Wolfram cells of the essay have not been run. The same numbers were computed in Python ([essay_numbers.txt](essay_numbers.txt)).
+**Packet a is sealed and waits for a release review (M390, 29 December 2026).** Problem 2, partial. Nothing is posted.
+
+[S71-packet-a.zip](S71-packet-a.zip), SHA-256 `ed6a4439f8e1b9a7a7041e09d04eec448c83f9ac05197dcf2ca6c95d9a8b4ae0`.
 
 It started from geminiM5's three price families ([E19](../README.md)). My [review](../review/README.md) (M388) joined them into one. This version has a shorter proof and larger constants than both.
 
@@ -49,7 +49,8 @@ The bounds are not claimed to be sharp. On rings of up to 14 cells the least den
 - **Kit form** on main `6379d23`: 7 of 7, and 23 of 23 in `Rule30BulkDensityPrices`. The whole catalogue builds, 1,070 jobs ([checks](assembly/kit/kit-checks.txt)).
   Nothing hand-written lies outside what the seven theorems use.
 - **Independent numbers:** 14,625 tests on random, periodic and extreme rows with no exception ([num.py](num.py), [num.txt](num.txt)). The bounds also hold on all 69 periodic
-  orbits of rings of 3 to 14 cells ([essay_numbers.py](essay_numbers.py)).
+  orbits of rings of 3 to 14 cells ([essay_numbers.py](essay_numbers.py)), with the same numbers in Python and in the notebook.
+- **Notebook:** builds and runs in 15 s, no message and no failed output. The dry run of `post.sh` passes.
 
 ## For the reviewer
 
@@ -70,6 +71,7 @@ give at least 5.2, 8.1, 9.2 and 10.0 at m = 5, 7, 8 and 9 (computed, not proved)
 
 | Path | Use |
 |---|---|
+| [S71-packet-a.zip](S71-packet-a.zip) | the sealed packet |
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
 | [assembly/portal](assembly/portal) | the portal source, the script that derives it, its checks |
 | [assembly/kit](assembly/kit) | the [patch](assembly/kit/s71-kit.patch) on `6379d23`, the [pull request text](assembly/kit/pr-body.md), checks. `PORTALID` is filled in after posting. |
