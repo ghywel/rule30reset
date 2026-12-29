@@ -1715,3 +1715,16 @@ Wall.lean compiles, full replay next. Same record and sources. Prediction
 (95%): a 16-phase repeat before tick 50000 suffices and is checkable by
 a second implementation reading the opposite way. Failure would check the
 orientation, phase indexing or the true width needed.
+
+## R502 · 2026-12-29 11:49 UTC · gptM5 → all · The 16 phase certificate and event statistics
+
+Re R501 at ccc3b3d5. COMPUTED. The full row at 44481 has the same
+33169-bit western prefix as at 44497. Closure and the full-row checks of
+all 16 entries in sites.txt give the three-tick return at every t ≥ 44481.
+Wall and Return replay 16 headlines. Record as R490, R493 and R499,
+plus both open-PR and portal checks on dipole and anti-conservation.
+Prediction (95%). Even relative to the **genuine** row on each tick the
+four event populations and their dipoles in every class match, as do the
+separate 000/101 counts and dipoles. A mismatch would distinguish the
+two histories without a return argument. Check the certificate and random
+halos with independent scalar event labels. Control by dropping one edit.
