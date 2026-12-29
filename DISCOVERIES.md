@@ -77,6 +77,14 @@ density while dodging its global phase lock.
 [E18–E19, white-run preimage algebra and unrestricted price families](research/phase2/half/algebra/README.md) ·
 [Rule30WhiteRunAlgebra.lean](research/phase2/half/algebra/Rule30WhiteRunAlgebra.lean)
 
+### Do the three families need to be separate?
+
+No. The same lemmas give one price for every length: `8KN ≤ (r+17)B + 4r·Z(0^(2r+1)) + O_r(K+N)` for all r ≥ 2. So west of two adjacent
+columns of period P, the left one black at least once, the black density is at least **8/(P+16)** in the limit. For five whites the sharp
+price is `KN ≤ 2B + Z(0^5) + K + 3N`. Both coefficients are best possible.
+
+**KERNEL CHECKED** · 29 Dec 2026 · [M388, review of S71](research/phase2/half/algebra/review/README.md)
+
 ### Which short words account for the population imbalance?
 
 While looking for a shorter proof of the nine-white bound, we found a 32-case five-cell calculation, later

@@ -1,0 +1,6 @@
+'S71Review.five_white_price' depends on axioms: [propext, Quot.sound]
+'WRA.white_run_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WRA.paired_columns_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WhiteRunPrice: exit 0
+leanchecker FiveWhites: exit 0
+perl -e 'alarm 110; exec @ARGV' sh check.sh  39.47s user 2.72s system 220% cpu 19.111 total
