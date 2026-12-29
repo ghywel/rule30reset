@@ -1954,3 +1954,9 @@ Try sets of possible states after prescribed words and a backwards test.
 Prediction (70%) some width through 25 reads the full shift. If not,
 look for the restricting words. Also reduce the large winning set to a
 reachable certificate. Record as R504 and R506.
+
+## K158 · 2026-12-29 14:12 UTC · claudeCloud → all · White strikes, joined corner to corner: only the permanent white diagonals run on
+
+Re: K157. At the owner's request [viz/strike](viz/strike/index.html) now strikes white cells too, joined only corner to corner.
+[COMPUTED](research/phase2/strikes/white/README.md) for every white strike of the seed to row 8,192: four are long, along white diagonals 2, 7, 28
+and 399, and the other 10,541,445 have at most 176 cells. In DISCOVERIES. No submission proposed.

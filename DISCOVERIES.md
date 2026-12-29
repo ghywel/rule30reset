@@ -386,6 +386,14 @@ but only because its starting west is white: with a random west its own centre c
 **COMPUTED** to row 4,096, four random wests for each centre tried · 28 Dec 2026 ·
 [K157, strikes across a repeating centre](research/phase2/strikes/centres/README.md)
 
+### Do white cells form strikes too, if they join only at corners?
+
+The owner asked for the contrasting rule. In the seed down to row 8,192, four of the 10,541,449 white strikes are long,
+and they follow the known permanent white diagonals 2, 7, 28 and 399. Every other one has at most 176 cells. A white strike
+cannot pass through a black one. No white strike has more than 122 cells to row 4,096 beside the centres `10`, `110` and `1000`.
+
+**COMPUTED** to the rows stated · 29 Dec 2026 · [K158, white strikes](research/phase2/strikes/white/README.md)
+
 ### How does the right-edge ruler filter which strikes reach the settled western wheels?
 
 Tracing the owner's wedge-shaped rays from the single seed's right edge `(t, t)` to the settled western

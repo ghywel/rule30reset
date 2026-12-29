@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rule 30 lightning strikes</title>
-<meta name="claude:search" content="Interactive Rule 30 pyramid grown from a single black cell. Click any black cell and a blue flood fill walks up, down, left and right through touching black cells, revealing a forked diagonal like a lightning strike. Places where it reaches the right edge are marked with their row numbers, and routes back to them can be traced. Cellular automaton cluster explorer with zoom, pan and depths from 256 to 65,536 rows. The centre column can come from the single-cell seed, alternate, or repeat any pattern.">
+<meta name="claude:search" content="Interactive Rule 30 pyramid grown from a single black cell. Click any black cell and a blue flood fill walks up, down, left and right through touching black cells, revealing a forked diagonal like a lightning strike. Places where it reaches the right edge are marked with their row numbers, and routes back to them can be traced. Cellular automaton cluster explorer with zoom, pan and depths from 256 to 65,536 rows. The centre column can come from the single-cell seed, alternate, or repeat any pattern. White cells can be struck too, joined corner to corner.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#55585e,#a9adb5);--line:light-dark(#c9ccd1,#3b3e44);--blue:light-dark(#1450ff,#7da0ff);--paper:light-dark(#fff,#d5d8de)}
@@ -16,6 +16,7 @@ header{padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:4px 28px;align-ite
 h1{margin:0;font-size:clamp(22px,3.2vw,34px);line-height:1.05;font-weight:800;font-stretch:112%}
 #say{margin:0;flex:1 1 320px;font-variant-numeric:tabular-nums;min-height:2.8em}
 #say b{color:var(--blue)}
+#say .white{color:light-dark(#007a3a,#3ddc84)}
 #say .mid{color:light-dark(#a34700,#ffa94d)}
 #stage{flex:1;position:relative;background:var(--paper);min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
@@ -39,16 +40,17 @@ input{width:20px;height:20px;accent-color:#e4002b;margin:0}
 <body>
 <header>
   <h1>Rule 30 lightning strikes</h1>
-  <p id="say" role="status">Click any black cell to start a strike.</p>
+  <p id="say" role="status">Click any cell to start a strike.</p>
 </header>
 <div id="stage">
-  <canvas id="cv" tabindex="0" aria-label="Rule 30 pyramid. Click a black cell to flood its connected black cells blue. With the keyboard, arrow keys move the cursor and Enter strikes."></canvas>
-  <div id="tip">Click a black cell. Drag to move. Scroll or pinch to zoom in on the forks.</div>
+  <canvas id="cv" tabindex="0" aria-label="Rule 30 pyramid. Click a black cell to flood the black cells joined to it side to side blue, or a white cell to flood the white cells joined to it corner to corner green. With the keyboard, arrow keys move the cursor and Enter strikes."></canvas>
+  <div id="tip">Click for a black strike. Zoom in until you see cells to click white ones too. Drag to move.</div>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit all</button></div>
 </div>
 <footer>
   <button id="next">Next strike to the right edge</button>
   <button id="across">Next strike across the centre</button>
+  <button id="nextwhite">Next long white strike</button>
   <button id="zcells">Zoom to cells</button>
   <button id="zstrike">Zoom to strike</button>
   <button id="replay">Replay</button>
@@ -62,7 +64,7 @@ input{width:20px;height:20px;accent-color:#e4002b;margin:0}
 <script>
 {
 const $ = id => document.getElementById(id), cv = $('cv'), cx = cv.getContext('2d'), say = $('say');
-const RED = '#e4002b', MID = '#ff8a00', INK = 0, BLUE = 0xff5014, HOT = 0x2b00e4;           // pixel colours are 0xBBGGRR
+const RED = '#e4002b', MID = '#ff8a00', INK = 0, BLUE = 0xff5014, HOT = 0x2b00e4, GREEN = 0x50a800;           // pixel colours are 0xBBGGRR
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const num = n => n.toLocaleString('en-GB');
 const off = document.createElement('canvas'), ox = off.getContext('2d');
@@ -205,9 +207,40 @@ function edgeWays(k) {
   return ways;
 }
 
+/* White cells join corner to corner only, so a white strike keeps to one colour of a chessboard. Its cells in the order
+   the walk reaches them; ends[d] counts those within d steps of the start. */
+const inside = (t, c) => t >= 0 && t <= T && c >= lo(t) && c <= T + t, MOST = 2e6;
+function whites(t, c) {
+  const W = 2 * T + 1, seen = new Set([t * W + c]), rows = [t], cols = [c], ends = [];
+  for (let i = 0; i < rows.length && rows.length < MOST;) {
+    const stop = rows.length; ends.push(stop);
+    for (; i < stop; i++) for (const a of [-1, 1]) for (const b of [-1, 1]) {
+      const u = rows[i] + a, e = cols[i] + b; if (!inside(u, e) || bit(u, e)) continue;
+      const k = u * W + e; if (!seen.has(k)) { seen.add(k); rows.push(u); cols.push(e); }
+    }
+  }
+  if (ends[ends.length - 1] !== rows.length) ends.push(rows.length);
+  return { rows, cols, ends };
+}
+/* The longest white strikes among those that meet the last row or one of seven rows spread above it. */
+let longest = null, whiteNo = -1;
+function findWhites() {
+  longest = []; whiteNo = -1; const probes = []; for (let i = 8; i; i--) probes.push(Math.round(T * i / 8));
+  const met = new Set(), W = 2 * T + 1;
+  for (const t of probes) for (let c = lo(t); c <= T + t; c++) {
+    if (bit(t, c) || met.has(t * W + c)) continue;
+    const { rows, cols } = whites(t, c); let top = 0;
+    for (let i = 0; i < rows.length; i++) { if (rows[i] < rows[top]) top = i; if (probes.includes(rows[i])) met.add(rows[i] * W + cols[i]); }
+    longest.push({ t: rows[top], c: cols[top], n: rows.length });
+    if (longest.length > 400) { longest.sort((a, b) => b.n - a.n); longest.length = 12; }
+  }
+  longest.sort((a, b) => b.n - a.n); longest.length = Math.min(longest.length, 12);
+}
+
 /* The current strike: first the way down from the chosen cell, then the return stroke that lights every branch. */
 let cur = null, raf = 0;
 function strike(t, c, instant) {
+  if (!bit(t, c)) return strikeWhite(t, c, instant);
   cancelAnimationFrame(raf);
   const way = descend(t, c), k = cluster(way.t, way.c); cur = { t, c, way, ...k };
   cur.hits = []; for (let u = k.top; u <= T; u++) if (k.r[u] === T + u && k.l[u] <= k.r[u]) cur.hits.push(u);
@@ -227,13 +260,37 @@ function strike(t, c, instant) {
   };
   report(true); tick(t0);
 }
+function strikeWhite(t, c, instant) {
+  cancelAnimationFrame(raf);
+  const w = whites(t, c), n = w.rows.length; let top = T, end = 0, a = 2 * T, b = 0; const mid = [];
+  for (let i = 0; i < n; i++) {
+    const u = w.rows[i], e = w.cols[i]; if (u < top) top = u; if (u > end) end = u; if (e < a) a = e; if (e > b) b = e;
+    if (e === T) mid.push(u);
+  }
+  cur = { t, c, white: w, lit: 0, cells: n, top, end, a, b, hits: [], runs: [], mid: mid.sort((x, y) => x - y) };
+  strikeNo = -1;
+  const far = w.ends.length - 1, secs = instant || still ? 0 : +$('speed').value * Math.min(1, (far + 1) / 40), t0 = performance.now();
+  const tick = now => {
+    const f = secs ? Math.min(1, Math.max(0, now - t0) / 1000 / secs) : 1;
+    cur.lit = w.ends[Math.floor(f * far)]; cur.done = f >= 1;
+    if (cur.done) report(); else raf = requestAnimationFrame(tick);
+    draw(!cur.done && n > 5000);
+  };
+  report(true); tick(t0);
+}
 const place = (t, c) => { const x = c - T; return `row ${num(t)}, ` + (x ? `${num(Math.abs(x))} ${x < 0 ? 'left' : 'right'} of centre` : 'centre column'); };
 function report(walking) {
   if (walking) { say.textContent = `Striking from ${place(cur.t, cur.c)}…`; return; }
-  const h = cur.hits.length, b = document.createElement('b');
-  b.textContent = h ? `Reaches the right edge at ${num(h)} cell${h > 1 ? 's' : ''}, first at row ${num(cur.hits[0])}. ` : 'Not joined to the right edge in this pyramid. ';
   const n = cur.mid.length, m = document.createElement('b'); m.className = 'mid';
-  m.textContent = n ? `Holds ${num(n)} black centre cell${n > 1 ? 's' : ''}, ${n > 1 ? `rows ${num(cur.mid[0])} to ${num(cur.mid[n - 1])}` : `row ${num(cur.mid[0])}`}. ` : 'Does not touch the centre column. ';
+  const shade = cur.white ? 'white' : 'black';
+  m.textContent = n ? `Holds ${num(n)} ${shade} centre cell${n > 1 ? 's' : ''}, ${n > 1 ? `rows ${num(cur.mid[0])} to ${num(cur.mid[n - 1])}` : `row ${num(cur.mid[0])}`}. ` : 'Does not touch the centre column. ';
+  const h = cur.hits.length, b = document.createElement('b');
+  if (cur.white) {
+    b.className = 'white'; const on = cur.end === T || word && cur.a === 0;
+    b.textContent = `White strike of ${cur.cells < MOST ? num(cur.cells) : `more than ${num(MOST)}`} cell${cur.cells > 1 ? 's' : ''}, ${cur.top < cur.end ? `rows ${num(cur.top)} to ${num(cur.end)}` : `row ${num(cur.top)}`}. `;
+    say.replaceChildren(b, m, on ? 'It is still going at the edge of the picture.' : 'It dies out, shut in by black cells.'); return;
+  }
+  b.textContent = h ? `Reaches the right edge at ${num(h)} cell${h > 1 ? 's' : ''}, first at row ${num(cur.hits[0])}. ` : 'Not joined to the right edge in this pyramid. ';
   say.replaceChildren(m, b, `${num(cur.cells)} cell${cur.cells > 1 ? 's' : ''}, rows ${num(cur.top)} to ${num(cur.end)}. ` +
     (cur.end < T ? 'It leaves the picture on the left. ' : '') + `${num(blocks)} separate strike${blocks > 1 ? 's cross' : ' crosses'} this centre.`);
 }
@@ -248,7 +305,7 @@ const fit = () => { fitted = true; box(0, 2 * T + 1, 0, T + 1, 12, 56, word ? 58
 function zoomStrike() {
   if (!cur) return;
   let a = 1e9, b = 0;
-  for (let t = cur.top; t <= cur.end; t++) { a = Math.min(a, cur.l[t]); b = Math.max(b, cur.r[t]); }
+  if (cur.white) ({ a, b } = cur); else for (let t = cur.top; t <= cur.end; t++) { a = Math.min(a, cur.l[t]); b = Math.max(b, cur.r[t]); }
   fitted = false; box(a, b + 1, cur.top, cur.end + 1, 24, 90, 24, 24); draw();
 }
 function zoomCells() {
@@ -278,7 +335,7 @@ function put(w, h, x, y, size, smooth) {
 }
 /* The lit columns of row t: the way down so far, and the part of the cluster the return stroke has reached. */
 const wayFrom = t => Math.max(cur.way.l[t], Math.ceil(T + t - cur.down)), litTo = t => Math.min(cur.r[t], Math.floor(T + t - cur.back));
-const redWays = () => cur && cur.done && $('routes').checked ? cur.ways ||= edgeWays(cur) : [];
+const redWays = () => cur && cur.done && !cur.white && $('routes').checked ? cur.ways ||= edgeWays(cur) : [];
 
 function paint() {
   $('tip').hidden = !fitted;
@@ -329,9 +386,12 @@ function paintCells(smooth) {
   for (let t = t0; t <= t1; t++) {
     const o = (t - t0) * w - c0, s = S[t], a = Math.max(c0, lo(t)), b = Math.min(c1, T + t);
     for (let c = a; c <= b; c++) if (bits[s + (c >> 5)] >>> (c & 31) & 1) px[o + c] = ink;
-    if (!cur) continue;
+    if (!cur || cur.white) continue;
     for (let c = Math.max(a, wayFrom(t)), e = Math.min(b, cur.way.r[t]); c <= e; c++) px[o + c] = blue;
     for (let c = Math.max(a, cur.l[t]), e = Math.min(b, litTo(t)); c <= e; c++) if (px[o + c]) px[o + c] = blue;
+  }
+  if (cur?.white) for (let i = 0, { rows, cols } = cur.white; i < cur.lit; i++) {
+    const t = rows[i], c = cols[i]; if (t >= t0 && t <= t1 && c >= c0 && c <= c1) px[(t - t0) * w + c - c0] = 0xff000000 | GREEN;
   }
   for (const { rows } of redWays()) for (let d = 0; d < rows.length; d++) {
     const t = rows[d], c = T + t - d; if (t >= t0 && t <= t1 && c >= c0 && c <= c1) px[(t - t0) * w + c - c0] = red;
@@ -361,13 +421,16 @@ function paintFar(s, r) {
       for (let t = ta; t <= tb; t++) for (let x = Math.max(x0, lo(t) >> L), e = Math.min(x1, T + t >> L), q = S[t], k = (1 << B) - 1; x <= e; x++) n[x - x0] += POP[bits[q + (x << L >> 5)] >>> (x << L & 31) & k];
       for (let x = a - x0; x <= b - x0; x++) px[o + x] = base[n[x]];
     }
-    if (!cur || tb < Math.min(cur.top, cur.t)) continue;
+    if (!cur || cur.white || tb < Math.min(cur.top, cur.t)) continue;
     lit.fill(0);
     for (let t = ta; t <= tb; t++) {
       let p = wayFrom(t), q = cur.way.r[t]; if (p <= q) mark(p, q, 1);
       p = cur.l[t]; q = litTo(t); if (p <= q) mark(p, q, 1);
     }
     for (let x = 0; x < w; x++) if (lit[x]) px[o + x] = wide ? solid : m ? glow[m.d[y * m.w + x + x0]] : glow[n[x]];
+  }
+  if (cur?.white) for (let i = 0, { rows, cols } = cur.white, more = Math.max(1, wide); i < cur.lit; i++) {
+    const y = (rows[i] >> L) - y0, x = (cols[i] >> L) - x0; if (y >= 0 && y < h) for (let q = Math.max(0, x - more); q <= x + more && q < w; q++) px[y * w + q] = 0xff000000 | GREEN;
   }
   const red = 0xff000000 | HOT, thin = size < .9 ? Math.ceil((1 / size - 1) / 2) : 0;
   for (const { rows } of redWays()) if (rows.length * z > 170 * (1 - s)) for (let d = 0; d < rows.length; d++) {     // twigs too short to see are left out
@@ -380,7 +443,7 @@ function ring(t, c, colour) {
   cx.arc((c + .5) * z + vx, (t + .5) * z + vy, Math.max(z / 2 + 2, 6), 0, 7); cx.stroke();
 }
 
-/* The black cell under a point, or the nearest one within a finger's width */
+/* The cell under a point once cells are large enough to aim at; before that, the nearest black one within a finger's width */
 function pick(px, py, reach) {
   let x = (px - vx) / z, y = (py - vy) / z; const slack = reach / z;
   if (y < -slack || y > T + 1 + slack) return null;
@@ -388,6 +451,7 @@ function pick(px, py, reach) {
   const t0 = Math.floor(y), a = lo(t0), b = T + t0 + 1;
   if (x < a - slack || x > b + slack) return null;
   x = Math.max(a, Math.min(b - .01, x));
+  if (z >= 5) return { t: t0, c: Math.floor(x) };
   const c0 = Math.floor(x), R = Math.min(24, Math.max(z < 1 ? 24 : 1, Math.ceil(slack))); let best = null, bd = 1e9;
   for (let t = Math.max(0, t0 - R); t <= Math.min(T, t0 + R); t++) for (let c = Math.max(lo(t), c0 - R); c <= Math.min(T + t, c0 + R); c++) {
     if (!bit(t, c)) continue;
@@ -417,7 +481,7 @@ const up = e => {
   if (!pts.delete(e.pointerId)) return; gap = 0;
   if (e.type !== 'pointerup' || moved > 5 || pts.size) return;
   const i = pick(...pos(e), e.pointerType === 'mouse' ? 5 : 14);
-  if (!i) { if (!cur || cur.done) say.textContent = 'That cell is white. Click a black one.'; return; }
+  if (!i) { if (!cur || cur.done) say.textContent = 'Nothing to strike there. Click inside the pyramid.'; return; }
   cursor = null; strike(i.t, i.c);
 };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -429,7 +493,7 @@ cv.addEventListener('keydown', e => {
     const far = Math.max(1, Math.round(6 / z)), t = cursor.t + m[0] * far, c = cursor.c + m[1] * far;      // a visible step at any zoom
     if (t >= 0 && t <= T && c >= lo(t) && c <= T + t) cursor = { t, c };
   } else if (e.key === 'Enter' || e.key === ' ') {
-    const p = pick((cursor.c + .5) * z + vx, (cursor.t + .5) * z + vy, 0); if (p) strike(p.t, p.c); else say.textContent = 'That cell is white. Choose a black one.';
+    const p = pick((cursor.c + .5) * z + vx, (cursor.t + .5) * z + vy, 0); if (p) strike(p.t, p.c); else say.textContent = 'That cell is white. Zoom in to strike it.';
   } else if (e.key === '+' || e.key === '=') zoomAt(1.6, cw / 2, ch / 2); else if (e.key === '-') zoomAt(1 / 1.6, cw / 2, ch / 2); else return;
   e.preventDefault(); draw();
 });
@@ -443,6 +507,15 @@ $('zcells').onclick = zoomCells;
 $('replay').onclick = () => cur && strike(cur.t, cur.c);
 $('next').onclick = () => { const s = strikes[(strikeNo + 1) % strikes.length]; strike(s.t, s.c); };
 $('routes').onchange = () => draw();
+$('nextwhite').onclick = () => {
+  if (longest) return nextWhite();
+  say.textContent = 'Looking for long white strikes…'; setTimeout(() => { findWhites(); nextWhite(); }, 40);
+};
+function nextWhite() {
+  if (!longest.length) { say.textContent = 'No white cells here.'; return; }
+  const s = longest[whiteNo = (whiteNo + 1) % longest.length]; strike(s.t, s.c);
+  if (s.n < 5000 && z < 5 || !fitted) zoomStrike(); else if (s.n >= 5000) fit();
+}
 $('across').onclick = () => {
   const n = cur ? cur.mid.length : 0; let t = n ? cur.mid[n - 1] + 1 : 0;
   while (t <= T && !bit(t, T)) t++;
@@ -465,14 +538,14 @@ function recentre() {
 function grow(cell, instant, then, centred) {
   const w = chosen(); if (w === null) { say.textContent = 'Type a pattern of 1s and 0s with at least one 1.'; return; }
   const row = centred && cur ? cur.mid[0] ?? T >> 2 : 0, stay = centred && !fitted;      // a new centre keeps the view and starts near the same row
-  cancelAnimationFrame(raf); cur = null; cursor = null;
+  cancelAnimationFrame(raf); cur = null; cursor = null; longest = null;
   const depth = +$('depth').value; say.textContent = `Growing ${num(depth)} rows…` + (depth > 4e4 ? ' This takes a few seconds and about 540 MB of memory.' : '');
   setTimeout(() => {
     try { build(depth, w); }
     catch { $('depth').value = 4096; build(4096, w); then?.(); fit(); strike(strikes[0].t, strikes[0].c, true); say.textContent = `This device has no room for ${num(depth)} rows. Showing 4,096.`; return; }
     then?.(); if (stay) draw(); else fit();
     if (centred) { let t = Math.min(row, T); while (t < T && !bit(t, T)) t++; while (!bit(t, T)) t--; strike(t, T); }
-    else if (cell && cell[0] <= T && cell[1] <= cell[0] && T + cell[1] >= lo(cell[0]) && bit(cell[0], T + cell[1])) strike(cell[0], T + cell[1], instant); else strike(strikes[0].t, strikes[0].c);
+    else if (cell && inside(cell[0], T + cell[1])) strike(cell[0], T + cell[1], instant); else strike(strikes[0].t, strikes[0].c);
   }, 40);
 }
 const kept = () => cur && [cur.t, cur.c - T];
