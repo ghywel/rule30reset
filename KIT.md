@@ -1,14 +1,14 @@
-<!-- kit-commit: 6379d23 2026-12-29 -->
+<!-- kit-commit: 25aa283 2026-12-29 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `6379d23` (main, 2026-12-29),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `25aa283` (main, 2026-12-29),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,066 modules under `lean/Ruliology/` (217 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 00:41 UTC on 29 December the portal held 778 entries, 775 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,103 modules under `lean/Ruliology/` (223 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:14 UTC on 29 December the portal held 787 entries, 784 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -124,6 +124,10 @@ graph TD
   RD ∧ Q01Gap ⇒ CQ01. `Rule30ZeroCoastBridge` embeds the gap language in GE2, so NoSeedGE2 ⇒ MassDiverges ⇔ Q01Gap. `Rule30PeriodTwoMass`: a positive linear G mass floor suffices. Galindo refutes the proposed sharp floor (§4). `Rule30PeriodTwoLadder`: the mean
   ladder law is an exact fair-coin count; geometric ladder bounds ⇒ NoSeed p01. `Rule30PeriodTwoNoFloor`: no uniform
   floor H ≤ qA + d with q < 14 (**refuted** by eternal periodic rows).
+  The two crystal truncations survive n to n+12 and n to n+23 ticks respectively
+  (`Rule30CrystalTruncationAndPatternFloors`). For arbitrary drivers trace inversion still
+  preserves the first disagreement and finite-seed exclusion is equivalent to weight escape
+  (`Rule30DrivenLeftWeightEscape`).
 - Woś's refinements of the 23-word gap language (`Rule30PeriodTwoQuintupleExclusions`, `Rule30PeriodTwoPure35Exclusions`,
   `Rule30PeriodTwoGE6Exclusions`): NoSeedGE2TwentyThreeWords ⇒ NoSeedGE2Pure35Refined and ⇒ NoSeedGE2ThirtyWords, each
   ⇒ no eventual period 2, as do their mass floors and ConjS4 forms; all **open**. No right half reads a periodic `[3,5]`
@@ -279,6 +283,13 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
 
 ## 4. Barriers: what cannot work
 
+- **Same-period eastern answers.** Beside an alternating column no strip, however wide,
+  can force the right neighbour at white ticks to repeat with that clock. The no-beat test
+  is complete for lack of any such answer. For 10100 neither this obstruction nor strip
+  settlement works. Longer answering periods remain possible (`Rule30NoBeat`, `Rule30NoBeatComplete`).
+- **Fooling windows.** For every Boolean function, input-window fooling bounds have a
+  list length times squared bit-length ceiling (`Rule30Problem3CrossingDiagrams`).
+
 - Without a leftmost black cell, all columns can be aperiodic and omit both 111111 and 101001.
   Another example has each column omit at least one of four five-bit words (`Rule30SilentColumns`).
 
@@ -401,6 +412,17 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
 
 ## 5. Unconditional results with reach
+
+- **Readers.** `Rule30Readiness`, `Rule30StripReader` and `Rule30GapReader` exclude
+  passing run lists on every leftmost-black row with explicit deadlines. `Rule30WideRuns`
+  permits arbitrary positive strip width. `Rule30PrefixTraps` and `Rule30TrapMixtures`
+  exclude three entries followed by mixtures of 148 block families. Six visible-wall
+  classes force unbounded factor excess (`Rule30VisibleWallConsequences`).
+- **Period-three gates.** `Rule30PeriodThreeMultiCellCones` gives sharp white prefixes
+  17/16/15 for 001 and 21/20/22 for 011 by phase, and uniform entry for at most K black
+  cells in an explicit prefix. Column 1 gives exact late entry tests
+  (`Rule30PeriodThreeGateObserver`). Beside 0111 all (2,2) ether prefixes with ≤10 extra
+  bits and then zeros enter the wall by 484, sharp (`Rule30PeriodFour0111Preimages`).
 
 - `Rule30StaggeredCascade` reads both centre parities through an invertible triangular change of
   coordinates. `Rule30CheckerboardNormalForm` gives finite padded rows with the same centre as the seed.
@@ -563,6 +585,7 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   If the initial row has a leftmost black, `Rule30PaddedWords` excludes in every column
   eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥22 for six-bit tails beginning and ending in 1.
+  For 1011 the threshold drops to seven and certified mixtures are excluded (`Rule30Mixed1011`).
   Every column of every left-edged row excludes periodic 1^R 0u0 for either bit u and R≥9, including all rotations (`Rule30WildcardStripLadder`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
   white phase. Examples have isolated whites and cyclic black-run lengths (9,7,7) or (9,1,8,1,8) (`Rule30RunTransitions`).
@@ -618,9 +641,15 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   periodic from the outset, one coin at each white fork draws the starts. Outside a null set of coin
   streams all columns are aperiodic (`Rule30UndisturbedStarts`). Both use finite covers. Neither settles
   the singleton.
+  On **every** undisturbed start, each column repeatedly has a complete black run of length ≤3
+  and a vanishing share of long words can ever repeat forever across the whole class
+  (`Rule30UndisturbedLists`, `Rule30UndisturbedWords`). The counting input is a prescribed
+  diagonal (`Rule30PrescribedDiagonals`). A white one permits period 36 (`Rule30WhiteDiagonalSearch`).
 - **Black walks.** A black cell has a unique black continuation west or down. These walks merge within
   each cluster. On a leftmost-black row a walk stays within bounded distance of the edge iff it has a
   dyadic period. Whether every seed walk is so confined is open (`Rule30Strikes`, `Rule30StrikePeriods`).
+  In a repeating cluster births and mergers of runs balance. At most 41,714 of any 262,144
+  consecutive seed edge cells split from their successors (`Rule30StrikeRuns`, `Rule30StrikeEdge`).
 - **White runs.** Period-192 black ancestry through 1,015,809 steps gives L+812568≤a at the seed
   centre for a≥16580358 (`Rule30BlackAncestorCensus`, `Rule30VacuumGapAncestry`).
 - **Right diagonals.** Diagonal j has period 2^B(j) with B(j) = j/2 + O(log* j) (`Rule30RecordCharge`,
@@ -634,6 +663,8 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   In a large stationary rectangle without five, six or eight adjacent whites the lower limiting density is at least 1/2, 12/25 or 13/28,
   each attained (`Rule30BulkLowerDensity`). Excluding nine or ten adjacent whites gives sharp floors
   13/28 and 17/38. Excluding 11100 gives the sharp ceiling 9/17 (`Rule30BulkDensityPrices`).
+  For r≥2, forbidding 2r+1 white cells gives floor 14/(r+29). West of adjacent columns of
+  common period P≥3 with the left one sometimes black the floor is 14/(P+28) (`Rule30WhiteRunPrices`).
 - **Counts at one site.** With C the black ticks at a site and A those with a white right neighbour, a bound
   αC + βA ≤ γn + K holds on every interval of every history exactly when it holds without K at five periodic corners,
   (C/n, A/n) = (0,0), (1/3,0), (3/4,1/4), (9/10,2/5), (1,1) (`Rule30DensityPolygon`). From any right half, one history
