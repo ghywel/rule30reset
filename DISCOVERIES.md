@@ -786,6 +786,28 @@ the cellwise update. This makes a finite ancestry test.
 **KERNEL CHECKED** transition criterion · 23 Dec 2026 ·
 [R387, two-base test and false transition](research/phase2/half/thirds/separation.md)
 
+### How do the western wheels interact with a blind period-two centre?
+
+Every nonzero finite start `L` of the zero-boundary left half `zrow` (the blind period-two reduction at Wall 1)
+inevitably grows the single seed's universal western strips (`A0` through wheel `53,207`, one of `{A0, A1, B0, B1}`
+through wheel `87,866`) and permanent white wheels of both parities (`w = 2` from tick `2`, `w = 7` from tick `10`),
+whereas wall-free `Theta(f)` rows form zero white, black, or dyadic wheels. On the single seed, pre-existing wheels
+`u < T` are causally blind to the centre from tick `T` onward, while wheels born at the centre (`u >= T`) encode
+`golden` (`no 00`) directly at depth `4` (`zrow L (2r + 1) 4 = !(f r || f (r + 1))`), and colliding the settled
+western strip with `Rule30EdgeLocation.locate` gives the universal repeat deficit `2n + 87,837 <= m + 2j`. Across any
+permanent white diagonal at even separation `k0 = 2q`, `InX` uniquely dictates both the adjacent western wheel `a(s)`
+and the odd-tick `freeWord f(r)` from the `k0 - 1` interior bits alone (`WFM(2q, I0)`), and every valid interior admits
+an eternal `InX` solution with that white wheel and permanent black shadow `w + 2`. Yet the feedback loop corrupts both
+boundaries into fair-coin chaos: `0` periodic forced wheels (`<= 2048`), `0/510` surviving periodic wheel drivers
+`P = 1..8` (`k0 = 2..16`), `0/5` surviving `A0` white-wheel predecessors (`k0 = 2..18`), and `0` surviving interiors
+through `k0 = 46` (`46,368` golden), `k0 = 78` (`79,140` `GE2`), and `k0 = 126` (`169,339` `{3, 5}`-trap). Proving
+`WFMGolden` for all even `k0` excludes eventual period 2 unconditionally (`k0 = 2, 4` kernel checked; arbitrary `k0`
+remains open at W1).
+
+**KERNEL CHECKED** 16 theorems (`Wall1Wheels.lean`) · **COMPUTED** `WFM` sweeps, periodic wheels & `Theta(f)` anatomy ·
+29 Dec 2026 · [E23–E24, Wall 1 western wheels study](research/phase2/wall1-wheels/README.md) ·
+[Wall1Wheels.lean](research/phase2/wall1-wheels/Wall1Wheels.lean)
+
 ### Why are odd distances between permanently white diagonals special?
 
 In a recurrent interval between permanently white diagonals an odd distance g≥5 apart, the future right

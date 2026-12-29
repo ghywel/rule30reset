@@ -1,0 +1,20 @@
+=== TEST 3A: Infinite Theta(f) (no western wall) — spatial & left-diagonal anatomy ===
+stripe (1^inf)     | Theta dens shallow=0.500 deep=0.500 010_rate=0.500 | birth diags(200): white=  0 black=  0 dyadic=200 nondyadic=  0 (sample_p=2)
+gate2 (01)^inf     | Theta dens shallow=0.438 deep=0.427 010_rate=0.000 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=200 (sample_p=28)
+gate3 (011)^inf    | Theta dens shallow=0.562 deep=0.512 010_rate=0.117 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=200 (sample_p=28)
+gate4 (0111)^inf   | Theta dens shallow=0.438 deep=0.427 010_rate=0.000 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=200 (sample_p=28)
+gate5 (01111)^inf  | Theta dens shallow=0.578 deep=0.575 010_rate=0.125 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=  0 (sample_p=0)
+gate35 (3,5)^inf   | Theta dens shallow=0.547 deep=0.532 010_rate=0.128 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=  0 (sample_p=0)
+rand_trap_{3,5}    | Theta dens shallow=0.547 deep=0.475 010_rate=0.130 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=  0 (sample_p=0)
+rand_golden        | Theta dens shallow=0.469 deep=0.547 010_rate=0.107 | birth diags(200): white=  0 black=  0 dyadic=  0 nondyadic=  0 (sample_p=0)
+
+=== TEST 3B: Finite Q01 survivors & wide Theta(f) truncations — western wheels ===
+Q01_extremal_W20       W= 20 death=  30 (1.50W) | R1(u<W): dens=0.553 010=0.095 | R2(u>=W): dens=0.522 010=0.163 | settle(w2= 2,w7= 8,w28= 26) K16(death)=  0 (0.00W)
+Q01_extremal_W24       W= 24 death=  42 (1.75W) | R1(u<W): dens=0.555 010=0.106 | R2(u>=W): dens=0.506 010=0.154 | settle(w2= 1,w7= 5,w28= 32) K16(death)= 13 (0.54W)
+Q01_extremal_W28       W= 28 death=  48 (1.71W) | R1(u<W): dens=0.547 010=0.109 | R2(u>=W): dens=0.508 010=0.145 | settle(w2= 2,w7= 8,w28= 32) K16(death)= 16 (0.57W)
+Q01_extremal_W32       W= 32 death=  54 (1.69W) | R1(u<W): dens=0.543 010=0.105 | R2(u>=W): dens=0.507 010=0.159 | settle(w2= 0,w7= 5,w28= 33) K16(death)= 21 (0.66W)
+Theta_trunc_W100       W=100 death= 116 (1.16W) | R1(u<W): dens=0.516 010=0.116 | R2(u>=W): dens=0.502 010=0.135 | settle(w2= 1,w7= 3,w28= 30) K16(death)= 60 (0.60W)
+Theta_trunc_W200       W=200 death= 216 (1.08W) | R1(u<W): dens=0.507 010=0.125 | R2(u>=W): dens=0.498 010=0.132 | settle(w2= 0,w7= 3,w28= 19) K16(death)=160 (0.80W)
+Theta_trunc_W400       W=400 death= 416 (1.04W) | R1(u<W): dens=0.503 010=0.129 | R2(u>=W): dens=0.500 010=0.130 | settle(w2= 1,w7= 4,w28= 31) K16(death)=286 (0.71W)
+CTRL_single_seed_T400  W=200 (free)        | R1(u<W): dens=0.508 010=0.149 | R2(u>=W): dens=0.498 010=0.121 | K16(2W)=280 (1.40W)
+CTRL_single_seed_T800  W=400 (free)        | R1(u<W): dens=0.503 010=0.131 | R2(u>=W): dens=0.502 010=0.127 | K16(2W)=612 (1.53W)

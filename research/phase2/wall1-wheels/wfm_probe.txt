@@ -1,0 +1,17 @@
+WFM_k2_canonical k0= 2 I0=0x00001 S=10000 | a: dens=0.5042 per=0 max0=12 max1=16 fac16=4790 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.4925 00=2588 11111=300 per=0 fac16=4839 gaps(2:1288,3:578,4:304,5:168) ge2_bad=4405 non35=4110
+  WFM(2,1) a[0..63] = 1001010110010101011101001100111100001001011111000000110000101111
+  WFM(2,1) f[0..63] = 1010001100000011110010000100111001110111000101100000000000111000
+
+=== Exhaustive WFM sweep for k0 = 4, 6, 8, 10, 12 (S = 4000) ===
+k0= 4 valid_I0=   2 | a_dens=[0.5070, 0.5072] mean=0.5071 | per_a=0 per_f=0 | back_white=0 | min_fac16=1939 | max_ew2_latch=1 | ge2_ok=0 trap35=0
+k0= 6 valid_I0=   4 | a_dens=[0.4918, 0.5092] mean=0.5043 | per_a=0 per_f=0 | back_white=0 | min_fac16=1939 | max_ew2_latch=2 | ge2_ok=0 trap35=0
+k0= 8 valid_I0=   8 | a_dens=[0.4913, 0.5095] mean=0.5025 | per_a=0 per_f=0 | back_white=0 | min_fac16=1939 | max_ew2_latch=2 | ge2_ok=0 trap35=0
+k0=10 valid_I0=  16 | a_dens=[0.4818, 0.5095] mean=0.4988 | per_a=0 per_f=0 | back_white=0 | min_fac16=1939 | max_ew2_latch=3 | ge2_ok=0 trap35=0
+k0=12 valid_I0=  32 | a_dens=[0.4818, 0.5120] mean=0.4986 | per_a=0 per_f=0 | back_white=0 | min_fac16=1939 | max_ew2_latch=5 | ge2_ok=0 trap35=0
+
+=== Deep WFM probes (S = 10000) ===
+WFM_stripe_I0    k0= 4 I0=0x00005 S=10000 | a: dens=0.5043 per=0 max0=12 max1=16 fac16=4790 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.4925 00=2589 11111=300 per=0 fac16=4839 gaps(2:1287,3:578,4:304,5:168) ge2_bad=4405 non35=4111
+WFM_stripe_I0    k0= 8 I0=0x00055 S=10000 | a: dens=0.5015 per=0 max0= 9 max1=13 fac16=4813 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.4974 00=2509 11111=270 per=0 fac16=4791 gaps(2:1250,3:646,4:331,5:154) ge2_bad=4405 non35=4014
+WFM_stripe_I0    k0=12 I0=0x00555 S=10000 | a: dens=0.5016 per=0 max0= 9 max1=13 fac16=4809 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.4973 00=2511 11111=272 per=0 fac16=4791 gaps(2:1250,3:646,4:330,5:155) ge2_bad=4407 non35=4015
+WFM_stripe_I0    k0=16 I0=0x05555 S=10000 | a: dens=0.5046 per=0 max0=11 max1=13 fac16=4800 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.4913 00=2635 11111=294 per=0 fac16=4807 gaps(2:1214,3:618,4:324,5:150) ge2_bad=4464 non35=4119
+WFM_stripe_I0    k0=20 I0=0x55555 S=10000 | a: dens=0.5015 per=0 max0=13 max1=10 fac16=4812 | back(w=0,b=0,p=0) ew2_latch= 1 | f: dens=0.5019 00=2485 11111=329 per=0 fac16=4792 gaps(2:1279,3:599,4:276,5:180) ge2_bad=4338 non35=4020

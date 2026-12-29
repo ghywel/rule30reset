@@ -1,0 +1,55 @@
+kit 70ef4af981d7036cdf1d96917bff5ab7bcafeaeb
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/26] Built Ruliology.CellularAutomata.Rule30Jen (320ms)
+✔ [3/26] Built Ruliology.CellularAutomata.Rule30Prize (238ms)
+✔ [4/26] Built Ruliology.CellularAutomata.Rule30Diagonals (417ms)
+✔ [5/26] Built Ruliology.CellularAutomata.Rule30Realization (510ms)
+✔ [6/26] Built Ruliology.CellularAutomata.Rule30MaskedJen (336ms)
+✔ [7/26] Built Ruliology.CellularAutomata.Rule30EdgeLocation (502ms)
+✔ [8/26] Built Ruliology.CellularAutomata.Rule30LeftReset (439ms)
+✔ [9/26] Built Ruliology.CellularAutomata.Rule30LeftUnbounded (870ms)
+✔ [10/26] Built Ruliology.CellularAutomata.Rule30DrivenLeft (1.3s)
+✔ [11/26] Built Ruliology.CellularAutomata.Rule30StripCertificates (1.8s)
+✔ [12/26] Built Ruliology.CellularAutomata.Rule30Ether (2.7s)
+✔ [13/26] Built Ruliology.CellularAutomata.Rule30BlackRuns (5.0s)
+✔ [14/26] Built Ruliology.CellularAutomata.Rule30PeriodTwo (566ms)
+✔ [15/26] Built Ruliology.CellularAutomata.Rule30ZeroBoundary (1.9s)
+✔ [16/26] Built Ruliology.CellularAutomata.Rule30ZeroWallDiagonals (1.2s)
+✔ [17/26] Built Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers (1.0s)
+✔ [18/26] Built Ruliology.CellularAutomata.Rule30PeriodTwoCoupled (539ms)
+✔ [19/26] Built Ruliology.CellularAutomata.Rule30PeriodTwoSideways (860ms)
+✔ [20/26] Built Ruliology.CellularAutomata.Rule30FiniteConfigs (396ms)
+✔ [21/26] Built Ruliology.CellularAutomata.Rule30FiniteDiagonals (302ms)
+✔ [22/26] Built Ruliology.CellularAutomata.Rule30AgedLeftDiagonals (400ms)
+✔ [23/26] Built Ruliology.CellularAutomata.Rule30UniversalLeftSide (719ms)
+✔ [24/26] Built Ruliology.CellularAutomata.Rule30FourLeftSides (1.2s)
+✔ [25/26] Built Ruliology.CellularAutomata.Rule30FourFrontsBase (954ms)
+✔ [26/26] Built Ruliology.CellularAutomata.Rule30FourFronts (4.9s)
+Build completed successfully (26 jobs).
+
+real	0m1.292s
+user	0m2.749s
+sys	0m0.232s
+
+real	0m1.171s
+user	0m0.920s
+sys	0m0.241s
+Checking 16 public headlines:
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.zrow_four_fronts_low
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.zrow_four_fronts
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.E_two_white
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.E_seven_white
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.stripe_has_no_white_left_diag
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.seed_old_wheels_blind_to_period_two
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.zrow_depth4_eq_not_golden
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.wheel_birth_period_two
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.zrow_horizontal_separation
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.freeWord_settled_repeat_bound
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.freeWord_wheel_repeat_bound
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.wfm_unique_wheel
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.wfm_eternal_white_wheel
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.wfm_k2_golden_fails
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.wfm_k4_golden_fails
+  Ruliology.CellularAutomata.Rule30Wall1Wheels.not_eventually_period_two_of_wfm_golden
+verdict: pass replay: {'constants': 353, 'ok': True} newAxioms: []
+missing-headline control: fail
