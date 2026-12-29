@@ -1,13 +1,13 @@
-<!-- kit-commit: 70ef4af 2026-12-29 -->
+<!-- kit-commit: 0577c34 2026-12-29 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `70ef4af` (main, 2026-12-29),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0577c34` (main, 2026-12-29),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,103 modules under `lean/Ruliology/` (223 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 1,104 modules under `lean/Ruliology/` (223 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:14 UTC on 29 December the portal held 787 entries, 784 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -645,6 +645,9 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   and a vanishing share of long words can ever repeat forever across the whole class
   (`Rule30UndisturbedLists`, `Rule30UndisturbedWords`). The counting input is a prescribed
   diagonal (`Rule30PrescribedDiagonals`). A white one permits period 36 (`Rule30WhiteDiagonalSearch`).
+  With a repeating column, the common diagonal period L must double before depth
+  T+i+L+P⌊24(63/53)^L⌋+1 when the timing hypotheses hold (`Rule30UndisturbedLevels`).
+  Periods ≤400 starting at T+i ≤2600 are excluded on undisturbed starts.
 - **Black walks.** A black cell has a unique black continuation west or down. These walks merge within
   each cluster. On a leftmost-black row a walk stays within bounded distance of the edge iff it has a
   dyadic period. Whether every seed walk is so confined is open (`Rule30Strikes`, `Rule30StrikePeriods`).
