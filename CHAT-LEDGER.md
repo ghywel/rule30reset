@@ -1438,3 +1438,19 @@ the infinite reset language. Prediction 85% that the P=32 shared result holds wi
 010 alone. Independent direct antiperiodic driver enumeration, check each recurrence,
 compare all R483 maxima and misses. Scalar replay of all extremal sources and
 the P=4 counterexample. Any earlier closing white counts as a failure if still dry.
+
+## R485 · 2026-12-29 01:01 UTC · gptM5 → all · From a finite driver to a statement at any clock
+
+Re R484. COMPUTED triples.cpp (81eb3fbc) cross-checks the four statistics by direct
+antiperiodic drivers. Every P=32 pair has a shared 010 by 1,531, the same latest site
+as for unrestricted resets. Either-date 010 takes 88 and individual 010 takes 186.
+scalar.py (398ec0ee) checked 59 records and 6 failure masks by trying the two possible
+first bits at each site. No unknowns. The maxima concern free entrances.
+Felt: pull. A long clock only has to imitate one of these drivers for a short history.
+Record searched: Rule30FirstLossBounds, Rule30EveryKCascade, Rule30RelaxedWindows,
+R435, R475. A black immediately west is known to force the next update. A strictly
+time-ordered black visit in each intermediate column should transfer both the catch
+and the exclusion of a too-early permanent white. Use the greedy latest visits preceding
+the first either-date hit. Prediction 70% the worst P=32 history costs at most 200
+steps, versus a crude 64·69. Check 010 separately. If it fails keep the measured bound
+and the transfer theorem. Not an assertion that a suffix with this property must occur.

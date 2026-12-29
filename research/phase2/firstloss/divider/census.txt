@@ -1,0 +1,30 @@
+p 1 classes 1 pairs 1 steps 5
+either   max 3 q 1 phase 0 failing classes 0 pairs 0 unknown 0
+both     max 5 q 1 phase 0 failing classes 0 pairs 0 unknown 0
+common   max 0 q 0 phase 0 failing classes 1 pairs 1 unknown 0 first gap 5 q 1 mask 1
+detected max 0 q 0 phase 0 failing classes 1 pairs 1 unknown 0 first gap 5 q 1 mask 1
+p 2 classes 1 pairs 2 steps 21
+either   max 6 q 2 phase 1 failing classes 0 pairs 0 unknown 0
+both     max 12 q 2 phase 1 failing classes 0 pairs 0 unknown 0
+common   max 0 q 0 phase 0 failing classes 1 pairs 2 unknown 0 first gap 21 q 2 mask 3
+detected max 0 q 0 phase 0 failing classes 1 pairs 2 unknown 0 first gap 21 q 2 mask 3
+p 4 classes 2 pairs 8 steps 378
+either   max 12 q 8 phase 2 failing classes 0 pairs 0 unknown 0
+both     max 33 q e phase 1 failing classes 0 pairs 0 unknown 0
+common   max 106 q e phase 0 failing classes 1 pairs 1 unknown 0 first gap 88 q 8 mask 4
+detected max 290 q e phase 2 failing classes 1 pairs 2 unknown 0 first gap 88 q 8 mask 5
+p 8 classes 16 pairs 128 steps 5442
+either   max 19 q c8 phase 1 failing classes 0 pairs 0 unknown 0
+both     max 43 q a4 phase 7 failing classes 0 pairs 0 unknown 0
+common   max 353 q 80 phase 4 failing classes 0 pairs 0 unknown 0
+detected max 583 q e0 phase 5 failing classes 0 pairs 0 unknown 0
+p 16 classes 2048 pairs 32768 steps 1118633
+either   max 35 q cee8 phase 13 failing classes 0 pairs 0 unknown 0
+both     max 69 q e4a8 phase 9 failing classes 0 pairs 0 unknown 0
+common   max 743 q fb30 phase 0 failing classes 0 pairs 0 unknown 0
+detected max 1670 q d930 phase 1 failing classes 0 pairs 0 unknown 0
+p 32 classes 67108864 pairs 2147483648 steps 43991738420
+either   max 70 q bbcf2ad4 phase 9 failing classes 0 pairs 0 unknown 0
+both     max 152 q 9a49d190 phase 18 failing classes 0 pairs 0 unknown 0
+common   max 1531 q 9f5d7400 phase 18 failing classes 0 pairs 0 unknown 0
+detected max 3566 q be9f9278 phase 12 failing classes 0 pairs 0 unknown 0

@@ -1,0 +1,54 @@
+p 1 classes 1
+max 3 driver 0 phase 0 misses 0
+max 5 driver 0 phase 0 misses 0
+max 0 driver 0 phase 0 misses 1
+max 0 driver 0 phase 0 misses 1
+max 3 driver 0 phase 0 misses 0
+max 0 driver 0 phase 0 misses 1
+max 0 driver 0 phase 0 misses 1
+max 0 driver 0 phase 0 misses 1
+p 2 classes 1
+max 6 driver 0 phase 1 misses 0
+max 12 driver 0 phase 1 misses 0
+max 0 driver 0 phase 0 misses 2
+max 0 driver 0 phase 0 misses 2
+max 6 driver 0 phase 1 misses 0
+max 19 driver 0 phase 0 misses 0
+max 0 driver 0 phase 0 misses 2
+max 0 driver 0 phase 0 misses 2
+p 4 classes 2
+max 12 driver 0 phase 2 misses 0
+max 33 driver 2 phase 3 misses 0
+max 106 driver 2 phase 2 misses 1
+max 290 driver 2 phase 0 misses 2
+max 12 driver 0 phase 2 misses 0
+max 33 driver 2 phase 3 misses 0
+max 106 driver 2 phase 2 misses 1
+max 290 driver 2 phase 0 misses 2
+p 8 classes 16
+max 19 driver 8 phase 5 misses 0
+max 43 driver 18 phase 4 misses 0
+max 353 driver 0 phase 4 misses 0
+max 583 driver 2 phase 7 misses 0
+max 19 driver 8 phase 5 misses 0
+max 62 driver 0 phase 4 misses 0
+max 353 driver 0 phase 4 misses 0
+max 700 driver c phase 5 misses 0
+p 16 classes 2048
+max 35 driver 8b4 phase 9 misses 0
+max 69 driver b8c phase 5 misses 0
+max 743 driver 56e phase 11 misses 0
+max 1670 driver 48e phase 12 misses 0
+max 37 driver 4de phase 15 misses 0
+max 93 driver e phase 2 misses 0
+max 743 driver 56e phase 11 misses 0
+max 1670 driver 48e phase 12 misses 0
+p 32 classes 67108864
+max 70 driver 1466ce5a phase 18 misses 0
+max 152 driver 7638b08 phase 13 misses 0
+max 1531 driver 1d4d34 phase 7 misses 0
+max 3566 driver d4eae3a phase 8 misses 0
+max 88 driver 6388f8 phase 4 misses 0
+max 186 driver 89da6a6 phase 10 misses 0
+max 1531 driver 1d4d34 phase 7 misses 0
+max 3622 driver 14dcd25a phase 25 misses 0
