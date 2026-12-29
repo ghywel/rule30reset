@@ -1,0 +1,7 @@
+P=32 either_rec_70    half=0x1466ce5a phase=18 hit_s=70 hit_s+32=80 either=70 both=80 next_white=>200000
+P=32 both_rec_152     half=0x07638b08 phase=13 hit_s=152 hit_s+32=16 either=16 both=152 next_white=>200000
+P=32 e010_rec_88      half=0x006388f8 phase= 4 hit_s=18 hit_s+32=12 either=12 both=18 next_white=>200000
+P=32 zero_driver      half=0x00000000 phase= 0 hit_s=3 hit_s+32=7 either=3 both=7 next_white=>200000
+P=64 ext P32_1466ce5a_18  suffix=0x2634a28c best_either=73 half=0x2634a28cdfe61b4c white_before_hit=0 next_white=>5000
+P=64 ext R435_c0_13       suffix=0x2d3dd2c2 best_either=57 half=0x2d3dd2c237ed4764 white_before_hit=0 next_white=>5000
+P=64 free_search best_either=58 phase=25 half=0x6b7513604864968f

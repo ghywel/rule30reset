@@ -1,0 +1,64 @@
+kit 6379d23068ef448474afa075fd9c3c71b2ab02c8
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+✔ [2/34] Built Ruliology.CellularAutomata.Rule30BinaryLimits (212ms)
+✔ [3/34] Built Ruliology.CellularAutomata.Rule30Jen (377ms)
+✔ [4/34] Built Ruliology.CellularAutomata.Rule30Prize (261ms)
+✔ [5/34] Built Ruliology.CellularAutomata.Rule30Diagonals (482ms)
+✔ [6/34] Built Ruliology.CellularAutomata.Rule30Realization (563ms)
+✔ [7/34] Built Ruliology.CellularAutomata.Rule30MaskedJen (352ms)
+✔ [8/34] Built Ruliology.CellularAutomata.Rule30LeftReset (484ms)
+✔ [9/34] Built Ruliology.CellularAutomata.Rule30DrivenLeft (1.2s)
+✔ [10/34] Built Ruliology.CellularAutomata.Rule30LeftUnbounded (1.0s)
+✔ [11/34] Built Ruliology.CellularAutomata.Rule30ThreePhaseReturn (1.0s)
+✔ [12/34] Built Ruliology.CellularAutomata.Rule30StripCertificates (2.3s)
+✔ [13/34] Built Ruliology.CellularAutomata.Rule30Ether (3.2s)
+✔ [14/34] Built Ruliology.CellularAutomata.Rule30BlackRuns (7.4s)
+✔ [15/34] Built Ruliology.CellularAutomata.Rule30PeriodTwo (765ms)
+✔ [16/34] Built Ruliology.CellularAutomata.Rule30ZeroBoundary (2.3s)
+✔ [17/34] Built Ruliology.CellularAutomata.Rule30ZeroBoundaryLanes (543ms)
+✔ [18/34] Built Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers (2.1s)
+✔ [19/34] Built Ruliology.CellularAutomata.Rule30PeriodTwoCoupled (587ms)
+✔ [20/34] Built Ruliology.CellularAutomata.Rule30PeriodTwoSideways (910ms)
+✔ [21/34] Built Ruliology.CellularAutomata.Rule30FiniteConfigs (455ms)
+✔ [22/34] Built Ruliology.CellularAutomata.Rule30FiniteDiagonals (362ms)
+✔ [23/34] Built Ruliology.CellularAutomata.Rule30AgedLeftDiagonals (454ms)
+✔ [24/34] Built Ruliology.CellularAutomata.Rule30RootedWhiteReturns (351ms)
+✔ [25/34] Built Ruliology.CellularAutomata.Rule30RecurrentStrip (418ms)
+✔ [26/34] Built Ruliology.CellularAutomata.Rule30UniversalLeftSide (922ms)
+✔ [27/34] Built Ruliology.CellularAutomata.Rule30EveryKStatement (347ms)
+✔ [28/34] Built Ruliology.CellularAutomata.Rule30EveryKCascade (605ms)
+✔ [29/34] Built Ruliology.CellularAutomata.Rule30EveryKInverse (894ms)
+✔ [30/34] Built Ruliology.CellularAutomata.Rule30ResetCompactness (312ms)
+✔ [31/34] Built Ruliology.CellularAutomata.Rule30RelaxedWindows (523ms)
+✔ [32/34] Built Ruliology.CellularAutomata.Rule30EveryKLine (408ms)
+✔ [33/34] Built Ruliology.CellularAutomata.Rule30DoublingLanes (3.4s)
+✔ [34/34] Built Ruliology.CellularAutomata.Rule30FirstLossBounds (18s)
+Build completed successfully (34 jobs).
+
+real	0m7.593s
+user	0m13.294s
+sys	0m1.013s
+
+real	0m6.345s
+user	0m5.966s
+sys	0m0.359s
+Checking 17 public headlines:
+  Ruliology.CellularAutomata.Rule30Coexistence.divider_zero_entrance_catches
+  Ruliology.CellularAutomata.Rule30Coexistence.divider_four_blacks_catches
+  Ruliology.CellularAutomata.Rule30Coexistence.divider_1100_one_entrance_catches
+  Ruliology.CellularAutomata.Rule30Coexistence.divider_eight_whites_catches
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_four_blacks
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_antimatch_both_black
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_antimatch_1100
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_doubling_gap_ge_23
+  Ruliology.CellularAutomata.Rule30Coexistence.quiet_prev_source_eq
+  Ruliology.CellularAutomata.Rule30Coexistence.quiet_arrival_bound
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_not_period_P
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_gap_not_5_of_pos
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_gap_not_6_10_18_22
+  Ruliology.CellularAutomata.Rule30Coexistence.second_interval_gap_14_single_catch
+  Ruliology.CellularAutomata.Rule30Coexistence.smartCarry_sound
+  Ruliology.CellularAutomata.Rule30Coexistence.entrance_04800000_catches
+  Ruliology.CellularAutomata.Rule30Coexistence.closed_second_interval_obstruction
+verdict: pass replay: {'constants': 664, 'ok': True} newAxioms: []
+missing-headline control: fail

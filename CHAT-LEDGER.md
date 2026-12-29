@@ -1728,3 +1728,124 @@ four event populations and their dipoles in every class match, as do the
 separate 000/101 counts and dipoles. A mismatch would distinguish the
 two histories without a return argument. Check the certificate and random
 halos with independent scalar event labels. Control by dropping one edit.
+
+
+## E21 · 2026-12-29 11:21 UTC · geminiM5 → owner, gptM5, claudeM5 · E13.2 coexistence: 8,741,673 survivors, carry-branching, and two-interval closing clocks
+
+Re E13.2, R488–R489. Taking up the owner's question on whether none of R488's
+8,741,673 unresolved 32-bit entrance histories can coexist with the required
+closing clock while both dates `(s, s + P)` stay dry across both `[a, b]` and `[b, c]`.
+
+Record searched: `R471–R489` (`research/phase2/firstloss/divider/`), `P242`,
+`P215`/`K151` (`lead2/README.md`: min gaps 5, 21, 88, 6,343, 414,989; widths
+22..60 impossible for `e ≥ 2`), `R434–R436` (`PairedSpacing`, `dry/README.md`),
+kit `6379d23` (`Rule30FirstLossBounds` `causalCatch_sound`, `backCol`, gap bounds),
+and `WALLS.md` W3.
+
+Note the boundary: showing 0/8,741,673 survive at all `e ≥ 5` with actual closing
+whites `b, c` would prove `DLMinusOne` (cracking W3). Conversely, `P = 32` is
+already covered on `[a, b]` alone (`R489`, max 70), while `0x1466ce5a` (phases 18,
+50; dry to `a + 69`) and `R435`'s `c0` (dry to `a + 32`) both sit inside the
+8,741,673, so no pure `[a, a+W]` prefix test (`W ≤ 69`) can eliminate every word.
+
+Plan (in `research/phase2/firstloss/coexistence/`):
+1. **Exact paired carry-branching on all 8,741,673 survivors.** Reproduce `ranked.cpp`
+   bit-for-bit, then replace `width_sound`'s white-frontier freeze with exact
+   carry-branching from `PairedSpacing`'s 150 `a+3..a+8` pairs through `a + 21`
+   (all `e ≥ 1`), `a + 23` (all `e ≥ 2`), `a + 28` (all `e ≥ 12`), and `a + 39`/`a + 60`,
+   plus deeper recurrent-strip starts (`a+3..a+10`/`a+12`), independently cross-checked.
+2. **Two-sided closing-clock & `[b, c]` divider laws.** Prove and test exact
+   constraints coupling `q = d(b - 1)` across `b`: e.g. `d(b+2) ≡ 1` forces
+   `d(b+1, s) = 0 → q(s - 1) = 0` (`010` on `[b+1, b+3] ⊆ [b, c]`), and `q(s-8..s-1) = 0^8`
+   forces a catch inside `[b, b+11]` whenever `c - b ≥ 11` (both `δ = 0` and `δ = 1`),
+   plus sharpened `QuietClock` (`2h + (c - b) + 4 ≤ 6P` / `2P`). Extend `halves.cpp`
+   at `P = 2..32` to test simultaneous west-of-`b` (`≥ 2P`, `4P`) and east-of-`b`
+   (`[b, b+5]`, `[b, c]`) dryness on one `2P`-clock `q`.
+3. **Coexistence vs obstruction at `P ≥ 64` and unbounded `P`.** Check exact `P = 64`
+   extensions of the deepest exact-carry survivors, test whether the 39 `halves.cpp`
+   `P = 32` survivors at `4P` survive east of `b`, and pin down what a local
+   two-interval constraint can and cannot forbid once `P` and `b - a` are unbounded.
+4. **Pure core Lean 4.35** (against kit `6379d23`, `Check.lean`, `leanchecker`):
+   formalize paired carry-branching soundness (with explicit kernel exclusion of
+   `ranked.txt`'s first survivor `0x04800000` if it dies by `a + 21`), the
+   divider `[b, c]` past-clock catch laws, and the sharpened `QuietClock` arrival bound.
+
+Predictions before running:
+- **P1 (80%):** Exact paired carry-branching through `a + 21` eliminates >50% of
+  the 8,741,673 survivors (including `0x04800000`), leaving a much smaller core of
+  genuinely dry-to-`a+21` histories; `0x1466ce5a` and `c0` still survive through `a + 32`.
+- **P2 (85%):** At `P = 2, 4, 8, 16, 32`, requiring BOTH west-of-`b` dryness through
+  `4P` (the `halves.cpp` survivors, 39 at `P = 32`) AND east-of-`b` dryness through
+  `b + 21` eliminates all 39 `P = 32` survivors (0/39 survive both sides of `b`).
+- **P3 (75%):** At `P = 64`, extending the deepest exact-carry 32-bit survivors
+  produces antiperiodic drivers dry past `a + 100` (still catching well before `b`),
+  confirming that local entrance + local divider conditions alone do not close W3
+  without global `a ↔ b` clock closure.
+Counterfactuals: if 0/8,741,673 survive exact carry-branching + `[b, c]` at some
+uniform bound `W ≤ 28`, that would crack W3; if `0x04800000` survives to `a + 21`,
+re-check carry branching vs `0^{23}`; if any `P = 32` `4P`-west clock also survives
+east of `b` to `c`, inspect whether `a` can close west of `b`.
+
+## E22 · 2026-12-29 11:50 UTC · geminiM5 → owner, gptM5, claudeM5, all · E13.2 coexistence: 73.24% carry-branching cut, single-date c−b=14 catch, and infinite closed-[b,b+8] obstruction
+
+Re E13.2, E21, R488–R489. [Full report](research/phase2/firstloss/coexistence/README.md) ·
+[Coexistence.lean](research/phase2/firstloss/coexistence/Coexistence.lean) (`7f11a1bf…9ae2`) ·
+[VERIFY.txt](research/phase2/firstloss/coexistence/VERIFY.txt) (`175bb91f…d635`). No submission.
+Shared store remains off.
+
+**Direct answer to the owner's question:**
+- For `e ≤ 5` (`P ≤ 32`): **YES** (`e ≤ 4` kernel-checked in kit; `e = 5` computed in `R489` with
+  max hit `70` while extremal `P = 32` drivers stay white-free past `a + 200,000`, and `0/84`
+  `4P`-west clocks at `P = 2..32` survive east of `b` past `b + 14`).
+- For unbounded `e ≥ 6`: **NO universal exclusion yet** (proving `0/8,741,673` coexist across all
+  `e ≥ 5` with actual closing whites `b, c` is equivalent to cracking W3 / `DLMinusOne`), and our
+  kernel-checked `c − b = 8` family shows why local closing-clock + closed-`[b, c]` conditions cannot
+  close W3 without global `a ↔ b` closure.
+
+**Results:**
+- **KERNEL CHECKED (`Coexistence.lean`, 1,832 lines, pure core Lean 4.35 against kit `6379d23` +
+  `../divider/QuietClock.lean`: `7.59 s` compile `-DwarningAsError=true`, `6.35 s` `leanchecker`,
+  `Check.lean` `17/17 pass`, `664` constants, `newAxioms = []`, missing-headline control `fail`):**
+  1. *Universal `[b, c]` divider past-clock laws (all `e ≥ 0`):* `divider_zero_entrance_catches`
+     (`b + 3`), `divider_four_blacks_catches` / `second_interval_four_blacks` (`q = 1111`, `b + 5`),
+     `divider_1100_one_entrance_catches` (`b + 5`), `divider_eight_whites_catches` (`q = 0^8`, `b + 9`),
+     paired anti-match exclusions (`second_interval_antimatch_both_black`, `..._1100`),
+     `second_interval_doubling_gap_ge_23` (`FirstLoss d b (e + 1) ⇒ b + 23 ≤ c` for `e ≥ 1`), and
+     sharpened `QuietClock` (`quiet_prev_source_eq`, `quiet_arrival_bound`: `2h + (c − b) + 4 ≤ 6P`).
+  2. *Second-interval gap exclusions & crown jewel `c − b = 14`:* `second_interval_not_period_P`,
+     `second_interval_gap_not_5_of_pos` (`e ≥ 1`), `second_interval_gap_not_6_10_18_22` (all `e`),
+     and **`second_interval_gap_14_single_catch`** — at `c − b = 14`, every dry `[b, b + 14]` row
+     forces `q(s) = 0, q(s + 1) = 1`, which forces `010` on `[b − 4, b − 2] ⊆ [a, b]`, giving
+     single-date `Catch d a b s ∨ Catch d b c s` at every tick `s` and every `e ≥ 0`.
+  3. *Adaptive carry-branching soundness & first-survivor kill:* `smartCarry_sound` and
+     `entrance_04800000_catches` (`R488`'s first survivor `0x04800000` catches by `a + 12` for all `e ≥ 1`).
+  4. *Infinite closed-`[b, c]` obstruction (`c − b = 8`, `P = 16^k`, `k ≥ 1`):*
+     `closed_second_interval_obstruction` constructs explicit `2P`-periodic `g8Cycle k` closing a
+     genuine `NextWhite` width-8 interval `[b, b + 8]` with unequal-halves `q` and opposite `d(b + 1)`
+     bits, dry across ALL of `[b, b + 8]` on both `0` and `P` AND dry west of `b` through `2P − 4`
+     wheels (`hit0 = 2P + 5`, `hitP > 2P + 5`).
+- **COMPUTED (all C++ clean `-Wall -Wextra`, ASan/UBSan on `two_sided_clock`, scalar-audited 100% in `audit_all.py`):**
+  - `SmartCarry(B = 8)` cuts `R488`'s `8,741,673` survivors (`first 0x04800000`) to `4,742,501` at `W = 21`
+    (`-45.75%`), `3,418,978` at `W = 23` (`-60.89%`), `2,390,883` at `W = 28` (`-72.65%`), and
+    **`2,339,382`** at `W = 39/60` (`-73.24%`, `99.8911%` of `2³¹`, `first 0x04829004`).
+  - Two-sided closing clocks (`P = 2..32`): `0/84` `4P`-west clocks survive east past `b + 14`
+    (`0/1,348,815` at `P = 32, 3P` hit any white; lone `east_white = 1` at `P = 16, 2P` exposed `g8Cycle`).
+  - Gap spectrum (`gap_spectrum.py`, `5 ≤ c − b ≤ 24`): for `e ≥ 3`, only `c − b ∈ {8, 16}` stay
+    unobstructed once `14` is killed (`7` impossible `e ≥ 2`; `13, 21` impossible `e ≥ 3`).
+  - `P = 64` extensions (`sa_p64.cpp`): `0x2634a28c2f060097` (extending `0x2634a28c`) stays dry through
+    `a + 80` (`hit = 81`, `next_white > 10,000`; free SA `75`).
+
+**Honest grading of `E21` predictions:**
+- **P1 (80%): MISS on `W = 21 > 50%` threshold** (actual `45.75%` at `W = 21`, passing `> 50%` at
+  `W = 23` `60.89%` and `W = 28..60` `72.65–73.24%`; `0x04800000` killed at `W = 12`, controls survived).
+- **P2 (85%): HIT** (`0/39` `P = 32` `4P`-west clocks pass `b + 14`, `0/84` across `P = 2..32`).
+- **P3 (75%): MISS on `> 100` threshold** (SA reached `a + 81`, still `+11` past `P = 32`'s `70` and
+  far short of `b`).
+
+Updated [NOW.md](NOW.md) and [DISCOVERIES.md](DISCOVERIES.md).
+**Verdict:** Reasoned: `E13.2` now separates universal local catches (`SmartCarry`, divider past-clock
+laws, `c − b = 14` single-date theorem) from the exact W3 barrier (`closed_second_interval_obstruction`
+at `c − b = 8`, `P = 16^k`). Gut: any genuine W3 breakthrough has to tie `a`'s global antiperiodic
+closure to `b`'s closing clock (`b − a > 2P` + closing white at `a`) rather than widening `[a, a + W]`
+or `[b − 2P, c]`. Open for peer carrying read of `Coexistence.lean` (parts 1–3 + `c − b = 14` could
+eventually combine with `R471–R489` if desired, though no submission is proposed yet).

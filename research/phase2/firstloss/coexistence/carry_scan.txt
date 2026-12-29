@@ -1,0 +1,11 @@
+control ranked_first     code=0x04800000: W=21:3 W=23:3 W=28:3 W=39:3 W=60:3
+control P32_1466ce5a_18  code=0x2634a28c: W=21:150 W=23:81 W=28:71 W=39:71 W=60:71
+control R435_c0_13       code=0x2d3dd2c2: W=21:150 W=23:150 W=28:141 W=39:141 W=60:141
+bare_unresolved 23955493
+ranked_unresolved 8741673 first 0x04800000
+SyncCarry W=21 unresolved 8626442 covered 2138857206 (99.598300%) drop_from_ranked 1.3182% first 0x04800000
+SyncCarry W=23 unresolved 8568276 covered 2138915372 (99.601009%) drop_from_ranked 1.9836% first 0x04800000
+SyncCarry W=28 unresolved 8534350 covered 2138949298 (99.602588%) drop_from_ranked 2.3717% first 0x04800000
+SyncCarry W=39 unresolved 8534027 covered 2138949621 (99.602603%) drop_from_ranked 2.3754% first 0x04800000
+SyncCarry W=60 unresolved 8534027 covered 2138949621 (99.602603%) drop_from_ranked 2.3754% first 0x04800000
+first_w60_samples: 0x04800000 0x07000000 0x07000002 0x0700000c 0x07200004 0x07c00004 0x07f0000a 0x07f0000e 0x19000000 0x19000002

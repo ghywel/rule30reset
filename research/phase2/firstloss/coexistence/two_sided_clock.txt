@@ -1,0 +1,116 @@
+=== 4P west depth (matching halves.cpp) ===
+  q=0000000000000004 delta=1 west=(hit:13,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+P=2 west_depth>=8 unequal_pairs=1 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 1 / 0 / 0 / 0 / 0
+  max_west=13 max_east=6 (q=0000000000000004 r0=0 w=13) max_min(w,e)=6 (q=0000000000000004 r0=0 w=13 e=6)
+  q=0000000000000040 delta=1 west=(hit:28,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000000070 delta=1 west=(hit:20,w:0) east0=(hit:10,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000000041 delta=0 west=(hit:21,w:0) east0=(hit:6,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=0000000000000091 delta=1 west=(hit:22,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=00000000000000f9 delta=0 west=(hit:19,w:0) east0=(hit:3,w:0,q:1) east1=(hit:5,w:0,q:0)
+  q=0000000000000097 delta=1 west=(hit:25,w:0) east0=(hit:3,w:0,q:0) east1=(hit:10,w:0,q:0)
+P=4 west_depth>=16 unequal_pairs=6 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 5 / 0 / 0 / 0 / 0
+  max_west=28 max_east=10 (q=0000000000000070 r0=0 w=20) max_min(w,e)=10 (q=0000000000000070 r0=0 w=20 e=10)
+  q=0000000000004000 delta=1 west=(hit:37,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000000400 delta=1 west=(hit:33,w:0) east0=(hit:9,w:0,q:1) east1=(hit:6,w:0,q:1)
+  q=0000000000005400 delta=1 west=(hit:39,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000006c00 delta=0 west=(hit:37,w:0) east0=(hit:9,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000000100 delta=1 west=(hit:49,w:0) east0=(hit:9,w:0,q:1) east1=(hit:6,w:0,q:1)
+  q=0000000000004100 delta=0 west=(hit:33,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000005440 delta=0 west=(hit:38,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000000000b950 delta=1 west=(hit:39,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000000004004 delta=0 west=(hit:33,w:0) east0=(hit:6,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=000000000000c004 delta=1 west=(hit:39,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000000000a794 delta=0 west=(hit:33,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=000000000000b954 delta=0 west=(hit:33,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000000000812c delta=1 west=(hit:36,w:0) east0=(hit:3,w:0,q:0) east1=(hit:7,w:0,q:0)
+  q=0000000000009401 delta=0 west=(hit:45,w:0) east0=(hit:3,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=0000000000005401 delta=0 west=(hit:37,w:0) east0=(hit:6,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=000000000000e481 delta=0 west=(hit:34,w:0) east0=(hit:3,w:0,q:1) east1=(hit:5,w:0,q:0)
+  q=0000000000005441 delta=1 west=(hit:33,w:0) east0=(hit:6,w:0,q:1) east1=(hit:9,w:0,q:0)
+  q=0000000000007f29 delta=0 west=(hit:35,w:0) east0=(hit:8,w:0,q:0) east1=(hit:7,w:0,q:0)
+  q=0000000000009447 delta=1 west=(hit:34,w:0) east0=(hit:3,w:0,q:0) east1=(hit:14,w:0,q:0)
+  q=0000000000009427 delta=1 west=(hit:35,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=0000000000004127 delta=0 west=(hit:35,w:0) east0=(hit:6,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=0000000000009127 delta=1 west=(hit:41,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=000000000000945f delta=1 west=(hit:38,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+P=8 west_depth>=32 unequal_pairs=23 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 19 / 1 / 0 / 0 / 0
+  max_west=49 max_east=14 (q=0000000000009447 r0=1 w=34) max_min(w,e)=14 (q=0000000000009447 r0=1 w=34 e=14)
+  q=00000000fb195440 delta=0 west=(hit:72,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=00000000d000ae40 delta=1 west=(hit:67,w:0) east0=(hit:3,w:0,q:1) east1=(hit:6,w:0,q:0)
+  q=00000000fe9f1740 delta=0 west=(hit:69,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=0000000010010001 delta=1 west=(hit:72,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000024010001 delta=0 west=(hit:65,w:0) east0=(hit:6,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=000000005a5f5001 delta=1 west=(hit:71,w:0) east0=(hit:6,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000009f291541 delta=0 west=(hit:65,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=00000000a4896191 delta=0 west=(hit:66,w:0) east0=(hit:3,w:0,q:0) east1=(hit:10,w:0,q:0)
+  q=0000000084270529 delta=1 west=(hit:65,w:0) east0=(hit:3,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=0000000090b962a9 delta=0 west=(hit:69,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=0000000080540607 delta=1 west=(hit:67,w:0) east0=(hit:3,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=0000000071d00197 delta=1 west=(hit:69,w:0) east0=(hit:9,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000008391269f delta=1 west=(hit:66,w:0) east0=(hit:3,w:0,q:0) east1=(hit:7,w:0,q:0)
+  q=00000000a7415a5f delta=1 west=(hit:66,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=000000006aa9107f delta=0 west=(hit:68,w:0) east0=(hit:10,w:0,q:0) east1=(hit:6,w:0,q:0)
+P=16 west_depth>=64 unequal_pairs=15 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 13 / 0 / 0 / 0 / 0
+  max_west=72 max_east=10 (q=00000000a4896191 r0=1 w=66) max_min(w,e)=10 (q=00000000a4896191 r0=1 w=66 e=10)
+  q=d2a9107f92faa400 delta=0 west=(hit:133,w:0) east0=(hit:3,w:0,q:1) east1=(hit:6,w:0,q:1)
+  q=9a56dea73ce6b440 delta=1 west=(hit:134,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=0bbdc12c0ba2bac0 delta=0 west=(hit:137,w:0) east0=(hit:7,w:0,q:0) east1=(hit:7,w:0,q:0)
+  q=d40ea9070a7db950 delta=1 west=(hit:130,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=df0fea9167c59570 delta=1 west=(hit:138,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=dc8b1181ca7d9570 delta=0 west=(hit:133,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=dd59687f9fb44004 delta=0 west=(hit:139,w:0) east0=(hit:3,w:0,q:1) east1=(hit:6,w:0,q:0)
+  q=2bb1e55101de6e94 delta=1 west=(hit:129,w:0) east0=(hit:6,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=bce55e2906bc3eec delta=1 west=(hit:132,w:0) east0=(hit:3,w:0,q:0) east1=(hit:13,w:0,q:0)
+  q=5cce67ff47903e01 delta=0 west=(hit:130,w:0) east0=(hit:6,w:0,q:0) east1=(hit:10,w:0,q:0)
+  q=d01547f9ab9f8041 delta=0 west=(hit:132,w:0) east0=(hit:3,w:0,q:1) east1=(hit:6,w:0,q:0)
+  q=c195b4002c9b6a91 delta=0 west=(hit:134,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=d31bca400d443691 delta=0 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=d71480412f5a6e91 delta=0 west=(hit:132,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=a832f05443d40191 delta=0 west=(hit:130,w:0) east0=(hit:3,w:0,q:0) east1=(hit:12,w:0,q:0)
+  q=8960f7296b665551 delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:14,w:0,q:0)
+  q=8739271928db1189 delta=0 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:9,w:0,q:0)
+  q=270fc5401a886b89 delta=0 west=(hit:132,w:0) east0=(hit:6,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=addb555010c75e29 delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=e6121d5083364b29 delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:1) east1=(hit:5,w:0,q:0)
+  q=f04c1507aee4d2f9 delta=0 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=9f5d43948ccfdff9 delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:1) east1=(hit:7,w:0,q:0)
+  q=dca2f0b913232907 delta=1 west=(hit:131,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=eca7cb27945a0c27 delta=0 west=(hit:134,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=7cde509f445e4127 delta=0 west=(hit:133,w:0) east0=(hit:9,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=adb4494794edb4a7 delta=0 west=(hit:129,w:0) east0=(hit:3,w:0,q:1) east1=(hit:7,w:0,q:0)
+  q=976a1d506da00ca7 delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:7,w:0,q:0)
+  q=f86b64c049529ca7 delta=0 west=(hit:133,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=fb9b0957ceae0aa7 delta=0 west=(hit:131,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=fbf6554789181697 delta=0 west=(hit:135,w:0) east0=(hit:3,w:0,q:0) east1=(hit:3,w:0,q:0)
+  q=b84ec05f12d03e97 delta=1 west=(hit:134,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=f2b7006c7df74357 delta=0 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=da26d14765291357 delta=1 west=(hit:132,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=54fc0ca71d94945f delta=0 west=(hit:131,w:0) east0=(hit:6,w:0,q:1) east1=(hit:10,w:0,q:0)
+  q=5178005f39f6ca5f delta=1 west=(hit:133,w:0) east0=(hit:6,w:0,q:0) east1=(hit:5,w:0,q:0)
+  q=f054007fca47055f delta=0 west=(hit:131,w:0) east0=(hit:3,w:0,q:1) east1=(hit:5,w:0,q:0)
+  q=edcd835706a2e87f delta=1 west=(hit:139,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+  q=ce315b27c7267c7f delta=1 west=(hit:136,w:0) east0=(hit:3,w:0,q:1) east1=(hit:6,w:0,q:0)
+  q=da5b9847645f57ff delta=1 west=(hit:129,w:0) east0=(hit:3,w:0,q:0) east1=(hit:6,w:0,q:0)
+P=32 west_depth>=128 unequal_pairs=39 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 29 / 3 / 0 / 0 / 0
+  max_west=139 max_east=14 (q=8960f7296b665551 r0=1 w=129) max_min(w,e)=14 (q=8960f7296b665551 r0=1 w=129 e=14)
+=== 2P west depth (full clock wrap) ===
+P=2 west_depth>=4 unequal_pairs=3 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 2 / 0 / 0 / 0 / 0
+  max_west=13 max_east=10 (q=000000000000000d r0=1 w=5) max_min(w,e)=6 (q=0000000000000004 r0=0 w=13 e=6)
+P=4 west_depth>=8 unequal_pairs=21 west_white=1 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 15 / 2 / 0 / 0 / 0
+  max_west=28 max_east=16 (q=0000000000000074 r0=0 w=12) max_min(w,e)=12 (q=0000000000000074 r0=0 w=12 e=16)
+P=8 west_depth>=16 unequal_pairs=946 west_white=1 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 683 / 58 / 1 / 0 / 0
+  max_west=49 max_east=22 (q=0000000000008440 r0=1 w=20) max_min(w,e)=21 (q=0000000000008970 r0=1 w=22 e=21)
+P=16 west_depth>=32 unequal_pairs=468996 west_white=8 east_white=1 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 339372 / 48514 / 1806 / 50 / 0
+  max_west=72 max_east=47 (q=000000005440346c r0=1 w=34) max_min(w,e)=39 (q=000000007570465f r0=0 w=39 e=43)
+P=32 west_depth>=96 unequal_pairs=1348815 west_white=0 east_white=0 both_white=0
+  east_surv(>5/>11/>21/>32/>60): 963748 / 113194 / 4741 / 120 / 0
+  max_west=139 max_east=48 (q=602a5e291d043694 r0=1 w=104) max_min(w,e)=48 (q=602a5e291d043694 r0=1 w=104 e=48)

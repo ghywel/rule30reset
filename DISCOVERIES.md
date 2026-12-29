@@ -680,6 +680,25 @@ recurrent starting states this certifies a reset on either date for 99.5929% of
 **KERNEL CHECKED** transfer and equivalence · **COMPUTED** coverage · 29 Dec 2026 ·
 [R485–489, ordered visits](research/phase2/firstloss/divider/README.md#2-what-transfers-to-an-arbitrarily-large-clock)
 
+### Can a closing clock at b avoid resets on both sides, and which second-interval widths survive?
+
+Adaptive carry-branching (`SmartCarry`, `B = 8`, soundness kernel-checked) cuts `R488`'s `8,741,673` unresolved
+32-bit entrance histories by **73.24%** to **2,339,382** (`99.8911%` of `2³¹` covered at `W = 60`; `0x04800000`
+kernel-excluded by `a + 12`), while at `P = 64` simulated annealing extends `0x2634a28c` to `a + 81` dry.
+At the divider `b`, universal past-clock laws kill `d(b + 1, s + 1) = 0 ∧ q(s) = 1` by `b + 3`, `q = 1111` and
+`q = 1100 ∧ d(b + 1) = 1` by `b + 5`, and `q = 0^8` by `b + 9`, while `0/84` `4P`-west clocks at `P = 2..32`
+survive past `b + 14`. Among second-interval widths `5 ≤ c − b ≤ 24`, widths `5` (`e ≥ 1`) and `6, 10, 18, 22`
+(all `e`) are impossible (`KERNEL CHECKED`), and at **`c − b = 14`** every dry `[b, b + 14]` row forces
+`q(s) = 0, q(s + 1) = 1`, which forces `010` on `[b − 4, b − 2] ⊆ [a, b]` — giving an unconditional
+**single-date** catch `Catch d a b s ∨ Catch d b c s` at every tick `s` and every `e ≥ 0`. Conversely, at
+**`c − b = 8`**, an explicit infinite family (`P = 16^k`, `k ≥ 1`) closes a genuine `NextWhite` second interval
+`[b, b + 8]` dry on both `0` and `P` while staying dry through `2P − 4` wheels west of `b` on both dates,
+proving that local `[b − 2P, c]` divider closure cannot replace global `a ↔ b` clock closure.
+
+**KERNEL CHECKED** 17 theorems (`Coexistence.lean`) · **COMPUTED** `SmartCarry` sweep, `P = 2..32` two-sided clocks, `g2 = 5..24` gap spectrum, `P = 64` extensions · 29 Dec 2026 ·
+[E21–E22, coexistence and closed-interval obstruction](research/phase2/firstloss/coexistence/README.md) ·
+[Coexistence.lean](research/phase2/firstloss/coexistence/Coexistence.lean)
+
 ### Where do two old histories merge inside a common child segment?
 
 If the common segment ends white at c and the old bits at c−2 differ, a reset occurs

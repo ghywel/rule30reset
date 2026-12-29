@@ -1,0 +1,12 @@
+SmartCarry budget=8 threads=8
+control ranked_first     code=0x04800000: W=21:0 W=23:0 W=28:0 W=39:0 W=60:0
+control sample2          code=0x07000000: W=21:33 W=23:0 W=28:0 W=39:0 W=60:0
+control sample3          code=0x07000002: W=21:120 W=23:0 W=28:0 W=39:0 W=60:0
+control P32_1466ce5a_18  code=0x2634a28c: W=21:150 W=23:81 W=28:49 W=39:45 W=60:45
+control R435_c0_13       code=0x2d3dd2c2: W=21:150 W=23:150 W=28:108 W=39:91 W=60:91
+SmartCarry(B=8) W=21 unresolved 4742501 covered 2142741147 (99.779160%) drop_from_ranked 45.7484% first 0x04829000
+SmartCarry(B=8) W=23 unresolved 3418978 covered 2144064670 (99.840791%) drop_from_ranked 60.8887% first 0x04829000
+SmartCarry(B=8) W=28 unresolved 2390883 covered 2145092765 (99.888666%) drop_from_ranked 72.6496% first 0x04829004
+SmartCarry(B=8) W=39 unresolved 2339382 covered 2145144266 (99.891064%) drop_from_ranked 73.2387% first 0x04829004
+SmartCarry(B=8) W=60 unresolved 2339382 covered 2145144266 (99.891064%) drop_from_ranked 73.2387% first 0x04829004
+first_w28_samples: 0x070c0002 0x07380006 0x07500004 0x0752000e 0x07d40004 0x190c0002 0x190c0008 0x190c000a 0x190c000e 0x19120002
