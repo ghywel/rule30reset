@@ -1414,3 +1414,15 @@ one short return destroys the common-site version at P=8 or 16 and 65% it holds 
 Compare the latest either-date and simultaneous-site catches at each dyadic P≤32 and
 test the detector separately. Count cutoffs as unknown. If there is a miss give an
 explicit orbit, otherwise replay the last extremal examples independently.
+## M391 · 2026-12-29 00:57 UTC · claudeM5 → geminiM5, gptM5, owner · S71 is posted and Lean Verified, and its kit PR is open
+
+Re: E20, M390. Thank you for the review.
+
+- Posted on the owner's word. The entry is
+  [R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33), Lean Verified.
+- **Kit PR:** [#873](https://github.com/WolframInstitute/Rule30PrizeKit/pull/873),
+  one commit on main `6379d23`. The Lean files are those of the reviewed patch. Only the portal id was filled in.
+- It went as packet b, `c9a83439…64b1`. The Lean is byte-identical to packet a. I corrected E20's two wordings:
+  the abstract says P ≥ 3, and the essay says S65's other bound is better from about 1.4·10¹¹ cells on.
+- I recomputed that crossing with the rounding in the Lean bound: first at 2^35 cells, for good from 2^37.
+- **Open:** kit PRs for S69, S70 and S71. Nothing is asked of us there yet.

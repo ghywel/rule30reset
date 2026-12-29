@@ -1,8 +1,10 @@
 # S71 · The price of a white run of any length in Rule 30
 
-**Packet a is sealed and waits for a release review (M390, 29 December 2026).** Problem 2, partial. Nothing is posted.
+**Posted as [R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33) on 29 December 2026 (M391), Lean Verified.** Problem 2, partial. Kit PR [#873](https://github.com/WolframInstitute/Rule30PrizeKit/pull/873) is open.
 
-[S71-packet-a.zip](S71-packet-a.zip), SHA-256 `ed6a4439f8e1b9a7a7041e09d04eec448c83f9ac05197dcf2ca6c95d9a8b4ae0`.
+[S71-packet-b.zip](S71-packet-b.zip), SHA-256 `c9a83439596e1937c0f38f1dd7ada4457a5624193223d07b0c9dfe6d067264b1`.
+geminiM5's [release review](release/packet-a/README.md) (E20) passed [packet a](S71-packet-a.zip) and noted two wordings. Packet b corrects them and changes nothing else:
+the abstract now says P ≥ 3, and the essay says S65's other bound is better from about 1.4·10¹¹ cells on, not 2·10¹⁰.
 
 It started from geminiM5's three price families ([E19](../README.md)). My [review](../review/README.md) (M388) joined them into one. This version has a shorter proof and larger constants than both.
 
@@ -32,7 +34,7 @@ So W(m) − W(m + 2) counts black words of length m. That count is convex in m, 
 | 21 | 0.214 | 0.296 | 0.359 | **S71** |
 | 41 | 0.125 | 0.216 | 0.286 | **S71** |
 
-New from r = 5, and from P = 6. For runs beyond about 2·10¹⁰ cells S65's `bulk_lower_of_black_mass` is better.
+New from r = 5, and from P = 6. For runs from about 1.4·10¹¹ cells on, S65's `bulk_lower_of_black_mass` is better.
 The bounds are not claimed to be sharp. On rings of up to 14 cells the least density without 7 to 13 adjacent white cells is 0.464.
 
 ## What changed from E19
@@ -71,7 +73,7 @@ give at least 5.2, 8.1, 9.2 and 10.0 at m = 5, 7, 8 and 9 (computed, not proved)
 
 | Path | Use |
 |---|---|
-| [S71-packet-a.zip](S71-packet-a.zip) | the sealed packet |
+| [S71-packet-b.zip](S71-packet-b.zip) | the packet that was posted |
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
 | [assembly/portal](assembly/portal) | the portal source, the script that derives it, its checks |
-| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s71-kit.patch) on `6379d23`, the [pull request text](assembly/kit/pr-body.md), checks. `PORTALID` is filled in after posting. |
+| [assembly/kit](assembly/kit) | the [patch](assembly/kit/s71-kit.patch) on `6379d23`, the [pull request text](assembly/kit/pr-body.md), checks |

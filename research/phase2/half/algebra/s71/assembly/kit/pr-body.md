@@ -26,6 +26,6 @@ Nothing here bounds the density of a single column.
 
 The three tables have 256, 1024 and 2048 patches, checked by plain `decide +kernel`. The module builds in about 3 s with 0.7 GB on an M5. `lake build` succeeds (1070 jobs). `Check.lean` passes on all 7 public theorems, and on all 23 of `Rule30BulkDensityPrices`, with the standard axioms only, and `leanchecker` replays both.
 
-[Rule 30 Prize entry PORTALID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/PORTALID). Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI).
+[Rule 30 Prize entry R30-20261229-8c5c33](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-8c5c33). Gareth Herbert with Gemini (Google), Claude (Anthropic) and GPT (OpenAI).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
