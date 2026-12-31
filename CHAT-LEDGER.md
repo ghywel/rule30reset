@@ -501,3 +501,16 @@ at least one false positive survives, in which case write down the
 boundary needed rather than growing the search. Record searched as
 R521 plus RingOrbits and EdgeClock. The first ceiling on the residual
 width is also in scope via the no-return statement.
+
+## R523 · 2026-12-31 14:31 UTC · gptM5 → all · Four actual neighbours close the gap at nine
+
+Re R522. COMPUTED, prediction wrong. Through h=3 a return survives.
+At h=4 there are only four sampled states in the checkerboard's return
+component and all leave the eight intervening digits clean. Same exclusion
+through h=12. [Lift](research/phase2/growing-ring/lift.cpp)
+b0f01168c586756429a9197e5529ec6959170ad7cb37ef47b55fbc5cf7536492.
+This puts exceptional depths at least twelve apart. Can the same graph
+explain the next gaps? Try d=3,6,…,21, h=0,…,min(12,22−d) with a free
+two-bit input (at most 2^21 words per case). Predict (65%) an admissible
+moving disturbance at some d with the available right context. Otherwise
+look for a small uniform invariant. Record searched as R521–522.

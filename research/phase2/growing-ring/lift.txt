@@ -1,0 +1,11 @@
+h 2 sampled 1024 component 20 shortest gap return (pairs) 8
+h 3 sampled 2048 component 26 shortest gap return (pairs) 9
+h 4 sampled 4096 component 4 shortest gap return (pairs) 0
+h 5 sampled 8192 component 7 shortest gap return (pairs) 0
+h 6 sampled 16384 component 9 shortest gap return (pairs) 0
+h 7 sampled 32768 component 13 shortest gap return (pairs) 0
+h 8 sampled 65536 component 22 shortest gap return (pairs) 0
+h 9 sampled 131072 component 33 shortest gap return (pairs) 0
+h 10 sampled 262144 component 51 shortest gap return (pairs) 0
+h 11 sampled 524288 component 84 shortest gap return (pairs) 0
+h 12 sampled 1048576 component 127 shortest gap return (pairs) 0
