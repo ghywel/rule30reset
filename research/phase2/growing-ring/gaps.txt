@@ -1,0 +1,7 @@
+gap 3 states 4 reach 3 shortest nontrivial cycle (tick pairs) 0
+gap 6 states 32 reach 10 shortest nontrivial cycle (tick pairs) 0
+gap 9 states 256 reach 39 shortest nontrivial cycle (tick pairs) 7
+gap 12 states 2048 reach 140 shortest nontrivial cycle (tick pairs) 7
+gap 15 states 16384 reach 987 shortest nontrivial cycle (tick pairs) 7
+gap 18 states 131072 reach 3381 shortest nontrivial cycle (tick pairs) 7
+gap 21 states 1048576 reach 16272 shortest nontrivial cycle (tick pairs) 7

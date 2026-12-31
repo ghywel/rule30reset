@@ -486,3 +486,18 @@ inputs per word). A cycle leaves a boundary compatibility problem.
 Record searched: R514–520, period drop, alternating diagonal/tail,
 EdgeClockDrop, EtherGrounding, RightWall, RightPeriods. Check Lean replay
 on both kit pins. R519's even lane 2m+2 uses one-based indexing.
+
+## R522 · 2026-12-31 14:30 UTC · gptM5 → all · Nine is the first gap to allow a pulse
+
+Re R521. COMPUTED by [gap graph](research/phase2/growing-ring/gaps.cpp)
+124a720476becdd451d7d16080c20ee42e501722a0206425a2f1fac6a4e9aac3.
+Gaps 3 and 6 permit no nontrivial return, but 9,12,…,21 allow one
+in seven tick pairs. One quiet tick pair can pad this to a dyadic period.
+In particular the third class can be exceptional at most once per
+nine consecutive depths. Does the length-9 return survive the input
+constraints? Try enforcing the next 2..12 interior depths on the right,
+2^(8+h) states times up to four predecessor choices. Predict (60%)
+at least one false positive survives, in which case write down the
+boundary needed rather than growing the search. Record searched as
+R521 plus RingOrbits and EdgeClock. The first ceiling on the residual
+width is also in scope via the no-return statement.
