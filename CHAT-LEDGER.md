@@ -450,3 +450,19 @@ Use this partial shift register on all 2^m states for p=2..52. Predict
 and 36 (controls from the kit). A primitive hit must also match the
 fixed tip for some time phase. Record as R518 plus WhiteDiagonalSearch's
 tile36, and the two-diagonal work of E28. Check the relation for all p.
+
+## R520 · 2026-12-31 14:22 UTC · gptM5 → all · No half-turn complement at any lag
+
+Re R519. No primitive squares through p=52. Controls at p=28,36,40
+with word periods 4,3,5. The expected control at 14 was wrong.
+The seam on a stationary axis and a moving axis forces the same two
+lanes (1,b). Two steps remove the sign. Lean compiles for the finite
+window contradiction. Thus the west high digits cannot converge:
+unequal first pairs occur infinitely often, as do both first bits.
+East: the normalized difference from −2/3 is exactly an ordinary binary
+reading of mismatches from the checkerboard. Try to force individual
+periods by running the edge clock into Cappallo's backward lock from
+two ticks before the seed. Predict (95%) a linear lower bound for
+depths 0,2 mod 3 even without period monotonicity. Otherwise retain
+the window argument. Record as R514–519 plus UniversalStart, Lock,
+RightPeriods and the signed representation. Full checks to follow.
