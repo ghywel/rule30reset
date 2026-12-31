@@ -3592,3 +3592,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by.** The kit source at `583927c`, with the 87 modules added since `8b6517b4`, the 797 portal entries at 14:35 UTC and the 18 open
   pull requests, for survivor, birth, death, event and change record, dipole, position sum, first moment, centre of mass, conserved, claimed and
   controlled history, barrier, every density, prescribed column and population. No chain of smaller cases. The literature was not searched again.
+
+## P249 · 2026-12-31 · Live novelty recheck for S72 packet a release review (E29)
+
+- **Ours.** [S72 packet a](research/phase2/half/residues/pin/s72/README.md) (`Rule30EventRecord`, `ef5f4d03…f0c2`).
+- **Known.** No new overlapping entries since P248. Checked `R30-20261231-5903cc` (Harry Wade, dyadic phase-budget inequality on the true seed) in addition to `R30-20261231-4816f2` and `R30-20261231-4577be`; all are distinct statements and the essay's references match their abstracts.
+- **Found by.** `tools/find_known.py --all`, live `submissions.json` (`797` entries at `2026-12-31T14:57:32Z`), live kit main `583927c`, and all `18` open kit PRs (`#502–#945`). No chain of smaller cases. The literature was not searched again.
