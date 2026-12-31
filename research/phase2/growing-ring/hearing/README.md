@@ -61,6 +61,11 @@ over all possible additions, repeating or not, leaves very little:
 3,795,093, ends after 52 steps, and meets a black wall in three words and a white wall in one. All four happen from finite
 starts. The shortest that repeat at once have 8, 16 and 19 cells, and 17 beside a white wall ([item 9](replay.txt)).
 
+![The four repeating patterns of period 36](crystals.png)
+
+*The four patterns, 108 ticks each. The fabric outside is the same in all of them. They differ only in how it ends at the
+wall: three endings at a black wall (red line) and one at a white wall (blue line).*
+
 Settling is rare. With black, white, white, 355 of the 24,570 choices of a start through 12 cells and a phase settle, all
 on the same one of the three patterns. Of the 412 words of additions with period through 11, only 13 allow a period
 through 450, and [no other word made a start settle](feeds.txt) (all starts through 12 cells, or 10 for the words of
@@ -110,6 +115,6 @@ use the ring's own law, that the new cell is the opposite of the last one.
 
 Lean 4.35.0, C++17, Python 3. `python3 verify.py KIT OUT` builds the kit files needed from a checkout `KIT` at
 `91db39579e6fde95c75096824a8a224e342aef4a` and checks all three Lean files (50 seconds, 3 GB; [LEAN.txt](LEAN.txt)).
-`sh replay.sh OUT` repeats every computation and the picture (about a minute on ten cores); the recorded outputs are
+`sh replay.sh OUT` repeats every computation and both pictures (about a minute on ten cores); the recorded outputs are
 [replay](replay.txt), [lanes](lanes.txt), [additions](additions.txt), [wall](wall.txt) and [feeds](feeds.txt).
 [replay.py](replay.py) works straight from the picture and shares no code with the rest.

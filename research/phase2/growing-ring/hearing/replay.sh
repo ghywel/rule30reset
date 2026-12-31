@@ -5,7 +5,7 @@ set -e
 here=$(cd "$(dirname "$0")" && pwd); mkdir "$1"; out=$(cd "$1" && pwd); cd "$out"; mkdir bin
 for f in lanes wall feeds additions; do c++ -O3 -march=native -std=c++17 -o bin/$f "$here/$f.cpp" & done; wait
 python3 -I "$here/replay.py" > replay.txt &
-python3 -I "$here/picture.py" growths.png > /dev/null &
+python3 -I "$here/picture.py" . &
 bin/additions 11 > additions.txt &
 for a in "14 0111" "28 0111" "36 011" "40 00111" "42 0111" "52 01011" "52 01111" "56 0111"; do bin/wall $a; done > wall.txt
 wait
