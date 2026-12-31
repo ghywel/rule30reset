@@ -3581,3 +3581,14 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by.** `find_known`, the 788 portal entries at 19:57 UTC and the kit at `8b6517b4`, for survivor, birth, event record,
   dipole, position sum, moment, conserved, claimed, barrier (control), prescribed centre and every density. The open kit PRs by
   title. No chain of smaller cases. The literature was not searched again.
+
+## P248 · 2026-12-31 · S72, one record for every rational density (M395)
+
+- **Ours.** [S72](research/phase2/half/residues/pin/s72/README.md), the statement of P247 for every fraction a/q with 0 < a ≤ q (KERNEL CHECKED).
+- **Known, new since P247.** R30-20261231-4816f2 (Mateo Molina, kit PR #942, open) has a history of the single black cell that is changed only
+  at column −K and has a periodic centre from tick 3K + 2. It tests no totals. R30-20261231-4577be (Harry Wade, PR #937, open) recovers the true
+  centre from colour changes at sites 1 to 3 and one bit. R30-20261227-62c31a (Mateo Molina) has single-cell diagrams that each break one of the
+  eight cases of the rule and keep few black cells. Different statements.
+- **Found by.** The kit source at `583927c`, with the 87 modules added since `8b6517b4`, the 797 portal entries at 14:35 UTC and the 18 open
+  pull requests, for survivor, birth, death, event and change record, dipole, position sum, first moment, centre of mass, conserved, claimed and
+  controlled history, barrier, every density, prescribed column and population. No chain of smaller cases. The literature was not searched again.

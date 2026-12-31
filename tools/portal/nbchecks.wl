@@ -41,7 +41,8 @@ checkNotebook[packet_String, extra_Association] := Module[
     "hidden_sources" -> Length[hiddenSources[utf8File[FileNameJoin[{packet, "essay.md"}]], nb]],
     "output_cells" -> Length[outputs],
     "message_cells" -> Length[messages],
-    "failed_outputs" -> Count[outputs, Cell[c_, ___] /; ! FreeQ[c, "$Failed"]],
+    (* LeanLink drops names whose last part starts with "rec" (S72, M395); such a headline shows as KeyAbsent *)
+    "failed_outputs" -> Count[outputs, Cell[c_, ___] /; ! FreeQ[c, "$Failed" | "\"KeyAbsent\""]],
     "kernelcheck_ok" -> ! FreeQ[outputs, "KernelChecked"],
     (* METHOD section 13: the notebook goes public, so no local path may sit in it *)
     "local_paths" -> Length[Cases[nb, s_String /; StringContainsQ[s, {"/Users/", "/home/", "/private/", "C:\\Users"}], Infinity]],

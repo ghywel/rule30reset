@@ -1,0 +1,3 @@
+Rule30EventRecord.one_record
+Rule30EventRecord.one_record_every_density
+Rule30EventRecord.one_record_decides_neither

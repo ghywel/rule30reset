@@ -589,9 +589,9 @@ mathematical argument, **KERNEL CHECKED** conditional continuation for two strip
 
 A smaller construction makes the main statement **KERNEL CHECKED** from start to finish, with one record where there
 were two. The record of births, lives, deaths and empty cells, after 481 genuine ticks, fits a centre that is white from tick
-508 on. It also fits, for every fraction strictly between 0 and 1, a centre that is never periodic and has that density. Here the
+508 on. It also fits, for every fraction a/q with 0 < a ≤ q, a centre that is not eventually periodic and has that density. Here the
 counts and position sums are kept for the whole row, inside 330 cells.
-[M394, review and Lean proof](research/phase2/half/residues/pin/review/README.md).
+[M394, review and Lean proof](research/phase2/half/residues/pin/review/README.md), [S72](research/phase2/half/residues/pin/s72/README.md).
 
 ### How many ticks can a wrong history hide between true rows?
 

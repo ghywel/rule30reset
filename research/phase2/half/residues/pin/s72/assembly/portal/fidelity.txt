@@ -1,0 +1,6 @@
+ 294  auxiliary (compiler-generated)
+   3  identical (ctor)
+  38  identical (def)
+   3  identical (induct)
+  69  identical (thm)
+   2  same type and references; value differs only in auxiliaries (thm)

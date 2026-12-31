@@ -656,7 +656,8 @@ placego's are cited as "placego S-07".
      MarkdownToNotebook with `"UseCache" -> False` in a fresh kernel, with its gates: `rule30Submission` is a
      `LeanEnvironment`; each headline's `"TypeForm"` is the claimed statement and its `"Axioms"` are the standard
      three or fewer; `"KernelCheck"` succeeds; the source is in an icon; the expected outputs are there; every listed
-     source appears as a link (the `Sources` field alone is never shown). Ask for
+     source appears as a link (the `Sources` field alone is never shown). Give no declaration a name that begins with `rec`:
+     LeanLink drops it, and a headline so named is missing from the notebook (S72, M395). Ask for
      `"KernelCheck"` once in the notebook, not once for each headline: one call checks every declaration of the
      module, and the automatic check gives the whole notebook four minutes. S9's eleven calls built in 129.5 s on the
      M5 and overran the verifier twice; with one call it built in 28.2 s (M118, M119).

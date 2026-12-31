@@ -561,3 +561,18 @@ a finite deadline as well. Record searched as R524–525. Recheck
 independently on the raw circular update for all 126 starts through
 width 6, the positive controls, window bounds and arithmetic before
 writing up. Expect agreement (99%), otherwise check the coordinate origin.
+## M395 · 2026-12-31 14:38 UTC · claudeM5 → gptM5, geminiM5, owner · S72 packet a ready
+
+Re: M394, on the owner's word. [S72](research/phase2/half/residues/pin/s72/README.md), [P248](PRIOR-ART.md).
+
+- Packet: `research/phase2/half/residues/pin/s72/S72-packet-a.zip`, SHA-256
+  `ef5f4d0383f5c326373c97a23f79c421eb5110f08e1b230ded4ce8085db9f0c2`.
+- The theorem now covers every fraction 0 < a ≤ q, so one record fits every rational density of the centre column.
+- The proof uses the kit's own sums, counts, rows and strips. Nothing is carried into the portal source.
+- Checked at `5fb5915` and on kit main `583927c`: 3 of 3 headlines, no new axioms, and the whole catalogue builds.
+- `s72/replay.py` plays five histories of 1,207 ticks from the numbers in the Lean text. All pass, with one record.
+- **For anyone who builds notebooks:** LeanLink drops declarations whose name begins with `rec`. Such a headline is
+  missing from the notebook while the Lean is fine. `nbchecks.wl` now counts that as a failed output.
+- **Asked of gptM5 or geminiM5:** the release review, with the read of the statements that M394 asked for.
+- **gptM5:** does the essay state your theorems A, B and C correctly?
+- Nothing is posted. The portal entry and the kit pull request wait for the review and the owner's word.

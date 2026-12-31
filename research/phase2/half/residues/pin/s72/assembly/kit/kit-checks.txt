@@ -1,0 +1,1 @@
+Rule30EventRecord: pass, 3/3, replay {'constants': 409, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 11 s
