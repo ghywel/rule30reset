@@ -104,3 +104,21 @@ for n in range(1,10):
 seen.sort(); common=max(next(i for i in range(40) if a[i]!=b[i]) for a,b in zip(seen,seen[1:]))
 assert len(set(seen))==1022
 print('8. the',len(seen),'rings of up to 9 cells: all histories of the last cell differ, the closest two after',common,'equal letters')
+
+# 9. every repeating word that wall.cpp finds beside a wall happens from a finite start with the additions 100100...
+def grow_beside(x,v,wall):
+    r=[1]+x+[wall]
+    return [v]+[r[i-1]^(r[i]|r[i+1]) for i in range(1,len(x)+1)]
+found=[]
+for line in open(__file__.replace('replay.py','wall.txt')):
+    if ' wall beside ' not in line: continue
+    wall=int('black' in line); w=word(line.split()[-1]); W=[[wall]*36,w]      # columns from the wall outwards, 36 ticks each
+    while len(W)<200: a,c=W[-2],W[-1]; W.append([c[(t+1)%36]^(c[t]|a[t]) for t in range(36)])
+    col=lambda j,t: W[j+1][t%36]
+    n,s=next((n,s) for n in range(1,60) for s in range(36)
+             if all(col(n+t,s+t) and col(n+t,s+t+1)==col(n+t+3,s+t+4) for t in range(100)))
+    x=[col(j,s) for j in range(n)][::-1]; y=x[:]
+    for t in range(1500): assert y[-1]==w[(s+t)%36]; y=grow_beside(y,col(n+t%36,s+t+1),wall)
+    adds=''.join(str(col(n+t,s+t+1)) for t in range(3)); assert sorted(adds)==['0','0','1']
+    found.append(('black' if wall else 'white')+' wall, '+''.join(map(str,x))+' with '+adds)
+print('9. the words of period 36, each from its shortest start:',' | '.join(found))

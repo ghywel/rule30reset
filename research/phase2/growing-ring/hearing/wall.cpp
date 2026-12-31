@@ -1,40 +1,97 @@
-// ./wall P COMPANION [CAP]: can a black wall stand beside the outside pattern of this companion?
-// The columns of that pattern repeat every P ticks. Starting from every pair of neighbouring columns in it, go to the
-// right one column at a time, through all columns of period P that Rule 30 allows, and look for an all-black column
-// ("walls") and an all-white one ("white walls").
-// "tree complete" means every possibility was followed; CAP bounds the number of pairs of columns visited.
-#include <cstdio>
+// ./wall P COMPANION: every way a black or a white wall can stand beside the outside pattern of this companion.
+// The columns of that pattern repeat every P ticks. From every pair of neighbouring columns in it (one for each class
+// under a shift in time) go to the right one column at a time, through all columns of period P that Rule 30 allows, until
+// nothing fits any more. The whole tree is walked twice, listing the next columns in two different ways: all cells at
+// once, by propagating what is forced, and one cell after the other. Output: pairs of columns by depth, and for each wall
+// the word of the cell beside it, up to rotation.
+#include <atomic>
 #include <cstdint>
+#include <cstdio>
 #include <cstdlib>
-#include <cstring>
-#include <vector>
-#include <string>
+#include <map>
+#include <mutex>
 #include <set>
-using namespace std; typedef uint64_t u;
-int p; u full; static inline u sh(u w){return ((w>>1)|(w<<(p-1)))&full;}
-int main(int c,char**v){ p=atoi(v[1]); string ds=v[2]; long cap=c>3?atol(v[3]):200000000L; full=p==64?~0ULL:(1ULL<<p)-1; int r=ds.size();
-  vector<vector<int>> L; L.push_back(vector<int>(r,1)); vector<int> d(r); for(int i=0;i<r;i++)d[i]=ds[i]-'0'; L.push_back(d);
-  int K=0; for(int k=0;;k++){vector<int> e(r);for(int t=0;t<r;t++)e[t]=L[k][(t+1)%r]^(L[k][t]|L[k+1][t]);L.push_back(e); if(k+1>0&&L[k+1]==L[0]&&L[k+2]==L[1]){K=k+1;break;} if(k>200000){printf("no return\n");return 1;}}
-  auto lane=[&](long k,long t){k%=K;if(k<0)k+=K;t%=r;if(t<0)t+=r;return L[k][t];};
-  for(int k=0;k<K;k++)for(int t=0;t<r;t++)if(lane(k+p,t)!=lane(k,t+p)){printf("closure fails p=%d\n",p);return 1;}
-  vector<u> Q(K); for(int j=0;j<K;j++){u w=0;for(int t=0;t<p;t++)w|=(u)lane(j-t,t)<<t;Q[j]=w;}
-  for(int j=0;j<K;j++){u a=Q[j],b=Q[(j+1)%K],e=sh(b)^(b|a); if(e!=Q[(j+2)%K]){printf("not rule 30\n");return 1;}}
-  set<pair<u,u>> cyc; for(int j=0;j<K;j++)cyc.insert({Q[j],Q[(j+1)%K]});
-  long nodes=0,walls=0,whites=0; int maxd=0; vector<pair<pair<u,u>,int>> st; for(int j=0;j<K;j++)st.push_back({{Q[j],Q[(j+1)%K]},0}); string ex;
-  long leafs=0;
-  while(!st.empty()){ auto n=st.back();st.pop_back();u a=n.first.first,b=n.first.second;int dep=n.second;nodes++;if(dep>maxd)maxd=dep;
-    if((b)==(~sh(a)&full)&&a!=0){walls++; if(ex.empty()){for(int t=0;t<p;t++)ex+=char('0'+((a>>t)&1));ex+=" depth "+to_string(dep);}}
-    if(a!=0&&!((b^sh(a))&~a&full))whites++;
-    if(nodes>cap){printf("p=%d d=%s outside %d columns: CAP nodes %ld walls %ld white walls %ld max depth %d %s\n",p,ds.c_str(),K,nodes,walls,whites,maxd,ex.c_str());return 0;}
-    // next column x: x(t)=b(t)^a(t+1) where a(t)=0, free where a(t)=1; and x(t)=1 forces x(t+1)=!a(t)
-    u fix=(b^sh(a))&~a&full;
-    for(int x0=0;x0<2;x0++){ if(!((a)&1)&&(int)(fix&1)!=x0)continue; 
-      static u xs[70]; static int ch[70]; int t=0; u x=x0; ch[0]=-2; int pos=1; vector<int> cho(p+1,-1);
-      while(pos>=1){ if(pos==p){
-            bool ok=!((x>>(p-1))&1)||((int)(x&1)==(int)!((a>>(p-1))&1)); if(ok){ if(!cyc.count({x,a})||dep==0){ if(!cyc.count({x,a}))st.push_back({{x,a},dep+1}); } }
-            pos--; continue;}
-        int e=++cho[pos]; if(e>1){cho[pos]=-1;pos--;continue;} 
-        bool good=true; if(!((a>>pos)&1)&&(int)((fix>>pos)&1)!=e)good=false; if(good&&((x>>(pos-1))&1)&&e!=(int)!((a>>(pos-1))&1))good=false; if(!good)continue;
-        x=(x&((1ULL<<pos)-1))|((u)e<<pos); pos++; if(pos<p)cho[pos]=-1; }
-    } }
-  printf("p=%d d=%s outside %d columns: tree complete, nodes %ld, walls %ld, white walls %ld, max depth %d %s\n",p,ds.c_str(),K,nodes,walls,whites,maxd,ex.c_str()); }
+#include <string>
+#include <thread>
+#include <vector>
+using namespace std;
+typedef unsigned long long u;
+int p; u full;
+static inline u later(u w) { return ((w>>1)|(w<<(p-1)))&full; }    // bit t becomes bit t+1 of w
+static inline u earlier(u w) { return ((w<<1)|(w>>(p-1)))&full; }
+const int D = 200;
+set<pair<u,u>> outside;
+struct Tally { vector<long> n; map<string,int> black, white; Tally() : n(D,0) {} };
+string word(u a) { string s, m; for (int t=0; t<p; t++) s += char('0'+((a>>t)&1)); m = s;
+  for (int i=1; i<p; i++) m = min(m, s.substr(i)+s.substr(0,i)); return m; }
+
+// The next column x stands right of a, and b left of a. Where a(t)=0: x(t) = b(t) xor a(t+1). Where a(t)=1: x(t) is free.
+// The column x has a right neighbour itself, so x(t)=1 forces x(t+1) = 1-a(t).
+template<class F> void at_once(u a, u b, F f) {
+  u one = (b^later(a))&~a&full, zero = ~a&~one&full;
+  for (;;) {
+    u o = one|(earlier(one&~a)&full), z = zero|(earlier(one&a)&full);
+    z |= later(o)&a; z |= later(z)&~a&full;
+    if (o&z) return;
+    if (o==one && z==zero) break;
+    one = o; zero = z;
+  }
+  struct R { static void go(u open, u x, F& f) { if (!open) { f(x); return; } u l = open&-open;
+    go(open&~l, x, f); go(open&~l&~earlier(l)&~later(l), x|l, f); } };
+  R::go(full&~(one|zero), one, f);
+}
+template<class F> void cell_by_cell(u a, u b, F f) {
+  struct R { u a, b; F& f; void go(int t, u x) {
+    if (t==p) { if (!((x>>(p-1))&1) || (x&1)==(1^((a>>(p-1))&1))) f(x); return; }
+    for (u e=0; e<2; e++) {
+      if (!((a>>t)&1) && e != (((b>>t)^(a>>((t+1)%p)))&1)) continue;
+      if (t && ((x>>(t-1))&1) && e != (1^((a>>(t-1))&1))) continue;
+      go(t+1, x|(e<<t)); } } };
+  R{a,b,f}.go(0,0);
+}
+template<bool FAST> void next_columns(u a, u b, int depth, Tally& T, vector<pair<u,u>>* out);
+template<bool FAST> void visit(u a, u b, int depth, Tally& T) {
+  T.n[depth]++;
+  if (depth+1 >= D) { printf("deeper than %d\n", D); exit(1); }
+  if (a && b==(~later(a)&full)) T.black[word(a)] = depth;
+  if (a && !((b^later(a))&~a&full)) T.white[word(a)] = depth;
+  next_columns<FAST>(a, b, depth, T, nullptr);
+}
+template<bool FAST> void next_columns(u a, u b, int depth, Tally& T, vector<pair<u,u>>* out) {
+  auto f = [&](u x) { if (depth==0 && outside.count({x,a})) return;
+    if (out) out->push_back({x,a}); else visit<FAST>(x, a, depth+1, T); };
+  if (FAST) at_once(a, b, f); else cell_by_cell(a, b, f);
+}
+template<bool FAST> Tally walk(const vector<pair<u,u>>& starts) {
+  Tally all; vector<pair<u,u>> branches;
+  for (auto& q : starts) { all.n[0]++; next_columns<FAST>(q.first, q.second, 0, all, &branches); }
+  atomic<size_t> i{0}; mutex m; vector<thread> th;
+  for (int k=0; k<9; k++) th.emplace_back([&] { Tally T;
+    for (size_t j; (j=i++) < branches.size();) visit<FAST>(branches[j].first, branches[j].second, 1, T);
+    lock_guard<mutex> l(m); for (int d=0; d<D; d++) all.n[d] += T.n[d];
+    all.black.insert(T.black.begin(), T.black.end()); all.white.insert(T.white.begin(), T.white.end()); });
+  for (auto& t : th) t.join();
+  return all;
+}
+int main(int, char** v) {
+  p = atoi(v[1]); string d = v[2]; int r = d.size(); full = (1ULL<<p)-1;
+  vector<vector<int>> L(2, vector<int>(r,1)); for (int t=0; t<r; t++) L[1][t] = d[t]-'0';
+  int K = 0;
+  while (!K) { int k = L.size()-2; vector<int> e(r); for (int t=0; t<r; t++) e[t] = L[k][(t+1)%r]^(L[k][t]|L[k+1][t]);
+    L.push_back(e); if (L[k+1]==L[0] && e==L[1]) K = k+1; }
+  auto lane = [&](int k, int t) { return L[((k%K)+K)%K][t%r]; };
+  for (int k=0; k<K; k++) for (int t=0; t<r; t++) if (lane(k+p,t) != lane(k,t+p)) { printf("does not close\n"); return 1; }
+  vector<u> Q(K,0); for (int j=0; j<K; j++) for (int t=0; t<p; t++) Q[j] |= (u)lane(j-t,t)<<t;
+  for (int j=0; j<K; j++) outside.insert({Q[j], Q[(j+1)%K]});
+  vector<pair<u,u>> starts; set<pair<u,u>> seen;
+  for (int j=0; j<K; j++) { pair<u,u> q{Q[j], Q[(j+1)%K]}, s = q; bool old = false;
+    for (int i=0; i<p; i++) { old |= seen.count(s); s = {later(s.first), later(s.second)}; }
+    if (!old) { seen.insert(q); starts.push_back(q); } }
+  Tally A = walk<true>(starts), B = walk<false>(starts);
+  long n = 0; int deep = 0; for (int k=0; k<D; k++) { n += A.n[k]; if (A.n[k]) deep = k; }
+  bool same = A.n==B.n && A.black.size()==B.black.size() && A.white.size()==B.white.size();
+  printf("period %d, companion %s: complete, %ld pairs of columns up to a shift in time, depth %d, %zu black walls, %zu white walls; second listing %s\n",
+    p, d.c_str(), n, deep, A.black.size(), A.white.size(), same ? "agrees" : "DISAGREES");
+  for (auto& w : A.black) printf("  black wall beside %s\n", w.first.c_str());
+  for (auto& w : A.white) printf("  white wall beside %s\n", w.first.c_str());
+}

@@ -4,8 +4,9 @@
 the owner's ring. [Proofs](Outside.lean) · [periods](Least.lean) · [hearing](Hearing.lean) · [Replay](#reproduction)
 
 **A growing Rule 30 row can settle into a repeating pattern at its fixed end, but only if the cells added at the other
-end repeat too, and never faster than every 36 ticks.** Adding black, white, white, black, white, white, … does it.
-The ring's own way of adding cells has never been seen to do it, and cannot with any period through 63.
+end repeat too, and never faster than every 36 ticks.** Adding black, white, white, black, white, white, … does it,
+and 36 is the only period through 63. The ring's own way of adding cells has never been seen to settle, and cannot with
+any period through 63.
 
 ![Three growths from the same 15 cells beside the same wall](growths.png)
 
@@ -44,23 +45,26 @@ the black far end, lane 1 is the opposite of the added cell, and each further la
 the last cell repeats every p ticks, lane p must be black again and lane p + 1 must be lane 1, p ticks later. A search
 over all possible additions, repeating or not, leaves very little:
 
-| Period p of the last cell | Additions that allow it, repeated | Beside a black wall |
-|---|---|---|
-| 14, 28, 42, 56 | black, white, white, white | impossible |
-| 36 | black, white, white | **happens** |
-| 40 | black, black, white, white, white | impossible |
-| 52 | black, white, black, white, white, or black and four whites | not decided |
-| every other p through 63 | none | impossible |
+| Period p of the last cell | Additions that allow it, repeated | Beside a black wall | Beside a white wall |
+|---|---|---|---|
+| 14, 28, 42, 56 | black, white, white, white | impossible | impossible |
+| 36 | black, white, white | **three patterns** | **one pattern** |
+| 40 | black, black, white, white, white | impossible | impossible |
+| 52 | black, white, black, white, white, or black and four whites | impossible | impossible |
+| every other p through 63 | none | impossible | impossible |
 
-Below 36 this is **KERNEL CHECKED**. The rest is **COMPUTED**: the additions by [lanes](lanes.cpp), and separately by
-[following every repeating word up to length 11](additions.cpp); the last column by [complete trees](wall.cpp) of the
-columns that fit beside the pattern. For 52 a search through 30 million pairs of columns for each of the two words met no
-wall and did not end. A white wall also fails at 14, 28, 40, 42 and 56.
+**So 36 is the only period through 63.** Below 36, beside a black wall, this is **KERNEL CHECKED**. The rest is
+**COMPUTED**. The additions come from [a search over the lanes](lanes.cpp), and separately from
+[following every repeating word up to length 11](additions.cpp). The last two columns come from
+[the whole tree of columns](wall.cpp) that fit beside each pattern, walked twice with two ways of listing them
+([counts and words](wall.txt)). At 52 the tree has 43,105,668 pairs of columns and ends after ten steps. At 36 it has
+3,795,093, ends after 52 steps, and meets a black wall in three words and a white wall in one. All four happen from finite
+starts. The shortest that repeat at once have 8, 16 and 19 cells, and 17 beside a white wall ([item 9](replay.txt)).
 
 Settling is rare. With black, white, white, 355 of the 24,570 choices of a start through 12 cells and a phase settle, all
-on the same 36 letters. Of the 412 words of additions with period through 11, only 13 allow a period through 450, and
-[no other word made a start settle](feeds.txt) (all starts through 12 cells, or 10 for the words of length 8 to 11).
-**COMPUTED.**
+on the same one of the three patterns. Of the 412 words of additions with period through 11, only 13 allow a period
+through 450, and [no other word made a start settle](feeds.txt) (all starts through 12 cells, or 10 for the words of
+length 8 to 11). **COMPUTED.**
 
 ## The ring itself
 
@@ -98,7 +102,8 @@ use the ring's own law, that the new cell is the opposite of the last one.
 
 ## Open
 
-* Can the last cell repeat every 52 ticks beside a black wall?
+* Which periods above 63 are possible beside a wall? The next that short words of additions allow are 128, 132 and 166
+  ([list](additions.txt)).
 * Does any ring start settle? By `hearing_iff` this asks whether two different rings can ever sound the same.
 
 ## Reproduction

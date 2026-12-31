@@ -1,8 +1,12 @@
-p=14 d=0111 outside 28 columns: tree complete, nodes 196, walls 0, white walls 0, max depth 1 
-p=28 d=0111 outside 28 columns: tree complete, nodes 1400, walls 0, white walls 0, max depth 1 
-p=40 d=00111 outside 8 columns: tree complete, nodes 7200, walls 0, white walls 0, max depth 3 
-p=42 d=0111 outside 28 columns: tree complete, nodes 10192, walls 0, white walls 0, max depth 1 
-p=56 d=0111 outside 28 columns: tree complete, nodes 75488, walls 0, white walls 0, max depth 1 
-p=36 d=011 outside 36 columns: CAP nodes 3000001 walls 1 white walls 0 max depth 52 010000110000101101111100110110011000 depth 14
-p=52 d=01011 outside 260 columns: CAP nodes 30000001 walls 0 white walls 0 max depth 10 
-p=52 d=01111 outside 260 columns: CAP nodes 30000001 walls 0 white walls 0 max depth 10 
+period 14, companion 0111: complete, 14 pairs of columns up to a shift in time, depth 1, 0 black walls, 0 white walls; second listing agrees
+period 28, companion 0111: complete, 100 pairs of columns up to a shift in time, depth 1, 0 black walls, 0 white walls; second listing agrees
+period 36, companion 011: complete, 3795093 pairs of columns up to a shift in time, depth 52, 3 black walls, 1 white walls; second listing agrees
+  black wall beside 000001110100011011111100001111110111
+  black wall beside 000010000110000101101111100110110011
+  black wall beside 000010101111011101010111011110110101
+  white wall beside 000111011010101111101010110100111101
+period 40, companion 00111: complete, 900 pairs of columns up to a shift in time, depth 3, 0 black walls, 0 white walls; second listing agrees
+period 42, companion 0111: complete, 728 pairs of columns up to a shift in time, depth 1, 0 black walls, 0 white walls; second listing agrees
+period 52, companion 01011: complete, 43105668 pairs of columns up to a shift in time, depth 10, 0 black walls, 0 white walls; second listing agrees
+period 52, companion 01111: complete, 43105668 pairs of columns up to a shift in time, depth 10, 0 black walls, 0 white walls; second listing agrees
+period 56, companion 0111: complete, 5392 pairs of columns up to a shift in time, depth 1, 0 black walls, 0 white walls; second listing agrees

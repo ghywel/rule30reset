@@ -3649,7 +3649,8 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 
 - **Ours.** [Any additions beside a wall](research/phase2/growing-ring/hearing/README.md). KERNEL CHECKED: what two
   repeating neighbours ask of the outside, for any row and any right side; least period 36 beside a black wall, reached
-  from 15 cells; for the prepend ring, never settling is the same as hearing the whole ring. COMPUTED through period 63.
+  from 15 cells; for the prepend ring, never settling is the same as hearing the whole ring. COMPUTED: 36 is the only period through 63, with three words
+  beside a black wall and one beside a white wall.
 - **Known.** Jen (1986), `Rule30Jen` and `Rule30DrivenLeft`. `Rule30ConstantWallComplexity` has the pyramid beside a
   constant wall, with word complexity. Mateus Felipe da Silveira Vieira's `Rule30WhiteDiagonalSearch` (`aba7a7`) treats
   one repeating column beside an endless white diagonal. It has the word of period 14 and a tile of period 36, which are

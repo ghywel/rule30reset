@@ -6,3 +6,4 @@
 6. periods 2 to 21, words of additions alive after 150 letters: {14: ['01110111', '10111011', '11011101', '11101110']}
 7. all columns that fit beside the survivor: 196 pairs at 14 ticks, 1400 at 28, none is a wall
 8. the 1022 rings of up to 9 cells: all histories of the last cell differ, the closest two after 14 equal letters
+9. the words of period 36, each from its shortest start: black wall, 1011000100000111 with 010 | black wall, 10111110 with 010 | black wall, 1011000100000111010 with 010 | white wall, 10110001000001111 with 010

@@ -588,9 +588,9 @@ excludes least periods through 52. **KERNEL CHECKED** settling and complement ex
 **Yes, but only if what is added settles too, and never faster than every 36 ticks.** Lay the prepend ring open against a
 black wall and let the cell added at the far end be anything. If the last cell repeats, the added cells repeat with a
 period of at least three. No period below 36 is possible. Adding black, white, white, repeated, gives exactly 36 from 15
-cells. For any row and any right side, two neighbouring columns that repeat ask the same of the outside, which contains
+cells, and through 63 that is the only period, with three repeating patterns beside a black wall and one beside a white one. For any row and any right side, two neighbouring columns that repeat ask the same of the outside, which contains
 Jen's theorem for neighbours. For the ring itself, *no start settles* is the same statement as *the last cell's history always gives back
-the whole ring*, and no period through 63 is possible. **KERNEL CHECKED** except the last · **COMPUTED** 63 ·
+the whole ring*, and no period through 63 is possible. **KERNEL CHECKED** · **COMPUTED** everything about 63 ·
 31 Dec 2026 · [M396, what the last cell can tell](research/phase2/growing-ring/hearing/README.md).
 
 ### Can an expanding row approach a rational number and still retain its history?
