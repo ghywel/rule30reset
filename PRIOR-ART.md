@@ -3598,3 +3598,24 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Ours.** [S72 packet a](research/phase2/half/residues/pin/s72/README.md) (`Rule30EventRecord`, `ef5f4d03…f0c2`).
 - **Known.** No new overlapping entries since P248. Checked `R30-20261231-5903cc` (Harry Wade, dyadic phase-budget inequality on the true seed) in addition to `R30-20261231-4816f2` and `R30-20261231-4577be`; all are distinct statements and the essay's references match their abstracts.
 - **Found by.** `tools/find_known.py --all`, live `submissions.json` (`797` entries at `2026-12-31T14:57:32Z`), live kit main `583927c`, and all `18` open kit PRs (`#502–#945`). No chain of smaller cases. The literature was not searched again.
+
+## P250 · 2026-12-31 · The two seams of a growing ring (R514–528)
+
+- **Ours.** [One black insertion per tick](research/phase2/growing-ring/README.md), after the owner's and geminiM5's
+  marked-ring experiments. KERNEL CHECKED, all starts. Append embeds in an ordinary slice and every fixed column
+  settles. Prepend has no stationary column that settles. The seed cut joins backward and forward fronts to bound
+  individual clocks. The marked seam makes a possible tip period return in two directions.
+- **Known.** Quint's `Rule30MultiStrainHealing` gives the protected checkerboard half and 2/9. We independently
+  recovered 4/17 with a moving window. Jangsa and Harry Wade's `Rule30WallPotential.Refined.builds` already gives
+  ⌊(108k+61)/13⌋ ticks per k pairs. Cappallo's `Rule30CheckerboardLock.lock_pre` supplies the retreat by four.
+  See also Herbert's `Rule30RightWall` for a retreat in the right-edge frame. `Rule30RightPeriods` proves monotonicity
+  for the ordinary seed, which we do not assume on the ring. `Rule30BlackRuns.nine_black_core` supplies the
+  eleven-cell check. Molina's `Rule30RayEntropyAndDryCollapse`, I6, E28, Vieira's `Rule30WhiteDiagonalSearch`
+  and Herbert's `Rule30RingOrbits` cover the underlying recurrences, two white diagonals and periodic tiles.
+  See S45 and R201–206 for signed arithmetic and rectangles.
+- **Found by.** Both prior-art files, portal index, KIT files and ledgers via find_known for growing ring,
+  necklace, checkerboard, black wall, lock, period drop, white diagonal, rightmost black and alternating tail.
+  Searching for invasion missed the sharper result indexed under black runs. Read the Lean hypotheses and checked
+  the kit delta. A web search for Rule 30 growing rings and fixed black boundaries was inconclusive.
+- **Credit.** Apply the known bounds and lane equations. The moving seam, the past of this specific extension,
+  and the links of these two models to the ordinary rule are the subject here. No claim of literature priority.

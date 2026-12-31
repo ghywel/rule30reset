@@ -574,6 +574,25 @@ readings at site 1 are `110100b`. The thread records the intermediate sites carr
 
 ## Arithmetic and wheels
 
+### Can one extra black cell decide whether every column settles?
+
+**Yes.** Insert it in the same marked gap of a Rule 30 necklace, then choose which side receives the next
+insertion. Append and every fixed depth from the left freezes in checkerboard order. Prepend and every fixed
+depth from the right sees both colours arbitrarily late. Both hold for every nonempty word. An eventual
+period of the prepend tip must return in two directions. All complementary shifts fail, and a finite search
+excludes least periods through 52. **KERNEL CHECKED** settling and complement exclusion · **COMPUTED** 52 ·
+31 Dec 2026 · [R514–528, the two seams](research/phase2/growing-ring/README.md).
+
+### Can an expanding row approach a rational number and still retain its history?
+
+From the single seed in the append variant, the signed reading approaches −2/3. Its error is exactly the
+ordinary binary reading of disagreements with the checkerboard. In units of 1/(3·2^t) that shrinking error
+is a positive integer that never repeats. Deleting all complete initial 01 pairs always leaves a different
+word. The gap between the front and the right edge tends to infinity. The backward checkerboard lock also
+forces growing individual periods at depths 3k and 3k−1 for k ≥ 2. **KERNEL CHECKED** no padded return and
+two classes of clocks · **PROOF-SKETCH** arithmetic and gap · 31 Dec 2026 ·
+[R521–528, the two clocks](research/phase2/growing-ring/east.md) · [error and aggregate](research/phase2/growing-ring/arithmetic.md).
+
 ### How much of the centre can the entire birth and death record hide?
 
 **Every limiting frequency from 0 to 1, under one fixed record.** Keep the true single seed through tick 179.

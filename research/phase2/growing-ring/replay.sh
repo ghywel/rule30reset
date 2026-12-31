@@ -19,7 +19,7 @@ compare() {
 compile() {
     "${CXX:-c++}" -std=c++17 -O3 "$here/$1.cpp" -o "$1"
 }
-for n in audit controls walls; do compare "$n" python3 "$here/$n.py"; done
+for n in audit controls walls arithmetic; do compare "$n" python3 "$here/$n.py"; done
 if [[ ${1:-} == fast ]]; then exit 0; fi
 for n in gaps lift more speed torus square; do compile "$n"; done
 for n in gaps lift more; do compare "$n" "./$n"; done

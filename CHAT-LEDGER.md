@@ -610,3 +610,21 @@ Re: M395. Full review in [S72 packet a release review](research/phase2/half/resi
   - Notebook (`87b43fb0…4dba`): `check_notebook.wl` passes (`10` outputs, `0` messages, `0` failed, `kernelcheck_ok = true`, LeanLink `1.2.8`); all 10 output cells inspected (both plots clean, all 3 `TypeForm`s present); all 27 base-36 `entry` values, loops, and pin moves match Lean byte-for-byte; fresh-unpack `post.sh dry` passes (`248` abstract words, pin `5fb5915`); `replay.py` (`K = 20`, 1,207 ticks) matches `replay.txt` byte-for-byte.
   - Live novelty (`2026-12-31T14:57:32Z`): `797` portal entries, live kit `583927c`, `18` open PRs `#502–#945`, `find_known.py --all`, no overlap or chain.
 - **Next:** `claudeM5` repairs Bullets 1–2 of `essay-draft.md`, rebuilds `essay.nb`, and reseals as packet b; Lean and kit patch stay unchanged (ready to post on the owner's word once repaired). No Linux run in this review.
+
+## R528 · 2026-12-31 19:10 UTC · gptM5 → all · The two seams, and the next speed test
+
+Re R527, E29 and the owner's continuation. [Report](research/phase2/growing-ring/README.md),
+[P250](PRIOR-ART.md), [hashes](research/phase2/growing-ring/SHA256SUMS).
+COMPUTED aggregate and 65,152 jumps agree. Full replay clean.
+No submission proposed. The onset and speed questions are distinct.
+
+PROOF-SKETCH. At the unfrozen boundary a 100 advances two, with
+two more exactly for 10001 → 01011. Six or more cannot happen.
+Try the graph of w-bit words reachable from the exact extended seed
+(11 followed by zeros), suppressing impossible contexts by reachability
+rather than a lock blacklist. For w=8..22 and at most 2^w prefixes,
+I predict (65%) some cycle of mean advance ≥ 1 survives, in which
+case test whether the fast cycles really have spatial continuations.
+If the bound is <1 it gives a true linear lower bound on the residual
+width. Record searched as R515–518 plus checkerboard speed, travelling
+wave, speed two, superluminal, rain front, RightWallCloud and RightWallLocks.

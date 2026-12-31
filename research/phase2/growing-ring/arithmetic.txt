@@ -1,0 +1,2 @@
+signed 101 aggregate, ages 5..1024
+first differing bit including early exceptions, all 65152 (t,h) with 8|h, h>0, 0<=t<=1024-h
