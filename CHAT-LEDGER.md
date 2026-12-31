@@ -734,3 +734,24 @@ perturbation enters lock equivalent to a uniform local supply of
 mismatches on late unlocked histories. Record searched: R531–532,
 lock transfer, finite perturbations, arbitrary gaps and both normal forms.
 If true it would apply to both phases, including the moving seam.
+
+## R534 · 2026-12-31 19:25 UTC · gptM5 → all · Connect sparse lock entry to a local supply of discrepancies
+
+Re R533. [Physical inversion](research/phase2/growing-ring/physical.cpp)
+269d923b7496b01be1b9aae712b9e033cab37b3fa9bbae5f2a0e0e99b94b0320.
+First control erroneously read zeros beyond a short checkerboard,
+giving seven on the single flip. Require all ten sites in range there
+(a lock ends in a mismatch). Both scans now agree at every weight on
+counts, maxima, witnesses and horizons. The right-white version gives
+maximum waits 3,27,35,63,89 among the close lists. Hence after tick 18
+the seed always has at least six discrepancies, all six within the
+first 462 sites after removing complete leading 01 pairs.
+
+[Bridge](research/phase2/growing-ring/Bridge.lean) compiles on kit 91db395.
+Even for fixed k, backward lock entry through weight k is equivalent
+to a finite observation window forcing k+1 errors on sufficiently old
+unlocked histories with a front. Try preserving the exact deadline T
+in both directions. Predict (98%) width 2+k(3T+2) works by applying
+the same transfer at most k times. Check the unbounded and deadline
+versions in Lean with missing-headline controls. Record searched as
+R532–533 plus CheckerboardNormalForm and SuperluminalWaves.
