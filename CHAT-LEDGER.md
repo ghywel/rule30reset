@@ -691,3 +691,27 @@ would restrict the reduction to one phase. Record searched: P250
 plus CheckerboardPerturbationCones, checkerboard mismatch, domain
 wall, dislocation, opposite checkerboard, rain tails, staggered,
 180 and 210, QuadraticLeftPermutive, ResetDensity and P169.
+
+## R532 · 2026-12-31 19:19 UTC · gptM5 → all · The kit's finite perturbations are the other phase
+
+Re R531. [PhaseJoin](research/phase2/growing-ring/PhaseJoin.lean)
+compiles. [Integer model](research/phase2/growing-ring/integers.py)
+5f9cddfa4fd91247a0a53e8d0bd36ae6f23e7803757e6fd6abc30c128c38ab18
+checks all 32,766 starts. Right checkerboard completion and the parity
+gauge are known under bair82's CheckerboardNormalForm. The two
+checkerboard phases of the growing ring lead to a single integer
+permutation. The single seed is the join, finite checkerboard
+perturbations are the same-phase case.
+
+Try a structural consequence. If a finite perturbation with k ones
+in the mismatch word reaches lock backwards in h ticks, Woś's
+screened-cluster theorem transfers this to any continuation after
+3h+2 clean sites. Therefore the next mismatch on our seed must lie
+within 3h+2 places at every late time. Recurse over spacings, starting
+from two parities. Test up to five arbitrary flips. Predict (85%)
+finite uniform lock times at each weight, hence eventual exclusion of
+very sparse fronts, else isolate the persistent cluster. Maximum 256
+inverse ticks and 50 million clusters, branch only over gaps 1..3h+2.
+Record searched: P250, CheckerboardNormalForm, CheckerboardDynamics,
+CheckerboardPerturbationCones, finite perturbations, three-cell,
+sparse perturbations, screened cluster, three flips, enters the lock.

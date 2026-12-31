@@ -1,0 +1,15 @@
+all 32766 nonempty starts through width 14, both inverses, both phases, canonical reduction, direct ECA numbers
+seed errors
+0 5 1 1
+1 4 1 00
+2 17 5 111
+3 16 5 0000
+4 77 25 10011
+5 28 9 1100
+6 41 13 00111
+7 136 45 111000
+8 101 33 0001011
+9 676 225 10110100
+10 689 229 001001111
+11 2032 677 1111110000
+12 2093 697 00000010011

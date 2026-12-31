@@ -39,3 +39,5 @@ def check(mod,ns,path,names):
     print(mod,len(names),'headlines',audit['replay']['constants'],'constants; missing headline rejected')
 check('GrowingRing','GrowingRing',here/'GrowingRing.lean',
       'col_ok square_window no_complement_window no_eventual_antiperiod no_constant east_cut east_locked past_lock ray_period wheel_lower no_padded_return no_four west_unfrozen'.split())
+check('PhaseJoin','PhaseJoin',here/'PhaseJoin.lean',
+      'join_cut single_cut tail_persists change_tick step_conjugacy step_reads_ring first_lock'.split())
