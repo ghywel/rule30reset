@@ -1,0 +1,22 @@
+width 10 tight 8 edges 12 potential 4
+31 1111100000 0 0 [544]
+145 1000100100 4 2 [31]
+401 1000100110 4 2 [495, 751]
+495 1111011110 0 0 [544]
+544 0000010001 0 2 [881]
+657 1000100101 4 2 [495, 751]
+751 1111011101 0 0 [544]
+881 1000111011 4 4 [145, 401, 657]
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 11 tight 11 edges 22 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 12 tight 15 edges 30 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 13 tight 21 edges 46 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 14 tight 33 edges 73 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 15 tight 52 edges 124 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]
+width 16 tight 59 edges 134 potential 4
+first ten bits [31, 145, 401, 495, 544, 657, 751, 881]

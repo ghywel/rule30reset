@@ -1,0 +1,15 @@
+w 0 words 1 hit 0 latest 0 max_width 0 burst 0 longest_travel 256 key 0 path 020202020202020202020202020202020202020202020202
+w 1 words 1 hit 1 latest 2 max_width 7 burst 4
+w 2 words 3 hit 3 latest 10 max_width 14 burst 4
+w 3 words 6 hit 6 latest 11 max_width 15 burst 6
+w 4 words 12 hit 12 latest 12 max_width 16 burst 6
+w 5 words 24 hit 24 latest 13 max_width 17 burst 6
+w 6 words 48 hit 48 latest 32 max_width 26 burst 6
+w 7 words 96 hit 96 latest 41 max_width 27 burst 6
+w 8 words 192 hit 192 latest 42 max_width 29 burst 6
+w 9 words 384 hit 384 latest 43 max_width 31 burst 6
+w 10 words 768 hit 768 latest 44 max_width 32 burst 6
+w 11 words 1536 hit 1536 latest 45 max_width 33 burst 6
+w 12 words 3072 hit 3072 latest 46 max_width 37 burst 6
+w 13 words 6144 hit 6144 latest 47 max_width 43 burst 6
+w 14 words 12288 hit 12288 latest 50 max_width 44 burst 6
