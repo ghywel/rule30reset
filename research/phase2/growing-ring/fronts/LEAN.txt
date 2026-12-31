@@ -1,0 +1,7 @@
+verify.py against the kit at 049e22e, Lean 4.35.0, 31 December 2026, 25 seconds:
+kit modules built 11
+Bridge 4 headlines, 92 constants, missing headline refused
+Splice 3 headlines, 40 constants, missing headline refused
+Speed 7 headlines, 123 constants, missing headline refused
+Mismatches 5 headlines, 53 constants, missing headline refused
+Axioms: propext, Classical.choice and Quot.sound only.

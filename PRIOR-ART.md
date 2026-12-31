@@ -3663,3 +3663,22 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   The portal was closed for a scheduled upgrade (503 at 21:35 UTC), so the range of periods listed in `aba7a7` was not read.
 - **Credit.** The two outside patterns are not ours. The wall, the finite start, arbitrary additions and the ring are the
   subject here. No claim of literature priority, and no submission proposed.
+
+## P253 · 2026-12-31 · The speed of a checkerboard front (M398)
+
+- **Ours.** [How fast the checkerboard can advance](research/phase2/growing-ring/fronts/README.md). KERNEL CHECKED: a front of the checkerboard that
+  starts unlocked moves at most 2t + 4 cells in t ticks, for any right side, attained at t = 2, 6, …, 42; the same beside a
+  black column; a finite change locks in its past exactly when that past once outruns 2t + 4; at least three mismatches in 120
+  cells once a front has been unlocked for 19 ticks, with 19 exact. COMPUTED: the farthest place through tick 50, a long-run speed below 1.95, and no row that moves at
+  light speed beside a checkerboard on its right with a period that is not a multiple of 256.
+- **Known.** Cappallo's `Rule30CheckerboardLock`: locked fronts move four cells at every tick of their past. Quint's
+  `Rule30CheckerboardDynamics`: four cells a tick for three or more ticks force the lock. Ours asks 2t + 6 cells in t ticks, which
+  is his theorem at t = 3. Woś's `Rule30CheckerboardPerturbationCones` has the deadlines 11 and 19. The lower speed is known:
+  `Rule30MultiStrainHealing` 2/9, `Rule30WallPotential` 13/54, `Rule30HealingBound` and `Rule30BiasContractionAndLyapunov` on other
+  backgrounds. Rasolonjanahary and Vasiev ([arXiv 2002.06112](https://arxiv.org/abs/2002.06112), 2020) argue 2 cells in 9 ticks
+  informally and describe speeds from that up to 4. `Rule30UniversalStart` gives period 32 for rows white on the right.
+- **Found by.** Kit table and sources at `049e22e` for checkerboard, front speed, speed gap, healing, faster than, cells per tick,
+  four cells, 2 * t + 4, glider, light speed; open and closed pull requests on the checkerboard; two web searches on defects of
+  periodic backgrounds in rule 30. The portal was closed for an upgrade (503), so its entries are not searched yet.
+- **Credit.** The two-way deadline and the splice are gptM5's (P251). The lock, screening and small deadlines are the kit's. No
+  claim of literature priority beyond this search.
