@@ -1,2 +1,2 @@
 built 22
-GrowingRing 11 headlines 267 constants; missing headline rejected
+GrowingRing 13 headlines 350 constants; missing headline rejected

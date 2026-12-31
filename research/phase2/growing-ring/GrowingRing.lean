@@ -541,4 +541,159 @@ theorem no_padded_return (h : East 1 f) (seed : f 0 0 = true)
       exact z)
   omega
 
+/-! Neither colour can freeze at *any* stationary column of the west process. -/
+
+theorem no_four (h : West n s) (t : Nat) :
+    ¬ (∀ i, t ≤ i → tip s (i+4) = tip s i) := by
+  intro per
+  apply no_eventual_antiperiod h t 1 (by decide)
+  intro u hu
+  have e := (square_window h u 4 (fun i l _ => per i (by omega))).1
+  rw [lane_step s n 2, lane_two h, lane_two h, lane_three h] at e
+  revert e
+  cases tip s (u+1) <;> cases tip s u <;> decide
+
+open Rule30BlackRuns (stepRow runBlack nine_black_core)
+
+/-- Rightward list from position j to j−l+1, with 1 on the right rim. -/
+def strip (s : History) (t j : Nat) : Nat → List Bool
+  | 0 => []
+  | l+1 => s t j :: strip s t (j-1) l
+
+theorem strip_length (s : History) (t j l : Nat) : (strip s t j l).length = l := by
+  induction l generalizing j with
+  | zero => rfl
+  | succ l ih => simp [strip,ih]
+
+theorem short_step (h : West n s) (t j l : Nat) (left : j+1 ≤ n+t) (len : l ≤ j) :
+    stepRow (s t (j+1)) (strip s t j (l+1)) = strip s (t+1) j l := by
+  induction l generalizing j with
+  | zero => rfl
+  | succ l ih =>
+    cases j with
+    | zero => omega
+    | succ j =>
+      have e := ih j (by omega) (by omega)
+      rw [strip] at e
+      rw [strip,strip,stepRow,strip,h.step _ _ (by omega)]
+      simp only [Nat.succ_ne_zero, ↓reduceIte,Nat.add_one_sub_one]
+      rw [e]
+
+theorem stay_black (h : West n s) (t j r : Nat) (left : j+1 ≤ n+t)
+    (len : r+1 ≤ j) (black : ∀ i, t ≤ i → s i (j+1) = true) :
+    runBlack r (strip s t j (2+r)) = strip s (t+r) j 2 := by
+  induction r generalizing t with
+  | zero => rfl
+  | succ r ih =>
+    have e := short_step h t j (2+r) left (by omega)
+    rw [black t (by omega)] at e
+    rw [show 2+(r+1)=2+r+1 by omega, runBlack, e, ih (t+1) (by omega) (by omega)
+      (fun i li => black i (by omega)), show t+1+r=t+(r+1) by omega]
+
+def box : Nat → List Bool → List Bool
+  | 0, x => x
+  | r+1, x => box r (stepRow true (x ++ [true]))
+
+theorem whole_step (h : West n s) (t j : Nat) (left : j+1 ≤ n+t) :
+    stepRow (s t (j+1)) (strip s t j (j+1) ++ [true]) = strip s (t+1) j (j+1) := by
+  induction j with
+  | zero =>
+    have z := h.step t 0 (by omega)
+    simp [strip, stepRow,z]
+  | succ j ih =>
+    have e := ih (by omega)
+    rw [strip,List.cons_append] at e
+    rw [strip,strip,List.cons_append,List.cons_append,stepRow,strip,h.step _ _ (by omega)]
+    simp only [Nat.succ_ne_zero, ↓reduceIte,Nat.add_one_sub_one]
+    rw [e]
+
+theorem box_ok (h : West n s) (t j r : Nat) (left : j+1 ≤ n+t)
+    (black : ∀ i, t ≤ i → s i (j+1) = true) :
+    box r (strip s t j (j+1)) = strip s (t+r) j (j+1) := by
+  induction r generalizing t with
+  | zero => rfl
+  | succ r ih =>
+    have e := whole_step h t j left
+    rw [black t (by omega)] at e
+    rw [box, e, ih (t+1) (by omega) (fun i li => black i (by omega)),
+      show t+1+r=t+(r+1) by omega]
+
+theorem tip_eq {s : History} (a b j : Nat)
+    (h : strip s a j (j+1) = strip s b j (j+1)) : tip s a = tip s b := by
+  induction j with
+  | zero => exact (List.cons.inj h).1
+  | succ j ih => exact ih (List.cons.inj h).2
+
+set_option maxHeartbeats 4000000 in
+theorem boxes : ∀ i : Fin 4, ∀ x ∈ allLists (i.val+1), box 11 x = box 7 x := by
+  decide +kernel
+
+def inner : List Bool → Bool
+  | _ :: b :: _ => b
+  | _ => false
+
+set_option maxHeartbeats 4000000 in
+theorem short_shield : ∀ i : Fin 6, ∀ x ∈ allLists (i.val+5), inner (box 9 x) = true := by
+  decide +kernel
+
+theorem west_unfrozen (h : West n s) (j t : Nat) (c : Bool) :
+    ¬ (∀ i, t ≤ i → s i j = c) := by
+  induction j using Nat.strongRecOn generalizing t c with
+  | ind j ih =>
+    intro const
+    cases j with
+    | zero => exact no_constant h t (fun i l => (const i l).trans (const t (by omega)).symm)
+    | succ j =>
+      let a := t+j+1
+      have eq (i : Nat) (hi : a ≤ i) : s i (j+1) = c := const i (by omega)
+      cases c with
+      | false =>
+        by_cases b : ∃ i, a ≤ i ∧ s i j = true
+        · obtain ⟨i,l,v⟩ := b
+          apply ih j (by omega) i true
+          intro u r
+          suffices v' : ∀ d : Nat, s (i+d) j = true by
+            simpa [show i+(u-i)=u by omega] using v' (u-i)
+          intro d
+          induction d with
+          | zero => exact v
+          | succ d w =>
+            rw [← Nat.add_assoc, h.step (i+d) j (by omega), eq _ (by omega), w]
+            rfl
+        apply ih j (by omega) a false
+        intro i hi
+        cases e : s i j with
+        | false => rfl
+        | true => exact False.elim (b ⟨i,hi,e⟩)
+      | true =>
+        by_cases bj : j < 4
+        · apply no_four h (a+7)
+          intro i li
+          have mem := mem_allLists (strip s (i-7) j (j+1))
+          rw [strip_length] at mem
+          have e := boxes ⟨j,bj⟩ _ mem
+          rw [box_ok h _ _ _ (by omega) (fun x l => eq x (by omega)),
+              box_ok h _ _ _ (by omega) (fun x l => eq x (by omega)),
+              show i-7+11=i+4 by omega,show i-7+7=i by omega] at e
+          exact tip_eq _ _ _ e
+        apply ih (j-1) (by omega) (a+9) true
+        intro i li
+        by_cases small : j < 10
+        · have mem := mem_allLists (strip s (i-9) j (j+1))
+          rw [strip_length] at mem
+          have z := short_shield ⟨j-4,by omega⟩
+          change ∀ x ∈ allLists (j-4+5), inner (box 9 x) = true at z
+          rw [show j-4+5=j+1 by omega] at z
+          have e := z _ mem
+          rw [box_ok h _ _ _ (by omega) (fun x l => eq x (by omega)),
+              show i-9+9=i by omega] at e
+          cases j with
+          | zero => omega
+          | succ j => exact e
+        have mem := mem_allLists (strip s (i-9) j (2+9))
+        rw [strip_length] at mem
+        have e := stay_black h (i-9) j 9 (by omega) (by omega) (fun x l => eq x (by omega))
+        rw [nine_black_core _ mem,show i-9+9=i by omega,strip,strip] at e
+        exact (List.cons.inj (List.cons.inj e).2).1.symm
+
 end Ruliology.CellularAutomata.Rule30GrowingRing
