@@ -486,4 +486,59 @@ theorem wheel_lower (h : East 1 f) (seed : f 0 0 = true)
   revert w
   cases cb (-(k:Int)-v) <;> decide
 
+
+/-- A constant tip would have to close the square at one, requiring
+    both the first and second lanes to be black. -/
+theorem no_constant (h : West n s) (t : Nat) :
+    ¬ (∀ i, t ≤ i → tip s i = tip s t) := by
+  intro a
+  have e := square_window h t 1 (fun i l _ =>
+    (a (i+1) (by omega)).trans (a i l).symm)
+  rw [(lanes_start h t).2, lane_two h t] at e
+  exact Bool.false_ne_true (e.2.trans e.1)
+
+/-- Equality after adding a whole number of 01 pairs on the left,
+    even just at one tick, would yield a uniform bound on all clocks. -/
+theorem no_padded_return (h : East 1 f) (seed : f 0 0 = true)
+    (t p : Nat) (hp : 0 < p) (even : p%2=0)
+    (pad : ∀ i : Int, 0 ≤ i → i < (p:Int) → f (t+p) i = cb i)
+    (copy : ∀ i : Int, 0 ≤ i → i ≤ (t:Int) → f (t+p) (i+p) = f t i) :
+    False := by
+  let x := extend 1 f
+  have left (u : Nat) (i : Int) (l : i < 0) : evol x u i = cb i :=
+    cb_left (fun j hj => by simp [x,extend,hj]) u i l
+  have edge (u : Nat) : Edge (evol x u) (1+(u:Int)) := advances (extended_edge h) u
+  have same (i : Int) : evol x (t+p) (i+p) = evol x t i := by
+    by_cases l : i < 0
+    · rw [left t i l]
+      have eq : cb (i+p) = cb i := by
+        unfold cb
+        simp only [decide_eq_decide]
+        omega
+      rw [← eq]
+      by_cases z : i+(p:Int) < 0
+      · exact left (t+p) _ z
+      exact (east_cut h (t+p) _ (by omega) (by omega)).symm.trans (pad _ (by omega) (by omega))
+    by_cases r : i ≤ (t:Int)
+    · exact (east_cut h (t+p) _ (by omega) (by omega)).symm.trans
+        ((copy i (by omega) r).trans (east_cut h t _ (by omega) (by omega)))
+    by_cases atEdge : i = 1+(t:Int)
+    · rw [atEdge, show 1+(t:Int)+p=1+((t+p:Nat):Int) by omega,(edge _).1,(edge _).1]
+    rw [(edge (t+p)).2 _ (by omega),(edge t).2 _ (by omega)]
+  have stays (u : Nat) (i : Int) : evol x (t+p+u) (i+p) = evol x (t+u) i := by
+    induction u generalizing i with
+    | zero => exact same i
+    | succ u ih =>
+      rw [← Nat.add_assoc, ← Nat.add_assoc t u 1, evol, evol,
+        show i+p-1=i-1+p by omega, show i+p+1=i+1+p by omega, ih, ih, ih]
+  have low := wheel_lower h seed (p+2) (3*(p+2)) 0 p t
+    (by omega) (.inl rfl) (.inl rfl) hp
+    (fun a ha va => by
+      rw [east_cut h _ _ (by omega) (by omega),east_cut h _ _ (by omega) (by omega)]
+      have z := stays (a-t) ((a:Int)-((3*(p+2):Nat):Int))
+      rw [show t+p+(a-t)=a+p by omega, show t+(a-t)=a by omega] at z
+      rw [show (a:Int)+p-((3*(p+2):Nat):Int)=a-((3*(p+2):Nat):Int)+p by omega]
+      exact z)
+  omega
+
 end Ruliology.CellularAutomata.Rule30GrowingRing
