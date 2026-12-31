@@ -34,11 +34,11 @@ def test(seed,T):
     # and a black point immediately after the initial word.
     a=list(seed)
     p=[i%2 for i in range(-T,0)]+a+[1]+[0]*(2*T+1)
-    w=[1]+a
+    w=[0,1]+a
     for t in range(T+1):
         assert p[T-t:T-t+len(a)+1]==a+[1]
         if t:assert p[T-t-1]==1 or t==T
-        assert w==[1]+a
+        assert w==[0,1]+a
         a=ring(a)
         w=ring(w,1)
         p=ordinary(p)
@@ -52,15 +52,16 @@ def periods(n):
     for j in range(n):
         seed=1 if j==0 else j%2
         z=[seed]
-        for i in range(2*len(b)):
+        for i in range(2*max(len(a),len(b))):
             z.append(z[-1]^(b[i%len(b)]|a[i%len(a)]))
         assert z.pop()==seed
         a,b=b,z
         p=len(b)
         while p>1 and b[:p//2]==b[p//2:p]:p//=2
         ans.append(p)
+        b=b[:max(p,len(a))]
         assert p>=2
-        if j>=1: assert all(b[t]==(t-j)%2 for t in range(j))
+        if j>=1: assert all(b[t%len(b)]==(t-j)%2 for t in range(j))
     return ans
 
 
