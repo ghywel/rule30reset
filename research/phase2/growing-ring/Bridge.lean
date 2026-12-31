@@ -135,14 +135,14 @@ private theorem cut_wt (y : Row) (n w : Nat) (h : n ≤ w) : wt (cut w y) n = wt
 /-- A finite locked model rules out the same prefix followed by a long
     clean gap on *any* history from an unlocked row. -/
 theorem next_mismatch (x : Row) (un : ∀ L, ¬ Lock x L) (t s w b : Nat) (st : s ≤ t)
-    (big : w+3*s+3 ≤ b) (front : Front (evol x t)) (hit : Hit (cut w (evol x t)) s) :
+    (big : w+3*s+2 ≤ b) (front : Front (evol x t)) (hit : Hit (cut w (evol x t)) s) :
     wt (evol x t) w < wt (evol x t) b := by
   obtain ⟨z,L,p,hl⟩ := hit
   have clean : ∀ i, (w:Int) ≤ i → evol z s i = cb i := by
     intro i h
     rw [p]
     simp [cut,show ¬i < (w:Int) by omega]
-  have loc := lock_pos_le_of_cb_right s z w L (fun i hi => clean i (by omega)) hl
+  have loc := lock_pos_le_of_cb_right s z ((w:Int)-1) L (fun i hi => clean i (by omega)) hl
   have e : evol (evol x (t-s)) s = evol x t := by
     rw [← Rule30CheckerboardPerturbationCones.evol_add,show t-s+s=t by omega]
   apply Classical.byContradiction
@@ -150,14 +150,12 @@ theorem next_mismatch (x : Row) (un : ∀ L, ¬ Lock x L) (t s w b : Nat) (st : 
   have gap := constant (evol x t) (show wt (evol x t) b ≤ wt (evol x t) w by omega)
   apply un _
   apply lock_run x (t-s) L
-  apply evol_lock_of_screened_cluster s _ z w L (by omega) _ _ _ hl
+  apply evol_lock_of_screened_cluster s _ z ((w:Int)-1) L (by omega) _ _ _ hl
   · intro i hi
     rw [e,p]
     by_cases a : i<0
     · simp [cut,front.1 i a,show ¬ 0 ≤ i by omega]
-    by_cases c : i < (w:Int)
-    · simp [cut,c,show 0 ≤ i by omega]
-    simp [cut,c,gap i (by omega) (by omega)]
+    simp [cut,show 0 ≤ i by omega,show i < (w:Int) by omega]
   · intro i h r
     rw [e]
     exact gap i (by omega) (by omega)
@@ -195,5 +193,69 @@ theorem weight_equivalence (k : Nat) : SparseLocks k ↔ LocalGrowth k :=
 
 theorem full_equivalence : (∀ k, SparseLocks k) ↔ ∀ k, LocalGrowth k := by
   simp only [weight_equivalence]
+
+def ByTime (k T : Nat) : Prop :=
+  ∀ (y : Row) (w : Nat), Front y → (∀ i, (w:Int) ≤ i → y i = cb i) →
+    wt y w ≤ k → ∃ t, t ≤ T ∧ Hit y t
+
+def Forces (k T W : Nat) : Prop :=
+  ∀ x : Row, (∀ L, ¬ Lock x L) → ∀ t : Nat, T ≤ t →
+    Front (evol x t) → k < wt (evol x t) W
+
+/-- In the reverse direction any successful window works. -/
+theorem byTime_of_forces (k T W : Nat) (f : Forces k T W) : ByTime k T := by
+  intro y w front right few
+  let z := iterPred y w T
+  have e : evol z T = y := evol_iterPred y w (fun i hi => right i (by omega)) T
+  by_cases hit : ∃ L, Lock z L
+  · obtain ⟨L,p⟩ := hit
+    exact ⟨T,Nat.le_refl _,z,L,e,p⟩
+  have many := f z (fun L p => hit ⟨L,p⟩) T (Nat.le_refl _) (e.symm ▸ front)
+  rw [e] at many
+  have := tail_bound y w right W
+  omega
+
+/-- Every additional mismatch costs at most one screening cone.
+    The time bound stays *the same* through all k iterations. -/
+theorem forces_of_byTime (k T : Nat) (h : ByTime k T) :
+    Forces k T (2+k*(3*T+2)) := by
+  induction k with
+  | zero =>
+    intro x _ t _ f
+    rcases f.2 with a|a <;> simp [wt,a] <;> omega
+  | succ k ih =>
+    have prev := ih (fun y n fr r f => h y n fr r (by omega))
+    intro x un t late front
+    rw [Nat.succ_mul]
+    let w := 2+k*(3*T+2)
+    have L : 2 ≤ w := by unfold w; omega
+    have a : k < wt (evol x t) w := prev x un t late front
+    by_cases small : wt (evol x t) w ≤ k+1
+    · have fr : Front (cut w (evol x t)) := by
+        constructor
+        · intro i hi
+          simp [cut,show ¬0 ≤ i by omega]
+        simpa [cut,show 0 < w by omega,show 1 < (w:Int) by omega] using front.2
+      obtain ⟨s,le,H⟩ := h (cut w (evol x t)) w fr
+        (by intro i hi; simp [cut,show ¬i < (w:Int) by omega])
+        (by rw [cut_wt _ _ _ (Nat.le_refl _)]; exact small)
+      have v := next_mismatch x un t s w (2+(k*(3*T+2)+(3*T+2))) (by omega)
+        (by unfold w; omega) front H
+      omega
+    have v := mono (evol x t) (show w ≤ 2+(k*(3*T+2)+(3*T+2)) by unfold w; omega)
+    omega
+
+theorem same_deadline (k T : Nat) : ByTime k T ↔ ∃ W, Forces k T W :=
+  ⟨fun h => ⟨_,forces_of_byTime k T h⟩,
+   fun ⟨W,f⟩ => byTime_of_forces k T W f⟩
+
+theorem uniform_deadline (k : Nat) : SparseLocks k ↔ ∃ T, ByTime k T := by
+  constructor
+  · intro h
+    obtain ⟨T,W,_,f⟩ := local_of_locks k h
+    exact ⟨T,byTime_of_forces k T W f⟩
+  rintro ⟨T,g⟩ y w f r a
+  obtain ⟨t,_,p⟩ := g y w f r a
+  exact ⟨t,p⟩
 
 end Ruliology.CellularAutomata.Rule30Bridge
