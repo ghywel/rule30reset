@@ -1,8 +1,6 @@
 #include <cstdio>
 #include <string>
-// Keep only rows whose first unsettled pair is not the head of a lock.
-// A true row without a locked ancestor stays in this graph. Advance the
-// maximal prefix of complete pairs immediately (jump at most 4 sites).
+// All histories. Advance the maximal prefix of complete pairs immediately (jump at most 4 sites).
 #include <vector>
 #include <iostream>
 #include <cassert>
@@ -14,7 +12,6 @@ int main(int argc,char** argv){
     int a=atoi(argv[2]),b=atoi(argv[3]);
     bool maximize=false; assert(argc==4 && w>=6 && w<=27);
     auto valid=[](int x){
-        
         return (x%4!=2 );
     };
     vector<int> d(N),pred(N,-1);
