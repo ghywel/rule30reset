@@ -1,0 +1,8 @@
+p=14 d=0111 outside 28 columns: tree complete, nodes 196, walls 0, white walls 0, max depth 1 
+p=28 d=0111 outside 28 columns: tree complete, nodes 1400, walls 0, white walls 0, max depth 1 
+p=40 d=00111 outside 8 columns: tree complete, nodes 7200, walls 0, white walls 0, max depth 3 
+p=42 d=0111 outside 28 columns: tree complete, nodes 10192, walls 0, white walls 0, max depth 1 
+p=56 d=0111 outside 28 columns: tree complete, nodes 75488, walls 0, white walls 0, max depth 1 
+p=36 d=011 outside 36 columns: CAP nodes 3000001 walls 1 white walls 0 max depth 52 010000110000101101111100110110011000 depth 14
+p=52 d=01011 outside 260 columns: CAP nodes 30000001 walls 0 white walls 0 max depth 10 
+p=52 d=01111 outside 260 columns: CAP nodes 30000001 walls 0 white walls 0 max depth 10 

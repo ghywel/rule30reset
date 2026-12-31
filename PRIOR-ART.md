@@ -3644,3 +3644,21 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Credit.** The two flip counts are controls. The recursive search uses Woś's unchanged screening radius.
   The deadline equivalence and the two-copy construction are the main structural gains here. No claim of
   literature priority or of solving the all-weight problem.
+
+## P252 · 2026-12-31 · The last cell of a growing row (M396)
+
+- **Ours.** [Any additions beside a wall](research/phase2/growing-ring/hearing/README.md). KERNEL CHECKED: what two
+  repeating neighbours ask of the outside, for any row and any right side; least period 36 beside a black wall, reached
+  from 15 cells; for the prepend ring, never settling is the same as hearing the whole ring. COMPUTED through period 63.
+- **Known.** Jen (1986), `Rule30Jen` and `Rule30DrivenLeft`. `Rule30ConstantWallComplexity` has the pyramid beside a
+  constant wall, with word complexity. Mateus Felipe da Silveira Vieira's `Rule30WhiteDiagonalSearch` (`aba7a7`) treats
+  one repeating column beside an endless white diagonal. It has the word of period 14 and a tile of period 36, which are
+  the outsides of our survivor at 14 and of our example at 36. Its checker excludes a single column, a stronger
+  conclusion, at a cost that doubles with the period: here it ran in one piece through 16, except 14. Ours needs both
+  neighbours and reaches 35. `Rule30UndisturbedStarts.apart` has two columns of one recurrent strip.
+  `Rule30DrivenWindow` builds the doubly periodic carpet from two periodic columns at a finite age.
+- **Found by.** The kit's table at `91db395` for constant or black wall, driven, adjacent columns, doubly periodic, white
+  and black diagonal, multiples of 14, Jen; `find_known.py` for the same, least period 36, growing ring and crystal.
+  The portal was closed for a scheduled upgrade (503 at 21:35 UTC), so the range of periods listed in `aba7a7` was not read.
+- **Credit.** The two outside patterns are not ours. The wall, the finite start, arbitrary additions and the ring are the
+  subject here. No claim of literature priority, and no submission proposed.

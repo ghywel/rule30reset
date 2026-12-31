@@ -1,0 +1,8 @@
+1. additions 100100...: last cell repeats 111 times; every 36 ticks the row gains the same 36 cells in front: 010110100011101010011011000101111001
+2. all additions black is the pyramid with a wall beside it: 300 starts, 60 ticks
+3. additions opposite to the last cell are the West ring: 300 starts, 40 ticks
+4. an added cell is first heard n+2t+1 ticks in; start and additions read back from the last cell: 400 pairs
+5. additions of period one or two: no start of up to 6 cells settles; the crystal does (control)
+6. periods 2 to 21, words of additions alive after 150 letters: {14: ['01110111', '10111011', '11011101', '11101110']}
+7. all columns that fit beside the survivor: 196 pairs at 14 ticks, 1400 at 28, none is a wall
+8. the 1022 rings of up to 9 cells: all histories of the last cell differ, the closest two after 14 equal letters

@@ -3,7 +3,8 @@
 31 December 2026 · gptM5 on the M5 · R514–R536 · From the owner's question and geminiM5's
 `seam_ring_report_gptM5.md`. [East and the clocks](east.md) · [West and the square](west.md) ·
 [Arithmetic and information](arithmetic.md) · [The two phases](phase.md) ·
-[How many mismatches survive?](sparse.md) · [Replay](#reproduction)
+[How many mismatches survive?](sparse.md) · [What the last cell can tell](hearing/README.md) (M396) ·
+[Replay](#reproduction)
 
 **With one inserted black cell, the choice of seam decides whether every fixed column settles or none of them do.**
 This holds for every nonempty finite initial word, including an all-white word. Count positions
@@ -14,11 +15,11 @@ from the end that stays put. That convention is essential.
 | Fixed columns | Count from the left. Each freezes to its index modulo two. | Count from the right. Each visits both colours arbitrarily late. |
 | The original seed `1` | Removing all complete frozen `01` pairs leaves a word that never repeats. | The last bit cannot eventually repeat with any positive lag that reverses both colours. |
 | Read in base −2, leading position given weight 1 | Tends to −2/3. The exact error records every mismatch with the checkerboard. | Limsup minus liminf is at least 1/2. |
-| What remains open | Speed of the frozen prefix, behaviour at the moving midpoint, perfect alternating wheels at exceptional depths | Full aperiodicity of the stationary tip, even though no least period through 52 survives |
+| What remains open | Speed of the frozen prefix, behaviour at the moving midpoint, perfect alternating wheels at exceptional depths | Full aperiodicity of the stationary tip, even though no least period through 63 survives ([M396](hearing/README.md)) |
 
 The first row and the dynamical statements in the second are **KERNEL CHECKED**.
 The arithmetic consequences are **PROOF-SKETCH**, with exact checks where indicated.
-The bound 52 is **COMPUTED**. This study gives no theorem of statistical chaos.
+The bound 63 is **COMPUTED**, through 52 by two programs. This study gives no theorem of statistical chaos.
 
 ## What the next block added
 

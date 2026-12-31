@@ -1,0 +1,12 @@
+least period 1: 2 words of additions, 16380 runs
+least period 2: 1 words of additions, 16380 runs
+least period 3: 2 words of additions, 49140 runs
+  additions 100: period 36 from 355 of 24570 starts, 1 word, e.g. 101010/2
+least period 4: 3 words of additions, 98280 runs
+least period 5: 6 words of additions, 245700 runs
+least period 6: 9 words of additions, 442260 runs
+least period 7: 18 words of additions, 1031940 runs
+least period 8: 30 words of additions, 491040 runs
+least period 9: 56 words of additions, 1031184 runs
+least period 10: 99 words of additions, 2025540 runs
+least period 11: 186 words of additions, 4186116 runs

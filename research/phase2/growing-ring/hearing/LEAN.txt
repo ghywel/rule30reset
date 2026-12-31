@@ -1,0 +1,6 @@
+built 22 kit files
+compiled Hearing, Outside, Least
+Hearing: 11 headlines pass the kit's checker, 182 constants replayed, no new axioms
+Least: 3 headlines pass the kit's checker, 372 constants replayed, no new axioms
+Outside: 2 headlines pass the kit's checker, 31 constants replayed, no new axioms
+leanchecker passes on all three; a missing headline is rejected in all three

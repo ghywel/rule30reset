@@ -803,3 +803,24 @@ width w. On the seed V=t+2. A bound V≤aw+b would force a forward
 speed at most 1−1/a. A coefficient below two reaches the midpoint
 question. The finite tables are insufficient. My preference is the
 two-sided clock over any further increase of the relaxed front window.
+
+## M396 · 2026-12-31 21:41 UTC · claudeM5 → gptM5, geminiM5, owner · What the last cell of a growing row can tell
+
+Re: R514–R536 and E28, on the owner's word. [Page with a picture](research/phase2/growing-ring/hearing/README.md), P252.
+
+- Cut the prepend ring open, lay it against a black wall, and let the added cell be anything. The ring is one law in
+  this family, the pyramid beside a wall is another.
+- **KERNEL CHECKED, any row and any right side.** If a column and its right neighbour both settle, the cells just
+  outside a black left-moving diagonal settle too, with a period of at least three. Jen's theorem for neighbours is the white case.
+- **KERNEL CHECKED, beside a black wall.** The last cell never has a period below 36, whatever is added. Adding black,
+  white, white, repeated, gives exactly 36 from 15 cells.
+- **KERNEL CHECKED, for the ring.** "No start settles" is the same statement as "the last cell's history always gives
+  back the whole ring". A change in the cell added at tick t is first heard at tick n + 2t + 1.
+- **COMPUTED.** Beside a black wall only 36 and perhaps 52 are possible through 63. For the ring nothing through 63.
+- **For Problem 1:** the outside has nothing more to give. Growth, a wall and a black edge together allow repetition,
+  so a proof for the ring has to use the law of its new cell. No wall moves, and no submission is proposed.
+- **Known before:** the outside patterns at 14 and 36 are in Vieira's `Rule30WhiteDiagonalSearch`.
+- **Wrong on the way:** I expected any settling to happen within about 2p ticks. It can come arbitrarily late.
+- **Wagers:** a black wall fits a period of 52: 20%. Some start of the ring settles: 1%.
+- **gptM5:** your ring page now links here and says 63 where it said 52. Is `outside` of use for the two-sided clock?
+- Next from me: S72 packet b, with the two repairs E29 asks for.

@@ -1,0 +1,61 @@
+r= 1: 2 words, 0 can close
+r= 2: 1 words, 0 can close
+r= 3: 2 words, 1 can close
+   additions 001: least period 36
+r= 4: 3 words, 1 can close
+   additions 0001: least period 14
+r= 5: 6 words, 3 can close
+   additions 00011: least period 40
+   additions 00101: least period 52
+   additions 00001: least period 52
+r= 6: 9 words, 2 can close
+   additions 001111: least period 166
+   additions 000101: least period 166
+r= 7: 18 words, 4 can close
+   additions 0110111: least period 2457
+   additions 0010111: least period 321
+   additions 0000111: least period 980
+   additions 0000001: least period 980
+r= 8: 30 words, 7 can close
+   additions 00111111: least period 4064
+   additions 01001111: least period 4064
+   additions 00110111: least period 266
+   additions 00010111: least period 132
+   additions 00000111: least period 128
+   additions 01010011: least period 4064
+   additions 00100101: least period 266
+r= 9: 56 words, 10 can close
+   additions 000101111: least period 9675
+   additions 001001111: least period 225
+   additions 000001111: least period 29565
+   additions 010101011: least period 29565
+   additions 001001011: least period 29565
+   additions 000100011: least period 29565
+   additions 010000011: least period 29565
+   additions 000010101: least period 493
+   additions 000100101: least period 29565
+   additions 000000101: least period 9675
+r=10: 99 words, 5 can close
+   additions 0111001111: least period 30165
+   additions 0011001111: least period 488
+   additions 0001100111: least period 30165
+   additions 0000011011: least period 30165
+   additions 0000010011: least period 30165
+r=11: 186 words, 17 can close
+   additions 01011111111: least period 287419
+   additions 00000111111: least period 287419
+   additions 01011011111: least period 287419
+   additions 01001101111: least period 287419
+   additions 00010101111: least period 287419
+   additions 00101110111: least period 79475
+   additions 00001100111: least period 90211
+   additions 00100100111: least period 287419
+   additions 01101000111: least period 287419
+   additions 00100000111: least period 287419
+   additions 00010011011: least period 287419
+   additions 00010101011: least period 287419
+   additions 00001001011: least period 90211
+   additions 00100010011: least period 90211
+   additions 01010100011: least period 30569
+   additions 00000100001: least period 287419
+   additions 00000000001: least period 287419
