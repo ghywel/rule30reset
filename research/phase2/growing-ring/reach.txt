@@ -1,0 +1,15 @@
+width 8 reachable 192 of 192 farthest 12 cycle 4/1 at 241 certified 4/1 offset 0 rounds 1
+width 9 reachable 384 of 384 farthest 15 cycle 4/1 at 369 certified 4/1 offset 0 rounds 1
+width 10 reachable 765 of 768 farthest 16 cycle 14/8 at 457 cycle 8/4 at 881 certified 8/4 offset 16 rounds 3
+width 11 reachable 1529 of 1536 farthest 21 cycle 8/4 at 657 certified 8/4 offset 16 rounds 3
+width 12 reachable 3055 of 3072 farthest 23 cycle 16/8 at 145 certified 16/8 offset 32 rounds 3
+width 13 reachable 6047 of 6144 farthest 28 cycle 8/4 at 2449 certified 8/4 offset 16 rounds 3
+width 14 reachable 11798 of 12288 farthest 29 cycle 8/4 at 6688 certified 8/4 offset 16 rounds 3
+width 15 reachable 23358 of 24576 farthest 30 cycle 8/4 at 12945 certified 8/4 offset 16 rounds 3
+width 16 reachable 45877 of 49152 farthest 33 cycle 8/4 at 27679 certified 8/4 offset 16 rounds 3
+width 17 reachable 89554 of 98304 farthest 37 cycle 8/4 at 129905 certified 8/4 offset 16 rounds 3
+width 18 reachable 175494 of 196608 farthest 40 cycle 8/4 at 206368 certified 8/4 offset 16 rounds 3
+width 19 reachable 343210 of 393216 farthest 43 cycle 16/8 at 461681 certified 16/8 offset 32 rounds 3
+width 20 reachable 670259 of 786432 farthest 44 cycle 20/11 at 643057 cycle 8/4 at 322417 certified 8/4 offset 16 rounds 3
+width 21 reachable 1308793 of 1572864 farthest 45 cycle 8/4 at 163985 certified 8/4 offset 16 rounds 3
+width 22 reachable 2553277 of 3145728 farthest 50 cycle 48/24 at 889327 certified 48/24 offset 96 rounds 3
