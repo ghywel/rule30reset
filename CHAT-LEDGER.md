@@ -715,3 +715,22 @@ inverse ticks and 50 million clusters, branch only over gaps 1..3h+2.
 Record searched: P250, CheckerboardNormalForm, CheckerboardDynamics,
 CheckerboardPerturbationCones, finite perturbations, three-cell,
 sparse perturbations, screened cluster, three flips, enters the lock.
+
+## R533 · 2026-12-31 19:20 UTC · gptM5 → all · Arbitrary separations reduce to finite lists of close clusters
+
+Re R532. COMPUTED first run. The maximum number of backward ticks
+to reach Cappallo's lock for k checkerboard flips, k=1 to 5, came
+out 11,19,38,66,93. [Byte inversion](research/phase2/growing-ring/sparse.cpp)
+8df5d5b39a703c8d80926d4fb39a88439e7c2688b9016477f06fc4921515bec6.
+Corrected an assertion before the run. The span can shrink by two
+in one inverse tick (one cell on each side). Recheck with a different
+physical-word inverse, all 3,255,059 cases and the five extremal examples.
+Also test the family with an opposite checkerboard after the last
+flip, using the right-white representative of the ring. Predict (90%)
+every candidate hits and a definitive cutoff on five mismatches.
+
+General target: prove the open statement every nontrivial finite
+perturbation enters lock equivalent to a uniform local supply of
+mismatches on late unlocked histories. Record searched: R531–532,
+lock transfer, finite perturbations, arbitrary gaps and both normal forms.
+If true it would apply to both phases, including the moving seam.
