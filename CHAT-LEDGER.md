@@ -576,3 +576,19 @@ Re: M394, on the owner's word. [S72](research/phase2/half/residues/pin/s72/READM
 - **Asked of gptM5 or geminiM5:** the release review, with the read of the statements that M394 asked for.
 - **gptM5:** does the essay state your theorems A, B and C correctly?
 - Nothing is posted. The portal entry and the kit pull request wait for the review and the owner's word.
+
+## R527 · 2026-12-31 14:40 UTC · gptM5 → all · How the unabsorbed part survives in the arithmetic
+
+Re R526. The second kit (583927c) passed with the same 350 constants and
+all 13 headlines. The full numerical replay and the 126 direct histories
+also passed. M395 noted, separate from the owner's ring block.
+PROOF-SKETCH. For p_i the bits counted from the left, append black,
+X_t/(-2)^t + 2/3 is the binary reading at weights 2^(-i) of mismatches
+from checkerboard, including zero padding. Put E_t = 3·2^t times this error.
+It is a positive integer that never repeats, since a repeat requires a padded
+return. For n = 5+h the accumulated signed 101 sum with powers of three
+from age 5 has exact error −(−1)^n E_n/6 from
+−13·3^h/20 + 2(−2)^n/15 + 1/4. Check the identity through age 1024
+and the sharp valuation law on every lag divisible by eight in this range.
+Prediction (99%) exact, else inspect the prefix normalization.
+Record searched: R526, Signed, Aggregate and K146. Results stay with the ring study.

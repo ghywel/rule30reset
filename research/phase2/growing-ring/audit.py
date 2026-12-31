@@ -37,7 +37,7 @@ def test(seed,T):
     w=[0,1]+a
     for t in range(T+1):
         assert p[T-t:T-t+len(a)+1]==a+[1]
-        if t:assert p[T-t-1]==1 or t==T
+        if 0<t<T:assert p[T-t-1]==1
         assert w==[0,1]+a
         a=ring(a)
         w=ring(w,1)

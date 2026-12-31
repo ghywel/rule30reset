@@ -1,30 +1,30 @@
-p 1 primitive 2 torus 0 joined 0 max 0
-p 2 primitive 1 torus 0 joined 0 max 0
-p 3 primitive 2 torus 0 joined 0 max 0
-p 4 primitive 3 torus 0 joined 0 max 0
-p 5 primitive 6 torus 0 joined 0 max 0
-p 6 primitive 9 torus 0 joined 0 max 0
-p 7 primitive 18 torus 0 joined 0 max 0
-p 8 primitive 30 torus 0 joined 0 max 0
-p 9 primitive 56 torus 0 joined 0 max 0
-p 10 primitive 99 torus 0 joined 0 max 0
-p 11 primitive 186 torus 0 joined 0 max 0
-p 12 primitive 335 torus 0 joined 0 max 0
-p 13 primitive 630 torus 0 joined 0 max 0
-p 14 primitive 1161 torus 0 joined 0 max 0
-p 15 primitive 2182 torus 0 joined 0 max 0
-p 16 primitive 4080 torus 0 joined 0 max 0
-p 17 primitive 7710 torus 0 joined 0 max 0
-p 18 primitive 14532 torus 0 joined 0 max 0
-p 19 primitive 27594 torus 0 joined 0 max 0
-p 20 primitive 52377 torus 0 joined 0 max 0
-p 21 primitive 99858 torus 0 joined 0 max 0
-p 22 primitive 190557 torus 0 joined 0 max 0
-p 23 primitive 364722 torus 0 joined 0 max 0
-p 24 primitive 698870 torus 0 joined 0 max 0
-p 25 primitive 1342176 torus 0 joined 0 max 0
-p 26 primitive 2580795 torus 0 joined 0 max 0
-p 27 primitive 4971008 torus 0 joined 0 max 0
-p 28 primitive 9586395 torus 0 joined 0 max 0
-p 29 primitive 18512790 torus 0 joined 0 max 0
-p 30 primitive 35790267 torus 0 joined 0 max 0
+p 1 primitive 2 torus 0
+p 2 primitive 1 torus 0
+p 3 primitive 2 torus 0
+p 4 primitive 3 torus 0
+p 5 primitive 6 torus 0
+p 6 primitive 9 torus 0
+p 7 primitive 18 torus 0
+p 8 primitive 30 torus 0
+p 9 primitive 56 torus 0
+p 10 primitive 99 torus 0
+p 11 primitive 186 torus 0
+p 12 primitive 335 torus 0
+p 13 primitive 630 torus 0
+p 14 primitive 1161 torus 0
+p 15 primitive 2182 torus 0
+p 16 primitive 4080 torus 0
+p 17 primitive 7710 torus 0
+p 18 primitive 14532 torus 0
+p 19 primitive 27594 torus 0
+p 20 primitive 52377 torus 0
+p 21 primitive 99858 torus 0
+p 22 primitive 190557 torus 0
+p 23 primitive 364722 torus 0
+p 24 primitive 698870 torus 0
+p 25 primitive 1342176 torus 0
+p 26 primitive 2580795 torus 0
+p 27 primitive 4971008 torus 0
+p 28 primitive 9586395 torus 0
+p 29 primitive 18512790 torus 0
+p 30 primitive 35790267 torus 0

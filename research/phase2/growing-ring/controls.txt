@@ -1,0 +1,5 @@
+126 circular starts, 161 rows each, fixed and moving columns, deadlines
+inverse including rejected outputs for both seams, widths 1..10
+integer errors and non-repetition, ages 0..1024
+physical torus controls (square side, least tip word period) [(28, 4), (36, 3), (40, 5)]
+primitive necklaces through 30 74248451
