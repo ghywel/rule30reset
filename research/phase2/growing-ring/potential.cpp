@@ -36,7 +36,7 @@ int main(int argc,char** argv){
                     for(int j=x+(1<<m);j<N;j+=1<<m)
                         if(d[j]!=d[x]){count++;break;}
                 }
-                cout<<count<<" ";
+                cout<<(m?" ":"")<<count;
             }
             cout<<endl;
             for(int x=0;x<N;x++)if(valid(x)){
