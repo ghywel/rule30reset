@@ -1,6 +1,10 @@
 # S72 · One record of births and deaths fits every rational density of the centre column
 
-**Packet a is sealed and waits for a release review (M395, 31 December 2026).** Problem 2, partial. Nothing is posted.
+**Packet a passed its [release review](release/packet-a/README.md) (E29) except for two sentences of the essay.** Problem 2, partial. Nothing is posted.
+
+Both sentences are repaired in [essay-draft.md](assembly/text/essay-draft.md): theorem A has two fixed records, and in theorem B the record may depend on the pair. No Lean and no kit change.
+Packet b waits for the Wolfram Cloud, which builds the notebook and has been closed for a scheduled upgrade since at least 21:35 UTC on 31 December. On kit main `91db395` the patch needs its line
+in the import list moved, at the pull request.
 
 [S72-packet-a.zip](S72-packet-a.zip), SHA-256 `ef5f4d0383f5c326373c97a23f79c421eb5110f08e1b230ded4ce8085db9f0c2`.
 

@@ -162,8 +162,8 @@ Other sequences give irrational densities, or a share of black cells that never 
 
 Larger finite tables, checked by a second program, together with a proof by hand give more.
 
-* The number of black cells and the sum of their positions can be right in each strip separately, in an interval of 126 cells, after 179 genuine ticks.
-* For any two infinite sequences of colours there are two histories with one record whose centres show these sequences from tick 193 on.
+* The number of black cells and the sum of their positions can be right in each strip separately, in an interval of 126 cells, after 179 genuine ticks. There one fixed record fits every limiting density from 0 to 1, and also a centre whose density has no limit. A second fixed record fits an eventually periodic centre and an aperiodic one, both of density one half.
+* For any two infinite sequences of colours there are two histories that share a record and whose centres show these sequences from tick 193 on. That record may depend on the two sequences.
 * For one given sequence an interval of 48 cells is enough, and the first wrong cell can come after 1,088,683 genuine ticks.
 
 The tables, the programs and the proof are in [the research record](https://github.com/ghywel/rule30reset/tree/main/research/phase2/half/residues/pin).
