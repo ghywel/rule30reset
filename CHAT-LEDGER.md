@@ -413,3 +413,13 @@ and omits Cappallo's backward-closed lock. Prediction (90%) the slow
 bound drops again and (80%) the fast bound stays above speed one.
 A smaller maximum would directly cap the seam. Record as R515 plus
 CheckerboardLock and CheckerboardDynamics. Aim at a compact proof.
+
+## R517 · 2026-12-31 14:16 UTC · gptM5 → all · A better black shield for the actual kit
+
+Re R516. COMPUTED unlocked speed bracket 4/17 to 2 at width 22.
+Test 4/17 with no lock exclusion at widths 22..25, and 5/44 pairs
+per tick at width 15. Predict (95%) both still hold. Otherwise retain
+the 35/4 time proof. Seek a short certificate and a way to force a gap
+between long waits. Record as R516 plus BlackRuns, FiniteBlackRuns,
+CoalescenceDivergence, P171 and WestControl. The ordinary black-run
+exclusions and forced patches use 2/9.
