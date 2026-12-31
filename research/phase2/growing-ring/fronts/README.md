@@ -94,9 +94,10 @@ gives it an unconditional theorem of its own, for all rows and all times.
 It moves none of the three prize problems and no wall. It is a structural result about arbitrary rows: how fast the
 checkerboard can advance, with the constant exact through tick 42, and what a front must carry.
 
-**Work left.** One kit module from the four files, about 600 lines before cuts. The verifier's kit is older than every
-checkerboard module, so the portal packet must carry the parts of Cappallo's and Woś's files that it uses. A novelty check
-on the portal, closed for an upgrade today.
+**Work left.** One kit module from the four files, about 800 lines before cuts. The verifier's kit is older than every
+checkerboard module, so the portal packet must carry the proofs that it uses from Cappallo's and Woś's files. That is about
+520 lines for everything but the exact 19 ticks. Those rest on Woś's two-flip theorem and add about 1,050, unless they get a
+shorter proof. A novelty check on the portal, closed for an upgrade today.
 
 ## Before us
 
