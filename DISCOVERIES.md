@@ -593,6 +593,24 @@ forces growing individual periods at depths 3k and 3k−1 for k ≥ 2. **KERNEL 
 two classes of clocks · **PROOF-SKETCH** arithmetic and gap · 31 Dec 2026 ·
 [R521–528, the two clocks](research/phase2/growing-ring/east.md) · [error and aggregate](research/phase2/growing-ring/arithmetic.md).
 
+### Can a backward waiting time decide what must appear in a future row?
+
+**Yes, with exactly the same deadline.** Start from an unlocked history with a checkerboard to the left
+of its current front. After time T, a bounded window there must contain more than k disagreements if and
+only if every finite perturbation of one to k cells enters the backward checkerboard lock by T. The first
+five sharp times are 11, 19, 38, 66 and 93. The first two were known. On the append-black ring from `1`
+the last row with at most five disagreements is tick 18. **KERNEL CHECKED** equivalence · **COMPUTED**
+times with a screening argument · 31 Dec 2026 · [R532–536, sparse rows](research/phase2/growing-ring/sparse.md).
+
+### Is the ring really a different cellular automaton?
+
+Append-black from `1` is ordinary Rule 30 at the join `…0101|1010…`. Subtract the checkerboard and
+the input is a step, with Rule 210 on even sites and 180 on odd sites. A repeating translated join would
+give a finite translating checkerboard defect by putting an odd translate of the same join farther right.
+That would defeat the open backward lock conjecture. **KERNEL CHECKED** join, local law and splice ·
+**PROOF-SKETCH** integer permutation and conditional consequences · 31 Dec 2026 ·
+[R531–536, opposite phases](research/phase2/growing-ring/phase.md).
+
 ### How much of the centre can the entire birth and death record hide?
 
 **Every limiting frequency from 0 to 1, under one fixed record.** Keep the true single seed through tick 179.

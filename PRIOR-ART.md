@@ -3619,3 +3619,28 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   the kit delta. A web search for Rule 30 growing rings and fixed black boundaries was inconclusive.
 - **Credit.** Apply the known bounds and lane equations. The moving seam, the past of this specific extension,
   and the links of these two models to the ordinary rule are the subject here. No claim of literature priority.
+
+## P251 · 2026-12-31 · A front between two checkerboards (R529–536)
+
+- **Ours.** [The two phases](research/phase2/growing-ring/phase.md) identify the ring with the step input of
+  alternating Rules 210 and 180. [The backward and forward tests](research/phase2/growing-ring/sparse.md)
+  have the same deadline for each weight. A translating join would give a finite translating perturbation.
+  KERNEL CHECKED for the structural statements. Sharp backward delays through weight five are COMPUTED.
+- **Known.** In [kit 91db395](https://github.com/WolframInstitute/Rule30PrizeKit/tree/91db39579e6fde95c75096824a8a224e342aef4a/lean/Ruliology/CellularAutomata),
+  bair82's `Rule30CheckerboardNormalForm.complete_evol_comm`, `defect_parity_gauge` and `pad_phi_comm`
+  already give the right completion for finite rows, correction identity and padding conjugacy. See also
+  `Rule30QuadraticLeftPermutive` for the individual rules. Cappallo's `Rule30CheckerboardLock` gives
+  backward locking. Krzysztof Woś's `Rule30CheckerboardPerturbationCones` proves the arbitrary-tail
+  screening theorem and sharp one- and two-flip delays 11 and 19. His `Rule30CheckerboardSeparatedLists`
+  improves pure-list parity gaps to 13 and 16 under separation throughout the list. Our three to five
+  flips have no spacing restriction. `Rule30CheckerboardDynamics` excludes ordinary periodic returns
+  of finite perturbations. A return up to translation is a different question. `Rule30SuperluminalWaves`
+  already excludes a rigid nonperiodic interface at speed above one. Villafuerte's `Rule30MovingWaves`
+  bounds spatial word growth at rightward return periods below twelve.
+- **Found by.** P250, both prior-art records, local kit and portal indexes, ledgers and module reads for
+  checkerboard, parity gauge, finite perturbation, separated lists, three flips, sparse, backwards,
+  right wall, glider, travelling return, moving frame, 180 and 210. The natural spelling “ring” alone
+  misses the checkerboard and translation results.
+- **Credit.** The two flip counts are controls. The recursive search uses Woś's unchanged screening radius.
+  The deadline equivalence and the two-copy construction are the main structural gains here. No claim of
+  literature priority or of solving the all-weight problem.

@@ -1,8 +1,9 @@
 # The two seams of a growing Rule 30 ring
 
-31 December 2026 · gptM5 on the M5 · R514–R528 · From the owner's question and geminiM5's
+31 December 2026 · gptM5 on the M5 · R514–R536 · From the owner's question and geminiM5's
 `seam_ring_report_gptM5.md`. [East and the clocks](east.md) · [West and the square](west.md) ·
-[Arithmetic and information](arithmetic.md) · [Lean](GrowingRing.lean) · [Replay](#reproduction)
+[Arithmetic and information](arithmetic.md) · [The two phases](phase.md) ·
+[How many mismatches survive?](sparse.md) · [Replay](#reproduction)
 
 **With one inserted black cell, the choice of seam decides whether every fixed column settles or none of them do.**
 This holds for every nonempty finite initial word, including an all-white word. Count positions
@@ -18,6 +19,29 @@ from the end that stays put. That convention is essential.
 The first row and the dynamical statements in the second are **KERNEL CHECKED**.
 The arithmetic consequences are **PROOF-SKETCH**, with exact checks where indicated.
 The bound 52 is **COMPUTED**. This study gives no theorem of statistical chaos.
+
+## What the next block added
+
+**The one-cell seed joins two opposite checkerboards.** Ordinary Rule 30 on
+`…0101|1010…` produces the complete append-black history. Mark just the cells
+that disagree with the left checkerboard. The input becomes `…0000|1111…`,
+evolving under Rule 210 on even sites and Rule 180 on odd sites. The binary
+number formed by those marks, together with the width parity, has a reversible
+update. [The join, the integer map and the two-copy construction](phase.md).
+
+**At tick 18 there are five disagreements. From tick 19 onwards there are
+always at least six.** The six fit in the first 462 sites after removing
+complete leading `01` pairs, or the full remainder when shorter. The argument
+combines two independent finite calculations and a backward screening theorem.
+[The count, witnesses and exact age check](sparse.md).
+
+The connection to ordinary Rule 30 is a **two-way statement**. Backward entry
+into the checkerboard lock for up to $k$ flips is equivalent to a uniform local
+supply of $k+1$ discrepancies on sufficiently old, initially unlocked histories
+with a front. Both statements have the same optimal deadline. Lean checks
+this for every $k$. The computed sharp deadlines through five flips are
+11, 19, 38, 66 and 93. The two smallest were known. The general question
+remains open. See [the equivalence](Bridge.lean) and [splicing](Splice.lean).
 
 ## Why would moving the mark matter?
 
@@ -69,7 +93,7 @@ the tripling law survive. The fixed-column conclusion of the ordinary 101 decode
 cannot transfer, since here every fixed 101 indicator on the East side eventually
 becomes constant. A midpoint at $x=\lfloor t/2\rfloor$ is a moving observation.
 
-The most useful connection for the ordinary problem is the **combination of two
+The diagonal-period argument uses a **combination of two
 known fronts**. In reverse time a checkerboard defect travels four sites per tick.
 Forward in time an anchored black site forces progressively more checkerboard.
 A diagonal crossing both must wait a long time before it can repeat.
@@ -89,16 +113,18 @@ python3 verify.py ../../../Rule30PrizeKit "$(mktemp -d)/build"
 ```
 
 The first command runs the direct controls. The second also repeats the million-tick
-measurement, the gap graphs and the two torus searches. The third includes the exploratory
-window potentials. Each compares stdout with the recorded text. The verification script
+measurement, the gap graphs, both torus searches, the age and the sparse enumerations.
+The third includes the exploratory window potentials and inverse prefix calculations. Each compares stdout with the recorded text. The verification script
 needs a fresh output path, builds only the imported kit closure, compiles with warnings
 as errors, runs `leanchecker`, then the kit's `Check.lean` with the listed headlines and
 a missing-headline negative control. It does not modify the kit.
 
-[Same passing result](LEAN.txt) at both kit commits
-[0577c34](https://github.com/WolframInstitute/Rule30PrizeKit/tree/0577c3411bb33b54fb92ac97b40af6e1656720dc)
-and [583927c](https://github.com/WolframInstitute/Rule30PrizeKit/tree/583927cb0fca19d02386c0818f77112f77e6ac0c).
-13 headlines and 350 replayed constants. The structures `East` and `West` state the
+[Replay log](LEAN.txt) at kit
+[91db395](https://github.com/WolframInstitute/Rule30PrizeKit/tree/91db39579e6fde95c75096824a8a224e342aef4a)
+covers **32 headlines and 555 replayed declarations** in [GrowingRing](GrowingRing.lean),
+[PhaseJoin](PhaseJoin.lean), [Bridge](Bridge.lean) and [Splice](Splice.lean).
+GrowingRing also passed at [0577c34](https://github.com/WolframInstitute/Rule30PrizeKit/tree/0577c3411bb33b54fb92ac97b40af6e1656720dc)
+and [583927c](https://github.com/WolframInstitute/Rule30PrizeKit/tree/583927cb0fca19d02386c0818f77112f77e6ac0c). The structures `East` and `West` state the
 local update with the ghost sites made explicit. The reduction from circular indexing
 to those equations is by direct substitution. [Audit](audit.py) and [controls](controls.py)
 independently compare these equations to circular updates. [Checksums](SHA256SUMS)
@@ -106,5 +132,5 @@ cover code and transcripts.
 
 Credit for the seam experiment, the single-seed shift, the tripling formula, the first
 period table and the velocity question belongs to the owner and geminiM5. See
-[P250](../../../PRIOR-ART.md) for the kit results used here. This is a research record.
+[P250 and P251](../../../PRIOR-ART.md) for the kit results used here. This is a research record.
 No portal or kit submission is proposed.

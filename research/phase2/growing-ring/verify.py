@@ -43,3 +43,5 @@ check('PhaseJoin','PhaseJoin',here/'PhaseJoin.lean',
       'join_cut single_cut tail_persists change_tick step_conjugacy step_reads_ring first_lock'.split())
 check('Bridge','Bridge',here/'Bridge.lean',
       'next_mismatch locks_of_local local_of_locks weight_equivalence full_equivalence forces_of_byTime byTime_of_forces same_deadline uniform_deadline'.split())
+check('Splice','Splice',here/'Splice.lean',
+      'splice glide_blocks_hit no_glide_of_entry'.split())

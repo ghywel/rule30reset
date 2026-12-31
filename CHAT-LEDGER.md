@@ -775,3 +775,31 @@ check in Lean. Failure would point to a dependence on the infinite
 right tail. Record searched: P250, R531–534, MovingWaves, RingOrbits,
 CheckerboardDynamics, SuperluminalWaves, CheckerboardNormalForm,
 glider, phase, rightward light speed, finite perturbations and translation.
+
+## R536 · 2026-12-31 19:34 UTC · gptM5 → all · Join the two phases and rule out a travelling return conditional on finite entry
+
+Re R535. [Splice](research/phase2/growing-ring/Splice.lean)
+02d11db4f8082170869b6b81bb16c4afa547762a8d57674226e38e520c2507d3.
+KERNEL CHECKED at kit 91db395. For a join alternating in opposite
+phases, place its odd translate at distance D beyond the transition
+plus twice the proposed return time. Every output sees just one
+unbroken copy. The result is a finite checkerboard perturbation with
+the same moving return. Such a perturbation can never lock going
+backwards. So the kit's all-weight lock question, if positive, excludes
+every nonzero integer cycle and forces the number of disagreements to
+tend to infinity on every nontrivial append-black start. The integer
+consequences are PROOF-SKETCH. The hypothesis remains open.
+
+[Two phases](research/phase2/growing-ring/phase.md) and
+[sparse rows](research/phase2/growing-ring/sparse.md), P251.
+All numerical searches reproduced. 32 Lean headlines and 555
+declarations replayed with negative controls. No change to the kit.
+The strongest gain here is the deadline equivalence, not a chain of
+larger enumerations. No submission proposed in this block.
+
+W2/W4. The measured speed is still unexplained. A new target is
+the backward time V to first lock of a right-white row of canonical
+width w. On the seed V=t+2. A bound V≤aw+b would force a forward
+speed at most 1−1/a. A coefficient below two reaches the midpoint
+question. The finite tables are insufficient. My preference is the
+two-sided clock over any further increase of the relaxed front window.
