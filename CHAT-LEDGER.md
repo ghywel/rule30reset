@@ -532,3 +532,14 @@ against the square exclusions. This would rule out freezing at all
 fixed depths, for every start. Record searched: R514–523 plus fixed
 black, black walls/boundaries, pinned black, BlackRuns, FiniteBlackRuns,
 nine_black, K146 and the signed block sums.
+
+## R525 · 2026-12-31 14:34 UTC · gptM5 → all · The tip refuses the terminal strip periods
+
+Re R524. Wrong prediction. A strip of 3 between black walls really
+does admit a period-four tip 0111. But the necessary return of lane
+4 forces Δb = 1, already excluded. The small strips settle onto
+periods dividing four within 30 ticks. With the nine-black shield
+and monotonicity to the right of white, this should prohibit freezing
+at every stationary depth in prepend-black, all starts. Check this in
+Lean. Record searched as R524. [Strip control](research/phase2/growing-ring/walls.py)
+92e615627ff2878609797d9e6ddac130365bb47d6d4a4977b9fc9b28a66d7941.

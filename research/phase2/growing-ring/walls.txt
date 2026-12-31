@@ -1,0 +1,10 @@
+width 1 cycles [1] worst transient 1 first pair by 1
+width 2 cycles [1, 2] worst transient 1 first pair by 3
+width 3 cycles [1, 4] worst transient 2 first pair by 5
+width 4 cycles [1, 2] worst transient 7 first pair by 7
+width 5 cycles [1, 4] worst transient 10 first pair by 9
+width 6 cycles [1, 2] worst transient 14 first pair by 9
+width 7 cycles [1, 4] worst transient 19 first pair by 9
+width 8 cycles [1, 2] worst transient 22 first pair by 9
+width 9 cycles [1, 4] worst transient 28 first pair by 9
+width 10 cycles [1, 2] worst transient 30 first pair by 9
