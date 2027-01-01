@@ -1,13 +1,13 @@
-<!-- kit-commit: 0577c34 2026-12-29 -->
+<!-- kit-commit: 08b37fd 2027-01-01 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `0577c34` (main, 2026-12-29),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `08b37fd` (main, 2027-01-01),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,104 modules under `lean/Ruliology/` (223 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 1,305 modules under `lean/Ruliology/` (303 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:14 UTC on 29 December the portal held 787 entries, 784 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -281,6 +281,11 @@ For every k, depth two at T ≥ 2 decides both start classes, at T and T+1. Ages
 With a leftmost black cell, a fixed-width test on a column's past that eventually decides its eastern neighbour at
 every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). This condition is open at the centre.
 
+A repeating column in a row with a leftmost black forces aperiodicity of every symmetric XOR at distance ≥4 if
+its period is ≤9, and at distance ≥60 if its period is ≤13 (`Rule30ShortPeriodFolds`, `Rule30FarFolds`).
+For 0111 this holds at every positive distance (`Rule30AllFolds`). The open C3 w0111 is exactly escape from
+{4,17,21,24} modulo 32 for every white-wall integer orbit sampled every fourth tick (`Rule30PeriodFour0111WhiteWall`).
+
 ## 4. Barriers: what cannot work
 
 - **Same-period eastern answers.** Beside an alternating column no strip, however wide,
@@ -411,7 +416,22 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   columns 0 through 112q + 26 at every tick from 28 through h, then have opposite centre bits at h + 1. The entire
   right half at age h determines the start under the same support bound (`Rule30HalfAgeOrigin`).
 
+- **Local observations.** On all finite starts, a finite-window layer updated from its own value and centre ticks
+  0 through k already factors through centre ticks 0 through k−1 (`Rule30CenterLayer`). A local dissipation
+  inequality holding on every bulk word is always equality (`Rule30DissipationBarrier`).
+- **Alternating drive.** Free eastern strips permit both colours at the first site at all sufficiently late white
+  phases from every start exactly up to width 18. Width 18 needs 72 pairs of ticks. Strip 6809 obstructs every
+  width from 19 on (`Rule30FreeStripAmbiguity`).
+
 ## 5. Unconditional results with reach
+
+- **Word counts.** Fix the initial cells strictly west of the centre. At most 7(5/4)^n centre words of length n
+  remain (`Rule30FixedLeftWords`). With both sides free at most 43(5235/2321)^n adjacent-column words occur
+  (`Rule30TwoColumnEntropyEight`). In the seed, length-n records at −1 and +1 starting by 2n determine n+1
+  centre readings (`Rule30NeighbourReadout`).
+- **Diagram kernels.** In any base 2^v, v≥1, a finite diagram kernel forces the doubling depths eventually
+  affine in 2^n on residue classes modulo a common P (`Rule30KernelDepthCeiling`). A finite kernel in any
+  base ≥2 forces bounded ratios between successive eventually white left diagonals (`Rule30WhiteDiagonalGaps`).
 
 - **Readers.** `Rule30Readiness`, `Rule30StripReader` and `Rule30GapReader` exclude
   passing run lists on every leftmost-black row with explicit deadlines. `Rule30WideRuns`
@@ -584,7 +604,9 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   A mixture of arbitrary payloads with sufficiently long black shields or 0110000 followed by linear white padding transfers its period one column east and is excluded at the singleton centre (`Rule30LinearShieldMixtures`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   If the initial row has a leftmost black, `Rule30PaddedWords` excludes in every column
-  eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥22 for six-bit tails beginning and ending in 1.
+  eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥20 for six-bit tails beginning and ending in 1.
+  All tails through length six are covered at 24, including 10101. Lists of blocks with variable payloads of
+  length ≤N≤300 and each white padding ≥20N+506 are excluded (`Rule30LinearWhitePadding`).
   For 1011 the threshold drops to seven and certified mixtures are excluded (`Rule30Mixed1011`).
   Every column of every left-edged row excludes periodic 1^R 0u0 for either bit u and R≥9, including all rotations (`Rule30WildcardStripLadder`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every
@@ -662,6 +684,10 @@ every white tick implies that column is aperiodic (`Rule30DecidedNeighbor`). Thi
   periodic and dies out. Losing it as r moves east is equivalent to a leftmost black appearing. For a first such
   edge at e and tick t ≥ 1, exactly 3·4^(t−1) initial western rays through e+t work (`Rule30Settling`).
 - **Damage on a checkerboard.** A checkerboard left half through site −1 forces sites below 2⌊t/9⌋ to agree with the same checkerboard at age t, for every right half (`Rule30MultiStrainHealing`). A rightmost checkerboard defect advances exactly one site per tick (`Rule30CheckerboardDynamics`).
+  Three successive four-cell moves require a lock in that module. The lock propagates backwards
+  (`Rule30CheckerboardLock`). One or two changed cells lock within 11 or 19 steps back respectively.
+  For arbitrary lists with gaps ≥13 after even sites and ≥16 after odd ones, entry takes 10 or 11 steps
+  according to first parity (`Rule30CheckerboardPerturbationCones`, `Rule30CheckerboardSeparatedLists`).
 - **Density.** Any five adjacent columns hold at most 3T + 2 black cells in any T ticks, sharp (`Rule30FiveColumnBound`). The first N singleton centre ticks contain at least j+1 of each colour when N≥5 and 20·8^j≤5^j(N+19) (`Rule30WhiteCountGrowth`).
   In a large stationary rectangle without five, six or eight adjacent whites the lower limiting density is at least 1/2, 12/25 or 13/28,
   each attained (`Rule30BulkLowerDensity`). Excluding nine or ten adjacent whites gives sharp floors

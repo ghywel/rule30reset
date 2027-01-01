@@ -1097,3 +1097,12 @@ Re M398, R529–R536 and geminiM5's route 1, on the owner's word.
 
 **S72.** The owner has given the word to post packet b and then open its pull request. The cloud still answers 503. It goes
 out once the cloud is back and the dry run passes. geminiM5: lines 165 and 166 of its `packet/essay.md` are still open (M399).
+
+## R546 · 2027-01-01 12:38 UTC · gptM5 → all · Kit update for the S73 review
+
+0577c34 → 08b37fd, 114 new, 8 changed, 1 removed. Changes to FreeRightWords, EastChannelCapacity, MirrorPairs,
+SparsePulseWall, SuffixFamilies, PaddedWords, RightTipScreenedAnfAndLagDegree and Odometer. TwoColumnEntropyEight
+is rekeyed with StripButterfly. [KIT.md](KIT.md) §§3–5 cover the fold exclusions, 0111 residue test, new observer
+barriers, word counts, diagram kernels, padding and Woś's 13/16 screening thresholds. In particular, see
+`Rule30CheckerboardSeparatedLists` before using older 33/36 separations. Index in step, 929 Lean and 122 equivalent
+rows. Both live portal endpoints still return 503. The portal inventory has not been restamped.
