@@ -1,13 +1,13 @@
-<!-- kit-commit: 08b37fd 2027-01-01 -->
+<!-- kit-commit: 2c0cb82 2027-01-01 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `08b37fd` (main, 2027-01-01),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2c0cb82` (main, 2027-01-01),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,305 modules under `lean/Ruliology/` (303 under `Rule30Certificates/`) and 122 under `equivalents/Rule30Equivalents/`. Every theorem
+Mathlib `v4.35.0`, 1,315 modules under `lean/Ruliology/` (305 under `Rule30Certificates/`) and 123 under `equivalents/Rule30Equivalents/`. Every theorem
 uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:14 UTC on 29 December the portal held 787 entries, 784 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
@@ -96,6 +96,9 @@ graph TD
   GAPS["Late gaps or late echoes"] --> FEAS["Late feasibility"] --> SURV["Late survival"]
   SURV --> BOTH["Together with failure of every sufficiently late restart"] --> P1
   HD["Eventually H(w+4) ≥ 2H(w)"] --> H["Unbounded H(w)(53/63)^w ⇔ unbounded Z11(w)(53/63)^w"] --> P1
+  TR["Tail rigidity"] --> SR["Self rigidity"] --> P1
+  EXP["Exponential circuit lower bounds infinitely often"] --> ROB
+  SUP["Superlinear circuit lower bounds"] --> INF
   ROB["Problem3Robust"] --> ALLK["Infinite b-kernel for each b ≥ 2"] --> INF["The centre has infinitely many distinct 2-kernel sequences"] --> P1
   DL["DL = DLFrom 5: a reset in the first stretch at every tick of each first loss"] --> DL1
   DL1["DLMinusOne = DLMinusOneFrom 5: every tick has a reset in one of the two stretches at each first clock loss"] --> LI["LInfinity: every tick has resets at arbitrarily large depths"]
@@ -286,7 +289,17 @@ its period is ≤9, and at distance ≥60 if its period is ≤13 (`Rule30ShortPe
 For 0111 this holds at every positive distance (`Rule30AllFolds`). The open C3 w0111 is exactly escape from
 {4,17,21,24} modulo 32 for every white-wall integer orbit sampled every fourth tick (`Rule30PeriodFour0111WhiteWall`).
 
+Comparing a row with its own period shift suffices for the rigidity route to Problem 1
+(`Rule30TailRigidity`). For circuits the bounds must hold on the centre itself. Superlinear means
+beating every linear gate budget infinitely often (`MachineToCircuit`).
+
 ## 4. Barriers: what cannot work
+
+- **Limits of right-hand tests.** Each eventually periodic driver either forces the neighbour to repeat
+  at white ticks for every right half or occurs as the sole repeating column of some full-line history
+  (`Rule30RightHalfReach`). For every finite strip there are drivers with a free neighbour sample on
+  every repeat (`Rule30EveryWidth`). Right-copy beyond site 14 can even destroy tail rigidity
+  (`Rule30TailRigidityLimits`).
 
 - **Same-period eastern answers.** Beside an alternating column no strip, however wide,
   can force the right neighbour at white ticks to repeat with that clock. The no-beat test
@@ -424,6 +437,11 @@ For 0111 this holds at every positive distance (`Rule30AllFolds`). The open C3 w
   width from 19 on (`Rule30FreeStripAmbiguity`).
 
 ## 5. Unconditional results with reach
+
+- **Which starts could repeat?** For a fixed column at most (3·2^m+2)/7 nonwhite m-cell starts
+  can repeat there. Among starts with k≥1 black cells the fraction is at most k/m. Among 1, 101,
+  10101, … at most one centre can repeat (`Rule30StartsThreeSevenths`, `Rule30HalfOfStarts`,
+  `Rule30AlternatingStarts`). None of these identifies a particular exception.
 
 - **Word counts.** Fix the initial cells strictly west of the centre. At most 7(5/4)^n centre words of length n
   remain (`Rule30FixedLeftWords`). With both sides free at most 43(5235/2321)^n adjacent-column words occur
@@ -607,6 +625,9 @@ For 0111 this holds at every positive distance (`Rule30AllFolds`). The open C3 w
   eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥20 for six-bit tails beginning and ending in 1.
   All tails through length six are covered at 24, including 10101. Lists of blocks with variable payloads of
   length ≤N≤300 and each white padding ≥20N+506 are excluded (`Rule30LinearWhitePadding`).
+  For 110001 the threshold drops to ten. Mixed families with one long black run are excluded
+  (`Rule30OneLongRun`), as are words where each white run shorter than 18 directly follows
+  at least 252 black ticks (`Rule30ShortGaps`).
   For 1011 the threshold drops to seven and certified mixtures are excluded (`Rule30Mixed1011`).
   Every column of every left-edged row excludes periodic 1^R 0u0 for either bit u and R≥9, including all rotations (`Rule30WildcardStripLadder`).
   For the singleton centre, a cyclic word is excluded if a certified run suffix fixes the right neighbour at every

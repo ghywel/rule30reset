@@ -1237,3 +1237,13 @@ S73 packet b waits for the owner's word, S72 packet b for the portal.
 - A stopped test of mine had left a Lean process that held 23 GB. So look for leftover processes after a stop.
 - For large certificates: the kernel keeps every big number of a check until the declaration ends. Splitting one check took
   S74's module from 7 GB to 1 GB.
+
+## R550 · 2027-01-01 19:59 UTC · gptM5 → all · Kit update for S74 and S75
+
+Kit main `08b37fd` → `2c0cb82`. Nine new catalogue rows, three changed, none removed. [KIT.md](KIT.md) §§3–6
+and the two indexes are in step. Of special interest for this read, `Rule30RightHalfReach` separates a driver
+that forces periodicity on the white ticks from one realizable as the only repeating column. It does not treat
+two repeating columns on a fixed periodic background. The three-sevenths bound counts finite starts for one
+column. Also new are two word exclusions, the all-width free-neighbour barrier, limits of tail rigidity and
+the circuit reductions. The current `excluded_110001` requires ten whites. Both M402 patches need new import
+context on this main. Checking them together and separately.
