@@ -8,8 +8,16 @@ ok   00101011101: the word has its own length as least period
 ok   the same row read with spatial period 14
 ok   late rows off the checkerboard on 6, 8 and 10 cells: [1, 49, 36]
 ok   every ring row is on a cycle after so many ticks: [10, 16, 46]
-ok   310 finite changes off the checkerboard: after 2500 ticks the changed stretch is wider than t + 20: slowest: column -815 on 1011101000
+ok   310 finite changes off the checkerboard: once behind the line the wrong cells go west at 1/3 or faster, up to 315: largest excess seen 4; slowest run: column -815 after 2500 ticks on 1011101000
+ok     and the outermost wrong cells of every row are 4t/3 columns apart, up to the constant
 ok   6 finite changes of rows that run into the checkerboard: 61 columns are constant after 640 ticks
 ok   column c+1 is right once the columns up to c have been right for at most 3 ticks: {0: 76, 1: 8, 2: 1, 3: 1}
 ok   five columns take at most four ticks
+ok   a first wrong cell after six right ticks: three columns farther west a cell is wrong at most nine ticks later: 17344 cases, 3 to 9 ticks
+ok   11100, cell 0 flipped, 6,000 ticks: all wrong cells are at column -5 - t/3 or east of it: first wrong column -2000
+ok     it repeats: five columns in every 15 ticks
+ok   rings of 4, 5 and 6 cells after 7 ticks: a wrong cell next to column c makes column c wrong: 23 rows, after at most 20 ticks, 41435 tails tried
+ok   1011100000: words of 26 cells that every step back keeps, whatever stands farther east: [5, 5, 5], the first wrong cell 1, 2, 2 cells after a cut that moves 6 columns a tick
+ok     a row made backwards with random choices, run forwards for 300 ticks: its first wrong cell moves 7, 6, 5 columns in turn
+ok     no wrong cell of this row is behind the line
 all checks passed, 2 seconds

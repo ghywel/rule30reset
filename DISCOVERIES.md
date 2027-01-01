@@ -481,10 +481,24 @@ enumeration gives 864 possible edge blocks per 14 ticks in this phase.
 
 For spatial periods 1–6, 8 and 10 outside the checkerboard basin, initial agreement at all x < a
 gives a dichotomy. Either agreement covers 4(x−a)+468 < 5t at every tick, exactly when two columns
-eventually repeat, or differences reach at least t/22 minus a constant to the west at every late tick.
-A nonempty finite edit forces the latter. Keeping the end time in S75’s finite window proof gave the bound.
+eventually repeat, or differences reach at least t/3 minus a constant to the west at every late tick.
+A nonempty finite edit forces the latter. One flipped cell of 11100 goes no faster, so 1/3 is the best rate.
+Keeping the end time in S75’s finite window proof gave the first bound, t/22.
 
-**KERNEL CHECKED** · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s75/release/packet-a/README.md) · [Lean patch](research/phase2/growing-ring/hearing/s75/release/packet-a/s75-kit.patch)
+**KERNEL CHECKED** · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s75/release/packet-a/README.md) · [M403, S75](research/phase2/growing-ring/hearing/s75/README.md)
+
+### Can a change run away for ever, so that every column returns to the background?
+
+On some backgrounds. Let a row agree with a periodic row far to the west, and let every column become that of the
+background. At the spatial periods 1 to 6, off the checkerboard, nothing is then left of the change from tick 7 on. The same
+holds at period 8. At period 10 something wrong can run east for ever. Beside 1011100000 it moves 7, 6 and 5 columns in turn,
+and the cells farther east do not matter. On the tile of spatial period 28 it moves 6, or 3 and 9 in turn. What decides is the
+largest mean speed of the first wrong cell, and a small graph of windows gives it exactly: −1/2 on 1000, −1/3 on 11100
+and 6 on 1011100000. On 11100000 it sinks with the length of the window, 19/5 at 7 cells and 11/5 at 11, and at 56 cells
+nothing is left that keeps up with the line of the entry above.
+
+**KERNEL CHECKED** for the periods 1 to 6 and the tile · **COMPUTED** for 8 and 10, by two programs · 1 Jan 2027 ·
+[M403, S75](research/phase2/growing-ring/hearing/s75/README.md) · [healing.py](research/phase2/growing-ring/hearing/s75/healing.py) · [S74](research/phase2/growing-ring/hearing/s74/README.md)
 
 ### What limits a checkerboard advancing into a repeating row?
 

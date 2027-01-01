@@ -1,0 +1,12 @@
+ok   1000: mean speed of the first wrong cell at most -1/2 to the east, whatever stands farther east: attained by windows of 6 cells with steps [-1, -1, 1, -1, -1, -1, 1, -1]
+ok   11100: mean speed of the first wrong cell at most -1/3 to the east, whatever stands farther east: attained by windows of 6 cells with steps [-1, 0, 0, -1, 0, 0]
+ok   11100000: mean speed of the first wrong cell at most 19/5 to the east, whatever stands farther east: attained by windows of 8 cells with steps [3, 6, 8, 3, -1]
+ok   1011100000: mean speed of the first wrong cell at most 6 to the east, whatever stands farther east: attained by windows of 7 cells with steps [5, 7, 6]
+ok   1000: no row heals for ever: nothing is left at windows of 5 cells
+ok   11100: no row heals for ever: nothing is left at windows of 5 cells
+ok   11100000: no row heals for ever: nothing is left at windows of 56 cells; largest mean speed 27/5 from 6 cells on, 19/5 from 7 cells on, 11/5 from 11 cells on; at most 364 states after the first round
+ok   1011100000: rows can heal for ever as far as windows of 40 cells can tell: largest mean speed 6 from 6 cells on
+ok   no late row of these backgrounds has a second row before its next row that is the same farther west
+ok   1011100000: every run goes on without any selection: 300 runs of 100 ticks
+ok   11100000: a crowd of 1,000 rows dies within 60 ticks, even with selection
+all checks passed

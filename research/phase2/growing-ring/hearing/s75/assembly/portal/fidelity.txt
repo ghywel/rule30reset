@@ -1,8 +1,8 @@
- 357  auxiliary (compiler-generated)
-  44  identical (def)
-  58  identical (thm)
-  23  same type and references; value differs only in auxiliaries (thm)
+ 461  auxiliary (compiler-generated)
+  49  identical (def)
+  68  identical (thm)
+  27  same type and references; value differs only in auxiliaries (thm)
    3  same type; references differ (thm)
-   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30JenPeriodicRows.flip
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30JenPeriodicRows.flipped
    same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd
    same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd_sub

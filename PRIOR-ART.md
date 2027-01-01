@@ -3827,3 +3827,20 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   and all seven open PRs through #980 including patch text and discussion. No competing result found.
   The live list, verifier environment and Vieira pages `aba7a7`, `a7e582`, `ee909c` returned HTTP 503
   maintenance HTML again at 20:12 UTC. The portal check remains partial.
+
+## P260 · 2027-01-01 · S75 made sharp, and changes that run away for ever (M403)
+
+- **[S75](research/phase2/growing-ring/hearing/s75/README.md), packet b.** It goes past P259 in three places. `spreads` has 4t/3 where R551 had 23t/22, and `west_of_difference`
+  has 1/3 where it had 1/22. `slowest` shows on 11100 that both rates are the best. `same_iff` is new: at the spatial periods 1 to 6,
+  off the checkerboard, two columns repeat only if nothing is left of the change from tick 7 on. For white this is Jen's theorem, and
+  for rows that turn white it is `Rule30Settling.edit_jen` (S53). New are the rows that turn into 1000 or 11100.
+- **Can the wrong part run east for ever, so that every column returns to the background?** On the tile of [S74](research/phase2/growing-ring/hearing/s74/README.md) it can, by
+  `motions_exist`. At spatial period 10 it can as well, and at period 8 it cannot. The last two are computations
+  ([healing.py](research/phase2/growing-ring/hearing/s75/healing.py)). Nearest are our own `healing_bound`
+  ([R30-20261103-e660e4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-e660e4)) and Quint's
+  `Rule30MultiStrainHealing`. The first bounds from below how far the agreement with a background reaches. The second has the
+  checkerboard, which wins at least two columns in nine ticks from whatever stands to its east. Neither asks this question.
+- **Found by.** Kit main `2c0cb82`, P251 to P259, the stored portal list of 31 December (797 entries) by the words for healing, merging
+  and speed, and the eight open pull requests at 21:15 UTC. New there is
+  [#981](https://github.com/WolframInstitute/Rule30PrizeKit/pull/981), on the forms of Problem 3. No overlap.
+- **Still to do.** The live portal list, and Vieira's full essays for S74. The portal still answers 503.

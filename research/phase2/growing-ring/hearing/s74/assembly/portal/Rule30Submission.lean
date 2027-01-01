@@ -529,11 +529,12 @@ are counted from a wall at place `0` to the west. The wall may do anything.
 
 * `never_constant`: no column from the second on is ever constant from some tick on.
 * `no_pair_of_two`: if the next diagonal outside has the period one or two from some tick on, two
-  neighbouring columns never repeat together, with any period. For a white outside this is Jen's theorem
-  for neighbours.
+  neighbouring columns never repeat together, whatever the period. For a white outside this is Jen's
+  theorem for neighbours.
 * `pair_below_36`: if two neighbouring columns repeat together after `p < 36` ticks, then `p = 14` or
-  `p = 28`, and from the tick on at which the repetition starts they and all columns farther west show
-  one pattern, which reads the word `Q` of 28 letters from east to west and moves six letters a tick.
+  `p = 28`, and from the onset all columns at or west of the pair, except the wall and its first
+  neighbour, show one pattern, which reads the word `Q` of 28 letters from east to west and moves six
+  letters a tick.
 * `beside_wall`: if the wall has one colour from some tick on, no other column has, and two neighbouring
   columns, at any distance from the wall, repeat together after 36 ticks at the earliest. Only the cells
   between the wall and the black diagonal have to obey the rule.
@@ -642,7 +643,7 @@ theorem never_constant (h : West s) (o : ∀ t, s (T+t) (a+t) = true) (b S : Nat
       ⟨by rw [k _ (by omega), k t (by omega)], by rw [all _ (by omega), all t (by omega)]⟩
 
 /-- If the diagonal outside the black one has the period one or two from some tick on, two neighbouring
-columns never repeat together, with any period. -/
+columns never repeat together, whatever the period. -/
 theorem no_pair_of_two (h : West s) (o : ∀ t, s (T+t) (a+t) = true)
     (two : ∀ t, W ≤ t → s (T+t+2) (a+t+3) = s (T+t) (a+t+1)) (b S p : Nat) (hp : 0 < p) :
     ¬ Pair s b S p := by
@@ -914,15 +915,15 @@ end Rule30BlackDiagonal
 # Histories in which two neighbouring columns repeat after fewer than 36 ticks
 
 Take a Rule 30 history of the whole line in which a diagonal that moves west one cell a tick is black
-from some tick on. If two neighbouring columns repeat together after fewer than 36 ticks, the history is
-known from the first tick on. It is the `tile`, in which every row reads the word
-`Rule30BlackDiagonal.Q` from east to west, or it is this tile up to one cell in every row, the first
-wrong one, and that cell moves in one of three ways: six cells a tick, or three and nine cells in turn,
-beginning with either (`short_iff`).
+from some tick on. Let two neighbouring columns repeat together after fewer than 36 ticks. Then from the
+first tick on the history is the `tile`, in which every row reads the word `Rule30BlackDiagonal.Q` from
+east to west, or it is this tile up to one cell in every row, the first wrong one. That cell moves in
+one of three ways: six cells a tick, or three and nine cells in turn, beginning with either
+(`short_iff`).
 
 * `motions_exist`: there are histories with each of the three motions.
-* `onset`: in all these histories two neighbouring columns repeat from a tick on, with any period, just
-  when the row at that tick is right up to them.
+* `onset`: in all these histories two neighbouring columns repeat from a tick on, with some positive
+  period, just when the row at that tick is right up to them.
 * `periodic_right`: if the first row is periodic from some cell on to the east, there is no wrong cell
   at all.
 

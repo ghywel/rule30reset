@@ -1,7 +1,11 @@
 Rule30TwoColumns.repeating_columns
 Rule30TwoColumns.two_repeat_iff
 Rule30TwoColumns.background_iff
-Rule30JenPeriodicRows.two_columns
 Rule30JenPeriodicRows.one_column
+Rule30JenPeriodicRows.two_columns
+Rule30JenPeriodicRows.same_iff
+Rule30JenPeriodicRows.fast_iff
+Rule30JenPeriodicRows.west_of_difference
 Rule30JenPeriodicRows.spreads
+Rule30JenPeriodicRows.slowest
 Rule30JenPeriodicRows.seven_eleven

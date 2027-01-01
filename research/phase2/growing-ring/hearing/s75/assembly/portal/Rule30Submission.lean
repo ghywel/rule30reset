@@ -528,13 +528,6 @@ theorem evol_periodic {x : Int → Bool} {p : Nat} (hp : ∀ i, x (i + p) = x i)
   push_cast
   rfl
 
-theorem periodic_add_mul {x : Int → Bool} {p : Nat} (hp : ∀ i, x (i + p) = x i) :
-    ∀ (c : Nat) (i : Int), x (i + c * p) = x i
-  | 0, i => by simp
-  | c + 1, i => by
-    rw [show i + ((c + 1 : Nat) : Int) * p = (i + c * p) + p by
-        push_cast; rw [Int.add_mul, Int.one_mul, Int.add_assoc], hp, periodic_add_mul hp c i]
-
 end Rule30SuperluminalWaves
 
 /-! ### From the kit, newer than the verifier's commit (ours): the declarations used from Rule30EveryKLine -/
@@ -599,6 +592,22 @@ open Rule30Realization (evol)
 open Rule30EveryKLine (stepLine evol_succ)
 open Rule30EtherExpansion (defect ExactRight evol_zero_fn defect_step_law defect_right_edge_iter)
 
+theorem periodic_mul_nat (S : Int) (u : Int → Bool) (h : ∀ x, u (x + S) = u x) (n : Nat) (x : Int) :
+    u (x + S * (n : Int)) = u x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [show x + S * ((n + 1 : Nat) : Int) = (x + S * (n : Int)) + S by
+      rw [Int.natCast_add, Int.mul_add, show S * ((1 : Nat) : Int) = S by simp, Int.add_assoc]]
+    rw [h, ih]
+
+theorem periodic_mul_dvd (S1 S2 : Nat) (h12 : S1 ∣ S2) (u : Int → Bool)
+    (h : ∀ x, u (x + (S1 : Int)) = u x) :
+    ∀ x, u (x + (S2 : Int)) = u x := by
+  obtain ⟨k, hk⟩ := h12
+  intro x; rw [hk, Int.natCast_mul]
+  exact periodic_mul_nat (S1 : Int) u h k x
+
 theorem exists_exactRight_of_bound (x0 B : Int) (D : Int → Bool)
     (hB : ∀ x, B < x → D x = false) (hx0 : D x0 = true) :
     ∃ R : Int, x0 ≤ R ∧ R ≤ B ∧ ExactRight R D := by
@@ -644,10 +653,10 @@ Jen showed that beside white at most one column of a finite row repeats (`Rule30
 row is any row of the whole line, and a column repeats if it does so from some tick on.
 
 * `repeating_columns`: the repeating columns are none, a single one, all up to some column, or all.
-* `two_repeat_iff`: two columns repeat exactly when, from some tick on, a whole half-line of the history
-  is the history of a spatially periodic row.
-* `background_iff`: if the row is a spatially periodic row `e` far to the west, that row is `e` itself.
-  So two columns repeat exactly when a half-line becomes and stays the undisturbed history of `e`.
+* `two_repeat_iff`: two columns repeat exactly when, from some tick on, a western half-line of the
+  history is the history of a spatially periodic row.
+* `background_iff`: if the row is a spatially periodic row `e` far to the west, two columns repeat
+  exactly when a western half-line of the history becomes and stays that of `e` at the same ticks.
 
 The proof goes as follows. Two repeating columns make every column between them repeat
 (`Rule30FiniteConfigs.between_periodic`), and two neighbours with a common period hand it to every
@@ -673,7 +682,7 @@ def TwoRepeat (y : Row) : Prop := ∃ i j, i ≠ j ∧ Repeats y i ∧ Repeats y
 
 variable {y e : Row}
 
-/-- Two repeating columns give a whole half-line of columns with one period and one onset. -/
+/-- Two repeating columns give a western half-line of columns with one period and one onset. -/
 private theorem TwoRepeat.half (h : TwoRepeat y) :
     ∃ c T P, 0 < P ∧ ∀ i, i ≤ c → ∀ t, T ≤ t → evol y (t + P) i = evol y t i := by
   have main {i j : Int} (lt : i < j) (a : Repeats y i) (b : Repeats y j) :
@@ -821,7 +830,7 @@ theorem periodic_in_time {n : Nat} (pos : 0 < n) (per : Period e n) :
   rw [← u, ← v]
   exact congrFun (congrFun (congrArg evol same) (t - a)) i
 
-/-- Two columns of a history repeat exactly when, from some tick on, a whole half-line of it is the
+/-- Two columns of a history repeat exactly when, from some tick on, a western half-line of it is the
 history of a spatially periodic row. -/
 theorem two_repeat_iff : TwoRepeat y ↔ ∃ (e : Row) (n : Nat) (c : Int) (S : Nat), 0 < n ∧ Period e n ∧
     ∀ t i, i ≤ c → evol y (S + t) i = evol e t i := by
@@ -859,7 +868,7 @@ theorem two_repeat_iff : TwoRepeat y ↔ ∃ (e : Row) (n : Nat) (c : Int) (S : 
     exact ⟨c, c - 1, by omega, one c (by omega), one _ (by omega)⟩
 
 /-- Let a row be a spatially periodic row `e` far to the west. Two columns of its history repeat exactly
-when, from some tick on, a whole half-line of it is the history of `e`. -/
+when, from some tick on, a western half-line of it is the history of `e`. -/
 theorem background_iff {n : Nat} (pos : 0 < n) (per : ∀ i, e (i + n) = e i) {b : Int}
     (west : ∀ i, i ≤ b → y i = e i) :
     TwoRepeat y ↔ ∃ (c : Int) (S : Nat), ∀ t, S ≤ t → ∀ i, i ≤ c → evol y t i = evol e t i := by
@@ -885,27 +894,49 @@ end Rule30TwoColumns
 
 By Jen's theorem at most one column of the history of a finite row repeats. There the row stands in a
 white sea. Here the white sea is replaced by a row `e` of spatial period 1, 2, 3, 4, 5, 6, 8 or 10. A
-column repeats if it does so from some tick on, and the undisturbed history is that of `e`.
+column repeats if it does so from some tick on. The history of `e` is the undisturbed one, and a cell is
+wrong if it differs from it.
 
-* `two_columns`: let a row be equal to `e` far to the west, with anything to the east. If two columns of
-  its history repeat, then every column does, and every half-line becomes and stays the undisturbed
-  history.
 * `one_column`: change finitely many cells of `e`, at least one. Then at most one column repeats, unless
   `e` runs into the checkerboard; in that case every column becomes constant.
-* `spreads`: unless `e` runs into the checkerboard, the changed stretch is wider than `t + W` at some
-  tick `t`, as late as one likes, for every `W`. So a finite change is never a localized structure,
-  standing or moving.
+* `two_columns`: let a row be equal to `e` far to the west, with anything to the east. If two columns of
+  its history repeat, then every column does, and each fixed western half-line becomes and stays the
+  undisturbed history.
+
+The next four are for a row `e` that does not run into the checkerboard.
+
+* `same_iff`: let the spatial period be 1, 2, 3, 4, 5 or 6, and let a row be equal to `e` far to the
+  west, with anything to the east. Two columns of its history repeat exactly when no cell is wrong at
+  tick 7.
+* `fast_iff`: let a row be equal to `e` at all columns below `a`, with anything from `a` on. Two columns
+  of its history repeat exactly when no cell `(t, x)` with `4 * (x - a) + 468 < 5 * t` is wrong.
+* `west_of_difference`: if such a cell is wrong, then the wrong cells go west without end, one column in
+  three ticks or faster, up to a constant.
+* `spreads`: after a finite change of at least one cell the outermost wrong cells of row `N` are at
+  least `4 * N / 3` columns apart, up to a constant.
+
+Two examples show the limits.
+
+* `slowest`: after one cell of the row `11100` is flipped, the wrong cells go west no faster than one
+  column in three ticks.
 * `seven_eleven`: for every multiple of 7 and for every multiple of 11 there is a row that never runs
   into the checkerboard, and yet two columns repeat after one of its cells is flipped.
 
-If two columns repeat, then from some tick on all columns up to some column `c` are right, that is,
-equal to the undisturbed history (`Rule30TwoColumns.background_iff`). Nothing is known of the cells east
-of `c`. So a search keeps every window that can stand there while column `c` stays right, and it finds
-that column `c + 1` is right after at most three ticks, and column `c + 5` after at most four. Thus the
-right part grows faster than light. But the last changed cell moves one cell east at every tick and
-would be overtaken.
+If two columns repeat, then from some tick on all columns up to some column `c` are right
+(`Rule30TwoColumns.background_iff`). Nothing is known of the cells east of `c`. A search keeps every
+window that can stand there while the columns up to `c` stay right. Let `e` stay off the checkerboard.
+After tick 49 the search finds that column `c + 1` is right after at most three ticks, and column
+`c + 5` after at most four. So the right part grows faster than light. But the last changed cell moves
+one cell east at every tick and would be overtaken.
 
-The search is run on the rings of 6, 8 and 10 cells, read as numbers. Spatial periods 9 and 12 stay
+At the spatial periods 1 to 6 no wait is needed from tick 7 on. So as soon as the columns up to `c` are
+right for good, the whole row is right. The same then holds one tick earlier, and so on back to tick 7.
+
+The speed comes from the same search. Let cell `c` be wrong after six ticks in which all columns up to
+`c` were right. Then cell `c - 3` is wrong at most nine ticks later, and the columns up to it were right
+until then (`onward`). This step repeats itself.
+
+The search is run on rings of 4, 5, 6, 8 and 10 cells, read as numbers. Spatial periods 9 and 12 stay
 open: there suitable cells farther east can hold a wrong cell beside column `c` for many ticks, and no
 search of this kind has ended.
 -/
@@ -919,6 +950,7 @@ open Rule30MultiStrainHealing (altZ evol_altZ_shield_and_two_ninths_invasion)
 open Rule30NineStepQuadruple (packBits packBits_lt testBit_packBits testBit_packBits_ge evolBits
   packBits_evol_one)
 open Rule30SmallWidthFactors (ringCfg)
+open Rule30WallLocking (exists_exactRight_of_bound periodic_mul_dvd)
 
 variable {y e r : Row} {c : Int} {L W : Nat}
 
@@ -1022,10 +1054,11 @@ private def dies (L W : Nat) : Nat → Nat → List Nat → Bool
   | 0, _, l => l.isEmpty
   | F + 1, m, l => l.isEmpty || dies L W F (turn L m) (slides W m l)
 
-/-- After `w` ticks a wrong cell next to column `c` breaks that column within `F` more ticks. -/
-private def held (L W F : Nat) : Nat → Nat → List Nat → Bool
-  | 0, m, l => dies L W F m (l.filter fun v => v.testBit 0 != m.testBit 1)
-  | w + 1, m, l => held L W F w (turn L m) (slides W m l)
+/-- Keep the windows that have the property `good` for `w` ticks. Those that then have the property
+`bad` break column `c` within `F` more ticks. -/
+private def held (L W F : Nat) (good bad : Nat → Nat → Bool) : Nat → Nat → List Nat → Bool
+  | 0, m, l => dies L W F m (l.filter (bad m))
+  | w + 1, m, l => held L W F good bad w (turn L m) (slides W m (l.filter (good m)))
 
 private theorem calm_iff (hL : 2 ≤ L) (hW : 0 < W) {t : Nat} (a : evol y t (c - 1) = evol e t (c - 1))
     (b : evol y t c = evol e t c) : evol y (t + 1) c = evol e (t + 1) c ↔
@@ -1077,18 +1110,22 @@ private theorem slides_ok (pos : 0 < L) {t : Nat} {l : List Nat} (b : evol y t c
     packBits (evol y t) (c + 1 + W) 1 = 1 by omega) with z | z <;>
     rw [z] <;> simp
 
-/-- From tick `T` on the columns up to `c` are those of the undisturbed history. -/
+/-- From tick `T` on the columns up to `c` are right. -/
 private def Right (y e : Row) (c : Int) (T : Nat) : Prop :=
   ∀ t, T ≤ t → ∀ i, i ≤ c → evol y t i = evol e t i
 
-private theorem Right.calm {T : Nat} (h : Right y e c T) (hL : 2 ≤ L) (hW : 0 < W) {t : Nat}
-    (ht : T ≤ t) :
+/-- From tick `T` through tick `U` the columns up to `c` are right. -/
+private def Through (y e : Row) (c : Int) (T U : Nat) : Prop :=
+  ∀ t, T ≤ t → t ≤ U → ∀ i, i ≤ c → evol y t i = evol e t i
+
+private theorem Through.calm {T U : Nat} (h : Through y e c T U) (hL : 2 ≤ L) (hW : 0 < W) {t : Nat}
+    (ht : T ≤ t) (hu : t < U) :
     Rule30JenPeriodicRows.calm (packBits (evol e t) c L) (packBits (evol y t) (c + 1) W) = true :=
-  (calm_iff hL hW (h t ht _ (by omega)) (h t ht c (Int.le_refl _))).mp
-    (h (t + 1) (by omega) c (Int.le_refl _))
+  (calm_iff hL hW (h t ht (by omega) _ (by omega)) (h t ht (by omega) c (Int.le_refl _))).mp
+    (h (t + 1) (by omega) hu c (Int.le_refl _))
 
 private theorem dies_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {F t : Nat} {l : List Nat}
-    (d : dies L W F (packBits (evol e t) c L) l = true) (h : Right y e c t) :
+    (d : dies L W F (packBits (evol e t) c L) l = true) (h : Through y e c t (t + F)) :
     packBits (evol y t) (c + 1) W ∉ l := by
   induction F generalizing t l with
   | zero => intro m; rw [List.isEmpty_iff.mp d] at m; exact List.not_mem_nil m
@@ -1097,25 +1134,41 @@ private theorem dies_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {F t : Na
     rcases Bool.or_eq_true _ _ ▸ d with d | d
     · rw [List.isEmpty_iff.mp d] at m; exact List.not_mem_nil m
     · rw [← pack_turn (by omega) (later_period per t)] at d
-      exact ih (t := t + 1) d (fun s hs => h s (by omega))
-        (slides_ok (by omega) (h t (Nat.le_refl _) c (Int.le_refl _)) (h.calm hL hW (Nat.le_refl _)) m)
+      exact ih (t := t + 1) d (fun s hs he => h s (by omega) (by omega))
+        (slides_ok (by omega) (h t (Nat.le_refl _) (by omega) c (Int.le_refl _))
+          (h.calm hL hW (Nat.le_refl _) (by omega)) m)
 
-private theorem held_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {F w t : Nat} {l : List Nat}
-    (d : held L W F w (packBits (evol e t) c L) l = true) (h : Right y e c t)
+private theorem held_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {good bad : Nat → Nat → Bool}
+    {F w t : Nat} {l : List Nat}
+    (d : held L W F good bad w (packBits (evol e t) c L) l = true) (h : Through y e c t (t + w + F))
+    (g : ∀ s, s < w → good (packBits (evol e (t + s)) c L) (packBits (evol y (t + s)) (c + 1) W) = true)
     (m : packBits (evol y t) (c + 1) W ∈ l) :
-    evol y (t + w) (c + 1) = evol e (t + w) (c + 1) := by
+    bad (packBits (evol e (t + w)) c L) (packBits (evol y (t + w)) (c + 1) W) ≠ true := by
   induction w generalizing t l with
-  | zero =>
-    apply Classical.byContradiction
-    intro ne
-    refine dies_ok hL hW per d h (List.mem_filter.mpr ⟨m, ?_⟩)
-    rw [bit, bit, decide_eq_true hW, decide_eq_true (show 1 < L by omega)]
-    simpa using ne
+  | zero => exact fun b => dies_ok hL hW per d h (List.mem_filter.mpr ⟨m, b⟩)
   | succ w ih =>
     rw [held, ← pack_turn (by omega) (later_period per t)] at d
-    have := ih (t := t + 1) d (fun s hs => h s (by omega))
-      (slides_ok (by omega) (h t (Nat.le_refl _) c (Int.le_refl _)) (h.calm hL hW (Nat.le_refl _)) m)
+    have := ih (t := t + 1) d (fun s hs he => h s (by omega) (by omega))
+      (fun s hs => by rw [show t + 1 + s = t + (s + 1) by omega]; exact g (s + 1) (by omega))
+      (slides_ok (by omega) (h t (Nat.le_refl _) (by omega) c (Int.le_refl _))
+        (h.calm hL hW (Nat.le_refl _) (by omega)) (List.mem_filter.mpr ⟨m, g 0 (by omega)⟩))
     rwa [show t + 1 + w = t + (w + 1) by omega] at this
+
+/-- The cell after column `c` is wrong. -/
+private def off (m v : Nat) : Bool := v.testBit 0 != m.testBit 1
+
+/-- A search that ends makes the next column right, if the columns up to `c` have been right for `w`
+ticks. -/
+private theorem off_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {F w t : Nat}
+    (d : held L W F (fun _ _ => true) off w (packBits (evol e t) c L) (List.range (2 ^ W)) = true)
+    (h : Through y e c t (t + w + F)) : evol y (t + w) (c + 1) = evol e (t + w) (c + 1) := by
+  have := held_ok hL hW per d h (fun _ _ => rfl) (List.mem_range.mpr (packBits_lt _ _ _))
+  rw [off, bit, bit, decide_eq_true hW, decide_eq_true (show 1 < L by omega)] at this
+  simpa using this
+
+/-- The ring alternates. -/
+private def alters (L m : Nat) : Bool :=
+  (List.range L).all fun k => m.testBit ((k + 1) % L) != m.testBit k
 
 /-! ### The rings of 6, 8 and 10 cells -/
 
@@ -1160,31 +1213,45 @@ or eight. -/
 private def entry (L m : Nat) : Bool :=
   let w := need (turns L 3 m)
   let p := turns L (3 - w) m
-  decide (w ≤ 3) && (held L 3 8 w p (List.range (2 ^ 3)) || held L 8 22 w p (List.range (2 ^ 8)))
+  decide (w ≤ 3) && (held L 3 8 (fun _ _ => true) off w p (List.range (2 ^ 3)) ||
+    held L 8 22 (fun _ _ => true) off w p (List.range (2 ^ 8)))
+
+/-- If three cells after column `c` are right for six ticks and then the third of them is wrong, column
+`c` is wrong within nine more ticks. Six cells to the east decide it. -/
+private def breaks (L m : Nat) : Bool :=
+  held L 6 9 (fun m v => v % 8 == (m >>> 1) % 8) (fun m v => v.testBit 2 != m.testBit 3) 6 m
+    (List.range (2 ^ 6))
 
 set_option maxRecDepth 100000 in
-/-- All the computation. The cycles are closed, every other row of the ring runs into them, every entry
-is right, and five columns take at most four ticks. -/
-private theorem certificate : [6, 8, 10].all (fun L =>
+/-- The cycles are closed, every other row runs into them, and the checkerboard alternates. -/
+private theorem cycles : [6, 8, 10].all (fun L =>
     (List.range (2 ^ L)).all (reaches L (known L) 46) &&
     (board L :: 2 * board L :: rows L).all (fun m => (known L).testBit (turn L m)) &&
-    (rows L).all (fun m => entry L m && decide (lag L 5 m ≤ 4)) &&
-    (List.range L).all (fun k => (board L).testBit ((k + 1) % L) != (board L).testBit k &&
-      (2 * board L).testBit ((k + 1) % L) != (2 * board L).testBit k)) = true := by decide +kernel
+    (alters L (board L) && alters L (2 * board L))) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Every entry is right, and five columns take at most four ticks. -/
+private theorem entries : [6, 8, 10].all (fun L =>
+    (rows L).all (fun m => entry L m && decide (lag L 5 m ≤ 4))) = true := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Three columns take at most nine ticks. -/
+private theorem breaking : [6, 8, 10].all (fun L => (rows L).all (breaks L)) = true := by decide +kernel
 
 private theorem facts (hL : L = 6 ∨ L = 8 ∨ L = 10) :
     (∀ m, m < 2 ^ L → reaches L (known L) 46 m = true) ∧
     (∀ m ∈ board L :: 2 * board L :: rows L, (known L).testBit (turn L m) = true) ∧
-    (∀ m ∈ rows L, entry L m = true ∧ lag L 5 m ≤ 4) ∧
-    ∀ k, k < L → (board L).testBit ((k + 1) % L) ≠ (board L).testBit k ∧
-      (2 * board L).testBit ((k + 1) % L) ≠ (2 * board L).testBit k := by
-  have h := List.all_eq_true.mp certificate L (by rcases hL with rfl | rfl | rfl <;> decide)
-  simp only [Bool.and_eq_true, List.all_eq_true, List.mem_range, decide_eq_true_eq, bne_iff_ne] at h
-  exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+    (∀ m ∈ rows L, entry L m = true ∧ lag L 5 m ≤ 4 ∧ breaks L m = true) ∧
+    alters L (board L) = true ∧ alters L (2 * board L) = true := by
+  have mem : L ∈ [6, 8, 10] := by rcases hL with rfl | rfl | rfl <;> decide
+  have h := List.all_eq_true.mp cycles L mem
+  have g := List.all_eq_true.mp entries L mem
+  simp only [Bool.and_eq_true, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h g
+  exact ⟨h.1.1, h.1.2, fun m hm => ⟨(g m hm).1, (g m hm).2,
+    List.all_eq_true.mp (List.all_eq_true.mp breaking L mem) m hm⟩, h.2⟩
 
-private theorem alternates (per : Period r L) {m : Nat} (eq : packBits r c L = m)
-    (alt : ∀ k, k < L → m.testBit ((k + 1) % L) ≠ m.testBit k) (pos : 0 < L) (i : Int) :
-    r (i + 1) ≠ r i := by
+private theorem alternates (per : Period r L) (alt : alters L (packBits r c L) = true) (pos : 0 < L)
+    (i : Int) : r (i + 1) ≠ r i := by
   have lo := Int.emod_nonneg (i - c) (show (L : Int) ≠ 0 by omega)
   have hi := Int.emod_lt_of_pos (i - c) (show (0 : Int) < L by omega)
   have q := Int.emod_add_ediv_mul (i - c) L
@@ -1193,8 +1260,8 @@ private theorem alternates (per : Period r L) {m : Nat} (eq : packBits r c L = m
   have b := Rule30PeriodicPreimageDepth.shift_int per ((i - c) / L) (c + k + 1)
   rw [show c + (k : Int) + (i - c) / L * L = i by omega] at a
   rw [show c + (k : Int) + 1 + (i - c) / L * L = i + 1 by omega] at b
-  have h := alt k (by omega)
-  rw [← eq, bit, bit, decide_eq_true (Nat.mod_lt _ pos), decide_eq_true (show k < L by omega),
+  have h := bne_iff_ne.mp (List.all_eq_true.mp alt k (List.mem_range.mpr (by omega)))
+  rw [bit, bit, decide_eq_true (Nat.mod_lt _ pos), decide_eq_true (show k < L by omega),
     Bool.true_and, Bool.true_and, ← a] at h
   rw [b]
   by_cases e : k + 1 < L
@@ -1233,15 +1300,16 @@ private theorem late (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
   rw [show s + (t - s) = t by omega] at m
   obtain ⟨i, hi⟩ := free t
   rcases List.mem_cons.mp m with m | m
-  · exact absurd hi (alternates (later_period per t) m (fun k hk => (alt k hk).1) pos i)
+  · exact absurd hi (alternates (later_period per t) (m ▸ alt.1) pos i)
   rcases List.mem_cons.mp m with m | m
-  · exact absurd hi (alternates (later_period per t) m (fun k hk => (alt k hk).2) pos i)
+  · exact absurd hi (alternates (later_period per t) (m ▸ alt.2) pos i)
   · exact m
 
 /-- The next column, one tick at a time. -/
 private theorem next_right (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
     (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) {u : Nat} (hu : 49 ≤ u)
-    (h : Right y e c (u - need (packBits (evol e u) c L))) : evol y u (c + 1) = evol e u (c + 1) := by
+    (h : Through y e c (u - need (packBits (evol e u) c L)) (u + 22)) :
+    evol y u (c + 1) = evol e u (c + 1) := by
   have pos : 0 < L := by omega
   have good := ((facts hL).2.2.1 _ (late hL per free (t := u - 3) (by omega) c)).1
   have now := pack_turns pos per (u - 3) 3 c
@@ -1251,13 +1319,12 @@ private theorem next_right (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
   rw [← pack_turns pos per,
     show u - 3 + (3 - need (packBits (evol e u) c L)) = u - need (packBits (evol e u) c L) by
     omega] at good
-  have mem (W : Nat) : packBits (evol y (u - need (packBits (evol e u) c L))) (c + 1) W ∈
-      List.range (2 ^ W) := List.mem_range.mpr (packBits_lt _ _ _)
+  have now : u - need (packBits (evol e u) c L) + need (packBits (evol e u) c L) = u := by omega
   rcases good with g | g
-  · have := held_ok (by omega) (by decide) per g h (mem 3)
-    rwa [show u - need (packBits (evol e u) c L) + need (packBits (evol e u) c L) = u by omega] at this
-  · have := held_ok (by omega) (by decide) per g h (mem 8)
-    rwa [show u - need (packBits (evol e u) c L) + need (packBits (evol e u) c L) = u by omega] at this
+  · have := off_ok (by omega) (by decide) per g fun s hs he => h s hs (by omega)
+    rwa [now] at this
+  · have := off_ok (by omega) (by decide) per g fun s hs he => h s hs (by omega)
+    rwa [now] at this
 
 private theorem wait_ok {m s : Nat} (hs : s < 3) (h : wait L m ≤ s) : need (turns L s m) ≤ s := by
   unfold wait at h
@@ -1269,18 +1336,19 @@ private theorem wait_ok {m s : Nat} (hs : s < 3) (h : wait L m ≤ s) : need (tu
 /-- The next `n` columns become right after their waits. -/
 private theorem advance (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
     (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) (n : Nat) {c : Int} {T : Nat} (hT : 49 ≤ T)
-    (h : Right y e c T) : Right y e (c + n) (T + lag L n (packBits (evol e T) c L)) := by
+    {U : Nat} (h : Through y e c T (U + 22*n)) :
+    Through y e (c + n) (T + lag L n (packBits (evol e T) c L)) U := by
   have pos : 0 < L := by omega
   induction n generalizing c T with
-  | zero => intro t ht i hi; exact h t ht i (by omega)
+  | zero => intro t ht he i hi; exact h t ht he i (by omega)
   | succ n ih =>
     obtain ⟨m, hm⟩ : ∃ m, m = packBits (evol e T) c L := ⟨_, rfl⟩
-    have next : Right y e (c + 1) (T + wait L m) := by
-      intro t ht i hi
+    have next : Through y e (c + 1) (T + wait L m) (U + 22*n) := by
+      intro t ht he i hi
       by_cases le : i ≤ c
-      · exact h t (by omega) i le
+      · exact h t (by omega) (by omega) i le
       rw [show i = c + 1 by omega]
-      refine next_right hL per free (by omega) fun s hs => h s (Nat.le_trans ?_ hs)
+      refine next_right hL per free (by omega) fun s hs hu => h s (Nat.le_trans ?_ hs) (by omega)
       have q := pack_turns pos per T (t - T) c
       rw [show T + (t - T) = t by omega, ← hm] at q
       have small : need (packBits (evol e t) c L) ≤ t - T := by
@@ -1294,35 +1362,16 @@ private theorem advance (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
       omega
     have := ih (by omega) next
     rw [pack_rot pos (later_period per _), pack_turns pos per, ← hm] at this
-    intro t ht i hi
+    intro t ht he i hi
     rw [lag, ← hm] at ht
-    exact this t (by omega) i (by omega)
-
-/-- Five columns take at most four ticks. -/
-private theorem five (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
-    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) {T : Nat} (hT : 49 ≤ T)
-    (h : Right y e c T) (k : Nat) : Right y e (c + 5 * k) (T + 4 * k) := by
-  induction k with
-  | zero => intro t ht i hi; exact h t (by omega) i (by omega)
-  | succ k ih =>
-    have le := ((facts hL).2.2.1 _ (late hL per free (t := T + 4 * k) (by omega) (c + 5 * k))).2
-    have := advance hL per free 5 (T := T + 4 * k) (by omega) ih
-    intro t ht i hi
-    exact this t (by omega) i (by omega)
-
-/-! ### Two columns or one -/
+    exact this t (by omega) he i (by omega)
 
 private theorem on_ring {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : Period e n) :
     ∃ L, (L = 6 ∨ L = 8 ∨ L = 10) ∧ Period e L := by
-  have go {L : Nat} (h : n ∣ L) : Period e L := by
-    obtain ⟨q, rfl⟩ := h
-    intro i
-    rw [Nat.mul_comm, Int.natCast_mul]
-    exact Rule30SuperluminalWaves.periodic_add_mul per q i
   rcases hn with h | h | h
-  · exact ⟨6, by decide, go h⟩
-  · exact ⟨8, by decide, go h⟩
-  · exact ⟨10, by decide, go h⟩
+  · exact ⟨6, by decide, periodic_mul_dvd _ _ h _ per⟩
+  · exact ⟨8, by decide, periodic_mul_dvd _ _ h _ per⟩
+  · exact ⟨10, by decide, periodic_mul_dvd _ _ h _ per⟩
 
 /-- An alternating row is the checkerboard, moved by at most one cell. -/
 private theorem stripe (alt : ∀ i, r (i + 1) = !r i) : ∃ k : Int, ∀ i, r i = altZ (i + k) := by
@@ -1356,18 +1405,167 @@ private theorem beside_board {T : Nat} (alt : ∀ i, evol e T (i + 1) = !evol e 
   rw [show T + (t - T) = t by omega] at this
   exact this.symm
 
+/-! ### The first wrong cell -/
+
+/-- A wrong cell comes from a wrong cell in any row above it, at most one column a tick to the east. -/
+private theorem above {N u : Nat} (le : N ≤ u) {j : Int} (ne : evol y u j ≠ evol e u j) :
+    ∃ i, i ≤ j + (u - N : Nat) ∧ evol y N i ≠ evol e N i := by
+  apply Classical.byContradiction
+  intro none
+  have eq : Agrees (evol y N) (evol e N) (j + (u - N : Nat)) :=
+    fun i hi => Classical.byContradiction fun ne => none ⟨i, hi, ne⟩
+  have v := same_left eq (u - N) j (by omega)
+  rw [Rule30ZeroBoundaryBarriers.evol_restart, Rule30ZeroBoundaryBarriers.evol_restart,
+    show N + (u - N) = u by omega] at v
+  exact ne v
+
+/-- If the columns up to `c` are right at tick `T` but not through tick `U`, then the first wrong cell
+among them is at column `c`. -/
+private theorem first {T U : Nat} (start : ∀ i, i ≤ c → evol y T i = evol e T i)
+    (no : ¬ Through y e c T U) :
+    ∃ u, T < u ∧ u ≤ U ∧ Through y e c T (u - 1) ∧ evol y u c ≠ evol e u c := by
+  have short (V : Nat) (hV : V ≤ T) : Through y e c T V := fun t ht hu i hi => by
+    rw [show t = T by omega]; exact start i hi
+  induction U with
+  | zero => exact absurd (short 0 (by omega)) no
+  | succ U ih =>
+    by_cases le : U + 1 ≤ T
+    · exact absurd (short _ le) no
+    by_cases h : Through y e c T U
+    · refine ⟨U + 1, by omega, Nat.le_refl _, h, fun eq => no fun t ht hu i hi => ?_⟩
+      by_cases lt : t ≤ U
+      · exact h t ht lt i hi
+      rw [show t = U + 1 by omega]
+      by_cases at_c : i = c
+      · rw [at_c]; exact eq
+      · show rule (evol y U (i - 1)) (evol y U i) (evol y U (i + 1)) = rule _ _ _
+        rw [h U (by omega) (Nat.le_refl _) _ (by omega), h U (by omega) (Nat.le_refl _) i hi,
+          h U (by omega) (Nat.le_refl _) _ (by omega)]
+    · obtain ⟨u, a, b, q⟩ := ih h
+      exact ⟨u, a, by omega, q⟩
+
+/-- Let the columns up to `c` be right for six ticks and then cell `c` wrong. Cell `c - 3` is wrong
+within nine more ticks, and the columns up to it are right until then. -/
+private theorem onward (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
+    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) {t : Nat} (ht : 46 ≤ t)
+    (h : Through y e c t (t + 5)) (ne : evol y (t + 6) c ≠ evol e (t + 6) c) :
+    ∃ u, t + 9 ≤ u ∧ u ≤ t + 15 ∧ Through y e (c - 3) t (u - 1) ∧
+      evol y u (c - 3) ≠ evol e u (c - 3) := by
+  have no : ¬ Through y e (c - 3) t (t + 6 + 9) := by
+    intro q
+    refine held_ok (by omega) (by decide) per
+      ((facts hL).2.2.1 _ (late hL per free ht (c - 3))).2.2 q (fun s hs => ?_)
+      (List.mem_range.mpr (packBits_lt _ _ _)) ?_
+    · rw [beq_iff_eq]
+      apply Nat.eq_of_testBit_eq
+      intro j
+      rw [show 8 = 2 ^ 3 from rfl, Nat.testBit_mod_two_pow, Nat.testBit_mod_two_pow,
+        Nat.testBit_shiftRight, bit, bit]
+      by_cases hj : j < 3
+      · rw [decide_eq_true (show j < 6 by omega), decide_eq_true (show 1 + j < L by omega),
+          h (t + s) (by omega) (by omega) _ (by omega),
+          show c - 3 + 1 + (j : Int) = c - 3 + ((1 + j : Nat) : Int) by omega]
+      · simp [hj]
+    · rw [bit, bit, decide_eq_true (show 2 < 6 by decide), decide_eq_true (show 3 < L by omega),
+        show c - 3 + 1 + ((2 : Nat) : Int) = c by omega, show c - 3 + ((3 : Nat) : Int) = c by omega]
+      simpa using ne
+  obtain ⟨u, a, b, q, w⟩ := first (fun i hi => h t (Nat.le_refl _) (by omega) i (by omega)) no
+  refine ⟨u, Classical.byContradiction fun early => ?_, b, q, w⟩
+  by_cases le : u ≤ t + 5
+  · exact w (h u (by omega) le _ (by omega))
+  · obtain ⟨i, hi, ne⟩ := above (N := t + 5) (by omega) w
+    exact ne (h _ (by omega) (Nat.le_refl _) i (by omega))
+
+/-- So the first wrong cell goes on west, three columns in at most nine ticks. -/
+private theorem march (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
+    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) {N : Nat} (n : Nat) {t : Nat} {c : Int}
+    (hn : N ≤ t + 6 + n) (le : t + 6 ≤ N) (ht : 46 ≤ t) (h : Through y e c t (t + 5))
+    (ne : evol y (t + 6) c ≠ evol e (t + 6) c) :
+    ∃ i, evol y N i ≠ evol e N i ∧ 3 * i + N ≤ 3 * c + t + 24 := by
+  induction n generalizing t c with
+  | zero => exact ⟨c, by rwa [show N = t + 6 by omega], by omega⟩
+  | succ n ih =>
+    obtain ⟨u, h1, h2, h3, w⟩ := onward hL per free ht h ne
+    by_cases lt : u ≤ N
+    · obtain ⟨i, hi, b⟩ := ih (t := u - 6) (by omega) (by omega) (by omega)
+        (fun s hs he => h3 s (by omega) (by omega)) (by rwa [show u - 6 + 6 = u by omega])
+      exact ⟨i, hi, by omega⟩
+    · obtain ⟨i, hi, ne⟩ := above (N := N) (by omega) w
+      exact ⟨i, ne, by omega⟩
+
+/-- From tick 53 on, a wrong cell has another one at least five columns west of it, at most four ticks
+earlier or 110 ticks later. -/
+private theorem jump (hL : L = 6 ∨ L = 8 ∨ L = 10) (per : Period e L)
+    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) {t : Nat} (ht : 53 ≤ t) {x : Int}
+    (ne : evol y t x ≠ evol e t x) : ¬ Through y e (x - 5) (t - 4) (t + 110) := by
+  intro h
+  have := ((facts hL).2.2.1 _ (late hL per free (t := t - 4) (by omega) (x - 5))).2.1
+  exact ne (advance hL per free 5 (U := t) (by omega) h t (by omega) (Nat.le_refl _) x (by omega))
+
+/-- The row `y` is `e` at all columns below `a`, with anything from `a` on, and `e` never runs into the
+checkerboard. If a cell `(t, x)` with `4 * (x - a) + 468 < 5 * t` is wrong, then at every later tick `N`
+some cell at column `x + (t + 315 - N) / 3` or west of it is wrong. -/
+theorem west_of_difference {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ i, e (i + n) = e i)
+    {a : Int} (west : ∀ i, i < a → y i = e i) (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i)
+    {t : Nat} {x : Int} (ne : evol y t x ≠ evol e t x) (behind : 4 * (x - a) + 468 < 5 * (t : Int))
+    {N : Nat} (le : t ≤ N) : ∃ i, evol y N i ≠ evol e N i ∧ 3 * i + N ≤ 3 * x + t + 315 := by
+  obtain ⟨L, hL, pL⟩ := on_ring hn per
+  have edge {t : Nat} {x : Int} (ne : evol y t x ≠ evol e t x) : a ≤ x + t := Int.le_of_not_gt
+    fun lt => ne (same_left (r := a - 1) (fun i hi => west i (by omega)) t x (by omega))
+  suffices go : ∀ (n t : Nat) (x : Int), x + t < a + n → t ≤ N → evol y t x ≠ evol e t x →
+      4 * (x - a) + 468 < 5 * (t : Int) →
+      ∃ i, evol y N i ≠ evol e N i ∧ 3 * i + N ≤ 3 * x + t + 315 from
+    go (x + t - a + 1).toNat t x (by omega) le ne behind
+  intro n
+  induction n with
+  | zero => intro t x h _ ne _; have := edge ne; omega
+  | succ n ih =>
+    intro t x h le ne behind
+    have := edge ne
+    by_cases now : N = t
+    · exact ⟨x, by rwa [now], by omega⟩
+    by_cases calm : Through y e (x - 5) (t - 4) (t + 1)
+    · obtain ⟨u, h1, h2, h3, w⟩ := first (calm (t - 4) (Nat.le_refl _) (by omega))
+        (jump hL pL free (by omega) ne)
+      have lt : t + 1 < u := Nat.lt_of_not_le fun le => w (calm u (by omega) le _ (Int.le_refl _))
+      by_cases hu : u ≤ N
+      · obtain ⟨i, hi, b⟩ := march hL pL free (N := N) N (t := u - 6) (c := x - 5) (by omega)
+          (by omega) (by omega) (fun s hs he => h3 s (by omega) (by omega))
+          (by rwa [show u - 6 + 6 = u by omega])
+        exact ⟨i, hi, by omega⟩
+      · obtain ⟨i, hi, ne⟩ := above (N := N) (by omega) w
+        exact ⟨i, ne, by omega⟩
+    · obtain ⟨u, h1, h2, j, hj, w⟩ :
+          ∃ u, t - 4 ≤ u ∧ u ≤ t + 1 ∧ ∃ j, j ≤ x - 5 ∧ evol y u j ≠ evol e u j :=
+        Classical.byContradiction fun none => calm fun u hu he j hj =>
+          Classical.byContradiction fun ne => none ⟨u, hu, he, j, hj, ne⟩
+      obtain ⟨i, hi, b⟩ := ih u j (by omega) (by omega) w (by omega)
+      exact ⟨i, hi, by omega⟩
+
+/-- In the same setting two columns repeat exactly when none of the cells `(t, x)` with
+`4 * (x - a) + 468 < 5 * t` is wrong. -/
+theorem fast_iff {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ i, e (i + n) = e i)
+    {a : Int} (west : ∀ i, i < a → y i = e i) (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) :
+    TwoRepeat y ↔
+      ∀ (t : Nat) (x : Int), 4 * (x - a) + 468 < 5 * (t : Int) → evol y t x = evol e t x := by
+  obtain ⟨L, hL, pL⟩ := on_ring hn per
+  refine (background_iff (b := a - 1) (by omega : 0 < L) pL fun i hi => west i (by omega)).trans
+    ⟨fun ⟨c, S, h⟩ t x behind => Classical.byContradiction fun ne => ?_,
+      fun fast => ⟨a, 94, fun t ht i hi => fast t i (by omega)⟩⟩
+  obtain ⟨N, hN⟩ : ∃ N, N = S + t + (3 * (x - c) + 315).toNat := ⟨_, rfl⟩
+  obtain ⟨i, ne, hi⟩ := west_of_difference hn per west free ne behind (N := N) (by omega)
+  exact ne (h N (by omega) i (by omega))
+
 /-- The row `e` has spatial period 1, 2, 3, 4, 5, 6, 8 or 10, and `y` is `e` far to the west; nothing is
-assumed about the rest of `y`. If two columns of its history repeat, then every column does, and every
-half-line becomes and stays the undisturbed history of `e`. -/
+assumed about the rest of `y`. If two columns of its history repeat, then every column does, and each
+fixed western half-line becomes and stays the undisturbed history of `e`. -/
 theorem two_columns {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ i, e (i + n) = e i) {b : Int}
     (west : ∀ i, i ≤ b → y i = e i) (two : TwoRepeat y) :
     (∀ i, Repeats y i) ∧ ∀ c, ∃ S, ∀ t, S ≤ t → ∀ i, i ≤ c → evol y t i = evol e t i := by
-  obtain ⟨L, hL, per⟩ := on_ring hn per
   have all (c : Int) : ∃ S, Right y e c S := by
     by_cases free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i
-    · obtain ⟨d, S, h⟩ := (background_iff (by omega) per west).mp two
-      have := five hL per free (T := max S 49) (by omega) (fun t ht => h t (by omega)) (c - d).toNat
-      exact ⟨_, fun t ht i hi => this t ht i (by omega)⟩
+    · have fast := (fast_iff hn per (a := b + 1) (fun i hi => west i (by omega)) free).mp two
+      exact ⟨(4 * (c - b) + 469).toNat, fun t ht i hi => fast t i (by omega)⟩
     · obtain ⟨T, hT⟩ := Classical.not_forall.mp free
       have alt (i : Int) : evol e T (i + 1) = !evol e T i := Bool.eq_not_of_ne fun h => hT ⟨i, h⟩
       obtain ⟨S, h⟩ := beside_board alt west c
@@ -1375,16 +1573,83 @@ theorem two_columns {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀
       exact ⟨max S S', fun t ht i hi => (h t (by omega) i hi).trans (h' t (by omega) i hi).symm⟩
   refine ⟨fun i => ?_, all⟩
   obtain ⟨S, h⟩ := all i
-  obtain ⟨T, P, pos, q⟩ := periodic_in_time (by omega) per
+  obtain ⟨L, hL, pL⟩ := on_ring hn per
+  obtain ⟨T, P, pos, q⟩ := periodic_in_time (by omega) pL
   refine ⟨max S T, P, pos, fun t ht => ?_⟩
   show evol y (t + P) i = evol y t i
   rw [h _ (by omega) i (Int.le_refl _), h _ (by omega) i (Int.le_refl _), q t (by omega)]
+
+/-! ### Spatial periods 1 to 6 -/
+
+/-- If the columns up to `c` are right from now on, column `c + 1` is right now. -/
+private def soon (L m : Nat) : Bool :=
+  held L 3 8 (fun _ _ => true) off 0 m (List.range (2 ^ 3)) ||
+    held L 8 20 (fun _ _ => true) off 0 m (List.range (2 ^ 8))
+
+set_option maxRecDepth 100000 in
+/-- After seven ticks this holds for every row of a ring of 4, 5 or 6 cells but the checkerboard. -/
+private theorem settled : [4, 5, 6].all (fun L => ((List.range (2 ^ L)).map (turns L 7)).eraseDups.all
+    fun m => soon L m || alters L m) = true := by decide +kernel
+
+/-- For a row `e` of spatial period 1, 2, 3, 4, 5 or 6 that never runs into the checkerboard the whole
+row is decided at tick 7. Let `y` be `e` far to the west, with anything to the east. Two columns of its
+history repeat exactly when the rows of both histories at tick 7 are the same, and so are then all later
+ones. -/
+theorem same_iff {n : Nat} (hn : n ∣ 4 ∨ n ∣ 5 ∨ n ∣ 6) (per : ∀ i, e (i + n) = e i) {b : Int}
+    (west : ∀ i, i ≤ b → y i = e i) (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) :
+    TwoRepeat y ↔ evol y 7 = evol e 7 := by
+  obtain ⟨L, hL, pL⟩ : ∃ L, (L = 4 ∨ L = 5 ∨ L = 6) ∧ Period e L := by
+    rcases hn with h | h | h
+    · exact ⟨4, by decide, periodic_mul_dvd _ _ h _ per⟩
+    · exact ⟨5, by decide, periodic_mul_dvd _ _ h _ per⟩
+    · exact ⟨6, by decide, periodic_mul_dvd _ _ h _ per⟩
+  have next {t : Nat} {c : Int} (ht : 7 ≤ t) (h : Right y e c t) :
+      evol y t (c + 1) = evol e t (c + 1) := by
+    have m := pack_turns (by omega) pL (t - 7) 7 c
+    rw [show t - 7 + 7 = t by omega] at m
+    have s := List.all_eq_true.mp
+      (List.all_eq_true.mp settled L (by rcases hL with rfl | rfl | rfl <;> decide)) _
+      (List.mem_eraseDups.mpr (List.mem_map.mpr ⟨_, List.mem_range.mpr (packBits_lt _ c L), m.symm⟩))
+    rcases Bool.or_eq_true _ _ ▸ s with s | s
+    · rcases Bool.or_eq_true _ _ ▸ s with s | s
+      · exact off_ok (w := 0) (by omega) (by decide) pL s fun u hu _ => h u hu
+      · exact off_ok (w := 0) (by omega) (by decide) pL s fun u hu _ => h u hu
+    · obtain ⟨i, hi⟩ := free t
+      exact absurd hi (alternates (later_period pL t) s (by omega) i)
+  have fill {t : Nat} (ht : 7 ≤ t) {c : Int} (h : Right y e c t) (i : Int) : Right y e i t := by
+    have go (k : Nat) : Right y e (c + k) t := by
+      induction k with
+      | zero => simpa using h
+      | succ k ih =>
+        intro s hs j hj
+        by_cases le : j ≤ c + k
+        · exact ih s hs j le
+        · rw [show j = c + k + 1 by omega]
+          exact next (by omega) fun u hu => ih u (by omega)
+    exact fun s hs j hj => go (i - c).toNat s hs j (by omega)
+  refine (background_iff (by omega : 0 < L) pL west).trans
+    ⟨fun ⟨c, S, h⟩ => ?_, fun same => ⟨0, 7, fun t ht i _ => ?_⟩⟩
+  · have back (k : Nat) : ∀ i, Right y e i (7 + (S - k)) := by
+      induction k with
+      | zero => exact fill (by omega) (c := c) fun t ht => h t (by omega)
+      | succ k ih =>
+        refine fill (by omega) (c := b - (7 + (S - (k + 1)) : Nat)) fun t ht j hj => ?_
+        by_cases eq : t = 7 + (S - (k + 1))
+        · exact same_left (r := b) west t j (by omega)
+        · exact ih j t (by omega) j (Int.le_refl _)
+    exact funext fun i => back S i 7 (by omega) i (Int.le_refl _)
+  · have u := Rule30ZeroBoundaryBarriers.evol_restart y 7 (t - 7) i
+    have v := Rule30ZeroBoundaryBarriers.evol_restart e 7 (t - 7) i
+    rw [show 7 + (t - 7) = t by omega] at u v
+    rw [← u, ← v, same]
+
+/-! ### Finite changes -/
 
 /-- The last changed cell moves one cell east at every tick. -/
 private theorem last_cell {b : Int} (east : ∀ i, b < i → y i = e i) (ne : ∃ i, y i ≠ e i) :
     ∃ R : Int, ∀ t : Nat, evol y t (R + t) ≠ evol e t (R + t) := by
   obtain ⟨i, hi⟩ := ne
-  obtain ⟨R, _, _, h⟩ := Rule30WallLocking.exists_exactRight_of_bound i b
+  obtain ⟨R, _, _, h⟩ := exists_exactRight_of_bound i b
     (Rule30EtherExpansion.defect e y)
     (fun x hx => by simp [Rule30EtherExpansion.defect, east x hx])
     (by simpa [Rule30EtherExpansion.defect] using hi)
@@ -1400,32 +1665,28 @@ theorem one_column {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ 
     ((∀ T, ∃ i, evol e T (i + 1) = evol e T i) → ¬ TwoRepeat y) ∧
     ((∃ T, ∀ i, evol e T (i + 1) = !evol e T i) →
       ∀ i, ∃ (S : Nat) (v : Bool), ∀ t, S ≤ t → evol y t i = v) := by
-  have west : ∀ i, i ≤ a - 1 → y i = e i := fun i hi => west i (by omega)
   refine ⟨fun free two => ?_, fun ⟨T, alt⟩ i => ?_⟩
-  · obtain ⟨L, hL, per⟩ := on_ring hn per
-    obtain ⟨c, S, h⟩ := (background_iff (by omega) per west).mp two
-    obtain ⟨R, edge⟩ := last_cell east ne
-    obtain ⟨T, hT⟩ : ∃ T, T = max S 49 := ⟨_, rfl⟩
-    have := five hL per free (T := T) (by omega) (fun t ht => h t (by omega)) (R + T - c).toNat
-    exact edge _ (this _ (Nat.le_refl _) _ (by omega))
-  · obtain ⟨S, h⟩ := beside_board alt west i
+  · obtain ⟨R, edge⟩ := last_cell east ne
+    exact edge (4 * (R - a) + 469).toNat ((fast_iff hn per west free).mp two _ _ (by omega))
+  · obtain ⟨S, h⟩ := beside_board alt (b := a - 1) (fun j hj => west j (by omega)) i
     exact ⟨S, _, fun t ht => h t ht i (Int.le_refl _)⟩
 
-/-- In the same setting, if `e` does not run into the checkerboard, the changed stretch is wider than
-`t + W` at some tick `t` as late as one likes, for every `W`. -/
+/-- In the same setting, if `e` does not run into the checkerboard, every row `N` has two wrong cells
+that are at least `4 * N / 3` columns apart, up to a constant. -/
 theorem spreads {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ i, e (i + n) = e i) {a b : Int}
     (west : ∀ i, i < a → y i = e i) (east : ∀ i, b < i → y i = e i) (ne : ∃ i, y i ≠ e i)
-    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) (W S : Nat) :
-    ∃ t, S ≤ t ∧ ∃ i j : Int, evol y t i ≠ evol e t i ∧ evol y t j ≠ evol e t j ∧ i + t + W ≤ j := by
+    (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) :
+    ∃ C : Nat, ∀ N : Nat, ∃ i j : Int, evol y N i ≠ evol e N i ∧ evol y N j ≠ evol e N j ∧
+      4 * (N : Int) ≤ 3 * (j - i) + C := by
   obtain ⟨R, edge⟩ := last_cell east ne
-  apply Classical.byContradiction
-  intro none
-  obtain ⟨L, hL, pL⟩ := on_ring hn per
-  refine (one_column hn per west east ne).1 free ((background_iff (b := a - 1) (by omega) pL
-    fun i hi => west i (by omega)).mpr ⟨R - W, S, fun t ht i hi => ?_⟩)
-  exact Classical.byContradiction fun c => none ⟨t, ht, i, R + t, c, edge t, by omega⟩
+  obtain ⟨t, ht⟩ : ∃ t, t = (4 * (R - a) + 469).toNat := ⟨_, rfl⟩
+  refine ⟨4 * t + 315, fun N => ?_⟩
+  by_cases le : t ≤ N
+  · obtain ⟨i, hi, b⟩ := west_of_difference hn per west free (edge t) (by omega) le
+    exact ⟨i, R + N, hi, edge N, by omega⟩
+  · exact ⟨R + N, R + N, edge N, edge N, by omega⟩
 
-/-! ### Spatial periods 7 and 11 -/
+/-! ### One flipped cell: spatial periods 5, 7 and 11 -/
 
 /-- Column `c` stays right for `k` ticks whichever window of the list stands next to it, and then the
 test `P` holds. -/
@@ -1489,29 +1750,29 @@ private theorem stands_ok (hL : 2 ≤ L) (hW : 0 < W) (per : Period e L) {a p : 
     rw [Nat.mul_comm] at d
     rwa [show a + (t - a) / p * p + (t - a) % p = t by omega] at this
 
-/-- One flipped cell of a row of odd spatial period, next to which the cells up to column `c` stay as
-they were. -/
+/-- One flipped cell of a row of odd spatial period. Such a row never runs into the checkerboard. -/
+private theorem flipped (odd : L % 2 = 1) (m : Nat) : Period (ringCfg L m) L ∧
+    (∀ i : Int, xor (ringCfg L m i) (i == 0) = ringCfg L m i ↔ i ≠ 0) ∧
+    ∀ T, ∃ i, evol (ringCfg L m) T (i + 1) = evol (ringCfg L m) T i := by
+  have per : Period (ringCfg L m) L := fun i => by unfold ringCfg; rw [Int.add_emod_right]
+  refine ⟨per, fun i => ?_, fun T => Classical.byContradiction fun none => ?_⟩
+  · by_cases h : i = 0
+    · simp [h]
+    · rw [beq_eq_false_iff_ne.mpr h, Bool.xor_false]; exact ⟨fun _ => h, fun _ => rfl⟩
+  · have := Rule30RingOrbits.alternating_even (x := evol (ringCfg L m) T)
+      (fun i => Bool.eq_not_of_ne fun h => none ⟨i, h⟩) (later_period per T)
+    omega
+
+/-- After one flipped cell the cells up to column `c` stay as they were. -/
 private theorem flip {n m a p : Nat} (hL : 2 ≤ L) (odd : L % 2 = 1) (dvd : L ∣ n) (hW : 0 < W)
     (pos : 0 < p) (hc : c < 0) (s : stands L W a p (packBits (ringCfg L m) c L)
       [packBits (fun i => xor (ringCfg L m i) (i == 0)) (c + 1) W] = true) :
     ∃ y e : Row, (∀ i, e (i + n) = e i) ∧ (∀ i, y i = e i ↔ i ≠ 0) ∧
       (∀ T, ∃ i, evol e T (i + 1) = evol e T i) ∧ TwoRepeat y := by
-  have per : Period (ringCfg L m) L := fun i => by unfold ringCfg; rw [Int.add_emod_right]
-  have cell (i : Int) : xor (ringCfg L m i) (i == 0) = ringCfg L m i ↔ i ≠ 0 := by
-    by_cases h : i = 0
-    · simp [h]
-    · rw [beq_eq_false_iff_ne.mpr h, Bool.xor_false]; exact ⟨fun _ => h, fun _ => rfl⟩
-  refine ⟨fun i => xor (ringCfg L m i) (i == 0), ringCfg L m, fun i => ?_, cell, fun T => ?_, ?_⟩
-  · obtain ⟨q, rfl⟩ := dvd
-    rw [Nat.mul_comm, Int.natCast_mul]
-    exact Rule30SuperluminalWaves.periodic_add_mul per q i
-  · apply Classical.byContradiction
-    intro none
-    have := Rule30RingOrbits.alternating_even (x := evol (ringCfg L m) T)
-      (fun i => Bool.eq_not_of_ne fun h => none ⟨i, h⟩) (later_period per T)
-    omega
-  · have west (i : Int) (hi : i ≤ c) := (cell i).mpr (by omega)
-    exact (background_iff (by omega) per west).mpr ⟨c, 0, stands_ok hL hW per pos s west⟩
+  obtain ⟨per, cell, free⟩ := flipped odd m
+  have west (i : Int) (hi : i ≤ c) := (cell i).mpr (by omega)
+  exact ⟨fun i => xor (ringCfg L m i) (i == 0), ringCfg L m, periodic_mul_dvd _ _ dvd _ per, cell,
+    free, (background_iff (by omega) per west).mpr ⟨c, 0, stands_ok hL hW per pos s west⟩⟩
 
 set_option maxRecDepth 100000 in
 /-- For every multiple `n` of 7 or of 11 some row of spatial period `n` never runs into the
@@ -1525,6 +1786,59 @@ theorem seven_eleven {n : Nat} (hn : 7 ∣ n ∨ 11 ∣ n) :
       (by decide) (by decide +kernel)
   · exact flip (m := 1492) (c := -2) (W := 20) (a := 22) (p := 17) (by decide) (by decide) h (by decide)
       (by decide) (by decide) (by decide +kernel)
+
+/-- The speed 1/3 in `west_of_difference` and the factor 4/3 in `spreads` are the best. Flip one cell of
+the row `11100`, at column 0. At every tick `t` all cells west of column `-5 - t / 3` are right. Those
+east of column `t` are right anyway, as nothing moves faster than one cell a tick. -/
+theorem slowest : ∃ y e : Row, (∀ i, e (i + 5) = e i) ∧ (∀ i, y i = e i ↔ i ≠ 0) ∧
+    (∀ T, ∃ i, evol e T (i + 1) = evol e T i) ∧
+    ∀ (t : Nat) (i : Int), evol y t i ≠ evol e t i → -(t : Int) ≤ 3 * i + 15 := by
+  obtain ⟨per, cell, free⟩ := flipped (L := 5) (by decide) 7
+  refine ⟨fun i => xor (ringCfg 5 7 i) (i == 0), ringCfg 5 7, per, cell, free, fun t i ne => ?_⟩
+  obtain ⟨y, hy⟩ : ∃ y, y = fun i => xor (ringCfg 5 7 i) (i == 0) := ⟨_, rfl⟩
+  rw [← hy] at ne
+  have step {k : Nat} {c : Int} (h : packBits (evol (ringCfg 5 7) (15 * k)) c 5 = 14 ∧
+      packBits (evol y (15 * k)) (c + 1) 2 = 2 ∧
+      ∀ i, i ≤ c → evol y (15 * k) i = evol (ringCfg 5 7) (15 * k) i) :
+      (packBits (evol (ringCfg 5 7) (15 * k + 15)) (c - 5) 5 = 14 ∧
+        packBits (evol y (15 * k + 15)) (c - 5 + 1) 2 = 2) ∧
+      ∀ s, s ≤ 15 → ∀ i, i ≤ c - 5 → evol y (15 * k + s) i = evol (ringCfg 5 7) (15 * k + s) i := by
+    have ring : packBits (evol (ringCfg 5 7) (15 * k)) (c - 5) 5 = 14 := by
+      rw [← pack_round (later_period per _) (c - 5) 5,
+        show c - 5 + ((5 : Nat) : Int) = c by omega, h.1]
+    have same : packBits (evol y (15 * k)) (c - 5 + 1) 5 = 7 := by
+      rw [show 7 = rot 5 14 by decide, ← ring, ← pack_rot (by decide) (later_period per _)]
+      apply Nat.eq_of_testBit_eq
+      intro j
+      rw [bit, bit]
+      by_cases hj : j < 5
+      · rw [h.2.2 _ (by omega)]
+      · simp [hj]
+    have wide : packBits (evol y (15 * k)) (c - 5 + 1) (5 + 2) = 71 := by
+      rw [pack_add, same, show c - 5 + 1 + ((5 : Nat) : Int) = c + 1 by omega, h.2.1]
+    obtain ⟨a, l, b, mem⟩ := quiet_ok (W := 5 + 2)
+      (P := fun m l => m == 14 && l.all fun v => v % 4 == 2) (k := 15) (l := [71])
+      (by decide) (by decide) per (by rw [ring]; decide +kernel)
+      (fun i hi => h.2.2 i (by omega)) (List.mem_singleton.mpr wide)
+    simp only [Bool.and_eq_true, beq_iff_eq, List.all_eq_true] at b
+    have last := b.2 _ mem
+    rw [show 4 = 2 ^ 2 from rfl, show 5 + 2 = 2 + 5 from rfl, pack_low] at last
+    exact ⟨⟨b.1, last⟩, a⟩
+  have round (k : Nat) : packBits (evol (ringCfg 5 7) (15 * k)) (-1 - 5 * (k : Int)) 5 = 14 ∧
+      packBits (evol y (15 * k)) (-1 - 5 * (k : Int) + 1) 2 = 2 ∧
+      ∀ i, i ≤ -1 - 5 * (k : Int) → evol y (15 * k) i = evol (ringCfg 5 7) (15 * k) i := by
+    induction k with
+    | zero =>
+      exact ⟨by decide, by rw [hy]; decide, fun i hi => by rw [hy]; exact (cell i).mpr (by omega)⟩
+    | succ k ih =>
+      have := step ih
+      rw [show -1 - 5 * ((k + 1 : Nat) : Int) = -1 - 5 * (k : Int) - 5 by omega]
+      exact ⟨this.1.1, this.1.2, this.2 15 (Nat.le_refl _)⟩
+  apply Classical.byContradiction
+  intro far
+  have := (step (round (t / 15))).2 (t % 15) (by omega) i (by omega)
+  rw [Nat.div_add_mod] at this
+  exact ne this
 
 end Rule30JenPeriodicRows
 

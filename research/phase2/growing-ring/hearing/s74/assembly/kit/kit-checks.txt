@@ -1,4 +1,4 @@
 Rule30LaneSearch: pass, 3/3, replay {'constants': 182, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 19 s
 Rule30BlackDiagonal: pass, 5/5, replay {'constants': 212, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
 Rule30ShortPairs: pass, 5/5, replay {'constants': 272, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 19 s
-lake build on 8457a64: Build completed successfully (1317 jobs)
+lake build on 2c0cb82: Build completed successfully (1321 jobs)

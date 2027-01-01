@@ -3,7 +3,7 @@ Template: ComputationalEssay
 Name: When two neighbouring columns of Rule 30 repeat after fewer than 36 ticks, and why beside a wall they cannot
 Author: {AUTHORS}
 Date: 2027-01-01
-Description: If two neighbouring Rule 30 columns beside a black diagonal repeat together after fewer than 36 ticks, the whole history is known from its first tick. Beside a constant wall 36 is the least number of ticks.
+Description: If two neighbouring Rule 30 columns beside a black diagonal repeat together after fewer than 36 ticks, the history is one tile from its first tick on, or this tile as far as one moving cell. Beside a constant wall 36 is the least number of ticks.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, periodic columns, boundary conditions]
 Sources: ["[Rule30Jen in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30Jen.lean)", "[Rule30WhiteDiagonalSearch in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30WhiteDiagonalSearch.lean)", "[Rule30DrivenLeft in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean)"]
@@ -41,13 +41,13 @@ panel[name_ -> place_] := Module[{h = history[place, 50][[;; 17]], first},
    ArrayPlot[MapIndexed[Which[#2[[2]] < first[[#2[[1]]]], #1, #2[[2]] == first[[#2[[1]]]], 4, True, #1 + 2] &, h, {2}],
     ColorRules -> {0 -> White, 1 -> GrayLevel[0.55], 2 -> RGBColor["#dcebfb"], 3 -> RGBColor["#257de0"], 4 -> RGBColor["#f47230"]},
     PlotLabel -> Style[name, 13], Mesh -> False, ImageSize -> 1000]];
-SeedRandom[30];
+SeedRandom[8];
 GraphicsColumn[panel /@ {"six cells every tick" -> 0, "three, then nine" -> 19, "nine, then three" -> 22}, ImageSize -> 1000, Spacings -> 8]
 ```
 
 No signal moves faster than light here. The orange cell only marks how much of the row agrees with the tile. The whole row was there from the start.
 
-The motion also gives the exact time. **Two neighbouring columns repeat from a tick on, with any period at all, exactly when the row at that tick is right up to them** (`onset`). So they begin to repeat at the tick at which the orange cell has passed them.
+The motion also gives the exact time. **Two neighbouring columns repeat from a tick on, with some common period, exactly when the row at that tick is right up to them** (`onset`). So they begin to repeat at the tick at which the orange cell has passed them.
 
 If the first row is periodic from some cell on to the east, then there is no wrong cell at all (`periodic_right`). So a row that is white far to the east has no such pair, because it is not the tile.
 
@@ -93,13 +93,13 @@ pairs = NestList[{Last[#], BitXor[RotateLeft[First[#]], BitOr @@ #]} &, {{1, 1, 
 Association[Table[If[First[pairs[[k + 1]]] === {1, 1, 1, 1}, k -> StringJoin[ToString /@ Last[pairs[[k + 1]]]], Nothing], {k, 0, 28}]]
 ```
 
-These are the diagonals of the tile. So from the tick on at which the pair repeats, the row is right up to the pair (`pair_below_36`).
+These are the diagonals of the tile. So from the tick on at which the pair repeats, the row is right up to the pair. In Lean the row ends at some column in the east, and this column and its neighbour are left out of the claim (`pair_below_36`). On the whole line we can put the end as far east as we like.
 
 ## Why only these motions
 
 If a row is right far to the west, so is the row before it. So every row, back to the first one, is right up to some cell. Now we count the cells from a cut that moves six cells a tick, with all cells to the west of the cut right in every row.
 
-If the first cell after the cut is wrong in some row, it is wrong in the row before too. This is the motion of six cells every tick.
+If the first cell after the cut is wrong in some row, it is wrong in the row before too, if there is one. This is the motion of six cells every tick.
 
 Otherwise look at the 38 cells after the cut. The next row fixes them, except for two unknown cells at their eastern end. So with each row that comes after it, the row can read fewer words there. The next cell counts them for none to ten such rows. Each row fixes seven more cells until there are 38, and then the number of words only falls. With ten rows 14 words are left. Every row has ten rows after it, also the first one.
 
@@ -119,16 +119,18 @@ Union[Flatten[Table[place[w] -> place[v], {w, Last[stage]}, {v, parents[w]}]]]
 
 So the places 19 and 22 take turns while the cut moves six cells a tick. This gives steps of three and nine cells. If the first 28 cells are right, we move the cut 28 cells to the east and ask again. Either a wrong cell is found at last, or the whole row is the tile.
 
-All three motions occur, because every row has a row before it. So for any number of ticks there is a history that keeps its motion for so long, and by compactness there is one that keeps it for ever.
+All three motions occur, because we can find a row before any given row. So for any number of ticks there is a history that keeps its motion for so long, and by compactness there is one that keeps it for ever.
 
 ## Why a wall allows no shorter period
 
-Let two neighbouring columns beside the wall repeat after fewer than 36 ticks. Then they read the word of the tile. The next column to the east must read it as well, after at most two ticks, since any other cell there would spoil one of the two (`next_column`). So the tile comes nearer to the wall, column after column. But it does not fit beside a column of one colour. For each of the 28 positions of the word and for both colours, eleven ticks give a contradiction.
+Count the columns from the wall, which is column 0, to the west. Let two neighbouring columns repeat after fewer than 36 ticks. Then they and all columns to the west of them read the word of the tile, with the wall and column 1 as possible exceptions (`pair_below_36`). If two neighbouring columns read the word, the next one to the east must read it as well, after at most two ticks, since any other cell there would spoil one of the two (`next_column`). So the tile comes nearer to the wall, column after column, until it covers column 2.
+
+Column 1 can still differ from the tile. But it does not fit between the tile and a wall of one colour. For each of the 28 positions of the word, for both colours of the wall and for both cells that column 1 can start with, eleven ticks give a contradiction.
 
 ## What is not claimed
 
 * A single repeating column is not excluded. Nothing new is said about the single black cell, where Jen's theorem already excludes two repeating columns. Problems 1, 2 and 3 stay open.
-* Pairs that repeat after 36 ticks or more are not classified. Beside a wall a separate computer search found none that repeats after 37 to 63 ticks. This search is not part of the Lean source.
+* Pairs that repeat after 36 ticks or more are not classified. In a separate computer search the column next to a constant wall never repeated after 37 to 63 ticks. This search is not part of the Lean source.
 * The patterns are not new. The columns of the tile read the words of period 14 that Mateus Vieira found beside an endless white diagonal. Far from the wall, the rows with period 36 are Vieira's tile of that period.
 
 ## Checked statements
