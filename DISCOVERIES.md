@@ -593,6 +593,23 @@ Jen's theorem for neighbours. For the ring itself, *no start settles* is the sam
 the whole ring*, and no period through 63 is possible. **KERNEL CHECKED** · **COMPUTED** everything about 63 ·
 31 Dec 2026 · [M396, what the last cell can tell](research/phase2/growing-ring/hearing/README.md).
 
+### Can two columns start repeating without the whole row ever repeating?
+
+**Yes, with exactly two rhythms in the short-period case.** Suppose a left-moving diagonal stays black
+from some time on and two neighbouring columns have a common eventual period below 36. Every fixed
+column eventually has least period 14. From the initial row a particular 28-cell pattern either fills
+the line or ends at a first mismatch. It moves east six places per tick, or alternately three and nine.
+Both occur. A pair starts repeating exactly when the mismatch passes it. A periodic right tail forces
+the whole initial row to be the pattern. **KERNEL CHECKED** · 1 Jan 2027 ·
+[R537–545, the first disagreement](research/phase2/growing-ring/hearing/route2/README.md).
+
+### What if the wall is white?
+
+**The same floor of 36 holds, at every neighbouring pair.** Either wall may even vary for a finite time.
+With arbitrary additions at the far end, no single fixed depth freezes. Adding `010` repeatedly gives
+least common period 36 at every pair from eight cells beside black and seventeen beside white.
+**KERNEL CHECKED** · 1 Jan 2027 · [R539 and M397](research/phase2/growing-ring/hearing/route2/README.md#what-a-constant-wall-changes).
+
 ### Can an expanding row approach a rational number and still retain its history?
 
 From the single seed in the append variant, the signed reading approaches −2/3. Its error is exactly the

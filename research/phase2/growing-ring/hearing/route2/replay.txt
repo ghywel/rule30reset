@@ -1,0 +1,7 @@
+28 spatial phases, 14 temporal phases, black diagonal and exact period verified
+wall 1 10111110 010 repeated, all 145 sampled single depths have least period 36 in the sample
+wall 0 10110001000001111 010 repeated, all 145 sampled single depths have least period 36 in the sample
+width 38, excluding the complete block: [22, 16, 10, 4, 3, 8, 12, 11, 10, 9, 7, 5]
+child to parent [(0, 0), (19, 22), (22, 19)] width 37 still allows 19 to 19
+all twelve Lean tables reproduced
+144 finite histories reconstructed and checked forwards, 1 to 52 ticks

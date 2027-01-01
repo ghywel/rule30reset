@@ -8,7 +8,6 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <map>
 #include <mutex>
 #include <set>
 #include <string>
@@ -21,7 +20,7 @@ static inline u later(u w) { return ((w>>1)|(w<<(p-1)))&full; }    // bit t beco
 static inline u earlier(u w) { return ((w<<1)|(w>>(p-1)))&full; }
 const int D = 200;
 set<pair<u,u>> outside;
-struct Tally { vector<long> n; map<string,int> black, white; Tally() : n(D,0) {} };
+struct Tally { vector<long> n; set<string> black, white; Tally() : n(D,0) {} };
 string word(u a) { string s, m; for (int t=0; t<p; t++) s += char('0'+((a>>t)&1)); m = s;
   for (int i=1; i<p; i++) m = min(m, s.substr(i)+s.substr(0,i)); return m; }
 
@@ -53,8 +52,8 @@ template<bool FAST> void next_columns(u a, u b, int depth, Tally& T, vector<pair
 template<bool FAST> void visit(u a, u b, int depth, Tally& T) {
   T.n[depth]++;
   if (depth+1 >= D) { printf("deeper than %d\n", D); exit(1); }
-  if (a && b==(~later(a)&full)) T.black[word(a)] = depth;
-  if (a && !((b^later(a))&~a&full)) T.white[word(a)] = depth;
+  if (a && b==(~later(a)&full)) T.black.insert(word(a));
+  if (a && !((b^later(a))&~a&full)) T.white.insert(word(a));
   next_columns<FAST>(a, b, depth, T, nullptr);
 }
 template<bool FAST> void next_columns(u a, u b, int depth, Tally& T, vector<pair<u,u>>* out) {
@@ -89,9 +88,10 @@ int main(int, char** v) {
     if (!old) { seen.insert(q); starts.push_back(q); } }
   Tally A = walk<true>(starts), B = walk<false>(starts);
   long n = 0; int deep = 0; for (int k=0; k<D; k++) { n += A.n[k]; if (A.n[k]) deep = k; }
-  bool same = A.n==B.n && A.black.size()==B.black.size() && A.white.size()==B.white.size();
+  bool same = A.n==B.n && A.black==B.black && A.white==B.white;
   printf("period %d, companion %s: complete, %ld pairs of columns up to a shift in time, depth %d, %zu black walls, %zu white walls; second listing %s\n",
     p, d.c_str(), n, deep, A.black.size(), A.white.size(), same ? "agrees" : "DISAGREES");
-  for (auto& w : A.black) printf("  black wall beside %s\n", w.first.c_str());
-  for (auto& w : A.white) printf("  white wall beside %s\n", w.first.c_str());
+  for (auto& w : A.black) printf("  black wall beside %s\n", w.c_str());
+  for (auto& w : A.white) printf("  white wall beside %s\n", w.c_str());
+  return same ? 0 : 1;
 }

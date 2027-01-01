@@ -3682,3 +3682,32 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   periodic backgrounds in rule 30. The portal was closed for an upgrade (503), so its entries are not searched yet.
 - **Credit.** The two-way deadline and the splice are gptM5's (P251). The lock, screening and small deadlines are the kit's. No
   claim of literature priority beyond this search.
+
+## P254 · 2027-01-01 · Two repeating columns and their first disagreement (R537–545)
+
+- **Ours.** [When two columns start to repeat](research/phase2/growing-ring/hearing/route2/README.md).
+  With an eventually black left-moving diagonal and a neighbouring pair of common eventual period below 36,
+  a whole-line history starts either in one 14-tick pattern or with a first discrepancy moving 6 every tick
+  or 3 and 9 alternately. Both occur. Exact pair onset, periodic right-tail rigidity, masked and distance-two
+  variants. Any eventual constant right wall gives the sharp lower bound 36 for all neighbouring pairs at
+  every depth and excludes any frozen column to its west. Both finite starts use additions 010. KERNEL CHECKED.
+- **Existing results.** P252 and P253 are the starting points. [Jen](https://github.com/WolframInstitute/Rule30PrizeKit/blob/049e22e85fac93f8d1464b70559c2df44ab7c230/lean/Ruliology/CellularAutomata/Rule30Jen.lean),
+  `Rule30DrivenLeft` and `Rule30DrivenWindow` have leftmost-black hypotheses in their exclusions.
+  `Rule30ConstantWallComplexity` has a stronger conclusion in its ordinary-start setting.
+  [Vieira](https://github.com/WolframInstitute/Rule30PrizeKit/blob/049e22e85fac93f8d1464b70559c2df44ab7c230/lean/Ruliology/CellularAutomata/Rule30WhiteDiagonalSearch.lean)
+  studies one column and a white diagonal, including the period-14 words and period-36 tile. Credit both patterns to prior work.
+  `Rule30SuperluminalWaves` treats a whole configuration translated by the update. The moving boundary
+  in R542 concerns where an arbitrary history first differs from a translation. The checkerboard locks in
+  P253 have a different background and hypothesis. The width-five argument uses Quint's
+  `Rule30MultiStrainHealing`. The existence proofs use `Rule30CanonicalFactors` and `Rule30BinaryLimits`.
+- **Search and limits.** Kit 049e22e, both prior-art files, archived work, portal index dated 29 December
+  (787 entries), web searches for the period-14/36 diagonal and six-cell front, and 23 open PRs through #966
+  on 1 January. Searched the public titles, bodies, available Lean patch text and recent comments, including
+  terms for both wall colours, masked pairs, black and white diagonals, 14/28/36, six-cell motion and the two
+  word orientations. [#957](https://github.com/WolframInstitute/Rule30PrizeKit/pull/957) has a leftmost black
+  cell and an equality test on pairs. [#963](https://github.com/WolframInstitute/Rule30PrizeKit/pull/963) and
+  [#966](https://github.com/WolframInstitute/Rule30PrizeKit/pull/966) concern folds. No matching classification
+  found in the material checked. No chain of earlier onset or motion classifications found. Extending a finite
+  list of exclusions would be weak by itself. The two motions give a uniform all-time alternative and the wall
+  statement covers every depth. Live submissions.json returned HTTP 503 at 00:16 and 00:35 UTC. The portal-only search
+  and carrying read are outstanding. No claim of priority and no number reserved.

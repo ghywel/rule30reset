@@ -15,6 +15,12 @@ white. All three start from the same 15 cells. Left: every added cell is black, 
 Middle: the added cell is the opposite of the last cell, the West ring. Right: black, white, white, repeated. Its last
 cell repeats every 36 ticks from the start.*
 
+**1 January follow-up.** [When two columns start to repeat](route2/README.md) proves the sharp 36 bound for
+either wall colour and every adjacent pair at any depth. No single cell at a fixed depth ever freezes.
+On the full line, the only short exception has an exact description from the initial row. The table through
+63 below remains computational beyond the proved range. The two wall enumerations now compare the actual
+sets of wall words as well as counts at each depth. All eight outputs agree with the original table.
+
 ## One family
 
 Cut the West ring open at its seam and lay it against a black wall on the right. The *last cell* touches the wall. At
