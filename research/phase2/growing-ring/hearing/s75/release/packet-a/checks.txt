@@ -1,0 +1,69 @@
+M402 packet a reproduced at pin 5fb5915
+stock check pass 7/7 replay {'constants': 485, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 8 s
+leanchecker exit 0, 7 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+closure
+Rule30Submission: 485 own constants reach 2867 imported constants
+  Init: 2782
+  Ruliology: 85
+outside Init, Std, Lean and Ruliology: 0
+
+On kit 2c0cb82 after context refresh only
+Rule30TwoColumns: pass, 3/3, replay {'constants': 65, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+Rule30JenPeriodicRows: pass, 4/4, replay {'constants': 225, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 17 s
+Proposed revision, pin 5fb5915
+stock check pass 9/9 replay {'constants': 514, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 10 s
+leanchecker exit 0, 8 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 514 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 514 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 514 constants, 0 rejected
+closure
+Rule30Submission: 514 own constants reach 2868 imported constants
+  Init: 2783
+  Ruliology: 85
+outside Init, Std, Lean and Ruliology: 0
+
+Proposed revision, kit 2c0cb82
+Rule30TwoColumns: pass, 3/3, replay {'constants': 65, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+Rule30JenPeriodicRows: pass, 6/6, replay {'constants': 254, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 18 s
+Proposed revision, portal declaration comparison to kit
+ 383  auxiliary (compiler-generated)
+  45  identical (def)
+  58  identical (thm)
+  25  same type and references; value differs only in auxiliaries (thm)
+   3  same type; references differ (thm)
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30JenPeriodicRows.flip
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd_sub
+Proposed revision, notebook
+{
+	"built":true,
+	"build_seconds":2.65e1,
+	"converter":"stored copy 5a89b2a9-19f9-4f7f-81ec-6e4bd1ba0c82 of 2026-12-30",
+	"notebook_sha256":"49d068b66aa77ebef85f706ef1b6d7b3def7428704ff662467fc8df746db3343",
+	"notebook_bytes":419629,
+	"iconized":true,
+	"source_sha256":"89dfd69dda0370a7da5d12f820e9035f5d89b611d8643fd62e711843c1f7249e",
+	"embedded_source_sha256":[
+		"89dfd69dda0370a7da5d12f820e9035f5d89b611d8643fd62e711843c1f7249e"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":11,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.8"
+}
+Proposed revision, local digests
+89dfd69dda0370a7da5d12f820e9035f5d89b611d8643fd62e711843c1f7249e  Rule30Submission.lean
+acc9ce7ae02a4984eb7be1f7864287f1f5f4866c85a1a61ae4a2f58d94165488  essay.md
+49d068b66aa77ebef85f706ef1b6d7b3def7428704ff662467fc8df746db3343  essay.nb
+7c9942f84d32f4ade3aa7ee1f9503dadf0fd2fd8f3872db411d7d19ac8395a91  abstract.txt
+e8b592d202db35bd65440e74073574c683c68bde2de5b9e91bb5fae3224dc76d  headlines.txt

@@ -1,0 +1,87 @@
+--- a/research/phase2/growing-ring/hearing/s75/assembly/text/abstract.txt
++++ b/research/phase2/growing-ring/hearing/s75/assembly/text/abstract.txt
+@@ -1 +1 @@
+-Let e be a row of Rule 30 that repeats in space every 1, 2, 3, 4, 5, 6, 8 or 10 cells. Change finitely many of its cells, at least one. Then at most one column repeats from some tick on, unless e runs into the checkerboard, and then every column becomes constant (`one_column`). For white e this is Jen's theorem, and for e that turns white it is in the catalogue (`Rule30Settling`). More generally, let a row be e far to the west, with anything to the east. If two columns repeat, then every column does, and every half-line becomes and stays the undisturbed history of e (`two_columns`). Unless e runs into the checkerboard, the changed stretch is wider than t + W at some tick t, as late as one likes, for every W (`spreads`). So no finite change is a localized structure, standing or moving. For every multiple of 7 and of 11 the first statement fails, even after a single flipped cell (`seven_eleven`). For any row at all, the repeating columns are none, one, all up to some column, or all (`repeating_columns`), and two repeat exactly when a half-line becomes the history of a periodic row (`two_repeat_iff`). The proof lists the cells that can stand next to an undisturbed half-line. They leave five more undisturbed columns within four ticks, which is faster than light. Spatial periods 9 and 12 stay open, and a single repeating column is not excluded.
++Let e be a spatially periodic Rule 30 row of period 1, 2, 3, 4, 5, 6, 8 or 10. Change finitely many cells, at least one. At most one column ever becomes periodic, unless e reaches the checkerboard, in which case every column becomes constant (`one_column`). For backgrounds that turn white this follows from `Rule30Settling`. For backgrounds that never reach the checkerboard the extreme differences are at least 23t/22 minus a constant apart at every tick t (`spreads`). Even if we change anything from cell a eastwards, two columns repeat exactly when the histories agree wherever 4(x−a)+468 < 5t (`fast_iff`). A single difference there forces differences at least t/22 minus a constant to the west (`west_of_difference`). For all the listed periods two repeating columns imply eventual agreement on each fixed western half-line (`two_columns`). For every multiple of 7 or 11 a single flip on some background of that period leaves two columns repeating (`seven_eleven`). Spatial periods 9 and 12 remain open. For any starting row the repeating columns are none, one, all up to some column, or all (`repeating_columns`). Two repeat exactly when a western half-line eventually follows a spatially periodic background (`two_repeat_iff`). A lone repeating column is not excluded.
+--- a/research/phase2/growing-ring/hearing/s75/assembly/text/essay-draft.md
++++ b/research/phase2/growing-ring/hearing/s75/assembly/text/essay-draft.md
+@@ -26,7 +26,7 @@
+ GraphicsRow[panel /@ {"1000, spatial period 4" -> {1, 0, 0, 0}, "10, the checkerboard" -> {1, 0}, "1000000, spatial period 7" -> {1, 0, 0, 0, 0, 0, 0}}, ImageSize -> 1140]
+ ```
+
+-These are three different outcomes. On the left the change spreads to both sides, and at most one column repeats. In the middle its western end moves east, and every column returns to the background. On the right its western end stands still, and all columns to the west of it go on repeating.
++These are three different outcomes. On the left the change spreads to both sides, and at most one column repeats. In the middle its western end moves east, and every column returns to the background. On the right its western end stays within a bounded strip, and all columns to the west of it go on repeating.
+
+ ## At most one column
+
+@@ -34,7 +34,7 @@
+
+ **Change finitely many cells of $e$, at least one. If $e$ does not run into the checkerboard, then at most one column repeats. If it does, then every column becomes constant** (`one_column`).
+
+-The next statement needs no finite change. Let a row agree with $e$ far to the west, with anything at all to the east. **If two columns repeat, then every column repeats, and every half-line becomes and stays the undisturbed history of $e$** (`two_columns`).
++The next statement needs no finite change. Let a row agree with $e$ far to the west, with anything at all to the east. **If two columns repeat, then every column repeats, and each fixed western half-line becomes and stays the undisturbed history of $e$** (`two_columns`). For each fixed cut, there is a time after which all cells at or west of it agree. That time may depend on the cut.
+
+ For white $e$ the first statement is Jen's theorem. For rows $e$ that turn white after some ticks it is known too, for any change to the east, from our `Rule30Settling` (`edit_jen`). This already covers the spatial periods 1, 2, 3 and 6, since all such rows turn white or run into the checkerboard.
+ At 4, 5, 8 and 10 there are other rows, which never turn white. Up to a shift they run into the history of 1000, 11100, 11100000 or 1011100000.
+@@ -50,8 +50,8 @@
+
+ ## The undisturbed part is faster than light
+
+-Why can no two columns repeat? Suppose that two do. The finitely many columns between them are driven by two repeating columns, so they repeat as well. So do all columns to the west, because a column is fixed by the two columns to the east of it. From some tick on this whole half-line is the history of a row that is periodic in space, and that history must be the one of $e$ (`background_iff`).
+-So from some tick on, all columns up to some column $c$ are **right**. They are what they would be without the change.
++Suppose that the background never reaches the checkerboard and that two columns repeat. The finitely many columns between them are driven by two repeating columns, so they repeat as well. So do all columns to the west, because a column is fixed by the two columns to the east of it. From some tick on this western half-line is the history of a row that is periodic in space, and that history must be the one of $e$ (`background_iff`).
++So from some tick on, which we can take to be at least 49, all columns up to some column $c$ are **right**. They are what they would be without the change.
+
+ Now look at column $c+1$. We know nothing about the cells to the east of $c$. But column $c$ has to stay right, and this limits what can stand next to it. So we list all windows of 8 cells that can stand there and run the rule on them. At each tick a cell of either colour enters at the east end, and we drop every window that makes column $c$ wrong.
+ If column $c+1$ were wrong at some tick, then after some more ticks no window would be left. So column $c+1$ is right too.
+@@ -81,11 +81,21 @@
+
+ ## No localized structures
+
+-The same argument says how far a change spreads. If $e$ does not run into the checkerboard, then for every $W$ there are ticks $t$, as late as one likes, at which the changed stretch is wider than $t+W$ (`spreads`). So no finite change stays within a bounded width, whether it stands still or moves.
++How far apart do the changes get? Suppose the background never reaches the checkerboard. We get a bound for **every tick**. After any nonempty finite edit, the distance between the first and last differences at tick $t$ is at least $23t/22-C$, where $C$ depends on the edit (`spreads`).
+
+-Trevor Cappallo proved that such a localized structure can only move east, at exactly one cell a tick (`spatially_periodic` in `Rule30SuperluminalWaves`). Stephen Wolfram searched for them on backgrounds with blocks of up to 25 cells, and some of this kind exist (*A New Kind of Science*, [page 700](https://www.wolframscience.com/nks/p700/)). On the rows treated here there are none.
++To see why, suppose the row initially agrees with the background at all columns strictly west of $a$. For now anything can stand to the east. Draw the line $4(x-a)+468=5t$. **Two columns repeat exactly when there is no difference anywhere to the west of this line**, at any tick (`fast_iff`).
+
+-The plot shows the first changed column after one cell is flipped at column 0. The blue lines belong to the four rows from above. There the change moves west by 1/3, 1/2, 2/3 and 1 cell a tick.
++The key is that the window check uses only a finite future. Each new column needs at most 22 later ticks in the Lean check. So for $t$ at least 53, agreement up to column $x-5$ from tick $t-4$ through $t+110$ forces agreement at $(t,x)$. Read this backwards. A difference at $(t,x)$ needs another one at least five cells farther west, somewhere in those 115 ticks.
++
++Start with a difference strictly west of the line. Every step to such a witness stays west of the line, even if it goes back four ticks. Before tick 53 no difference can be there, since none can be west of $a-t$. This explains the 468, which is nine times 52. Each step goes at least five cells west, so the chain must eventually reach or pass any later tick $N$.
++
++Along this chain $22x+t$ never increases. The first witness at or after $N$ overshoots by at most 109 ticks. Tracing it back to tick $N$ costs at most 109 cells. Hence at tick $N$ there is a difference at some $i$ with $22i+N$ at most $22x+t+2289$ (`west_of_difference`). Here 2289 is 21 times 109.
++
++Such differences eventually reach beyond any fixed western cut, ruling out two repeating columns. Conversely, if there is no difference west of the line, every fixed column eventually agrees with the background and repeats. For a nonempty finite edit the last difference moves exactly one cell east per tick. The line overtakes it, so the chain must start. Adding the two speeds gives the bound. The constants are sufficient and may admit improvement.
++
++Trevor Cappallo proved that such a localized structure can only move east, at exactly one cell a tick (`spatially_periodic` in `Rule30SuperluminalWaves`). Stephen Wolfram searched for them on backgrounds with blocks of up to 25 cells, and some of this kind exist (*A New Kind of Science*, [page 700](https://www.wolframscience.com/nks/p700/)). This rules out bounded width on the listed backgrounds that never reach the checkerboard.
++
++The plot shows the first changed column after one cell is flipped at column 0. The blue lines belong to the four rows from above. At tick 1,000 the first differences on 1000, 11100, 1011100000 and 11100000 are at columns −500, −334, −668 and −1000 respectively.
+
+ ```wl
+ first[word_, t_] := Module[{z, u, v}, {z, u, v} = pair[word, t]; First /@ SparseArray[BitXor[u, v]]["AdjacencyLists"] - z - 1];
+@@ -98,7 +108,7 @@
+
+ ## Spatial periods 7 and 11
+
+-The orange line stands still. **For every multiple of 7 and for every multiple of 11 there is a row that never runs into the checkerboard, and yet two of its columns repeat after one cell is flipped** (`seven_eleven`).
++The orange line fluctuates in a bounded strip in the plot. **For every multiple of 7 and for every multiple of 11 there is a row of that spatial period that never runs into the checkerboard, yet two columns repeat after one flip. The stated spatial period need not be least** (`seven_eleven`).
+
+ The two rows are 0111000, which turns into a shift of 1000000, and 00101011101. In each of them we flip the cell at column 0. Then no column up to $-5$ in the first row, and up to $-2$ in the second, ever changes from its undisturbed history. The next cell runs both for 2,000 ticks and returns the least and the greatest position of the first changed column.
+
+@@ -114,7 +124,7 @@
+ Two statements hold for every row of the whole line.
+
+ * The repeating columns are none, a single one, all up to some column, or all (`repeating_columns`).
+-* Two columns repeat exactly when, from some tick on, a whole half-line is the history of a row that is periodic in space (`two_repeat_iff`).
++* Two columns repeat exactly when, from some tick on, a western half-line is the history of a row that is periodic in space (`two_repeat_iff`).
+
+ ## What is not claimed
+
+--- a/research/phase2/growing-ring/hearing/s75/assembly/text/headlines.txt
++++ b/research/phase2/growing-ring/hearing/s75/assembly/text/headlines.txt
+@@ -5,3 +5,5 @@
+ Rule30Submission.Rule30JenPeriodicRows.one_column
+ Rule30Submission.Rule30JenPeriodicRows.spreads
+ Rule30Submission.Rule30JenPeriodicRows.seven_eleven
++Rule30Submission.Rule30JenPeriodicRows.fast_iff
++Rule30Submission.Rule30JenPeriodicRows.west_of_difference

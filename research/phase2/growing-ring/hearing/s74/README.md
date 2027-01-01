@@ -1,6 +1,6 @@
 # S74 · When two neighbouring columns of Rule 30 repeat after fewer than 36 ticks, and why beside a wall they cannot
 
-**Packet a is sealed and waits for its release review.** Nothing is posted. It is a partial result near Problem 1. It settles no prize problem.
+**Hold packet a for revision.** [R551 review and replacement files](release/packet-a/README.md). The Lean claims pass. Correct the two boundary exceptions, motion figure and period wording. Nothing is posted.
 
 [S74-packet-a.zip](S74-packet-a.zip), SHA-256 `0a97a060bd69cf2b55a4620162d084d35ec42d42894c4e60d949f5d36f88273d`.
 
@@ -15,13 +15,13 @@ The *tile* is the history in which every row reads the word `1001111110000011000
 |---|---|
 | `short_iff` | Two neighbouring columns repeat together after fewer than 36 ticks exactly when the history is the tile from the first tick on, or the tile up to a first wrong cell in every row that moves 6 cells a tick, or 3 and 9 in turn. |
 | `motions_exist` | All three motions occur. |
-| `onset` | In these histories a neighbouring pair repeats from a tick on, with any period, exactly when the row at that tick is right up to it. |
+| `onset` | In these histories a neighbouring pair repeats from a tick on, with some positive period, exactly when the row at that tick is right up to it. |
 | `periodic_right` | If the first row is periodic from some cell on to the east, no cell is wrong. |
 | `beside_wall` | Let a row grow west by a black cell a tick beside a wall that has one colour from some tick on. Then no other column becomes constant, and two neighbours repeat together after 36 ticks at the earliest. |
 | `wall_36` | Walls of both colours attain 36. |
-| `pair_below_36` | For the cells west of a wall that may do anything: p is 14 or 28, and the pair and all columns west of it read the tile. |
+| `pair_below_36` | For the cells west of a wall that may do anything: p is 14 or 28, and all columns at or west of the pair at depth ≥2 read the tile. |
 | `no_pair_of_two` | If the diagonal next to the black one has period one or two, no neighbouring pair ever repeats together. |
-| `never_constant` | No column becomes constant beside a black diagonal. |
+| `never_constant` | No column at depth ≥2 becomes constant beside a black diagonal. On the whole line this covers every column. |
 
 **Why it is true.** The black diagonal and the next one out fix all farther ones. If a pair repeats after p ticks, the black one has to come back p places farther out. For p < 36 a search leaves one word.
 Read backwards, 38 cells of a row are then one of 14 words, and in these the first wrong cell has only the three motions.

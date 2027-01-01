@@ -3804,3 +3804,26 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   to both sides of the centre, and [#980](https://github.com/WolframInstitute/Rule30PrizeKit/pull/980), on finding the rule
   number from the centre column. No overlap. The portal list of 31 December (797 entries). The live list still answers 503.
 - **Still to do.** The live portal list for both, and Vieira's full essays.
+
+## P259 · 2027-01-01 · What happens at the wall and inside a finite time window (R551)
+
+- [S74](research/phase2/growing-ring/hearing/s74/release/packet-a/README.md). Vieira's
+  `Rule30WhiteDiagonalSearch` already has the four words and the period-36 tile. `Rule30PrescribedDiagonals`
+  counts words. `Rule30PairedColumnRuns` bounds spatial white runs west of an already periodic pair.
+  None gives the classification from tick zero or the sharp wall theorem for arbitrary additions.
+  The new review witness encodes arbitrary bits in the wall and its first neighbour while fixing every
+  column from 2 westward. This tests exactly the exception in `pair_below_36`.
+- [S75](research/phase2/growing-ring/hearing/s75/release/packet-a/README.md). P258 stands. Jen,
+  `Rule30Settling.edit_jen` and `Rule30DistinctionHorizons` have different background hypotheses.
+  The exact speed on 1000 in `Rule30EtherTiles` is stronger for that background.
+  [Wolfram's bounded search](https://www.wolframscience.com/nks/p700--the-threshold-of-universality-in-cellular-automata/)
+  and Cappallo's `spatially_periodic` are relevant to translated returns. Neither gives uniform separation
+  for arbitrary finite edits throughout the listed off-checkerboard families. M401 already obtained
+  eventual excess over t by each constant. R551 proves a positive linear excess and a simultaneous
+  criterion for arbitrary eastern tails.
+- **Update.** Kit main `2c0cb82`. `Rule30RightHalfReach` treats the effect of a driver over every right
+  half. `Rule30EveryWidth` leaves the far side of a finite strip free. Neither gives the fixed-background
+  criterion. The new start counts concern one column. Searched the kit, archived ledgers, portal-only index
+  and all seven open PRs through #980 including patch text and discussion. No competing result found.
+  The live list, verifier environment and Vieira pages `aba7a7`, `a7e582`, `ee909c` returned HTTP 503
+  maintenance HTML again at 20:12 UTC. The portal check remains partial.

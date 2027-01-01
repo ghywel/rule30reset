@@ -1,0 +1,69 @@
+M402 packet a reproduced at pin 5fb5915
+stock check pass 9/9 replay {'constants': 718, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 15 s
+leanchecker exit 0, 14 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+closure
+Rule30Submission: 718 own constants reach 2490 imported constants
+  Init: 2431
+  Ruliology: 59
+outside Init, Std, Lean and Ruliology: 0
+
+On kit 2c0cb82 after context refresh only
+Rule30LaneSearch: pass, 3/3, replay {'constants': 182, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 20 s
+Rule30BlackDiagonal: pass, 5/5, replay {'constants': 212, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+Rule30ShortPairs: pass, 5/5, replay {'constants': 272, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 20 s
+Proposed revision, pin 5fb5915
+stock check pass 9/9 replay {'constants': 718, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 18 s
+leanchecker exit 0, 16 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+closure
+Rule30Submission: 718 own constants reach 2490 imported constants
+  Init: 2431
+  Ruliology: 59
+outside Init, Std, Lean and Ruliology: 0
+
+Proposed revision, kit 2c0cb82
+Rule30LaneSearch: pass, 3/3, replay {'constants': 182, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 26 s
+Rule30BlackDiagonal: pass, 5/5, replay {'constants': 212, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 7 s
+Rule30ShortPairs: pass, 5/5, replay {'constants': 272, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 24 s
+Proposed revision, portal declaration comparison to kit
+ 600  auxiliary (compiler-generated)
+   2  identical (ctor)
+  38  identical (def)
+   2  identical (induct)
+  58  identical (thm)
+  18  same type and references; value differs only in auxiliaries (thm)
+Proposed revision, notebook
+{
+	"built":true,
+	"build_seconds":3.91e1,
+	"converter":"stored copy 5a89b2a9-19f9-4f7f-81ec-6e4bd1ba0c82 of 2026-12-30",
+	"notebook_sha256":"5c45eec8347440c728557b3bb1df1d0d1e79efe09e1e0474dc8bb7baf22fd34e",
+	"notebook_bytes":321966,
+	"iconized":true,
+	"source_sha256":"443489c0b225ead12e34e8d71b113c9b950b9002b49129e304dfb1c3468110d3",
+	"embedded_source_sha256":[
+		"443489c0b225ead12e34e8d71b113c9b950b9002b49129e304dfb1c3468110d3"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":11,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.8"
+}
+Proposed revision, local digests
+443489c0b225ead12e34e8d71b113c9b950b9002b49129e304dfb1c3468110d3  Rule30Submission.lean
+ceb6f7b9aa8b08ee2ff31cc841cfa9da91a1628b4d1b18b7835f3255613841bd  essay.md
+5c45eec8347440c728557b3bb1df1d0d1e79efe09e1e0474dc8bb7baf22fd34e  essay.nb
+5c201715c59cef4d402dbb5d4acc5c257bbb073045579f0edeeae7ede7b24cc2  abstract.txt
+00fae290cb1befcfd9d39446149db75188680ea839f596f7a0e9a2af506fcdf7  headlines.txt

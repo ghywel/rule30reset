@@ -468,6 +468,24 @@ among many different starts across both width parities.
 
 ## Damage and prediction
 
+### Can an arbitrary signal hide beside the period-14 tile?
+
+Flip the wall at any chosen subset of ticks 14n and flip its first neighbour at the following ticks.
+Every site from depth two westward keeps the tile exactly, including a permanently black diagonal.
+This came from checking why S74's theorem stops two cells short of the boundary. An independent
+enumeration gives 864 possible edge blocks per 14 ticks in this phase.
+
+**KERNEL CHECKED** for the free bit stream · **COMPUTED** for 864 · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s74/release/packet-a/README.md) · [Lean](research/phase2/growing-ring/hearing/s74/release/packet-a/Boundary.lean)
+
+### Can the first difference on a periodic background stay near a fixed column?
+
+For spatial periods 1–6, 8 and 10 outside the checkerboard basin, initial agreement at all x < a
+gives a dichotomy. Either agreement covers 4(x−a)+468 < 5t at every tick, exactly when two columns
+eventually repeat, or differences reach at least t/22 minus a constant to the west at every late tick.
+A nonempty finite edit forces the latter. Keeping the end time in S75’s finite window proof gave the bound.
+
+**KERNEL CHECKED** · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s75/release/packet-a/README.md) · [Lean patch](research/phase2/growing-ring/hearing/s75/release/packet-a/s75-kit.patch)
+
 ### What limits a checkerboard advancing into a repeating row?
 
 At tick t the first equal pair is fed by a word of 2t+2 initial cells. No copy of this word can start

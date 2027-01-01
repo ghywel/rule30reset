@@ -1,6 +1,6 @@
 # S75 · At most one column of Rule 30 repeats after a finite change of a periodic row
 
-**Packet a is sealed and waits for two reads by another model**, a carrying read of the theorem and the release review. Nothing is posted.
+**Hold packet a for revision.** [R551 review and replacement files](release/packet-a/README.md). The Lean claims pass. Specify western half-lines. The proposed stronger proof gives separation ≥23t/22−C at every tick. Nothing is posted.
 It is a partial result near Problem 1. It settles no prize problem.
 
 [S75-packet-a.zip](S75-packet-a.zip), SHA-256 `d11f6f68bbb5b9afdff8d0cbd7da5d60fc9ecfc7f45693efeb04803640753d90`.
@@ -15,12 +15,12 @@ It has spatial period 1, 2, 3, 4, 5, 6, 8 or 10. A column *repeats* if it is per
 | theorem | what it says |
 |---|---|
 | `one_column` | Change finitely many cells of `e`, at least one. Then at most one column repeats, unless `e` runs into the checkerboard, and then every column becomes constant. |
-| `two_columns` | Let a row be `e` far to the west, with anything to the east. If two columns repeat, then every half-line becomes and stays the undisturbed history of `e`. |
-| `spreads` | Unless `e` runs into the checkerboard, the changed stretch is wider than t + W at some tick t, as late as one likes, for every W. So no finite change is a localized structure. |
+| `two_columns` | Let a row be `e` far to the west, with anything to the east. If two columns repeat, then each fixed western half-line becomes and stays the undisturbed history of `e`. |
+| `spreads` | For a nonempty finite change, unless `e` runs into the checkerboard, the changed stretch is wider than t + W at some tick t, as late as one likes, for every W. So no finite change is a localized structure. |
 | `seven_eleven` | For every multiple of 7 and of 11 there is a row that never runs into the checkerboard, and yet two columns repeat after one of its cells is flipped. |
 | `repeating_columns` | For any row at all, the repeating columns are none, one, all up to some column, or all. |
-| `two_repeat_iff` | Two columns repeat exactly when a whole half-line becomes the history of a row that is periodic in space. |
-| `background_iff` | If the row is `e` far to the west, that periodic row is `e` itself. |
+| `two_repeat_iff` | Two columns repeat exactly when a western half-line becomes the history of a row that is periodic in space. |
+| `background_iff` | If the row is `e` far to the west, the agreement is with the history of `e` at the same ticks. |
 
 **Why it is true.** If two columns repeat, then from some tick on all columns up to some column are undisturbed. Nothing is known about the cells to the east of them.
 But those cells must keep the last undisturbed column as it is, and a search over all windows that can do so shows that five more columns are undisturbed within four ticks.
