@@ -1671,8 +1671,8 @@ theorem one_column {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ 
   · obtain ⟨S, h⟩ := beside_board alt (b := a - 1) (fun j hj => west j (by omega)) i
     exact ⟨S, _, fun t ht => h t ht i (Int.le_refl _)⟩
 
-/-- In the same setting, if `e` does not run into the checkerboard, every row `N` has two wrong cells
-that are at least `4 * N / 3` columns apart, up to a constant. -/
+/-- In the same setting, if `e` does not run into the checkerboard, the leftmost and rightmost wrong cells
+of row `N` are at least `4 * N / 3` columns apart, up to a constant. They may coincide. -/
 theorem spreads {n : Nat} (hn : n ∣ 6 ∨ n ∣ 8 ∨ n ∣ 10) (per : ∀ i, e (i + n) = e i) {a b : Int}
     (west : ∀ i, i < a → y i = e i) (east : ∀ i, b < i → y i = e i) (ne : ∃ i, y i ≠ e i)
     (free : ∀ T, ∃ i, evol e T (i + 1) = evol e T i) :

@@ -1,6 +1,6 @@
 # S74 · When two neighbouring columns of Rule 30 repeat after fewer than 36 ticks, and why beside a wall they cannot
 
-**Packet b is sealed and waits for its final read.** [R551](release/packet-a/README.md) passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording. Nothing is posted.
+**Packet b passed the [final release review](release/packet-b/README.md) (R552).** Owner approval and live checks are pending. [R551](release/packet-a/README.md) passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording. Nothing is posted.
 
 [S74-packet-b.zip](S74-packet-b.zip), SHA-256 `709e207359de3c816deec110bb6094df19f015513434f6c6c8966c9f2e0cc50f`.
 
@@ -52,7 +52,7 @@ Read backwards, 38 cells of a row are then one of 14 words, and in these the fir
 - **Independent replay** from the rule alone: [replay.py](replay.py), 11 checks, 20 seconds ([output](replay.txt)). It finds the three motions by going backwards from random rows, the onset of every pair, both rows with period 36, and no wall with a shorter period up to 14 by brute force.
 - **Notebook:** builds and runs in 35 s, no message and no failed output. I looked at every output and measured the three motions. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud is down.
 
-## For the final read
+## Questions answered in [R552](release/packet-b/README.md)
 
 1. **The bytes.** The digest above, and [the kit patch](assembly/kit/s74-kit.patch) and [pull request text](assembly/kit/pr-body.md) against those inside the packet.
 2. **Your repairs.** Each of R551's points in the essay, the abstract, both catalogue rows and the pull request text. I changed some of your words: "whatever the period" for `no_pair_of_two`, and two paragraphs on the wall with its columns counted from 0.

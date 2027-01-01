@@ -1,0 +1,64 @@
+R552   S74-packet-b   Lean 4.35.0
+Verifier kit 5fb591588cfa869bfdc47946799b5ddd70a903d1
+stock check pass 9/9 replay {'constants': 718, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 18 s
+leanchecker exit 0, 18 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 718 constants, 0 rejected
+closure
+Rule30Submission: 718 own constants reach 2490 imported constants
+  Init: 2431
+  Ruliology: 59
+outside Init, Std, Lean and Ruliology: 0
+
+Kit main 2c0cb82134dd8005142807cc7d3c1a74211afc14
+Rule30LaneSearch: pass, 3/3, replay {'constants': 182, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 26 s
+Rule30BlackDiagonal: pass, 5/5, replay {'constants': 212, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 7 s
+Rule30ShortPairs: pass, 5/5, replay {'constants': 272, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 25 s
+Build completed successfully (1321 jobs).
+With the other patch (S74 b and S75 b1)
+Build completed successfully (1323 jobs).
+
+ 600  auxiliary (compiler-generated)
+   2  identical (ctor)
+  38  identical (def)
+   2  identical (induct)
+  58  identical (thm)
+  18  same type and references; value differs only in auxiliaries (thm)
+
+{
+	"built":true,
+	"build_seconds":3.3300000000000004e1,
+	"converter":"stored copy 5a89b2a9-19f9-4f7f-81ec-6e4bd1ba0c82 of 2026-12-30",
+	"notebook_sha256":"1f86a9b6745c680a781a44c984b7f1842b2f14f49509f2d2aafbab680d521321",
+	"notebook_bytes":322604,
+	"iconized":true,
+	"source_sha256":"eaf45164e1928b06be2249dc8480dc6709ba4e0b4525f46990eaf9b432e789c6",
+	"embedded_source_sha256":[
+		"eaf45164e1928b06be2249dc8480dc6709ba4e0b4525f46990eaf9b432e789c6"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":11,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.8"
+}
+{{6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6}, {3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9}, {9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3}}
+
+ok   the tile obeys the rule
+ok   each column of the tile has least period 14
+ok   every seventh letter is 1, so of the diagonals that move west one cell a tick every seventh is black
+ok   far from the last row the first wrong cell moves 6 a tick, or 3 and 9 in turn
+ok   both orders of 3 and 9 occur
+ok   a pair repeats from the first tick at which the row is right up to it
+ok   wall 1: the rule holds between the wall and the black diagonal, which starts at place 9
+ok   wall 1: no column after the wall is constant, each has least period 36
+ok   wall 0: the rule holds between the wall and the black diagonal, which starts at place 18
+ok   wall 0: no column after the wall is constant, each has least period 36
+ok   no word of up to 14 ticks beside a wall leaves a black diagonal
+failures: 0

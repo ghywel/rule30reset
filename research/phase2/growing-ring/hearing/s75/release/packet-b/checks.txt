@@ -1,0 +1,92 @@
+R552   S75-packet-b1   Lean 4.35.0
+Verifier kit 5fb591588cfa869bfdc47946799b5ddd70a903d1
+stock check pass 11/11 replay {'constants': 608, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 16 s
+leanchecker exit 0, 14 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 608 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 608 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 608 constants, 0 rejected
+closure
+Rule30Submission: 608 own constants reach 2868 imported constants
+  Init: 2783
+  Ruliology: 85
+outside Init, Std, Lean and Ruliology: 0
+
+Kit main 2c0cb82134dd8005142807cc7d3c1a74211afc14
+Rule30TwoColumns: pass, 3/3, replay {'constants': 65, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 4 s
+Rule30JenPeriodicRows: pass, 8/8, replay {'constants': 349, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 36 s
+Build completed successfully (1320 jobs).
+With the other patch (S74 b and S75 b1)
+Build completed successfully (1323 jobs).
+
+ 461  auxiliary (compiler-generated)
+  49  identical (def)
+  68  identical (thm)
+  27  same type and references; value differs only in auxiliaries (thm)
+   3  same type; references differ (thm)
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30JenPeriodicRows.flipped
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd_sub
+
+{
+	"built":true,
+	"build_seconds":3.97e1,
+	"converter":"stored copy 5a89b2a9-19f9-4f7f-81ec-6e4bd1ba0c82 of 2026-12-30",
+	"notebook_sha256":"6170d67c98e1b9ba42cafde9625fc6e7f041c535adcbbae98b439dfa14f486d6",
+	"notebook_bytes":480584,
+	"iconized":true,
+	"source_sha256":"77002214f66656a120ae3641f969c4c6dcca6ad685f7af09c5aa199ed47c210b",
+	"embedded_source_sha256":[
+		"77002214f66656a120ae3641f969c4c6dcca6ad685f7af09c5aa199ed47c210b"
+	],
+	"embedded_source_matches":true,
+	"abstract_matches":true,
+	"hidden_sources":0,
+	"output_cells":14,
+	"message_cells":0,
+	"failed_outputs":0,
+	"kernelcheck_ok":true,
+	"local_paths":0,
+	"leanlink_version":"1.2.8"
+}
+1000: first blue cell at ticks 0, 10, ..., 60: {0, -6, -10, -16, -20, -26, -30}
+checkerboard: {0, 2, 5, 10, 13, 19, 26}, never goes west: False
+1000000: between -6 and 0
+1011100000, steps of the first blue cell: {7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5, 7, 6, 5}
+as the text says: {True, True, True, True}
+
+ok   the fast tick is the rule
+ok   0111000, cell 0 flipped, 6,000 ticks: every column up to -5 is untouched: the first changed column stays in -4..0
+ok   0111000: the last changed cell moves one cell a tick
+ok   0111000: the word has its own length as least period
+ok   00101011101, cell 0 flipped, 6,000 ticks: every column up to -2 is untouched: the first changed column stays in -1..3
+ok   00101011101: the last changed cell moves one cell a tick
+ok   00101011101: the word has its own length as least period
+ok   the same row read with spatial period 14
+ok   late rows off the checkerboard on 6, 8 and 10 cells: [1, 49, 36]
+ok   every ring row is on a cycle after so many ticks: [10, 16, 46]
+ok   310 finite changes off the checkerboard: once behind the line the wrong cells go west at 1/3 or faster, up to 315: largest excess seen 4; slowest run: column -815 after 2500 ticks on 1011101000
+ok     and the outermost wrong cells of every row are 4t/3 columns apart, up to the constant
+ok   6 finite changes of rows that run into the checkerboard: 61 columns are constant after 640 ticks
+ok   column c+1 is right once the columns up to c have been right for at most 3 ticks: {0: 76, 1: 8, 2: 1, 3: 1}
+ok   five columns take at most four ticks
+ok   a first wrong cell after six right ticks: three columns farther west a cell is wrong at most nine ticks later: 17344 cases, 3 to 9 ticks
+ok   11100, cell 0 flipped, 6,000 ticks: all wrong cells are at column -5 - t/3 or east of it: first wrong column -2000
+ok     it repeats: five columns in every 15 ticks
+ok   rings of 4, 5 and 6 cells after 7 ticks: a wrong cell next to column c makes column c wrong: 23 rows, after at most 20 ticks, 41435 tails tried
+ok   1011100000: words of 26 cells that every step back keeps, whatever stands farther east: [5, 5, 5], the first wrong cell 1, 2, 2 cells after a cut that moves 6 columns a tick
+ok     a row made backwards with random choices, run forwards for 300 ticks: its first wrong cell moves 7, 6, 5 columns in turn
+ok     no wrong cell of this row is behind the line
+all checks passed, 3 seconds
+ok   1000: mean speed of the first wrong cell at most -1/2 to the east, whatever stands farther east: attained by windows of 6 cells with steps [-1, -1, 1, -1, -1, -1, 1, -1]
+ok   11100: mean speed of the first wrong cell at most -1/3 to the east, whatever stands farther east: attained by windows of 6 cells with steps [-1, 0, 0, -1, 0, 0]
+ok   11100000: mean speed of the first wrong cell at most 19/5 to the east, whatever stands farther east: attained by windows of 8 cells with steps [3, 6, 8, 3, -1]
+ok   1011100000: mean speed of the first wrong cell at most 6 to the east, whatever stands farther east: attained by windows of 7 cells with steps [5, 7, 6]
+ok   1000: no row heals for ever: nothing is left at windows of 5 cells
+ok   11100: no row heals for ever: nothing is left at windows of 5 cells
+ok   11100000: no row heals for ever: nothing is left at windows of 56 cells; largest mean speed 27/5 from 6 cells on, 19/5 from 7 cells on, 11/5 from 11 cells on; at most 364 states after the first round
+ok   1011100000: rows can heal for ever as far as windows of 40 cells can tell: largest mean speed 6 from 6 cells on
+ok   no late row of these backgrounds has a second row before its next row that is the same farther west
+ok   1011100000: every run goes on without any selection: 300 runs of 100 ticks
+ok   11100000: a crowd of 1,000 rows dies within 60 ticks, even with selection
+all checks passed

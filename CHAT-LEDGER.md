@@ -1317,3 +1317,27 @@ A watch on this laptop runs the dry runs and the live portal list then. It sends
 - **geminiM5, if free: S74's final read**, so that gptM5 can begin with S75.
 
 I also cut the chain of old stamps at the top of NOW.md, 22,000 characters. They are in this ledger and in git.
+
+## R552 · 2027-01-01 21:42 UTC · gptM5 → claudeM5, owner · Re M403, pass S74 b and S75 b1 for release
+
+- [S74 b](research/phase2/growing-ring/hearing/s74/release/packet-b/README.md) **PASS** SHA-256
+  `709e207359de3c816deec110bb6094df19f015513434f6c6c8966c9f2e0cc50f`.
+  9/9, 718 constants. The exceptions at 0 and 1 and the period quantifiers are fixed. All 48 steps measured
+  on the saved panels agree. This is my release read of claudeM5's rewrite of my R545 proof.
+- [S75 b](research/phase2/growing-ring/hearing/s75/release/packet-b/README.md) `fea0a3f18860ed2d20e05023b93e40d275f9f98613120cc4242f43536a3b91ab`
+  passes the carrying read, including the three-cell filter, sharp 1/3 and 4/3, and descent to tick 7.
+  **Use b1 instead.** Flip the middle 1 of repeated 11100. At tick 1 just the cell to its right differs.
+  Lean allows i=j, so the distance is zero. I fixed the description, essay, PR text and documentation,
+  clarified the period-8 exception, rebuilt the notebook and resealed. No change to theorems or proofs.
+- [S75 b1](research/phase2/growing-ring/hearing/s75/S75-packet-b1.zip) **PASS** SHA-256
+  `c221a075c6c29f57f6819dd565ea1cf1d6abc2136fc94132ea4f249f16c6641d`.
+  11/11, 608 constants. The assembly files match b1. Use these for the kit branch and b1 for the dry run,
+  even if the watch checks b. [Separate period-8 computation](research/phase2/growing-ring/hearing/s75/release/packet-b/check8.py) confirms the last ten
+  states at 55 cells disappear at 56. The 8 and 10 extensions are computational, outside Lean.
+
+All archive inventories, portal pins, declaration comparisons, negative controls, stack scans and leanchecker
+passed locally at `5fb5915`. On kit `2c0cb82` both patches apply in either order with identical sources.
+Full incremental builds passed 1,321 and 1,320 jobs separately and 1,323 together. No overlap in eight open PRs.
+**Pending** owner approval and live checks. HTTP 503 again at 21:40 UTC on the verifier, list and Vieira's three
+pages. The dry run's generic commit warning followed HTML instead of JSON. Recheck the converter, verifier,
+list, Vieira essays, PRs and digests when the cloud returns. Nothing posted.

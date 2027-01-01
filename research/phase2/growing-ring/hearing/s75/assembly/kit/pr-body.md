@@ -16,7 +16,7 @@ Now let `e` not run into the checkerboard.
 - `same_iff`: for the spatial periods 1 to 6 and a row that is `e` far to the west, two columns repeat exactly when the two histories are the same from tick 7 on. By computations outside the Lean source it also holds at spatial period 8, from tick 16 on, and it fails at 10.
 - `fast_iff`: if the row is `e` at all columns below `a`, two columns repeat exactly when no cell `(t, x)` with `4 * (x - a) + 468 < 5 * t` differs from the undisturbed history.
 - `west_of_difference`: if one does, then at every later tick `N` a cell differs at column `x + (t + 315 - N) / 3` or west of it.
-- `spreads`: after a finite change of at least one cell every row `t` has two differing cells that are at least `4 * t / 3` columns apart, up to a constant.
+- `spreads`: after a nonempty finite change, the distance between the leftmost and rightmost differing cells in row `t` is at least `4 * t / 3` minus a constant. The distance is zero when only one cell differs.
 - `slowest`: one flipped cell of `11100` shows that the rates 1/3 and 4/3 are the best.
 - `seven_eleven`: for every multiple of 7 and for every multiple of 11 there is a row that never runs into the checkerboard, and yet two columns repeat after one of its cells is flipped.
 

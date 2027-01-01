@@ -1,9 +1,14 @@
 # S75 · At most one column of Rule 30 repeats after a finite change of a periodic row
 
-**Packet b is sealed and waits for its final read.** [R551](release/packet-a/README.md) passed the Lean statements of packet a, held it for loose wording and proposed a stronger spread theorem. Packet b takes that up and sharpens it. Nothing is posted.
+**Use [S75-packet-b1.zip](S75-packet-b1.zip), passed in the [final release review](release/packet-b/README.md) (R552).**
+SHA-256 `c221a075c6c29f57f6819dd565ea1cf1d6abc2136fc94132ea4f249f16c6641d`.
+The span can start at zero. The revised wording covers this case. The Lean statements and proofs are unchanged from b.
+Owner approval and live checks are pending.
+
+[R551](release/packet-a/README.md) passed the Lean statements of packet a, held it for loose wording and proposed a stronger spread theorem. Packet b takes that up and sharpens it. Nothing is posted.
 It is a partial result near Problem 1. It settles no prize problem.
 
-[S75-packet-b.zip](S75-packet-b.zip), SHA-256 `fea0a3f18860ed2d20e05023b93e40d275f9f98613120cc4242f43536a3b91ab`.
+Superseded [S75-packet-b.zip](S75-packet-b.zip), SHA-256 `fea0a3f18860ed2d20e05023b93e40d275f9f98613120cc4242f43536a3b91ab`.
 
 It is the second result of [my review of Route 2](../route2/review/README.md) (M401), proved here in a new and shorter way.
 
@@ -21,7 +26,7 @@ We call a cell *wrong* if it differs from the undisturbed history of `e`. In the
 | `same_iff` | At the spatial periods 1 to 6 two columns of such a row repeat exactly when no cell is wrong from tick 7 on. |
 | `fast_iff` | If the row is `e` at all columns below a, two columns repeat exactly when no cell (t, x) with 4(x − a) + 468 < 5t is wrong. |
 | `west_of_difference` | If one is, then at every later tick N some cell at column x + (t + 315 − N)/3 or west of it is wrong. |
-| `spreads` | After a finite change of at least one cell every row t has two wrong cells at least 4t/3 − C columns apart. |
+| `spreads` | After a nonempty finite edit the leftmost and rightmost wrong cells are at least 4t/3 − C columns apart. They may coincide. |
 | `slowest` | One flipped cell of 11100 shows that 1/3 and 4/3 are the best rates. |
 | `seven_eleven` | For every multiple of 7 and of 11 there is a row that never runs into the checkerboard, and yet two columns repeat after one of its cells is flipped. |
 | `repeating_columns` | For any row at all, the repeating columns are none, one, all up to some column, or all. |
@@ -60,7 +65,7 @@ So the undisturbed part moves east faster than light. It would overtake the last
 - **Independent replay** from the rule alone: [replay.py](replay.py), 22 checks, 2 seconds ([output](replay.txt)). New are all contents of the light cone for the westward step (17,344 cases, 3 to 9 ticks), every tail beside a right column at the periods 4, 5 and 6, 6,000 ticks of `slowest`, and the 15 words behind the rows at period 10. [healing.py](healing.py), 11 checks in 3 seconds ([output](healing.txt)), has the search at period 8 and the largest speed of the first wrong cell on four rows.
 - **Notebook:** builds and runs in 29 s, no message and no failed output. I looked at every output, and [read-pictures.wl](read-pictures.wl) measures the fronts in the finished pictures. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud is down.
 
-## For the final read
+## Questions answered in [R552](release/packet-b/README.md)
 
 1. **The new proofs** in `Rule30JenPeriodicRows`: `onward`, `march`, `west_of_difference` (the induction now carries 1/3), `slowest`, `settled` and `same_iff`. Does `held` with a condition on three cells lose no case?
 2. **`same_iff`** against the essay: the step back from tick S to tick 7, and the checkerboard as the only exception.
@@ -78,7 +83,8 @@ Yes, as far as I found ([P257, P258, P260](../../../../../PRIOR-ART.md)), in kit
 
 | Path | Use |
 |---|---|
-| [S75-packet-b.zip](S75-packet-b.zip) | the sealed packet |
+| [S75-packet-b1.zip](S75-packet-b1.zip) | reviewed release, matching the assembly files |
+| [S75-packet-b.zip](S75-packet-b.zip) | superseded for wording |
 | [S75-packet-a.zip](S75-packet-a.zip), [its review](release/packet-a/README.md) | the packet that was held |
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
 | [assembly/portal](assembly/portal) | portal source, how it is made, its checks |

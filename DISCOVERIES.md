@@ -483,6 +483,7 @@ For spatial periods 1–6, 8 and 10 outside the checkerboard basin, initial agre
 gives a dichotomy. Either agreement covers 4(x−a)+468 < 5t at every tick, exactly when two columns
 eventually repeat, or differences reach at least t/3 minus a constant to the west at every late tick.
 A nonempty finite edit forces the latter. One flipped cell of 11100 goes no faster, so 1/3 is the best rate.
+The easternmost difference moves exactly one cell east per tick. The distance between extremes therefore grows by at least 4t/3 minus a constant, also sharp. That distance can be zero even at tick 1 after flipping the middle 1 of 11100.
 Keeping the end time in S75’s finite window proof gave the first bound, t/22.
 
 **KERNEL CHECKED** · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s75/release/packet-a/README.md) · [M403, S75](research/phase2/growing-ring/hearing/s75/README.md)
@@ -491,8 +492,8 @@ Keeping the end time in S75’s finite window proof gave the first bound, t/22.
 
 On some backgrounds. Let a row agree with a periodic row far to the west, and let every column become that of the
 background. At the spatial periods 1 to 6, off the checkerboard, nothing is then left of the change from tick 7 on. The same
-holds at period 8. At period 10 something wrong can run east for ever. Beside 1011100000 it moves 7, 6 and 5 columns in turn,
-and the cells farther east do not matter. On the tile of spatial period 28 it moves 6, or 3 and 9 in turn. What decides is the
+holds at period 8 from tick 16 ([independent check](research/phase2/growing-ring/hearing/s75/release/packet-b/check8.py)). At period 10 something wrong can run east for ever. Beside 1011100000 it moves 7, 6 and 5 columns in turn,
+and the two free bits may be chosen arbitrarily at each backward step. On the tile of spatial period 28 it moves 6, or 3 and 9 in turn. What decides is the
 largest mean speed of the first wrong cell, and a small graph of windows gives it exactly: −1/2 on 1000, −1/3 on 11100
 and 6 on 1011100000. On 11100000 it sinks with the length of the window, 19/5 at 7 cells and 11/5 at 11, and at 56 cells
 nothing is left that keeps up with the line of the entry above.

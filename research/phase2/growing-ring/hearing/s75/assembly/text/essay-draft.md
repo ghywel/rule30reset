@@ -3,7 +3,7 @@ Template: ComputationalEssay
 Name: When at most one column of Rule 30 repeats after a finite change of a periodic row
 Author: {AUTHORS}
 Date: 2027-01-01
-Description: Jen's theorem on two periodic columns of Rule 30, with a periodic row in place of the white outside. It holds at spatial periods 1 to 6, 8 and 10 with one exception, and there every finite change spreads over at least 4t/3 columns. At 7 and 11 it fails.
+Description: Jen's theorem on two periodic columns of Rule 30, with a periodic row in place of the white outside. It holds at spatial periods 1 to 6, 8 and 10 with one exception, and there every nonempty finite change spreads over at least 4t/3 columns up to an additive constant. At 7 and 11 it fails.
 Abstract: {ABSTRACT}
 Keywords: [Rule 30, Rule 30 Prize, Problem 1, cellular automata, periodic columns, periodic background, localized structures]
 Sources: ["[Rule30Jen in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30Jen.lean)", "[Rule30FiniteConfigs in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean)", "[Rule30Settling in the Rule 30 Prize kit](https://github.com/WolframInstitute/Rule30PrizeKit/blob/main/lean/Ruliology/CellularAutomata/Rule30Settling.lean)"]
@@ -95,7 +95,7 @@ So let the columns up to $c$ be right from some tick on. Then so is column $c+1$
 
 At spatial period 10 this is no longer so. The picture shows a row that agrees with 1011100000 in the west. Its first wrong cell runs east by 7, 6 and 5 columns in turn. So column after column becomes right, but something wrong is always left. This is no signal. We made the row backwards in time, from a late row to the first one, so its eastern cells were prepared.
 
-There are such rows for any number of ticks. We follow 26 cells, from the first wrong cell or the cell before it on. At every step back they spell one of 15 words, whatever we choose farther east. At spatial period 8 there are none. A search over windows of up to 56 cells leaves nothing that could go on for ever. So two columns repeat there only if the two histories are the same from tick 16 on. Both are computations and not part of the Lean source.
+There are such rows for any number of ticks. We follow 26 cells, from the first wrong cell or the cell before it on. At every step back they spell one of 15 words, whatever we choose farther east. At spatial period 8, outside the checkerboard case, no such escape lasts for ever. A search over windows of up to 56 cells leaves nothing that could go on for ever. So two columns repeat there only if the two histories are the same from tick 16 on. Both are computations and not part of the Lean source.
 
 ```wl
 ten = {1, 0, 1, 1, 1, 0, 0, 0, 0, 0};
@@ -122,7 +122,7 @@ It starts from every wrong cell that is late enough for its place. Let a row agr
 
 This leaves only two cases. Either no cell behind the line is ever wrong, and then every column becomes right. Or the wrong cells go west for ever. So **two columns repeat exactly when no cell with $4(x-a)+468<5t$ is wrong** (`fast_iff`).
 
-After a finite change the last wrong cell moves east by one cell a tick, so at some tick it is behind the line. **If $e$ does not run into the checkerboard, then after a finite change of at least one cell every row $t$ has two wrong cells that are at least $4t/3-C$ columns apart** (`spreads`). The constant $C$ depends on the change, but not on $t$.
+After a finite change the last wrong cell moves east by one cell a tick, so at some tick it is behind the line. **If $e$ does not run into the checkerboard, then after a nonempty finite change the distance between the leftmost and rightmost wrong cells in row $t$ is at least $4t/3-C$** (`spreads`). When only one cell is wrong the distance is zero. The constant $C$ depends on the change, but not on $t$.
 
 The rate is the best possible. Flip one cell of 11100, at column 0. **Then at every tick $t$ all cells to the west of column $-5-t/3$ are right** (`slowest`). To the east nothing is faster than one cell a tick. So no two wrong cells of row $t$ are more than $4t/3+5$ columns apart.
 
