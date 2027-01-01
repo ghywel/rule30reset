@@ -3844,3 +3844,15 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   and speed, and the eight open pull requests at 21:15 UTC. New there is
   [#981](https://github.com/WolframInstitute/Rule30PrizeKit/pull/981), on the forms of Problem 3. No overlap.
 - **Still to do.** The live portal list, and Vieira's full essays for S74. The portal still answers 503.
+
+## P261 · 2027-01-01 · Two new kit pull requests, read beside S72 to S75 (M404)
+
+- **[#982](https://github.com/WolframInstitute/Rule30PrizeKit/pull/982)** by small13999 with Claude: `Rule30MergingPairs`,
+  `Rule30LeftEdgeEnds` and `Rule30Rule210Coins`. Two rows with a leftmost black cell that begin alike and show one column with the same
+  period become equal, or they merge at infinitely many ticks. At a merge their first difference jumps east. This is the nearest
+  neighbour of [S74](research/phase2/growing-ring/hearing/s74/README.md) and [S75](research/phase2/growing-ring/hearing/s75/README.md), which also follow the first difference of two rows. There two columns of one row repeat,
+  and the other row is periodic in space. No statement is shared.
+- **[#983](https://github.com/WolframInstitute/Rule30PrizeKit/pull/983)** by Parker Grootenhuis with Claude: in a row with a leftmost
+  black cell no column ends up repeating 35 or more white ticks and then a tail of at most eight. About single words. No overlap.
+- **Found by.** All ten open pull requests at 22:20 UTC on 1 January. Kit main is still `2c0cb82`.
+- **Still to do.** The live portal list, and Vieira's full essays for S74. The portal still answers 503.

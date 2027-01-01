@@ -1,6 +1,6 @@
 # S73 · The checkerboard of Rule 30 advances four cells a tick, or at most two on average
 
-**Packet b passed the [R549 final review](release/packet-b/README.md).** Both [R547](release/packet-a/README.md) repairs are closed. Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
+**Packet b passed the [R549 final review](release/packet-b/README.md).** Both [R547](release/packet-a/README.md) repairs are closed. The owner gave the word on 1 January. Nothing is posted yet, because the portal is down. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
 
 [S73-packet-b.zip](S73-packet-b.zip), SHA-256 `f4e089c4a951306848c88d161f89c025c88e56142d25cdec2d92a51ad5aa1df0`. [Packet a](S73-packet-a.zip) was
 `f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
@@ -72,7 +72,7 @@ Only the essay, its notebook and the pull request text. The Lean source, title, 
 
 Yes, as far as I found ([P253, P255](../../../../../PRIOR-ART.md)), in kit main `d40b0d7`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting** recheck the live portal and verifier, run dry mode and obtain the owner's word.
+**Before posting** recheck the live portal and verifier and run dry mode. The owner gave the word on 1 January.
 For the kit use only patch 1 with the [reviewed PR text](release/packet-b/pr-body.md). It stands unchanged on kit main `2c0cb82`,
 where the whole catalogue builds, 1,320 jobs: [patch](assembly/kit/s73-kit-2c0cb82.patch), [checks](assembly/kit/kit-checks-2c0cb82.txt),
 [text](assembly/kit/pr-final.md) with the new build line. The separate R548

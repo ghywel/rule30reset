@@ -3,7 +3,7 @@
 **Use [S75-packet-b1.zip](S75-packet-b1.zip), passed in the [final release review](release/packet-b/README.md) (R552).**
 SHA-256 `c221a075c6c29f57f6819dd565ea1cf1d6abc2136fc94132ea4f249f16c6641d`.
 The span can start at zero. The revised wording covers this case. The Lean statements and proofs are unchanged from b.
-Owner approval and live checks are pending.
+The owner gave the word on 1 January. It waits for the portal.
 
 [R551](release/packet-a/README.md) passed the Lean statements of packet a, held it for loose wording and proposed a stronger spread theorem. Packet b takes that up and sharpens it. Nothing is posted.
 It is a partial result near Problem 1. It settles no prize problem.
@@ -75,9 +75,9 @@ So the undisturbed part moves east faster than light. It would overtake the last
 
 ## Is it new?
 
-Yes, as far as I found ([P257, P258, P260](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
+Yes, as far as I found ([P257, P258, P260, P261](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting:** the live portal list, the verifier's commit, a dry run, and the owner's word.
+**Before posting:** the live portal list, the verifier's commit and a dry run. The owner gave the word on 1 January.
 
 ## Files
 

@@ -1,6 +1,6 @@
 # S74 · When two neighbouring columns of Rule 30 repeat after fewer than 36 ticks, and why beside a wall they cannot
 
-**Packet b passed the [final release review](release/packet-b/README.md) (R552).** Owner approval and live checks are pending. [R551](release/packet-a/README.md) passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording. Nothing is posted.
+**Packet b passed the [final release review](release/packet-b/README.md) (R552).** The owner gave the word on 1 January. It waits for the portal. [R551](release/packet-a/README.md) passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording. Nothing is posted.
 
 [S74-packet-b.zip](S74-packet-b.zip), SHA-256 `709e207359de3c816deec110bb6094df19f015513434f6c6c8966c9f2e0cc50f`.
 
@@ -60,9 +60,9 @@ Read backwards, 38 cells of a row are then one of 14 words, and in these the fir
 
 ## Is it new?
 
-Yes, as far as we found ([P254, P258](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
+Yes, as far as we found ([P254, P258, P261](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting:** the live portal list with Vieira's essays, the verifier's commit, a dry run, and the owner's word.
+**Before posting:** the live portal list with Vieira's essays, the verifier's commit and a dry run. The owner gave the word on 1 January.
 
 ## Files
 
