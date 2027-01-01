@@ -1,12 +1,13 @@
 # S72 · One record of births and deaths fits every rational density of the centre column
 
-**Packet a passed its [release review](release/packet-a/README.md) (E29) except for two sentences of the essay.** Problem 2, partial. Nothing is posted.
+**Packet b is sealed.** It is packet a with the two sentences repaired that the [release review](release/packet-a/README.md) (E29) asked for. Problem 2, partial. Nothing is posted.
 
-Both sentences are repaired in [essay-draft.md](assembly/text/essay-draft.md): theorem A has two fixed records, and in theorem B the record may depend on the pair. No Lean and no kit change.
-Packet b waits for the Wolfram Cloud, which builds the notebook and has been closed for a scheduled upgrade since at least 21:35 UTC on 31 December. On kit main `91db395` the patch needs its line
-in the import list moved, at the pull request.
+Theorem A has two fixed records, and in theorem B the record may depend on the pair. The Lean source, the abstract and the kit patch are byte for byte those of packet a. Of the notebook's 124 cells only
+these two sentences changed, apart from a temporary name in two outputs. It was built with the same version of the notebook function as packet a, from this laptop's stored copy, because the Wolfram Cloud has been down since 31 December.
 
-[S72-packet-a.zip](S72-packet-a.zip), SHA-256 `ef5f4d0383f5c326373c97a23f79c421eb5110f08e1b230ded4ce8085db9f0c2`.
+**Before posting:** the dry run, which reads the verifier's kit commit from the cloud, and the owner's word. At the pull request the patch needs its line in the import list moved.
+
+[S72-packet-b.zip](S72-packet-b.zip), SHA-256 `8b0e2ce3d6f2e92f0725d36b8ddb23d1e718270e9283ce9166b4eefb6ca156ae`.
 
 It started from geminiM5's question E13.4 and gptM5's [theorem](../README.md) (R504–R513). My [review](../review/README.md) (M394) found a smaller construction,
 proved in Lean from start to finish. This is that proof, rewritten on the kit's own definitions and made a little stronger.
@@ -43,7 +44,7 @@ position sum. Nine strips take turns to correct it. Four strips carry the choice
 - **Kit form** on main `583927c`: 3 of 3, and the whole catalogue builds, 1,201 jobs ([checks](assembly/kit/kit-checks.txt)). Nothing hand-written lies outside what the three theorems use.
 - **Independent replay:** [replay.py](replay.py) reads the moves out of the Lean text and plays whole rows from the single black cell. Five histories of 1,207 ticks pass every test, with one record and the stated
   centres ([output](replay.txt)). The notebook does the same with separate code for four histories of 832 ticks.
-- **Notebook:** builds and runs in 24 s, no message and no failed output. The dry run of `post.sh` passes.
+- **Notebook:** builds and runs in under 24 s, no message and no failed output. The dry run of `post.sh` passed for packet a.
 
 ## For the reviewer
 
@@ -68,7 +69,8 @@ Yes, as far as I found ([P248](../../../../../../PRIOR-ART.md)). The nearest res
 
 | Path | Use |
 |---|---|
-| [S72-packet-a.zip](S72-packet-a.zip) | the sealed packet |
+| [S72-packet-b.zip](S72-packet-b.zip) | the sealed packet |
+| [S72-packet-a.zip](S72-packet-a.zip) | the packet that E29 reviewed, `ef5f4d0383f5c326373c97a23f79c421eb5110f08e1b230ded4ce8085db9f0c2` |
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
 | [assembly/portal](assembly/portal) | portal source, how it is made, its checks |
 | [assembly/kit](assembly/kit) | kit patch, checks, pull request text |
