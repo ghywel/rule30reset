@@ -1,0 +1,15 @@
+carry GateTrapWords | From the kit, newer than the verifier's commit (ours)
+carry InverseSpatialPeriod | From the kit, newer than the verifier's commit (Troy Lowry with OpenAI Codex)
+carry PeriodicPreimageDepth | From the kit, newer than the verifier's commit (Mateo Molina with GPT, Gemini and Grok)
+carry NineStepQuadruple | From the kit, newer than the verifier's commit (bair82 with Gemini and ChatGPT)
+carry SmallWidthFactors | From the kit, newer than the verifier's commit (Oncu Kayalar with Antigravity)
+carry MultiStrainHealing | From the kit, newer than the verifier's commit (G.P.J.W. Quint with Gemini)
+carry Settling | From the kit, newer than the verifier's commit (ours)
+carry SuperluminalWaves | From the kit, newer than the verifier's commit (Trevor Cappallo with Claude)
+whole TwoColumns | new
+carry EveryKLine | From the kit, newer than the verifier's commit (ours)
+carry EtherExpansion | From the kit, newer than the verifier's commit (Mateo Molina with Gemini, Claude and GPT)
+carry WallLocking | From the kit, newer than the verifier's commit (Mateo Molina with Gemini, Claude and GPT)
+whole JenPeriodicRows | new
+also Rule30EveryKLine.evol_succ
+also Rule30EtherExpansion.evol_zero_fn

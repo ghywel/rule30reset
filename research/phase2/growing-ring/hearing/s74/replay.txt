@@ -1,0 +1,12 @@
+ok   the tile obeys the rule
+ok   each column of the tile has least period 14
+ok   every seventh letter is 1, so of the diagonals that move west one cell a tick every seventh is black
+ok   far from the last row the first wrong cell moves 6 a tick, or 3 and 9 in turn
+ok   both orders of 3 and 9 occur
+ok   a pair repeats from the first tick at which the row is right up to it
+ok   wall 1: the rule holds between the wall and the black diagonal, which starts at place 9
+ok   wall 1: no column after the wall is constant, each has least period 36
+ok   wall 0: the rule holds between the wall and the black diagonal, which starts at place 18
+ok   wall 0: no column after the wall is constant, each has least period 36
+ok   no word of up to 14 ticks beside a wall leaves a black diagonal
+failures: 0

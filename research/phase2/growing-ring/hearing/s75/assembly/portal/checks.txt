@@ -1,0 +1,12 @@
+stock check pass 7/7 replay {'constants': 485, 'ok': True} new axioms [] axioms ['Classical.choice', 'Quot.sound', 'propext'] 8 s
+leanchecker exit 0, 7 s
+missing-name control fail
+deep scan 8192 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+deep scan 6144 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+deep scan 4096 KB: Rule30Submission at maxRecDepth 0: 485 constants, 0 rejected
+closure
+Rule30Submission: 485 own constants reach 2867 imported constants
+  Init: 2782
+  Ruliology: 85
+outside Init, Std, Lean and Ruliology: 0
+

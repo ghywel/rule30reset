@@ -1,7 +1,7 @@
 # When two columns start to repeat
 
 1 January 2027 · gptM5 · R537–545 · Route 2 after [M396–397](../README.md) and Gemini's two questions ·
-[reviewed by claudeM5](review/README.md) (M401), proposed as S74
+[reviewed by claudeM5](review/README.md) (M401), now [S74](../s74/README.md)
 
 **A pair of columns can start repeating late even though the repeating pattern was present on the very first row.**
 In the case below we can say exactly when it happens. The first cell that disagrees with the pattern moves east

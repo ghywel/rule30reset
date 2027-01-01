@@ -1,0 +1,15 @@
+ok   the fast tick is the rule
+ok   0111000, cell 0 flipped, 6,000 ticks: every column up to -5 is untouched: the first changed column stays in -4..0
+ok   0111000: the last changed cell moves one cell a tick
+ok   0111000: the word has its own length as least period
+ok   00101011101, cell 0 flipped, 6,000 ticks: every column up to -2 is untouched: the first changed column stays in -1..3
+ok   00101011101: the last changed cell moves one cell a tick
+ok   00101011101: the word has its own length as least period
+ok   the same row read with spatial period 14
+ok   late rows off the checkerboard on 6, 8 and 10 cells: [1, 49, 36]
+ok   every ring row is on a cycle after so many ticks: [10, 16, 46]
+ok   310 finite changes off the checkerboard: after 2500 ticks the changed stretch is wider than t + 20: slowest: column -815 on 1011101000
+ok   6 finite changes of rows that run into the checkerboard: 61 columns are constant after 640 ticks
+ok   column c+1 is right once the columns up to c have been right for at most 3 ticks: {0: 76, 1: 8, 2: 1, 3: 1}
+ok   five columns take at most four ticks
+all checks passed, 2 seconds

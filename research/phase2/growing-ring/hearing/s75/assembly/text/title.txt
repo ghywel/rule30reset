@@ -1,0 +1,1 @@
+When at most one column of Rule 30 repeats after a finite change of a periodic row

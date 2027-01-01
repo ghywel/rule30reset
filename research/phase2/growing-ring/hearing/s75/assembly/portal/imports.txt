@@ -1,0 +1,6 @@
+Rule30FiniteConfigs
+Rule30Jen
+Rule30LightCone
+Rule30Realization
+Rule30RingOrbits
+Rule30ZeroBoundaryBarriers

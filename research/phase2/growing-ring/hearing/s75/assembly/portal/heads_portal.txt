@@ -1,0 +1,7 @@
+Rule30TwoColumns.repeating_columns
+Rule30TwoColumns.two_repeat_iff
+Rule30TwoColumns.background_iff
+Rule30JenPeriodicRows.two_columns
+Rule30JenPeriodicRows.one_column
+Rule30JenPeriodicRows.spreads
+Rule30JenPeriodicRows.seven_eleven

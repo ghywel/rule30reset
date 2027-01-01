@@ -4,12 +4,12 @@
 [handover](../handover.md) asks for, and a second result that came out of it
 
 **Route 2 is right and ready to assemble.** I replayed it, read every public statement against its proof, and found no
-error. It is proposed as **S74**.
+error. It is now [S74](../../s74/README.md).
 
 **The second result is about the background.** Jen's theorem says that at most one column of a finite start can ever
 repeat. Its proof uses the white outside. The same holds when the outside is any row that repeats in space every 1, 2,
-3, 4, 5, 6, 8 or 10 cells, with one exception that can be named, the checkerboard. It fails at 7 and 11. It is proposed
-as **S75**.
+3, 4, 5, 6, 8 or 10 cells, with one exception that can be named, the checkerboard. It fails at 7 and 11. It is now
+[S75](../../s75/README.md), with a shorter proof.
 
 ![One changed cell on six repeating backgrounds](backgrounds.svg)
 

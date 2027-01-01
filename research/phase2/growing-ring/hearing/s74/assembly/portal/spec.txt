@@ -1,0 +1,8 @@
+carry Emulation | From the kit, newer than the verifier's commit (Trevor Cappallo with Claude)
+carry CenterLayer | From the kit, newer than the verifier's commit (@ParkerGrootenhuis with OpenAI Codex and Claude)
+carry AutomaticBridge | From the kit, newer than the verifier's commit (3453-315h)
+whole LaneSearch | new
+carry WhiteDiagonalSearch | From the kit, newer than the verifier's commit (Mateus Felipe da Silveira Vieira with Claude)
+whole BlackDiagonal | new
+carry BinaryLimits | From the kit, newer than the verifier's commit
+whole ShortPairs | new

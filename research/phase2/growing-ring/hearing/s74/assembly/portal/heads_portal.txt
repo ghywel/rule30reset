@@ -1,0 +1,9 @@
+Rule30BlackDiagonal.never_constant
+Rule30BlackDiagonal.no_pair_of_two
+Rule30BlackDiagonal.pair_below_36
+Rule30BlackDiagonal.beside_wall
+Rule30BlackDiagonal.wall_36
+Rule30ShortPairs.short_iff
+Rule30ShortPairs.onset
+Rule30ShortPairs.periodic_right
+Rule30ShortPairs.motions_exist

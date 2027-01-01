@@ -3784,3 +3784,23 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   portal list is still to be read.
 - **Credit.** Jen for the theorem on white, Cappallo and Perez Morales for two of the nine backgrounds. No claim of literature priority
   beyond this search.
+
+## P258 · 2027-01-01 · S74 and S75 in their final form, and two earlier results that P257 missed (M402)
+
+- **Correction to P257.** Our own `Rule30Settling.edit_jen` (S53, [R30-20261222-2b93fb](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261222-2b93fb))
+  is nearer than anything named there. For a row that turns all white, and any change that leaves it alone up to some column, with
+  anything to the east, at most one column repeats. This covers the spatial periods 1, 2, 3 and 6 except for the checkerboard. New in
+  [S75](research/phase2/growing-ring/hearing/s75/README.md) are the rows of period 4, 5, 8 and 10 that run into 1000, 11100, 11100000 or 1011100000, the statements for any row,
+  `two_columns`, `spreads` and the counterexamples at 7 and 11.
+- **Localized structures.** Cappallo's `Rule30SuperluminalWaves.spatially_periodic` (R30-20261203-5f5879): a row that returns to a
+  translate of itself is periodic in space, unless it moves east at exactly one cell a tick. So `spreads` in S75 excludes the one
+  case that was left, on the rows treated there. All structures that Wolfram found (page 700) are of this kind.
+- **[S74](research/phase2/growing-ring/hearing/s74/README.md).** The columns of the tile read exactly the four words of period 14 in Vieira's `Rule30WhiteDiagonalSearch`
+  (`tileCodes`), and the rows with period 36 are that module's `tile36` away from the wall. `no_pair_of_two` is M396's `Outside`.
+  The rest stands as in P254.
+- **Found by.** Kit main `8457a64` with the four modules new since `08b37fd` (`Rule30OneLongRun`, `Rule30ShortGaps`,
+  `Rule30HalfOfStarts`, `Rule30AlternatingStarts`). All concern single columns. Each new public lemma by its conclusion, private helpers of
+  the kit included. Open pull requests at 19:04 UTC. New are [#979](https://github.com/WolframInstitute/Rule30PrizeKit/pull/979), on Rule 90
+  to both sides of the centre, and [#980](https://github.com/WolframInstitute/Rule30PrizeKit/pull/980), on finding the rule
+  number from the centre column. No overlap. The portal list of 31 December (797 entries). The live list still answers 503.
+- **Still to do.** The live portal list for both, and Vieira's full essays.

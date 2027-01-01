@@ -12,7 +12,8 @@ Both changes only make a finite check fit the verifier's stack. The theorem each
   whole FILE | WHAT     a module carried whole, last (a path ending in .lean is read from SPEC's directory)
 Carried: the reached declarations, byte for byte in source order, each with its docstring, under the open, variable and
 include lines in force there, in the same namespaces inside Rule30Submission. The rest is imported, and every reached
-declaration of an imported module must be in the verifier's kit with the same text.
+declaration of an imported module must be in the verifier's kit with the same text. Quotation marks inside comments are
+dropped, because the source is embedded in the notebook as a string.
 """
 import collections, os, re, sys
 KIT, PIN, SPEC, REACH = sys.argv[1:5]
@@ -120,7 +121,7 @@ def band_block(s):
 picked, spaces = [], collections.defaultdict(set)
 for f, who in carry:
     assert not os.path.exists(file(PIN, f)), ('in the verifier\'s kit', f)
-    s = open(file(KIT, f)).read(); sealed = 'public section' not in s; more = set()
+    s = open(file(KIT, f)).read(); sealed = not re.search(r'public (?:noncomputable )?section', s); more = set()
     if f in staged:
         plain = re.search(r'set_option maxRecDepth 250000 in\nprivate theorem gap_excl_24 .*?\nset_option maxRecDepth 250000 in\n'
                           r'private theorem gap_excl_26 [^\n]*\n', s, re.S).group(0)
@@ -194,6 +195,7 @@ namespace Rule30Submission
 open Ruliology.CellularAutomata
 
 ''' + '\n'.join(parts) + '\nend Rule30Submission\n'
+out = re.sub(r'/-.*?-/', lambda m: m.group(0).replace('"', ''), out, flags=re.S)
 sys.stdout.write(out)
 print('imports', len(imports), 'carried', counts, 'quotes', out.count('"'), 'backslashes', out.count('\\'),
       'lines', out.count('\n'), 'bytes', len(out.encode()), file=sys.stderr)
