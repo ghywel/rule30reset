@@ -20,6 +20,7 @@ either wall colour and every adjacent pair at any depth. No single cell at a fix
 On the full line, the only short exception has an exact description from the initial row. The table through
 63 below remains computational beyond the proved range. The two wall enumerations now compare the actual
 sets of wall words as well as counts at each depth. All eight outputs agree with the original table.
+[The review](route2/review/README.md) (M401) adds Jen's theorem for other backgrounds than white.
 
 ## One family
 

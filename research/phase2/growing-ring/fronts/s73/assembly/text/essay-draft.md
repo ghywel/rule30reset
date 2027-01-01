@@ -47,7 +47,7 @@ This leaves two ways for a front to move (`two_speeds`). It can be locked for ev
 
 The same bound is a test for the lock. If a front has moved $2t+6$ cells or more after $t$ ticks, it was locked at the start (`lock_of_cleared`). So it was locked at every earlier tick as well, and moved four cells at each. For $t=3$ this is Quint's theorem.
 
-For short times we can test all rows. Only the first $3t+6$ cells from the front matter to this question. The next cell stores each of them as a truth table over all rows of this length, runs the rule on the tables, and finds the farthest that an unlocked front gets.
+For short times we can test all rows. Only the first $3t+6$ cells from the front matter to this question, and for $t=1$ the first ten, since a lock has ten cells. The next cell stores each of them as a truth table over all rows of this length, runs the rule on the tables, and finds the farthest that an unlocked front gets.
 
 ```wl
 locks = {{1, 0, 0, 0, 1, 1, 1, 1, 0, 0}, {1, 0, 0, 0, 1, 1, 1, 0, 1, 0}};
@@ -90,7 +90,7 @@ left = With[{z = next[#]}, With[{j = Min[4, front[z]]}, 2 + credit[#] - j - cred
 
 The argument uses only one cell to the left of the front, and that cell is black. So the bound holds beside every column for as long as the column stays black (`beside_black`). Here we count the cells in the pairs white, black that follow the column to the right.
 
-This applies to the pattern of a single black cell. The next cell takes its first 600 rows, and every column, starting tick and number of ticks $t$ such that the column is black at all $t$ ticks. It counts these cases, and those in which the pairs gain more than $2t+4$ cells. In each of these few cases a locked word stood at the front when the count began. The last number shows that no column stays black for more than 40 ticks.
+This applies to the pattern of a single black cell. The next cell takes its rows from tick 0 to tick 600, and every column, starting tick $s$ and number of ticks $t$ such that the column is black from tick $s$ to tick $s+t-1$, where $s+t$ is at most 600. It counts these cases, and those in which the pairs gain more than $2t+4$ cells from tick $s$ to tick $s+t$. In each of these few cases a locked word stood at the front when the count began. The last number is 0. It says that no column in these rows stays black for more than 40 ticks.
 
 ```wl
 cells = Transpose[CellularAutomaton[30, {{1}, 0}, 600]];
@@ -152,7 +152,7 @@ Could a row between two checkerboards, in equal or in opposite phase, come back 
 
 It could not be locked at any time, because a lock asks for four cells a tick. So if every finite change enters the lock, then no such row exists except the checkerboard itself (`no_return`). For opposite phases the proof places two copies of the row side by side. Together they are a finite change.
 
-Without that assumption we only have a computation. A row that moves right by one cell a tick and is the checkerboard far to the right has a period that is a multiple of 256, whatever stands to its left. We searched for the powers of two up to 128, as in the kit's `Rule30EtherExpansion`, which also proves that odd factors can be dropped from the period.
+Without that assumption we only have a computation. Take a row that agrees with a checkerboard far to the right but differs from it somewhere, with anything to the left. Suppose that after $P$ ticks, with $P \ge 1$, it is the same row moved $P$ cells to the right. Then 256 divides $P$. The checkerboard itself is no such row. It returns like this for $P=2$. We searched for the powers of two up to 128, as in the kit's `Rule30EtherExpansion`, which also proves that odd factors can be dropped from $P$.
 
 ## How sharp the bound is
 
@@ -171,8 +171,9 @@ The bound is reached at every fourth tick from 2 to 42, and at no later tick tha
 
 * In 72 ticks an unlocked front moves at most 140 cells.
 * An unlocked front is at each tick again an unlocked start. So its speed in the long run is at most $140/72$, a little under 1.95.
-* This loss shows late. A credit that depends on the first 38 cells or fewer cannot prove a long-run speed below two. With 39 cells it can.
-* The fastest lasting motion that we know is one cell a tick, for instance with only white cells to the right. No periodic right side with a period of up to 17 cells gave a faster one.
+* This loss shows late. Take a credit as above, with one inequality for each tick of an unlocked front. If it depends on the first 38 cells or fewer, it cannot prove a long-run speed below two. With 39 cells it can.
+
+A right side that repeats allows at most one cell a tick in the long run. This has a short proof. Let the row repeat every $d$ cells from the position $a$ on. Then at tick $t$ it still repeats every $d$ cells from $a+t$ on, because what stands to the left of $a$ reaches only one cell further at each tick. Let $i$ be the first cell off the checkerboard at tick $t$. It is also the first cell that equals its left neighbour. If $i$ were greater than $a+t+d$, the cells $i-1-d$ and $i-d$ would be two equal neighbours as well, further to the left. So the front at tick $t$ is at most at $a+t+d$, locked or not. The row with white cells from 0 on attains one cell a tick, since every two ticks it moves two cells to the right. The research record has a Lean proof, which is not part of this submission. We know no right side of any kind that keeps up a greater speed without a lock.
 
 On the slow side, the kit's `Rule30WallPotential` shows that every front moves at least $13/54$ of a cell a tick on average.
 

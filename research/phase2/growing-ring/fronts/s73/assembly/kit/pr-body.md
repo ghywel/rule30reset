@@ -23,16 +23,16 @@ Whether every finite change enters the lock stays open.
 - `Rule30WallPotential` bounds the speed from below.
 - By `Rule30SuperluminalWaves.spatially_periodic` and `Rule30WallLocking.interface_wave_shift_eq_period` a row as in `no_return` could only move right by one cell a tick. `no_return` is about this case.
 
-**Second commit: one proof instead of two**
+**Not in this pull request: one proof instead of two**
 
-The three-step theorem of `Rule30CheckerboardDynamics` is `lock_of_cleared` at `t = 3`, so its proof now uses that. The module's five theorems are unchanged, it is 168 lines shorter, and the check of 32,768 windows is gone. The helpers `stepConeBits`, `allBelowCD` and `checkMask3` had no other use. The commit stands on its own if you would rather leave that module as it is.
+The three-step theorem of `Rule30CheckerboardDynamics` is `lock_of_cleared` at `t = 3`. I have a further commit on top of this one that derives it in this way. It keeps the module's five theorems, makes it 168 lines shorter and drops the check of 32,768 windows. It also removes the public helpers `stepConeBits`, `allBelowCD` and `checkMask3`, which nothing else in the kit uses. Say so if you want it here.
 
 **Reused from the kit**
 - `Rule30CheckerboardLock`: the lock, `lock_pre`, `lock_run`, `front_exact`, `pre_clean_left`, unique pasts.
 - `Rule30CheckerboardPerturbationCones`: `flipList`, `evol_lock_of_screened_cluster` and the results for one and two cells.
 - `Rule30TwoColumnNotRegular.evol_clean_right` and `Rule30ZeroBoundaryBarriers.evol_local`.
 
-The finite part is three tables of at most `2 ^ 11` cases and the 42 ticks of `attained`, all by `decide +kernel`. The modules build in under a second each on an M5. `lake build` succeeds (1295 jobs). `Check.lean` passes on the 14 theorems and on the five of `Rule30CheckerboardDynamics` with the standard axioms only, and `leanchecker` replays the three modules.
+The finite part is three tables of at most `2 ^ 11` cases and the 42 ticks of `attained`, all by `decide +kernel`. The modules build in under a second each on an M5. `lake build` succeeds (JOBS jobs). `Check.lean` passes on the 14 theorems with the standard axioms only, and `leanchecker` replays both modules.
 
 [Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 

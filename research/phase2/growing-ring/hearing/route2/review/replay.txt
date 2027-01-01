@@ -1,0 +1,29 @@
+Columns  cc3aeb84a0f5abc1 compiled in 0.39 s
+Fronts   6a3d92f5a9da49eb compiled in 0.49 s
+Rows     a9dcce59386c0b3e compiled in 2.35 s
+Held     89dd39d16cfc08a5 compiled in 0.50 s
+Exact    78f2bd18c71b70c7 compiled in 0.21 s
+Say axioms used: Classical.choice, Quot.sound, propext
+Mutate 
+[(1, 0), (2, 0), (8, 0), (5, 0), (40, 0), (72, 0), (30, 0), (12, 0), (28, 0)]
+[(1, 0), (11, 0), (9, 2), (5, 0), (55, 3), (85, 2), (33, 1), (14, 1), (29, 0)]
+(8192, 274)
+(20, 0)
+(true, true, false)
+leanchecker Columns clean 0.78 s
+leanchecker Fronts clean 0.80 s
+leanchecker Rows clean 2.60 s
+leanchecker Held clean 0.79 s
+leanchecker Exact clean 0.54 s
+period  1,    2 rows | any right side: first disagreement far west 24, far east 0, out of sight 0, near 0 | finite: west 24, constant columns 0, neither 0 (last place -238)
+period  2,    4 rows | any right side: first disagreement far west 24, far east 24, out of sight 0, near 0 | finite: west 24, constant columns 24, neither 0 (last place -238)
+period  3,    8 rows | any right side: first disagreement far west 96, far east 0, out of sight 0, near 0 | finite: west 96, constant columns 0, neither 0 (last place -234)
+period  4,   16 rows | any right side: first disagreement far west 168, far east 24, out of sight 0, near 0 | finite: west 168, constant columns 24, neither 0 (last place -114)
+period  5,   32 rows | any right side: first disagreement far west 384, far east 0, out of sight 0, near 0 | finite: west 384, constant columns 0, neither 0 (last place -68)
+period  6,   64 rows | any right side: first disagreement far west 744, far east 24, out of sight 0, near 0 | finite: west 744, constant columns 24, neither 0 (last place -221)
+period  8,  256 rows | any right side: first disagreement far west 1016, far east 8, out of sight 0, near 0 | finite: west 1016, constant columns 8, neither 0 (last place -111)
+period 10, 1024 rows | any right side: first disagreement far west 4084, far east 8, out of sight 0, near 4 | finite: west 4088, constant columns 8, neither 0 (last place -62)
+period  7,  128 rows | any right side: first disagreement far west 8, far east 0, out of sight 0, near 504 | finite: west 81, constant columns 0, neither 431 (last place 8)
+period  9,  512 rows | any right side: first disagreement far west 1093, far east 0, out of sight 0, near 955 | finite: west 2006, constant columns 0, neither 42 (last place 9)
+period 11,  700 rows | any right side: first disagreement far west 20, far east 0, out of sight 0, near 2780 | finite: west 1758, constant columns 0, neither 1042 (last place 1)
+period 12,  700 rows | any right side: first disagreement far west 314, far east 0, out of sight 0, near 2486 | finite: west 1924, constant columns 0, neither 876 (last place 27)

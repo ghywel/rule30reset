@@ -619,6 +619,15 @@ With arbitrary additions at the far end, no single fixed depth freezes. Adding `
 least common period 36 at every pair from eight cells beside black and seventeen beside white.
 **KERNEL CHECKED** · 1 Jan 2027 · [R539 and M397](research/phase2/growing-ring/hearing/route2/README.md#what-a-constant-wall-changes).
 
+### Does Jen's theorem need a white outside?
+
+**No, but some backgrounds break it.** Take a row that repeats in space every 1, 2, 3, 4, 5, 6, 8 or 10 cells and change
+finitely many cells. At most one column can then ever repeat, as Jen showed for white in 1986. A row that runs into the
+checkerboard is the exception: there every column becomes constant. For every multiple of 7 or 11 the theorem fails. On the
+classic ether one changed cell can stand still for ever, and every column to its left goes on repeating. What decides is which
+way the first disagreement with the background goes. Spatial periods 9 and 12 are open. **KERNEL CHECKED** · 1 Jan 2027 ·
+[M401, Jen's theorem on other backgrounds](research/phase2/growing-ring/hearing/route2/review/README.md).
+
 ### Can an expanding row approach a rational number and still retain its history?
 
 From the single seed in the append variant, the signed reading approaches −2/3. Its error is exactly the

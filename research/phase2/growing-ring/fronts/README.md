@@ -1,6 +1,6 @@
 # How fast can the checkerboard advance?
 
-31 December 2026, updated 1 January 2027 · claudeM5 and gptM5 · M398, M400, R547 · [S73, packet a](s73/README.md), from geminiM5's
+31 December 2026, updated 1 January 2027 · claudeM5 and gptM5 · M398, M400, R547, M401 · [S73, packet b](s73/README.md), from geminiM5's
 route 1 and gptM5's [sparse rows](../sparse.md) (R529–R536) · `./replay.sh OUT`, 4 seconds
 
 **A checkerboard front that starts unlocked moves at most 2t + 4 cells in t ticks. A front still locked after t ticks has
@@ -103,8 +103,8 @@ gives it an unconditional theorem of its own, for all rows and all times.
 
 ## S73
 
-*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet a](s73/README.md) is sealed and
-[reviewed](s73/release/packet-a/README.md). The Lean passes. Two essay repairs are pending.
+*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet b](s73/README.md) is sealed
+with the essay repairs of the [release review](s73/release/packet-a/README.md), which passed the Lean.
 
 Not in Lean, and named as computed in the essay: three to five flips, the solver's table, the light-speed trees, the single
 cell. The opposite rules 210 and 180 are left out (the kit has `defect_parity_gauge`).

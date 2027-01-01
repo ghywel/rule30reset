@@ -3750,3 +3750,37 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   It covers also tails that never agree with the checkerboard, outside the finite-perturbation rightmost-defect
   law. `Rule30WallLocking` studies travelling interfaces and periodic readings in moving frames.
   Use this observation in the essay. No separate submission or priority claim.
+
+## P257 · 2027-01-01 · Jen's theorem on periodic rows (M401)
+
+- **Ours.** [Route 2 reviewed, and Jen's theorem on other backgrounds](research/phase2/growing-ring/hearing/route2/review/README.md).
+  Take a row whose spatial period divides 6, 8 or 10. If a history agrees with it far to the west and two columns repeat, all
+  columns repeat. After a finite change at most one column repeats, unless the row runs into the checkerboard, and then every
+  column becomes constant. Off the checkerboard no change stays localized. All this fails for every multiple of 7 or 11. For any
+  row at all the repeating columns are none, one, all up to some column, or all. KERNEL CHECKED. COMPUTED: the 14 repeating rows of
+  spatial period at most 12 with the speeds of the first disagreement, and a 75-tick deadline on 11100000. MEASURED: 6,120 finite
+  changes on the four open rows all go west for 6,000 ticks.
+- **Known, two columns.** Jen 1986, in the kit as `Rule30Jen` and, for finite starts, `Rule30FiniteConfigs`, whose
+  `between_periodic` we use. Quint's `Rule30DistinctionHorizons` (R30-20261205-83505b) has the theorem relative to a second history
+  that is white to the west, and the step that passes agreement on two neighbouring columns to the west. Vieira's
+  `Rule30UndisturbedStarts` (R30-20261228-ce8200): at most one column, white to the left. Sloped lines instead of columns, white to
+  the left: Dyer (R30-20261127-be8111) and Quint (R30-20261205-010908).
+- **Known, single backgrounds.** 1000: Cappallo's `Rule30EtherTiles` (R30-20261219-562984), two cells west every four ticks for any
+  right side. 100111110000: Perez Morales's `Rule30EtherThreeErosion` (R30-20261024-1fc962), finite changes, at least 2/5.
+  1000000: our `Rule30EtherEdgeZero` (R30-20261103-3742dc), a front that stands still, and Molina's steps of the first difference
+  (R30-20261129-27e27b). 100100000 and 1010000: our `Rule30MovingWall` (R30-20261103-87ba7a), 5/19 and 2/9 for some changes.
+  Checkerboard: Quint's `Rule30MultiStrainHealing` and [Rasolonjanahary and Vasiev](https://arxiv.org/abs/2002.06112).
+  Molina's `Rule30EtherExpansion` and `Rule30WallLocking` (R30-20261219-90c2ba) have the eastern edge of a change at one cell a tick.
+- **A book we had missed.** Wolfram, *A New Kind of Science*, [page 700](https://www.wolframscience.com/nks/p700/),
+  [page 701](https://www.wolframscience.com/nks/p701--the-threshold-of-universality-in-cellular-automata/) and
+  [note, page 1118](https://www.wolframscience.com/nksonline/page-1118c/): a computer search for localized structures of at most 25
+  cells on repeating backgrounds with blocks of at most 25 cells. All that it found move one cell right a step. Nothing on fronts,
+  columns or proofs.
+- **Found by.** Kit main `08b37fd`, index and sources: two columns, repeating column, at most one column, periodic background, medium,
+  ether, first difference, front, localized, glider, finite change, and each theorem by its conclusion. The stored portal list (31
+  December, 797 entries) by the same words. Open pull requests at 14:28 UTC.
+  [#978](https://github.com/WolframInstitute/Rule30PrizeKit/pull/978) asks which single columns a right half can exclude, on no
+  particular background. #976 and #977 concern other questions. Two web searches found no theorem on periodic backgrounds. The live
+  portal list is still to be read.
+- **Credit.** Jen for the theorem on white, Cappallo and Perez Morales for two of the nine backgrounds. No claim of literature priority
+  beyond this search.

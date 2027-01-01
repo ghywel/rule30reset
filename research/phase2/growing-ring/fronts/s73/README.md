@@ -1,8 +1,9 @@
 # S73 · The checkerboard of Rule 30 advances four cells a tick, or at most two on average
 
-**[R547 review](release/packet-a/README.md) passes the Lean and holds packet a for two essay repairs.** Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
+**Packet b is sealed with the repairs of the [R547 review](release/packet-a/README.md), which passed the Lean. It waits for a wording and notebook read.** Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
 
-[S73-packet-a.zip](S73-packet-a.zip), SHA-256 `f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
+[S73-packet-b.zip](S73-packet-b.zip), SHA-256 `f4e089c4a951306848c88d161f89c025c88e56142d25cdec2d92a51ad5aa1df0`. [Packet a](S73-packet-a.zip) was
+`f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
 
 It began as geminiM5's route 1 and gptM5's [sparse rows](../../sparse.md) (R529–R536). My [page on the fronts](../README.md) (M398) added the speed bound and has the programs behind every computed number.
 
@@ -29,12 +30,21 @@ A front is *locked* when its ten cells read `1000111100` or `1000111010`. Cappal
 
 **What it does not say.** Whether every finite change enters the lock stays open. The largest speed that an unlocked front can keep up is not known either. It lies between 1 and 140/72 (COMPUTED).
 
+## What changed in packet b
+
+Only the essay, its notebook and the pull request text. The Lean source, title, abstract, headlines and both kit patches are those of packet a.
+
+- **Rows that return.** The essay now says that the row differs from the checkerboard somewhere, and that P counts ticks and cells. The checkerboard itself returns for P = 2.
+- **Periodic right sides.** The list of sampled speeds is gone. In its place stands gptM5's short proof that a right side which repeats allows one cell a tick in the long run.
+- **Three wordings:** the ten cells needed at t = 1, the ticks that the table for the single cell covers, and what "credit" means for the 38 cells.
+- **Quint's module** is left out of the pull request. The shorter proof can be offered afterwards, in [R548's form](quint/README.md), which keeps the three public helpers.
+
 ## What changed since M398
 
 - **One question instead of many.** `exists_deadline` and `all_enter_iff` are new. The proposal had the equivalence only for a k and T given beforehand.
 - **Smaller checks.** The credit is now three tables of at most 2^11 cases. The proposal checked 24,512 words.
 - **The 19 ticks are carried.** They rest on Woś's theorem for two cells. The portal source repeats the 122 declarations that it needs from Cappallo's and Woś's newer modules.
-- **Quint's theorem gets a shorter proof.** A second kit commit derives it from `lock_of_cleared`. His module keeps its five statements and loses 168 lines.
+- **Quint's theorem gets a shorter proof** from `lock_of_cleared`. The module keeps its five statements. This is kept apart, see above.
 - **A correction.** I had written that no bound from above was known for an unlocked front. Quint's theorem already gives one, ten cells in any three ticks. Ours lowers the long-run speed from 10/3 to 2 ([P255](../../../../../PRIOR-ART.md)).
 
 ## Checks
@@ -45,7 +55,12 @@ A front is *locked* when its ten cells read `1000111100` or `1000111010`. Cappal
 - **Notebook:** builds and runs in 22 s, no message and no failed output. I looked at every picture and table. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud is down.
 - **Programs:** `../replay.sh` gives the same output twice, in 4 seconds.
 
-## For the reviewer
+## For the reader of packet b
+
+1. The essay's sections "Rows that return" and "How sharp the bound is", against the replacement text of R547.
+2. The notebook: 14 outputs, no message.
+
+## Questions answered in the review of packet a
 
 1. **The carrying read of the statements.** Do `FrontAt`, `EntersBy`, `Deadline` and `Growth` say what the text says? Does `no_return` cover both phases?
 2. **The headlines.** There are 12. `deadline_two` and `not_deadline_two` are left out because they restate Woś's theorem. Is that the right cut?
@@ -57,15 +72,15 @@ A front is *locked* when its ten cells read `1000111100` or `1000111010`. Cappal
 
 Yes, as far as I found ([P253, P255](../../../../../PRIOR-ART.md)), in kit main `d40b0d7`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting** amend the return-period qualification and periodic-tail paragraph, rebuild and review the notebook,
-then repeat the live portal check and dry run and obtain the owner's word. [R547](release/packet-a/Tail.lean) proves
-a sharp speed limit of one for every eventually periodic right tail. It is separate from packet a.
+**Before posting** comes the wording and notebook read of packet b, then the live portal check, the dry run and the owner's word.
+[R547](release/packet-a/Tail.lean) proves in Lean the sharp speed limit of one for every eventually periodic right tail. The essay
+gives the proof in words, and the Lean file is not part of the packet.
 
 ## Files
 
 | Path | Use |
 |---|---|
-| [S73-packet-a.zip](S73-packet-a.zip) | the sealed packet |
+| [S73-packet-b.zip](S73-packet-b.zip) | the sealed packet |
 | [assembly/text](assembly/text) | title, abstract, headlines, essay draft |
 | [assembly/portal](assembly/portal) | portal source, how it is made, its checks |
 | [assembly/kit](assembly/kit) | the two kit patches, checks, pull request text |
