@@ -636,7 +636,7 @@ that is not `01`, and the lock is one of two ten-cell words there. A lock can en
 the cells to the right, so no front has a long-run speed between two and four. One row is at 2t + 4 at every fourth tick from
 2 through 42, and none is there at tick 46. The same bound holds east of a black column while it stays black. A finite change of
 the checkerboard enters the lock in its past exactly when that past once reaches more than 2t + 4 cells to its left. **KERNEL CHECKED** · **COMPUTED** everything after tick 42 · 31 Dec 2026 ·
-[M398, checkerboard fronts](research/phase2/growing-ring/fronts/README.md).
+[M398, checkerboard fronts](research/phase2/growing-ring/fronts/README.md), [S73](research/phase2/growing-ring/fronts/s73/README.md).
 
 ### Is the ring really a different cellular automaton?
 

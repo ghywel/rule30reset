@@ -1,0 +1,218 @@
+diff --git a/lean/Ruliology/CellularAutomata/Rule30CheckerboardDynamics.lean b/lean/Ruliology/CellularAutomata/Rule30CheckerboardDynamics.lean
+index 49e6f1a..f048306 100644
+--- a/lean/Ruliology/CellularAutomata/Rule30CheckerboardDynamics.lean
++++ b/lean/Ruliology/CellularAutomata/Rule30CheckerboardDynamics.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import Ruliology.CellularAutomata.Rule30CheckerboardLock
++public import Ruliology.CellularAutomata.Rule30CheckerboardFronts
+ 
+ /-!
+ # Checkerboard frontier dynamics: exact 3-step lock converse, right-edge velocity, and orbit injectivity
+@@ -50,167 +50,6 @@ private theorem evol_cone_eq : forall (t : Nat) (x y : Int -> Bool) (i : Int),
+           evol_cone_eq t x y i (fun q h1 h2 => h q (by omega) (by omega)),
+           evol_cone_eq t x y (i + 1) (fun q h1 h2 => h q (by omega) (by omega))]
+ 
+-private theorem evol_shift_int (S : Int) (x : Int -> Bool) : forall (t : Nat) (i : Int),
+-    evol (fun q => x (S + q)) t i = evol x t (S + i)
+-  | 0, i => by rw [evol_zero_cd, evol_zero_cd]
+-  | t + 1, i => by
+-      rw [evol_succ_cd, evol_succ_cd,
+-          evol_shift_int S x t (i - 1), evol_shift_int S x t i, evol_shift_int S x t (i + 1)]
+-      have e1 : S + (i - 1) = S + i - 1 := by omega
+-      have e2 : S + (i + 1) = S + i + 1 := by omega
+-      rw [e1, e2]
+-
+-/-- Bitwise 1-step Rule 30 cone contraction `w ^^^ ((w / 2) ||| (w / 4))`. -/
+-def stepConeBits (w : Nat) : Nat := w ^^^ ((w / 2) ||| (w / 4))
+-
+-private theorem stepConeBits_testBit (w k : Nat) :
+-    (stepConeBits w).testBit k = rule (w.testBit k) (w.testBit (k + 1)) (w.testBit (k + 2)) := by
+-  unfold stepConeBits
+-  have h4 : w / 4 = w / 2 / 2 := by omega
+-  rw [h4, Nat.testBit_xor, Nat.testBit_or, ← Nat.testBit_succ, ← Nat.testBit_succ, ← Nat.testBit_succ, rule_eq_xor_or_cd]
+-
+-private def packWin : Nat -> (Nat -> Bool) -> Nat
+-  | 0, _ => 0
+-  | n + 1, f => 2 * packWin n (fun k => f (k + 1)) + (if f 0 then 1 else 0)
+-
+-private theorem packWin_lt : forall (n : Nat) (f : Nat -> Bool), packWin n f < 2 ^ n
+-  | 0, _ => by simp [packWin]
+-  | n + 1, f => by
+-      have ih := packWin_lt n (fun k => f (k + 1))
+-      have hp : 2 ^ (n + 1) = 2 * 2 ^ n := by rw [Nat.pow_succ]; omega
+-      cases h : f 0 <;> simp [packWin, h] <;> omega
+-
+-private theorem packWin_bits : forall (n : Nat) (f : Nat -> Bool) (k : Nat), k < n ->
+-    (packWin n f).testBit k = f k
+-  | 0, _, _, hk => by omega
+-  | n + 1, f, 0, _ => by cases h : f 0 <;> simp [packWin, h, Nat.testBit_zero]
+-  | n + 1, f, k + 1, hk => by
+-      rw [Nat.testBit_succ]
+-      have hd : packWin (n + 1) f / 2 = packWin n (fun j => f (j + 1)) := by
+-        cases h : f 0 <;> simp [packWin, h] <;> omega
+-      rw [hd]; exact packWin_bits n (fun j => f (j + 1)) k (by omega)
+-
+-/-- Bounded universal check over `0 .. n - 1`. -/
+-def allBelowCD : Nat -> (Nat -> Bool) -> Bool
+-  | 0, _ => true
+-  | n + 1, p => p n && allBelowCD n p
+-
+-private theorem allBelowCD_iff : forall (n : Nat) (p : Nat -> Bool),
+-    allBelowCD n p = true ↔ (forall k : Nat, k < n -> p k = true)
+-  | 0, _ => by simp [allBelowCD]
+-  | n + 1, p => by
+-      simp only [allBelowCD, Bool.and_eq_true, allBelowCD_iff n p]
+-      constructor
+-      · rintro ⟨hn, hlt⟩ k hk
+-        by_cases h : k = n
+-        · subst h; exact hn
+-        · exact hlt k (by omega)
+-      · intro h; exact ⟨h n (by omega), fun k hk => h k (by omega)⟩
+-
+-/-- Kernel check predicate for all 15-bit frontier windows `x[-12 .. 2]` shielded by `cb` on `< -12`. -/
+-def checkMask3 (m : Nat) : Bool :=
+-  let r0 := 8 * m + 5
+-  let r3 := stepConeBits (stepConeBits (stepConeBits r0))
+-  let cleanOut := (List.range 12).all (fun k => r3.testBit k == decide (k % 2 = 1))
+-  let dirtyFront := (m.testBit 0 != false) || (m.testBit 1 != true)
+-  let lk0 := (List.range 10).all (fun k => m.testBit k == xor (decide (k % 2 = 1)) (letter false k))
+-  let lk1 := (List.range 10).all (fun k => m.testBit k == xor (decide (k % 2 = 1)) (letter true k))
+-  (!cleanOut) || (!dirtyFront) || (m.testBit 0 && (lk0 || lk1))
+-
+-private theorem checkMask3_cert : allBelowCD 32768 checkMask3 = true := by decide +kernel
+-
+-private theorem three_step_lock_zero (x : Int -> Bool)
+-    (hclean : forall i : Int, i < 0 -> evol x 3 i = cb i)
+-    (hfront : x (-12) ≠ cb (-12) ∨ x (-11) ≠ cb (-11)) :
+-    x (-12) = !cb (-12) ∧ Lock x (-12) := by
+-  have h2 : forall i : Int, i < -4 -> evol x 2 i = cb i := fun i hi =>
+-    pre_clean_left (evol x 2) (evol x 3) 0 ((preAll_evol x 2).pre (0 - 1)) hclean i (by omega)
+-  have h1 : forall i : Int, i < -8 -> evol x 1 i = cb i := fun i hi =>
+-    pre_clean_left (evol x 1) (evol x 2) (-4) ((preAll_evol x 1).pre (-4 - 1)) h2 i (by omega)
+-  have h0 : forall i : Int, i < -12 -> x i = cb i := fun i hi => by
+-    have hp := pre_clean_left (evol x 0) (evol x 1) (-8) ((preAll_evol x 0).pre (-8 - 1)) h1 i (by omega)
+-    simpa [evol_zero_cd] using hp
+-  let m := packWin 15 (fun j => x (-12 + (j : Int)))
+-  have hm_lt : m < 32768 := packWin_lt 15 _
+-  have hm_bits : forall j : Nat, j < 15 -> m.testBit j = x (-12 + (j : Int)) := packWin_bits 15 _
+-  have hr0_eq : 8 * m + 5 = packWin 18 (fun k => x (-15 + (k : Int))) := by
+-    have c15 : cb (-15) = true := by decide
+-    have c14 : cb (-14) = false := by decide
+-    have c13 : cb (-13) = true := by decide
+-    have xm15 : x (-15) = true := (h0 (-15) (by omega)).trans c15
+-    have xm14 : x (-14) = false := (h0 (-14) (by omega)).trans c14
+-    have xm13 : x (-13) = true := (h0 (-13) (by omega)).trans c13
+-    have p18 : packWin 18 (fun k => x (-15 + (k : Int))) =
+-        2 * (2 * (2 * packWin 15 (fun k => x (-15 + ((k + 1 + 1 + 1 : Nat) : Int))) +
+-          (if x (-15 + ((2 : Nat) : Int)) then 1 else 0)) +
+-          (if x (-15 + ((1 : Nat) : Int)) then 1 else 0)) +
+-          (if x (-15 + ((0 : Nat) : Int)) then 1 else 0) := rfl
+-    have hsh3 : (fun k : Nat => x (-15 + ((k + 1 + 1 + 1 : Nat) : Int))) =
+-        (fun j : Nat => x (-12 + (j : Int))) := by funext j; exact congrArg x (by omega)
+-    have a0 : -15 + ((0 : Nat) : Int) = -15 := rfl
+-    have a1 : -15 + ((1 : Nat) : Int) = -14 := rfl
+-    have a2 : -15 + ((2 : Nat) : Int) = -13 := rfl
+-    rw [p18, hsh3, a0, a1, a2, xm15, xm14, xm13]
+-    show 8 * m + 5 = 2 * (2 * (2 * m + 1) + 0) + 1; omega
+-  have hr0_b : forall k : Nat, k < 18 -> (8 * m + 5).testBit k = x (-15 + (k : Int)) := by
+-    intro k hk; rw [hr0_eq]; exact packWin_bits 18 _ k hk
+-  have hr1_b : forall k : Nat, k < 16 -> (stepConeBits (8 * m + 5)).testBit k = evol x 1 (-14 + (k : Int)) := by
+-    intro k hk
+-    have e1 : -14 + (k : Int) - 1 = -15 + (k : Int) := by omega
+-    have e2 : -14 + (k : Int) = -15 + ((k + 1 : Nat) : Int) := by omega
+-    have e3 : -14 + (k : Int) + 1 = -15 + ((k + 2 : Nat) : Int) := by omega
+-    rw [stepConeBits_testBit, hr0_b k (by omega), hr0_b (k + 1) (by omega), hr0_b (k + 2) (by omega),
+-        evol_succ_cd x 0 (-14 + (k : Int)), evol_zero_cd, evol_zero_cd, evol_zero_cd, e1, e3, e2]
+-  have hr2_b : forall k : Nat, k < 14 ->
+-      (stepConeBits (stepConeBits (8 * m + 5))).testBit k = evol x 2 (-13 + (k : Int)) := by
+-    intro k hk
+-    have e1 : -13 + (k : Int) - 1 = -14 + (k : Int) := by omega
+-    have e2 : -13 + (k : Int) = -14 + ((k + 1 : Nat) : Int) := by omega
+-    have e3 : -13 + (k : Int) + 1 = -14 + ((k + 2 : Nat) : Int) := by omega
+-    rw [stepConeBits_testBit, hr1_b k (by omega), hr1_b (k + 1) (by omega), hr1_b (k + 2) (by omega),
+-        evol_succ_cd x 1 (-13 + (k : Int)), e1, e3, e2]
+-  have hr3_b : forall k : Nat, k < 12 ->
+-      (stepConeBits (stepConeBits (stepConeBits (8 * m + 5)))).testBit k = evol x 3 (-12 + (k : Int)) := by
+-    intro k hk
+-    have e1 : -12 + (k : Int) - 1 = -13 + (k : Int) := by omega
+-    have e2 : -12 + (k : Int) = -13 + ((k + 1 : Nat) : Int) := by omega
+-    have e3 : -12 + (k : Int) + 1 = -13 + ((k + 2 : Nat) : Int) := by omega
+-    rw [stepConeBits_testBit, hr2_b k (by omega), hr2_b (k + 1) (by omega), hr2_b (k + 2) (by omega),
+-        evol_succ_cd x 2 (-12 + (k : Int)), e1, e3, e2]
+-  have hcert := (allBelowCD_iff 32768 checkMask3).mp checkMask3_cert m hm_lt
+-  unfold checkMask3 at hcert; dsimp only at hcert
+-  have hcl_true : ((List.range 12).all (fun k =>
+-      (stepConeBits (stepConeBits (stepConeBits (8 * m + 5)))).testBit k == decide (k % 2 = 1))) = true := by
+-    rw [List.all_eq_true]; intro k hk
+-    have hkl : k < 12 := List.mem_range.mp hk
+-    rw [hr3_b k hkl, hclean (-12 + (k : Int)) (by omega), cb_even_add (-12) (by decide), cb_nat, beq_self_eq_true]
+-  have hdf_true : ((m.testBit 0 != false) || (m.testBit 1 != true)) = true := by
+-    rw [hm_bits 0 (by decide), hm_bits 1 (by decide)]
+-    have c12 : cb (-12) = false := by decide
+-    have c11 : cb (-11) = true := by decide
+-    rw [c12, c11] at hfront
+-    have e0 : -12 + ((0 : Nat) : Int) = -12 := rfl
+-    have e1 : -12 + ((1 : Nat) : Int) = -11 := rfl
+-    rw [e0, e1]
+-    cases hx12 : x (-12) <;> cases hx11 : x (-11) <;> simp_all
+-  rw [hcl_true, hdf_true] at hcert
+-  simp only [Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.or_eq_true] at hcert
+-  have hx12_t : x (-12) = !cb (-12) := by
+-    have hb0 := hcert.1; rw [hm_bits 0 (by decide)] at hb0
+-    have e0 : -12 + ((0 : Nat) : Int) = -12 := rfl
+-    have c12 : cb (-12) = false := by decide
+-    rw [e0] at hb0; rw [hb0, c12]; rfl
+-  refine ⟨hx12_t, ?_⟩
+-  rcases hcert.2 with hlk0 | hlk1
+-  · refine ⟨false, by decide, h0, fun k hk => ?_⟩
+-    have hk_eq := List.all_eq_true.mp hlk0 k (List.mem_range.mpr hk)
+-    rw [beq_iff_eq, hm_bits k (by omega)] at hk_eq
+-    rw [hk_eq, cb_even_add (-12) (by decide), cb_nat]
+-  · refine ⟨true, by decide, h0, fun k hk => ?_⟩
+-    have hk_eq := List.all_eq_true.mp hlk1 k (List.mem_range.mpr hk)
+-    rw [beq_iff_eq, hm_bits k (by omega)] at hk_eq
+-    rw [hk_eq, cb_even_add (-12) (by decide), cb_nat]
+-
+ /-- Explicit 2-step counterexample (`1101101110` on `-8 .. 1`) achieving `-8` shift without `Lock`. -/
+ def twoStepNonLock (i : Int) : Bool :=
+   if -8 ≤ i ∧ i ≤ 1 then
+@@ -231,25 +70,18 @@ theorem three_step_max_shift_forces_lock_and_two_step_counterexample :
+       twoStepNonLock (-8) = !cb (-8) ∧ ¬ Lock twoStepNonLock (-8)) := by
+   refine ⟨?_, ?_⟩
+   · intro x L hL hcl hfr
+-    let xs : Int -> Bool := fun q => x (L + q)
+-    have hcl_s : forall i : Int, i < 0 -> evol xs 3 i = cb i := fun i hi => by
+-      rw [evol_shift_int L x 3 i, hcl (L + i) (by omega), cb_even_add L hL i]
+-    have hfr_s : xs (-12) ≠ cb (-12) ∨ xs (-11) ≠ cb (-11) := by
+-      have e12 : L + -12 = L - 12 := by omega
+-      have e11 : L + -11 = L - 11 := by omega
+-      simp only [xs, e12, e11, ← cb_even_add L hL (-12), ← cb_even_add L hL (-11)]
+-      exact hfr
+-    obtain ⟨hx12, a, _, ha_cl, ha_wd⟩ := three_step_lock_zero xs hcl_s hfr_s
+-    have e12 : L + -12 = L - 12 := by omega
+-    refine ⟨?_, a, by omega, fun i hi => ?_, fun k hk => ?_⟩
+-    · simp only [xs, e12] at hx12; rw [hx12, ← cb_even_add L hL (-12), e12]
+-    · have hq := ha_cl (i - L) (by omega)
+-      have es : L + (i - L) = i := by omega
+-      simp only [xs, es] at hq; rw [hq, ← cb_even_add L hL (i - L), es]
+-    · have hw := ha_wd k hk
+-      have ek : L + (-12 + (k : Int)) = L - 12 + (k : Int) := by omega
+-      simp only [xs, ek] at hw
+-      rw [hw, ← cb_even_add L hL (-12 + (k : Int)), ek]
++    have h2 := pre_clean_left _ _ L ((preAll_evol x 2).pre _) hcl
++    have h1 := pre_clean_left _ _ (L - 4) ((preAll_evol x 1).pre _) h2
++    have h0 := pre_clean_left _ _ (L - 4 - 4) ((preAll_evol x 0).pre _) h1
++    have hl : Lock x (L - 12) := by
++      refine Rule30CheckerboardFronts.lock_of_cleared x ⟨by omega, fun i hi => h0 i (by omega), ?_⟩ 3
++        fun i _ hi => hcl i (by omega)
++      rintro ⟨h12, h11⟩
++      rw [show L - 12 + 1 = L - 11 by omega] at h11
++      refine hfr.elim (fun h => h ?_) fun h => h ?_
++      · rw [h12]; simp [cb]; omega
++      · rw [h11]; simp [cb]; omega
++    exact ⟨(lock_front hl).2, hl⟩
+   · refine ⟨?_, by decide, ?_⟩
+     · intro i hi
+       by_cases hi10 : i < -10

@@ -3711,3 +3711,23 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   list of exclusions would be weak by itself. The two motions give a uniform all-time alternative and the wall
   statement covers every depth. Live submissions.json returned HTTP 503 at 00:16 and 00:35 UTC. The portal-only search
   and carrying read are outstanding. No claim of priority and no number reserved.
+
+## P255 · 2027-01-01 · Checkerboard fronts once more, for S73 (corrects P253)
+
+- **Ours.** [S73](research/phase2/growing-ring/fronts/s73/README.md). The statements of P253, and new: a front is locked for ever, or moves
+  at most 2t + 4 cells in any t ticks once its lock has ended. One time serves all changes of at most k cells, so "every finite
+  change enters the lock" is the same as a statement about fronts run forward. If it holds, no row between two checkerboards
+  returns to a translate of itself. KERNEL CHECKED. COMPUTED: a credit on 38 cells cannot prove a long-run speed below two, one
+  on 39 can.
+- **Correction to P253.** Its page said that no bound from above was known for an unlocked front. Quint's
+  `three_step_max_shift_forces_lock_and_two_step_counterexample` gives one: at most ten cells in any three ticks, 10/3 a tick in
+  the long run. Ours is 2. P253 also left out the kit's results on rows that return, listed next.
+- **Known.** `Rule30SuperluminalWaves.spatially_periodic` (Cappallo) and `Rule30WallLocking.interface_wave_shift_eq_period`
+  (Molina) leave only rows that move right by one cell a tick. `Rule30EtherExpansion` (Molina) has the finite search for one
+  period (`towerCertEmpty_sound`) and the step that drops odd factors (`tower_period_drops_odd_factor`). Our multiple of 256 is
+  the same kind of search, computed only. `Rule30TwoColumnNotRegular.lock_lags` (Cappallo): a locked row falls behind its right end.
+- **Found by.** Kit main `d40b0d7`, table and sources: checkerboard, front, deadline, returning, translate, interface, glider,
+  tower, light speed, and each helper by its conclusion. The open pull requests of 1 January. The portal list of 31 December,
+  14:35 UTC, 797 entries: checkerboard, front speed, glider, invasion, cells per tick, 19 hits, none with a bound from above
+  for a checkerboard front. The portal has been down since that evening, so the live list is still to be read.
+- **Credit.** As in P253. No claim of literature priority beyond this search.

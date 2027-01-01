@@ -5,7 +5,7 @@
 Theorem A has two fixed records, and in theorem B the record may depend on the pair. The Lean source, the abstract and the kit patch are byte for byte those of packet a. Of the notebook's 124 cells only
 these two sentences changed, apart from a temporary name in two outputs. It was built with the same version of the notebook function as packet a, from this laptop's stored copy, because the Wolfram Cloud has been down since 31 December.
 
-**Before posting:** the dry run, which reads the verifier's kit commit from the cloud, and the owner's word. At the pull request the patch needs its line in the import list moved.
+**Before posting:** the dry run, which reads the verifier's kit commit from the cloud. The owner gave the word on 1 January. At the pull request the patch needs its line in the import list moved.
 
 [S72-packet-b.zip](S72-packet-b.zip), SHA-256 `8b0e2ce3d6f2e92f0725d36b8ddb23d1e718270e9283ce9166b4eefb6ca156ae`.
 

@@ -1,0 +1,5 @@
+carry CheckerboardLock | From the kit, newer than the verifier's commit (Trevor Cappallo with Claude)
+carry TwoColumnNotRegular | From the kit, newer than the verifier's commit (Trevor Cappallo with Claude)
+carry CheckerboardPerturbationCones | From the kit, newer than the verifier's commit (Krzysztof Woś with Gemini)
+whole CheckerboardFronts | new
+whole CheckerboardLockEntry | new

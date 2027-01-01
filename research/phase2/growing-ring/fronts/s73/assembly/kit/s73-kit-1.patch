@@ -1,0 +1,921 @@
+diff --git a/lean/README.md b/lean/README.md
+index 94273eb..ec58302 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -1421,6 +1421,8 @@ Q01 was also kernel-checked for width ≤ 56 during the attempt. That finite che
+ | `Rule30AnyOffsetWalsh`, `Rule30Certificates/AnyOffsetWalsh` | 2026-12-28 | Universal arbitrary-offset Walsh coboundary obstructions and exact zero-column classifications extending `Rule30OrderSixWalsh`. Combines spectral Farkas-Parseval dual reduction (`no_coboundary_le_width_of_spectral_dual`), algebraic edge exclusions (`no_shifted_coboundary_outside_or_right_edge`, `no_shifted_coboundary_penultimate_edge`), and seventeen interior dual certificates in `Rule30Certificates.AnyOffsetWalsh` to rule out every spatial offset `s0 : Int` at width `m ≤ 2 * d - 2` for `2 ≤ d ≤ 5` (`no_any_offset_coboundary_le_width_up_to_order_five`). Characterizes monomial zero columns below weight `|R|` exactly by `PairGap3 R` (`pairGap3_iff_zero_walsh_column`) and extends step-order preservation, zero columns, and gauge invariance to binomial-cluster lists `ClusterGap3` (`clusterGap3_step_order_preserved`, `clusterGap3_zero_walsh_column`, `clusterGap3_coboundary_gauge_invariance`). Problem 2 remains open. Contributed by Oncu Kayalar with Antigravity. | `no_coboundary_le_width_of_spectral_dual`, `no_shifted_coboundary_outside_or_right_edge`, `no_shifted_coboundary_penultimate_edge`, `no_any_offset_coboundary_le_width_up_to_order_five`, `pairGap3_iff_zero_walsh_column`, `clusterGap3_step_order_preserved`, `clusterGap3_zero_walsh_column`, `clusterGap3_coboundary_gauge_invariance` |
+ | `Rule30PeriodFour0111WallFreeBlanks`, `Rule30Certificates/PeriodFour0111BlankCheck` | 2026-12-30 | White column-1 sample runs at multiples of 4 ticks on `0111`-driven right halves `x : Nat → Bool`, comparing arbitrary driven rows against rows avoiding the depth-zero `(2, 2)` wall (`AtWall x 0`). The first seven positive sites at sample `m` depend only on the initial `(4 * m + 7)`-site prefix (`testWord_exact`, `tile_iff`), and every row entering `AtWall x d t` keeps column 1 white at all `4 * m ≥ t` with first seven-site word in `{36, 106}` for `d = 0` and `50` (`0100110`) for `d > 0` (`wall_words`, `wall_language`). Every row whose first 21 positive sites are white enters `AtWall` first at tick 9 (`d = 0`) while keeping every sample white and never forming a leading `0100110` block (`white_prefix`, sharp against 20 white sites on `rowOfNat (2 ^ 20)` in `twenty_not_at_nine`), so some driven row keeps every sample white and never forms `Repeat _ false r` (`1 ≤ r`, `no_blank_threshold`). Conversely, a 796-leaf prefix-tree cut in `Rule30Certificates.PeriodFour0111BlankCheck` proves that whenever `¬ AtWall x 0 (4 * (m + 26))`, 27 consecutive white samples `m .. m + 26` force a leading `0100110` block `Block (sampleRow x (m + i)) 0 false` at some `i ≤ 26` (`wall_free_blank_forces_E`, `before_black`, `completed_gap`, `matched_blank`), attained sharply against 26 white samples by `rowOfNat 0x19afef5506e139b82d1803edef4f2` (`sharp`). Higher-block wall-free thresholds, exclusion of `0111` at arbitrary onset, and Problem 1 remain open. Contributed by Marcelo Amaral with Claude (Anthropic), Codex (OpenAI) and Gemini (Google). | `testWord_exact`, `tile_iff`, `wall_words`, `wall_language`, `white_prefix`, `twenty_not_at_nine`, `no_blank_threshold`, `wall_free_blank_forces_E`, `before_black`, `completed_gap`, `matched_blank`, `sharp` |
+ | `Rule30LagCollisionParabolicAndLorenz` | 2026-12-29 | For any spacetime mask `marked` with `d + N ≤ R`, the normalized square budget `S = lagSquareBudget / 4^(N+1)` lies between `A - d/2` and `4A + d` where `A = lorenzPhi0 / 2^N`, and the local-time numerator at `x0` differs from its value at site zero by at most `2 * x0.natAbs * 2^N`. For any Rule 30 row, bounded `A` characterizes existence of a column eventually repeating at lag `p`, and frontier crossing at every launch characterizes its absence. At lag one on the single seed, `S` is unbounded at every launch for `d = h + 1` and `R = d + N` along a base-2 slab schedule; at launch zero, if `3^k ≤ N + 1` and `r ≤ k`, each path from site `x` with `-3^(k-r) ≤ x ≤ 3^(k-r)` at time `3^(k-r) - 1` makes at least `r` jumps by time `N`. Allowing a controlled update at `-K` preserves two wedges while permitting a periodic center and bounded normalized budgets. Contributed by Mateo Molina with Gemini (Google) and GPT (OpenAI) as Rule 30 Prize submission [R30-20261231-4816f2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261231-4816f2). | `squareBudget_Phi0_brackets`, `single_site_projection`, `Phi0_bounded_iff_eventually_periodic_column`, `frontier_crossing_iff_no_eventually_periodic_column`, `p1_squareBudget_explicit_rate`, `p1_minJump_log3_rate`, `control_DK_wedge_barrier_master` |
++| `Rule30CheckerboardFronts` | 2027-01-01 | How fast the checkerboard can advance under Rule 30. A row that is the checkerboard to the left has a front, the first pair of cells, counted from an even cell, that is not white, black (`FrontAt`). `Rule30CheckerboardLock` describes the locked fronts, which have moved four cells at every tick of their past. A front that is not locked stays so and moves at most `2 t + 4` cells in `t` ticks, whatever stands to its right (`unlocked_front`). So a front is locked for ever, or it is locked for `s` ticks and then moves at most `2 t + 4` cells in any `t` ticks (`two_speeds`), and `2 t + 6` clean cells after `t` ticks show that it was locked at the start (`lock_of_cleared`; for `t = 3` this is the three-step theorem of `Rule30CheckerboardDynamics`). One finite change of the checkerboard is at `2 t + 4` at `t = 2, 6, 10, …, 42` (`attained`). The same bound holds to the right of a column while that column is black (`beside_black`). From below, `Rule30WallPotential` gives every front at least `13/54` of a cell a tick on average. The proof is a credit of 0, 2 or 4 on the first ten cells at the front. Its finite part is three tables of at most `2 ^ 11` cases by `decide +kernel`. The largest speed that an unlocked front can keep up is not known. Nothing here concerns the center column. Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `unlocked_front`, `two_speeds`, `lock_of_cleared`, `attained`, `beside_black` |
++| `Rule30CheckerboardLockEntry` | 2027-01-01 | When the past of a finite change of the checkerboard enters the lock of `Rule30CheckerboardLock`. Such a row has exactly one past, and whether it always enters the lock is open. With the speed bound of `Rule30CheckerboardFronts`, it does so exactly when, at some tick `t` back, it is off the checkerboard more than `2 t + 4` cells to the left of the row's front (`enters_iff_outruns`). Every change of at most `k` cells has locked by `T` ticks back exactly when every front that has been unlocked for `T` ticks or more has more than `k` cells off the checkerboard among its first `k (3 T + 2) + 2`, whatever stands beyond them (`growth_of_deadline`, `deadline_of_growth`, with the same `T`). If every change of at most `k` cells enters, one `T` serves them all (`exists_deadline`). So every finite change enters if and only if there are such a time and window for every `k` (`all_enter_iff`). For `k = 2` the least `T` is 19 (`deadline_two`, `not_deadline_two`, from `Rule30CheckerboardPerturbationCones`), so a front that starts unlocked at `p` has three cells off the checkerboard among the first `2 t + 124` from `p` at every tick `t ≥ 19` (`three_off`). If every finite change enters, then no row but the checkerboard itself that is the checkerboard on both sides, in equal or in opposite phase, ever returns to a translate of itself (`no_return`). Problems 1 to 3 stay open. Contributed by Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `enters_iff_outruns`, `deadline_of_growth`, `growth_of_deadline`, `exists_deadline`, `all_enter_iff`, `deadline_two`, `not_deadline_two`, `three_off`, `no_return` |
+ | `BusyBeaverLifetimes` | 10-10 | Busy-beaver lifetimes of four cellular automata. `Rule30Blocks` reuses its bit-plane simulation. | `lifetime450504084`, `lifetime5810255963295` |
+ | `Rule30AutomaticBridge` | 2026-12-30 | The classical direction that connects `Rule30AutomaticColumns.center_scan` to the prize statements: an eventually periodic sequence has a finite base-`b` kernel for every `b ≥ 2` (`eventuallyPeriodic_hasFiniteRadixKernel`), through a `Fin (T + P)` phase automaton whose state is the time itself below `T` and `T + n % P` from `T` on. Contrapositive: no finite base-`b` kernel (`b ≥ 2`) implies not eventually periodic (`not_eventuallyPeriodic_of_not_hasFiniteRadixKernel`), so for `center` a failed finite base-`b` kernel gives `Problem1` (`problem1_of_not_hasFiniteRadixKernel`). In every evolution and base, two automatic columns with the right one at or east of column `c` exist exactly when the columns `c - 1` and `c` are automatic (`twoAutomaticColumns_iff`); for `c = 0` this simplifies the hypothesis of `center_scan`. Does not settle Problem 1; the converse fails, since Thue-Morse is automatic and aperiodic. Contributed by `3453-315h`. | `eventuallyPeriodic_hasFiniteRadixKernel`, `not_eventuallyPeriodic_of_not_hasFiniteRadixKernel`, `problem1_of_not_hasFiniteRadixKernel`, `twoAutomaticColumns_iff` |
+ | `Rule30CenterPrefixPass` | 2026-12-30 | One-way left-to-right pass over `[-T, T]` holding two light-cone diagonals (`2 * (T + 1)` bits) and emitting `c(0..T)` (`sweep_eq_center`, `sweep_seed_eq_center`, `sweep_state_size`), plus `no_prefix_reader` (no function of `-T..t-1` determines `c(t)`) and `one_way_pass_states_ge` (any one-way pass over `[-T, T]` emitting `c(0..T)` requires at least `2 ^ T` states, i.e. `T` bits of memory). Contributed by `3453-315h`. | `sweep_eq_center`, `sweep_seed_eq_center`, `sweep_state_size`, `no_prefix_reader`, `one_way_pass_states_ge` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index 9b5aa32..7c425ba 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -934,6 +934,8 @@ public import Ruliology.CellularAutomata.Rule30FixedLeftWords
+ public import Ruliology.CellularAutomata.Rule30TailRigidity
+ public import Ruliology.CellularAutomata.Rule30GrayCells
+ public import Ruliology.CellularAutomata.Rule30LagCollisionParabolicAndLorenz
++public import Ruliology.CellularAutomata.Rule30CheckerboardFronts
++public import Ruliology.CellularAutomata.Rule30CheckerboardLockEntry
+ 
+ /-!
+ # Rule 30 Prize: Lean snapshot
+diff --git a/lean/Ruliology/CellularAutomata/Rule30CheckerboardFronts.lean b/lean/Ruliology/CellularAutomata/Rule30CheckerboardFronts.lean
+new file mode 100644
+index 0000000..95fc70d
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30CheckerboardFronts.lean
+@@ -0,0 +1,440 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30CheckerboardLock
++
++/-!
++# How fast the checkerboard can advance
++
++A row that is the checkerboard to the left has a front: the first pair of cells, counted from an
++even cell, that is not white, black. One tick moves the front 0, 2 or 4 cells to the right, whatever
++stands there. `Rule30CheckerboardLock` describes the locked fronts, which have moved four cells at
++every tick of their past. This module bounds all others.
++
++* `unlocked_front`: a front that is not locked stays so, and moves at most `2 t + 4` cells in `t`
++  ticks.
++* `two_speeds`: so a front is locked for ever and moves four cells a tick, or it is locked for `s`
++  ticks and then moves at most `2 t + 4` cells in any `t` ticks.
++* `lock_of_cleared`: `2 t + 6` clean cells after `t` ticks show that the front was locked at the
++  start. For `t = 3` this is the three-step theorem of `Rule30CheckerboardDynamics`.
++* `attained`: one finite change of the checkerboard is at `2 t + 4` at `t = 2, 6, 10, …, 42`.
++* `beside_black`: the same bound to the right of a column, as long as the column stays black.
++
++`Rule30WallPotential` bounds the speed from below, by 13/54 of a cell a tick on average.
++
++The proof is a credit on three words. A front moves four cells exactly when its row begins `10001`.
++Two such moves in a row need a locked word or `1000111011`, and a front that rests and then shows
++`1000111011` stood on `0000010001`. The credit is 4 on `1000111011`, 2 on every other word that
++begins `10001`, 2 on `0000010001` and 0 on the rest. What a tick gains over two cells is taken from
++the credit.
++-/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30CheckerboardFronts
++
++open Rule30Jen (rule)
++open Rule30Realization (evol)
++open Rule30CheckerboardLock
++
++/-! ### Fronts -/
++
++/-- The row `y` is the checkerboard left of the even cell `q`, and not on the pair `q, q + 1`. -/
++def FrontAt (y : Int → Bool) (q : Int) : Prop :=
++  q % 2 = 0 ∧ (∀ i, i < q → y i = cb i) ∧ ¬ (y q = false ∧ y (q + 1) = true)
++
++private theorem cb_even {q : Int} (h : q % 2 = 0) : cb q = false := by simp [cb, h]
++private theorem cb_odd {q : Int} (h : q % 2 = 1) : cb q = true := by simp [cb, h]
++
++/-- A row has at most one front. -/
++theorem front_unique {y : Int → Bool} {p q : Int} (f : FrontAt y p) (g : FrontAt y q) : p = q := by
++  have no : ∀ {p q : Int}, FrontAt y p → FrontAt y q → ¬ p < q := by
++    intro p q f g lt
++    have := f.1
++    have := g.1
++    exact f.2.2 ⟨by rw [g.2.1 _ lt, cb_even f.1], by rw [g.2.1 _ (by omega), cb_odd (by omega)]⟩
++  have := no f g
++  have := no g f
++  omega
++
++private theorem clean_two {y : Int → Bool} {q : Int} (ev : q % 2 = 0) (left : ∀ i, i < q → y i = cb i)
++    (h : y q = false ∧ y (q + 1) = true) : ∀ i, i < q + 2 → y i = cb i := by
++  intro i hi
++  obtain lt | rfl | rfl : i < q ∨ i = q ∨ i = q + 1 := by omega
++  · exact left i lt
++  · rw [h.1, cb_even ev]
++  · rw [h.2, cb_odd (by omega)]
++
++/-- A row that is the checkerboard far to the left and differs from it at `i` has a front at or
++before `i`. -/
++theorem front_exists {y : Int → Bool} {a i : Int} (left : ∀ j, j < a → y j = cb j)
++    (h : y i ≠ cb i) : ∃ p, p ≤ i ∧ FrontAt y p := by
++  have key : ∀ n : Nat, ∀ a : Int, a % 2 = 0 → i < a + 2 * n → (∀ j, j < a → y j = cb j) →
++      ∃ p, p ≤ i ∧ FrontAt y p := by
++    intro n
++    induction n with
++    | zero => intro a _ b l; exact absurd (l i (by omega)) h
++    | succ n ih =>
++      intro a e b l
++      by_cases c : y a = false ∧ y (a + 1) = true
++      · exact ih (a + 2) (by omega) (by omega) (clean_two e l c)
++      · exact ⟨a, Int.not_lt.mp fun lt => h (l i lt), e, l, c⟩
++  exact key ((i - (a - a % 2)).toNat + 1) (a - a % 2) (by omega) (by omega)
++    (fun j hj => left j (by omega))
++
++/-- One of the two cells at a front is off the checkerboard. -/
++theorem front_off {y : Int → Bool} {q : Int} (f : FrontAt y q) :
++    ∃ i, q ≤ i ∧ i < q + 2 ∧ y i ≠ cb i := by
++  by_cases a : y q = cb q
++  · refine ⟨q + 1, by omega, by omega, fun e => f.2.2 ⟨by rw [a, cb_even f.1], ?_⟩⟩
++    rw [e, cb_odd (by have := f.1; omega)]
++  · exact ⟨q, by omega, by omega, a⟩
++
++/-- A lock stands at the front. -/
++theorem front_of_lock {y : Int → Bool} {L : Int} (l : Lock y L) : FrontAt y L := by
++  obtain ⟨clean, off⟩ := lock_front l
++  have ev := l.choose_spec.1
++  exact ⟨ev, clean, fun n => by rw [n.1, cb_even ev] at off; cases off⟩
++
++/-! ### One tick -/
++
++/-- Four for `1000111011`, two for any other word beginning `10001`, two for `0000010001`, nothing
++otherwise. -/
++private def word (a b c d e f g h i j : Bool) : Nat :=
++  if a && !b && !c && !d && e then (if f && g && !h && i && j then 4 else 2)
++  else if !a && !b && !c && !d && !e && f && !g && !h && !i && j then 2 else 0
++
++/-- What a front may still gain on two cells a tick. -/
++private def credit (y : Int → Bool) (q : Int) : Nat :=
++  word (y q) (y (q + 1)) (y (q + 2)) (y (q + 3)) (y (q + 4)) (y (q + 5)) (y (q + 6)) (y (q + 7))
++    (y (q + 8)) (y (q + 9))
++
++private theorem credit_le (y : Int → Bool) (q : Int) : credit y q ≤ 4 := by
++  unfold credit word
++  repeat' split
++  all_goals omega
++
++private theorem rest : ∀ a b c d e f g h i j k : Bool, ¬ (a = false ∧ b = true) →
++    ¬ (rule true a b = false ∧ rule a b c = true) →
++    word (rule true a b) (rule a b c) (rule b c d) (rule c d e) (rule d e f) (rule e f g)
++      (rule f g h) (rule g h i) (rule h i j) (rule i j k) ≤ word a b c d e f g h i j + 2 := by
++  decide +kernel
++
++private theorem two : ∀ d e f g h i j k l m : Bool,
++    ¬ (rule false false d = false ∧ rule false d e = true) →
++    word (rule false false d) (rule false d e) (rule d e f) (rule e f g) (rule f g h) (rule g h i)
++      (rule h i j) (rule i j k) (rule j k l) (rule k l m) ≤ word true false false d e f g h i j := by
++  decide +kernel
++
++private theorem four : ∀ f g h i j k l m n o : Bool,
++    ¬ (f = true ∧ g = true ∧ h = !i ∧ j = false) →
++    word (rule false true f) (rule true f g) (rule f g h) (rule g h i) (rule h i j) (rule i j k)
++      (rule j k l) (rule k l m) (rule l m n) (rule m n o) + 2 ≤
++        word true false false false true f g h i j := by
++  decide +kernel
++
++private theorem opens : ∀ a b c : Bool, ¬ (a = false ∧ b = true) → rule true a b = false →
++    rule a b c = true → a = true ∧ b = false ∧ c = false := by decide
++
++private theorem opens_more : ∀ d e : Bool, rule false false d = false → rule false d e = true →
++    d = false ∧ e = true := by decide
++
++/-- The ten letters of the lock, in raw cells `1000111` `!i` `i` `0`. -/
++private theorem lock_iff {y : Int → Bool} {q : Int} (f : FrontAt y q) :
++    Lock y q ↔ (y q = true ∧ y (q + 1) = false ∧ y (q + 2) = false ∧ y (q + 3) = false ∧
++      y (q + 4) = true) ∧ y (q + 5) = true ∧ y (q + 6) = true ∧ y (q + 7) = !y (q + 8) ∧
++      y (q + 9) = false := by
++  constructor
++  · rintro ⟨a, -, -, w⟩
++    have w : ∀ k : Nat, k < 10 → y (q + k) = xor (cb k) (letter a k) := fun k hk => by
++      rw [w k hk, cb_even_add q f.1]
++    have := And.intro (w 0 (by omega)) (And.intro (w 1 (by omega)) (And.intro (w 2 (by omega))
++      (And.intro (w 3 (by omega)) (And.intro (w 4 (by omega)) (And.intro (w 5 (by omega))
++      (And.intro (w 6 (by omega)) (And.intro (w 7 (by omega)) (And.intro (w 8 (by omega))
++      (w 9 (by omega))))))))))
++    cases a <;> simp [cb, letter] at this <;> simp [this]
++  · rintro ⟨⟨a, b, c, d, e⟩, g, h, i, j⟩
++    refine ⟨y (q + 8), f.1, f.2.1, ?_⟩
++    intro k hk
++    rw [cb_even_add q f.1]
++    obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
++        k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 := by omega
++    all_goals simp [cb, letter, *]
++
++/-- One tick. A front moves 0, 2 or 4 cells, and 4 if it is locked. An unlocked front stays
++unlocked, and what it gains on two cells is taken from its credit. -/
++private theorem front_step {y z : Int → Bool} (h : PreAll y z) {q : Int} (f : FrontAt y q) :
++    ∃ j : Nat, FrontAt z (q + j) ∧ (Lock y q → j = 4) ∧
++      (¬ Lock y q → ¬ Lock z (q + j) ∧ credit z (q + j) + j ≤ credit y q + 2) := by
++  have still : ∀ j : Nat, FrontAt z (q + j) → ¬ Lock y q → ¬ Lock z (q + j) := by
++    intro j _ un l
++    have b := lock_pre y z _ (h.pre _) l
++    exact un (front_unique (front_of_lock b) f ▸ b)
++  have raw := lock_iff f
++  obtain ⟨ev, left, mis⟩ := f
++  have black : y (q - 1) = true := by rw [left _ (by omega), cb_odd (by omega)]
++  have clean : ∀ i, i < q → z i = cb i := by
++    intro i hi
++    by_cases e : i = q - 1
++    · subst e
++      rw [h, black, left _ (by omega), cb_even (by omega), cb_odd (by omega)]
++      simp [rule]
++    · rw [h, left _ (by omega), left _ (by omega), left _ (by omega), cb_fixed]
++  have c0 : z q = rule true (y q) (y (q + 1)) := by rw [h, black]
++  have c : ∀ k : Int, z (q + k) = rule (y (q + (k - 1))) (y (q + k)) (y (q + (k + 1))) := by
++    intro k
++    rw [h, show q + k - 1 = q + (k - 1) by omega, show q + k + 1 = q + (k + 1) by omega]
++  have c1 := c 1
++  have c2 := c 2
++  have c3 := c 3
++  have c4 := c 4
++  have c5 := c 5
++  have c6 := c 6
++  have c7 := c 7
++  have c8 := c 8
++  have c9 := c 9
++  have c10 := c 10
++  have c11 := c 11
++  have c12 := c 12
++  have c13 := c 13
++  simp only [Int.reduceSub, Int.reduceAdd, Int.add_zero]
++    at c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13
++  by_cases r0 : z q = false ∧ z (q + 1) = true
++  · obtain ⟨ya, yb, yc⟩ := opens _ _ _ mis (c0 ▸ r0.1) (c1 ▸ r0.2)
++    rw [yb, yc] at c2
++    rw [yc] at c3
++    by_cases r2 : z (q + 2) = false ∧ z (q + 3) = true
++    · obtain ⟨yd, ye⟩ := opens_more _ _ (c2 ▸ r2.1) (c3 ▸ r2.2)
++      have fz : FrontAt z (q + (4 : Nat)) := by
++        refine ⟨by omega, ?_, ?_⟩
++        · have := clean_two (by omega) (clean_two ev clean r0)
++            (by rwa [Int.add_assoc, show (2 : Int) + 1 = 3 from rfl])
++          rwa [Int.add_assoc] at this
++        · rw [show q + ((4 : Nat) : Int) = q + 4 by omega, c4, yd, ye]
++          simp [rule]
++      refine ⟨4, fz, fun _ => rfl, fun un => ⟨still 4 fz un, ?_⟩⟩
++      have := four _ _ _ _ _ (y (q + 10)) (y (q + 11)) (y (q + 12)) (y (q + 13)) (y (q + 14))
++        fun n => un (raw.mpr ⟨⟨ya, yb, yc, yd, ye⟩, n⟩)
++      simp only [credit, Int.cast_ofNat_Int, Int.add_assoc, Int.reduceAdd]
++      rw [c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, ya, yb, yc, yd, ye]
++      omega
++    · have fz : FrontAt z (q + (2 : Nat)) := by
++        refine ⟨by omega, clean_two ev clean r0, ?_⟩
++        rwa [show q + ((2 : Nat) : Int) = q + 2 by omega, Int.add_assoc]
++      rw [c2, c3] at r2
++      refine ⟨2, fz, fun l => absurd ?_ r2, fun un => ⟨still 2 fz un, ?_⟩⟩
++      · obtain ⟨⟨-, -, -, d, e⟩, -⟩ := raw.mp l
++        rw [d, e]; decide
++      have := two _ _ (y (q + 5)) (y (q + 6)) (y (q + 7)) (y (q + 8)) (y (q + 9)) (y (q + 10))
++        (y (q + 11)) (y (q + 12)) r2
++      simp only [credit, Int.cast_ofNat_Int, Int.add_assoc, Int.reduceAdd]
++      rw [c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, ya, yb, yc]
++      omega
++  · have fz : FrontAt z (q + (0 : Nat)) := by
++      rw [show q + ((0 : Nat) : Int) = q by omega]
++      exact ⟨ev, clean, r0⟩
++    rw [c0, c1] at r0
++    refine ⟨0, fz, fun l => absurd ?_ r0, fun un => ⟨still 0 fz un, ?_⟩⟩
++    · obtain ⟨⟨a, b, c, -, -⟩, -⟩ := raw.mp l
++      rw [a, b, c]; decide
++    have := rest _ _ _ (y (q + 3)) (y (q + 4)) (y (q + 5)) (y (q + 6)) (y (q + 7)) (y (q + 8))
++      (y (q + 9)) (y (q + 10)) mis r0
++    rw [show q + ((0 : Nat) : Int) = q by omega]
++    simp only [credit]
++    rw [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
++    omega
++
++/-! ### Any number of ticks -/
++
++private theorem run_from (x : Int → Bool) {p : Int} (s : Nat) (f : FrontAt (evol x s) p)
++    (un : ¬ Lock (evol x s) p) (t : Nat) : ∃ n : Nat, FrontAt (evol x (s + t)) (p + n) ∧
++      ¬ Lock (evol x (s + t)) (p + n) ∧
++      n + credit (evol x (s + t)) (p + n) ≤ 2 * t + credit (evol x s) p := by
++  induction t with
++  | zero => exact ⟨0, by simpa using f, by simpa using un, by simp⟩
++  | succ t ih =>
++    obtain ⟨n, fn, un, le⟩ := ih
++    obtain ⟨j, fj, -, go⟩ := front_step (preAll_evol x (s + t)) fn
++    obtain ⟨uj, lj⟩ := go un
++    refine ⟨n + j, ?_⟩
++    rw [show p + ((n + j : Nat) : Int) = p + n + j by omega]
++    refine ⟨fj, uj, ?_⟩
++    show n + j + credit (evol x (s + t + 1)) (p + n + j) ≤ _
++    omega
++
++/-- The speed gap. A front that is not locked at the start is never locked later, and in `t` ticks
++it moves at most `2 t + 4` cells, whatever stands to the right. -/
++theorem unlocked_front (x : Int → Bool) {p : Int} (f : FrontAt x p) (un : ¬ Lock x p) (t : Nat) :
++    ∃ n : Nat, n ≤ 2 * t + 4 ∧ FrontAt (evol x t) (p + n) ∧ ¬ Lock (evol x t) (p + n) := by
++  obtain ⟨n, fn, un, le⟩ := run_from x 0 f un t
++  rw [Nat.zero_add] at fn un
++  have := credit_le (evol x 0) p
++  exact ⟨n, by omega, fn, un⟩
++
++/-- Four or two. Either the front at `p` is locked at every tick and moves four cells at each, or
++it is locked for `s` ticks, at tick `s` it is not, and from there it moves at most `2 t + 4` cells in
++any `t` ticks. -/
++theorem two_speeds (x : Int → Bool) {p : Int} (f : FrontAt x p) :
++    (∀ t : Nat, Lock (evol x t) (p + 4 * t)) ∨
++    ∃ s : Nat, (∀ t : Nat, t < s → Lock (evol x t) (p + 4 * t)) ∧
++      ∀ t : Nat, ∃ n : Nat, n ≤ 2 * t + 4 ∧ FrontAt (evol x (s + t)) (p + 4 * s + n) := by
++  by_cases ex : ∃ s : Nat, (∀ t : Nat, t < s → Lock (evol x t) (p + 4 * t)) ∧
++      ¬ Lock (evol x s) (p + 4 * s)
++  · obtain ⟨s, before, un⟩ := ex
++    refine Or.inr ⟨s, before, fun t => ?_⟩
++    have fs : FrontAt (evol x s) (p + 4 * s) := by
++      cases s with
++      | zero => rw [show p + 4 * ((0 : Nat) : Int) = p by omega]; exact f
++      | succ s =>
++        have l := before s (by omega)
++        obtain ⟨j, g, four, -⟩ := front_step (preAll_evol x s) (front_of_lock l)
++        rw [four l] at g
++        rwa [show p + 4 * ((s + 1 : Nat) : Int) = p + 4 * s + (4 : Nat) by omega]
++    obtain ⟨n, g, -, le⟩ := run_from x s fs un t
++    have := credit_le (evol x s) (p + 4 * s)
++    exact ⟨n, by omega, g⟩
++  · refine Or.inl fun t => ?_
++    induction t using Nat.strongRecOn with
++    | ind t ih => exact Classical.byContradiction fun n => ex ⟨t, ih, n⟩
++
++/-- Fast means locked. If a front at `p` has cleared `2 t + 6` cells after `t` ticks, it was locked
++at the start. -/
++theorem lock_of_cleared (x : Int → Bool) {p : Int} (f : FrontAt x p) (t : Nat)
++    (clear : ∀ i, p ≤ i → i < p + 2 * t + 6 → evol x t i = cb i) : Lock x p := by
++  refine Classical.byContradiction fun un => ?_
++  obtain ⟨n, le, g, -⟩ := unlocked_front x f un t
++  obtain ⟨i, l, r, off⟩ := front_off g
++  exact off (clear i (by omega) (by omega))
++
++/-- Beside a black column. Let the odd column `c` be black at the ticks before `t`. Put the
++checkerboard in place of everything up to `c`, and let that row have an unlocked front at `p > c`.
++Then `x` itself shows a cell that is not on the checkerboard among the first `2 t + 6` from `p`. -/
++theorem beside_black (x : Int → Bool) {c p : Int} (odd : c % 2 = 1) (t : Nat)
++    (black : ∀ s, s < t → evol x s c = true) (lt : c < p)
++    (f : FrontAt (fun i => if i ≤ c then cb i else x i) p)
++    (un : ¬ Lock (fun i => if i ≤ c then cb i else x i) p) :
++    ∃ i, p ≤ i ∧ i < p + 2 * t + 6 ∧ evol x t i ≠ cb i := by
++  generalize e : (fun i => if i ≤ c then cb i else x i) = y at f un
++  have same : ∀ s, s ≤ t → ∀ i, c < i → evol x s i = evol y s i := by
++    intro s
++    induction s with
++    | zero => intro _ i hi; simp [evol, ← e, show ¬ i ≤ c by omega]
++    | succ s ih =>
++      intro le i hi
++      have all : ∀ j, c ≤ j → evol x s j = evol y s j := by
++        intro j hj
++        by_cases wall : j = c
++        · obtain ⟨n, -, g, -⟩ := unlocked_front y f un s
++          rw [wall, black s (by omega), g.2.1 c (by omega), cb_odd odd]
++        · exact ih (by omega) j (by omega)
++      rw [evol, evol, all _ (by omega), all _ (by omega), all _ (by omega)]
++  obtain ⟨n, le, g, -⟩ := unlocked_front y f un t
++  obtain ⟨i, l, r, off⟩ := front_off g
++  exact ⟨i, by omega, by omega, by rwa [same t (Nat.le_refl t) i (by omega)]⟩
++
++/-! ### The bound is attained -/
++
++/-- The checkerboard, changed at the cells `2 j` where `u` has a binary digit 1 at `j`, and at the
++cells `2 j + 1` where `v` has one. -/
++private def changed (u v : Nat) (i : Int) : Bool :=
++  if i < 0 then cb i
++  else if i % 2 = 0 then u.testBit (i / 2).toNat else !v.testBit (i / 2).toNat
++
++private def tick (s : Nat × Nat) : Nat × Nat :=
++  (s.2 <<< 1 ^^^ s.2 ^^^ (s.1 &&& s.2), s.1 ^^^ s.2 ^^^ (s.1 >>> 1 &&& s.2))
++
++private theorem changed_even (u v j : Nat) : changed u v (2 * j) = u.testBit j := by
++  simp [changed, show ¬ (2 * (j : Int) < 0) by omega, show 2 * (j : Int) / 2 = j by omega]
++
++private theorem changed_odd (u v j : Nat) : changed u v (2 * j + 1) = !v.testBit j := by
++  simp [changed, show ¬ (2 * (j : Int) + 1 < 0) by omega,
++    show (2 * (j : Int) + 1) / 2 = j by omega, show (2 * (j : Int) + 1) % 2 = 1 by omega]
++
++private theorem changed_left (u v : Nat) {i : Int} (h : i < 0) : changed u v i = cb i := by
++  simp [changed, h]
++
++private theorem evol_changed (s : Nat × Nat) :
++    ∀ t, evol (changed s.1 s.2) t = changed (Nat.repeat tick t s).1 (Nat.repeat tick t s).2
++  | 0 => rfl
++  | t + 1 => by
++    funext i
++    rw [evol, evol_changed s t, Nat.repeat]
++    generalize Nat.repeat tick t s = w
++    obtain ⟨u, v⟩ := w
++    obtain lt | ⟨j, rfl⟩ | ⟨j, rfl⟩ :
++        i < 0 ∨ (∃ j : Nat, i = 2 * j) ∨ ∃ j : Nat, i = 2 * j + 1 := by
++      by_cases lt : i < 0
++      · exact Or.inl lt
++      · by_cases e : i % 2 = 0
++        · exact Or.inr (Or.inl ⟨(i / 2).toNat, by omega⟩)
++        · exact Or.inr (Or.inr ⟨(i / 2).toNat, by omega⟩)
++    · rw [changed_left _ _ lt, changed_left _ _ lt, changed_left _ _ (by omega)]
++      by_cases e : i = -1
++      · subst e; rfl
++      · rw [changed_left _ _ (by omega), cb_fixed]
++    · rw [changed_even, changed_even, changed_odd]
++      cases j with
++      | zero =>
++        rw [show 2 * ((0 : Nat) : Int) - 1 = -1 by omega, changed_left _ _ (by omega)]
++        simp only [tick, rule, Nat.testBit_xor, Nat.testBit_and, Nat.testBit_shiftLeft]
++        cases u.testBit 0 <;> cases v.testBit 0 <;> rfl
++      | succ j =>
++        rw [show 2 * ((j + 1 : Nat) : Int) - 1 = 2 * (j : Nat) + 1 by omega, changed_odd]
++        simp only [tick, rule, Nat.testBit_xor, Nat.testBit_and, Nat.testBit_shiftLeft]
++        simp
++        cases u.testBit (j + 1) <;> cases v.testBit (j + 1) <;> cases v.testBit j <;> rfl
++    · rw [changed_odd, changed_odd, show 2 * (j : Int) + 1 - 1 = 2 * (j : Nat) by omega,
++        show 2 * (j : Int) + 1 + 1 = 2 * ((j + 1 : Nat) : Int) by omega, changed_even, changed_even]
++      simp only [tick, rule, Nat.testBit_xor, Nat.testBit_and, Nat.testBit_shiftRight]
++      rw [Nat.add_comm 1 j]
++      cases u.testBit j <;> cases v.testBit j <;> cases u.testBit (j + 1) <;> rfl
++
++private theorem front_changed {u v m : Nat} (h : u % 2 ^ m = 0 ∧ v % 2 ^ m = 0 ∧
++    (u.testBit m || v.testBit m) = true) : FrontAt (changed u v) (2 * m) := by
++  obtain ⟨hu, hv, off⟩ := h
++  have low : ∀ {w j : Nat}, w % 2 ^ m = 0 → j < m → w.testBit j = false := by
++    intro w j hw hj
++    have := Nat.testBit_mod_two_pow w m j
++    rw [hw] at this
++    simpa [hj] using this.symm
++  refine ⟨by omega, fun i hi => ?_, fun n => ?_⟩
++  · by_cases lt : i < 0
++    · exact changed_left _ _ lt
++    · by_cases e : i % 2 = 0
++      · obtain ⟨j, rfl⟩ : ∃ j : Nat, i = 2 * j := ⟨(i / 2).toNat, by omega⟩
++        rw [changed_even, low hu (by omega), cb_even e]
++      · obtain ⟨j, rfl⟩ : ∃ j : Nat, i = 2 * j + 1 := ⟨(i / 2).toNat, by omega⟩
++        rw [changed_odd, low hv (by omega), cb_odd (by omega)]; rfl
++  · rw [changed_even, changed_odd] at n
++    revert off n
++    cases u.testBit m <;> cases v.testBit m <;> simp
++
++/-- One finite change of the checkerboard is at `2 t + 4` at every `t = 2, 6, 10, …, 42`, so neither
++the 2 nor the 4 in the speed gap can be lowered on its own. -/
++theorem attained : ∃ x : Int → Bool, FinPert x ∧ FrontAt x 0 ∧ ¬ Lock x 0 ∧
++    ∀ j : Nat, j < 11 → FrontAt (evol x (4 * j + 2)) (2 * (4 * j + 2 : Nat) + 4) := by
++  have f : FrontAt (changed 0x821f0964a93f1d 0x1bc49156ba8cb) 0 :=
++    front_changed (m := 0) (by decide)
++  refine ⟨changed 0x821f0964a93f1d 0x1bc49156ba8cb, ⟨0, 112, ?_⟩, f, ?_, fun j hj => ?_⟩
++  · intro i hi
++    by_cases lt : i < 0
++    · exact changed_left _ _ lt
++    have high : ∀ {w k : Nat}, w < 2 ^ 56 → 56 ≤ k → w.testBit k = false := fun hw hk =>
++      Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le hw (Nat.pow_le_pow_right (by decide) hk))
++    by_cases e : i % 2 = 0
++    · obtain ⟨j, rfl⟩ : ∃ j : Nat, i = 2 * j := ⟨(i / 2).toNat, by omega⟩
++      rw [changed_even, high (by decide) (by omega), cb_even e]
++    · obtain ⟨j, rfl⟩ : ∃ j : Nat, i = 2 * j + 1 := ⟨(i / 2).toNat, by omega⟩
++      rw [changed_odd, high (by decide) (by omega), cb_odd (by omega)]; rfl
++  · rw [lock_iff f]; decide +kernel
++  · rw [evol_changed (_, _)]
++    have key : ∀ j < 11, ∀ s, s = Nat.repeat tick (4 * j + 2) (0x821f0964a93f1d, 0x1bc49156ba8cb) →
++        s.1 % 2 ^ (4 * j + 4) = 0 ∧ s.2 % 2 ^ (4 * j + 4) = 0 ∧
++          (s.1.testBit (4 * j + 4) || s.2.testBit (4 * j + 4)) = true := by
++      intro j hj s e
++      subst e
++      revert j
++      decide +kernel
++    have := front_changed (key j hj _ rfl)
++    rwa [show (2 * ((4 * j + 2 : Nat) : Int) + 4) = 2 * ((4 * j + 4 : Nat) : Int) by omega]
++
++end Ruliology.CellularAutomata.Rule30CheckerboardFronts
+diff --git a/lean/Ruliology/CellularAutomata/Rule30CheckerboardLockEntry.lean b/lean/Ruliology/CellularAutomata/Rule30CheckerboardLockEntry.lean
+new file mode 100644
+index 0000000..a2d6da1
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30CheckerboardLockEntry.lean
+@@ -0,0 +1,443 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30CheckerboardFronts
++public import Ruliology.CellularAutomata.Rule30CheckerboardPerturbationCones
++public import Ruliology.CellularAutomata.Rule30TwoColumnNotRegular
++public import Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers
++
++/-!
++# When the past of a change of the checkerboard locks
++
++Change finitely many cells of the checkerboard, at least one. The row has exactly one past under
++rule 30 (`Rule30CheckerboardLock`), and in every known case that past enters the lock. Whether it
++always does is open. This module gives two tests for it and what a yes would imply.
++
++* `enters_iff_outruns`: the past enters the lock exactly when at some tick `t` back it reaches more
++  than `2 t + 4` cells to the left of the row's front.
++* `growth_of_deadline`, `deadline_of_growth`: every change of at most `k` cells has locked by `T`
++  ticks back, exactly when every front that has been unlocked for `T` ticks or more has more than `k`
++  cells off the checkerboard among its first `k (3 T + 2) + 2`. The same `T` serves both.
++* `exists_deadline`: if every change of at most `k` cells enters the lock, one `T` serves them all.
++* `all_enter_iff`: so every finite change enters the lock if and only if, for every `k`, a front that
++  has been unlocked for long enough has more than `k` cells off the checkerboard in a bounded window.
++  Nothing is assumed there about the cells to the right.
++* `deadline_two`, `not_deadline_two`: for two cells the least `T` is 19. So a front that has been
++  unlocked for 19 ticks has at least three cells off the checkerboard among its first 120, and at tick
++  `t` a front that starts unlocked at `p` has three among the first `2 t + 124` from `p` (`three_off`).
++* `no_return`: if every finite change enters the lock, then no row but the checkerboard itself that
++  is the checkerboard on both sides, in equal or in opposite phase, ever returns to a translate of
++  itself.
++-/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30CheckerboardLockEntry
++
++open Rule30Jen (rule)
++open Rule30Realization (evol)
++open Rule30CheckerboardLock Rule30CheckerboardPerturbationCones Rule30CheckerboardFronts
++open Rule30TwoColumnNotRegular (evol_clean_right)
++open Rule30ZeroBoundaryBarriers (evol_local)
++
++/-- The past of `y` is locked by `T` ticks back. -/
++def EntersBy (T : Nat) (y : Int → Bool) : Prop :=
++  ∃ (t : Nat) (z : Int → Bool) (L : Int), t ≤ T ∧ evol z t = y ∧ Lock z L
++
++/-- The past of `y` enters the lock. -/
++def Enters (y : Int → Bool) : Prop := ∃ T, EntersBy T y
++
++/-- Every change of at least one and at most `k` cells of the checkerboard has locked by `T` ticks
++back. -/
++def Deadline (k T : Nat) : Prop :=
++  ∀ ps : List Int, ps ≠ [] → ps.length ≤ k → EntersBy T (flipList ps)
++
++/-- From tick `T` on, a row that started without a lock has more than `k` cells off the checkerboard
++among the first `W` from its front: no `k` cells account for all of them. -/
++def Growth (k T W : Nat) : Prop :=
++  ∀ x : Int → Bool, (∀ L, ¬ Lock x L) → ∀ t, T ≤ t → ∀ p, FrontAt (evol x t) p →
++    ∀ ps : List Int, ps.length ≤ k → ∃ i, p ≤ i ∧ i < p + W ∧ i ∉ ps ∧ evol x t i ≠ cb i
++
++/-! ### Finite changes as lists -/
++
++private theorem flipList_eq {ps : List Int} {i : Int} : flipList ps i = cb i ↔ i ∉ ps := by
++  unfold flipList
++  split <;> simp [*]
++
++private theorem finPert_flipList (ps : List Int) : FinPert (flipList ps) := by
++  have bound : ∃ R : Nat, ∀ i, i ∈ ps → -(R : Int) ≤ i ∧ i ≤ R := by
++    induction ps with
++    | nil => exact ⟨0, by simp⟩
++    | cons a ps ih =>
++      obtain ⟨R, h⟩ := ih
++      refine ⟨R + a.natAbs, fun i hi => ?_⟩
++      obtain rfl | m := List.mem_cons.mp hi
++      · omega
++      · have := h i m; omega
++  obtain ⟨R, h⟩ := bound
++  exact ⟨-R, R, fun i hi => flipList_eq.mpr fun m => by have := h i m; omega⟩
++
++private theorem exists_flipList {y : Int → Bool} (fin : FinPert y) : ∃ ps, y = flipList ps := by
++  obtain ⟨A, B, h⟩ := fin
++  refine ⟨((List.range (B - A + 1).toNat).map fun n : Nat => A + n).filter fun i => y i != cb i, ?_⟩
++  funext i
++  by_cases m : y i = cb i
++  · rw [m, flipList_eq.mpr]
++    simp [m]
++  · have inside : A ≤ i ∧ i ≤ B := by
++      refine Classical.byContradiction fun n => m (h i (by omega))
++    rw [flipList, ite_eq_left]
++    · revert m; cases y i <;> cases cb i <;> simp
++    · simp only [List.mem_filter, List.mem_map, List.mem_range, bne_iff_ne]
++      exact ⟨⟨(i - A).toNat, by omega, by omega⟩, m⟩
++
++private theorem past {y : Int → Bool} (fin : FinPert y) (T : Nat) : ∃ x, evol x T = y := by
++  obtain ⟨_, R, h⟩ := fin
++  exact ⟨_, evol_iterPred y R (fun i hi => h i (Or.inr hi)) T⟩
++
++/-- Two ways back to one past: `s + t` ticks at once, or `t` ticks and then `s`. -/
++private theorem past_unique {y : Int → Bool} (fin : FinPert y) {s t : Nat} {x z : Int → Bool}
++    (hx : evol x (s + t) = y) (hz : evol z t = y) : evol x s = z := by
++  obtain ⟨_, R, h⟩ := fin
++  exact evol_unique_of_cb_right t _ _ R (by rw [← evol_add, hx, hz])
++    fun i hi => by rw [← evol_add, hx]; exact h i (Or.inr hi)
++
++private theorem front_of_change {y : Int → Bool} (fin : FinPert y) (ne : y ≠ cb) :
++    ∃ p, FrontAt y p := by
++  obtain ⟨A, _, h⟩ := fin
++  refine Classical.byContradiction fun n => ne (funext fun i => ?_)
++  refine Classical.byContradiction fun off => n ?_
++  obtain ⟨p, -, f⟩ := front_exists (fun j hj => h j (Or.inl hj)) off
++  exact ⟨p, f⟩
++
++private theorem flipList_ne {ps : List Int} (ne : ps ≠ []) : flipList ps ≠ cb := by
++  obtain ⟨a, ha⟩ := List.exists_mem_of_ne_nil ps ne
++  exact fun e => flipList_eq.mp (congrFun e a) ha
++
++/-! ### How far the past reaches -/
++
++private theorem clean_before (x : Int → Bool) : ∀ (t : Nat) (p : Int),
++    (∀ i, i < p → evol x t i = cb i) → ∀ i, i < p - 4 * t → x i = cb i
++  | 0, p, h, i, hi => h i (by omega)
++  | t + 1, p, h, i, hi =>
++    clean_before x t (p - 4) (pre_clean_left _ _ p ((preAll_evol x t).pre _) h) i (by omega)
++
++/-- A finite change of the checkerboard with its front at `p` enters the lock in its past exactly
++when that past, at some tick `t` back, is off the checkerboard more than `2 t + 4` cells to the left
++of `p`. -/
++theorem enters_iff_outruns {y : Int → Bool} {p : Int} (fin : FinPert y) (f : FrontAt y p) :
++    Enters y ↔ ∃ (t : Nat) (z : Int → Bool) (i : Int),
++      evol z t = y ∧ i < p - (2 * t + 4) ∧ z i ≠ cb i := by
++  constructor
++  · rintro ⟨_, t, z, L, -, e, l⟩
++    generalize hs : (L - p).toNat + t + 3 = s
++    obtain ⟨x, h⟩ := past fin (s + t)
++    refine ⟨s + t, x, L - 4 * s, h, by omega, ?_⟩
++    rw [(front_exact x s L (past_unique fin h e ▸ l)).2]
++    cases cb (L - 4 * s) <;> decide
++  · rintro ⟨t, z, i, e, far, off⟩
++    obtain ⟨q, le, g⟩ :=
++      front_exists (clean_before z t p fun i hi => by rw [e]; exact f.2.1 i hi) off
++    refine ⟨t, t, z, q, Nat.le_refl _, e, Classical.byContradiction fun un => ?_⟩
++    obtain ⟨n, lt, h, -⟩ := unlocked_front z g un t
++    have := front_unique (e ▸ h) f
++    omega
++
++/-! ### One deadline for both directions -/
++
++/-- If a front that has been unlocked for `T` ticks always has more than `k` cells off the
++checkerboard in some fixed window, then every change of at most `k` cells has locked by `T` ticks
++back. -/
++theorem deadline_of_growth {k T W : Nat} (h : Growth k T W) : Deadline k T := by
++  intro ps ne len
++  obtain ⟨x, e⟩ := past (finPert_flipList ps) T
++  obtain ⟨p, f⟩ := front_of_change (finPert_flipList ps) (flipList_ne ne)
++  refine Classical.byContradiction fun n => ?_
++  obtain ⟨i, -, -, out, off⟩ := h x (fun L l => n ⟨T, x, L, Nat.le_refl _, e, l⟩) T (Nat.le_refl _)
++    p (e ▸ f) ps len
++  exact off (by rw [e]; exact flipList_eq.mpr out)
++
++/-- If every change of at most `k` cells has locked by `T` ticks back, then a front that has been
++unlocked for `T` ticks or more has more than `k` cells off the checkerboard among its first
++`k (3 T + 2) + 2`. Each cell costs at most one screening cone, and the time stays the same. -/
++theorem growth_of_deadline {k T : Nat} (h : Deadline k T) : Growth k T (k * (3 * T + 2) + 2) := by
++  induction k with
++  | zero =>
++    intro x _ t _ p f ps len
++    obtain ⟨i, l, r, off⟩ := front_off f
++    exact ⟨i, l, by omega, by simp [List.length_eq_zero_iff.mp (Nat.le_zero.mp len)], off⟩
++  | succ k ih =>
++    intro x un t late p f ps len
++    have ih := ih (fun qs ne len => h qs ne (by omega)) x un t late p f
++    rw [Nat.succ_mul]
++    generalize k * (3 * T + 2) = m at ih ⊢
++    refine Classical.byContradiction fun none => ?_
++    have all : ∀ i, p ≤ i → i < p + m + 3 * T + 4 → evol x t i ≠ cb i → i ∈ ps := fun i l r off =>
++      Classical.byContradiction fun out => none ⟨i, l, by omega, out, off⟩
++    -- all of `ps` is off the checkerboard in the first window, and nothing else is off in the second
++    have here : ∀ i, i ∈ ps → p ≤ i ∧ i < p + m + 2 ∧ evol x t i ≠ cb i := by
++      have full : (ps.filter fun i => decide (p ≤ i ∧ i < p + m + 2 ∧ evol x t i ≠ cb i)).length =
++          ps.length := by
++        refine Classical.byContradiction fun short => ?_
++        obtain ⟨i, l, r, out, off⟩ := ih _ (Nat.le_of_lt_succ
++          (Nat.lt_of_lt_of_le (Nat.lt_of_le_of_ne (List.length_filter_le _ ps) short) len))
++        exact out (List.mem_filter.mpr ⟨all i l (by omega) off, by simp [off]; omega⟩)
++      intro i hi
++      simpa using List.length_filter_eq_length_iff.mp full i hi
++    obtain ⟨i, l, r, -, off⟩ := ih [] (by simp)
++    obtain ⟨s, z, L, le, e, lock⟩ := h ps (List.ne_nil_of_mem (all i l (by omega) off)) len
++    have right : ∀ i, p + m + 1 < i → evol z s i = cb i := fun i hi => by
++      rw [e, flipList_eq]; intro m; have := here i m; omega
++    have place := lock_pos_le_of_cb_right s z _ L right lock
++    have back : evol (evol x (t - s)) s = evol x t := by rw [← evol_add, show t - s + s = t by omega]
++    refine un _ (lock_run x (t - s) L (evol_lock_of_screened_cluster s _ z (p + m + 1) L (by omega)
++      (fun i hi => ?_) (fun i hi hi' => ?_) (fun i hi _ => right i hi) lock))
++    · rw [back, e]
++      by_cases mem : i ∈ ps
++      · have := (here i mem).2.2
++        rw [flipList, ite_eq_left mem]
++        revert this; cases evol x t i <;> cases cb i <;> simp
++      · rw [flipList_eq.mpr mem]
++        by_cases lt : i < p
++        · exact f.2.1 i lt
++        · exact Classical.byContradiction fun off => mem (all i (by omega) (by omega) off)
++    · rw [back]
++      refine Classical.byContradiction fun off => ?_
++      have := here i (all i (by omega) (by omega) off)
++      omega
++
++/-! ### One deadline for all changes of at most `k` cells -/
++
++private theorem entersBy_shift {T : Nat} {y : Int → Bool} {d : Int} (ev : d % 2 = 0)
++    (h : EntersBy T y) : EntersBy T (shiftCfg d y) := by
++  obtain ⟨t, z, L, le, e, l⟩ := h
++  exact ⟨t, shiftCfg d z, L - d, le, by funext i; rw [evol_shift, e]; rfl, lock_shift ev l⟩
++
++private theorem entersBy_mono {S T : Nat} {y : Int → Bool} (le : S ≤ T) (h : EntersBy S y) :
++    EntersBy T y := by
++  obtain ⟨t, z, L, lt, h⟩ := h
++  exact ⟨t, z, L, Nat.le_trans lt le, h⟩
++
++/-- Rows that agree outside `W` cells are finitely many, so one time serves all that enter. -/
++private theorem bounded : ∀ (W : Nat) (b : Int → Bool), ∃ M, ∀ y : Int → Bool,
++    (∀ i, i < 0 ∨ (W : Int) ≤ i → y i = b i) → Enters y → EntersBy M y
++  | 0, b => by
++    by_cases h : Enters b
++    · obtain ⟨M, m⟩ := h
++      refine ⟨M, fun y e _ => ?_⟩
++      rwa [show y = b from funext fun i => e i (by omega)]
++    · refine ⟨0, fun y e r => absurd ?_ h⟩
++      rwa [show y = b from funext fun i => e i (by omega)] at r
++  | W + 1, b => by
++    obtain ⟨M, m⟩ := bounded W fun i => if i = W then false else b i
++    obtain ⟨N, n⟩ := bounded W fun i => if i = W then true else b i
++    refine ⟨max M N, fun y e r => ?_⟩
++    have fits : ∀ v, y W = v → ∀ i, i < 0 ∨ (W : Int) ≤ i → y i = if i = W then v else b i := by
++      intro v hv i hi
++      by_cases at_W : i = W
++      · rw [ite_eq_left at_W, at_W, hv]
++      · rw [ite_eq_right at_W, e i (by omega)]
++    cases v : y W
++    · exact entersBy_mono (Nat.le_max_left _ _) (m y (fits _ v) r)
++    · exact entersBy_mono (Nat.le_max_right _ _) (n y (fits _ v) r)
++
++/-- If every change of at most `k` cells enters the lock, one deadline serves them all. -/
++theorem exists_deadline {k : Nat}
++    (h : ∀ ps : List Int, ps ≠ [] → ps.length ≤ k → Enters (flipList ps)) : ∃ T, Deadline k T := by
++  induction k with
++  | zero => exact ⟨0, fun ps ne len => absurd (List.length_eq_zero_iff.mp (Nat.le_zero.mp len)) ne⟩
++  | succ k ih =>
++    obtain ⟨T, d⟩ := ih fun ps ne len => h ps ne (by omega)
++    have g := growth_of_deadline d
++    generalize k * (3 * T + 2) + 2 = W at g
++    obtain ⟨M, m⟩ := bounded W cb
++    refine ⟨max T M, fun ps ne len => ?_⟩
++    obtain ⟨x, e⟩ := past (finPert_flipList ps) (max T M)
++    obtain ⟨p, f⟩ := front_of_change (finPert_flipList ps) (flipList_ne ne)
++    refine Classical.byContradiction fun n => n ?_
++    -- more than `k` of the changed cells lie in one window, so all of them do
++    have near : ∀ a, a ∈ ps → p ≤ a ∧ a < p + W := by
++      intro a ha
++      refine Classical.byContradiction fun far => ?_
++      obtain ⟨i, l, r, out, off⟩ := g x (fun L l => n ⟨_, x, L, Nat.le_refl _, e, l⟩) _
++        (Nat.le_max_left _ _) p (e ▸ f) (ps.erase a) (by rw [List.length_erase_of_mem ha]; omega)
++      rw [e] at off
++      have mem : i ∈ ps := Classical.byContradiction fun m => off (flipList_eq.mpr m)
++      have other : i ≠ a := fun e => far (e ▸ ⟨l, r⟩)
++      exact out ((List.mem_erase_of_ne other).mpr mem)
++    have ev := f.1
++    obtain ⟨R, r⟩ := h ps ne len
++    have := entersBy_shift (d := -p) (by omega) (m (shiftCfg p (flipList ps)) (fun i hi => by
++      rw [shiftCfg, flipList_eq.mpr (fun m => by have := near _ m; omega), Int.add_comm,
++        cb_even_add p ev]) ⟨R, entersBy_shift ev r⟩)
++    rw [show shiftCfg (-p) (shiftCfg p (flipList ps)) = flipList ps from
++      funext fun i => congrArg (flipList ps) (show i + -p + p = i by omega)] at this
++    exact entersBy_mono (Nat.le_max_right _ _) this
++
++/-- The open question, run forward. Every finite change of the checkerboard enters the lock if and
++only if for every `k` there are a time and a window such that a front that has been unlocked for that
++time has more than `k` cells off the checkerboard in that window, whatever stands to the right. -/
++theorem all_enter_iff : (∀ y, FinPert y → y ≠ cb → Enters y) ↔ ∀ k, ∃ T W, Growth k T W := by
++  constructor
++  · intro h k
++    obtain ⟨T, d⟩ := exists_deadline (k := k) fun ps ne _ =>
++      h _ (finPert_flipList ps) (flipList_ne ne)
++    exact ⟨T, _, growth_of_deadline d⟩
++  · intro h y fin ne
++    obtain ⟨ps, rfl⟩ := exists_flipList fin
++    obtain ⟨T, W, g⟩ := h ps.length
++    refine ⟨T, deadline_of_growth g ps ?_ (Nat.le_refl _)⟩
++    rintro rfl
++    exact ne (funext fun i => flipList_eq.mpr (by simp))
++
++/-! ### Two cells, nineteen ticks -/
++
++/-- Every change of one or two cells has locked by 19 ticks back. -/
++theorem deadline_two : Deadline 2 19 := by
++  have one : ∀ a : Int, EntersBy 19 (flip1 a) := by
++    intro a
++    have e := evol_iterPred (flip1 a) a (fun i hi => by simp [flip1, show i ≠ a by omega]) 11
++    by_cases ev : a % 2 = 0
++    · exact ⟨11, _, _, by omega, e, single_cell_even_lock a ev 11 (by omega) _ e⟩
++    · exact ⟨11, _, _, by omega, e, single_cell_odd_lock a (by omega) 11 (by omega) _ e⟩
++  have two : ∀ a b : Int, a < b → EntersBy 19 (flip2 a b) := by
++    intro a b lt
++    obtain ⟨z, L, e, l⟩ := two_cell_perturbation_enters_lock a b lt
++    exact ⟨19, z, L, Nat.le_refl _, e, l⟩
++  intro ps ne len
++  match ps, ne, len with
++  | [a], _, _ =>
++    rw [show flipList [a] = flip1 a by funext i; simp [flipList, flip1]]
++    exact one a
++  | [a, b], _, _ =>
++    obtain lt | rfl | lt := Int.lt_trichotomy a b
++    · rw [show flipList [a, b] = flip2 a b by funext i; simp [flipList, flip2]]
++      exact two a b lt
++    · rw [show flipList [a, a] = flip1 a by funext i; simp [flipList, flip1]]
++      exact one a
++    · rw [show flipList [a, b] = flip2 b a by funext i; simp [flipList, flip2, or_comm]]
++      exact two b a lt
++
++/-- Nineteen is the least deadline for two cells: the cells 1 and 13 have not locked 18 ticks
++back. -/
++theorem not_deadline_two : ¬ Deadline 2 18 := by
++  intro h
++  obtain ⟨t, z, L, le, e, l⟩ := h [1, 13] (by simp) (by simp)
++  rw [show flipList [1, 13] = flip2 1 13 by funext i; simp [flipList, flip2]] at e
++  have fin : FinPert (flip2 1 13) := ⟨1, 13, fun i hi => by
++    simp [flip2, show ¬ (i = 1 ∨ i = 13) by omega]⟩
++  obtain ⟨x, h⟩ := past fin 18
++  have back := past_unique fin (s := 18 - t) (by rwa [show 18 - t + t = 18 by omega]) e
++  exact two_cell_not_locked_at_18 x h ⟨_, lock_run x (18 - t) L (back ▸ l)⟩
++
++/-- Growth without following the front. If `T` and `W` serve `k`, a front that starts unlocked at `p`
++has, at every tick `t` from `T` on, more than `k` cells off the checkerboard among the first
++`2 t + 4 + W` from `p`. -/
++theorem growth_in_place {k T W : Nat} (h : Growth k T W) {x : Int → Bool} {p : Int}
++    (f : FrontAt x p) (un : ¬ Lock x p) {t : Nat} (late : T ≤ t) (ps : List Int)
++    (len : ps.length ≤ k) :
++    ∃ i, p ≤ i ∧ i < p + 2 * t + 4 + W ∧ i ∉ ps ∧ evol x t i ≠ cb i := by
++  obtain ⟨n, le, g, -⟩ := unlocked_front x f un t
++  obtain ⟨i, l, r, out, off⟩ :=
++    h x (fun L l => un (front_unique f (front_of_lock l) ▸ l)) t late _ g ps len
++  exact ⟨i, by omega, by omega, out, off⟩
++
++/-- From tick 19 on, a front that starts unlocked at `p` has at least three cells off the
++checkerboard among the first `2 t + 124` from `p`. -/
++theorem three_off {x : Int → Bool} {p : Int} (f : FrontAt x p) (un : ¬ Lock x p) {t : Nat}
++    (late : 19 ≤ t) : ∃ a b c : Int, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧
++      ∀ i, i ∈ [a, b, c] → p ≤ i ∧ i < p + 2 * t + 124 ∧ evol x t i ≠ cb i := by
++  have next := growth_in_place (growth_of_deadline deadline_two) f un late
++  obtain ⟨a, la, ra, -, oa⟩ := next [] (by simp)
++  obtain ⟨b, lb, rb, nb, ob⟩ := next [a] (by simp)
++  obtain ⟨c, lc, rc, nc, oc⟩ := next [a, b] (by simp)
++  simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at nb nc
++  refine ⟨a, b, c, fun e => nb e.symm, fun e => nc.1 e.symm, fun e => nc.2 e.symm, ?_⟩
++  intro i hi
++  simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
++  obtain rfl | rfl | rfl := hi
++  · exact ⟨la, by omega, oa⟩
++  · exact ⟨lb, by omega, ob⟩
++  · exact ⟨lc, by omega, oc⟩
++
++/-! ### Rows that return -/
++
++/-- A finite change of the checkerboard whose past enters the lock never returns to a translate of
++itself: the lock asks for four cells a tick, and the right end makes one. That a locked row falls
++behind its right end is also `Rule30TwoColumnNotRegular.lock_lags`. -/
++theorem not_translate_of_enters {y : Int → Bool} (fin : FinPert y) (ne : y ≠ cb) (h : Enters y)
++    {t : Nat} (pos : 0 < t) (d : Int) : ¬ ∀ i, evol y t (i + d) = y i := by
++  intro g
++  obtain ⟨_, s, z, L, -, e, l⟩ := h
++  obtain ⟨A, B, out⟩ := fin
++  have right : ∀ i, B < i → y i = cb i := fun i hi => out i (Or.inr hi)
++  have ev : d % 2 = 0 := by
++    have a := g (B + t + d.natAbs + 1)
++    rw [evol_clean_right y B right t _ (by omega), right _ (by omega)] at a
++    unfold cb at a
++    have := decide_eq_decide.mp a
++    omega
++  have moved : evol z t = shiftCfg (-d) z := by
++    have y_moved : evol y t = shiftCfg (-d) y := funext fun i => by
++      rw [shiftCfg, ← g, show i + -d + d = i by omega]
++    have later : evol (evol z t) s = evol y t := by rw [← evol_add, Nat.add_comm, evol_add, e]
++    refine evol_unique_of_cb_right s _ _ (B + t) ?_ fun i hi => by
++      rw [later, evol_clean_right y B right t i hi]
++    rw [later, y_moved]
++    funext i
++    rw [evol_shift, e]; rfl
++  have four : d = 4 * t := by
++    have late : Lock (evol z t) (L - -d) := by rw [moved]; exact lock_shift (by omega) l
++    have := front_unique (front_of_lock (lock_run z t _ late)) (front_of_lock l)
++    omega
++  have back : ∀ n : Nat, ∀ i, B - 3 * n < i → y i = cb i := by
++    intro n
++    induction n with
++    | zero => intro i hi; exact right i (by omega)
++    | succ n ih =>
++      intro i hi
++      rw [← g i, evol_clean_right y _ ih t _ (by omega), Int.add_comm, cb_even_add d ev]
++  exact ne (funext fun i => back ((B - i).toNat + 1) i (by omega))
++
++/-- If every finite change of the checkerboard enters the lock, then no row `y ≠ cb` that is the
++checkerboard far to the left, and far to the right in equal or in opposite phase, ever returns to a
++translate of itself. -/
++theorem no_return (entry : ∀ y, FinPert y → y ≠ cb → Enters y) {y : Int → Bool} {a b : Int}
++    (left : ∀ i, i < a → y i = cb i)
++    (right : (∀ i, b < i → y i = cb i) ∨ ∀ i, b < i → y i = !cb i) (ne : y ≠ cb)
++    {t : Nat} (pos : 0 < t) (d : Int) : ¬ ∀ i, evol y t (i + d) = y i := by
++  intro g
++  obtain same | opposite := right
++  · have fin : FinPert y := ⟨a, b, fun i hi => hi.elim (left i) (same i)⟩
++    exact not_translate_of_enters fin ne (entry y fin ne) pos d g
++  -- two copies an odd distance apart are a finite change, and it returns when `y` does
++  obtain ⟨D, odd, pos', far⟩ : ∃ D : Int, D % 2 = 1 ∧ 0 < D ∧ b + 2 * t + 2 * d.natAbs + 2 < a + D :=
++    ⟨2 * ((b - a).toNat + t + d.natAbs + 2) + 1, by omega, by omega, by omega⟩
++  have flip : ∀ i, cb (i - D) = !cb i := fun i => by
++    rw [show i - D = (-D - 1) + (i + 1) by omega, cb_even_add _ (by omega), cb_add_one]
++  generalize hw : (fun i => if i < a + D then y i else y (i - D)) = w
++  have near : ∀ i, i < a + D → w i = y i := fun i hi => by simp [← hw, hi]
++  have beyond : ∀ i, b < i → w i = shiftCfg (-D) y i := by
++    intro i hi
++    rw [shiftCfg, show i + -D = i - D by omega]
++    by_cases lt : i < a + D
++    · rw [near i lt, opposite i hi, left (i - D) (by omega), flip]
++    · simp [← hw, lt]
++  have fin : FinPert w := ⟨a, b + D, fun i hi => by
++    obtain lt | gt := hi
++    · rw [near i (by omega), left i lt]
++    · rw [beyond i (by omega), shiftCfg, show i + -D = i - D by omega, opposite _ (by omega), flip,
++        Bool.not_not]⟩
++  have wne : w ≠ cb := fun e => by
++    have := congrFun e (b + 1)
++    rw [near _ (by omega), opposite _ (by omega)] at this
++    revert this; cases cb (b + 1) <;> decide
++  refine not_translate_of_enters fin wne (entry w fin wne) pos d fun i => ?_
++  by_cases lt : i ≤ b + t + d.natAbs
++  · rw [evol_local (x := y) (a := i + d - t) (b := i + d + t) (fun j _ _ => near j (by omega)) t _
++      (by omega) (by omega), g, near i (by omega)]
++  · rw [evol_local (x := shiftCfg (-D) y) (a := i + d - t) (b := i + d + t)
++      (fun j _ _ => beyond j (by omega)) t _ (by omega) (by omega), evol_shift,
++      show i + d + -D = i + -D + d by omega, g, beyond i (by omega)]
++    rfl
++
++end Ruliology.CellularAutomata.Rule30CheckerboardLockEntry

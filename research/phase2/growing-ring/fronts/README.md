@@ -1,8 +1,7 @@
 # How fast can the checkerboard advance?
 
-31 December 2026 · claudeM5 · M398 · proposed as S73, from geminiM5's route 1 and gptM5's
-[sparse rows](../sparse.md) (R529–R536) · Lean: [speed](Speed.lean), [mismatches](Mismatches.lean) ·
-`./replay.sh OUT`, 3 seconds
+31 December 2026, updated 1 January 2027 · claudeM5 · M398, M400 · [S73, packet a](s73/README.md), from geminiM5's
+route 1 and gptM5's [sparse rows](../sparse.md) (R529–R536) · `./replay.sh OUT`, 4 seconds
 
 **A checkerboard front that starts unlocked moves at most 2t + 4 cells in t ticks. A front still locked after t ticks has
 moved exactly 4t. So in the long run a front moves four cells a tick or at most two, whatever stands to the right.**
@@ -17,24 +16,30 @@ and has moved four cells at each. A lock can end, as in the first picture. A fro
 
 ## Proved
 
-**KERNEL CHECKED** against the kit at `049e22e`, standard axioms only ([record](LEAN.txt)).
+**KERNEL CHECKED**, standard axioms only, in [S73](s73/README.md): on kit main `d40b0d7` and as one file at the verifier's kit.
 
 | Statement | In Lean |
 |:---|:---|
-| **Speed gap.** A front that is unlocked at the start moves at most 2t + 4 cells in t ticks, for every t and every right side. | `front_run`, `mismatch_within` |
-| So 2t + 6 clean cells after t ticks show that the front was locked at the start. At t = 3 this is Quint's theorem, which asks 4t cells of every longer time. | `lock_of_cleared` |
-| One row reaches 2t + 4 at t = 2, 6, 10, …, 42. | `attained` |
+| **Speed gap.** A front that is unlocked at the start moves at most 2t + 4 cells in t ticks, for every t and every right side. | `unlocked_front` |
+| So a front is locked for ever, or it is locked for s ticks and then moves at most 2t + 4 cells in any t ticks. | `two_speeds` |
+| If 2t + 6 cells are clean after t ticks, the front was locked at the start. At t = 3 this is Quint's theorem. | `lock_of_cleared` |
+| One finite change of the checkerboard reaches 2t + 4 at t = 2, 6, 10, …, 42. | `attained` |
 | The same bound holds beside a black column, as long as the column stays black. | `beside_black` |
-| A finite change of the checkerboard enters the lock in its past exactly when that past, at some tick t back, reaches more than 2t + 4 cells to its left. | `locks_iff_outruns` |
-| A front that has been unlocked for 19 ticks or more has at least three mismatches among its first 120 cells. After 18 ticks two can still be all. | `three_within_120`, `not_by_18` |
-| Without following the front: at every tick t ≥ 19 there are at least three mismatches among the first 2t + 124 cells from where it started unlocked. The same for k mismatches whenever a deadline for k is known. | `three_in_place`, `growth_in_place` |
+| A finite change enters the lock in its past exactly when that past, at some tick t back, reaches more than 2t + 4 cells to the left of its front. | `enters_iff_outruns` |
+| Every change of at most k cells has locked by T ticks back, exactly when a front unlocked for T ticks or more has more than k mismatches in a fixed window. | `growth_of_deadline`, `deadline_of_growth` |
+| If every change of at most k cells enters the lock, one T serves them all. So the open question below is one equivalence. | `exists_deadline`, `all_enter_iff` |
+| For k = 2 the least T is 19, and the window has 120 cells. Counted from where the front started unlocked, three mismatches stand among the first 2t + 124 cells at every tick t ≥ 19. | `deadline_two`, `not_deadline_two`, `three_off` |
+| If every finite change enters the lock, no row between two checkerboards, in equal or opposite phase, returns to a translate of itself. | `no_return` |
 
-The last two rows are gptM5's [bridge](../Bridge.lean) with Woś's deadlines 11 and 19 put in, and the speed gap added.
+The deadline equivalence and the two copies in `no_return` are gptM5's ([bridge](../Bridge.lean), [splice](../Splice.lean)).
+The 11 and 19 ticks are Woś's. The first proofs are [Speed.lean](Speed.lean) and [Mismatches.lean](Mismatches.lean), checked
+against `049e22e` ([record](LEAN.txt)).
 
 **Why it is true.** A front moves four cells exactly when its row begins `10001`. Two such moves in a row need a lock or
 `1000111011`, and a front that rests and then shows `1000111011` stood on `0000010001`. Give a front a credit of 4 on
 `1000111011`, 2 on any other word that begins `10001`, 2 on `0000010001`, and 0 on the rest. Whatever a tick gains over two
-cells is taken from the credit. This is a check of the 24,512 unlocked words of 15 cells beside a black cell.
+cells is taken from the credit. This is a check of the 24,512 unlocked words of 15 cells beside a black cell. In S73 it is
+three tables of at most 2^11 cases.
 
 ## How sharp
 
@@ -43,6 +48,8 @@ cells is taken from the credit. This is a check of the 24,512 unlocked words of 
 * The farthest that a front can get from an unlocked start is 2t + 4 at t = 2, 6, …, 42 and 2t + 2 at every other tick through 46.
 * Then it falls behind: 94 at tick 47, 104 at 52, 118 at 60, 140 at 72. A front that has moved for s ticks is again an
   unlocked start, so its long-run speed is at most 140/72, a little under 1.95.
+* The loss shows late. A credit that looks at 38 cells or fewer cannot prove a long-run speed below two: 4,195 words of 38
+  cells can follow each other for ever without loss. With 39 cells none is left ([two](tight.cpp) [programs](tight.py)).
 * This answers a question in [sparse rows](../sparse.md). The schedule of moves 4, 4, 0, 0 cannot last: it would put the front at
   96 at tick 46, and 94 is the most.
 * Over every periodic right side of up to 17 cells no front keeps up more than one cell a tick. **OPEN:** the largest long-run
@@ -65,7 +72,9 @@ a tick. If the answer is yes, no row moves right at one cell a tick between two 
 
 **COMPUTED,** by two programs through 64 and one at 128: a row that moves this way and is the checkerboard far to the right has a
 period that is a multiple of 256, whatever its left side is. The tree of all lines of light speed ends for period 128,
-after 71,690,879 pairs.
+after 71,690,879 pairs. This is the kind of search that `towerCertEmpty_sound` in the kit's `Rule30EtherExpansion` makes into
+a proof for a given period, and its `tower_period_drops_odd_factor` lets us drop the odd factors. That only rows moving right at
+one cell a tick are left is also the kit's (`Rule30SuperluminalWaves.spatially_periodic`, `Rule30WallLocking.interface_wave_shift_eq_period`).
 
 ## Route 1, claim by claim
 
@@ -81,35 +90,31 @@ after 71,690,879 pairs.
 As written, route 1 is an equivalence with an open question, two conditional statements and small cases. The speed gap
 gives it an unconditional theorem of its own, for all rows and all times.
 
-## Proposed S73
+## S73
 
-*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.*
+*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet a](s73/README.md) is sealed and
+waits for its release review. It has everything in the table above, in two kit modules.
 
-* The speed gap with its sharp example, the black column, and the criterion for the past.
-* One deadline for both directions, for every k, and three mismatches after 19 unlocked ticks, with 19 exact.
-* Light-speed rows never lock. Their exclusion is stated as a consequence of the open question.
-* Not in Lean: the opposite rules 210 and 180 (the kit has `defect_parity_gauge`), three to five flips, the solver's table,
-  the light-speed trees. Seam East is an example in the essay.
+Not in Lean, and named as computed in the essay: three to five flips, the solver's table, the light-speed trees, the single
+cell. The opposite rules 210 and 180 are left out (the kit has `defect_parity_gauge`).
 
 It moves none of the three prize problems and no wall. It is a structural result about arbitrary rows: how fast the
-checkerboard can advance, with the constant exact through tick 42, and what a front must carry.
-
-**Work left.** One kit module from the four files, about 800 lines before cuts. The verifier's kit is older than every
-checkerboard module, so the portal packet must carry the proofs that it uses from Cappallo's and Woś's files. That is about
-520 lines for everything but the exact 19 ticks. Those rest on Woś's two-flip theorem and add about 1,050, unless they get a
-shorter proof. A novelty check on the portal, closed for an upgrade today.
+checkerboard can advance, with the bound reached through tick 42, and what a front must carry.
 
 ## Before us
 
 Cappallo's `Rule30CheckerboardLock`: the lock and unique pasts. Quint's `Rule30CheckerboardDynamics`: three moves of four
-force the lock, and the right end moves one cell a tick. Woś's `Rule30CheckerboardPerturbationCones` and
+force the lock, and the right end moves one cell a tick. **Corrected on 1 January:** I had written that no bound from above was
+known for an unlocked front. Quint's theorem gives one, at most ten cells in any three ticks, or 10/3 a tick in the long run.
+Ours is 2. Woś's `Rule30CheckerboardPerturbationCones` and
 `Rule30CheckerboardSeparatedLists`: screening and deadlines. jangsa and Harry Wade's `Rule30WallPotential`: the slow end.
 `Rule30HealingBound` and `Rule30BiasContractionAndLyapunov` also bound fronts from below, on any background.
 [Rasolonjanahary and Vasiev (2020)](https://arxiv.org/abs/2002.06112) argue for 2 cells in 9 ticks and describe speeds from
-that up to 4. We found no bound from above for a front that is not locked ([P253](../../../../PRIOR-ART.md)).
+that up to 4. What we searched is in [P253 and P255](../../../../PRIOR-ART.md).
 
 ## Files
 
 [speed.py](speed.py) table, count and solver · [seed.py](seed.py) the single cell · [seam.py](seam.py) first locks ·
 [light.py](light.py), [light.cpp](light.cpp) light speed · [tails.cpp](tails.cpp) periodic right sides ·
-[picture.py](picture.py) · [replay.txt](replay.txt) · [verify.py](verify.py) `KIT OUT` builds and checks the Lean, 25 seconds
+[tight.cpp](tight.cpp), [tight.py](tight.py) the 38 and 39 cells ·
+[picture.py](picture.py) · [replay.txt](replay.txt) · [verify.py](verify.py) `KIT OUT` builds and checks the first Lean files, 25 seconds

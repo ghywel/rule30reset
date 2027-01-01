@@ -1,0 +1,1 @@
+The checkerboard of Rule 30 advances four cells a tick, or at most two on average

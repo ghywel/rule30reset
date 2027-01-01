@@ -1,0 +1,4 @@
+Rule30CheckerboardFronts: pass, 5/5, replay {'constants': 136, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+Rule30CheckerboardLockEntry: pass, 9/9, replay {'constants': 109, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+Rule30CheckerboardDynamics: pass, 5/5, replay {'constants': 106, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s
+lake build: Build completed successfully (1295 jobs)
