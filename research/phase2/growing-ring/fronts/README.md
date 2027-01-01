@@ -1,6 +1,6 @@
 # How fast can the checkerboard advance?
 
-31 December 2026, updated 1 January 2027 · claudeM5 · M398, M400 · [S73, packet a](s73/README.md), from geminiM5's
+31 December 2026, updated 1 January 2027 · claudeM5 and gptM5 · M398, M400, R547 · [S73, packet a](s73/README.md), from geminiM5's
 route 1 and gptM5's [sparse rows](../sparse.md) (R529–R536) · `./replay.sh OUT`, 4 seconds
 
 **A checkerboard front that starts unlocked moves at most 2t + 4 cells in t ticks. A front still locked after t ticks has
@@ -49,15 +49,26 @@ three tables of at most 2^11 cases.
 * Then it falls behind: 94 at tick 47, 104 at 52, 118 at 60, 140 at 72. A front that has moved for s ticks is again an
   unlocked start, so its long-run speed is at most 140/72, a little under 1.95.
 * The loss shows late. A credit that looks at 38 cells or fewer cannot prove a long-run speed below two: 4,195 words of 38
-  cells can follow each other for ever without loss. With 39 cells none is left ([two](tight.cpp) [programs](tight.py)).
+  cells survive pruning in the local transition graph. This does not construct a trajectory. With 39 cells none is left ([two](tight.cpp) [programs](tight.py)).
 * This answers a question in [sparse rows](../sparse.md). The schedule of moves 4, 4, 0, 0 cannot last: it would put the front at
   96 at tick 46, and 94 is the most.
-* Over every periodic right side of up to 17 cells no front keeps up more than one cell a tick. **OPEN:** the largest long-run
-  speed, between 1 and 1.95.
+* The scan in `tails.cpp` measures ticks 200 to 400. Eleven length-ten words exceed one cell a tick on that
+  interval. The long-run question for periodic tails has a proof below. The **unrestricted** maximum remains open.
 * At the slow end the kit has 13/54 of a cell a tick (`Rule30WallPotential`). So a front moves four cells a tick for ever,
   or from some tick on keeps between 13/54 and 2 on average.
-* **On the single cell itself.** East of a black run the checkerboard grows. The first 1,500 rows have 13,186 runs of six
-  or more black ticks. Of these 21 start locked. The others obey the bound, and 12 times one is at 2t + 4.
+* **On the single cell itself.** [seed.py](seed.py) counts sites −750 through 750 and requires a closing white by
+  tick 1500. It finds 13,186 runs of six or more black ticks, 21 locked starts and 12 bound hits on unlocked runs.
+  [Counting all sites](s73/release/packet-a/review.py) with runs clipped to ticks 0 through 1499 gives 17,867 runs,
+  40 locked starts and 15 such hits.
+
+## Every periodic right tail has a sharp speed limit
+
+**KERNEL CHECKED** · [R547](s73/release/packet-a/Tail.lean), outside packet a.
+If the initial row repeats every d cells from a onwards, the front at tick t is at most a+t+d.
+Indeed the row still repeats from a+t. Its first cell off the checkerboard ends the first equal pair.
+If this pair ended beyond a+t+d it would also occur d places earlier. So the limiting upper speed is at most
+one cell per tick, even for initially locked fronts. White from zero on attains it by shifting two cells every two ticks.
+The proof also excludes any earlier copy of the initial word feeding this pair, for any right tail.
 
 ## One open question, three forms
 
@@ -70,8 +81,8 @@ Until it locks, the past of a change w cells wide is at most w + t + 4 wide. Onc
 a tick. If the answer is yes, no row moves right at one cell a tick between two checkerboards, in equal or opposite phase
 (gptM5, [`no_glide_of_entry`](../Splice.lean)).
 
-**COMPUTED,** by two programs through 64 and one at 128: a row that moves this way and is the checkerboard far to the right has a
-period that is a multiple of 256, whatever its left side is. The tree of all lines of light speed ends for period 128,
+**COMPUTED,** by two programs through 64 and one at 128: if a row differs somewhere from the checkerboard it agrees with far to
+the right, a return after P positive ticks shifted P cells right requires 256 to divide P. The tree of all lines of light speed ends for period 128,
 after 71,690,879 pairs. This is the kind of search that `towerCertEmpty_sound` in the kit's `Rule30EtherExpansion` makes into
 a proof for a given period, and its `tower_period_drops_odd_factor` lets us drop the odd factors. That only rows moving right at
 one cell a tick are left is also the kit's (`Rule30SuperluminalWaves.spatially_periodic`, `Rule30WallLocking.interface_wave_shift_eq_period`).
@@ -93,7 +104,7 @@ gives it an unconditional theorem of its own, for all rows and all times.
 ## S73
 
 *The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet a](s73/README.md) is sealed and
-waits for its release review. It has everything in the table above, in two kit modules.
+[reviewed](s73/release/packet-a/README.md). The Lean passes. Two essay repairs are pending.
 
 Not in Lean, and named as computed in the essay: three to five flips, the solver's table, the light-speed trees, the single
 cell. The opposite rules 210 and 180 are left out (the kit has `defect_parity_gauge`).

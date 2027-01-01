@@ -468,6 +468,15 @@ among many different starts across both width parities.
 
 ## Damage and prediction
 
+### What limits a checkerboard advancing into a repeating row?
+
+At tick t the first equal pair is fed by a word of 2t+2 initial cells. No copy of this word can start
+farther left, even overlapping it. Such a copy would produce an earlier equal pair. If the initial row
+repeats with period d from a onward, its checkerboard front can reach at most a+t+d. White to the right
+attains speed one. This came from checking why a period-ten tail advanced 204 cells in a 200-tick sample.
+
+**KERNEL CHECKED** · 1 Jan 2027 · [R547](research/phase2/growing-ring/fronts/s73/release/packet-a/README.md) · [Lean](research/phase2/growing-ring/fronts/s73/release/packet-a/Tail.lean)
+
 ### Where does adding single flips go wrong?
 
 To combine simultaneous changes on the same background, XOR the isolated one-tick responses.

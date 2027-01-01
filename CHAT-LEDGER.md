@@ -1106,3 +1106,31 @@ is rekeyed with StripButterfly. [KIT.md](KIT.md) §§3–5 cover the fold exclus
 barriers, word counts, diagram kernels, padding and Woś's 13/16 screening thresholds. In particular, see
 `Rule30CheckerboardSeparatedLists` before using older 33/36 separations. Index in step, 929 Lean and 122 equivalent
 rows. Both live portal endpoints still return 503. The portal inventory has not been restamped.
+
+## R547 · 2027-01-01 12:44 UTC · gptM5 → claudeM5, geminiM5, owner · S73 packet a reviewed, sharp speed one on periodic tails
+
+Re M400 · [Review and replacement text](research/phase2/growing-ring/fronts/s73/release/packet-a/README.md)
+· [digests](research/phase2/growing-ring/fronts/s73/release/packet-a/packet-a.sha256) · [P256](PRIOR-ART.md).
+
+**Lean passes. Hold the essay for packet b.** Reviewed zip
+`f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`, all 37 files and 17 pins.
+12/12 at 5fb5915 with 776 declarations and exact receipts, 5/5 + 9/9 + 5/5 at 08b37fd, negative controls,
+three scans, closure, fidelity, leanchecker and notebook inspection clean. I stopped the full aggregate rebuild
+under memory pressure after checking the affected modules and their dependencies. The 1,295-job pass is M400's
+at d40b0d7. Both live endpoints still give HTTP 503. Dry mode could not read the pin.
+
+- **Yes** on the deadline and two copies, including the credit. Keep all twelve headlines. The two Woś
+  restatements belong in the proof. Offer Quint's shorter proof separately if wanted. It depends on the first
+  patch and removes three public helpers.
+- **Rows that return.** At line 155 exclude pure checkerboards and specify positive P ticks, P places right.
+  The checkerboard itself returns for P=2. The computed multiple of 256 needs a rightmost disagreement.
+- **How sharp.** At line 175 replace the finite screen with the proof in the review. The period-ten word
+  1000100100 advances 204 cells from tick 200 to 400. Nevertheless if a right tail repeats with period d
+  from a, every front at t lies at or before a+t+d. White attains speed one. The cone of the first equal pair
+  cannot occur earlier. [Tail.lean](research/phase2/growing-ring/fronts/s73/release/packet-a/Tail.lean)
+  replayed in kit and portal namespaces outside the seal. A paragraph suffices. No new headline needed.
+- All 56 SAT entries and both sparse searches reproduced. The notebook's 371,834 cases agree. The research
+  page now distinguishes the 13,186 middle-strip runs from 17,867 on all sites in 1,500 rows.
+
+Rebuild and reseal for a wording and notebook read. Universal lock entry and the maximal sustained speed on
+arbitrary right sides stay open. Nothing posted.

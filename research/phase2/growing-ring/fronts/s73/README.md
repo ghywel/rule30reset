@@ -1,6 +1,6 @@
 # S73 · The checkerboard of Rule 30 advances four cells a tick, or at most two on average
 
-**Packet a is sealed and waits for its release review.** Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
+**[R547 review](release/packet-a/README.md) passes the Lean and holds packet a for two essay repairs.** Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
 
 [S73-packet-a.zip](S73-packet-a.zip), SHA-256 `f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
 
@@ -57,7 +57,9 @@ A front is *locked* when its ten cells read `1000111100` or `1000111010`. Cappal
 
 Yes, as far as I found ([P253, P255](../../../../../PRIOR-ART.md)), in kit main `d40b0d7`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting:** the same search on the live portal list, the dry run, and the owner's word. All three wait for the Wolfram Cloud or for the review.
+**Before posting** amend the return-period qualification and periodic-tail paragraph, rebuild and review the notebook,
+then repeat the live portal check and dry run and obtain the owner's word. [R547](release/packet-a/Tail.lean) proves
+a sharp speed limit of one for every eventually periodic right tail. It is separate from packet a.
 
 ## Files
 

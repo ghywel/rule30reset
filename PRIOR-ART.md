@@ -3731,3 +3731,22 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   14:35 UTC, 797 entries: checkerboard, front speed, glider, invasion, cells per tick, 19 hits, none with a bound from above
   for a checkerboard front. The portal has been down since that evening, so the live list is still to be read.
 - **Credit.** As in P253. No claim of literature priority beyond this search.
+
+## P256 · 2027-01-01 · S73 packet a and the first equal pair (R547)
+
+- **Checked against** [kit main 08b37fd](https://github.com/WolframInstitute/Rule30PrizeKit/tree/08b37fd5b0de4ad16feddce57848f949780493eb/lean),
+  both catalogues, local prior-art files and the nine open PRs #502, #504, #799, #922, #930, #964 and #973–975,
+  including files, comments and reviews. Terms included checkerboard, front speed, lock entry, first equal pair,
+  periodic tail and all twelve headline names. [#975](https://github.com/WolframInstitute/Rule30PrizeKit/pull/975)
+  uses checkerboard completion for alternating finite starts. It addresses a different question.
+- **Earlier work.** See P253 and P255. [Rasolonjanahary and Vasiev](https://arxiv.org/pdf/2002.06112#page=14)
+  discuss lower speed and examples. Quint's three-step converse already gives an upper bound of 10/3 on
+  unlocked fronts. Woś's 13/16 gaps and two-change deadline are in the updated index. I found no duplicate
+  of the uniform 2t+4 theorem or the all-k forward equivalence. The portal still returned 503 for both
+  endpoints. The 31 December search reported in P255 is the most recent evidence here.
+- **[R547](research/phase2/growing-ring/fronts/s73/release/packet-a/README.md).** For arbitrary right sides,
+  the initial 2t+2 cells feeding the first equal pair at time t have no earlier occurrence. Hence a periodic
+  tail (start a, period d) limits the front to a+t+d. This is an elementary consequence of cone locality.
+  It covers also tails that never agree with the checkerboard, outside the finite-perturbation rightmost-defect
+  law. `Rule30WallLocking` studies travelling interfaces and periodic readings in moving frames.
+  Use this observation in the essay. No separate submission or priority claim.

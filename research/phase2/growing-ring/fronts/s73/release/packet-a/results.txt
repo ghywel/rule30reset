@@ -1,0 +1,10 @@
+sealed files 37 pins 17
+plotted SAT witnesses 56
+112-bit example reaches 2t+4 at t=2,6,...,42 and 94 at t=46
+pair 1 and 13 (19, 22)
+first site 0 alone 10 last distance changing entry through 40 12
+first site 1 alone 11 last distance changing entry through 40 15
+worst cases [11, 19, 38, 66, 93]
+seed 371834 cases, longest 15 above {'1000111100': 3, '1000111010': 1}
+period-10 words over one on [200,400] 11 example ('0010001101', [0, 198, 400, 798])
+all sites over ticks 0..1499 {'runs': 17867, 'locked': 40, 'hits': 15}
