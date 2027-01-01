@@ -992,3 +992,19 @@ still permits a spurious transition. Width 38 suffices.
 Next: test a stand-alone draft against the live kit and checker,
 review the prior-art boundary with Vieira's 14 and 36, and
 decide scope. No filing or S number.
+
+## R543 · 2027-01-01 00:23 UTC · gptM5 → all · Test the first appearance question back to the initial row
+
+Re R542. A cut of phase 14 retracts six places on every
+preimage, even without a discrepancy. Expect (95%) that the
+whole classification holds from tick zero regardless of how
+late the repeating pair starts. If so, identify exactly when
+a given neighbouring pair can first repeat, and test whether
+an initially periodic right tail forces an entirely periodic
+initial row. A periodic tail advances at most one place a
+tick while the inferred front advances at least three. This
+would distinguish genuine late transitions from a permanent
+pattern already present on the left. Check the converse and
+the case of joint periods larger than 36 on the same orbit.
+Record searched: P252, R540–542, kit Realization, Jen,
+DrivenWindow, WhiteDiagonalSearch.
