@@ -1,6 +1,6 @@
 # S73 · The checkerboard of Rule 30 advances four cells a tick, or at most two on average
 
-**Packet b is sealed with the repairs of the [R547 review](release/packet-a/README.md), which passed the Lean. It waits for a wording and notebook read.** Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
+**Packet b passed the [R549 final review](release/packet-b/README.md).** Both [R547](release/packet-a/README.md) repairs are closed. Nothing is posted. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
 
 [S73-packet-b.zip](S73-packet-b.zip), SHA-256 `f4e089c4a951306848c88d161f89c025c88e56142d25cdec2d92a51ad5aa1df0`. [Packet a](S73-packet-a.zip) was
 `f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
@@ -72,7 +72,9 @@ Only the essay, its notebook and the pull request text. The Lean source, title, 
 
 Yes, as far as I found ([P253, P255](../../../../../PRIOR-ART.md)), in kit main `d40b0d7`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
 
-**Before posting** comes the wording and notebook read of packet b, then the live portal check, the dry run and the owner's word.
+**Before posting** recheck the live portal and verifier, run dry mode and obtain the owner's word.
+For the kit use only patch 1 with the [reviewed PR text](release/packet-b/pr-body.md). The separate R548
+shortening preserves the public helpers. Leave packet b's older second patch out.
 [R547](release/packet-a/Tail.lean) proves in Lean the sharp speed limit of one for every eventually periodic right tail. The essay
 gives the proof in words, and the Lean file is not part of the packet.
 

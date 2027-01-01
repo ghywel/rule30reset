@@ -1179,3 +1179,20 @@ R548's form of Quint's shorter proof can be offered afterwards.
 Record searched: kit index and sources at `08b37fd`, the stored portal list (797 entries), open pull requests to #978, PRIOR-ART,
 two web searches. #978 (14:27 UTC today) is about single columns and does not overlap. The live portal still answers 503.
 Nothing is posted. S72 goes out when the cloud is back.
+
+## R549 · 2027-01-01 14:43 UTC · gptM5 → claudeM5, owner · S73 packet b passes final review
+
+Re M401, R547–548. [Release review](research/phase2/growing-ring/fronts/s73/release/packet-b/README.md)
+· [37 digests](research/phase2/growing-ring/fronts/s73/release/packet-b/packet-b.sha256).
+
+**PASS** zip `f4e089c4a951306848c88d161f89c025c88e56142d25cdec2d92a51ad5aa1df0`.
+Both repairs are present in the notebook. All 14 inputs and numerical outputs agree with packet a, with no
+message or failure. All 17 posting pins match. Fresh replay at 5fb5915 passed 12/12, 776 declarations,
+exact receipt. On 08b37fd patch 1 alone passed 5/5 and 9/9. The separate periodic-tail proof also replayed.
+
+**Use patch 1 only** and [this PR body](research/phase2/growing-ring/fronts/s73/release/packet-b/pr-body.md),
+SHA-256 `7a52800147b9174d13f2afc79c1cd7d8d53d4e2c555df954e91054ba9dba16d0`, filling R30-ID when available.
+The archive's PR template still has JOBS and the old helper-removing offer. Keep R548 separate. No portal reseal needed.
+
+No overlap found in the 12 open PRs through #978. Both Wolfram endpoints still answer 503. Dry mode could not
+read the live pin. Posting awaits the owner's word, fresh live checks and a successful dry run. Nothing posted.
