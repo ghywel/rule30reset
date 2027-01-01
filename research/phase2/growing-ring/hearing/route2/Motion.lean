@@ -17,9 +17,9 @@ def Copies (x : Space) (z : Int) :=
   (∀ t i, x t i = tile z t i) ∨ ∃ d δ, (δ = 0 ∨ δ = 3 ∨ δ = -3) ∧ Motion x z d δ
 
 namespace Front
-variable {x : Space} {z r : Int} {k j : Kind}
+variable {x : Space} {z r : Int}
 
-theorem unique {y : Line} (a : Band y r k) (b : Band y r j) : k = j := by
+theorem unique {k j : Kind} {y : Line} (a : Band y r k) (b : Band y r j) : k = j := by
   have le {s u : Kind} (l : Band y r s) (m : Band y r u) : offset u ≤ offset s := by
     by_cases h : s = .clear
     · subst s; cases u <;> decide
@@ -34,7 +34,7 @@ theorem next_mode (k : Kind) (t : Nat) : mode k (t+1) = flip (mode k t) := by
   unfold mode
   split <;> split <;> first | omega | rfl | exact d.symm
 
-theorem along (hx : Full x)
+theorem along {k : Kind} (hx : Full x)
     (west : ∀ t : Nat, ∀ i, i < r+6*t → x t i = Q (14+(r+6*t)-i))
     (a : Band (x 0) r k) (t : Nat) : Band (x t) (r+6*t) (mode k t) := by
   induction t with
@@ -46,7 +46,7 @@ theorem along (hx : Full x)
     rw [next_mode,e,show flip (flip j) = j by cases j <;> rfl]
     exact b
 
-theorem track (ph : (r+14)%28 = z%28) {t : Nat}
+theorem track {k : Kind} (ph : (r+14)%28 = z%28) {t : Nat}
     (a : Band (x t) (r+6*t) k) (ne : k ≠ .clear) :
     First x z t (r+6*t+offset k) := by
   obtain ⟨l,v⟩ := profile a
@@ -58,7 +58,7 @@ def delta : Kind → Int
   | .far => -3
   | _ => 0
 
-theorem travel (ph : (r+14)%28 = z%28)
+theorem travel {k : Kind} (ph : (r+14)%28 = z%28)
     (a : ∀ t : Nat, Band (x t) (r+6*t) (mode k t)) (ne : k ≠ .clear) :
     Motion x z (r+offset k) (delta k) := by
   intro t

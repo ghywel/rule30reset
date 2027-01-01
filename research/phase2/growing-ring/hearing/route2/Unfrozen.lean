@@ -28,7 +28,8 @@ private theorem pack_run (hx : LeftOf c x) (far : b+6 ≤ c)
           hx _ (b+4) (by omega),hx _ (b+5) (by omega),
           show b+1-1=b by omega,show b+2-1=b+1 by omega,show b+3-1=b+2 by omega,
           show b+4-1=b+3 by omega,show b+5-1=b+4 by omega,h t ht]
-      rw [show b+1+1=b+2 by omega, show b+2+1=b+3 by omega, show b+3+1=b+4 by omega, show b+4+1=b+5 by omega, show b+5+1=b+6 by omega]
+      rw [show b+1+1=b+2 by omega, show b+2+1=b+3 by omega, show b+3+1=b+4 by omega,
+        show b+4+1=b+5 by omega, show b+5+1=b+6 by omega]
     rw [runFive,Nat.add_zero,one,show t+(n+1)=t+1+n by omega,← ih (t+1) (by omega)]
     congr 1
     funext i
@@ -146,5 +147,32 @@ theorem unfrozen (hx : LeftOf c x) {W : Nat} {w : Bool} (wall : ∀ t, W ≤ t �
       exact short (A+m) (by omega) (fun t ht => by rw [g _ (by omega),g _ (by omega)])
     exact short (A+11) (by omega) (near_black hx (by omega) (by omega)
       (fun t l => wall t (by unfold A at *; omega)) (fun t l => h t (by unfold A at *; omega)))
+
+
+/-- On the full line even a single eventually constant column is
+    incompatible with the moving black diagonal. -/
+theorem full_unfrozen (hx : Full x) (black : ∀ t : Nat, T ≤ t → x t (a-t) = true)
+    (b : Int) (S : Nat) (v : Bool) : ¬ ∀ t, S ≤ t → x t b = v := by
+  intro h
+  have ban (w : Bool) (m : Nat) (rep : ∀ t, m ≤ t → x t (b+1) = w) : False :=
+    unfrozen (c := b+1) (fun t j _ => hx t j) rep black (b := b) (by omega) v h
+  cases v with
+  | true =>
+    obtain ⟨m,r⟩ := far_black (c := b+6) (fun t j _ => hx t j) (by omega) h
+    exact ban false m r
+  | false =>
+    by_cases d : ∃ t, S ≤ t ∧ x t (b+1) = true
+    · obtain ⟨t,g,u⟩ := d
+      apply ban true t
+      intro i hi
+      induction hi with
+      | refl => exact u
+      | @step j hj ih =>
+        change t ≤ j at hj
+        rw [hx,show b+1-1=b by omega,h _ (by omega),ih]; rfl
+    exact ban false S (fun t ht => by
+      cases e : x t (b+1)
+      · rfl
+      · exact False.elim (d ⟨t,ht,e⟩))
 
 end Ruliology.CellularAutomata.Rule30ShortPair

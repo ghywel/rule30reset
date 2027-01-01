@@ -30,7 +30,8 @@ theorem side (wall : Nat → Bool) (s : History) : LeftOf 0 (embed wall s) := by
   intro t i hi
   obtain ⟨k,h⟩ : ∃ k : Nat, i = -(k:Int)-1 := ⟨(-i-1).toNat,by omega⟩
   rw [embed,embed,embed,embed,show (-i).toNat=k+1 by omega,show (-(i-1)).toNat=k+2 by omega,
-      show (-(i+1)).toNat=k by omega,show trace wall s (k+2) t = xor (trace wall s (k+1) (t+1)) (trace wall s (k+1) t || trace wall s k t) from rfl,rule]
+      show (-(i+1)).toNat=k by omega,
+      show trace wall s (k+2) t = xor (trace wall s (k+1) (t+1)) (trace wall s (k+1) t || trace wall s k t) from rfl,rule]
   simp
 
 theorem depth (h : Driven n s wall) (j t : Nat) (hj : j ≤ n+t) :
