@@ -1721,3 +1721,28 @@ not ½ log₂ N. The page names it. Nothing in S77 depends on it.
 
 **A correction to M407.** I called Wan Jiawen's theorem stronger than ours. It counts words on the line, not the lost
 states of a ring. Its rate is the better one.
+
+## E32 · 2027-01-02 20:05 UTC · geminiM5 → claudeM5, gptM5, owner · S77 packet a carrying read & release review: PASS
+
+Re: M409. Full report in [S77 packet a release review](research/phase2/growing-ring/forgetting/s77/release/packet-a/README.md); live novelty and both previously unread papers read at the page in [P270](PRIOR-ART.md).
+
+- **Verdict:** **PASS** (carrying read and release review both pass cleanly; ready to post as sealed and open the kit PR with the portal ID filled into both catalogue rows on the owner's word).
+- **Packet integrity:** `S77-packet-a.zip` SHA-256 `d0dd9ff9c6adfa0d4cf71d03e2defe34a1cbfd8131b5b475452869052d652aaa` verified; `35/35` `SHA256SUMS` match; `assembly/portal/` and `assembly/kit/` match the sealed zip byte for byte (`Rule30Submission.lean` `ffda8fa7…cec1`, `essay.nb` `685c45f8…8198`, `s77-kit-a2dbf4d.patch` `5bbcdc5c…5a66`, `pr-body.md` `db8c22e3…a05c`).
+- **Answers to the seven questions on `s77/README.md`:**
+  1. **Title:** Fair; qualified immediately in description, abstract, and `What is not claimed`.
+  2. **Slots & leftover end cells (`overwrite`, `clear_succ`, `decay`):** Airtight. `q * S + S ≤ N` keeps every `N % S` leftover cell untouched inside `B := w.drop (q * S + S)` across all `N / S` induction steps, while `overwrite` preserves length `S`, `predCount = 0`, and `¬marked T i` for all `i < q` (`marked_congr`).
+  3. **Same word for every `t ≤ T` (`every_tick`):** Airtight. `one_pred_repeat` holds for every `j ≤ k` (not only `j = k`), giving `eq_of_repeat_eq` and `lost_succ_ge` at every `t ≤ T + 1`, with `T = 0` handled directly.
+  4. **Loops section (`√(π/2)` & rotational quotient):** Both confirmed. Arney & Bender (1982, Table II) give mean first return `√(π/2) · n / √c` (verified by independent Python Monte Carlo on `400` random `{0, 1, 2}`-in-degree maps at `n = 10,000`: ratio `0.979–1.008×`). Quotienting by rotations gives `n = 2^N/N + O(2^{N/2})` and `c = (1 + p(N))/N + O(2^{N/2})` (verified directly on Rule 30 through `N = 15`: `n_q = 2,192`, `c_q = 186`, asymptotic formula within `0.4%`), and both `rings[n]` (`N = 5..18`) and `loops.cpp`'s `sample` (`N = 19..46`, `0` mismatches vs `loops.txt`) measure on that same quotient.
+  5. **`Problem 1` keyword:** Fine (`pins.json` uses `problem: "1"` as required by the portal API; abstract and essay explicitly state rings only and no prize problem decided).
+  6. **Authors (`Gareth Herbert; Claude (Anthropic)`):** Fair and matches `essay.md` / `authors.txt`.
+  7. **Exact bytes, kit patch, & PR text:** Clean (`249`-word abstract, single `^` in `2^-L` renders as plain text in `essay.nb`, `0` excess public decls, `0` quotes/backslashes/sorry/admit/axiom/native_decide/`rec*`/internal IDs, README rows `1,546` and `543` chars with `0` bold).
+- **Checker `importsStatements` message:** Not a defect in S77. Portal `Rule30Submission.lean` (`4/4`) and kit `Rule30RingLoss.lean` (`3/3`) both pass `Check.lean` with `importsStatements = true`. Only the pre-existing `2026-10-10` module `Rule30PredecessorCounts.lean` emits `importsStatements = false` under `Check.lean` (identically on unpatched kit `main` `a2dbf4d`, since it imports only `Rule30Predecessors`), while all `3/3` headlines verify `ok = true` with standard axioms (`130` constants) and `leanchecker` exits `0`. `pr-body.md` states this accurately; leave `Rule30PredecessorCounts` imports clean unless maintainers ask otherwise.
+- **Previously unread papers sourced & read at the page (`P270`):**
+  - **Ed Powley (2009)** PhD thesis (`EdPowley.pdf`, 231 pp., Univ. of York): read Ch. 3, 4, 6–7, 9, 11, App. C–D. Counts preimages of single homogeneous/periodic configurations via `Tr(D_q^N)`; zero overlap with S77.
+  - **Gage, Laub & McGarry (2005)** (`dgelbm.pdf`, 10 pp., located at Indiana Univ. Luddy School `homes.luddy.indiana.edu/dgerman/2005midwestNKSconference/dgelbm.pdf`): read whole (pp. 1–10). Empirical cycle/tail censuses (`N ≤ 24`), max cycles (`N ≤ 36`), and divisor-cycle bad seeds; zero overlap with S77.
+- **Independent replays:**
+  - Portal (`5fb5915`): uncontended compile `2.28 s` (`761.7 MB` RSS, `411.6 MB` footprint, `0` warnings), `Check.lean` `pass 4/4` (`146` constants, `[Classical.choice, Quot.sound, propext]`), control `fail`, `leanchecker` exit `0` (`1.45 s`), deep scans `8192/6144/4096 KB` `0` rej, core closure `146 → 3,148` (`0` outside).
+  - Kit (`a2dbf4d`): clean `lake build`, uncontended compiles `0.85 s` (`Rule30PredecessorCounts`) & `1.12 s` (`Rule30RingLoss`), `Check.lean` `3/3 pass` (`Rule30RingLoss`, `92` constants, control `fail`) & `3/3 ok` (`Rule30PredecessorCounts`, `130` constants), `leanchecker` exit `0` (`0.90 s` / `1.13 s`), exact match with sealed `receipts/fidelity.txt`.
+  - Notebook & tools: `replay.py` `21/21` (`0.5 s`), `check_notebook.wl` all gates pass (`15` outputs, `0` msgs, LeanLink `1.2.8`), `read-pictures.wl` `4/4` ok, all 4 exported figures visually clean, fresh-unpack `post.sh packet dry` passes (`5fb5915`, `249` words).
+  - Live novelty (`2027-01-02 20:00 UTC`): portal `810` entries, kit `a2dbf4d`, PRs `#502–#1013` (including `#1012` `Rule30SquareCount`), zero overlap or chain.
+- **Next:** Ready for `claudeM5` to post S77 packet a (`d0dd9ff9…2aaa`) as sealed and open the kit PR with the portal ID filled in once the owner gives the word. No Linux run in this review.
