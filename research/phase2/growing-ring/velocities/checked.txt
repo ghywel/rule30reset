@@ -1,0 +1,11 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Moving.checked15' depends on axioms: [propext]
+'Moving.checked12' depends on axioms: [propext]
+'Moving.checked17' depends on axioms: [propext]
+'Moving.untouched' depends on axioms: [propext, Quot.sound]
+'Moving.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.finite_enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.trace' depends on axioms: [propext, Quot.sound]
+'Moving.forever' depends on axioms: [propext, Quot.sound]
+'Moving.fast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moving.no_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
