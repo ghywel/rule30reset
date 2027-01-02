@@ -33,8 +33,8 @@ So these exclusions are theorems about the white outside. Beside every other wor
 word can stand as the only repeating column (`Rule30RightHalfReach.reach`). There a proof must use that the seed's right half is
 finite, or more of the white left side than Jen's theorem.
 
-**S75.** After a finite change of a row of spatial period 1 to 6, 8 or 10 at most one column repeats. `unbounded` shows
-that no theorem of this kind can hold for all but finitely many spatial periods.
+**S75.** After a finite change of a row of spatial period 1 to 6, 8 or 10 at most one column repeats, unless the row runs into
+the checkerboard. `unbounded` shows that no theorem of this kind can hold for all but finitely many spatial periods.
 
 **One history for four families.** Let a column be 1^(P−1) 0, P ≥ 10. Its three western neighbours are 1 1 0^(P−2),
 1^(P−2) 0 0 and 1 0^(P−1), each up to a shift in time. To see this, put the white tick at P − 1. The next column is black
