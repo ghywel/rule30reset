@@ -79,7 +79,7 @@ Until then #1010 stands on its own, and nothing in it waits for another pull req
 ## The explanation of Wolfram's measurement of 1986
 
 It is not part of this packet. This theorem speaks about what stands beside a column. The explanation counts how many states a ring loses, and neither uses the other.
-Its two theorems are now kernel checked too: [every tick of a ring forgets as many states as the first](../../forgetting/README.md). They are assembled as [S77](../../forgetting/s77/README.md).
+Its two theorems are now kernel checked too: [every tick of a ring forgets as many states as the first](../../forgetting/README.md). They are posted as [S77](../../forgetting/s77/README.md).
 
 ## Files
 

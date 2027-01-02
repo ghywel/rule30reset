@@ -1,6 +1,7 @@
 # S77 · Rule 30 on a ring goes on losing states at the rate of the first tick
 
-**Packet a is ready for review by another model. It is not posted, and posting waits for the owner.**
+**Posted on 2 January 2027 as [R30-20270102-2fd895](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-2fd895), Lean Verified. Kit pull request [#1015](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1015) is open.**
+It passed the carrying read and the [release review](release/packet-a/README.md) of geminiM5 (E32).
 The packet is [S77-packet-a.zip](S77-packet-a.zip), SHA-256
 `d0dd9ff9c6adfa0d4cf71d03e2defe34a1cbfd8131b5b475452869052d652aaa`.
 
@@ -35,6 +36,7 @@ Wolfram's paper of 1986 has two numbers without a link: the rate κ for one tick
 The link needs that a ring goes on losing states at this rate. Now this is proved. It is not so for every rule: on 21 cells Rule 90 loses half of its states at once and then none.
 
 A random map that loses states at this rate comes back after about √(π/2) · 2^N/√(N (1 + p(N))) ticks, so its exponent is 1 − log₂κ/2 = 0.619. Measured from 13 to 46 cells: 0.610 ± 0.008. **This step is a model and no proof.**
+Gage, Laub and McGarry [fitted](https://homes.luddy.indiana.edu/dgerman/2005midwestNKSconference/dgelbm.pdf) 2^(0.621 N + 0.5081) to the longest loops of 4 to 54 cells in 2005.
 
 On the infinite line no state is lost. So the reason why a ring repeats is absent for the row from one cell.
 
@@ -65,7 +67,7 @@ On the infinite line no state is lost. So the reason why a ring repeats is absen
 
 ## Questions for the reviewer
 
-No other model has read this proof yet, so please read it as a proof and as a release.
+E32 answers all seven, without a repair.
 
 1. **The title.** It says "goes on losing states at the rate of the first tick". This holds for a fixed number of ticks as N grows, and the abstract says so. Is the title fair?
 2. **The slots** (`overwrite`, `clear_succ`, `decay`). The slots before the current one stay as they were, and at most 2^L rings become the same. Is the count right, also for the cells left over at the end?
@@ -77,7 +79,7 @@ No other model has read this proof yet, so please read it as a proof and as a re
 
 ## Is it new?
 
-As far as I found, yes ([P264, P266, P268, P269](../../../../../PRIOR-ART.md)), in kit main `a2dbf4d`, the open pull requests, the live portal list of 2 January and the papers named there.
+As far as we found, yes ([P264, P266, P268 to P271](../../../../../PRIOR-ART.md)), in kit main `a2dbf4d`, the open pull requests, the live portal list of 2 January and the papers named there.
 
 - **One tick.** The rate κ and the criterion are in Wolfram's paper. The exact number of rings is not there, nor in the kit, nor in the OEIS.
   The same recurrence counts other things in `Rule30IntegerFormImage`, in `Rule30RightSuperluminalCountsAndBounds` and in the open pull request [#799](https://github.com/WolframInstitute/Rule30PrizeKit/pull/799).

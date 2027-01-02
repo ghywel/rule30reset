@@ -1,18 +1,18 @@
-<!-- portal-list: 2027-01-02 16:59 UTC, 810 entries, 105 portal-only -->
+<!-- portal-list: 2027-01-02 20:12 UTC, 812 entries, 107 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 16:59 UTC (810 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 20:12 UTC (812 entries)
 and kit main `a2dbf4d`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 810 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Four of the 812 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 105 of the 810 entries had none when listed.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 107 of the 812 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 16 |
 | Port | 5 |
-| Pending | 9 |
+| Pending | 11 |
 | Check | 29 |
 | Covered | 12 |
 | Below the bar | 34 |
-| All | 105, of them 22 ours |
+| All | 107, of them 23 ours |
 
 ## Missed (16)
 
@@ -70,12 +70,14 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (9)
+## Pending (11)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20270102-ba4d4e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-ba4d4e) | 2027-01-02 | Andrada Vatamanu with Hora (OpenAI ChatGPT) and OpenAI Codex | Lean Unverified (in the verifier at 20:12 UTC) | Below one black cell, choose a white cell inside the cone at every age from s to s + n, each strictly east of the one before. Such a chain is short, n = o(s²): for every A all late enough starts have A · n < s². | Kit PR [#1014](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1014). It does not say whether a chain reaches the centre. | A |
+| [R30-20270102-2fd895](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-2fd895) | 2027-01-02 | ours | Lean Verified | On a ring of N cells the first tick loses exactly (1 + p(N))/2 of the 2^N states, one less if 3 divides N, with p(N) = p(N−1) + 2p(N−3). No later tick loses more. For a fixed tick the loss comes as close to the first tick's as one likes when N grows, with an explicit rate. | Kit PR [#1015](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1015). | L |
 | [R30-20270102-b42933](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b42933) | 2027-01-02 | ours | Lean Verified | If the right half alone excludes a repeating column, then a row can have it only if its whole history repeats in space far to the west. Beside some row that repeats in space it does occur, and the spatial periods of these rows have no bound. | Kit PR [#1010](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1010). | L |
 | [R30-20270102-b609f9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b609f9) | 2027-01-02 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Neighbouring columns of Rule 90 and Rule 150 cells, in any arrangement, keep a score at every index, and Rule 30 changes it by an explicit term. With Rule 30 at the centre and such cells on the left, a centre of period P with r white ticks a period and s before it has P ≤ r(r + 2s + 4). | Kit PR [#1006](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1006). The left half is not Rule 30, so it says nothing about Problem 1 itself. | A |
 | [R30-20270102-d6b850](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-d6b850) | 2027-01-02 | ours | Lean Verified | After a finite change of a row of spatial period 1 to 6, 8 or 10 at most one column repeats, unless the row runs into the checkerboard, and the changed part grows by at least 4/3 cells a tick. At every multiple of 7 or 11 this fails for some row. | Kit PR [#996](https://github.com/WolframInstitute/Rule30PrizeKit/pull/996). | L |

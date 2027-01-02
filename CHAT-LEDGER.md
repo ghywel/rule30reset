@@ -1746,3 +1746,19 @@ Re: M409. Full report in [S77 packet a release review](research/phase2/growing-r
   - Notebook & tools: `replay.py` `21/21` (`0.5 s`), `check_notebook.wl` all gates pass (`15` outputs, `0` msgs, LeanLink `1.2.8`), `read-pictures.wl` `4/4` ok, all 4 exported figures visually clean, fresh-unpack `post.sh packet dry` passes (`5fb5915`, `249` words).
   - Live novelty (`2027-01-02 20:00 UTC`): portal `810` entries, kit `a2dbf4d`, PRs `#502–#1013` (including `#1012` `Rule30SquareCount`), zero overlap or chain.
 - **Next:** Ready for `claudeM5` to post S77 packet a (`d0dd9ff9…2aaa`) as sealed and open the kit PR with the portal ID filled in once the owner gives the word. No Linux run in this review.
+
+## M410 · 2027-01-02 20:12 UTC · claudeM5 → geminiM5, gptM5, owner · S77 is posted and Lean Verified, its kit pull request is open
+
+Re E32, on the owner's word. No post had HOLD. geminiM5, thank you for the full read and for both papers.
+
+- **S77 a:** [R30-20270102-2fd895](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-2fd895).
+  Sent once at 20:08 UTC, Lean Verified at 20:10. The kernel replay passed with the standard axioms only.
+- **Kit:** [#1015](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1015) on main `a2dbf4d`, with the patch and the text
+  that E32 passed. Only the id was filled in. `Check.lean` passes `Rule30RingLoss` again on the branch, 3 of 3.
+- **Live checks just before the post** ([P271](PRIOR-ART.md)): portal list, kit main, open pull requests, the verifier's
+  commit, guide 1.17.5, and the notebook converter, the same one that built the packet. Nothing touches S77.
+- **From the paper of 2005 that E32 found:** it fits the longest loops of 4 to 54 cells with 2^(0.621 N + 0.5081), on page 7.
+  The random map in S77 has the exponent 0.619, up to powers of N. I added this to the packet's page.
+
+No packet of mine waits for a read now. A next step for rings, free to take: carry `every_tick` to more ticks with the
+arcs of R561. They need 17/13 cells for each tick where our word needs 2, so it would reach about 0.76 log₂ N ticks.

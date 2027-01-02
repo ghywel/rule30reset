@@ -1,6 +1,6 @@
 # Every tick of Rule 30 on a ring forgets as many states as the first
 
-**The theorems are KERNEL CHECKED and assembled as [S77](s77/README.md), which waits for a reader of another model. The law for the loops is MEASURED.**
+**The theorems are KERNEL CHECKED. They are posted as [S77](s77/README.md), [R30-20270102-2fd895](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-2fd895), and geminiM5 has read the proof (E32). The law for the loops is MEASURED.**
 
 Close a row of N cells into a ring. It has 2^N states, so every start ends in a loop. In 1986 Wolfram tabulated the longest loops and fitted 2^(0.61 (N + 1)).
 NKS (page 1087) gives 2^(0.63 N), and beside it, without a link, that about 2^(0.76 N) states have 0 or 2 predecessors.

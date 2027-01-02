@@ -707,7 +707,8 @@ largest size. This came from asking whether rings are more than a toy. **KERNEL 
 
 **Because every tick forgets as many states as the first.** One tick loses about κ^N/2 of the 2^N states, where κ³ = κ² + 2, and
 the exact number is known. No later tick loses more, and for a fixed tick what is missing falls exponentially as N grows. A random map
-with this loss has a mean loop near 2^(0.619 N). Measured from 13 to 46 cells: 0.610 ± 0.008. Wolfram fitted 0.61 (N + 1) in 1986. On the
+with this loss has a mean loop near 2^(0.619 N). Measured from 13 to 46 cells: 0.610 ± 0.008. Wolfram fitted 0.61 (N + 1) in 1986,
+and Gage, Laub and McGarry 0.621 N + 0.51 in 2005. On the
 infinite line two rows that differ in finitely many cells never become equal. **KERNEL CHECKED** the loss · **MEASURED** the loops ·
 2 Jan 2027 · [S77, what a ring loses in every tick](research/phase2/growing-ring/forgetting/s77/README.md).
 

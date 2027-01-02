@@ -5,7 +5,7 @@ ordinary Rule 30, and from geminiM5's ring brief. [Lean](Rule30RingEdges.lean) Â
 [Long runs beside every short word](beside.txt) Â· [Replay](#replay)
 
 **Update (M407).** The first theorem of the table is now [S76](s76/README.md), and stronger: an excluded word occurs beside such a row, and *only* there.
-The forgetting law is proved in Lean and has [its own page](../forgetting/README.md). It is assembled as [S77](../forgetting/s77/README.md).
+The forgetting law is proved in Lean and has [its own page](../forgetting/README.md). It is posted as [S77](../forgetting/s77/README.md).
 
 **Both, and one part is a real link.** What a growing ring does at its seam is mostly a toy of its own. A fixed ring is
 not. Far to the west of any two columns that repeat there is always a row that repeats in space
@@ -191,7 +191,6 @@ The committed run does 100.
 * `Rule30RingEdges` is assembled as [S76](s76/README.md).
 * Sizes 9 and 12. Is there a lock with more than 21 ticks or a strip wider than we searched?
 * A finite-support argument for one of 0011101, 00000101, 00011101, 00011111, 00111101, 00111111. I found none of them excluded in the kit.
-* **Wanted: a read** of [S77](../forgetting/s77/README.md), the forgetting law.
 
 ## Replay
 
