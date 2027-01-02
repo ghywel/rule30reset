@@ -143,4 +143,85 @@ theorem speeds {x : Row} {s i : Int} (h : Front x s i) (t : Nat) :
   obtain ⟨u,v⟩ := cost (j+(s+17*t)) (evol x t (j+1))
   exact ⟨j,f,by omega,by omega,l,by intro g; have := r g; omega⟩
 
+open Rule30LightCone
+
+def Start (s b u : Int) := ∀ z : Int, b ≤ z → ∀ v, u ≤ 13*z + west (ix (z+s)) v
+def Finish (s j u : Int) (t : Nat) :=
+  ∀ z : Int, z ≤ j → ∀ v, 13*z + 4*t + west (ix (z+(s+17*t))) v < u
+
+private theorem half {x : Row} {s b j u : Int} {t : Nat}
+    (h : ∀ z, z < b → x z = W (z+s)) (hs : Start s b u) (he : Finish s j u t) :
+    evol x t j = W (j+s+17*t) := by
+  by_cases a : j+t < b
+  · rw [← walk]
+    apply evol_window
+    intro z _ v
+    exact h _ (by omega)
+  by_cases e : x b = W (b+s)
+  · have h' : ∀ z, z < b+1 → x z = W (z+s) := by
+      intro z hz
+      by_cases d : z=b
+      · rw [d]; exact e
+      exact h _ (by omega)
+    exact half h' (fun z hz => hs z (by omega)) he
+  · obtain ⟨i,f,w,_⟩ := limits (x := x) (s := s) (i := b) ⟨h,e⟩ t
+    have gt : j < i := by
+      by_cases g : i ≤ j
+      · have := hs b (by omega) (x (b+1))
+        have := he i g (evol x t (i+1))
+        omega
+      omega
+    rw [f.1 _ gt]
+    congr 1; omega
+termination_by (j+t+1-b).toNat
+decreasing_by omega
+
+/-- Keeping both endpoint costs sharpens the geometric bound. -/
+theorem phase_shadow {x : Row} {s a b j u : Int} {t : Nat}
+    (h : ∀ z, a ≤ z → z < b → x z = W (z+s))
+    (hl : a+t ≤ j) (hs : Start s b u) (he : Finish s j u t) :
+    evol x t j = W (j+s+17*t) := by
+  let y : Row := fun i => if i < a then W (i+s) else x i
+  have e : evol x t j = evol y t j := by
+    apply evol_window
+    intro i hi _
+    simp [y,show ¬i<a by omega]
+  rw [e]
+  apply half _ hs he
+  intro i hi
+  unfold y
+  split
+  · rfl
+  · exact h _ (by omega) hi
+
+/-- Any finite match in any ordinary Rule 30 row predicts a region beyond its light cone test. -/
+theorem shadow {x : Row} {s a b j : Int} {t : Nat}
+    (h : ∀ z, a ≤ z → z < b → x z = W (z+s))
+    (hl : a+t ≤ j) (hr : 4*(t:Int)+46 < 13*(b-j)) :
+    evol x t j = W (j+s+17*t) := by
+  apply phase_shadow (u := 13*b) h hl
+  · intro z hz v; omega
+  · intro z hz v
+    have := (cost (z+(s+17*t)) v).1
+    omega
+
+/-- Independent of the two exterior words. The ten bits in the premise are 0100001110. -/
+theorem centre_pair (x : Row) (h : ∀ i, -7 ≤ i → i < 3 → x i = W (i+36)) :
+    evol x 6 0 = true ∧ evol x 7 0 = false := by
+  have a : Start 36 3 52 := by
+    intro z hz v
+    by_cases e : z=3
+    · rw [e]; cases v <;> decide +kernel
+    omega
+  have b : ∀ t : Nat, 6 ≤ t → t ≤ 7 → Finish 36 0 52 t := by
+    intro t lo hi z hz v
+    have := (cost (z+(36+17*t)) v).1
+    by_cases e : z ≤ -2
+    · omega
+    rcases show t=6 ∨ t=7 by omega with r|r <;>
+      rcases show z=0 ∨ z= -1 by omega with l|l <;> rw [r,l] <;> cases v <;> decide +kernel
+  rw [phase_shadow h (by decide) a (b 6 (by decide) (by decide)),
+      phase_shadow h (by decide) a (b 7 (by decide) (by decide))]
+  decide +kernel
+
 end Rifts

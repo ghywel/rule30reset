@@ -1,0 +1,76 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Rifts.all_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.phase_shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.Sharp.cycles' depends on axioms: [propext, Quot.sound]
+'Rifts.Sharp.single_flip' depends on axioms: [propext, Quot.sound]
+'Rifts.example_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+left and right recurrent 5-bit states 32 9
+010 with last two bits a0, possible initial east prefixes [1, 1, 2, 3, 0]
+closed moving windows 50 first-return phase words 8
+exact finite past at 100 ticks -1400 -100 626
+001 shift -14 among 12800 12527 other shifts 273
+010 shift -14 among 12800 12541 other shifts 259
+011 shift -14 among 12800 12347 other shifts 453
+100 shift -14 among 12800 12541 other shifts 259
+101 shift -14 among 12800 12788 other shifts 12
+110 shift -14 among 12800 12356 other shifts 444
+111 shift -14 among 12800 12356 other shifts 444
+mirror k, correlation, match, best 1 -1/2 5/8 3/4
+mirror k, correlation, match, best 2 1/4 17/32 5/8
+mirror k, correlation, match, best 3 -1/4 17/32 5/8
+mirror k, correlation, match, best 4 5/32 1049/2048 37/64
+mirror k, correlation, match, best 5 -5/64 4121/8192 69/128
+3 [((1, 1, (0, 0)), 1), ((31, 4, (0, 0)), 7)]
+0000 (1, 1, (0,)) [(('0', 0), ('0', 0))]
+0001 (5, 2, (0,)) [(('11100', 0), ('10', 0))]
+0010 (1, 2, (0,)) [(('0', 0), ('10', 0))]
+0011 (5, 2, (0,)) [(('11100', 0), ('01', 0))]
+0100 (5, 1, (0,)) [(('11001', 0), ('0', 0))]
+0101 (2, 2, (0,)) [(('01', 0), ('10', 0))]
+0110 (5, 2, (0,)) [(('11001', 0), ('10', 0))]
+0111 (2, 2, (0,)) [(('01', 0), ('01', 0))]
+trim 1000 1 one less leaves [1, 0]
+1000 (2, 2, (1,)) [(('10', 0), ('110', 1))]
+1001 (5, 2, (0,)) [(('01110', 0), ('10', 0))]
+1010 (2, 2, (0,)) [(('10', 0), ('01', 0))]
+1011 (5, 2, (0,)) [(('01110', 0), ('01', 0))]
+trim 1100 1 one less leaves [1, 0]
+1100 (5, 2, (1,)) [(('10011', 0), ('110', 1))]
+1101 (5, 2, (0,)) [(('00111', 0), ('10', 0))]
+1110 (5, 2, (0,)) [(('10011', 0), ('01', 0))]
+1111 (5, 2, (0,)) [(('00111', 0), ('01', 0))]
+4 [((1, 1, (0,)), 1), ((1, 2, (0,)), 1), ((2, 2, (0,)), 3), ((2, 2, (1,)), 1), ((5, 1, (0,)), 1), ((5, 2, (0,)), 8), ((5, 2, (1,)), 1)]
+trim 00100 2 one less leaves [1, 1, 0]
+trim 01100 2 one less leaves [1, 1, 0]
+trim 10000 1 one less leaves [1, 0]
+trim 10100 1 one less leaves [2, 1, 7, 0]
+trim 11000 1 one less leaves [1, 0]
+trim 11100 1 one less leaves [2, 1, 7, 0]
+5 [((1, 1, (0, 0)), 1), ((1, 25, (0, 0)), 1), ((34, 1, (0, 0)), 1), ((34, 25, (0, 0)), 22), ((34, 25, (0, 1)), 2), ((34, 25, (0, 2)), 1), ((34, 25, (1, 0)), 2), ((51, 25, (0, 0)), 1), ((51, 25, (0, 2)), 1)]
+trim 000100 1 one less leaves [1, 0]
+trim 001100 1 one less leaves [1, 0]
+trim 010100 1 one less leaves [1, 0]
+trim 011100 1 one less leaves [1, 0]
+trim 100000 2 one less leaves [1, 0]
+trim 101000 2 one less leaves [1, 0]
+trim 110000 2 one less leaves [1, 0]
+trim 111000 2 one less leaves [1, 0]
+6 [((1, 1, (0,)), 1), ((1, 5, (0,)), 2), ((1, 5, (1,)), 1), ((15, 1, (0,)), 3), ((15, 5, (0,)), 50), ((15, 5, (1,)), 3), ((15, 5, (2,)), 4)]
+other qualifying schedules 70
+rows 8192 matches >= 12 247845 longest (length,-t,x,phase) (30, -6947, 702, 0)
+uniform vs cone 407194 centre 65
+uniform vs one step 742 centre 0
+phase vs cone 2588589 centre 330
+phase vs one step 554190 centre 62
+best phase (gain,-t,a,b,p,h,old,new) [(10, -6947, 702, 732, 0, 15, 717, 727), (4, -166, 27, 50, 23, 12, 43, 47)]
+first centre gains over one step (target,t,a,b,p,h,bit) [(286, 275, -11, 6, 2, 11, '1'), (286, 276, -10, 5, 20, 10, '1'), (286, 277, -9, 4, 7, 9, '1')]
+rows 8192 matches >= 10 994062 longest (length,-t,x,phase) (30, -6947, 702, 0)
+uniform vs cone 407194 centre 65
+uniform vs one step 742 centre 0
+phase vs cone 7255048 centre 827
+phase vs one step 1443619 centre 171
+best phase (gain,-t,a,b,p,h,old,new) [(10, -6947, 702, 732, 0, 15, 717, 727), (4, -166, 27, 50, 23, 12, 43, 47)]
+first centre gains over one step (target,t,a,b,p,h,bit) [(138, 132, -7, 3, 29, 6, '1'), (139, 132, -7, 3, 29, 7, '0'), (286, 275, -11, 6, 2, 11, '1')]
