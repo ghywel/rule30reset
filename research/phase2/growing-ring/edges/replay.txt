@@ -1,0 +1,167 @@
+clock P : cells of its ring (column from which on the chain repeats): 10:155 (0), 11:275 (22), 12:138 (4), 13:689 (114), 14:728 (8), 15:540 (4), 16:325 (75), 17:4709 (12), 18:4050 (0), 19:1653 (14)
+column 0, the west, the ring and its return: all agree
+11111110        ring of 7 cells, from column 8 on, loop 4
+111111110       right halves differ
+1111111110      ring of 155 cells, from column 0 on, loop 10
+11111111110     ring of 275 cells, from column 22 on, loop 11
+111111111110    ring of 138 cells, from column 4 on, loop 12
+1111111111110   ring of 689 cells, from column 114 on, loop 13
+11111111111110  ring of 728 cells, from column 8 on, loop 14
+1:15            ring of 540 cells, from column 4 on, loop 15
+1:16            ring of 325 cells, from column 75 on, loop 16
+1:17            ring of 4709 cells, from column 12 on, loop 17
+1:18            ring of 4050 cells, from column 0 on, loop 18
+1:19            ring of 1653 cells, from column 14 on, loop 19
+1:20            ring of 25000 cells, from column 284 on, loop 20
+1:21            ring of 26313 cells, from column 658 on, loop 21
+1:22            ring of 13123 cells, from column 2530 on, loop 22
+1:23            ring of 59409 cells, from column 2447 on, loop 23
+1:24            ring of 14985 cells, from column 1409 on, loop 24
+1:25            ring of 17350 cells, from column 716 on, loop 25
+1:26            ring of 75998 cells, from column 12764 on, loop 26
+1:27            ring of 15663 cells, from column 3248 on, loop 27
+1:28            ring of 363832 cells, from column 4884 on, loop 28
+1:29            ring of 50895 cells, from column 33369 on, loop 29
+1:30            ring of 396525 cells, from column 43560 on, loop 30
+01111111        ring of 7 cells, from column 8 on, loop 4
+0000000011      ring of 155 cells, from column 0 on, loop 10
+0011111111      ring of 155 cells, from column 0 on, loop 10
+0111111111      ring of 155 cells, from column 0 on, loop 10
+00000000001     ring of 275 cells, from column 19 on, loop 11
+00000000011     ring of 275 cells, from column 21 on, loop 11
+00111111111     ring of 275 cells, from column 20 on, loop 11
+01011111111     ring of 143 cells, from column 6 on, loop 11
+01111111111     ring of 275 cells, from column 22 on, loop 11
+000000000001    ring of 138 cells, from column 1 on, loop 12
+000000000011    ring of 138 cells, from column 3 on, loop 12
+000111111111    ring of 138 cells, from column 0 on, loop 12
+001111111111    ring of 138 cells, from column 2 on, loop 12
+010111111111    ring of 60 cells, from column 52 on, loop 12
+011111111111    ring of 138 cells, from column 4 on, loop 12
+0000000000001   ring of 689 cells, from column 111 on, loop 13
+0000000000011   ring of 689 cells, from column 113 on, loop 13
+0000000000101   ring of 689 cells, from column 107 on, loop 13
+0000000001011   ring of 689 cells, from column 3 on, loop 13
+0000000010011   ring of 533 cells, from column 20 on, loop 13
+0000000101111   ring of 533 cells, from column 1 on, loop 13
+0000111111111   ring of 689 cells, from column 4 on, loop 13
+0001011111111   ring of 689 cells, from column 42 on, loop 13
+0001111111111   ring of 689 cells, from column 108 on, loop 13
+0010111111111   ring of 533 cells, from column 21 on, loop 13
+0011111111101   ring of 689 cells, from column 110 on, loop 13
+0011111111111   ring of 689 cells, from column 112 on, loop 13
+0101111111111   ring of 689 cells, from column 6 on, loop 13
+0110111111111   ring of 533 cells, from column 7 on, loop 13
+0111111111111   ring of 689 cells, from column 114 on, loop 13
+01        ring     7,  4 ticks, width  19: holds
+01        ring     7,  8 ticks, width  19: holds
+01        ring   155, 10 ticks, width  35: holds
+01        ring   728, 14 ticks, width  31: holds
+01        ring   155, 20 ticks, width 157: holds
+001       ring  2145, 15 ticks, width  52: holds
+001       ring 26313, 21 ticks, width 142: holds
+0001      ring     7,  4 ticks, width  16: holds
+0001      ring     7,  8 ticks, width  16: holds
+0011      ring     7,  4 ticks, width  15: holds
+0011      ring     7,  8 ticks, width  14: holds
+0111      ring     7,  4 ticks, width  20: holds
+0111      ring     7,  8 ticks, width  13: holds
+01111     ring   155, 20 ticks, width 140: holds
+01111     ring   400, 20 ticks, width 102: holds
+000001    ring    60, 12 ticks, width  53: holds
+001011    ring   138, 12 ticks, width  29: holds
+0000011   ring   728, 14 ticks, width  41: holds
+0010011   ring   644, 14 ticks, width  90: holds
+0011101   ring   644, 14 ticks, width  35: holds
+0011111   ring   644, 14 ticks, width  62: holds
+0110111   ring 26313, 21 ticks, width  85: holds
+00110101  ring   325, 16 ticks, width  43: holds
+locks that hold: 23
+ring    7,  4 ticks:   7 cells changed within   9, west of them nothing ever differs,   1 more columns repeat: holds
+ring   11, 17 ticks:   9 cells changed within  20, west of them nothing ever differs,  15 more columns repeat: holds
+ring   60, 12 ticks:  31 cells changed within  54, west of them nothing ever differs,  53 more columns repeat: holds
+ring   64, 15 ticks:   8 cells changed within  13, west of them nothing ever differs,   8 more columns repeat: holds
+ring   85, 15 ticks:   4 cells changed within   6, west of them nothing ever differs,   1 more columns repeat: holds
+ring  105, 15 ticks:   4 cells changed within   6, west of them nothing ever differs,   1 more columns repeat: holds
+ring  135, 18 ticks:  22 cells changed within  52, west of them nothing ever differs,  49 more columns repeat: holds
+ring  138, 12 ticks:   3 cells changed within   8, west of them nothing ever differs,   5 more columns repeat: holds
+ring  143, 11 ticks:   8 cells changed within  13, west of them nothing ever differs,   7 more columns repeat: holds
+ring  155, 10 ticks:   2 cells changed within   5, west of them nothing ever differs,   1 more columns repeat: holds
+ring  216, 16 ticks:   4 cells changed within   8, west of them nothing ever differs,   1 more columns repeat: holds
+ring  275, 11 ticks:  18 cells changed within  30, west of them nothing ever differs,  23 more columns repeat: holds
+ring  325, 16 ticks:  43 cells changed within  77, west of them nothing ever differs,  76 more columns repeat: holds
+ring  342, 18 ticks:   2 cells changed within   3, west of them nothing ever differs,   1 more columns repeat: holds
+ring  400, 20 ticks: 206 cells changed within 404, west of them nothing ever differs, 398 more columns repeat: holds
+ring  437, 19 ticks: 125 cells changed within 254, west of them nothing ever differs, 252 more columns repeat: holds
+ring  477, 18 ticks:   1 cells changed within   1, west of them nothing ever differs,   1 more columns repeat: holds
+ring  533, 13 ticks:  18 cells changed within  27, west of them nothing ever differs,  22 more columns repeat: holds
+ring  540, 15 ticks:   6 cells changed within  10, west of them nothing ever differs,   5 more columns repeat: holds
+ring  644, 14 ticks:   4 cells changed within   7, west of them nothing ever differs,   3 more columns repeat: holds
+ring  689, 13 ticks:  59 cells changed within 121, west of them nothing ever differs, 115 more columns repeat: holds
+ring  728, 14 ticks:   5 cells changed within  14, west of them nothing ever differs,   9 more columns repeat: holds
+ring  795, 15 ticks:   5 cells changed within   8, west of them nothing ever differs,   3 more columns repeat: holds
+ring  816, 17 ticks: 105 cells changed within 218, west of them nothing ever differs, 211 more columns repeat: holds
+ring  986, 17 ticks:  48 cells changed within  82, west of them nothing ever differs,  75 more columns repeat: holds
+ring 1316, 14 ticks:   2 cells changed within   3, west of them nothing ever differs,   3 more columns repeat: holds
+ring 1634, 19 ticks:  26 cells changed within  49, west of them nothing ever differs,  48 more columns repeat: holds
+ring 1653, 19 ticks:   9 cells changed within  18, west of them nothing ever differs,  15 more columns repeat: holds
+ring 1815, 21 ticks:  89 cells changed within 185, west of them nothing ever differs, 182 more columns repeat: holds
+ring 1962, 18 ticks:  69 cells changed within 119, west of them nothing ever differs, 116 more columns repeat: holds
+ring 2032, 16 ticks:   6 cells changed within  11, west of them nothing ever differs,   7 more columns repeat: holds
+ring 2145, 15 ticks:   4 cells changed within  10, west of them nothing ever differs,   5 more columns repeat: holds
+ring 2180, 20 ticks:   8 cells changed within  18, west of them nothing ever differs,  14 more columns repeat: holds
+ring 2184, 21 ticks:  37 cells changed within  80, west of them nothing ever differs,  75 more columns repeat: holds
+ring 2394, 19 ticks:  69 cells changed within 141, west of them nothing ever differs, 139 more columns repeat: holds
+ring 2793, 19 ticks:   5 cells changed within   9, west of them nothing ever differs,   5 more columns repeat: holds
+ring 2831, 19 ticks: 371 cells changed within 704, west of them nothing ever differs, 703 more columns repeat: holds
+sizes 13 to 46: measured minus predicted, mean -0.25 (standard error 0.29), sd 2.51 (random map 1.71), in powers of two
+exponent: measured 0.640 +- 0.030, predicted 0.6191
+N=16  t=1 1.001 1.001  t=2 1.014 0.997  t=4 1.023 0.934  t=8 1.071 0.812  t=16 1.262 0.669
+N=17  t=1 1.001 1.001  t=2 0.999 0.992  t=4 1.005 0.944  t=8 1.017 0.840  t=16 1.068 0.699
+N=18  t=1 0.999 0.999  t=2 0.995 0.991  t=4 0.987 0.947  t=8 1.001 0.852  t=16 1.020 0.712
+N=19  t=1 1.000 1.000  t=2 1.006 0.998  t=4 1.008 0.963  t=8 1.022 0.886  t=16 1.030 0.765
+N=20  t=1 1.000 1.000  t=2 0.997 0.995  t=4 0.998 0.965  t=8 1.009 0.894  t=16 1.047 0.783
+N=21  t=1 1.000 1.000  t=2 1.000 0.997  t=4 0.999 0.974  t=8 0.998 0.908  t=16 1.000 0.806
+N=22  t=1 1.000 1.000  t=2 1.002 0.999  t=4 1.003 0.978  t=8 1.005 0.923  t=16 1.010 0.835
+100100000  n=9, 171 ticks: exactly 45 west every 171 ticks (12 runs, from 9 known cells, at most 5 windows)
+10100000000  n=11, 154 ticks: exactly 33 west every 154 ticks (12 runs, from 6 known cells, at most 9 windows)
+1000  n=4, 8 ticks: exactly 4 west every 8 ticks (6 runs, from 2 known cells, at most 2 windows)
+11100  n=5, 5 ticks: exactly 5 west every 15 ticks (5 runs, from 2 known cells, at most 2 windows); exactly 10 west every 30 ticks (1 runs, from 6 known cells, at most 3 windows)
+11100000  n=8, 40 ticks: exactly 40 west every 40 ticks (6 runs, from 2 known cells, at most 1 windows)
+111000000  n=9, 72 ticks: exactly 45 west every 72 ticks (6 runs, from 2 known cells, at most 2 windows)
+1011100000  n=10, 15 ticks: exactly 20 west every 30 ticks (6 runs, from 2 known cells, at most 2 windows)
+100111110000  n=12, 3 ticks: exactly 12 west every 30 ticks (6 runs, from 2 known cells, at most 2 windows)
+1000000  n=7, 4 ticks: exactly 0 west every 8 ticks (6 runs, from 13 known cells, at most 71 windows)
+schedules that agree with one ordinary row for 30 ticks: 100 | periods too long for the 700 cells looked at: 64
+commonest (west, east) periods: [((15, 2), 10), ((17, 2), 6), ((5, 2), 6), ((17, 5), 5), ((2, 2), 5), ((15, 5), 4), ((34, 2), 4), ((14, 25), 3), ((51, 25), 2), ((175, 4), 2), ((5, 5), 2), ((34, 43), 2)]
+01111111  W= 6 settled strips 377 (0.736) by readings 0******* | can avoid for ever 0 (0.0000), with a past 0   <== EVERY RIGHT HALF SETTLES
+00000011  W=12 settled strips 12160 (0.371) by readings 111111** | can avoid for ever 0 (0.0000), with a past 0   <== EVERY RIGHT HALF SETTLES
+00000001  W=22 settled strips 7476840 (0.223) by readings 0011111* | can avoid for ever 0 (0.0000), with a past 0   <== EVERY RIGHT HALF SETTLES
+P=10 s=1000000000 (period 10) reads *001111111  states 23023  far west 155 1111110100@1 1110100000@2 1111111000@3 1010000000@4 1111101110@5 1100110000@6 1111001100@7 1000100000@8 1001101000@9 1101011100@10 1010111000@11 1010111100@13 1101111000@14 1110011000@15 1110001000@16 1010100000@17 1011111000@18 1001110000@19 1111010100@20 1111110000@21 1011000000@22 1111011010@23 1101011000@24 1011011100@25 10@27 1111111110@28 1100000000@29 1111111100@30 1000000000@31
+P=10 s=1100000000 (period 10) reads **11111111  states 32960  far west 155 1111111100@1 1000000000@2 1111110100@3 1110100000@4 1111111000@5 1010000000@6 1111101110@7 1100110000@8 1111001100@9 1000100000@10 1001101000@11 1101011100@12 1010111000@13 1010111100@15 1101111000@16 1110011000@17 1110001000@18 1010100000@19 1011111000@20 1001110000@21 1111010100@22 1111110000@23 1011000000@24 1111011010@25 1101011000@26 1011011100@27 10@29 1111111110@30 1100000000@31
+P=10 s=1010000000 (period 10) reads *0*0111111  states 6082  far west 155 1111101110@1 1100110000@2 1111001100@3 1000100000@4 1001101000@5 1101011100@6 1010111000@7 1010111100@9 1101111000@10 1110011000@11 1110001000@12 1010100000@13 1011111000@14 1001110000@15 1111010100@16 1111110000@17 1011000000@18 1111011010@19 1101011000@20 1011011100@21 10@23 1111111110@24 1100000000@25 1111111100@26 1000000000@27 1111110100@28 1110100000@29 1111111000@30 1010000000@31
+P=10 s=1110100000 (period 10) reads ***0*11111  states 9178  far west 155 1111111000@1 1010000000@2 1111101110@3 1100110000@4 1111001100@5 1000100000@6 1001101000@7 1101011100@8 1010111000@9 1010111100@11 1101111000@12 1110011000@13 1110001000@14 1010100000@15 1011111000@16 1001110000@17 1111010100@18 1111110000@19 1011000000@20 1111011010@21 1101011000@22 1011011100@23 10@25 1111111110@26 1100000000@27 1111111100@28 1000000000@29 1111110100@30 1110100000@31
+P=10 s=1111111000 (period 10) reads *******011  states 13081  far west 155 1010000000@1 1111101110@2 1100110000@3 1111001100@4 1000100000@5 1001101000@6 1101011100@7 1010111000@8 1010111100@10 1101111000@11 1110011000@12 1110001000@13 1010100000@14 1011111000@15 1001110000@16 1111010100@17 1111110000@18 1011000000@19 1111011010@20 1101011000@21 1011011100@22 10@24 1111111110@25 1100000000@26 1111111100@27 1000000000@28 1111110100@29 1110100000@30 1111111000@31
+P=10 s=1111110100 (period 10) reads ******0*00  states 19085  far west 155 1110100000@1 1111111000@2 1010000000@3 1111101110@4 1100110000@5 1111001100@6 1000100000@7 1001101000@8 1101011100@9 1010111000@10 1010111100@12 1101111000@13 1110011000@14 1110001000@15 1010100000@16 1011111000@17 1001110000@18 1111010100@19 1111110000@20 1011000000@21 1111011010@22 1101011000@23 1011011100@24 10@26 1111111110@27 1100000000@28 1111111100@29 1000000000@30 1111110100@31
+P=10 s=1111111100 (period 10) reads ********01  states 46249  far west 155 1000000000@1 1111110100@2 1110100000@3 1111111000@4 1010000000@5 1111101110@6 1100110000@7 1111001100@8 1000100000@9 1001101000@10 1101011100@11 1010111000@12 1010111100@14 1101111000@15 1110011000@16 1110001000@17 1010100000@18 1011111000@19 1001110000@20 1111010100@21 1111110000@22 1011000000@23 1111011010@24 1101011000@25 1011011100@26 10@28 1111111110@29 1100000000@30 1111111100@31
+P=10 s=1111101110 (period 10) reads *****0***0  states 3553  far west 155 1100110000@1 1111001100@2 1000100000@3 1001101000@4 1101011100@5 1010111000@6 1010111100@8 1101111000@9 1110011000@10 1110001000@11 1010100000@12 1011111000@13 1001110000@14 1111010100@15 1111110000@16 1011000000@17 1111011010@18 1101011000@19 1011011100@20 10@22 1111111110@23 1100000000@24 1111111100@25 1000000000@26 1111110100@27 1110100000@28 1111111000@29 1010000000@30 1111101110@31
+P=10 s=1111111110 (period 10) reads *********0  states 65920  far west 155 1100000000@1 1111111100@2 1000000000@3 1111110100@4 1110100000@5 1111111000@6 1010000000@7 1111101110@8 1100110000@9 1111001100@10 1000100000@11 1001101000@12 1101011100@13 1010111000@14 1010111100@16 1101111000@17 1110011000@18 1110001000@19 1010100000@20 1011111000@21 1001110000@22 1111010100@23 1111110000@24 1011000000@25 1111011010@26 1101011000@27 1011011100@28 10@30 1111111110@31
+P=10 s=1111111111 (period 1) reads **********  states 81920  far west 2 1@2
+done P=10 W=13 part 0/1 traps 10
+W= 0 ticks 400000 black share 0.49923 (second half 0.50080, one sd 0.00079) ring states seen 0 of 2^0, longest repeat 24 (period 10)
+W= 1 ticks 400000 black share 0.50018 (second half 0.50043, one sd 0.00079) ring states seen 2 of 2^1, longest repeat 23 (period 4)
+W= 2 ticks 400000 black share 0.50018 (second half 0.50043, one sd 0.00079) ring states seen 2 of 2^2, longest repeat 23 (period 4)
+W= 3 ticks 400000 black share 0.50041 (second half 0.50065, one sd 0.00079) ring states seen 6 of 2^3, longest repeat 24 (period 10)
+W= 5 ticks 400000 black share 0.49938 (second half 0.49737, one sd 0.00079) ring states seen 32 of 2^5, longest repeat 23 (period 9)
+W= 8 ticks 400000 black share 0.49993 (second half 0.49951, one sd 0.00079) ring states seen 256 of 2^8, longest repeat 25 (period 37)
+W=12 ticks 400000 black share 0.49818 (second half 0.49785, one sd 0.00079) ring states seen 4096 of 2^12, longest repeat 23 (period 1)
+W=20 ticks 400000 black share 0.50185 (second half 0.50066, one sd 0.00079) ring states seen 331492 of 2^20, longest repeat 24 (period 29)
+W=40 ticks 400000 black share 0.49887 (second half 0.50028, one sd 0.00079) ring states seen 400000 of 2^40, longest repeat 25 (period 20)
+00000101 19 cells return after 4 ticks at phases [0, 1, 2, 3, 4, 5, 6, 7] ; every column from 1 on repeats every 4 ticks
+00011101 no return of 19 cells after 4 ticks ; every column from 3 on repeats every 4 ticks
+00011111 19 cells return after 4 ticks at phases [0, 2, 4, 6] ; every column from 2 on repeats every 4 ticks
+00111101 no return of 19 cells after 4 ticks ; every column from 4 on repeats every 4 ticks
+00111111 no return of 19 cells after 4 ticks ; every column from 6 on repeats every 4 ticks
+00000001 no return of 19 cells after 4 ticks ; every column from 5 on repeats every 4 ticks
+00000011 no return of 19 cells after 4 ticks ; every column from 7 on repeats every 4 ticks
+01111111 no return of 19 cells after 4 ticks ; every column from 8 on repeats every 4 ticks

@@ -1,0 +1,8 @@
+Lean 4.35.0, kit main a2dbf4d, 2 January 2027. Core Lean, no Mathlib, no warnings.
+  Rule30RingEdges.lean        builds as a kit module, leanchecker passes
+  Rule30FiniteRightSide.lean  builds as a kit module, leanchecker passes
+  Check.lean                  passes: an 11-tick clock whose ring does not return sooner, the 155 cells of the 10-tick clock with the controls 31 and 5,
+                              a three-cell ring in place of the right half, the deadline for a centre of period 2
+  RingSize.lean               passes on the two modules of S75 (kit pull request #996). On a2dbf4d one helper of theirs has left the kit
+                              (Rule30FiniteConfigs.periodic_left_all), so a private copy was put in for this check.
+Axioms: column_iff and clock of Rule30FiniteRightSide use propext and Quot.sound, every other headline propext, Classical.choice and Quot.sound.

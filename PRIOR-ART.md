@@ -3909,3 +3909,32 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   defines its front by the seed's eventual diagonal clocks. Our reference is a specified ordinary
   periodic row. Targeted web queries on period 31, mirror prediction and 4/13 gave no additional
   usable source. This is a scoped overlap check, not a claim of priority or a full portal essay review.
+
+## P264 · 2027-01-02 · Rings beside the columns that the right half alone excludes (M406)
+
+- **Ours.** [Rings beside columns](research/phase2/growing-ring/edges/README.md). KERNEL CHECKED: let every right half make what a repeating column sees of it repeat
+  (`RightHalfForces`). Then a finite change of some row that repeats in space has this column, and every column to its west repeats. Every clock
+  that is white at each P-th tick, P ≥ 10, stands at such an edge, and the least spatial periods have no bound. No machine with finitely many
+  states in place of the right half gives a repeating column. PROOF-SKETCH: a ring of N cells has lost (t/2 + o(1)) κ^N of its states after t ticks.
+  COMPUTED: 44 ring sizes whose edge can stand still, and exact paces of edges.
+- **Known, the two halves of the theorem.** Vieira's `Rule30WestwardChains` (`excluded` with a leftmost black cell, `realized` with an infinite west) and small13999's `Rule30RightHalfReach` (`reach`: excluded by every right half, or alone in some row). Neither has a row that
+  repeats in space, and neither has a finite change of one.
+- **Known, the ten-tick clock.** Our S25, `Rule30NineTenthsRing`: the whole west of 1⁹0 is one film of 155 columns, and every ring with these counts
+  has a multiple of 155 cells. So `clock` is new from P = 11 on.
+- **Known, rings and locks beside short words.** Bosdure's `Rule30EtherWallWitness`: the 7-ring beside 0001, 0011, 0111 and 01, there with a finite
+  right half. Beside 01 the rings have 7, 84, 155 and 728 cells, complete to 48 ticks (K79, K87). The walk west from a clock and what it sees is used in
+  K87 and R132. Locks beside 01: Lowry (P23, P26, P27), Quint and Gemini, our `Rule30SidewaysLocks`. Ring phantoms: M231, M233.
+- **Known, long black runs.** `Rule30FiniteBlackRuns`, Cappallo's `Rule30NineBlackWall` and the thirty words of `Rule30StripCertificateTable` are exclusions.
+  We add the rings that they need.
+- **Known, edges.** Our `Rule30MovingWall` (5/19 on 100100000 and 2/9 on 1010000, for some changes), Cappallo's `Rule30EtherTiles` (1000), Perez Morales's
+  `Rule30EtherThreeErosion` (100111110000), the table of M401, and 4/13 (P263). New in our records: 3/14 on 10100000000.
+- **Known, merging.** Wolfram, [Random Sequence Generation by Cellular Automata](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf)
+  (1986), page 151, has κ³ = κ² + 2 with C. and R. Feynman for the predecessors after one tick, and page 153 the measured 0.61 (N + 1) for the loops.
+  [NKS, page 1087](https://wolframscience.com/nksonline/page-1087c/) has about 2^(0.63 N). P13 and P14 have the corrected condition on runs. I found no
+  source for the rate at later ticks, nor for a link between the two numbers. Nearest: [Koller and Hudcová](https://arxiv.org/abs/2508.09768) count rows
+  that reach a cycle of given length after a given time. I have not read their last part.
+- **Known, finite machines.** Grootenhuis's `Rule30MachineFolds` has machines that watch an ordinary row. Condrey's `Rule30DrivenLeftWindows` and the
+  kit's `Rule30DrivenLeft` have a prescribed column in place of the right half. Dyer (R30-20261126-544d72) has automata that read the initial word.
+- **Found by.** KIT.md, KIT-INDEX.md, PORTAL.md, both prior-art files, DISCOVERIES.md, the ledger archives, the module texts at kit main `a2dbf4d` and
+  the titles of the open pull requests, under ring, edge, lock, clock, black run, machine, finitely many states, predecessor, merge and cycle length.
+  Only the number 155 led to S25 and K87. Searches by words had missed both. Search by a number that the result produces.

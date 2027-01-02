@@ -159,6 +159,10 @@ The geometric target for period two is smaller than an unbounded gap. Three cons
 - In G the least weight is the one-in-seven row's (AIOvernight; PRIOR-ART P1). In the trap's gap language it has
   slope about 0.275 a tick to H = 180, while every periodic row there weighs 0.44 or more: the cheapest words are
   cheap through transients (M6, M21).
+- Every word that the right half alone excludes does occur at the centre of a finite change of some row that repeats in space
+  (M406, Lean). So these exclusions rest on the white left side. Beside every other word some right half never settles (the kit's
+  `Rule30RightHalfReach`). There a proof has to use that the right half is finite, or more of the white left side than Jen's theorem.
+  Counting the states of the right half is not enough: a machine with about log₂ t bits can hold a column still. [Rings beside columns](research/phase2/growing-ring/edges/README.md)
 - Every right half is in a closed set of 777 windows from white sample 35 (S18); 48 clean readings certify the trap
   (S15); no right half kicks once in four for ever (S18).
 - [Swap choices](research/wheel/swap-choices.md) (R244–R245). From a white block boundary the kit’s

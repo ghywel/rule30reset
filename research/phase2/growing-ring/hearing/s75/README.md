@@ -90,4 +90,5 @@ Yes, as far as I found ([P257, P258, P260–P262](../../../../../PRIOR-ART.md)),
 | [assembly/assemble.sh](assembly/assemble.sh) | lays out the packet |
 | [replay.py](replay.py), [read-pictures.wl](read-pictures.wl) | the replay from the rule alone; what the pictures show |
 | [healing.py](healing.py) | rows that heal: why there are none at period 8 and some at period 10 |
+| [Rings beside columns](../../edges/README.md) | 42 more sizes at which the theorem fails, and why there is no largest one (M406) |
 | [M401's page](../route2/review/README.md) | the first proof, the table of all repeating rows up to period 12, the programs for 9 and 12 |

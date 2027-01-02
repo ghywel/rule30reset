@@ -689,8 +689,33 @@ least common period 36 at every pair from eight cells beside black and seventeen
 finitely many cells. At most one column can then ever repeat, as Jen showed for white in 1986. A row that runs into the
 checkerboard is the exception: there every column becomes constant. For every multiple of 7 or 11 the theorem fails. On the
 classic ether one changed cell can stand still for ever, and every column to its left goes on repeating. What decides is which
-way the first disagreement with the background goes. Spatial periods 9 and 12 are open. **KERNEL CHECKED** · 1 Jan 2027 ·
+way the first disagreement with the background goes. Spatial periods 9 and 12 are open.
+It fails at 42 more sizes (**COMPUTED**), and there is no largest one ([M406](research/phase2/growing-ring/edges/README.md)). **KERNEL CHECKED** · 1 Jan 2027 ·
 [M401, Jen's theorem on other backgrounds](research/phase2/growing-ring/hearing/route2/review/README.md).
+
+### Why can the right half alone exclude some centre words?
+
+**Because those words need a row that repeats in space on their left.** Take a word such that every right half, whatever it is,
+makes what the centre sees of it repeat. Then finitely many cells of some row that repeats in space can be changed so that the
+word occurs, and every column to its west repeats. With white on the left it cannot occur. The thirty words of the kit's
+certificate table need only eight such rows, of 7 to 689 cells. The clocks that are white at each P-th tick need rows without a
+largest size. This came from asking whether rings are more than a toy. **KERNEL CHECKED** · **COMPUTED** the eight rows ·
+2 Jan 2027 · [M406, rings beside columns](research/phase2/growing-ring/edges/README.md).
+
+### Why does a ring of N cells come back after about 2^(0.62 N) ticks?
+
+**Because it forgets at a constant rate.** In each tick a ring loses about κ^N/2 of its 2^N states, where κ³ = κ² + 2. With this
+rate the birthday count gives a mean loop near 2^(0.619 N), and nothing is fitted. Wolfram measured 0.61 (N + 1) in 1986. On the
+infinite line two rows that differ in finitely many cells never become equal. **PROOF-SKETCH** the rate · **MEASURED** the loops ·
+2 Jan 2027 · [M406, rings forget at a constant rate](research/phase2/growing-ring/edges/README.md#rings-forget-at-a-constant-rate).
+
+### Can a finite machine take the place of the right half?
+
+**Not beside a repeating column.** Let a machine with finitely many states read the last cell of a left half with finitely many
+black cells, and answer for everything to its right. Then no column repeats, unless all stays white. A machine that only counts
+the ticks does give a repeating column, and it needs about log₂ t bits. The true right half has room for t bits. So counting
+states does not settle Problem 1. **KERNEL CHECKED** · 2 Jan 2027 ·
+[M406, a finite right side](research/phase2/growing-ring/edges/README.md#a-finite-right-side).
 
 ### Can an expanding row approach a rational number and still retain its history?
 

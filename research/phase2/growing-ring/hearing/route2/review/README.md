@@ -104,7 +104,7 @@ The ninth table is for the 28-cell pattern of Route 2: west at 1, or east at 6.
   12 cells, 268 run into a decided one.
 * On the four open backgrounds all 6,120 finite changes I ran for 6,000 ticks went west: at 0.23 to 0.28 cells a tick on
   100100000 and at 0.09 to 0.26 on 100100000000 (**MEASURED**, [far.cpp](tools/far.cpp)). I expect the theorem to hold at 9
-  and 12. Borders with other repeating rows do not hold the change either ([border.cpp](tools/border.cpp)).
+  and 12. (Taken back on 2 January: such runs also miss edges that do stand still, see [M406](../../../edges/README.md).) Borders with other repeating rows do not hold the change either ([border.cpp](tools/border.cpp)).
 
 ### A deadline of 75 ticks
 

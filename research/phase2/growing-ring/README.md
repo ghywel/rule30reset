@@ -5,6 +5,7 @@
 [Arithmetic and information](arithmetic.md) · [The two phases](phase.md) ·
 [How many mismatches survive?](sparse.md) · [What the last cell can tell](hearing/README.md) (M396) ·
 [Three or more added cells and the sharp 4/13 speed](rifts/README.md) (R553–557) ·
+[Rings beside columns, and what they say about ordinary Rule 30](edges/README.md) (M406) ·
 [Interactive examples](rifts/index.html) · [Replay](#reproduction)
 
 **With one inserted black cell, the choice of seam decides whether every fixed column settles or none of them do.**
