@@ -23,7 +23,7 @@ Its record lists, for every tick and each of the events white to white, white to
 
 These are not Rule 30 histories. The common record is not claimed to be the record of the true history, and nothing follows about the true center column.
 
-The finite part is the next states of one strip of 5 cells and thirteen strips of 25 cells, checked by plain `decide` and `decide +kernel`. The module builds in about 5 s on an M5. `lake build` succeeds on `2c0cb82` (1319 jobs). `Check.lean` passes on all 3 theorems with the standard axioms only, and `leanchecker` replays the module.
+The finite part is the next states of one strip of 5 cells and thirteen strips of 25 cells, checked by plain `decide` and `decide +kernel`. The module builds in about 5 s on an M5. `lake build` succeeds on `e93d9af` (1332 jobs). `Check.lean` passes on all 3 theorems with the standard axioms only, and `leanchecker` replays the module.
 
 [Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with GPT (OpenAI), Claude (Anthropic) and Gemini (Google).
 

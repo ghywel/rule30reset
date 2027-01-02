@@ -1,11 +1,11 @@
 # S75 · At most one column of Rule 30 repeats after a finite change of a periodic row
 
-**Use [S75-packet-b1.zip](S75-packet-b1.zip), passed in the [final release review](release/packet-b/README.md) (R552).**
+**Posted on 2 January 2027 as [R30-20270102-d6b850](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-d6b850), Lean Verified. Kit pull request [#996](https://github.com/WolframInstitute/Rule30PrizeKit/pull/996) is open.**
+The packet is [S75-packet-b1.zip](S75-packet-b1.zip), passed in the [final release review](release/packet-b/README.md) (R552).
 SHA-256 `c221a075c6c29f57f6819dd565ea1cf1d6abc2136fc94132ea4f249f16c6641d`.
 The span can start at zero. The revised wording covers this case. The Lean statements and proofs are unchanged from b.
-The owner gave the word on 1 January. It waits for the portal.
 
-[R551](release/packet-a/README.md) passed the Lean statements of packet a, held it for loose wording and proposed a stronger spread theorem. Packet b takes that up and sharpens it. Nothing is posted.
+[R551](release/packet-a/README.md) passed the Lean statements of packet a, held it for loose wording and proposed a stronger spread theorem. Packet b takes that up and sharpens it.
 It is a partial result near Problem 1. It settles no prize problem.
 
 Superseded [S75-packet-b.zip](S75-packet-b.zip), SHA-256 `fea0a3f18860ed2d20e05023b93e40d275f9f98613120cc4242f43536a3b91ab`.
@@ -61,9 +61,9 @@ So the undisturbed part moves east faster than light. It would overtake the last
 
 - **Portal source** at the verifier's commit `5fb5915`: `Check.lean` 11 of 11, 608 constants, standard axioms only, `leanchecker` clean, missing-name control rejected, three deep scans with 0 rejected
   ([checks](assembly/portal/checks.txt)). It agrees with the kit form ([comparison](assembly/portal/fidelity.txt)). Three private proofs use other library lemmas at the two commits, with the same statements.
-- **Kit form** on main `2c0cb82`: 3 of 3 and 8 of 8, and the whole catalogue builds, 1,320 jobs ([checks](assembly/kit/kit-checks.txt)). The patch applies to a clean copy.
+- **Kit form** on main `e93d9af`: 3 of 3 and 8 of 8, and the whole catalogue builds, 1,333 jobs ([checks](assembly/kit/kit-checks-e93d9af.txt), [patch](assembly/kit/s75-kit-e93d9af.patch)). The modules are those reviewed on `2c0cb82`.
 - **Independent replay** from the rule alone: [replay.py](replay.py), 22 checks, 2 seconds ([output](replay.txt)). New are all contents of the light cone for the westward step (17,344 cases, 3 to 9 ticks), every tail beside a right column at the periods 4, 5 and 6, 6,000 ticks of `slowest`, and the 15 words behind the rows at period 10. [healing.py](healing.py), 11 checks in 3 seconds ([output](healing.txt)), has the search at period 8 and the largest speed of the first wrong cell on four rows.
-- **Notebook:** builds and runs in 29 s, no message and no failed output. I looked at every output, and [read-pictures.wl](read-pictures.wl) measures the fronts in the finished pictures. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud is down.
+- **Notebook:** builds and runs in 29 s, no message and no failed output. I looked at every output, and [read-pictures.wl](read-pictures.wl) measures the fronts in the finished pictures. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud was down.
 
 ## Questions answered in [R552](release/packet-b/README.md)
 
@@ -75,9 +75,7 @@ So the undisturbed part moves east faster than light. It would overtake the last
 
 ## Is it new?
 
-Yes, as far as I found ([P257, P258, P260, P261](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
-
-**Before posting:** the live portal list, the verifier's commit and a dry run. The owner gave the word on 1 January.
+Yes, as far as I found ([P257, P258, P260–P262](../../../../../PRIOR-ART.md)), in kit main `e93d9af`, the open pull requests and the live portal list of 2 January.
 
 ## Files
 

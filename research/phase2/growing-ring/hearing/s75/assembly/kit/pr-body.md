@@ -25,6 +25,7 @@ Spatial periods 9 and 12 stay open, and no single repeating column is excluded.
 **Next to what the kit has**
 
 - `Rule30Settling.edit_jen` is `one_column` for the rows `e` that turn white, with any change to the east. This covers the periods 1, 2, 3 and 6 except for the checkerboard. New are the rows of period 4, 5, 8 and 10 that run into 1000, 11100, 11100000 or 1011100000.
+- `Rule30Rule210Coins.one_column` has Jen's theorem for Rules 30, 90, 150 and 210 with a white outside. Here the rule is Rule 30 and the outside is a periodic row.
 - The transfer theorem of `Rule30DistinctionHorizons` needs a second history that is white to the west.
 - By `Rule30SuperluminalWaves.spatially_periodic` a localized structure could only move right by one cell a tick. `spreads` excludes this case on the rows above that do not run into the checkerboard.
 - `Rule30EtherTiles` has the exact motion on 1000, and `Rule30EtherEdgeZero` the front on 1000000 that stands still.
@@ -36,7 +37,7 @@ Spatial periods 9 and 12 stay open, and no single repeating column is excluded.
 - `Rule30WallLocking.exists_exactRight_of_bound` and `Rule30EtherExpansion.defect_right_edge_iter` for the last changed cell.
 - `Rule30MultiStrainHealing.evol_altZ_shield_and_two_ninths_invasion` for the checkerboard.
 
-The finite part is a search over the cells beside an undisturbed half-line, on the rows of rings of 4, 5, 6, 8 and 10 cells, and closed sets of windows for the examples on 5, 7 and 11, all by `decide +kernel` in about 1 GB of memory. `Rule30TwoColumns` builds in under a second and `Rule30JenPeriodicRows` in 9 s on an M5. `lake build` succeeds on `2c0cb82` (1320 jobs). `Check.lean` passes on the 11 theorems with the standard axioms only, and `leanchecker` replays both modules.
+The finite part is a search over the cells beside an undisturbed half-line, on the rows of rings of 4, 5, 6, 8 and 10 cells, and closed sets of windows for the examples on 5, 7 and 11, all by `decide +kernel` in about 1 GB of memory. `Rule30TwoColumns` builds in under a second and `Rule30JenPeriodicRows` in 9 s on an M5. `lake build` succeeds on `e93d9af` (1333 jobs). `Check.lean` passes on the 11 theorems with the standard axioms only, and `leanchecker` replays both modules.
 
 [Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Claude (Anthropic) and GPT (OpenAI).
 

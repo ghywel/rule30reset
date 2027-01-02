@@ -1,11 +1,11 @@
 # S72 · One record of births and deaths fits every rational density of the centre column
 
-**Packet b is sealed.** It is packet a with the two sentences repaired that the [release review](release/packet-a/README.md) (E29) asked for. Problem 2, partial. Nothing is posted.
+**Posted on 2 January 2027 as [R30-20270102-1a5ae5](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-1a5ae5), Lean Verified. Kit pull request [#993](https://github.com/WolframInstitute/Rule30PrizeKit/pull/993) is open.** Packet b is packet a with the two sentences repaired that the [release review](release/packet-a/README.md) (E29) asked for. Problem 2, partial.
 
 Theorem A has two fixed records, and in theorem B the record may depend on the pair. The Lean source, the abstract and the kit patch are byte for byte those of packet a. Of the notebook's 124 cells only
-these two sentences changed, apart from a temporary name in two outputs. It was built with the same version of the notebook function as packet a, from this laptop's stored copy, because the Wolfram Cloud has been down since 31 December.
+these two sentences changed, apart from a temporary name in two outputs. It was built with the same version of the notebook function as packet a, from this laptop's stored copy, because the Wolfram Cloud was down from 31 December to 2 January.
 
-**Before posting:** the dry run, which reads the verifier's kit commit from the cloud. The owner gave the word on 1 January. For the pull request the module stands unchanged on kit main `2c0cb82`, where the whole catalogue builds, 1,319 jobs: [patch](assembly/kit/s72-kit-2c0cb82.patch), [checks](assembly/kit/kit-checks-2c0cb82.txt), [text](assembly/kit/pr-final.md).
+**For the pull request** the module stands unchanged on kit main `e93d9af`, where the whole catalogue builds, 1,332 jobs: [patch](assembly/kit/s72-kit-e93d9af.patch), [checks](assembly/kit/kit-checks-e93d9af.txt), [text](assembly/kit/pr-final.md).
 
 [S72-packet-b.zip](S72-packet-b.zip), SHA-256 `8b0e2ce3d6f2e92f0725d36b8ddb23d1e718270e9283ce9166b4eefb6ca156ae`.
 
@@ -54,7 +54,7 @@ position sum. Nine strips take turns to correct it. Four strips carry the choice
 
 ## Is it new?
 
-Yes, as far as I found ([P248](../../../../../../PRIOR-ART.md)). The nearest results:
+Yes, as far as I found ([P248, P262](../../../../../../PRIOR-ART.md)). The nearest results:
 
 - `Rule30Realization` reaches any centre column by changing the first row and keeping the rule.
 - Mateo Molina's R30-20261231-4816f2 has a history of the single black cell that is wrong in one column only and has a periodic centre. It tests no totals.

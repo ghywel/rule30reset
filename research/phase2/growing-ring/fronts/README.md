@@ -103,8 +103,9 @@ gives it an unconditional theorem of its own, for all rows and all times.
 
 ## S73
 
-*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet b](s73/README.md) is sealed
-and passed [final review](s73/release/packet-b/README.md). The owner gave the word on 1 January. Posting waits for the portal.
+*The checkerboard of Rule 30 advances four cells a tick, or at most two on average.* [Packet b](s73/README.md) is posted as
+[R30-20270102-3c0fb8](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-3c0fb8), Lean Verified.
+Kit pull request [#994](https://github.com/WolframInstitute/Rule30PrizeKit/pull/994) is open.
 
 Not in Lean, and named as computed in the essay: three to five flips, the solver's table, the light-speed trees, the single
 cell. The opposite rules 210 and 180 are left out (the kit has `defect_parity_gauge`).

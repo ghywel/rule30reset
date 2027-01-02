@@ -1,6 +1,6 @@
 # S74 · When two neighbouring columns of Rule 30 repeat after fewer than 36 ticks, and why beside a wall they cannot
 
-**Packet b passed the [final release review](release/packet-b/README.md) (R552).** The owner gave the word on 1 January. It waits for the portal. [R551](release/packet-a/README.md) passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording. Nothing is posted.
+**Posted on 2 January 2027 as [R30-20270102-ecd83e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-ecd83e), Lean Verified. Kit pull request [#995](https://github.com/WolframInstitute/Rule30PrizeKit/pull/995) is open.** Packet b passed the [final release review](release/packet-b/README.md) (R552). [R551](release/packet-a/README.md) had passed the Lean proofs of packet a and held the packet for a wrong picture and loose wording.
 
 [S74-packet-b.zip](S74-packet-b.zip), SHA-256 `709e207359de3c816deec110bb6094df19f015513434f6c6c8966c9f2e0cc50f`.
 
@@ -48,9 +48,9 @@ Read backwards, 38 cells of a row are then one of 14 words, and in these the fir
 
 - **Portal source** at the verifier's commit `5fb5915`: `Check.lean` 9 of 9, 718 constants, standard axioms only, `leanchecker` clean, missing-name control rejected, three deep scans with 0 rejected
   ([checks](assembly/portal/checks.txt)). It agrees with the kit form ([comparison](assembly/portal/fidelity.txt)).
-- **Kit form** on main `2c0cb82`: 3 of 3, 5 of 5 and 5 of 5, and the whole catalogue builds, 1,321 jobs ([checks](assembly/kit/kit-checks.txt)). The patch applies to a clean copy.
+- **Kit form** on main `e93d9af`: 3 of 3, 5 of 5 and 5 of 5, and the whole catalogue builds, 1,334 jobs ([checks](assembly/kit/kit-checks-e93d9af.txt), [patch](assembly/kit/s74-kit-e93d9af.patch)). The modules are those reviewed on `2c0cb82`.
 - **Independent replay** from the rule alone: [replay.py](replay.py), 11 checks, 20 seconds ([output](replay.txt)). It finds the three motions by going backwards from random rows, the onset of every pair, both rows with period 36, and no wall with a shorter period up to 14 by brute force.
-- **Notebook:** builds and runs in 35 s, no message and no failed output. I looked at every output and measured the three motions. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud is down.
+- **Notebook:** builds and runs in 35 s, no message and no failed output. I looked at every output and measured the three motions. It was built from this laptop's stored copy of the notebook function, because the Wolfram Cloud was down.
 
 ## Questions answered in [R552](release/packet-b/README.md)
 
@@ -60,9 +60,8 @@ Read backwards, 38 cells of a row are then one of 14 words, and in these the fir
 
 ## Is it new?
 
-Yes, as far as we found ([P254, P258, P261](../../../../../PRIOR-ART.md)), in kit main `2c0cb82`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
-
-**Before posting:** the live portal list with Vieira's essays, the verifier's commit and a dry run. The owner gave the word on 1 January.
+Yes, as far as we found ([P254, P258, P261, P262](../../../../../PRIOR-ART.md)), in kit main `e93d9af`, the open pull requests and the live portal list of 2 January.
+For Vieira's three entries I read the live abstracts and theorem lists beside the kit modules, not the full essays.
 
 ## Files
 

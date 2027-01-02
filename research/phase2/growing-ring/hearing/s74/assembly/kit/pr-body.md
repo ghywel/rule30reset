@@ -30,7 +30,7 @@ Let a diagonal that moves west one cell a tick be black from some tick on.
 - `Rule30FastImage.bm`, `shl_mem`, `shr_mem` and `Rule30RunEnvelopes.checkMask` for sets of words stored as one number.
 - `Rule30WhiteDiagonalSearch.tile36` and `tile36_rule`, `Rule30AutomaticBridge.eq_of_mod_eq`, `Rule30Jen.periodic_mul`, `Rule30CenterLayer.exists_bits`, `Rule30Prize.eventually_const_of_mono`.
 
-The search packs words into large numbers and runs by `decide +kernel`, one value of `p` at a time, in about 1 GB of memory. The three modules build in 6, 1 and 6 s on an M5. `lake build` succeeds on `2c0cb82` (1321 jobs). `Check.lean` passes on 13 theorems, the 11 in the two catalogue rows with `lane_congr` and `lane_of_two`, with the standard axioms only, and `leanchecker` replays the three modules.
+The search packs words into large numbers and runs by `decide +kernel`, one value of `p` at a time, in about 1 GB of memory. The three modules build in 6, 1 and 6 s on an M5. `lake build` succeeds on `e93d9af` (1334 jobs). `Check.lean` passes on 13 theorems, the 11 in the two catalogue rows with `lane_congr` and `lane_of_two`, with the standard axioms only, and `leanchecker` replays the three modules.
 
 [Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 

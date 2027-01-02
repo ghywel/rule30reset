@@ -3856,3 +3856,21 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   black cell no column ends up repeating 35 or more white ticks and then a tail of at most eight. About single words. No overlap.
 - **Found by.** All ten open pull requests at 22:20 UTC on 1 January. Kit main is still `2c0cb82`.
 - **Still to do.** The live portal list, and Vieira's full essays for S74. The portal still answers 503.
+
+## P262 · 2027-01-02 · The live lists on the day S72 to S75 were posted (M405)
+
+- **Portal.** The live list of 09:37 UTC had 797 entries, the same as the stored list of 31 December. So P248 to P260 stand.
+- **Vieira's three entries on white diagonals**, left open in P261. I read the live abstracts and theorem lists of
+  [R30-20261229-aba7a7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-aba7a7),
+  [a7e582](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-a7e582) and
+  [ee909c](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261229-ee909c) beside the kit's `Rule30WhiteDiagonalSearch` and
+  `Rule30PrescribedDiagonals`. They are about one repeating column beside a diagonal that is prescribed or stays white. What [S74](research/phase2/growing-ring/hearing/s74/README.md) says of them
+  holds: `period_36` is the tile of period 36, and the 28 columns of S74's tile are, up to rotation, the kit's four words of period 14. I have
+  not read the full essays.
+- **Kit main `e93d9af`**, 17 commits after `2c0cb82`. New beside P261's modules are two readings that single out Rule 30 and its mirror image (`Rule30CenterRecognition`),
+  Rule 90 worlds with a few special cells (`Rule30MixedOneCell`, `Rule30SpecialBlock`, `Rule30SpecialCell`) and a lemma family for the word
+  0111 (`Rule30PeriodFour0111BlankRepeat`). Nearest to [S75](research/phase2/growing-ring/hearing/s75/README.md) is `Rule30Rule210Coins.one_column`, Jen's theorem for the Rules 30, 90, 150
+  and 210 with a white outside. S75 has Rule 30 and a periodic row outside.
+- **Six new open pull requests**, #986 to #991: the centre traces of all elementary rules, the black density of the mixed Rule 30/90 centre, Rule 30
+  in a bounded window, white padding, blocks that compute in a Rule 90 world, and agreement west of a shared black run. Nearest to S75 is
+  [#988](https://github.com/WolframInstitute/Rule30PrizeKit/pull/988), whose `jen` has one fixed rule at each site and a leftmost black cell. No overlap.

@@ -30,7 +30,7 @@ This pull request leaves Quint’s module unchanged. A separate shortening using
 - `Rule30CheckerboardPerturbationCones`: `flipList`, `evol_lock_of_screened_cluster` and the results for one and two cells.
 - `Rule30TwoColumnNotRegular.evol_clean_right` and `Rule30ZeroBoundaryBarriers.evol_local`.
 
-The finite part is three tables of at most `2 ^ 11` cases and the 42 ticks of `attained`, all by `decide +kernel`. `lake build` succeeds on `2c0cb82` (1320 jobs). `Check.lean` accepted all 14 theorems with the standard axioms only. `leanchecker` replayed both modules.
+The finite part is three tables of at most `2 ^ 11` cases and the 42 ticks of `attained`, all by `decide +kernel`. `lake build` succeeds on `e93d9af` (1333 jobs). `Check.lean` accepted all 14 theorems with the standard axioms only. `leanchecker` replayed both modules.
 
 [Rule 30 Prize entry R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). Gareth Herbert with Claude (Anthropic), GPT (OpenAI) and Gemini (Google).
 

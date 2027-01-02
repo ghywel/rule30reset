@@ -1,6 +1,6 @@
 # S73 · The checkerboard of Rule 30 advances four cells a tick, or at most two on average
 
-**Packet b passed the [R549 final review](release/packet-b/README.md).** Both [R547](release/packet-a/README.md) repairs are closed. The owner gave the word on 1 January. Nothing is posted yet, because the portal is down. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
+**Posted on 2 January 2027 as [R30-20270102-3c0fb8](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-3c0fb8), Lean Verified. Kit pull request [#994](https://github.com/WolframInstitute/Rule30PrizeKit/pull/994) is open.** Packet b passed the [R549 final review](release/packet-b/README.md), with both [R547](release/packet-a/README.md) repairs closed. It is a structural result about arbitrary rows. It settles no prize problem and moves no wall.
 
 [S73-packet-b.zip](S73-packet-b.zip), SHA-256 `f4e089c4a951306848c88d161f89c025c88e56142d25cdec2d92a51ad5aa1df0`. [Packet a](S73-packet-a.zip) was
 `f17d15461f76999ff3b2529e21b90fd1425ffaf394ed20a1a3cf1117353baba6`.
@@ -70,13 +70,12 @@ Only the essay, its notebook and the pull request text. The Lean source, title, 
 
 ## Is it new?
 
-Yes, as far as I found ([P253, P255](../../../../../PRIOR-ART.md)), in kit main `d40b0d7`, the open pull requests of 1 January and the portal list of 31 December with 797 entries.
+Yes, as far as I found ([P253, P255, P262](../../../../../PRIOR-ART.md)), in kit main `e93d9af`, the open pull requests and the live portal list of 2 January.
 
-**Before posting** recheck the live portal and verifier and run dry mode. The owner gave the word on 1 January.
-For the kit use only patch 1 with the [reviewed PR text](release/packet-b/pr-body.md). It stands unchanged on kit main `2c0cb82`,
-where the whole catalogue builds, 1,320 jobs: [patch](assembly/kit/s73-kit-2c0cb82.patch), [checks](assembly/kit/kit-checks-2c0cb82.txt),
+**For the kit** only patch 1 went out, with the [reviewed PR text](release/packet-b/pr-body.md). It stands unchanged on kit main `e93d9af`,
+where the whole catalogue builds, 1,333 jobs: [patch](assembly/kit/s73-kit-e93d9af.patch), [checks](assembly/kit/kit-checks-e93d9af.txt),
 [text](assembly/kit/pr-final.md) with the new build line. The separate R548
-shortening preserves the public helpers. Leave packet b's older second patch out.
+shortening preserves the public helpers and can be offered later. Packet b's older second patch stays out.
 [R547](release/packet-a/Tail.lean) proves in Lean the sharp speed limit of one for every eventually periodic right tail. The essay
 gives the proof in words, and the Lean file is not part of the packet.
 
