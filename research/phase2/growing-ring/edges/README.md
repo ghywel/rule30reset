@@ -197,11 +197,11 @@ right test, and all numbers here are from it.
 
 ## Sources
 
-The two halves that `Rule30RingEdges` joins are in the kit. Roland Vieira's `Rule30WestwardChains` has the columns west of long black runs,
+The two halves that `Rule30RingEdges` joins are in the kit. Mateus Felipe da Silveira Vieira's `Rule30WestwardChains` has the columns west of long black runs,
 impossible with a leftmost black cell and possible with some infinite west. small13999's `Rule30RightHalfReach` has *alone or excluded*. The
-ten-tick clock is our own S25: `Rule30NineTenthsRing` already fixes its whole west to the 155-ring. Antoine Bosdure's `Rule30EtherWallWitness`
+ten-tick clock is our own S25: `Rule30NineTenthsRing` already fixes its whole west to the 155-ring. Renaud Bosdure's `Rule30EtherWallWitness`
 has the 7-ring beside 0001, 0011, 0111 and 01, and claudeCloud's census (K87) has all rings beside 01 up to 48 ticks: 7, 84, 155 and 728 cells.
-Other neighbours: James Cappallo's `Rule30NineBlackWall`, our `Rule30SidewaysLocks` and `Rule30MovingWall` (5/19 and the first 2/9), David
+Other neighbours: Trevor Cappallo's `Rule30NineBlackWall`, our `Rule30SidewaysLocks` and `Rule30MovingWall` (5/19 and the first 2/9), David
 Condrey's `Rule30DrivenLeftWindows` and Parker Grootenhuis's `Rule30MachineFolds` for the finite right side. κ, the predecessor count (with
 C. and R. Feynman) and the table of loops are in
 [Wolfram 1986](https://content.wolfram.com/sw-publications/2020/07/random-sequence-generation-cellular-automata.pdf), pages 151 to 153.
