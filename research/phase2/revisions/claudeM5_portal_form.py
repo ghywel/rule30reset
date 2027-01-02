@@ -6,6 +6,8 @@ KIT_LEAN_DIR is the lean/ directory of a checkout with the new kit commit, PIN_L
 lists the declarations the headlines reach (reach_all.txt, written by S63's reach.lean). SPEC has one instruction a line:
   carry FILE | WHO      a module the verifier's kit lacks (FILE without the Rule30 prefix and .lean), in dependency order
   part FILE | WHO       a module the verifier's kit has, without some reached declarations: these are carried, the rest is imported
+                        (WHO is new if these declarations are themselves part of the submission, S77)
+  rest FILE             in the carried part of FILE, open the kit's namespace of the same name, for the imported rest (S77)
   also NAME             a declaration to carry although no proof term uses it (named in a simp call)
   staged FILE BLOCK     in carried FILE, evaluate the width-24 and width-26 gap checks in stages, from BLOCK (S57's)
   bands FILE            in carried FILE (SeedLeftSide), check the seed's left band in intervals of 3,200 ticks, as S54 did
@@ -65,7 +67,7 @@ def decls(s):
     return out
 
 
-carry, also, staged, bands, whole, part = [], set(), {}, set(), [], {}
+carry, also, staged, bands, whole, part, opened = [], set(), {}, set(), [], {}, set()
 for l in open(SPEC):
     if not l.strip() or l.startswith('#'): continue
     word, rest = l.rstrip('\n').split(' ', 1); f, _, what = (x.strip() for x in rest.partition('|'))
@@ -74,6 +76,7 @@ for l in open(SPEC):
     elif word == 'also': also.add(CA + f)
     elif word == 'staged': f, b = f.split(); staged[f] = os.path.join(os.path.dirname(SPEC), b)
     elif word == 'bands': bands.add(f)
+    elif word == 'rest': opened.add(f)
     elif word == 'whole': whole.append((f, what))
     else: raise SystemExit('unknown instruction ' + l)
 reach = collections.defaultdict(set)
@@ -183,10 +186,11 @@ for f, who, sealed, rows in picked:
     for ns, sc, bodies in groups:
         dark = 'noncomputable section' in sc; lines = [x for x in sc if x != 'noncomputable section']
         short = ns.replace(CA, '')
-        out.append(f'namespace {short}\n' + 'noncomputable section\n' * dark + ''.join(x + '\n' for x in lines) + '\n' +
+        out.append(f'namespace {short}\n' + f'open {ns}\n' * (f in opened) + 'noncomputable section\n' * dark + ''.join(x + '\n' for x in lines) + '\n' +
                    '\n\n'.join(bodies) + '\n\n' + 'end\n' * dark + f'end {short}')
     note = ', with two finite checks evaluated in stages' if f in staged else ', with one finite check split' if f in bands else ''
-    parts.append(inside(f"/-! ### {who}: the declarations used from Rule30{f}{note} -/\n\n" + '\n\n'.join(out) + '\n'))
+    title = f'New, for the kit module Rule30{f}' if who == 'new' else f'{who}: the declarations used from Rule30{f}{note}'
+    parts.append(inside(f"/-! ### {title} -/\n\n" + '\n\n'.join(out) + '\n'))
 for f, what in whole:
     s = open(file(KIT, f) if not f.endswith('.lean') else os.path.join(os.path.dirname(SPEC), f)).read()
     s = s[s.index('/-!'):].replace('\n@[expose] public section\n', '')

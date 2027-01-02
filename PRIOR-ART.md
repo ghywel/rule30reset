@@ -3986,3 +3986,20 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   It reduces the kit's black-phase escape question to two kinds of periodic drivers. No overlap with S76. #1007 and #1008 were closed the same hour.
 - **For S77** I also searched the kit's Mathlib folder `equivalents/`, which P266 had not covered. `FiniteRings` compares the centre of a ring with the ordinary centre for t < n.
   `Preimages` counts preimages on the line. `AllGapContraction` is the kit form of Wan Jiawen's entry in P266. None counts the states that a ring loses.
+
+## P269 · 2027-01-02 · S77 at assembly: what a ring loses in every tick (M409)
+
+- **Ours, new since P266.** [S77](research/phase2/growing-ring/forgetting/s77/README.md). KERNEL CHECKED: for every T each of the first T + 1 ticks loses at least the share 1 − (1 − 2^−L)^⌊N/L⌋ of what the
+  first one loses, with L = 2T + 9. P266 had an error of at most K/N for the sum of t ticks, with no value for K.
+- **Checked on 2 January, 17:50 and 19:35 UTC.** The portal list (810 entries, the same as in P268), searched by the constant, the recurrence, rings without a predecessor,
+  the loss of a tick, and random maps. Kit main `a2dbf4d`. The open pull requests up to [#1013](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1013).
+- **Nearest open pull request.** [#799](https://github.com/WolframInstitute/Rule30PrizeKit/pull/799) `Rule30FinitePreimageCounts` (Katip Kurtuluş with Claude, ChatGPT and Gemini) counts finite rows beside a white left side by
+  their finite preimages, with the same cubic. It is not about rings. #1011, #1012 and #1013, new today, do not overlap.
+- **OEIS**, searched by terms, has neither the number of lost rings (3, 5, 6, 12, 22, 33, 57, 101, … from N = 3 on) nor p(N) (7, 9, 11, 25, 43, 65, …).
+- **Read now, outside.** None of these has the number of rings without a predecessor, or anything about later ticks.
+  - Jen, [Enumeration of Preimages in Cellular Automata](https://www.complex-systems.com/?p=1780) (1989): formulas for the number of predecessors of each finite word on the line, one tick back.
+  - Powley and Stepney, [Counting preimages of homogeneous configurations](https://www-users.york.ac.uk/~ss44/bib/ss/nonstd/jca11.pdf): the predecessors of the all-white and
+    the all-black ring, counted as closed walks in a graph. We count pairs of rings with one successor by the same method.
+  - Wuensche, [Classifying Cellular Automata Automatically](https://users.sussex.ac.uk/~andywu/downloads/papers/cplex.pdf): the share of states without a predecessor, measured.
+  - Koller and Hudcová (P264), now also the last part, in a summary: the rings that reach a loop of a given length after a given number of ticks.
+- **Not read.** Powley's [thesis](https://www.cs.york.ac.uk/nature/group/theses/EdPowley.pdf), too large for our reader, and Gage, Laub and McGarry (P266), whose site does not answer.

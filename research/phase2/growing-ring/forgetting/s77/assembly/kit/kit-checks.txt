@@ -1,0 +1,6 @@
+Rule30RingLoss: pass, 3/3, replay {'constants': 92, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+Rule30PredecessorCounts: fail, 3/3, replay {'constants': 130, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 5 s
+  Check.lean's reason: the module does not import Ruliology.CellularAutomata.Rule30Prize, the official statements: import Rule30PrizeKit
+The same module on kit main, before this change:
+Rule30PredecessorCounts: fail, 2/2, replay {'constants': 76, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 2 s
+  Check.lean's reason: the module does not import Ruliology.CellularAutomata.Rule30Prize, the official statements: import Rule30PrizeKit

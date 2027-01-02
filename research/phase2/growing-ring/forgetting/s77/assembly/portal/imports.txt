@@ -1,0 +1,3 @@
+Ruliology.CellularAutomata.Rule30PredecessorCounts
+Ruliology.CellularAutomata.Rule30Predecessors
+Ruliology.CellularAutomata.Rule30SpatialPeriodLifting

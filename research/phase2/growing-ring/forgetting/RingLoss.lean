@@ -1,584 +1,395 @@
-import Ruliology.CellularAutomata.Rule30PredecessorCounts
-import Ruliology.CellularAutomata.Rule30Jen
+module
+
+public import Ruliology.CellularAutomata.Rule30PredecessorCounts
+public import Ruliology.CellularAutomata.Rule30SpatialPeriodLifting
 
 /-!
-# Every tick of Rule 30 on a ring loses as many states as the first
+# Rule 30 on a ring goes on losing states at the rate of the first tick
 
-`lost t N` is the number of rings of `N` cells that no ring turns into in `t` ticks.
+A ring is a closed row of `N` cells. Let `lost t N` be the number of rings of `N` cells that no
+ring of `N` cells turns into in `t` ticks.
 
-* `lost_one_exact`: `2 * lost 1 N + 2 * [3 divides N] = 1 + p N`, where `p (N + 3) = p (N + 2) + 2 * p N` and `p` starts with `3, 1, 1`.
-* `every_tick`: `lost t N ≤ t * lost 1 N`, and for fixed `t` the quotient `lost t N / lost 1 N` tends to `t`, with an error of at most
-  a constant divided by `N`.
+* `lost_one`: the first tick loses `(powerSum N + 1) / 2` rings, one less if `3 ∣ N`. Here
+  `powerSum N` is the sum of the `N`-th powers of the roots of `x ^ 3 = x ^ 2 + 2`. Wolfram,
+  *Random Sequence Generation by Cellular Automata* (1986, p. 151), has the growth rate.
+* `every_tick`: no later tick loses more, and each of the ticks `1, …, T + 1` loses at least the
+  share `1 - (1 - 2 ^ -L) ^ (N / L)` of this number, where `L = 2 * T + 9`.
+* `total_loss`: so `t` ticks lose `t * lost 1 N` rings, up to the share
+  `(1 - 2 ^ -L) ^ (N / L)`, where `L = 2 * t + 7`.
 
-Compiles in 3 seconds at the verifier's commit 5fb5915, with the standard axioms only. Draft, not in the style of the kit.
+Proof. A ring that is lost in tick `t + 1` was still reached after `t` ticks, and only from
+rings without a predecessor. So there are at most `lost 1 N` of them. Conversely, let a ring
+without a predecessor contain `word T`. Then each of its next `T + 1` successors has exactly one
+predecessor, because it contains a run of one or four black cells between two white ones. So these
+rings turn into different rings, and each of those is lost in the next tick. Few rings without a
+predecessor avoid the word: cut the ring into slots of `2 * T + 11` cells. Any slot can be
+overwritten so that it contains the word and the ring still has no predecessor (`overwrite`), and
+at most `2 ^ (2 * T + 11)` rings become the same one. In `every_tick` this is done with
+`word (T - 1)`, so there `L = 2 * T + 9`.
 -/
 
+@[expose] public section
+
 namespace Ruliology.CellularAutomata.Rule30RingLoss
+set_option autoImplicit false
+
 open Rule30
+open Rule30SpatialPeriodLifting (oneCodes zeroCodes eval encode wordCode runWord word_class
+  eval_word step_encode)
 
-/-- `t` ticks on a ring. -/
-def run : Nat → List Bool → List Bool
-  | 0, x => x
-  | t + 1, x => step (run t x)
+/-- Some ring of `N` cells turns into `y` in `t` ticks. -/
+def reached (t N : Nat) (y : List Bool) : Bool := (regs N).any fun x => Nat.repeat step t x == y
 
-/-- Some ring turns into `y` in `t` ticks. -/
-def reached (t : Nat) (y : List Bool) : Bool := (regs y.length).any fun x => run t x == y
+/-- The number of rings of `N` cells that no ring of `N` cells turns into in `t` ticks. -/
+def lost (t N : Nat) : Nat := (regs N).countP fun y => !reached t N y
 
-/-- The number of rings of `N` cells that no ring turns into in `t` ticks. -/
-def lost (t N : Nat) : Nat := (regs N).countP fun y => !reached t y
+/-! ### Which rings a tick loses -/
 
-theorem length_run (x : List Bool) : ∀ t, (run t x).length = x.length
+private theorem repeat_mem {N : Nat} {x : List Bool} (h : x ∈ regs N) :
+    ∀ t, Nat.repeat step t x ∈ regs N
+  | 0 => h
+  | t + 1 => mem_regs.2 ((length_step _).trans (mem_regs.1 (repeat_mem h t)))
+
+private theorem repeat_step (x : List Bool) :
+    ∀ t, Nat.repeat step t (step x) = Nat.repeat step (t + 1) x
   | 0 => rfl
-  | t + 1 => (length_step _).trans (length_run x t)
+  | t + 1 => congrArg step (repeat_step x t)
 
-theorem run_add (x : List Bool) (s : Nat) : ∀ t, run (s + t) x = run t (run s x)
-  | 0 => rfl
-  | t + 1 => congrArg step (run_add x s t)
+private theorem reached_iff {t N : Nat} {y : List Bool} :
+    reached t N y = true ↔ ∃ x ∈ regs N, Nat.repeat step t x = y := by
+  simp [reached]
 
-theorem reached_iff {t : Nat} {y : List Bool} : reached t y = true ↔ ∃ x, run t x = y := by
-  simp only [reached, List.any_eq_true, mem_regs, beq_iff_eq]
-  exact ⟨fun ⟨x, _, h⟩ => ⟨x, h⟩, fun ⟨x, h⟩ => ⟨x, by rw [← h, length_run], h⟩⟩
+private theorem reached_succ {t N : Nat} {y : List Bool} (h : reached (t + 1) N y = true) :
+    reached t N y = true := by
+  obtain ⟨x, hx, rfl⟩ := reached_iff.1 h
+  exact reached_iff.2 ⟨step x, repeat_mem hx 1, repeat_step x t⟩
 
-/-- Each ring has one successor: a count over rings is the sum of the counts over the predecessors of each ring. -/
-theorem sum_into (N : Nat) (p : List Bool → Bool) :
-    ((regs N).map fun z => (regs N).countP fun x => p x && step x == z).sum = (regs N).countP p := by
-  rw [sum_countP_swap, ← sum_map_ite]
-  congr 1
-  apply List.map_congr_left
-  intro x hx
-  have hs : step x ∈ regs N := mem_regs.2 (by rw [length_step]; exact mem_regs.1 hx)
-  have one := (nodup_regs N).count (a := step x)
-  rw [ite_eq_left hs] at one
-  cases p x
-  · simp
-  · rw [← one]
-    exact List.countP_congr fun y _ => by rw [Bool.true_and, beq_iff_eq, beq_iff_eq, eq_comm]
+private theorem reached_one {N : Nat} {w : List Bool} (hN : 1 ≤ N) (hw : w ∈ regs N) :
+    reached 1 N w = false ↔ predCount w = 0 := by
+  obtain ⟨L, -, len, mem⟩ := hasPreds w (ne_nil_of_mem_regs hN hw)
+  rw [← len, List.length_eq_zero_iff, List.eq_nil_iff_forall_not_mem, ← Bool.not_eq_true,
+    reached_iff]
+  simp only [mem, mem_regs, mem_regs.1 hw, Nat.repeat]
+  exact ⟨fun h x hx => h ⟨x, hx⟩, fun h ⟨x, hx⟩ => h x hx⟩
 
-/-- The rings that turn into `z` and were themselves reached in `t` ticks. -/
-def into (N t : Nat) (z : List Bool) : Nat := (regs N).countP fun x => reached t x && step x == z
+/-- The rings that are lost in tick `t + 1`. -/
+private theorem lost_succ (t N : Nat) : lost (t + 1) N =
+    lost t N + (regs N).countP fun y => reached t N y && !reached (t + 1) N y := by
+  rw [lost, List.countP_eq_countP_filter_add _ _ (reached t N), List.countP_filter,
+    List.countP_filter, Nat.add_comm, lost]
+  congr 1 <;> refine List.countP_congr fun y _ => ?_
+  · have := @reached_succ t N y
+    cases h : reached t N y <;> cases h' : reached (t + 1) N y <;> simp_all
+  · rw [Bool.and_comm]
 
-theorem into_pos {N t : Nat} {z : List Bool} (hz : z ∈ regs N) : reached (t + 1) z = true ↔ 0 < into N t z := by
-  rw [reached_iff, into, List.countP_pos_iff]
-  constructor
-  · rintro ⟨x, rfl⟩
-    refine ⟨run t x, mem_regs.2 ?_, by simp [run, reached_iff.2 ⟨x, rfl⟩]⟩
-    rw [← mem_regs.1 hz, length_run, length_run]
-  · rintro ⟨x, _, h⟩
-    rw [Bool.and_eq_true, beq_iff_eq, reached_iff] at h
-    obtain ⟨⟨w, rfl⟩, rfl⟩ := h
-    exact ⟨w, rfl⟩
+/-- A ring that is lost in tick `t + 1` comes from a ring without a predecessor. -/
+private theorem lost_succ_le (t N : Nat) : lost (t + 1) N ≤ lost t N + lost 1 N := by
+  rw [lost_succ]
+  refine Nat.add_le_add_left ?_ _
+  rw [lost, List.countP_eq_length_filter, List.countP_eq_length_filter,
+    ← List.length_map (as := List.filter (fun y => !reached 1 N y) _) (f := Nat.repeat step t)]
+  refine ((nodup_regs N).sublist List.filter_sublist).length_le_of_subset fun y hy => ?_
+  simp only [List.mem_filter, Bool.and_eq_true, Bool.not_eq_true'] at hy
+  obtain ⟨w, hw, rfl⟩ := reached_iff.1 hy.2.1
+  refine List.mem_map.2 ⟨w, List.mem_filter.2 ⟨hw, ?_⟩, rfl⟩
+  rw [Bool.not_eq_true', ← Bool.not_eq_true]
+  intro h
+  obtain ⟨v, hv, rfl⟩ := reached_iff.1 h
+  exact Bool.false_ne_true (hy.2.2.symm.trans (reached_iff.2 ⟨v, hv, (repeat_step v t).symm⟩))
 
-/-- What one more tick loses: of all predecessors of a ring that are still there, one is kept. -/
-theorem lost_succ (t N : Nat) : lost (t + 1) N = lost t N + ((regs N).map fun z => into N t z - 1).sum := by
-  have total (s : Nat) : (regs N).countP (reached s) + lost s N = (regs N).length := by
-    rw [List.length_eq_countP_add_countP (reached s)]
-    simp [lost]
-  have a := total t
-  have b := total (t + 1)
-  have c : (regs N).countP (reached t) = ((regs N).map fun z => into N t z - 1).sum + (regs N).countP (reached (t + 1)) := by
-    rw [← sum_into, ← sum_map_ite, ← sum_map_add]
-    congr 1
-    apply List.map_congr_left
-    intro z hz
-    have := into_pos (t := t) hz
-    show into N t z = _
-    split <;> simp_all <;> omega
-  omega
+/-! ### The transfer maps of a ring -/
 
-theorem lost_zero (N : Nat) : lost 0 N = 0 := by
-  rw [lost, List.countP_eq_zero]
-  intro y _
-  have : reached 0 y = true := reached_iff.2 ⟨y, rfl⟩
-  simp [this]
+/-- The transfer maps of all words: the 41 transformations of `Rule30SpatialPeriodLifting`, where
+a pair of cells is coded as a number. -/
+private def maps : List Fn := (oneCodes ++ zeroCodes).map fun c => Fn.ofFun fun s =>
+  ((eval c (encode s.2 s.1)).val % 2 == 1, 2 ≤ (eval c (encode s.2 s.1)).val)
 
-theorem sum_mono {β : Type} (f g : β → Nat) : ∀ Y : List β, (∀ y ∈ Y, f y ≤ g y) → (Y.map f).sum ≤ (Y.map g).sum
-  | [], _ => Nat.le_refl _
-  | y :: Y, h => by
-    simp only [List.map_cons, List.sum_cons]
-    exact Nat.add_le_add (h y (by simp)) (sum_mono f g Y fun z hz => h z (by simp [hz]))
+private theorem runWord_encode (s : State) :
+    ∀ y, runWord y (encode s.2 s.1) = encode (F y s).2 (F y s).1
+  | [] => rfl
+  | b :: y => by rw [runWord, runWord_encode s y, step_encode]; rfl
 
-theorem lost_one (N : Nat) : lost 1 N = ((regs N).map fun z => into N 0 z - 1).sum := by
-  rw [lost_succ, lost_zero, Nat.zero_add]
+private theorem fn_mem_maps (y : List Bool) : fn y ∈ maps := by
+  refine List.mem_map.2 ⟨wordCode y, List.mem_append.2 ((word_class y).imp And.left And.left),
+    congrArg Fn.ofFun (funext fun s => ?_)⟩
+  rw [eval_word, runWord_encode]
+  rcases F y s with ⟨_ | _, _ | _⟩ <;> rfl
 
-/-- No tick loses more rings than the first. -/
-theorem lost_le (N : Nat) : ∀ t, lost t N ≤ t * lost 1 N
-  | 0 => by rw [lost_zero]; omega
-  | t + 1 => by
-    rw [lost_succ, Nat.succ_mul]
-    refine Nat.add_le_add (lost_le N t) ?_
-    rw [lost_one]
-    refine sum_mono _ _ _ fun z _ => Nat.sub_le_sub_right (List.countP_mono_left fun x _ h => ?_) 1
-    simp only [Bool.and_eq_true] at h ⊢
-    exact ⟨reached_iff.2 ⟨x, rfl⟩, h.2⟩
+/-- The number of predecessors of a ring, from the map of one of its words and that of the rest. -/
+private theorem predCount_mid (A v B : List Bool) :
+    predCount (A ++ (v ++ B)) = ((fn v).comp (fn (B ++ A))).fix := by
+  rw [← predCount_rotate _ A.length, rotate_append, List.append_assoc, predCount_eq, fn_append]
 
+/-! ### A word that leaves one predecessor after each of the next `T + 1` ticks -/
 
-/-! ### What a later tick does not lose -/
+/-- `2 * T` white cells, three black ones, five white ones. -/
+private def word (T : Nat) : List Bool :=
+  List.replicate (2 * T) false ++ [true, true, true, false, false, false, false, false]
 
-theorem into_zero {N : Nat} (hN : 1 ≤ N) {z : List Bool} (hz : z ∈ regs N) : into N 0 z = predCount z := by
-  rw [predCount_eq_countP z (ne_nil_of_mem_regs hN hz), mem_regs.1 hz]
-  refine List.countP_congr fun x _ => ?_
-  have : reached 0 x = true := reached_iff.2 ⟨x, rfl⟩
-  rw [this, Bool.true_and]
-
-/-- Rings with a predecessor count other than one, now and `i` ticks later. -/
-def twice (i N : Nat) : Nat := (regs N).countP fun w => predCount w != 1 && predCount (run i w) != 1
-
-theorem ancestor {N : Nat} (hN : 1 ≤ N) : ∀ {t : Nat} {x : List Bool}, x ∈ regs N → reached t x = false →
-    ∃ i w, i < t ∧ w ∈ regs N ∧ run i w = x ∧ predCount w = 0
-  | 0, x, _, h => by
-    have : reached 0 x = true := reached_iff.2 ⟨x, rfl⟩
-    rw [this] at h; exact absurd h (by decide)
-  | t + 1, x, hx, h => by
-    by_cases e : predCount x = 0
-    · exact ⟨0, x, by omega, hx, rfl, e⟩
-    · obtain ⟨L, -, len, mem⟩ := hasPreds x (ne_nil_of_mem_regs hN hx)
-      obtain ⟨y, hy⟩ : ∃ y, y ∈ L := List.exists_mem_of_length_pos (by omega)
-      obtain ⟨ly, rfl⟩ := (mem y).1 hy
-      have hy' : y ∈ regs N := mem_regs.2 (ly.trans (mem_regs.1 hx))
-      have : reached t y = false := by
-        rw [← Bool.not_eq_true] at h ⊢
-        intro r
-        obtain ⟨w, rfl⟩ := reached_iff.1 r
-        exact h (reached_iff.2 ⟨w, rfl⟩)
-      obtain ⟨i, w, lt, hw, rfl, none⟩ := ancestor hN hy' this
-      exact ⟨i + 1, w, by omega, hw, rfl, none⟩
-
-/-- The rings that a later tick spares come from rings that are counted by `twice`. -/
-theorem spared {N : Nat} (hN : 1 ≤ N) (t : Nat) :
-    (regs N).countP (fun x => !reached t x && decide (2 ≤ predCount (step x))) ≤ ((List.range t).map fun i => twice (i + 1) N).sum := by
-  let P (i : Nat) : List (List Bool) := (regs N).filter fun w => predCount w != 1 && predCount (run (i + 1) w) != 1
-  have := Rule30Jen.length_le_of_subset (l₁ := (regs N).filter fun x => !reached t x && decide (2 ≤ predCount (step x)))
-    (l₂ := (List.range t).flatMap fun i => (P i).map (run i)) ((nodup_regs N).sublist List.filter_sublist) fun x hx => by
-      simp only [List.mem_filter, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hx
-      obtain ⟨hx, no, two⟩ := hx
-      obtain ⟨i, w, lt, hw, rfl, none⟩ := ancestor hN hx no
-      refine List.mem_flatMap.2 ⟨i, List.mem_range.2 lt, List.mem_map.2 ⟨w, List.mem_filter.2 ⟨hw, ?_⟩, rfl⟩⟩
-      have : predCount (run (i + 1) w) ≠ 1 := by show predCount (step (run i w)) ≠ 1; omega
-      simp [none, this]
-  rw [← List.countP_eq_length_filter] at this
-  refine Nat.le_trans this (Nat.le_of_eq ?_)
-  rw [List.length_flatMap]
-  congr 1
-  refine List.map_congr_left fun i _ => ?_
-  rw [List.length_map, twice, List.countP_eq_length_filter]
-
-/-- A later tick loses as many rings as the first one, up to the rings counted by `twice`. -/
-theorem first_le {N : Nat} (hN : 1 ≤ N) (t : Nat) :
-    lost 1 N + lost t N ≤ lost (t + 1) N + ((List.range t).map fun i => twice (i + 1) N).sum := by
-  refine Nat.le_trans ?_ (Nat.add_le_add_left (spared hN t) _)
-  rw [lost_succ t, lost_one, ← sum_into N (fun x => !reached t x && decide (2 ≤ predCount (step x))), Nat.add_assoc, ← sum_map_add, Nat.add_comm]
-  refine Nat.add_le_add_left (sum_mono _ _ _ fun z hz => ?_) _
-  have split : into N 0 z = into N t z + (regs N).countP fun x => !reached t x && step x == z := by
-    show (regs N).countP _ = (regs N).countP _ + _
-    generalize regs N = Y
-    induction Y with
-    | nil => rfl
-    | cons x Y ih =>
-      have : reached 0 x = true := reached_iff.2 ⟨x, rfl⟩
-      simp only [List.countP_cons, this, Bool.true_and] at ih ⊢
-      cases reached t x <;> simp <;> omega
-  by_cases two : 2 ≤ predCount z
-  · have same : ((regs N).countP fun x => (!reached t x && decide (2 ≤ predCount (step x))) && step x == z) =
-        (regs N).countP fun x => !reached t x && step x == z := List.countP_congr fun x _ => by
-      by_cases e : step x = z
-      · simp [e, two]
-      · simp [e]
-    rw [same]; omega
-  · rw [into_zero hN hz]; omega
-
-
-/-! ### A word that leaves one predecessor after `i` ticks -/
-
-/-- Three black cells, with room for `i` ticks. -/
-def word (i : Nat) : List Bool := List.replicate (2 * i) false ++ [false, true, true, true, false, false, false, false, false]
-
-/-- What `i` ticks leave of `word i`. -/
-def rest : Nat → List Bool
-  | 0 => [false, true, true, true, false, false, false, false, false]
-  | i + 1 => lin (false :: false :: rest i)
-
-theorem rest_succ : ∀ i, rest (i + 1) = [false, true, true, false, false, true, false, false, false] ∨
-    rest (i + 1) = [false, true, true, false, true, true, true, true, false]
-  | 0 => .inl rfl
-  | i + 1 => by
-    show lin (false :: false :: rest (i + 1)) = _ ∨ lin (false :: false :: rest (i + 1)) = _
-    rcases rest_succ i with h | h <;> rw [h]
-    · exact .inr rfl
-    · exact .inl rfl
-
-theorem lin_zeros (w : List Bool) : ∀ n, lin (List.replicate (n + 2) false ++ w) = List.replicate n false ++ lin (false :: false :: w)
-  | 0 => rfl
-  | n + 1 => by
-    show rule false false false :: lin (List.replicate (n + 2) false ++ w) = false :: (List.replicate n false ++ _)
-    rw [lin_zeros w n]; rfl
-
-theorem lin_prefix : ∀ m B : List Bool, lin m <+: lin (m ++ B)
+private theorem lin_prefix : ∀ m B : List Bool, lin m <+: lin (m ++ B)
   | _ :: b :: c :: m, B => (List.prefix_cons_inj _).2 (lin_prefix (b :: c :: m) B)
   | [], _ | [_], _ | [_, _], _ => List.nil_prefix
 
-theorem lin_infix {m x : List Bool} (h : m <:+: x) : lin m <:+: lin x := by
-  obtain ⟨A, B, rfl⟩ := h
-  rw [List.append_assoc]
-  induction A with
-  | nil => exact (lin_prefix m B).isInfix
-  | cons _ A ih =>
-    refine ih.trans ?_
-    rw [List.cons_append]
-    generalize A ++ (m ++ B) = l
-    match l with
-    | [] | [_] => exact List.nil_infix
-    | b :: c :: l => exact (List.suffix_cons _ _).isInfix
+private theorem lin_infix {m : List Bool} : ∀ {x : List Bool}, m <:+: x → lin m <:+: lin x
+  | [], h => by rw [List.infix_nil.1 h]; exact List.nil_infix
+  | a :: x, h => by
+    rcases List.infix_cons_iff.1 h with ⟨B, e⟩ | h
+    · exact e ▸ (lin_prefix m B).isInfix
+    · refine (lin_infix h).trans ?_
+      match x with
+      | [] | [_] => exact List.nil_infix
+      | b :: c :: x => exact (List.suffix_cons _ _).isInfix
 
-theorem rest_infix (x : List Bool) : ∀ j k, word (k + j) <:+: x → List.replicate (2 * k) false ++ rest j <:+: run j x
-  | 0, _, h => h
-  | j + 1, k, h => by
-    have := lin_infix (rest_infix x j (k + 1) (by rwa [show k + 1 + j = k + (j + 1) by omega]))
-    rw [show 2 * (k + 1) = 2 * k + 2 by omega, lin_zeros] at this
-    refine this.trans (lin_infix ⟨[(run j x).getLastD false], [(run j x).headD false], ?_⟩)
-    simp [ext]
-
-theorem one_of_const {m y : List Bool} {s : State} (hm : fn m = (s, s, s, s)) (h : m <:+: y) : predCount y = 1 := by
-  obtain ⟨A, B, rfl⟩ := h
-  have const (t : State) (g : Fn) : Fn.comp (t, t, t, t) g = (t, t, t, t) := by
-    have (x : State) : Fn.app (t, t, t, t) x = t := by rcases x with ⟨_ | _, _ | _⟩ <;> rfl
-    simp [Fn.comp, Fn.ofFun, this]
-  have one (t : State) : Fn.fix (t, t, t, t) = 1 := by rcases t with ⟨_ | _, _ | _⟩ <;> decide
-  rw [predCount_eq, fn_append, fn_append, hm]
-  show Fn.fix (Fn.comp ((fn A).app s, (fn A).app s, (fn A).app s, (fn A).app s) (fn B)) = 1
-  rw [const, one]
-
-theorem no_word {i : Nat} {w : List Bool} (hi : 1 ≤ i) (h : predCount (run i w) ≠ 1) : ¬ word i <:+: w := by
-  intro hw
-  have := rest_infix w i 0 (by rwa [Nat.zero_add])
-  obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
-  rcases rest_succ k with e | e <;> rw [e] at this
-  · exact h (one_of_const (s := (false, false)) (by decide) this)
-  · exact h (one_of_const (s := (false, false)) (by decide) this)
-
-
-/-! ### The maps that occur -/
-
-def grow (L : List Fn) : List Fn := (L ++ L.flatMap fun g => [(fn [false]).comp g, (fn [true]).comp g]).eraseDups
-
-/-- All the maps `fn y`: there are 41. -/
-def maps : List Fn := grow (grow (grow (grow (grow (grow (grow (grow [fn []])))))))
-
-theorem maps_closed : ∀ g ∈ maps, (fn [false]).comp g ∈ maps ∧ (fn [true]).comp g ∈ maps := by decide +kernel
-
-theorem mem_maps : ∀ y : List Bool, fn y ∈ maps
-  | [] => by decide +kernel
-  | b :: y => by
-    have := maps_closed _ (mem_maps y)
-    rw [show b :: y = [b] ++ y from rfl, fn_append]
-    cases b
-    · exact this.1
-    · exact this.2
-
-/-! ### Inserting the word -/
-
-/-- Two more cells, one of them perhaps in front, that keep the number of predecessors away from one. -/
-def pad (g : Fn) : List Bool × List Bool :=
-  ([([], [false, false]), ([], [false, true]), ([true], [false]), ([true], [true])].find? fun c =>
-    (g.comp (fn (c.1 ++ word 0 ++ c.2))).fix != 1).getD ([], [false, false])
-
-theorem pad_ok : ∀ g ∈ maps, g.fix ≠ 1 → (g.comp (fn ((pad g).1 ++ word 0 ++ (pad g).2))).fix ≠ 1 := by decide +kernel
-
-theorem pad_length (g : Fn) : (pad g).1.length ≤ 1 ∧ (pad g).1.length + (pad g).2.length = 2 := by
-  have : pad g ∈ [(([] : List Bool), [false, false]), ([], [false, true]), ([true], [false]), ([true], [true])] := by
-    unfold pad
-    cases h : List.find? (fun c : List Bool × List Bool => (g.comp (fn (c.1 ++ word 0 ++ c.2))).fix != 1)
-      [([], [false, false]), ([], [false, true]), ([true], [false]), ([true], [true])] with
-    | none => simp
-    | some c => exact List.mem_of_find?_eq_some h
-  revert this
-  generalize pad g = c
-  intro this
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at this
-  rcases this with rfl | rfl | rfl | rfl <;> decide
-
-theorem fn_word : ∀ i, fn (word i) = fn (word 0)
+private theorem lin_zeros (v : List Bool) : ∀ n,
+    lin (List.replicate (n + 2) false ++ v) = List.replicate n false ++ lin (false :: false :: v)
   | 0 => rfl
-  | i + 1 => by
-    rw [show word (i + 1) = [false, false] ++ word i from rfl, fn_append, fn_word i]
-    decide
+  | n + 1 => by
+    show false :: lin (List.replicate (n + 2) false ++ v) = false :: (List.replicate n false ++ _)
+    rw [lin_zeros v n]
 
-theorem length_word (i : Nat) : (word i).length = 2 * i + 9 := by simp [word]
+private theorem step_infix {m x : List Bool} (h : m <:+: x) : lin m <:+: step x :=
+  lin_infix (h.trans ⟨[x.getLastD false], [x.headD false], by simp [ext]⟩)
 
-/-- The ring `w` with `word i` inserted before cell `j`. -/
-def insert (i j : Nat) (w : List Bool) : List Bool :=
-  w.take j ++ ((pad (fn (w.drop j ++ w.take j))).1 ++ word i ++ (pad (fn (w.drop j ++ w.take j))).2) ++ w.drop j
+/-- Two words with a run of one or four black cells between two white ones. -/
+private def runs : List (List Bool) :=
+  [[false, false, true, false, false, false], [false, true, true, true, true, false]]
 
-theorem predCount_swap (l m : List Bool) : predCount (m ++ l) = predCount (l ++ m) := by
-  rw [← rotate_append, predCount_rotate]
+private theorem one_pred {v x : List Bool} (hv : v ∈ runs) (h : v <:+: x) : predCount x = 1 := by
+  have check : ∀ v ∈ runs, ∀ g ∈ maps, ((fn v).comp g).fix = 1 := by decide +kernel
+  obtain ⟨A, B, rfl⟩ := h
+  rw [List.append_assoc, predCount_mid]
+  exact check v hv _ (fn_mem_maps _)
 
-theorem insert_length {i j N : Nat} {w : List Bool} (hw : w.length = N) (hj : j ≤ N) : (insert i j w).length = N + (2 * i + 11) := by
-  have := (pad_length (fn (w.drop j ++ w.take j))).2
-  simp only [insert, List.length_append, List.length_take, List.length_drop, length_word, hw]
-  omega
+/-- The end of `word T`, and what it becomes as long as there are white cells in front of it. -/
+private def ends : List (List Bool) :=
+  [[true, true, true, false, false, false, false, false],
+    [true, true, false, false, true, false, false, false],
+    [true, true, false, true, true, true, true, false]]
 
-theorem insert_ne (i j : Nat) {w : List Bool} (h : predCount w ≠ 1) : predCount (insert i j w) ≠ 1 := by
-  have h' : (fn (w.drop j ++ w.take j)).fix ≠ 1 := by
-    rw [← predCount_eq, predCount_swap, List.take_append_drop]; exact h
-  have := pad_ok _ (mem_maps _) h'
-  rw [insert, List.append_assoc, predCount_swap, List.append_assoc, predCount_swap, predCount_eq, fn_append]
-  generalize pad (fn (w.drop j ++ w.take j)) = c at this ⊢
-  rwa [fn_append (c.1 ++ word i), fn_append c.1, fn_word, ← fn_append, ← fn_append]
+/-- A ring that contains `2 * k` white cells and one of these words behind them has exactly one
+predecessor after each of the ticks `1, …, k + 1`. -/
+private theorem one_pred_repeat {v : List Bool} (hv : v ∈ ends) :
+    ∀ {j k : Nat} {x : List Bool}, j ≤ k → List.replicate (2 * k) false ++ v <:+: x →
+      predCount (Nat.repeat step (j + 1) x) = 1
+  | 0, _, _, _, h =>
+    have run : ∀ v ∈ ends, lin v ∈ runs := by decide
+    one_pred (run v hv) (step_infix ((List.suffix_append _ _).isInfix.trans h))
+  | j + 1, k + 1, x, hj, h => by
+    have next : ∀ v ∈ ends, lin (false :: false :: v) ∈ ends := by decide
+    rw [← repeat_step]
+    refine one_pred_repeat (next v hv) (Nat.le_of_succ_le_succ hj) ?_
+    rw [← lin_zeros]
+    exact step_infix h
 
-theorem insert_cut (i : Nat) {j N : Nat} {w : List Bool} (hw : w.length = N) (hj : j ≤ N) :
-    (insert i j w).take j = w.take j ∧ (insert i j w).drop (j + (2 * i + 11)) = w.drop j := by
-  have := (pad_length (fn (w.drop j ++ w.take j))).2
-  have l : (w.take j).length = j := by simp; omega
-  constructor
-  · rw [insert, List.append_assoc, List.take_append_of_le_length (by omega), List.take_of_length_le (by omega)]
-  · rw [insert, List.drop_append_of_le_length (by simp [length_word]; omega), List.drop_eq_nil_of_le (by simp [length_word]; omega), List.nil_append]
+private theorem eq_of_step_eq {N : Nat} {x v : List Bool} (hN : 1 ≤ N) (hx : x ∈ regs N)
+    (hv : v ∈ regs N) (one : predCount (step x) = 1) (e : step v = step x) : v = x := by
+  obtain ⟨L, -, len, mem⟩ := hasPreds (step x) (ne_nil_of_mem_regs hN (repeat_mem hx 1))
+  obtain ⟨a, rfl⟩ := List.length_eq_one_iff.1 (len.trans one)
+  have l {u : List Bool} (hu : u ∈ regs N) : u.length = (step x).length :=
+    (mem_regs.1 hu).trans (mem_regs.1 (repeat_mem hx 1)).symm
+  exact (List.mem_singleton.1 ((mem v).2 ⟨l hv, e⟩)).trans
+    (List.mem_singleton.1 ((mem x).2 ⟨l hx, rfl⟩)).symm
 
-theorem insert_inj {i j N : Nat} {w v : List Bool} (hw : w.length = N) (hv : v.length = N) (hj : j ≤ N) (h : insert i j w = insert i j v) :
-    w = v := by
-  rw [← List.take_append_drop j w, ← List.take_append_drop j v, ← (insert_cut i hw hj).1, ← (insert_cut i hw hj).2, h, (insert_cut i hv hj).1,
-    (insert_cut i hv hj).2]
+/-- No other ring turns into the same ring as `w` in at most `T + 1` ticks if `w` contains
+`word T`. -/
+private theorem eq_of_repeat_eq {N T : Nat} {w v : List Bool} (hN : 1 ≤ N) (hw : w ∈ regs N)
+    (hv : v ∈ regs N) (h : word T <:+: w) :
+    ∀ t ≤ T + 1, Nat.repeat step t v = Nat.repeat step t w → v = w
+  | 0, _, e => e
+  | t + 1, ht, e => eq_of_repeat_eq hN hw hv h t (by omega)
+      (eq_of_step_eq hN (repeat_mem hw t) (repeat_mem hv t)
+        (one_pred_repeat (by decide) (Nat.le_of_succ_le_succ ht) h) e)
 
-/-- `word i` starts at cell `k` or `k + 1`. -/
-def hit (i : Nat) (y : List Bool) (k : Nat) : Bool := (word i).isPrefixOf (y.drop k) || (word i).isPrefixOf (y.drop (k + 1))
+/-! ### Overwriting a slot -/
 
-theorem insert_hit (i : Nat) {j N : Nat} {w : List Bool} (hw : w.length = N) (hj : j ≤ N) : hit i (insert i j w) j = true := by
-  have l : (w.take j).length = j := by simp; omega
-  have le := (pad_length (fn (w.drop j ++ w.take j))).1
-  have e : (insert i j w).drop j = (pad (fn (w.drop j ++ w.take j))).1 ++ (word i ++ ((pad (fn (w.drop j ++ w.take j))).2 ++ w.drop j)) := by
-    rw [insert, List.append_assoc, List.drop_append_of_le_length (by omega), List.drop_eq_nil_of_le (by omega)]
-    simp
-  rw [hit, Bool.or_eq_true, List.isPrefixOf_iff_prefix, List.isPrefixOf_iff_prefix, ← List.drop_drop, e]
-  rcases h : (pad (fn (w.drop j ++ w.take j))).1 with _ | ⟨a, _ | ⟨b, r⟩⟩
-  · exact .inl (List.prefix_append _ _)
-  · exact .inr (List.prefix_append _ _)
-  · rw [h] at le; simp at le
+private theorem fn_word : ∀ T, fn (word T) = fn (word 0) ∨ fn (word T) = fn (word 1)
+  | 0 => .inl rfl
+  | 1 => .inr rfl
+  | T + 2 => by
+    rw [show word (T + 2) = [false, false] ++ ([false, false] ++ word T) from rfl, fn_append,
+      fn_append]
+    rcases fn_word T with e | e <;> rw [e] <;> exact .inr (by decide)
 
-theorem count_range {N a b : Nat} {q : Nat → Bool} (h : ∀ k, q k = true → a ≤ k ∧ k < a + b) : (List.range N).countP q ≤ b := by
-  rw [List.countP_eq_length_filter]
-  have := Rule30Jen.length_le_of_subset (l₁ := (List.range N).filter q) (l₂ := List.range' a b)
-    (List.nodup_range.sublist List.filter_sublist) fun k hk => List.mem_range'_1.2 (h k (List.mem_filter.1 hk).2)
-  rwa [List.length_range'] at this
+/-- Every word `u` in a ring without a predecessor can be replaced by one that contains `word T`
+so that the new ring has no predecessor either. -/
+private theorem overwrite (T : Nat) {A u B : List Bool} (h : predCount (A ++ (u ++ B)) = 0) :
+    ∃ a b c, predCount (A ++ (([a] ++ (word T ++ [b, c])) ++ B)) = 0 := by
+  have check : ∀ w ∈ [word 0, word 1], ∀ f ∈ maps, ∀ g ∈ maps, (f.comp g).fix = 0 →
+      ∃ a b c, (((fn [a]).comp ((fn w).comp (fn [b, c]))).comp g).fix = 0 := by decide +kernel
+  rw [predCount_mid] at h
+  obtain ⟨w, hw, e⟩ : ∃ w ∈ [word 0, word 1], fn (word T) = fn w := by simpa using fn_word T
+  obtain ⟨a, b, c, h⟩ := check w hw _ (fn_mem_maps u) _ (fn_mem_maps (B ++ A)) h
+  exact ⟨a, b, c, by rw [predCount_mid, fn_append, fn_append, e, h]⟩
 
-/-- If `w` does not contain the word, the inserted copy is almost the only one. -/
-theorem insert_few {i j N : Nat} {w : List Bool} (hw : w.length = N) (hj : j ≤ N) (no : ¬ word i <:+: w) :
-    (List.range N).countP (hit i (insert i j w)) ≤ 4 * i + 20 := by
-  have len := (pad_length (fn (w.drop j ++ w.take j))).2
-  have l : (w.take j).length = j := by simp; omega
-  have at' (k : Nat) (h : word i <+: (insert i j w).drop k) : j < k + (2 * i + 9) ∧ k < j + (2 * i + 11) := by
-    refine ⟨Classical.byContradiction fun c => no ?_, Classical.byContradiction fun c => no ?_⟩
-    · rw [insert, List.append_assoc, List.drop_append_of_le_length (by omega)] at h
-      have := List.prefix_of_prefix_length_le h (List.prefix_append _ _) (by rw [length_word, List.length_drop]; omega)
-      exact (this.isInfix.trans (List.drop_suffix _ _).isInfix).trans (List.take_prefix _ _).isInfix
-    · obtain ⟨m, rfl⟩ : ∃ m, k = j + (2 * i + 11) + m := ⟨k - (j + (2 * i + 11)), by omega⟩
-      rw [← List.drop_drop, (insert_cut i hw hj).2] at h
-      exact (h.isInfix.trans (List.drop_suffix _ _).isInfix).trans (List.drop_suffix _ _).isInfix
-  refine count_range (a := j - (2 * i + 9)) fun k hk => ?_
-  rw [hit, Bool.or_eq_true, List.isPrefixOf_iff_prefix, List.isPrefixOf_iff_prefix] at hk
-  rcases hk with h | h
-  · have := at' _ h; omega
-  · have := at' _ h; omega
+/-! ### Few rings avoid the word -/
 
+/-- `word T` stands in slot `i`, one cell after its beginning. A slot has `2 * T + 11` cells. -/
+private def marked (T i : Nat) (z : List Bool) : Prop := word T <+: z.drop (i * (2 * T + 11) + 1)
 
-/-! ### Counting in two ways -/
+private instance (T i : Nat) (z : List Bool) : Decidable (marked T i z) :=
+  inferInstanceAs (Decidable (_ <+: _))
 
-/-- The rings of `N` cells whose number of predecessors is not one. -/
-def clean (N : Nat) : Nat := (regs N).countP fun y => predCount y != 1
+/-- The number of rings of `N` cells without a predecessor and without a mark in the first `q`
+slots. -/
+private def clear (T N q : Nat) : Nat :=
+  (regs N).countP fun z => predCount z == 0 && decide (∀ i, i < q → ¬ marked T i z)
 
-theorem sum_const_mul {β : Type} (b : Nat) (p : β → Bool) : ∀ Y : List β, (Y.map fun y => if p y then b else 0).sum = b * Y.countP p
-  | [] => rfl
-  | y :: Y => by
-    simp only [List.map_cons, List.sum_cons, List.countP_cons, sum_const_mul b p Y]
-    split <;> simp [Nat.mul_add, Nat.add_comm]
+private theorem marked_congr {T i : Nat} {A X : List Bool} (Y : List Bool)
+    (h : i * (2 * T + 11) + (2 * T + 11) ≤ A.length) (m : marked T i (A ++ X)) :
+    marked T i (A ++ Y) := by
+  rw [marked, List.drop_append_of_le_length (by omega)] at m ⊢
+  exact (List.prefix_of_prefix_length_le m (List.prefix_append _ _) (by simp [word]; omega)).trans
+    (List.prefix_append _ _)
 
-/-- Few rings have a predecessor count other than one both now and `i` ticks later. -/
-theorem twice_le {i N : Nat} (hi : 1 ≤ i) : N * twice i N ≤ (4 * i + 20) * clean (N + (2 * i + 11)) := by
-  let G (y : List Bool) : Bool := predCount y != 1 && decide ((List.range N).countP (hit i y) ≤ 4 * i + 20)
-  have each (j : Nat) (hj : j ∈ List.range N) : twice i N ≤ (regs (N + (2 * i + 11))).countP fun y => G y && hit i y j := by
-    have hj := List.mem_range.1 hj
-    rw [twice, List.countP_eq_length_filter, List.countP_eq_length_filter, ← List.length_map (f := insert i j)]
-    refine Rule30Jen.length_le_of_subset (nodup_map_of_inj _ ((nodup_regs N).sublist List.filter_sublist) fun w hw v hv h => ?_) fun y hy => ?_
-    · exact insert_inj (mem_regs.1 (List.mem_filter.1 hw).1) (mem_regs.1 (List.mem_filter.1 hv).1) (by omega) h
+/-- At least the share `2 ^ -(2 * T + 11)` of these rings has a mark in the next slot. -/
+private theorem clear_succ {T N q : Nat} (h : q * (2 * T + 11) + (2 * T + 11) ≤ N) :
+    clear T N q + 2 ^ (2 * T + 11) * clear T N (q + 1) ≤ 2 ^ (2 * T + 11) * clear T N q := by
+  let Y := (regs N).filter fun z =>
+    predCount z == 0 && decide (∀ i, i < q → ¬ marked T i z) && decide (marked T q z)
+  have split : clear T N q = Y.length + clear T N (q + 1) := by
+    rw [clear, List.countP_eq_countP_filter_add _ _ fun z => decide (marked T q z),
+      List.countP_filter, List.countP_filter, ← List.countP_eq_length_filter, clear]
+    congr 1
+    refine List.countP_congr fun z _ => ?_
+    simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true', decide_eq_false_iff_not,
+      and_assoc, Nat.lt_succ_iff_lt_or_eq, or_imp, forall_and, forall_eq]
+  have cover : clear T N q ≤ 2 ^ (2 * T + 11) * Y.length := by
+    let Z := Y.flatMap fun z => (regs (2 * T + 11)).map fun u =>
+      z.take (q * (2 * T + 11)) ++ (u ++ z.drop (q * (2 * T + 11) + (2 * T + 11)))
+    have : Z.length = 2 ^ (2 * T + 11) * Y.length := by
+      simp only [Z, List.length_flatMap, List.length_map, length_regs, List.map_const',
+        List.sum_replicate_nat, Nat.mul_comm]
+    rw [← this, clear, List.countP_eq_length_filter]
+    refine ((nodup_regs N).sublist List.filter_sublist).length_le_of_subset fun w hw => ?_
+    simp only [List.mem_filter, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq, mem_regs] at hw
+    obtain ⟨A, u, B, rfl, hA, hu⟩ : ∃ A u B, w = A ++ (u ++ B) ∧
+        A.length = q * (2 * T + 11) ∧ u.length = 2 * T + 11 :=
+      ⟨w.take (q * (2 * T + 11)), (w.drop (q * (2 * T + 11))).take (2 * T + 11),
+        w.drop (q * (2 * T + 11) + (2 * T + 11)),
+        by rw [← List.drop_drop, List.take_append_drop, List.take_append_drop],
+        by simp; omega, by simp; omega⟩
+    obtain ⟨len, no, free⟩ := hw
+    obtain ⟨a, b, c, hz⟩ := overwrite T no
+    have hv : ([a] ++ (word T ++ [b, c])).length = 2 * T + 11 := by simp [word]
+    refine List.mem_flatMap.2 ⟨A ++ (([a] ++ (word T ++ [b, c])) ++ B),
+      List.mem_filter.2 ⟨mem_regs.2 ?_, ?_⟩, List.mem_map.2 ⟨u, mem_regs.2 hu, ?_⟩⟩
+    · simp only [List.length_append, hu, hv] at len ⊢; exact len
+    · simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq]
+      refine ⟨⟨hz, fun i hi m => free i hi (marked_congr _ ?_ m)⟩, ?_⟩
+      · rw [hA, ← Nat.succ_mul]; exact Nat.mul_le_mul_right _ hi
+      · rw [marked, ← List.drop_drop, List.drop_left' hA]
+        exact ⟨[b, c] ++ B, by simp⟩
+    · rw [List.take_left' hA, ← List.drop_drop, List.drop_left' hA, List.drop_left' hv]
+  rw [split, Nat.mul_add, ← split]
+  exact Nat.add_le_add_right cover _
+
+private theorem decay {m n : Nat} {a : Nat → Nat}
+    (h : ∀ q, q < n → a q + (m + 1) * a (q + 1) ≤ (m + 1) * a q) :
+    ∀ q, q ≤ n → (m + 1) ^ q * a q ≤ m ^ q * a 0
+  | 0, _ => by simp
+  | q + 1, hq => by
+    have s := h q hq
+    rw [Nat.succ_mul m (a q), Nat.add_comm] at s
+    have s := Nat.mul_le_mul_left ((m + 1) ^ q) (Nat.le_of_add_le_add_right s)
+    have r := Nat.mul_le_mul_left m (decay h q (Nat.le_of_succ_le hq))
+    rw [Nat.pow_succ, Nat.pow_succ', Nat.mul_assoc, Nat.mul_assoc]
+    exact Nat.le_trans s (by rwa [Nat.mul_left_comm])
+
+private theorem clear_small (T : Nat) {N : Nat} (hN : 1 ≤ N) :
+    (2 ^ (2 * T + 11)) ^ (N / (2 * T + 11)) * clear T N (N / (2 * T + 11)) ≤
+      (2 ^ (2 * T + 11) - 1) ^ (N / (2 * T + 11)) * lost 1 N := by
+  have start : clear T N 0 = lost 1 N := List.countP_congr fun w hw => by
+    rw [Bool.not_eq_true', reached_one hN hw]; simp
+  obtain ⟨m, hm⟩ : ∃ m, 2 ^ (2 * T + 11) = m + 1 :=
+    ⟨_, (Nat.sub_add_cancel Nat.one_le_two_pow).symm⟩
+  rw [hm, Nat.add_sub_cancel, ← start]
+  refine decay (fun i hi => ?_) _ (Nat.le_refl _)
+  rw [← hm]
+  refine clear_succ ?_
+  rw [← Nat.succ_mul]
+  exact Nat.le_trans (Nat.mul_le_mul_right _ hi) (Nat.div_mul_le_self _ _)
+
+/-- The rings without a predecessor that have a mark turn into different rings, and all of these
+are lost in the next tick. -/
+private theorem lost_succ_ge {N t T : Nat} (hN : 1 ≤ N) (ht : t ≤ T + 1) (q : Nat) :
+    lost t N + lost 1 N ≤ lost (t + 1) N + clear T N q := by
+  rw [lost_succ t, Nat.add_assoc]
+  refine Nat.add_le_add_left ?_ _
+  rw [show lost 1 N = _ from
+    List.countP_eq_countP_filter_add _ _ fun w => decide (∃ i, i < q ∧ marked T i w),
+    List.countP_filter, List.countP_filter]
+  have inside {w : List Bool} (h : ∃ i, i < q ∧ marked T i w) : word T <:+: w :=
+    let ⟨_, _, h⟩ := h
+    h.isInfix.trans (List.drop_suffix _ _).isInfix
+  refine Nat.add_le_add ?_ (List.countP_mono_left fun w hw h => ?_)
+  · rw [List.countP_eq_length_filter, List.countP_eq_length_filter,
+      ← List.length_map (f := Nat.repeat step t)]
+    refine (nodup_map_of_inj _ ((nodup_regs N).sublist List.filter_sublist)
+      fun w hw v hv e => ?_).length_le_of_subset fun y hy => ?_
+    · simp only [List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at hw hv
+      exact eq_of_repeat_eq hN hv.1 hw.1 (inside hv.2.2) t ht e
     · obtain ⟨w, hw, rfl⟩ := List.mem_map.1 hy
-      obtain ⟨hw, h⟩ := List.mem_filter.1 hw
-      simp only [Bool.and_eq_true, bne_iff_ne] at h
-      refine List.mem_filter.2 ⟨mem_regs.2 (insert_length (mem_regs.1 hw) (by omega)), ?_⟩
-      simp only [G, Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq]
-      exact ⟨⟨insert_ne i j h.1, insert_few (mem_regs.1 hw) (by omega) (no_word hi h.2)⟩, insert_hit i (mem_regs.1 hw) (by omega)⟩
-  calc N * twice i N = ((List.range N).map fun _ => twice i N).sum := by simp [List.map_const', List.sum_replicate_nat]
-    _ ≤ ((List.range N).map fun j => (regs (N + (2 * i + 11))).countP fun y => G y && hit i y j).sum := sum_mono _ _ _ each
-    _ = ((regs (N + (2 * i + 11))).map fun y => (List.range N).countP fun j => G y && hit i y j).sum := sum_countP_swap _ _ _
-    _ ≤ ((regs (N + (2 * i + 11))).map fun y => if predCount y != 1 then 4 * i + 20 else 0).sum := sum_mono _ _ _ fun y _ => by
-      cases h : G y
-      · simp
-      · simp only [G, Bool.and_eq_true, decide_eq_true_eq] at h
-        simpa [h.1] using h.2
-    _ = (4 * i + 20) * clean (N + (2 * i + 11)) := sum_const_mul _ _ _
+      simp only [List.mem_filter, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hw ⊢
+      refine ⟨repeat_mem hw.1 t, reached_iff.2 ⟨w, hw.1, rfl⟩, Bool.eq_false_iff.2 fun h => ?_⟩
+      obtain ⟨v, hv, e⟩ := reached_iff.1 h
+      rw [← repeat_step] at e
+      have := eq_of_repeat_eq hN hw.1 (repeat_mem hv 1) (inside hw.2.2) t ht e
+      exact Bool.false_ne_true (hw.2.1.symm.trans (reached_iff.2 ⟨v, hv, this⟩))
+  · simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not, decide_eq_true_eq,
+      beq_iff_eq, not_exists, not_and] at h ⊢
+    exact ⟨(reached_one hN hw).1 h.1, h.2⟩
 
-/-! ### The recurrences -/
+/-! ### The law -/
 
-/-- The sum of a weight over all rings. -/
-def total (f : Fn → Nat) (N : Nat) : Nat := ((regs N).map fun y => f (fn y)).sum
+/-- The number of rings that the first tick loses. -/
+theorem lost_one {N : Nat} (hN : 1 ≤ N) :
+    2 * lost 1 N + 2 * (if N % 3 = 0 then 1 else 0) = powerSum N + 1 := by
+  rw [← numWithPreds_zero_eq_powerSum N hN]
+  exact congrArg (2 * · + _) (List.countP_congr fun y hy => by
+    rw [Bool.not_eq_true', reached_one hN hy, beq_iff_eq])
 
-/-- The weight of a ring after one more cell. -/
-def next (f : Fn → Nat) (g : Fn) : Nat := f ((fn [false]).comp g) + f ((fn [true]).comp g)
+private theorem lost_zero (N : Nat) : lost 0 N = 0 := by simp [lost, reached, Nat.repeat]
 
-theorem total_succ (f : Fn → Nat) (N : Nat) : total f (N + 1) = total (next f) N := by
-  have e (b : Bool) (y : List Bool) : fn (b :: y) = (fn [b]).comp (fn y) := fn_append [b] y
-  simp only [total, regs, List.map_append, List.sum_append, List.map_map, next, sum_map_add]
-  congr 2
-  · exact List.map_congr_left fun y _ => congrArg f (e false y)
-  · exact List.map_congr_left fun y _ => congrArg f (e true y)
+/-- Every tick loses as many rings as the first: tick `t + 1` loses at most `lost 1 N` rings, and
+what is missing from this number is at most the share `(1 - 2 ^ -L) ^ (N / L)` of it. -/
+theorem every_tick {t T L N : Nat} (ht : t ≤ T) (hL : L = 2 * T + 9) (hN : 1 ≤ N) :
+    lost (t + 1) N ≤ lost t N + lost 1 N ∧
+    (2 ^ L) ^ (N / L) * (lost t N + lost 1 N - lost (t + 1) N) ≤
+      (2 ^ L - 1) ^ (N / L) * lost 1 N := by
+  refine ⟨lost_succ_le t N, ?_⟩
+  rcases T with _ | T
+  · obtain rfl := Nat.le_zero.1 ht
+    simp [lost_zero]
+  obtain rfl : L = 2 * T + 11 := by omega
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.sub_le_iff_le_add'.2 (lost_succ_ge hN ht _)))
+    (clear_small T hN)
 
-theorem total_congr {f g : Fn → Nat} (h : ∀ m ∈ maps, f m = g m) (N : Nat) : total f N = total g N :=
-  congrArg List.sum (List.map_congr_left fun y _ => h _ (mem_maps y))
-
-theorem total_add (f g : Fn → Nat) (N : Nat) : total (fun m => f m + g m) N = total f N + total g N := sum_map_add _ _ _
-
-theorem total_mul (c : Nat) (f : Fn → Nat) (N : Nat) : total (fun m => c * f m) N = c * total f N := by
-  simp only [total]
-  generalize regs N = Y
-  induction Y with
-  | nil => rfl
-  | cons y Y ih => simp only [List.map_cons, List.sum_cons, ih, Nat.mul_add]
-
-def one (g : Fn) : Nat := if g.fix ≠ 1 then 1 else 0
-
-theorem clean_eq (N : Nat) : clean N = total one N := by
-  rw [clean, ← sum_map_ite]
-  refine congrArg List.sum (List.map_congr_left fun y _ => ?_)
-  simp [one, predCount_eq]
-
-theorem clean_rec (N : Nat) : clean (N + 5) = 3 * clean (N + 2) + 2 * clean (N + 1) + 2 * clean N := by
-  simp only [clean_eq, total_succ, ← total_mul, ← total_add]
-  exact total_congr (by decide +kernel) N
-
-theorem clean_succ : ∀ N, clean (N + 1) ≤ 3 * clean N
-  | 0 | 1 | 2 | 3 | 4 => by decide +kernel
-  | N + 5 => by
-    have a := clean_succ N
-    have b := clean_succ (N + 1)
-    have c := clean_succ (N + 2)
-    have r := clean_rec N
-    have s := clean_rec (N + 1)
-    simp only [show N + 1 + 5 = N + 5 + 1 by omega, show N + 1 + 2 = N + 2 + 1 by omega] at s
-    omega
-
-theorem clean_add (N : Nat) : ∀ k, clean (N + k) ≤ 3 ^ k * clean N
-  | 0 => by simp
-  | k + 1 => by
-    refine Nat.le_trans (clean_succ (N + k)) ?_
-    rw [Nat.pow_succ, Nat.mul_comm (3 ^ k), Nat.mul_assoc]
-    exact Nat.mul_le_mul_left _ (clean_add N k)
-
-
-/-! ### One tick, exactly -/
-
-theorem lost_one_eq {N : Nat} (hN : 1 ≤ N) : lost 1 N = numWithPreds 0 N := by
-  refine List.countP_congr fun y hy => ?_
-  have := into_pos (t := 0) hy
-  rw [into_zero hN hy] at this
-  cases h : reached 1 y
-  · simp; exact Classical.byContradiction fun c => by rw [this.2 (by omega)] at h; cases h
-  · have := this.1 h
-    simp; omega
-
-theorem clean_split {N : Nat} (hN : 1 ≤ N) : clean N = numWithPreds 0 N + numWithPreds 2 N + numWithPreds 3 N := by
-  have a := numWithPreds_total N hN
-  have b : (regs N).countP (fun y => predCount y == 1) + clean N = (regs N).length := by
-    rw [List.length_eq_countP_add_countP (fun y => predCount y == 1)]
-    refine congrArg _ (List.countP_congr fun y _ => by simp)
-  rw [length_regs] at b
-  unfold numWithPreds at a ⊢
-  omega
-
-theorem clean_le {N : Nat} (hN : 1 ≤ N) : clean N ≤ 2 * lost 1 N := by
-  have a := numWithPreds_zero N hN
-  have b := numWithPreds_three N hN
-  rw [clean_split hN, lost_one_eq hN]
-  omega
-
-/-- The sums of the `N`-th powers of the roots of `x ^ 3 = x ^ 2 + 2`. -/
-def powers : Nat → Nat
-  | 0 => 3
-  | 1 => 1
-  | 2 => 1
-  | N + 3 => powers (N + 2) + 2 * powers N
-
-/-- The number of ordered pairs of different rings with the same successor. -/
-def two (g : Fn) : Nat := g.fix * (g.fix - 1)
-
-theorem pairs_rec (N : Nat) : total two (N + 6) + total two (N + 4) + 2 * total two (N + 2) = 2 * total two (N + 5) + 2 * total two (N + 3) := by
-  simp only [total_succ, ← total_mul, ← total_add]
-  exact total_congr (by decide +kernel) N
-
-theorem pairs_eq : ∀ N, 1 ≤ N → total two N = powers N + 1
-  | 0, h => by omega
-  | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ => by decide +kernel
-  | N + 7, _ => by
-    have a := pairs_rec (N + 1)
-    have b := pairs_eq (N + 6) (by omega)
-    have c := pairs_eq (N + 5) (by omega)
-    have d := pairs_eq (N + 4) (by omega)
-    have e := pairs_eq (N + 3) (by omega)
-    simp only [show N + 1 + 6 = N + 7 by omega, show N + 1 + 4 = N + 5 by omega, show N + 1 + 2 = N + 3 by omega, show N + 1 + 5 = N + 6 by omega,
-      show N + 1 + 3 = N + 4 by omega] at a
-    rw [b, c, d, e] at a
-    simp only [powers] at a ⊢
-    omega
-
-/-- In one tick exactly `(1 + p N) / 2` rings of `N` cells are lost, one less if `3` divides `N`. -/
-theorem lost_one_exact {N : Nat} (hN : 1 ≤ N) : 2 * lost 1 N + 2 * (if N % 3 = 0 then 1 else 0) = powers N + 1 := by
-  have a := numWithPreds_zero N hN
-  have b := numWithPreds_three N hN
-  have c : total two N = 2 * numWithPreds 2 N + 6 * numWithPreds 3 N := by
-    unfold total numWithPreds
-    have le : ∀ y ∈ regs N, predCount y ≤ 3 := fun y hy => predCount_le_three y (ne_nil_of_mem_regs hN hy)
-    revert le
-    generalize regs N = Y
-    intro le
-    induction Y with
-    | nil => rfl
-    | cons y Y ih =>
-      have ih := ih fun z hz => le z (by simp [hz])
-      have hy := le y (by simp)
-      simp only [List.map_cons, List.sum_cons, List.countP_cons, two, ← predCount_eq, beq_iff_eq] at ih ⊢
-      rw [ih]
-      rcases (show predCount y = 0 ∨ predCount y = 1 ∨ predCount y = 2 ∨ predCount y = 3 by omega) with e | e | e | e <;> simp [e] <;> omega
-  rw [← pairs_eq N hN, c, lost_one_eq hN]
-  omega
-
-/-! ### Every tick -/
-
-/-- Every tick loses as many rings as the first. The number of rings of `N` cells that are lost after `t` ticks is at most `t` times the
-number lost after one tick, and the quotient of the two tends to `t` as `N` grows. -/
-theorem every_tick (t : Nat) : ∃ K, ∀ N, 1 ≤ N → lost t N ≤ t * lost 1 N ∧ N * (t * lost 1 N) ≤ N * lost t N + K * lost 1 N := by
-  have rare (t : Nat) : ∃ K, ∀ N, 1 ≤ N → N * ((List.range t).map fun i => twice (i + 1) N).sum ≤ K * lost 1 N := by
+/-- In `t` ticks at most `t * lost 1 N` rings are lost, and what is missing from this number is at
+most the share `(1 - 2 ^ -L) ^ (N / L)` of it. -/
+theorem total_loss {t L N : Nat} (hL : L = 2 * t + 7) (hN : 1 ≤ N) :
+    lost t N ≤ t * lost 1 N ∧
+    (2 ^ L) ^ (N / L) * (t * lost 1 N - lost t N) ≤ (2 ^ L - 1) ^ (N / L) * (t * lost 1 N) := by
+  have le : ∀ t, lost t N ≤ t * lost 1 N := fun t => by
     induction t with
-    | zero => exact ⟨0, fun N _ => by simp⟩
+    | zero => simp [lost_zero]
     | succ t ih =>
-      obtain ⟨K, hK⟩ := ih
-      refine ⟨K + (4 * (t + 1) + 20) * (3 ^ (2 * (t + 1) + 11) * 2), fun N hN => ?_⟩
-      rw [List.range_succ, List.map_append, List.sum_append, Nat.mul_add, Nat.add_mul]
-      refine Nat.add_le_add (hK N hN) ?_
-      simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, Nat.add_zero]
-      refine Nat.le_trans (twice_le (by omega)) ?_
-      rw [Nat.mul_assoc, Nat.mul_assoc]
-      exact Nat.mul_le_mul_left _ (Nat.le_trans (clean_add N _) (Nat.mul_le_mul_left _ (clean_le hN)))
-  suffices ∃ K, ∀ N, 1 ≤ N → N * (t * lost 1 N) ≤ N * lost t N + K * lost 1 N from
-    this.imp fun K h N hN => ⟨lost_le N t, h N hN⟩
-  induction t with
-  | zero => exact ⟨0, fun N _ => by simp⟩
-  | succ t ih =>
-    obtain ⟨K, hK⟩ := ih
-    obtain ⟨L, hL⟩ := rare t
-    refine ⟨K + L, fun N hN => ?_⟩
-    have a := hK N hN
-    have b := hL N hN
-    have c := Nat.mul_le_mul_left N (first_le hN t)
-    rw [Nat.mul_add, Nat.mul_add] at c
-    rw [Nat.succ_mul, Nat.mul_add, Nat.add_mul]
-    omega
+      rw [Nat.succ_mul]; exact Nat.le_trans (lost_succ_le t N) (Nat.add_le_add_right ih _)
+  refine ⟨le t, ?_⟩
+  rcases t with _ | _ | T
+  · simp
+  · simp
+  obtain rfl : L = 2 * T + 11 := by omega
+  have ge : ∀ s, s ≤ T + 2 → s * lost 1 N ≤ lost s N + s * clear T N (N / (2 * T + 11)) :=
+    fun s hs => by
+      induction s with
+      | zero => simp
+      | succ s ih =>
+        have a := ih (by omega)
+        have b := lost_succ_ge hN (Nat.le_of_succ_le_succ hs) (N / (2 * T + 11))
+        rw [Nat.succ_mul, Nat.succ_mul]
+        omega
+  have small := Nat.mul_le_mul_left (T + 2) (clear_small T hN)
+  rw [Nat.mul_left_comm, Nat.mul_left_comm (T + 2)] at small
+  exact Nat.le_trans (Nat.mul_le_mul_left _ (Nat.sub_le_iff_le_add'.2 (ge _ (Nat.le_refl _)))) small
 
 end Ruliology.CellularAutomata.Rule30RingLoss
-
-#print axioms Ruliology.CellularAutomata.Rule30RingLoss.lost_one_exact
-#print axioms Ruliology.CellularAutomata.Rule30RingLoss.every_tick

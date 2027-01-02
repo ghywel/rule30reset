@@ -1,0 +1,4 @@
+Rule30Submission.Rule30RingLoss.every_tick
+Rule30Submission.Rule30RingLoss.total_loss
+Rule30Submission.Rule30RingLoss.lost_one
+Rule30Submission.Rule30.numWithPreds_zero_eq_powerSum

@@ -1,0 +1,1 @@
+Rule 30 on a ring goes on losing states at the rate of the first tick

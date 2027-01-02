@@ -1,0 +1,3 @@
+part PredecessorCounts | new
+rest PredecessorCounts
+whole RingLoss | new
