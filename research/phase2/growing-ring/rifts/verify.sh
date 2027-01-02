@@ -24,6 +24,7 @@ import Seed
 #print axioms Rifts.Sharp.cycles
 #print axioms Rifts.Sharp.single_flip
 #print axioms Rifts.example_seed
+#print axioms Rifts.nine
 LEAN
 lean -DwarningAsError=true "$work/Print.lean"
 python3 -B check.py

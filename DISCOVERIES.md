@@ -477,6 +477,37 @@ enumeration gives 864 possible edge blocks per 14 ticks in this phase.
 
 **KERNEL CHECKED** for the free bit stream · **COMPUTED** for 864 · 1 Jan 2027 · [R551](research/phase2/growing-ring/hearing/s74/release/packet-a/README.md) · [Lean](research/phase2/growing-ring/hearing/s74/release/packet-a/Boundary.lean)
 
+### Can part of a ring predict the real centre even when the earlier centre is unknown?
+
+A ring growing three places a tick revealed an ordinary wave of length 31. Arbitrary changes to its
+right cannot spoil it westward faster than four cells in thirteen ticks, up to an additive constant.
+One flip reaches that speed exactly. In the real single seed at row 132 keep just
+`0100001?10` at −7 through +2. The question mark is the centre. Every filling of it and of both
+exteriors gives black at the centre at 138 and white at 139. Of those ten positions no eight suffice.
+
+**KERNEL CHECKED** speed, attainment and nine-site clue · **COMPUTED** minimality among the ten ·
+2 Jan 2027 · [R554–557](research/phase2/growing-ring/rifts/README.md) · [Try all 64 fillings](research/phase2/growing-ring/rifts/index.html)
+
+### When is a growing ring an ordinary line with two periodic ends?
+
+For a repeating insertion schedule growing both ends at least one site each tick and faster than
+one on average, the ring agrees after startup with a single ordinary history up to a bounded eastern
+trim. With four inserted cells and one black start, four choices freeze every fixed column. For the
+other twelve S75 rules out two repeating columns. This came from separating the moving and fixed
+coordinates in geminiM5's report.
+
+**PROOF-SKETCH** · **COMPUTED** exact trim for the 120 words of lengths 3–6 ·
+2 Jan 2027 · [R556, schedules](research/phase2/growing-ring/rifts/schedules.md)
+
+### Why does running the mirror sometimes recover the past?
+
+On a fair independent row, k ticks of Rule 30 followed by k ticks of Rule 86 recover one bit with
+probability (1+c(k)²)/2. The best predictor using the same output block scores (1+|c(k)|)/2 with
+one bit. The coefficient is the old population correlation on the left null ray. The mirror loses its
+sign, which explains the identical scores at k=2 and k=3.
+
+**PROOF-SKETCH** · **COMPUTED** through k=5 · 2 Jan 2027 · [R557, mirror](research/phase2/growing-ring/rifts/mirror.md)
+
 ### Can the first difference on a periodic background stay near a fixed column?
 
 For spatial periods 1–6, 8 and 10 outside the checkerboard basin, initial agreement at all x < a

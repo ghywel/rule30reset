@@ -7,6 +7,7 @@ Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d
 'Rifts.Sharp.cycles' depends on axioms: [propext, Quot.sound]
 'Rifts.Sharp.single_flip' depends on axioms: [propext, Quot.sound]
 'Rifts.example_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
 left and right recurrent 5-bit states 32 9
 010 with last two bits a0, possible initial east prefixes [1, 1, 2, 3, 0]
 closed moving windows 50 first-return phase words 8
@@ -23,6 +24,7 @@ mirror k, correlation, match, best 2 1/4 17/32 5/8
 mirror k, correlation, match, best 3 -1/4 17/32 5/8
 mirror k, correlation, match, best 4 5/32 1049/2048 37/64
 mirror k, correlation, match, best 5 -5/64 4121/8192 69/128
+prefixes forcing 10 120 smallest subsets of this prefix 9 ['1111011111', '1111111011', '1111111101']
 3 [((1, 1, (0, 0)), 1), ((31, 4, (0, 0)), 7)]
 0000 (1, 1, (0,)) [(('0', 0), ('0', 0))]
 0001 (5, 2, (0,)) [(('11100', 0), ('10', 0))]

@@ -3874,3 +3874,38 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Six new open pull requests**, #986 to #991: the centre traces of all elementary rules, the black density of the mixed Rule 30/90 centre, Rule 30
   in a bounded window, white padding, blocks that compute in a Rule 90 world, and agreement west of a shared black run. Nearest to S75 is
   [#988](https://github.com/WolframInstitute/Rule30PrizeKit/pull/988), whose `jen` has one fixed rule at each site and a leftmost black cell. No overlap.
+
+## P263 · 2027-01-02 · Ring exteriors, advancing differences and mirror replay (R553–557)
+
+- **Ours.** [The +3 seam](research/phase2/growing-ring/rifts/README.md) supplies an ordinary
+  period-31 reference. The unrestricted sharp western speed, the phase-21 alternative, the
+  single-flip witness, the finite prediction test and [transfer for repeating schedules](research/phase2/growing-ring/rifts/schedules.md)
+  are the distinctions to check. GeminiM5's brief supplied the experiments, update convention,
+  two-step formula and questions. Its two-tick return is measured at the moving edge.
+- **Known.** On kit main `a2dbf4d`, Cappallo's [Rule30SuperluminalWaves](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a2dbf4de8763f33893f8f1b187066a7d8913ae29/lean/Ruliology/CellularAutomata/Rule30SuperluminalWaves.lean)
+  already has the general faster-than-light register, its bijection and periodicity. We import
+  `window_injective`. Woś's `Rule30RightSuperluminalCountsAndBounds` counts rightward waves via
+  recurrent states. Period-31 gate transforms in Quint's `Rule30SpacingGapCounterexample` are
+  a different object. The physical inverse reset used here is `0010` in increasing site order,
+  covered by Molina's `Rule30PreimageResetLanguage`.
+- **Nearest on fronts.** Herbert's [Rule30MovingWall](https://github.com/WolframInstitute/Rule30PrizeKit/blob/a2dbf4de8763f33893f8f1b187066a7d8913ae29/lean/Ruliology/CellularAutomata/Rule30MovingWall.lean)
+  proves exact speeds 5/19 and 2/9 on two other ring backgrounds and allows arbitrary tails after
+  specified prefixes (`edge_law_tail`). His `Rule30HealingBound` is the comparison in the survey.
+  Molina's `Rule30EtherDefectTransport` has first-difference transport on a 0001-driven ether,
+  `Rule30BiasContractionAndLyapunov` uses finite frontiers with biased or fair western inputs.
+  Do not pitch exact ring-front speeds or the use of finite windows as new in themselves.
+  Our bound is sharp over *every* continuation of the west on this wave. The closure in
+  [Sharp.lean](research/phase2/growing-ring/rifts/Sharp.lean) attains it after one flip.
+  S73's checkerboard and S75's [reverse graph](research/phase2/growing-ring/hearing/s75/healing.py)
+  informed the search. S75's general `background_iff` applies, its 4/3 spread estimate fails here.
+- **Mirror.** The correlation in [the replay formula](research/phase2/growing-ring/rifts/mirror.md)
+  is the old null-ray coefficient of M331. The triangular inversion is the standard left-permutive
+  argument, also behind Quint's `Rule30EntropicBorders`. The contribution here is its square for the
+  mirror and the optimal accuracy from that output block.
+- **Search.** Local kit modules, both prior-art files, the ledgers, PORTAL.md, 803 live portal
+  titles and abstracts and the 13 then-open kit PRs. Searching `31-cell` or `4/13` alone misses
+  `moving walls` (87ba7a), `healing` (e660e4), `first-difference transport` (27e27b), `Lyapunov`
+  (0d2b24), `superluminal` (5f5879) and `staircase`. The new [#999](https://github.com/WolframInstitute/Rule30PrizeKit/pull/999)
+  defines its front by the seed's eventual diagonal clocks. Our reference is a specified ordinary
+  periodic row. Targeted web queries on period 31, mirror prediction and 4/13 gave no additional
+  usable source. This is a scoped overlap check, not a claim of priority or a full portal essay review.

@@ -40,4 +40,33 @@ theorem example_seed (x : Row) (h : ∀ i, -7 ≤ i → i < 3 → x i = cell 132
     evol x 6 0 = true ∧ evol x 7 0 = false :=
   centre_pair x (fun i a b => (h i a b).trans (observed i a b))
 
+
+private def film (a b c d e f : Bool) (j : Int) :=
+  if j = 0 then a else if j = 3 then b else if j = 4 then c else
+    if j = 5 then d else if j = 6 then e else if j = 7 then f else W (j+36)
+
+set_option maxRecDepth 10000 in
+private theorem all_cases : ∀ a b c d e f : Bool,
+    evol (film a b c d e f) 6 0 = true ∧ evol (film a b c d e f) 7 0 = false := by
+  decide +kernel
+
+/-- Even the earlier centre bit itself may be erased. -/
+theorem nine (x : Row) (h : ∀ i, -7 ≤ i → i < 3 → i ≠ 0 → x i = cell 132 i) :
+    evol x 6 0 = true ∧ evol x 7 0 = false := by
+  let y := film (x 0) (x 3) (x 4) (x 5) (x 6) (x 7)
+  have eq : ∀ t : Nat, t ≤ 7 → evol x t 0 = evol y t 0 := by
+    intro t ht
+    apply Rule30LightCone.evol_window
+    intro q lo hi
+    unfold y film
+    split <;> try (rename_i a; rw [a])
+    split <;> try (rename_i a; rw [a])
+    split <;> try (rename_i a; rw [a])
+    split <;> try (rename_i a; rw [a])
+    split <;> try (rename_i a; rw [a])
+    split <;> try (rename_i a; rw [a])
+    exact (h q (by omega) (by omega) (by omega)).trans (observed q (by omega) (by omega))
+  rw [eq 6 (by decide),eq 7 (by decide)]
+  exact all_cases _ _ _ _ _ _
+
 end Rifts

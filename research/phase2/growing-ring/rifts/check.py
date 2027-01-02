@@ -208,6 +208,35 @@ def mirror():
         print("mirror k, correlation, match, best", k, c, acc, (1 + abs(c)) / 2)
 
 
+def erase():
+    # Each possible completion of the 15-input cone. Index bad prefixes by
+    # their differences from the observed 10 bits. A mask forces 10 iff
+    # it meets the set of differing positions of every bad completion.
+    x = "1"
+    for _ in range(132):
+        x = f("00" + x + "00")
+    seen = x[125:140]
+    assert seen == "010000111000111"
+    bad = set()
+    for s in words(15):
+        y = s
+        for _ in range(6):
+            y = f(y)
+        if y[1] + f(y) != "10":
+            bad.add(int(s[:10], 2) ^ int(seen[:10], 2))
+    ok = [m for m in range(1024) if all(m & d for d in bad)]
+    best = min(m.bit_count() for m in ok)
+    choices = [format(m, "010b") for m in ok if m.bit_count() == best]
+    print(
+        "prefixes forcing 10",
+        1024 - len(bad),
+        "smallest subsets of this prefix",
+        best,
+        choices,
+    )
+    assert best == 9 and choices == ["1111011111", "1111111011", "1111111101"]
+
+
 if __name__ == "__main__":
     moves()
     splices()
@@ -215,3 +244,4 @@ if __name__ == "__main__":
     back()
     traces()
     mirror()
+    erase()

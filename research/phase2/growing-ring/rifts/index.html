@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutting open a Rule 30 ring</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152c3b;background:#f6f4eb;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:26px 30px 42px}
+header{display:flex;align-items:center;gap:12px;font:700 12px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase}
+header:before{content:"";width:35px;height:14px;background:repeating-linear-gradient(90deg,#007668 0 5px,transparent 5px 7px)}
+h1{font:normal clamp(31px,4.6vw,54px)/1.07 Georgia,serif;margin:20px 0;letter-spacing:-1px}
+nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #b3c2bd;padding-bottom:12px}
+button{cursor:pointer;font:600 14px system-ui,sans-serif;color:inherit;border:1px solid #b1c0ba;border-radius:6px;background:#fffefa;padding:8px 13px}
+button[aria-pressed=true]{color:white;background:#123444;border-color:#123444}
+button:hover{box-shadow:inset 0 0 0 2px #00a08c}button:focus-visible{outline:3px solid #bd5228;outline-offset:2px}
+nav button{background:transparent;border-color:transparent}
+h2{font-size:22px;letter-spacing:-.4px;margin:20px 0 4px;line-height:1.25}
+p{margin:5px 0 14px;max-width:95ch}b{font-weight:650}
+section{background:#fffefa;border-radius:10px;border:1px solid #d0d7d1;margin:14px 0;overflow:hidden}
+.control,.legend,#readout,.caption{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;padding:12px 16px}
+.control{background:#edf2ed;border-bottom:1px solid #d9e2dd;gap:6px}
+.control strong{margin-right:6px;font-size:14px}
+.control button.digit{font:700 16px ui-monospace,monospace;min-width:38px;position:relative}
+.control button.digit[aria-pressed=true]{background:#ac4a22;border-color:#ac4a22}
+.legend, .caption{font-size:13px;color:#344e58}.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;display:inline-block;border:1px solid #9ea9a7;border-radius:2px}
+#board{overflow-x:auto;padding:0 10px}
+svg{display:block;width:100%;height:auto;min-width:610px;margin:auto;touch-action:pan-x pan-y}
+svg text{font:13px ui-monospace,monospace;fill:#344e58}svg .v{font:bold 18px ui-monospace,monospace}
+#readout{border-top:1px solid #e1e7e0;min-height:47px;background:#f6f9f5;font:13px/1.5 ui-monospace,monospace}
+#result{font-size:16px;font-weight:700;color:#006a60;padding-top:12px}
+#end{border-left:3px solid #028578;margin-top:18px;padding:1px 0 1px 16px;max-width:92ch}
+#end p{margin:2px 0}code{background:#e8ebe6;padding:1px 4px;border-radius:3px}
+footer{margin-top:21px;font-size:13px;color:#47616c}a{color:#05695f}
+@media(max-width:700px){main{padding:17px 12px}nav button{font-size:13px;padding:7px}h1{font-size:33px}.control button{padding:8px 10px}.legend{gap:6px 11px}.caption:after{content:"Swipe sideways to see the full width."}}
+</style>
+<main>
+<header>Rule 30 &nbsp; / &nbsp; Ring studies &nbsp; 03</header>
+<h1>Cutting open a growing ring</h1>
+<nav id="tabs" aria-label="Experiment"></nav>
+<h2 id="title"></h2><p id="why"></p>
+<section>
+<div class="control" id="controls"></div>
+<div id="result" class="caption" aria-live="polite"></div>
+<div class="legend" id="legend"></div>
+<div id="board"></div>
+<div class="caption" id="axes"></div>
+<div id="readout"></div>
+</section>
+<div id="end"></div>
+<footer>A black cell is 1, a white cell is 0. Each child is the left parent XOR (middle OR right).
+All colours are overlays. The three exhibits compute the cells here in your browser.
+<a href="README.md">Proofs and replay</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), M="0000111010110111110011000101001";
+const phase=[0,8,20,29,11,7,21,22], east=["0000","0100","0111","1011","0010","0100","1101","1011"];
+const ink="#153849",pale="#edf0ed",sea="#007b6f",mint="#bceadf",rust="#ae4218",peach="#ffd2b4";
+const bits=s=>Array.from(s,Number),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),bin=(n,w)=>n.toString(2).padStart(w,"0");
+const step=v=>seq(v.length-2,i=>v[i]^(v[i+1]|v[i+2]));
+const wave=i=>+M[(i%31+31)%31];
+const cut=(v,b,t)=>{const u=bits(bin(b,3)),k=1+t%2;return step([u[2],...u.slice(0,k),...v,...u.slice(k),u[0]])};
+const entries=["01  Ring and line","02  One flipped cell","03  The real centre"];
+let tab=0,trip=1,dense=false,seed=[1],frontRows=[];
+for(let t=0;t<132;t++)seed=step([0,0,...seed,0,0]);
+const original=seed.slice(125,140),actual=parseInt(original.slice(10).join(""),2)+32*original[7];
+let free=actual;
+function button(parent,name,on,run,cls){
+ const el=document.createElement("button");el.type="button";el.textContent=name;
+ if(on!==null)el.setAttribute("aria-pressed",on);
+ if(cls)el.className=cls;
+ el.onclick=()=>{run();const focus=[...parent.children].find(c=>c.textContent===name);if(focus)focus.focus({preventScroll:true})};
+ parent.append(el);return el;
+}
+function intro(title,why,controls,items,axes,end){
+ $("title").textContent=title;$("why").innerHTML=why;$("controls").innerHTML="<strong>"+controls+"</strong>";
+ $("legend").innerHTML=items.map(([c,text])=>'<span><i style="background:'+c+'"></i>'+text+'</span>').join("");
+ $("axes").textContent=axes;$("end").innerHTML="<p>"+end+"</p>";
+ $("readout").textContent="Point at a cell or tap it to read its coordinates and value.";
+}
+function plot(a,b,rows,dx,dy,interval,cell,details,over=()=>""){
+ const L=65,T=30,W=L+(b-a+1)*dx+17,H=T+dy*rows.length+9;
+ const X=x=>L+(x-a)*dx,Y=i=>T+i*dy;
+ let s='<svg role="img" aria-label="'+$("title").textContent+'" viewBox="0 0 '+W+' '+H+'"><text x="5" y="18">tick</text>';
+ for(let x=a;x<=b;x++)if(x%interval===0)s+='<text x="'+(X(x)+dx/2)+'" y="18" text-anchor="middle">'+(x>0?"+":"")+x+'</text>';
+ const side=dx>30?2:0.45;
+ rows.forEach((r,i)=>{
+   if(rows.length<14||i%2===0||i===rows.length-1)s+='<text x="52" y="'+(Y(i)+dy/2+4)+'" text-anchor="end">'+r.t+'</text>';
+   for(let x=a;x<=b;x++){
+     const [c,num,frame]=cell(r,x);
+     if(!c)continue;
+     s+='<rect x="'+(X(x)+side)+'" y="'+(Y(i)+side)+'" width="'+(dx-2*side)+'" height="'+(dy-2*side)+'" fill="'+c+'"'+(frame?' stroke="'+frame+'" stroke-width="2.5"':'')+'/>';
+     if(num!==undefined)s+='<text class="v" style="fill:'+(num?"white":ink)+'" x="'+(X(x)+dx/2)+'" y="'+(Y(i)+dy/2+6)+'" text-anchor="middle">'+num+'</text>';
+   }
+ });
+ s+=over(X,Y,dx,dy)+'</svg>';$("board").innerHTML=s;
+ const svg=$("board").querySelector("svg");
+ function inspect(e){
+  const v=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),j=Math.floor((v.x-L)/dx)+a,i=Math.floor((v.y-T)/dy);
+  if(rows[i]&&j>=a&&j<=b)$("readout").textContent="Tick "+rows[i].t+"   /   x = "+j+"   /   "+details(rows[i],j);
+ }
+ svg.onpointermove=svg.onpointerdown=inspect;
+}
+function line(){
+ intro("Can the ring be reproduced without a seam?",
+ "Start with one black cell. Each tick, split the selected three bits around the old ring, alternating 1 + 2 and 2 + 1. Close the ends and update. Separately, start an ordinary line with periodic words on either side of that black cell. <b>Every cell inside the green boundaries must agree.</b>",
+ "Inserted bits",[[ink,"1 inside ring"],[pale,"0 inside ring"],[sea,"1 outside"],[mint,"0 outside"],[rust,"Mismatch"]],
+ "Horizontal position runs from −39 to +39. Time runs down from 0 through 26. Outside the moving boundaries you see the ordinary line alone.",
+ "The ordinary line receives no further instructions. With a nonzero triplet its western pattern repeats after 31 cells. After two ticks that pattern has moved three cells left. It looks stationary if you follow the moving edge every other tick.");
+ for(let b=0;b<8;b++)button($("controls"),bin(b,3),b===trip,()=>{trip=b;draw()});
+ const s=phase[trip],e=east[trip],rows=[];
+ let v=seq(161,i=>i===80?1:i<80?(trip?wave(i-80+s):0):+e[(i-81)%4]),z=[1],total=0,errors=0;
+ for(let t=0;t<=26;t++){
+  const l=-Math.floor(3*t/2),g=z.length+l-1,at=x=>v[80-t+x];
+  z.forEach((y,j)=>{total++;if(y!==at(l+j))errors++});
+  rows.push({t,l,g,z,y:seq(79,i=>at(i-39))});z=cut(z,trip,t);v=step(v);
+ }
+ $("result").textContent=errors+" mismatches in "+total+" ring cells  ·  West "+(trip?"phase "+s+" of 31":"all white")+"  ·  East repeats "+e;
+ plot(-39,39,rows,12,12,6,(r,x)=>{
+  let y=r.y[x+39];return [x<r.l||x>r.g?(y?sea:mint):y!==r.z[x-r.l]?rust:y?ink:pale]
+ },(r,x)=>"line "+r.y[x+39]+(x<r.l||x>r.g?"   /   outside the ring":"   /   ring "+r.z[x-r.l]),
+ (X,Y,dx,dy)=>[0,1].map(h=>'<polyline fill="none" stroke="#005e55" stroke-width="1.7" points="'+rows.map((r,i)=>X(h?r.g+1:r.l)+","+(Y(i)+dy/2)).join(" ")+'"/>').join(""));
+ if(!trip)$("end").innerHTML="<p>With three inserted white cells the line has a white exterior on both sides. This is the ordinary single seed, with extra white cells visible at the edges.</p>";
+}
+function buildFront(){
+ let y=seq(801,i=>wave(i-400+22));y[400]=1;
+ for(let t=0;t<=161;t++){
+  let start=0;
+  while(start<y.length&&y[start]===wave(start-400+t+22+17*t))start++;
+  const f=start-400+t;
+  if(start===y.length)throw Error("Missing front");
+  frontRows.push({t,f,y:y.slice(350-t,451-t)});y=step(y);
+ }
+}
+function front(){
+ intro("How far can one flip travel west?",
+ "Take the ordinary 31-cell pattern and turn just one white cell black at x = 0. Compare with an unchanged copy. The <b>orange cell</b> marks the westernmost difference. Read the ticks carefully. The regular motion begins after an initial adjustment.",
+ "Show",[[rust,"First difference"],[sea,"Other differences"],[ink,"Unchanged 1"],[pale,"Unchanged 0"]],
+ "Position is measured from the flipped site. Time runs down. Green marks both kinds of change, 0 to 1 and 1 to 0.",
+ "A disturbance can move one cell west in one tick. The theorem limits how often it can keep doing so. Starting at tick 57 this example moves exactly four places west every 13 ticks. The rest of the changed region need never repeat.");
+ button($("controls"),"Every 13 ticks",!dense,()=>{dense=false;draw()});
+ button($("controls"),"Every tick",dense,()=>{dense=true;draw()});
+ if(!frontRows.length)buildFront();
+ const rows=dense?frontRows.slice(57,84):seq(9,i=>frontRows[57+13*i]);
+ $("result").textContent=dense?"The edge hesitates and sometimes moves east.":"First difference   "+rows.map(r=>r.f).join("   →   ");
+ plot(dense?-12:-33,dense?32:18,rows,dense?21:18,dense?13:31,dense?4:5,(r,x)=>{
+ const bit=r.y[x+50];return [x===r.f?rust:bit!==wave(x+22+17*r.t)?sea:bit?ink:pale]
+ },(r,x)=>"original "+wave(x+22+17*r.t)+"   /   edited "+r.y[x+50]+"   /   first difference at "+r.f);
+}
+function cone(n){
+ const rows=[];let v=original.slice(0,10).concat(bits(bin(n%32,5)));v[7]=n>>5;
+ for(let t=0;t<=7;t++){rows.push({t:132+t,v});v=step(v)}
+ return rows;
+}
+function pair(rows){return rows[6].v[1]+""+rows[7].v[0]}
+function local(){
+ intro("Six missing cells. One forced pair.",
+ "In the actual single seed, row 132 reads <b>0100001110</b> from −7 through +2. Erase the centre bit itself and the five cells at +3 through +7. Change any of those six inputs. The two outlined answers cannot move.",
+ "Flip a site",[[ink,"Known or computed 1"],[pale,"Known or computed 0"],[rust,"Editable 1"],[peach,"Editable 0"],[mint,"Forced centre pair"]],
+ "The top row spans −7 to +7. Each lower row drops one parent at each end. Cells outside this triangle cannot influence the two answers.",
+ "The original ten bits fit the 31-cell wave. Its phase fixes both answers. Checking one more deletion shows that even the old centre can vary. Nine positions from the original block suffice, and no eight of those ten do. This local test gives no recurrence guarantee.");
+ for(let i=0;i<6;i++)button($("controls"),i?"+"+(i+2):"0",!!(free&(32>>i)),()=>{free^=32>>i;draw()},"digit");
+ button($("controls"),"Next pattern",null,()=>{free=(free+1)%64;draw()});
+ button($("controls"),"Restore actual row",null,()=>{free=actual;draw()});
+ const rows=cone(free),all=seq(64,n=>pair(cone(n)));
+ $("result").textContent=all.filter(v=>v==="10").length+" of 64 completions give 10   ·   Centre "+(free>>5)+"   ·   East "+bin(free%32,5)+(actual===free?"  (actual seed)":"  (edited)");
+ plot(-7,7,rows,53,40,1,(r,x)=>{
+  const bit=r.v[x+139-r.t];
+  if(bit===undefined)return [];
+  const forced=x===0&&r.t>=138;
+  return [r.t===132&&(x===0||x>2)?(bit?rust:peach):forced?(bit?sea:mint):bit?ink:pale,bit,forced?sea:null]
+ },(r,x)=>{const v=r.v[x+139-r.t];return v===undefined?"outside this cone":"value "+v+(r.t===132&&(x===0||x>2)?"   /   editable input":x===0&&r.t>=138?"   /   fixed for all 64 completions":"")});
+}
+function draw(){
+ $("tabs").innerHTML="";
+ entries.forEach((s,i)=>button($("tabs"),s,tab===i,()=>{tab=i;draw()}));
+ [line,front,local][tab]();
+}
+draw();
+</script>
+</html>
