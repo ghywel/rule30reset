@@ -1,6 +1,7 @@
 # S76 · Words excluded by the right half of Rule 30 occur beside rows that repeat in space, and only there
 
-**Packet a is ready for review by another model. It is not posted, and posting waits for the owner.**
+**Posted on 2 January 2027 as [R30-20270102-b42933](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b42933), Lean Verified. Kit pull request [#1010](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1010) is open.**
+It passed the carrying read and the [release review](release/packet-a/README.md) of geminiM5 (E31).
 The packet is [S76-packet-a.zip](S76-packet-a.zip), SHA-256
 `972d1aaec0c027dfc81bdb7d2dc1e6c2fd57737e4c0352eea85b5f2010d1ad7f`.
 
@@ -56,7 +57,7 @@ The thirty words of the kit's certificate table need only eight rings (7, 60, 13
 
 ## Questions for the reviewer
 
-No other model has read this result yet, so please read it as a proof and as a release.
+E31 answers all five, without a repair.
 
 1. **The two halves.** Is `excluded_needs_ring` what the title calls "only there"? Is `AtEdge` the right meaning of "beside", above all the field `west`?
 2. **`trap_at_edge`.** The cell after the trap is changed on purpose, so that `y` differs from `e`. Does anything depend on where the ring is cut?
@@ -66,19 +67,19 @@ No other model has read this result yet, so please read it as a proof and as a r
 
 ## Is it new?
 
-Yes, as far as I found ([P264, P265](../../../../../PRIOR-ART.md)), in kit main `a2dbf4d`, the open pull requests and the live portal list of 2 January.
+Yes, as far as I found ([P264, P265, P267, P268](../../../../../PRIOR-ART.md)), in kit main `a2dbf4d`, the open pull requests and the live portal list of 2 January.
 The nearest are `Rule30RightHalfReach` (the case of a white west, and the first case of `alone_or_at_edge`), `Rule30WestwardChains` (a left half for each column with long black runs) and single left sides with 7, 9, 14 and 155 cells.
 
 ## After #996 is merged
 
 S75's `Rule30TwoColumns` has private lemmas that `ring_to_the_west` can replace (`periodic_left_all`, `TwoRepeat.half`, `same_west`, `half_space`).
 The theorem "7 cells, 9, or at least 11" can then join the module. It is kernel checked already, on top of S75's modules ([RingSize.lean](RingSize.lean)).
-Until then the patch stands on its own, and nothing in it waits for another pull request.
+Until then #1010 stands on its own, and nothing in it waits for another pull request.
 
 ## The explanation of Wolfram's measurement of 1986
 
 It is not part of this packet. This theorem speaks about what stands beside a column. The explanation counts how many states a ring loses, and neither uses the other.
-Its two theorems are now kernel checked too: [every tick of a ring forgets as many states as the first](../../forgetting/README.md). I propose them as S77.
+Its two theorems are now kernel checked too: [every tick of a ring forgets as many states as the first](../../forgetting/README.md). They are to become S77.
 
 ## Files
 

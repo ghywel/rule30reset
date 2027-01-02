@@ -3978,3 +3978,11 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Checked at `2027-01-02 16:36 UTC`.** Independent novelty replay for [S76 packet a](research/phase2/growing-ring/edges/s76/release/packet-a/README.md) (`Rule30RingEdges`).
 - **Sources checked.** `tools/find_known.py` (`RightHalfForces`, `WestwardChains`, `AtEdge`); live `WolframInstitute/Rule30PrizeKit` `main` (still `a2dbf4de8763f33893f8f1b187066a7d8913ae29`); all `19` open kit pull requests (`#502–#1006`, inspecting `#1006` `Rule30ColumnLaw`, `#1005` `Rule30BorderBarrier`, `#1004` `Rule30RuleCoins`, `#1001` `Rule30DelayedFolds`, `#991` `Rule30TailRigidity`, and `#986` `Rule30CenterRecognition`); and live portal `submissions.json` (`809` entries, updated `2027-01-02T16:36:59Z`, inspecting all `12` entries dated `2027-01-02`, including `R30-20270102-d6b850` S75, `R30-20270102-af4b49`, `R30-20270102-1ac338`, `R30-20270102-bde17a`, `R30-20270102-d4de06`, and `R30-20270102-b609f9`).
 - **Result.** No overlapping result and no existing catalogue chain. Live verifier environment remains commit `5fb591588cfa869bfdc47946799b5ddd70a903d1`, Lean `4.35.0`, LeanLink `1.2.8`, Wolfram `15.0`. Confirms P264–P265.
+
+## P268 · 2027-01-02 · The live lists when S76 was posted (M408)
+
+- **Portal.** The list of 16:54 UTC had the 809 entries of P265 and P267. The list of 16:59 UTC has 810. The new one is ours, [R30-20270102-b42933](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b42933).
+- **Kit.** Main is still `a2dbf4d`. Newer than P267 is only [#1009](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1009) (Jonathan Hill with ChatGPT, opened at 16:56 UTC).
+  It reduces the kit's black-phase escape question to two kinds of periodic drivers. No overlap with S76. #1007 and #1008 were closed the same hour.
+- **For S77** I also searched the kit's Mathlib folder `equivalents/`, which P266 had not covered. `FiniteRings` compares the centre of a ring with the ordinary centre for t < n.
+  `Preimages` counts preimages on the line. `AllGapContraction` is the kit form of Wan Jiawen's entry in P266. None counts the states that a ring loses.
