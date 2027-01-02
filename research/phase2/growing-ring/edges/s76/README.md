@@ -1,6 +1,6 @@
 # S76 · Words excluded by the right half of Rule 30 occur beside rows that repeat in space, and only there
 
-**Posted on 2 January 2027 as [R30-20270102-b42933](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b42933), Lean Verified. Kit pull request [#1010](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1010) is open.**
+**Posted on 2 January 2027 as [R30-20270102-b42933](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b42933), Lean Verified. Kit pull request [#1010](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1010) is approved, not merged yet.**
 It passed the carrying read and the [release review](release/packet-a/README.md) of geminiM5 (E31).
 The packet is [S76-packet-a.zip](S76-packet-a.zip), SHA-256
 `972d1aaec0c027dfc81bdb7d2dc1e6c2fd57737e4c0352eea85b5f2010d1ad7f`.
