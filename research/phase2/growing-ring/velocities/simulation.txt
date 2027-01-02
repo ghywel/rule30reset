@@ -1,0 +1,15 @@
+First four discrepancy bits by cycle phase: 1011 1101 1111 1101 1100 1010 1001 1110 1011 1010 1100 1100 1001
+Delayed classes modulo 34: [6, 33]
+m=1  N=31  contact=29  span=32  error=30  wrong cells=1
+m=2  N=62  contact=61  span=62  error=62  wrong cells=1
+m=3  N=93  contact=86  span=94  error=87  wrong cells=1
+m=6  N=186  contact=156  span=187  error=159  wrong cells=2
+m=16  N=496  contact=394  span=497  error=395  wrong cells=1
+m=23  N=713  contact=559  span=714  error=560  wrong cells=1
+m=33  N=1023  contact=797  span=1024  error=800  wrong cells=3
+m=102  N=3162  contact=2431  span=3162  error=2432  wrong cells=1
+All 102 direct comparisons passed.
+N=62  free bits=3  guaranteed through 13  8 decoded
+N=93  free bits=5  guaranteed through 33  32 decoded
+N=310  free bits=20  guaranteed through 176  20 decoded
+N=930  free bits=100  guaranteed through 528  3 decoded

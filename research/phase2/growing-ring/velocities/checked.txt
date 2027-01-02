@@ -9,3 +9,6 @@ Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d
 'Moving.forever' depends on axioms: [propext, Quot.sound]
 'Moving.fast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Moving.no_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.recover_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rifts.Necklace.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
