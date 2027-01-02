@@ -1,14 +1,14 @@
-<!-- kit-commit: 2c0cb82 2027-01-01 -->
+<!-- kit-commit: e93d9af 2027-01-02 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `2c0cb82` (main, 2027-01-01),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e93d9af` (main, 2027-01-02),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,315 modules under `lean/Ruliology/` (305 under `Rule30Certificates/`) and 123 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 11:14 UTC on 29 December the portal held 787 entries, 784 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,328 modules under `lean/Ruliology/` (310 under `Rule30Certificates/`) and 123 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:49 UTC on 2 January the portal held 801 entries, 798 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -385,6 +385,10 @@ beating every linear gate budget infinitely often (`MachineToCircuit`).
   An alternating 90/150 hybrid has immortal finite rows (`Rule30HybridWall`). For rule 210 the empty left half
   sustains the imposed clock and every admissible left half evolves by rule 90. On the whole line, every finite
   start excludes an eventually alternating centre in either phase (`Rule30Rule210Clock`).
+  Under rule 210 a row with leftmost black at 0 and black at 1 has a white column 0 from tick 1, whatever follows. So Jen's
+  argument alone cannot show that a column repeats with probability 0 beside a random right half (`Rule30Rule210Coins`).
+  Rule 30 at cells −1, 0, 1 with rule 90 elsewhere and a white left half permits the centre period 1536
+  (`Rule30ThreeRepeats`). One fixed pair of special cells in a rule 90 world has unlimited periods (`Rule30SpecialBlock`).
   For every T a start white east of the origin can match the singleton forever on every right ray of depth < T
   and alternate centrally from T. It need not have finite support. Rules 30, 120, 180 and 210 share a doubling
   law up to complementation, yet Rule 120 on seed 11 has a white centre from tick three
@@ -623,7 +627,8 @@ beating every linear gate budget infinitely often (`MachineToCircuit`).
   A black shield of length ≥9(L+1) excludes schedules of pulses of length ≤L with internal white gaps ≥10L+10 and any final white gap (`Rule30MultiGapCrystalBridge`).
   If the initial row has a leftmost black, `Rule30PaddedWords` excludes in every column
   eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥20 for six-bit tails beginning and ending in 1.
-  All tails through length six are covered at 24, including 10101. Lists of blocks with variable payloads of
+  All tails through length six are covered at 24, including 10101, and through length eight at 33, also when the white
+  runs differ between blocks. Lists of blocks with variable payloads of
   length ≤N≤300 and each white padding ≥20N+506 are excluded (`Rule30LinearWhitePadding`).
   For 110001 the threshold drops to ten. Mixed families with one long black run are excluded
   (`Rule30OneLongRun`), as are words where each white run shorter than 18 directly follows
@@ -855,7 +860,7 @@ classical one left is Durand's theorem, stated. Among them: x₂ = 0.c(0)c(1)…
 k-automatic for some k ≥ 2; not both 2- and 3-automatic; Σ c(t)X^t transcendental over F₂(X) or F₃(X); Σ c(t)z^t with
 the unit circle as natural boundary; not P-recursive, not D-finite; black times not Presburger- or MSO-definable;
 {1^n : c(n) = 1} not regular or context-free; no one-tape decider in time o(n log n); the same question for rules 86,
-135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`), which in core Lean also forces transcendence of the centre series over F₂ (`Rule30ChristolTranscendence`). Problem 2 has equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
+135 and 149. In core Lean, Problem 1 is equivalent to the presence, in every tail and at every length, of a word followed by both colours (`Rule30MorseHedlund`). An infinite centre 2-kernel implies Problem 1 and follows from Problem3Robust (`Rule30TwoKernelCartier`), which in core Lean also forces transcendence of the centre series over F₂ (`Rule30ChristolTranscendence`). The forms of Problem 3 in Mathlib and in core Lean are equivalent (`ProblemThree`). Problem 2 has equivalent forms (Cesàro, Abel and Hölder means; simple normality; k-th black cell at
 2k + o(k); block imbalance sublinear; in core Lean, Dirichlet hyperbola sums and run-exit balances, `Rule30DirichletZeta`,
 `Rule30DeBruijnFlow`; density ½ of column −L XOR a lightlike OR-shield sum, at any depth L, `Rule30NullStokesAndTwins`).
 In `Rule30AntitheticGreenAndTauberian`, Problem 2 is equivalent to any one of sublinear western cone charge,
