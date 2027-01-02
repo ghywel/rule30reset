@@ -3972,3 +3972,9 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
   maps with a given loss, compared there with shift registers. [OEIS A334497](https://oeis.org/A334497) and [A357950](https://oeis.org/A357950): values only.
 - **Not read.** The last part of Koller and Hudcová (P264), and [Gage, Laub and McGarry](https://legacy.cs.indiana.edu/~dgerman/2005midwestNKSconference/dgelbm.pdf) (2005).
 - **Found by** the recurrence and the constant 1.6956 as search terms, in the kit and in the portal list. Searches by words had missed `Rule30IntegerFormImage`.
+
+## P267 · 2027-01-02 · S76 packet a release novelty check (E31)
+
+- **Checked at `2027-01-02 16:36 UTC`.** Independent novelty replay for [S76 packet a](research/phase2/growing-ring/edges/s76/release/packet-a/README.md) (`Rule30RingEdges`).
+- **Sources checked.** `tools/find_known.py` (`RightHalfForces`, `WestwardChains`, `AtEdge`); live `WolframInstitute/Rule30PrizeKit` `main` (still `a2dbf4de8763f33893f8f1b187066a7d8913ae29`); all `19` open kit pull requests (`#502–#1006`, inspecting `#1006` `Rule30ColumnLaw`, `#1005` `Rule30BorderBarrier`, `#1004` `Rule30RuleCoins`, `#1001` `Rule30DelayedFolds`, `#991` `Rule30TailRigidity`, and `#986` `Rule30CenterRecognition`); and live portal `submissions.json` (`809` entries, updated `2027-01-02T16:36:59Z`, inspecting all `12` entries dated `2027-01-02`, including `R30-20270102-d6b850` S75, `R30-20270102-af4b49`, `R30-20270102-1ac338`, `R30-20270102-bde17a`, `R30-20270102-d4de06`, and `R30-20270102-b609f9`).
+- **Result.** No overlapping result and no existing catalogue chain. Live verifier environment remains commit `5fb591588cfa869bfdc47946799b5ddd70a903d1`, Lean `4.35.0`, LeanLink `1.2.8`, Wolfram `15.0`. Confirms P264–P265.
