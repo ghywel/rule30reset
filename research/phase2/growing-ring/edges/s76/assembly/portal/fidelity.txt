@@ -1,0 +1,10 @@
+ 398  auxiliary (compiler-generated)
+   2  identical (ctor)
+  41  identical (def)
+   2  identical (induct)
+  52  identical (thm)
+   2  same type and references; value differs only in auxiliaries (def)
+  61  same type and references; value differs only in auxiliaries (thm)
+   2  same type; references differ (thm)
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd
+   same type; references differ (thm) _priv.Ruliology.CellularAutomata.Rule30MultiStrainHealing.altZ_odd_sub

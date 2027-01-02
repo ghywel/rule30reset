@@ -1,0 +1,10 @@
+Rule30Submission.Rule30RingEdges.excluded_needs_ring
+Rule30Submission.Rule30RingEdges.excluded_at_edge
+Rule30Submission.Rule30RingEdges.alone_or_at_edge
+Rule30Submission.Rule30RingEdges.ring_to_the_west
+Rule30Submission.Rule30RingEdges.two_columns
+Rule30Submission.Rule30RingEdges.trap_at_edge
+Rule30Submission.Rule30RingEdges.one_left_side
+Rule30Submission.Rule30RingEdges.long_runs_at_edge
+Rule30Submission.Rule30RingEdges.AtEdge.moves
+Rule30Submission.Rule30RingEdges.rings_unbounded

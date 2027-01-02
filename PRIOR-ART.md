@@ -3938,3 +3938,37 @@ bit and at width 1 restates aperiodicity. Not submitted. [Read](research/phase2/
 - **Found by.** KIT.md, KIT-INDEX.md, PORTAL.md, both prior-art files, DISCOVERIES.md, the ledger archives, the module texts at kit main `a2dbf4d` and
   the titles of the open pull requests, under ring, edge, lock, clock, black run, machine, finitely many states, predecessor, merge and cycle length.
   Only the number 155 led to S25 and K87. Searches by words had missed both. Search by a number that the result produces.
+
+## P265 · 2027-01-02 · S76 at assembly: an excluded word occurs only beside rings (M407)
+
+- **Ours, new since P264.** [S76](research/phase2/growing-ring/edges/s76/README.md). KERNEL CHECKED: if a column of any row ends in a word that the right half alone excludes, then
+  the whole history of that row repeats in space west of some site (`excluded_needs_ring`). P264 had only the other half, that some ring admits the word.
+  Also new: the change never shows west of some site, the cells on the right may be prescribed, and one trap is enough.
+- **Checked on 2 January.** Kit main `a2dbf4d`, by the conclusion of each public statement. The live portal list (809 entries, 16:22 UTC).
+  The open pull requests up to [#1006](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1006).
+- **Nearest in the kit.** `Rule30RightHalfReach.excluded` (small13999 with Claude) is the case of a white west. `Rule30PeriodTwoNoFloor.crystal`
+  (AIOvernight with Claude and OpenAI Codex) is close to the last step of our proof: a left half with a period in time, whose pairs of columns at depths 0
+  and n are equal, repeats every n cells. Our `Rule30NineTenthsRing.left_unique` has one left side for one clock.
+- **Nearest pull request.** [#991](https://github.com/WolframInstitute/Rule30PrizeKit/pull/991) (3453-315h) extends `Rule30TailRigidity`: two rows with a common column agree in the triangle west of a black run.
+  The rigidity statements of that module (small13999 and Vieira, each with Claude) are open for Rule 30. [#1005](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1005) and [#1006](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1006) do not overlap.
+- **Nearest on the portal.** Vieira's [R30-20270102-1ac338](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-1ac338): no fixed width on the right is enough for all words.
+  Mynhardt's [R30-20270102-af4b49](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-af4b49): one column alone does not fix its left neighbour.
+
+## P266 · 2027-01-02 · Every tick of a ring forgets as many states as the first (M407)
+
+- **Ours.** [The forgetting law](research/phase2/growing-ring/forgetting/README.md). KERNEL CHECKED: of the 2^N rings of N cells one tick loses (1 + p(N))/2, one less if 3 divides N, with
+  p(N) = p(N−1) + 2 p(N−3). In t ticks it loses at most t times as many, and the quotient tends to t with an error of at most K/N. MEASURED: the loops have
+  the exponent 0.609 ± 0.008. A random map with this loss has 0.619. PROVED with a matrix of 16 states: the half breath of E30 with a white cell loses
+  d(N) states, d(N+3) = d(N+2) + 2 d(N).
+- **Known, one tick.** Wolfram 1986 (P264), page 151, with C. and R. Feynman. In the kit `Rule30Predecessors`, `Rule30PredecessorCounts` and
+  `Rule30MooreMyhillRings` (G.P.J.W. Quint with Gemini). None has the number of lost rings. The same recurrence with other ends: `Rule30IntegerFormImage`
+  (Quint with Gemini, [R30-20261201-06800d](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261201-06800d)) and `Rule30RightSuperluminalCountsAndBounds` (Krzysztof Woś with Gemini).
+- **Known, later ticks on the line.** Wan Jiawen with Gemini Helium and GPT 6.3 Astra, [R30-20261224-709648](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-709648): for every gap g the words that
+  avoid 0 1^(3k+1) 0 now and g ticks later grow strictly slower than κ^n, with a rate. This is step 4 of M406's sketch, and stronger than our 1/N.
+  M406 and P264 had missed it.
+- **Known, loops.** Wolfram 1986, page 153, and [NKS, page 1087](https://wolframscience.com/nksonline/page-1087c/): the exponents 0.76 for the states with 0 or
+  2 predecessors and 0.63 for the longest loops, side by side and without a link. Arney and Bender,
+  [Random mappings with constraints on coalescence and number of origins](https://msp.org/pjm/1982/103-2/p03.xhtml) (1982), Table II: the loops of random
+  maps with a given loss, compared there with shift registers. [OEIS A334497](https://oeis.org/A334497) and [A357950](https://oeis.org/A357950): values only.
+- **Not read.** The last part of Koller and Hudcová (P264), and [Gage, Laub and McGarry](https://legacy.cs.indiana.edu/~dgerman/2005midwestNKSconference/dgelbm.pdf) (2005).
+- **Found by** the recurrence and the constant 1.6956 as search terms, in the kit and in the portal list. Searches by words had missed `Rule30IntegerFormImage`.

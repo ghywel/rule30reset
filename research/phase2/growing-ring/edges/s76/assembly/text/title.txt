@@ -1,0 +1,1 @@
+Words excluded by the right half of Rule 30 occur beside rows that repeat in space, and only there

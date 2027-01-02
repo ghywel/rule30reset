@@ -5,6 +5,7 @@ usage: python3 -I claudeM5_portal_form.py KIT_LEAN_DIR PIN_LEAN_DIR SPEC REACH >
 KIT_LEAN_DIR is the lean/ directory of a checkout with the new kit commit, PIN_LEAN_DIR that of the verifier's kit. REACH
 lists the declarations the headlines reach (reach_all.txt, written by S63's reach.lean). SPEC has one instruction a line:
   carry FILE | WHO      a module the verifier's kit lacks (FILE without the Rule30 prefix and .lean), in dependency order
+  part FILE | WHO       a module the verifier's kit has, without some reached declarations: these are carried, the rest is imported
   also NAME             a declaration to carry although no proof term uses it (named in a simp call)
   staged FILE BLOCK     in carried FILE, evaluate the width-24 and width-26 gap checks in stages, from BLOCK (S57's)
   bands FILE            in carried FILE (SeedLeftSide), check the seed's left band in intervals of 3,200 ticks, as S54 did
@@ -64,11 +65,12 @@ def decls(s):
     return out
 
 
-carry, also, staged, bands, whole = [], set(), {}, set(), []
+carry, also, staged, bands, whole, part = [], set(), {}, set(), [], {}
 for l in open(SPEC):
     if not l.strip() or l.startswith('#'): continue
     word, rest = l.rstrip('\n').split(' ', 1); f, _, what = (x.strip() for x in rest.partition('|'))
     if word == 'carry': carry.append((f, what))
+    elif word == 'part': carry.append((f, what)); part[f] = set()
     elif word == 'also': also.add(CA + f)
     elif word == 'staged': f, b = f.split(); staged[f] = os.path.join(os.path.dirname(SPEC), b)
     elif word == 'bands': bands.add(f)
@@ -81,14 +83,16 @@ text = lambda t: re.sub(r'\s+', ' ', re.sub(r'/--.*?-/', '', t, flags=re.S)).str
 carried = {modname(f) for f, _ in carry}; new = {modname(f) if not f.endswith('.lean') else f[:-5] for f, _ in whole}
 imports, atpin = [], {}
 for m, names in sorted(reach.items()):
-    if m in carried or m in new: continue
     f = m.replace(CA + 'Rule30', '').replace('.', '/')
+    if (m in carried and f not in part) or m in new: continue
     assert os.path.exists(file(PIN, f)), ('not in the verifier\'s kit and not carried', m)
     imports.append(m)
     old = {d[0]: text(d[2]) for d in decls(open(file(PIN, f)).read())}
     now = {d[0]: text(d[2]) for d in decls(open(file(KIT, f)).read())}
     ctx = re.compile('|'.join(re.escape(h) + r'(\.|$)' for h in old))
     names = {x for x in names if not GEN.search(x)}
+    if f in part:
+        part[f] = {x for x in names if not ctx.match(x)}; assert part[f], ('nothing to carry', f); names = names - part[f]
     assert all(ctx.match(x) for x in names), ('newer than the verifier\'s kit', m, [x for x in names if not ctx.match(x)])
     diff = [x for x in names if x in now and old.get(x) != now[x]]
     if diff: print('text differs from the verifier\'s kit:', m, diff, file=sys.stderr)
@@ -120,7 +124,7 @@ def band_block(s):
 
 picked, spaces = [], collections.defaultdict(set)
 for f, who in carry:
-    assert not os.path.exists(file(PIN, f)), ('in the verifier\'s kit', f)
+    assert f in part or not os.path.exists(file(PIN, f)), ('in the verifier\'s kit', f)
     s = open(file(KIT, f)).read(); sealed = not re.search(r'public (?:noncomputable )?section', s); more = set()
     if f in staged:
         plain = re.search(r'set_option maxRecDepth 250000 in\nprivate theorem gap_excl_24 .*?\nset_option maxRecDepth 250000 in\n'
@@ -133,7 +137,7 @@ for f, who in carry:
     if f in bands:
         before = {d[0] for d in decls(s)}; s, more = band_block(s); gone = before - {d[0] for d in decls(s)}
     ds = decls(s); own = {d[0] for d in ds}
-    want = {n for n in reach[modname(f)] | (also & own)
+    want = {n for n in (part[f] if f in part else reach[modname(f)]) | (also & own)
             if n not in gone and (n in own or not (GEN.search(n) or any(n.startswith(o + '.') for o in own)))}
     assert want <= own, (f, sorted(want - own)[:9])
     rows = [d for d in ds if d[0] in want or d[0].rsplit('.', 1)[1] in more]

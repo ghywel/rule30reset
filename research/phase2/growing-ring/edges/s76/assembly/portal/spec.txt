@@ -1,0 +1,14 @@
+part FiniteConfigs | From the kit, newer than the verifier's commit (G.P.J.W. Quint with Gemini)
+carry InverseSpatialPeriod | From the kit, newer than the verifier's commit (Troy Lowry with OpenAI Codex)
+carry JenFixedRules | From the kit, newer than the verifier's commit (Mateus Felipe da Silveira Vieira with Claude)
+carry FiniteRoots | From the kit, newer than the verifier's commit (ours)
+carry AlternatingPreimageSync | From the kit, newer than the verifier's commit (Mateo Molina with GPT, Gemini and Grok)
+carry MultiStrainHealing | From the kit, newer than the verifier's commit (G.P.J.W. Quint with Gemini)
+carry PeriodicPreimageDepth | From the kit, newer than the verifier's commit (Mateo Molina with GPT, Gemini and Grok)
+carry PeriodicRightPreimage | From the kit, newer than the verifier's commit (Mateo Molina with GPT, Gemini and Grok)
+carry VacuumGapAncestry | From the kit, newer than the verifier's commit (bair82 with OpenAI Codex and ChatGPT)
+carry Settling | From the kit, newer than the verifier's commit (ours)
+carry RightHalfReach | From the kit, newer than the verifier's commit (small13999 with Claude)
+carry WestwardChains | From the kit, newer than the verifier's commit (Mateus Felipe da Silveira Vieira with Claude)
+whole RingEdges | new
+also Rule30AlternatingPreimageSync.or_opposite

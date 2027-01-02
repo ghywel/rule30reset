@@ -1,0 +1,11 @@
+Ruliology.CellularAutomata.Rule30BlackRuns
+Ruliology.CellularAutomata.Rule30FiniteBlackRuns
+Ruliology.CellularAutomata.Rule30FiniteConfigs
+Ruliology.CellularAutomata.Rule30FiniteMaskedJen
+Ruliology.CellularAutomata.Rule30Jen
+Ruliology.CellularAutomata.Rule30LeftReset
+Ruliology.CellularAutomata.Rule30LeftUnbounded
+Ruliology.CellularAutomata.Rule30LightCone
+Ruliology.CellularAutomata.Rule30PeriodTwoSideways
+Ruliology.CellularAutomata.Rule30Realization
+Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers

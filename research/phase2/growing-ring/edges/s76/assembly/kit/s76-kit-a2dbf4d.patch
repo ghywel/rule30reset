@@ -1,0 +1,341 @@
+diff --git a/lean/README.md b/lean/README.md
+index a5803eb..25ba9b4 100644
+--- a/lean/README.md
++++ b/lean/README.md
+@@ -374,6 +374,7 @@ These modules are not in the 2026-10-15 snapshot of the catalog, and `SHA256SUMS
+ | `Rule30EveryColor` | 2026-12-31 | Rule 30's recipe with `q` colors (`Rule30ManyColors`), from any row with a leftmost nonzero cell. For every `q ≥ 2`, an eventually periodic column shows each of the `q` colors after every time. Each color `k ≥ 1` is also absent, after every time, from `2 (q - k) - 1` consecutive ticks, and every eventual period is at least `2 q - 2`; so periods 4 and 5 are excluded for every `q ≥ 4`. If a nonzero color is missing, either the column and its right neighbor are finally `0`, or a cell to the right is finally `0` only beside a nonzero right neighbor; it screens the cells before it, which then repeat. For `q = 2` this is only `no_column_eventually_constant`, and no single `q` is settled. Contributed by small13999 with Claude (Anthropic). | `shows_every_color`, `long_gap`, `period_ge` |
+ | `Rule30ManyColors` | 2026-12-30 | Rule 30's recipe with `q` colors, `x' = l + [c ≠ 0 or r ≠ 0]` modulo `q`, from any row with a leftmost nonzero cell. For every `q ≥ 2`, a column that shows no word `q - 2, q - 1, w, 0` (`w` nonempty in the letters `0` and `q - 1`) from some time on is not eventually periodic. For the periods see `Rule30EveryColor`. For `q = 2`, Rule 30, this is only the known `no_column_eventually_constant`. The step `key` is the `q`-color form of `Rule30FiniteMaskedJen.masked_jen`. No single `q` is settled. Contributed by small13999 with Claude (Anthropic) and OpenAI Codex. | `avoiding_not_periodic`, `periodic_shows_all` |
+ | `Rule30RightHalfReach` | 2027-01-01 | The limit of one method: which repeating columns can the right half alone exclude? For every eventually periodic column `c` exactly one of two things holds. Every right half makes the right neighbor, read at the white ticks, repeat; then masked Jen excludes `c` from every row with a leftmost black cell. Or there is a row of Rule 30 on the whole line whose column `0` is `c` and in which no other column ever repeats; then an exclusion has to use more, for example the left edge or a finite right side. `settled_iff`: the first case always has a well-founded certificate made of finite beginnings of the right half (a diagonal construction). Under Rule 90 the first case fails for every column with white ticks arbitrarily late, so the method needs the OR. It excludes no new word, and no word is proved to be in the second case. Computed, not proved: beside 17 of the 23 classes of primitive words with at most six letters, for example `01` and `011`, no period up to 4,000 was found for 12 random right halves and 200,000 ticks. Contributed by small13999 with Claude (Anthropic). | `reach`, `jen_alone`, `settled_iff`, `never_of_heard`, `ninety_never` |
++| `Rule30RingEdges` | 2027-01-02 | Beside which left sides does the right half alone exclude a repeating column `c`? Let every right half make what `c` sees of it repeat (`Rule30RightHalfReach.RightHalfForces`). Then no column of a row with a leftmost black cell ends in `c` (`Rule30RightHalfReach.excluded`). `excluded_needs_ring`: if a column of any row ends in `c`, then west of some site the whole history repeats in space, from the first tick on. So the exclusion holds beside every left side that does not repeat in space. `excluded_at_edge`: beside some rows that repeat in space it fails, for every such `c`. A finite change of such a row `e` has the column `c`, next to any prescribed cells on the right, and west of some site the change never shows. One trap is enough for this (`trap_at_edge`). `rings_unbounded`: the spatial periods of these rows `e` have no bound. `AtEdge.moves`: `e` does not stand still, unless `c` becomes constant. `alone_or_at_edge`: every repeating column is the only one in some row, or stands at such an edge. `one_left_side`: if a column starts black, with at least nine cells in every black run that ends, its left side is the `chain` of `Rule30WestwardChains`, beside every right half; with period `P` its row `e` returns after `P` ticks (`long_runs_at_edge`). Proof: a column and what it sees fix all columns to the west, and two pairs of neighbors among these are equal (`ring_to_the_west`, for two repeating columns `two_columns`). No new word is excluded. Contributed by Gareth Herbert with Claude (Anthropic) as Rule 30 Prize submission [R30-ID](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-ID). | `excluded_needs_ring`, `excluded_at_edge`, `alone_or_at_edge`, `ring_to_the_west`, `two_columns`, `trap_at_edge`, `one_left_side`, `long_runs_at_edge`, `AtEdge.moves`, `rings_unbounded` |
+ | `Rule30MergingPairs` | 2027-01-01 | Take two rows with a leftmost black cell that agree up to cell `n`, and let column `k` of both have the same period `P` from tick `T` on, with `k + T + P ≤ n`. **Then the rows become equal, or they merge at infinitely many ticks (`merges_of_period`).** A merge is one local pattern at the first difference: behind a black cell one row reads `100` and the other `01`, and at the next tick both read `01`. Without a merge the first difference never gets more than one cell beyond where it started (`first_step`), because the OR leaves a white cell behind it; then it is held at one place, and a column would repeat against masked Jen (`Rule30FiniteMaskedJen`). It does not exclude such pairs, and it says nothing about the single black cell. Contributed by small13999 with Claude (Anthropic). | `merges_of_period`, `merges`, `first_step` |
+ | `Rule30LeftEdgeEnds` | 2027-01-01 | Two rows end alike if for every `m` their first `m` cells, counted from the moving left edge, are the same at all late ticks. Two rows as in `Rule30MergingPairs` end alike (`same_end`), so of two rows with the same beginning that do not end alike at most one shows a given period in a given column from a given tick on. If behind every beginning there are two rows that do not end alike, then no beginning forces a column to repeat (`none_forced`); this assumption is open for Rule 30 and false for Rule 210. Two sources of different ends: a white line that moves with the left edge beside the first difference (`ray_splits`), and a row against its own later rows (`later_differs`, from `Rule30ZeroWallDiagonals.tail_profile_bound`). Contributed by small13999 with Claude (Anthropic). | `same_end`, `none_forced`, `ray_splits`, `later_differs` |
+ | `Rule30Rule210Coins` | 2027-01-01 | A barrier for arguments about random right halves. Under Rule 210 let a row have its leftmost black cell at `0` and a black cell at `1`. **Whatever the cells from `2` on are, column `0` is white from tick `1` on, and column `1` is the same for all these rows and not eventually periodic (`black_black`).** More generally the rest of the row stays hidden if the second black cell comes after an even number of white cells (`hidden`). Yet at most one column repeats for Rules 30, 90, 150 and 210, that is every rule `left xor g (center, right)` with `g 0 0 = 0`, `g 0 1 = 1`, and every row with a leftmost black cell (`Rule30Realization.evolG_one_column`, with the masked form `masked`; Jen's argument). So these facts alone cannot show that a column of Rule 30 repeats with probability `0` beside a random right half; a proof has to use the OR. `Rule30Realization.barrier` is the same message for the single black cell. Under Rule 30 a black cell that moves to the right at every tick forces white cells right of it (`or_front`). Contributed by small13999 with Claude (Anthropic). | `black_black`, `hidden`, `masked`, `or_front` |
+diff --git a/lean/Ruliology.lean b/lean/Ruliology.lean
+index b80e180..c6d60d5 100644
+--- a/lean/Ruliology.lean
++++ b/lean/Ruliology.lean
+@@ -959,6 +959,7 @@ public import Ruliology.CellularAutomata.Rule30TailRigidity
+ public import Ruliology.CellularAutomata.Rule30TailRigidityLimits
+ public import Ruliology.CellularAutomata.Rule30GrayCells
+ public import Ruliology.CellularAutomata.Rule30RightHalfReach
++public import Ruliology.CellularAutomata.Rule30RingEdges
+ public import Ruliology.CellularAutomata.Rule30MergingPairs
+ public import Ruliology.CellularAutomata.Rule30LeftEdgeEnds
+ public import Ruliology.CellularAutomata.Rule30Rule210Coins
+diff --git a/lean/Ruliology/CellularAutomata/Rule30RingEdges.lean b/lean/Ruliology/CellularAutomata/Rule30RingEdges.lean
+new file mode 100644
+index 0000000..7fa841b
+--- /dev/null
++++ b/lean/Ruliology/CellularAutomata/Rule30RingEdges.lean
+@@ -0,0 +1,311 @@
++module
++
++public import Ruliology.CellularAutomata.Rule30RightHalfReach
++public import Ruliology.CellularAutomata.Rule30Settling
++public import Ruliology.CellularAutomata.Rule30WestwardChains
++
++/-!
++# Excluded words at the edge of a ring
++
++What a column *sees* of its right neighbor is the neighbor's color at the white ticks of the column. Many repeating words are excluded
++by the right half alone: every right half makes what the word sees of it repeat (`Rule30RightHalfReach.RightHalfForces`), and then no
++column of a row with a leftmost black cell ends in the word (`Rule30RightHalfReach.excluded`). Such a row is white far to the west.
++This module says beside which other left sides the exclusion holds. A *ring* is a row that repeats in space.
++
++* `ring_to_the_west`: if a column and what it sees repeat, then west of some site the whole history repeats in space, from the first
++  tick on. `two_columns` is the case of two repeating columns.
++* `excluded_needs_ring`: so a row in which a column ends in an excluded word repeats in space far to the west. Beside every other left
++  side the exclusion holds.
++* `excluded_at_edge`: beside some rings it fails, for every excluded word. A finite change of a ring has the word as a column, next to
++  any prescribed cells on the right, and west of some site this change never shows. `trap_at_edge` is the same for a single trap.
++* `alone_or_at_edge`: every repeating column is the only one in some row, or stands at the edge of a ring.
++* `one_left_side`, `long_runs_at_edge`: if a column starts black, with at least nine cells in every black run that ends, its left half
++  is the same beside every right half, and its ring returns after the period of the word.
++* `AtEdge.moves`: the ring does not stand still, unless the column becomes constant. `rings_unbounded`: these rings have no largest size.
++
++So the exclusions do not extend to all rows that are rings far to the west, nor to all but finitely many spatial periods.
++
++Nothing here excludes a new word, and no column is shown to be of the first kind in `alone_or_at_edge`. Left halves that repeat in
++space beside single words are in `Rule30EtherWallWitness`, `Rule30PeriodTwoNoFloor` and `Rule30NineTenthsRing`.
++-/
++
++@[expose] public section
++
++namespace Ruliology.CellularAutomata.Rule30RingEdges
++
++open Rule30Jen Rule30Realization Rule30FiniteMaskedJen Rule30RightHalfReach Rule30Settling
++open Rule30FiniteConfigs (shiftConfig between_periodic)
++open Rule30FiniteRoots (evol_add)
++open Rule30InverseSpatialPeriod (Period)
++open Rule30LeftUnbounded (lcmAll lcmAll_pos dvd_lcmAll)
++open Rule30PeriodicPreimageDepth (snapshot snapshot_same)
++open Rule30WestwardChains (LongRuns behind blocks blocks_longRuns blocks_periodic chain chain_succ gate mask mask_periodic)
++open Rule30ZeroBoundaryBarriers (evol_shift_all)
++
++variable {c u : Nat → Bool} {e x y : Row} {T P : Nat}
++
++/-! ### Two repeating columns -/
++
++/-- A column and what it sees of its right neighbor fix all columns to the west. -/
++private theorem same_west {z : Row} {i k : Int} (h : ∀ t, evol x t i = evol z t k) (g : ∀ t, orCol x i t = orCol z k t) :
++    ∀ (m : Nat) t, evol x t (i - m) = evol z t (k - m) ∧ orCol x (i - m) t = orCol z (k - m) t := by
++  intro m
++  induction m with
++  | zero => simpa using fun t => ⟨h t, g t⟩
++  | succ m ih =>
++    intro t
++    have e : evol x t (i - m - 1) = evol z t (k - m - 1) := by rw [evol_left', evol_left', (ih (t + 1)).1, (ih t).2]
++    rw [show i - ((m + 1 : Nat) : Int) = i - m - 1 by omega, show k - ((m + 1 : Nat) : Int) = k - m - 1 by omega]
++    refine ⟨e, ?_⟩
++    show (_ || evol x t (i - m - 1 + 1)) = (_ || evol z t (k - m - 1 + 1))
++    rw [e, Int.sub_add_cancel, Int.sub_add_cancel, (ih t).1]
++
++/-- A ring to the west. Let column `i`, and what it sees of its right neighbor, have the period `P` from tick `T` on. Then all columns
++to the west have it, and west of some site the whole history repeats in space, from the first tick on. The site is at most `4 ^ (T + P)`
++cells away, and the repetition is no longer than that. -/
++theorem ring_to_the_west {i : Int} (pos : 0 < P) (h : ∀ t, T ≤ t → evol x (t + P) i = evol x t i)
++    (g : ∀ t, T ≤ t → orCol x i (t + P) = orCol x i t) : (∀ j, j ≤ i → ∀ t, T ≤ t → evol x (t + P) j = evol x t j) ∧
++      ∃ (n : Nat) (r : Int), (0 < n ∧ n ≤ 4 ^ (T + P) ∧ i ≤ r + (4 ^ (T + P) : Nat)) ∧
++        ∀ j, j ≤ r → ∀ t, evol x t (j - n) = evol x t j := by
++  have beat (j : Int) (hj : j ≤ i) (t : Nat) (ht : T ≤ t) : evol x (t + P) j = evol x t j := by
++    have move (s : Nat) : T + P + s = T + s + P := by omega
++    have := (same_west (x := evol x (T + P)) (z := evol x T) (i := i) (k := i)
++      (fun s => by rw [evol_add, evol_add, move]; exact h _ (by omega))
++      (fun s => by unfold orCol; rw [evol_add, evol_add, move]; exact g _ (by omega)) (i - j).toNat (t - T)).1
++    rwa [evol_add, evol_add, move, show T + (t - T) = t by omega, show i - ((i - j).toNat : Int) = j by omega] at this
++  have early (t : Nat) : ∃ s, s < T + P ∧ ∀ j, j ≤ i → evol x t j = evol x s j := by
++    induction t using Nat.strongRecOn with
++    | ind t ih =>
++      by_cases lt : t < T + P
++      · exact ⟨t, lt, fun _ _ => rfl⟩
++      · obtain ⟨s, lt, same⟩ := ih (t - P) (by omega)
++        refine ⟨s, lt, fun j hj => ?_⟩
++        rw [← same j hj, ← beat j hj (t - P) (by omega), show t - P + P = t by omega]
++  obtain ⟨a, b, lt, top, same⟩ := pigeonhole (2 * (T + P))
++    (fun m => (List.range (2 * (T + P))).map fun r : Nat => evol x (r / 2) (i - m - ((r % 2 : Nat) : Int))) (by intro; simp)
++  have two (r : Nat) (hr : r < 2 * (T + P)) :
++      evol x (r / 2) (i - a - ((r % 2 : Nat) : Int)) = evol x (r / 2) (i - b - ((r % 2 : Nat) : Int)) := by
++    have := congrArg (fun l => l.getD r false) same
++    simpa [List.getD_eq_getElem?_getD, hr] using this
++  have pair (t : Nat) : evol x t (i - a) = evol x t (i - b) ∧ evol x t (i - a - 1) = evol x t (i - b - 1) := by
++    obtain ⟨s, lt, same⟩ := early t
++    have p := two (2 * s) (by omega)
++    have q := two (2 * s + 1) (by omega)
++    rw [show 2 * s / 2 = s by omega, show 2 * s % 2 = 0 by omega] at p
++    rw [show (2 * s + 1) / 2 = s by omega, show (2 * s + 1) % 2 = 1 by omega] at q
++    rw [same _ (by omega), same _ (by omega), same _ (by omega), same _ (by omega)]
++    exact ⟨by simpa using p, q⟩
++  rw [Nat.pow_mul, show 2 ^ 2 = 4 from rfl] at top
++  refine ⟨beat, b - a, i - a - 1, ⟨by omega, by omega, by omega⟩, fun j hj t => ?_⟩
++  have := (same_west (x := x) (z := x) (i := i - a - 1) (k := i - b - 1) (fun t => (pair t).2)
++    (fun t => by unfold orCol; rw [(pair t).2, Int.sub_add_cancel, Int.sub_add_cancel, (pair t).1]) (i - a - 1 - j).toNat t).1
++  rw [show i - a - 1 - ((i - a - 1 - j).toNat : Int) = j by omega,
++    show i - b - 1 - ((i - a - 1 - j).toNat : Int) = j - (b - a : Nat) by omega] at this
++  exact this.symm
++
++/-- Two repeating columns. If two columns of a row repeat, then west of some site the whole history repeats in space. -/
++theorem two_columns {i j : Int} (ne : i ≠ j) (hi : EventuallyPeriodic fun t => evol x t i) (hj : EventuallyPeriodic fun t => evol x t j) :
++    ∃ (n : Nat) (r : Int), 0 < n ∧ ∀ k, k ≤ r → ∀ t, evol x t (k - n) = evol x t k := by
++  have main {i j : Int} (lt : i < j) (hi : EventuallyPeriodic fun t => evol x t i) (hj : EventuallyPeriodic fun t => evol x t j) :
++      ∃ (n : Nat) (r : Int), 0 < n ∧ ∀ k, k ≤ r → ∀ t, evol x t (k - n) = evol x t k := by
++    have next : EventuallyPeriodic fun t => evol x t (i + 1) := by
++      by_cases h : j = i + 1
++      · rwa [← h]
++      · exact between_periodic (by omega) hi hj
++    obtain ⟨T, P, pos, a, b⟩ := common_period hi next
++    obtain ⟨-, n, r, hn, space⟩ := ring_to_the_west pos a fun t ht => by unfold orCol; rw [a t ht, b t ht]
++    exact ⟨n, r, hn.1, space⟩
++  rcases Int.lt_or_gt_of_ne ne with lt | lt
++  · exact main lt hi hj
++  · exact main lt hj hi
++
++/-! ### Excluded words -/
++
++/-- An excluded word needs a ring to the west. Let every right half make what the repeating column `c` sees of it repeat. If a column of
++any row is `c` from some tick on, then west of some site the whole history of this row repeats in space. -/
++theorem excluded_needs_ring (hc : EventuallyPeriodic c) (h : RightHalfForces c) {i : Int} {T : Nat} (col : ∀ t, evol x (T + t) i = c t) :
++    ∃ (n : Nat) (r : Int), 0 < n ∧ ∀ j, j ≤ r → ∀ t, evol x t (j - n) = evol x t j := by
++  let z : Row := shiftConfig (evol x T) i
++  have sees (t : Nat) : orCol x i (T + t) = seen c z t := by
++    rw [← seen_eq (x := z) fun t => by rw [evol_move, Int.zero_add, col]]
++    unfold orCol
++    rw [evol_move, evol_move, Int.zero_add, show (0 : Int) + 1 + i = i + 1 by omega]
++  obtain ⟨U, P, pos, a, b⟩ := common_period hc (h z)
++  have later (t : Nat) (ht : T + U ≤ t) : ∃ s, U ≤ s ∧ t = T + s ∧ t + P = T + (s + P) := ⟨t - T, by omega, by omega, by omega⟩
++  obtain ⟨-, n, r, hn, space⟩ := ring_to_the_west (x := x) (i := i) (T := T + U) pos
++    (fun t ht => by obtain ⟨s, hs, p, q⟩ := later t ht; rw [q, p, col, col]; exact a s hs)
++    fun t ht => by obtain ⟨s, hs, p, q⟩ := later t ht; rw [q, p, sees, sees]; exact b s hs
++  exact ⟨n, r, hn.1, space⟩
++
++/-- The column `c` stands at the edge of a ring: the row `y` is a finite change of the ring `e`, and it has the column `c` at site `0`. West of
++some site the change never shows. From tick `T` on `e` and all columns of `y` up to site `0` have the period `P` in time. -/
++structure AtEdge (c : Nat → Bool) (e y : Row) (T P : Nat) : Prop where
++  space : ∃ n, 0 < n ∧ n ≤ 4 ^ (T + P) ∧ Period e n
++  pos : 0 < P
++  time : evol e (T + P) = evol e T
++  change : y ≠ e ∧ ∃ b : Int, ∀ i, b < i → y i = e i
++  west : ∃ a : Int, ∀ i, i ≤ a → ∀ t, evol y t i = evol e t i
++  column : ∀ t, evol y t 0 = c t
++  beat : ∀ i, i ≤ 0 → ∀ t, T ≤ t → evol y (t + P) i = evol y t i
++
++private theorem orCol_conf (R : Int → Bool) (c : Nat → Bool) (t : Nat) : orCol (conf R c) 0 t = seen c R t :=
++  (seen_eq (realize R c).2 t).trans (causal_seen c (t + 1) R _ (fun p h _ => (realize R c).1 p h) t (by omega))
++
++/-- A trap gives an edge. Let `c` have the period `P` from tick `T` on, and let the cells `1, …, m` of `S` force this period on what `c`
++sees of the right half, whatever lies beyond them. Then `c` stands at the edge of a ring, next to these cells. -/
++theorem trap_at_edge {S : Int → Bool} {m : Nat} (pos : 0 < P) (hc : ∀ t, T ≤ t → c (t + P) = c t)
++    (trap : ∀ R, Agree m S R → Beats (seen c) T P R) : ∃ e y, AtEdge c e y T P ∧ Agree m S y := by
++  have deaf (R : Int → Bool) (hR : Agree (max m (T + P)) S R) (t : Nat) : seen c R t = seen c S t := by
++    induction t using Nat.strongRecOn with
++    | ind t ih =>
++      by_cases lt : t < T + P
++      · exact causal_seen c (T + P) S R (fun p a b => hR p a (by omega)) t lt
++      · have a := trap R (fun p a b => hR p a (by omega)) (t - P) (by omega)
++        have b := trap S (.refl m S) (t - P) (by omega)
++        rw [show t - P + P = t by omega] at a b
++        rw [a, b, ih _ (by omega)]
++  obtain ⟨beat, n, r, ⟨hn, size, -⟩, space⟩ := ring_to_the_west (x := conf S c) (i := 0) pos (by simpa only [(realize S c).2] using hc)
++    fun t ht => by rw [orCol_conf, orCol_conf]; exact trap S (.refl m S) t ht
++  let e := repeatWest (conf S c) r n
++  have pe : Period e n := repeat_period _ r n
++  have half (t : Nat) : Agrees (evol (conf S c) t) (repeatWest (evol (conf S c) t) r n) r := repeat_agrees hn fun j hj => by
++    have := space (j + n) hj t
++    rw [Int.add_sub_cancel] at this; exact this.symm
++  have whole (t : Nat) : Agrees (evol (conf S c) t) (evol e t) r := by
++    rw [← periodic_unique (r := r - t) hn hn (repeat_period _ r n) (evol_shift_all pe t) fun j hj =>
++      (half t j (by omega)).symm.trans (same_left (half 0) t j hj)]
++    exact half t
++  let M : Int := max m (T + P)
++  let R : Int → Bool := fun p => if p ≤ M then S p else if p = M + 1 then !e p else e p
++  have right (p : Int) (hp : 1 ≤ p) : conf R c p = R p := (realize R c).1 p hp
++  have same (i : Int) (hi : i ≤ 0) (t : Nat) : evol (conf R c) t i = evol (conf S c) t i := by
++    have := (same_west (x := conf R c) (z := conf S c) (i := 0) (k := 0) (fun t => by rw [(realize R c).2, (realize S c).2])
++      (fun t => by rw [orCol_conf, orCol_conf, deaf R fun p _ hp => ite_eq_left (by omega)]) (-i).toNat t).1
++    rwa [show 0 - ((-i).toNat : Int) = i by omega] at this
++  refine ⟨e, conf R c, ⟨⟨n, hn, size, pe⟩, pos, ?_, ⟨fun h => ?_, M + 1, fun i hi => ?_⟩,
++    ⟨min r 0, fun i hi t => (same i (by omega) t).trans (whole t i (by omega))⟩, (realize R c).2, fun i hi t ht => ?_⟩,
++    fun p h1 hp => (right p h1).trans (ite_eq_left (by omega))⟩
++  · refine periodic_unique (r := min r 0) hn hn (evol_shift_all pe _) (evol_shift_all pe _) fun j hj => ?_
++    rw [← whole (T + P) j (by omega), ← whole T j (by omega), beat j (by omega) T (Nat.le_refl T)]
++  · have := congrFun h (M + 1)
++    rw [right _ (by omega)] at this
++    simp [R, show ¬ M + 1 ≤ M by omega] at this
++  · rw [right _ (by omega)]
++    simp [R, show ¬ i ≤ M by omega, show i ≠ M + 1 by omega]
++  · rw [same i hi, same i hi]
++    exact beat i hi t ht
++
++/-- An excluded word stands at the edge of a ring, next to any prescribed cells `1, …, m`. -/
++theorem excluded_at_edge (hc : EventuallyPeriodic c) (h : RightHalfForces c) (S : Int → Bool) (m : Nat) :
++    ∃ e y T P, AtEdge c e y T P ∧ Agree m S y := by
++  obtain ⟨S', k, mk, start, T, Q, hQ, trap⟩ := traps_dense (causal_seen c) h S m
++  obtain ⟨U, P, hP, per⟩ := hc
++  obtain ⟨e, y, edge, more⟩ := trap_at_edge (T := max T U) (Nat.mul_pos hP hQ)
++    (fun t ht => by rw [Nat.mul_comm]; exact periodic_mul per Q t (by omega))
++    fun R hR t ht => periodic_mul (trap R hR) P t (by omega)
++  exact ⟨e, y, _, _, edge, start.trans mk more⟩
++
++/-- Alone, or at the edge of a ring. For every repeating column `c` some row has the column `c` and no other repeating column, or `c`
++stands at the edge of a ring. -/
++theorem alone_or_at_edge (hc : EventuallyPeriodic c) :
++    (∃ x : Row, (∀ t, evol x t 0 = c t) ∧ ∀ j, j ≠ 0 → ¬ EventuallyPeriodic fun t => evol x t j) ∨ ∃ e y T P, AtEdge c e y T P := by
++  by_cases h : RightHalfForces c
++  · obtain ⟨e, y, T, P, h, -⟩ := excluded_at_edge hc h (fun _ => false) 0
++    exact .inr ⟨e, y, T, P, h⟩
++  · exact .inl ((reach hc).1 h)
++
++/-- If the column does not become constant, the ring does not stand still. -/
++theorem AtEdge.moves (h : AtEdge c e y T P) (hc : ∀ N b, ∃ t, N ≤ t ∧ c t ≠ b) : evol e (T + 1) ≠ evol e T := by
++  intro still
++  obtain ⟨a, west⟩ := h.west
++  have fixed (s : Nat) : evol e (T + s) = evol e T := by
++    induction s with
++    | zero => rfl
++    | succ s ih => rw [← Nat.add_assoc, ← evol_add, ih, evol_add, still]
++  have const (t : Nat) (ht : T ≤ t) : evol y t a = evol e T a := by
++    rw [west a (Int.le_refl a), ← fixed (t - T), show T + (t - T) = t by omega]
++  rcases (has_iff y).1 ⟨_, _, T, const⟩ with ⟨k, s⟩ | ⟨s, dead⟩
++  · obtain ⟨N, hN⟩ := striped_site s 0
++    obtain ⟨t, ht, ne⟩ := hc N _
++    exact ne ((h.column t).symm.trans (hN t ht))
++  · obtain ⟨t, ht, ne⟩ := hc s false
++    exact ne ((h.column t).symm.trans (white_from dead ht 0))
++
++/-! ### Columns with long black runs -/
++
++/-- What a column with long black runs sees of its right neighbor does not depend on the right half. -/
++private theorem orCol_mask (hu : LongRuns u) (col : ∀ t, evol x t 0 = u t) (t : Nat) : orCol x 0 t = mask u t := by
++  have := gate hu.run (x := x) (i := 0) (T := 0) (.inl hu.start) t fun r _ => by rw [Nat.zero_add]; exact col r
++  rwa [Nat.zero_add] at this
++
++private theorem seen_mask (hu : LongRuns u) (R : Int → Bool) (t : Nat) : seen u R t = mask u t :=
++  (orCol_conf R u t).symm.trans (orCol_mask hu (realize R u).2 t)
++
++/-- One left side for every right side. Let `u` start black, with at least nine cells in every black run that ends. A row has the column
++`u` exactly if its cells `0, -1, -2, …` are the starts of the chain of `u`. -/
++theorem one_left_side (hu : LongRuns u) : (∀ t, evol x t 0 = u t) ↔ ∀ j : Nat, x (-j) = chain u j 0 := by
++  have reads {z : Row} (col : ∀ t, evol z t 0 = u t) (j : Nat) : ∀ t, evol z t (-j) = chain u j t ∧ orCol z (-j) t = behind u j t := by
++    induction j with
++    | zero => exact fun t => ⟨col t, orCol_mask hu col t⟩
++    | succ j ih =>
++      intro t
++      have e : evol z t (-j - 1) = chain u (j + 1) t := by rw [evol_left', chain_succ, (ih (t + 1)).1, (ih t).2]
++      rw [show -((j + 1 : Nat) : Int) = -j - 1 by omega]
++      refine ⟨e, ?_⟩
++      show (_ || evol z t (-j - 1 + 1)) = _
++      rw [e, Int.sub_add_cancel, (ih t).1]; rfl
++  refine ⟨fun h j => (reads h j 0).1, fun h => ?_⟩
++  have : conf x u = x := funext fun p => by
++    by_cases hp : 1 ≤ p
++    · exact (realize x u).1 p hp
++    · have a := (reads (realize x u).2 (-p).toNat 0).1
++      rw [← h, show -((-p).toNat : Int) = p by omega] at a
++      exact a
++  rw [← this]
++  exact (realize x u).2
++
++/-- If such a `u` has the period `P`, it stands at the edge of a ring that returns after `P` ticks, from the first tick on and next to any
++prescribed cells `1, …, m`. -/
++theorem long_runs_at_edge (hu : LongRuns u) (pos : 0 < P) (per : ∀ t, u (t + P) = u t) (S : Int → Bool) (m : Nat) :
++    ∃ e y, AtEdge u e y 0 P ∧ Agree m S y :=
++  trap_at_edge pos (fun t _ => per t) fun R _ t _ => by rw [seen_mask hu, seen_mask hu]; exact mask_periodic pos hu.start per t
++
++/-- Rings without a largest size. For every `B` some excluded word stands at the edge of a ring whose spatial periods are all larger
++than `B`. -/
++theorem rings_unbounded (B : Nat) : ∃ c e y P, RightHalfForces c ∧ AtEdge c e y 0 P ∧ ∀ n, 0 < n → Period e n → B < n := by
++  have big := lcmAll_pos (2 ^ B)
++  obtain ⟨L, hL⟩ : ∃ L, L = 10 * lcmAll (2 ^ B) := ⟨_, rfl⟩
++  have long : LongRuns (blocks L 1) := blocks_longRuns (by omega)
++  obtain ⟨e, y, h, -⟩ := long_runs_at_edge long (by omega) (blocks_periodic L 1) (fun _ => false) 0
++  refine ⟨_, e, y, _, fun R => ⟨0, L + 1, by omega, fun t _ => ?_⟩, h, fun n hn pe => Classical.byContradiction fun le => ?_⟩
++  · rw [seen_mask long, seen_mask long]
++    exact mask_periodic (by omega) long.start (blocks_periodic L 1) t
++  have ret : evol e (L + 1) = e := (congrArg (evol e) (Nat.zero_add _)).symm.trans h.time
++  have mul (d k : Nat) (hk : evol e d = e) : evol e (d * k) = e := by
++    induction k with
++    | zero => rfl
++    | succ k ih => rw [Nat.mul_succ, ← evol_add, ih, hk]
++  obtain ⟨a, b, lt, top, same⟩ := pigeonhole n (snapshot e n) (by intro; simp [snapshot])
++  have same := snapshot_same hn pe same
++  have back : evol e (b - a) = e := by
++    have big : a ≤ (L + 1) * a := Nat.le_mul_of_pos_left a (by omega)
++    have := congrArg (fun z => evol z ((L + 1) * a - a)) same
++    simp only [evol_add] at this
++    rw [show a + ((L + 1) * a - a) = (L + 1) * a by omega, mul _ _ ret, show b + ((L + 1) * a - a) = (L + 1) * a + (b - a) by omega,
++      ← evol_add, mul _ _ ret] at this
++    exact this.symm
++  obtain ⟨k, hk⟩ : b - a ∣ L := hL ▸ Nat.dvd_trans
++    (dvd_lcmAll _ _ (by omega) (Nat.le_trans (by omega : b - a ≤ 2 ^ n) (Nat.pow_le_pow_right (by decide) (by omega)))) (Nat.dvd_mul_left _ _)
++  refine h.moves (fun N b => ?_) ?_
++  · have read (r : Nat) (hr : r < L + 1) : blocks L 1 (r + N * (L + 1)) = decide (r < L) := by
++      rw [blocks, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hr]
++    have far : N ≤ N * (L + 1) := Nat.le_mul_of_pos_right N (by omega)
++    cases b
++    · exact ⟨0 + N * (L + 1), by omega, by rw [read 0 (by omega)]; simp; omega⟩
++    · exact ⟨L + N * (L + 1), by omega, by rw [read L (by omega)]; simp⟩
++  · have := mul _ k back
++    rw [← hk] at this
++    rw [← evol_add, this] at ret
++    exact ret
++
++end Ruliology.CellularAutomata.Rule30RingEdges

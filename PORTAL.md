@@ -1,18 +1,18 @@
-<!-- portal-list: 2027-01-02 12:38 UTC, 803 entries, 103 portal-only -->
+<!-- portal-list: 2027-01-02 16:22 UTC, 809 entries, 104 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 12:38 UTC (803 entries)
+only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 16:22 UTC (809 entries)
 and kit main `a2dbf4d`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 803 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 809 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 103 of the 803 entries had none when listed.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 104 of the 809 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -29,11 +29,11 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 |---|---|
 | Missed | 16 |
 | Port | 5 |
-| Pending | 7 |
+| Pending | 8 |
 | Check | 29 |
 | Covered | 12 |
 | Below the bar | 34 |
-| All | 103, of them 21 ours |
+| All | 104, of them 21 ours |
 
 ## Missed (16)
 
@@ -70,12 +70,13 @@ Kit-worthy in substance, but the proof uses Mathlib and the kit is core Lean wit
 | [R30-20261029-0ef6e2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-0ef6e2) | 2026-10-29 | ours | Lean Verified | The visible neighbour of a clocked row cannot eventually be a finite-step coding of an irrational rotation whose continued-fraction digits exceed 2^(r+1) arbitrarily late. | A family exclusion. Mathlib. | A |
 | [R30-20261029-dc3d17](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261029-dc3d17) | 2026-10-29 | ours | Lean Verified | An explicit finite horizon for mechanical words, and their block recodings, beside a period-2 centre: b − a < 251(L + 2a + 4) + … | Uniform in slope and phase. Mathlib. | A |
 
-## Pending (7)
+## Pending (8)
 
 All or part of the entry is in an open kit pull request. Each row identifies the corresponding PR.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20270102-b609f9](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-b609f9) | 2027-01-02 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | Neighbouring columns of Rule 90 and Rule 150 cells, in any arrangement, keep a score at every index, and Rule 30 changes it by an explicit term. With Rule 30 at the centre and such cells on the left, a centre of period P with r white ticks a period and s before it has P ≤ r(r + 2s + 4). | Kit PR [#1006](https://github.com/WolframInstitute/Rule30PrizeKit/pull/1006). The left half is not Rule 30, so it says nothing about Problem 1 itself. | A |
 | [R30-20270102-d6b850](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-d6b850) | 2027-01-02 | ours | Lean Verified | After a finite change of a row of spatial period 1 to 6, 8 or 10 at most one column repeats, unless the row runs into the checkerboard, and the changed part grows by at least 4/3 cells a tick. At every multiple of 7 or 11 this fails for some row. | Kit PR [#996](https://github.com/WolframInstitute/Rule30PrizeKit/pull/996). | L |
 | [R30-20270102-ecd83e](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-ecd83e) | 2027-01-02 | ours | Lean Verified | Beside a diagonal that stays black, two neighbouring columns that repeat together after fewer than 36 ticks leave one tile of period 14, whole or up to a first wrong cell with three motions. Beside a wall of one colour 36 is the least. | Kit PR [#995](https://github.com/WolframInstitute/Rule30PrizeKit/pull/995). | L |
 | [R30-20270102-3c0fb8](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-3c0fb8) | 2027-01-02 | ours | Lean Verified | A front of the checkerboard is locked for ever or moves at most 2t + 4 cells in t ticks. Every finite change enters the lock exactly when mismatches near long unlocked fronts grow without bound. | Kit PR [#994](https://github.com/WolframInstitute/Rule30PrizeKit/pull/994). | L |

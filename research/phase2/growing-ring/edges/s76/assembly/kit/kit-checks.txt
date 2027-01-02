@@ -1,0 +1,1 @@
+Rule30RingEdges: pass, 10/10, replay {'constants': 92, 'ok': True}, new axioms [], axioms ['Classical.choice', 'Quot.sound', 'propext'], control fail, leanchecker exit 0, 3 s

@@ -1,0 +1,37 @@
+13 starts 400 first return 56.85 ratio 0.620 square 0.347 | loop 34.17 ratio 0.745
+14 starts 400 first return 134.4 ratio 0.987 square 0.902 | loop 87.91 ratio 1.292
+15 starts 400 first return 216.9 ratio 1.072 square 1.099 | loop 91.99 ratio 0.910
+16 starts 400 first return 367.7 ratio 1.224 square 1.317 | loop 301 ratio 2.005
+17 starts 400 first return 710.2 ratio 1.587 square 2.067 | loop 615.8 ratio 2.751
+18 starts 400 first return 617.4 ratio 0.923 square 0.863 | loop 133.9 ratio 0.401
+19 starts 400 first return 567.3 ratio 0.568 square 0.310 | loop 60.32 ratio 0.121
+20 starts 400 first return 1084 ratio 0.725 square 0.503 | loop 484.8 ratio 0.648
+21 starts 400 first return 2056 ratio 0.917 square 0.837 | loop 196.4 ratio 0.175
+22 starts 400 first return 2739 ratio 0.814 square 0.697 | loop 285.3 ratio 0.170
+23 starts 400 first return 4365 ratio 0.864 square 0.643 | loop 1663 ratio 0.658
+24 starts 400 first return 9921 ratio 1.306 square 1.457 | loop 7307 ratio 1.923
+25 starts 400 first return 2.52e+04 ratio 2.204 square 3.959 | loop 2.265e+04 ratio 3.962
+26 starts 400 first return 1.967e+04 ratio 1.142 square 1.110 | loop 1.143e+04 ratio 1.327
+27 starts 400 first return 1.886e+04 ratio 0.726 square 0.497 | loop 5768 ratio 0.444
+28 starts 400 first return 4.842e+04 ratio 1.237 square 1.307 | loop 3.382e+04 ratio 1.728
+29 starts 400 first return 4.324e+04 ratio 0.732 square 0.537 | loop 2.839e+04 ratio 0.961
+30 starts 400 first return 7.051e+04 ratio 0.790 square 0.610 | loop 4849 ratio 0.109
+31 starts 400 first return 1.423e+05 ratio 1.056 square 1.111 | loop 7.343e+04 ratio 1.089
+32 starts 400 first return 1.488e+05 ratio 0.730 square 0.530 | loop 2.67e+04 ratio 0.262
+33 starts 400 first return 1.803e+05 ratio 0.585 square 0.337 | loop 4.178e+04 ratio 0.271
+34 starts 400 first return 3.328e+05 ratio 0.714 square 0.507 | loop 1.38e+05 ratio 0.592
+35 starts 400 first return 6.171e+05 ratio 0.874 square 0.687 | loop 4.02e+05 ratio 1.139
+36 starts 400 first return 6.039e+05 ratio 0.565 square 0.319 | loop 1.481e+05 ratio 0.277
+37 starts 309 first return 1.394e+06 ratio 0.861 square 0.691 | loop 7.908e+05 ratio 0.976
+38 starts 204 first return 3.069e+06 ratio 1.250 square 1.586 | loop 4.434e+05 ratio 0.361
+39 starts 134 first return 3.382e+06 ratio 0.909 square 0.775 | loop 1.285e+06 ratio 0.691
+40 starts 88 first return 6.028e+06 ratio 1.068 square 1.022 | loop 3.588e+06 ratio 1.271
+41 starts 58 first return 6.638e+06 ratio 0.775 square 0.621 | loop 1.171e+06 ratio 0.273
+42 starts 38 first return 6.325e+06 ratio 0.487 square 0.253 | loop 1.769e+06 ratio 0.272
+43 starts 25 first return 2.46e+07 ratio 1.247 square 1.285 | loop 1.504e+07 ratio 1.525
+44 starts 16 first return 1.471e+07 ratio 0.491 square 0.211 | loop 7.5e+06 ratio 0.501
+45 starts 11 first return 5.01e+07 ratio 1.101 square 1.037 | loop 3.044e+07 ratio 1.338
+46 starts 7 first return 5.58e+07 ratio 0.807 square 0.679 | loop 4.086e+07 ratio 1.183
+log2 of the ratio for the first return: mean -0.170 +- 0.082, spread 0.473 over 34 sizes
+fitted exponent 0.6092 +- 0.0083, predicted 1 - log2(kappa)/2 = 0.6191
+random maps: mean -0.065 +- 0.025, spread 0.432

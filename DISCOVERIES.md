@@ -696,18 +696,20 @@ It fails at 42 more sizes (**COMPUTED**), and there is no largest one ([M406](re
 ### Why can the right half alone exclude some centre words?
 
 **Because those words need a row that repeats in space on their left.** Take a word such that every right half, whatever it is,
-makes what the centre sees of it repeat. Then finitely many cells of some row that repeats in space can be changed so that the
-word occurs, and every column to its west repeats. With white on the left it cannot occur. The thirty words of the kit's
+makes what the centre sees of it repeat. It can be a column only if the whole history repeats in space far to the west. And it does
+occur there: in some row that repeats in space one can change finitely many cells so that the word appears, and west of some site the
+change never shows. With white on the left it cannot occur. The thirty words of the kit's
 certificate table need only eight such rows, of 7 to 689 cells. The clocks that are white at each P-th tick need rows without a
 largest size. This came from asking whether rings are more than a toy. **KERNEL CHECKED** · **COMPUTED** the eight rows ·
-2 Jan 2027 · [M406, rings beside columns](research/phase2/growing-ring/edges/README.md).
+2 Jan 2027 · [S76, excluded words beside rings](research/phase2/growing-ring/edges/s76/README.md).
 
 ### Why does a ring of N cells come back after about 2^(0.62 N) ticks?
 
-**Because it forgets at a constant rate.** In each tick a ring loses about κ^N/2 of its 2^N states, where κ³ = κ² + 2. With this
-rate the birthday count gives a mean loop near 2^(0.619 N), and nothing is fitted. Wolfram measured 0.61 (N + 1) in 1986. On the
-infinite line two rows that differ in finitely many cells never become equal. **PROOF-SKETCH** the rate · **MEASURED** the loops ·
-2 Jan 2027 · [M406, rings forget at a constant rate](research/phase2/growing-ring/edges/README.md#rings-forget-at-a-constant-rate).
+**Because every tick forgets as many states as the first.** One tick loses about κ^N/2 of the 2^N states, where κ³ = κ² + 2, and
+the exact number is known. Each later tick loses as many, up to a share that tends to zero as N grows. A random map with this loss
+has a mean loop near 2^(0.619 N). Measured at 34 sizes: 0.609 ± 0.008. Wolfram fitted 0.61 (N + 1) in 1986. On the infinite line
+two rows that differ in finitely many cells never become equal. **KERNEL CHECKED** the loss · **MEASURED** the loops ·
+2 Jan 2027 · [M407, the forgetting law](research/phase2/growing-ring/forgetting/README.md).
 
 ### Can a finite machine take the place of the right half?
 

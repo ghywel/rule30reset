@@ -1,0 +1,17 @@
+ok   the fast tick is the rule
+ok   thirty words, 12 random right halves each: what the word sees repeats after 8 periods
+ok   one ring size for each word, eight in all: {7: 1, 60: 1, 138: 5, 143: 1, 155: 3, 275: 4, 533: 4, 689: 11}
+ok   words at the edge of their rings, 500 ticks: 80 rows, rings of 7 to 26313 cells
+ok   no cell west of the first changed one ever differs: first difference at columns -149 to 2
+ok   every row was changed in finitely many cells, at least one: 16 to 141 cells
+ok   beside 13 words and random right halves the history repeats in space at each of 121 ticks
+ok   all columns and sights with T + P up to 5: the ring has at most 4^(T+P) cells and begins as soon: {(0, 1): (2, 0), (0, 2): (2, 2), (0, 3): (12, 1), (0, 4): (7, 4), (0, 5): (25, 6), (1, 2): (2, 6), (1, 3): (12, 15), (2, 2): (3, 10), (2, 3): (12, 23)}
+ok   40 columns with black runs of 9 to 29 ticks and no period: the same left side beside 4 random right halves
+ok   no other left side: one changed cell at column -j changes column 0 at tick j, and not before
+ok   nine to fifteen black ticks and one white tick: [(9, 155, 0), (10, 275, 22), (11, 138, 4), (12, 689, 114), (13, 728, 8), (14, 540, 4), (15, 325, 75)]
+ok   1,000 right halves beside eleven black ticks and one white tick: one sight
+ok   the ring beside 01111111 is a later row of 1000000, up to a shift: 0100110, it begins 8 columns from the word
+ok   rings_unbounded for B = 1, the word of 20 black ticks and one white tick: no return within 20,000 columns
+ok   rings_unbounded for B = 2, the word of 120 black ticks and one white tick: no return within 20,000 columns
+
+0 failed

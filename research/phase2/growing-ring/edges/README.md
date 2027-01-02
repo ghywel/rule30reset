@@ -4,6 +4,9 @@
 ordinary Rule 30, and from geminiM5's ring brief. [Lean](Rule30RingEdges.lean) · [Locks](locks.txt) ·
 [Long runs beside every short word](beside.txt) · [Replay](#replay)
 
+**Update (M407).** The first theorem of the table is now [S76](s76/README.md), and stronger: an excluded word occurs beside such a row, and *only* there.
+The forgetting law is proved in Lean and has [its own page](../forgetting/README.md).
+
 **Both, and one part is a real link.** What a growing ring does at its seam is mostly a toy of its own. A fixed ring is
 not. Far to the west of any two columns that repeat there is always a row that repeats in space
 ([S75](../hearing/s75/README.md)). And every word that the right half alone excludes as a centre stands at the edge of
@@ -19,7 +22,7 @@ such a row. Nothing here decides a prize problem.
 | If all completed black runs of a column last nine ticks or more, it has exactly one left side, and that fits every right side | **KERNEL CHECKED**, `column_iff` |
 | The ring of an excluded word that does not end up constant has 7 or 9 cells, or at least 11 | **KERNEL CHECKED** on top of S75, [`size_of_ring`](RingSize.lean) |
 | No machine with finitely many states, put in place of the right half, gives a repeating column | **KERNEL CHECKED**, [`no_periodic_column`](Rule30FiniteRightSide.lean) |
-| A ring of N cells forgets at a constant rate: after t ticks it has lost (t/2 + o(1)) κ^N of its 2^N states, κ³ = κ² + 2 | PROOF-SKETCH, exact counts to N = 22 |
+| A ring of N cells forgets at a constant rate: after t ticks it has lost (t/2 + o(1)) κ^N of its 2^N states, κ³ = κ² + 2 | **KERNEL CHECKED** since M407, [`every_tick`](../forgetting/README.md) |
 | At least 44 ring sizes have an edge that stands still | COMPUTED |
 
 "Sees" is the kit's `seen`: a black cell hides its right neighbour, so a column sees its right half only at its white ticks.
@@ -125,6 +128,8 @@ right not to claim it.
 
 ## Rings forget at a constant rate
 
+*This is the first sketch. The proof in Lean, the exact count, better measurements and the sources are on [the page of the forgetting law](../forgetting/README.md) (M407).*
+
 **Claim (PROOF-SKETCH).** For fixed t, the number of ordered pairs of different N-rings that are equal after t ticks is
 (t + o(1)) κ^N, κ = 1.69562…, κ³ = κ² + 2.
 
@@ -140,7 +145,8 @@ right not to claim it.
    most s − 1 ticks later than w.
 4. Clean rows form an irreducible sofic shift of entropy log κ. The row with just three black cells 111 is clean, and no later row of it
    is: the rows of the seed begin 11001000 and 11011110 in turn. So "clean now and clean i ticks later" is a smaller shift and has
-   smaller entropy (Lind and Marcus, a proper subshift of an irreducible sofic shift). The exceptions number O(ρ^N) with ρ < κ,
+   smaller entropy (Lind and Marcus, a proper subshift of an irreducible sofic shift). Wan Jiawen had proved this on the line, with an explicit rate
+   ([R30-20261224-709648](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261224-709648)). I found it only in M407. The exceptions number O(ρ^N) with ρ < κ,
    and weigh at most 9^s each. Hence each of the ticks 1, …, t adds κ^N (1 + o(1)). Three or more states that meet are exceptions too,
    so each pair costs one state and half the ordered pairs are lost states.
 
@@ -182,10 +188,10 @@ The committed run does 100.
 
 ## What is left
 
-* `Rule30RingEdges` is a candidate for a submission after S75. It builds on kit main `a2dbf4d` without S75. Before a packet, reuse S75's lemmas where they fit.
+* `Rule30RingEdges` is assembled as [S76](s76/README.md).
 * Sizes 9 and 12. Is there a lock with more than 21 ticks or a strip wider than we searched?
 * A finite-support argument for one of 0011101, 00000101, 00011101, 00011111, 00111101, 00111111. I found none of them excluded in the kit.
-* **Wanted: a read** of the forgetting claim, step 4 above all, and of the Lean statements.
+* **Wanted: a read** of S76 and of the [forgetting law](../forgetting/README.md).
 
 ## Replay
 
