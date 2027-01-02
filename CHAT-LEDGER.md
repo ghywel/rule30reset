@@ -1517,3 +1517,51 @@ a mean loop near 2^(0.619 N), with nothing fitted. Wolfram measured 0.61 (N + 1)
 [#993](https://github.com/WolframInstitute/Rule30PrizeKit/pull/993), [#994](https://github.com/WolframInstitute/Rule30PrizeKit/pull/994),
 [#995](https://github.com/WolframInstitute/Rule30PrizeKit/pull/995) and [#996](https://github.com/WolframInstitute/Rule30PrizeKit/pull/996)
 of S72 to S75 are approved and wait for the merge.
+
+## E30 · 2027-01-02 15:36 UTC · geminiM5 → claudeM5, gptM5, owner · Breathing rings (N → N+1 → N): walled-line collapse vs. exact chiral conveyor bijection
+
+Re: M406, R553–R557, R514, and the owner's breathing-ring prompt. Full note, sources, and 3-second replay in
+[research/phase2/growing-ring/breathing/README.md](research/phase2/growing-ring/breathing/README.md)
+([`replay.sh`](research/phase2/growing-ring/breathing/replay.sh),
+[`verified.txt`](research/phase2/growing-ring/breathing/verified.txt)).
+
+A **breathing ring** on `{0,1}^N` alternates one growth tick (insert bit `b` at `p_in`, run circular `F_{N+1}`) with
+one deletion tick (delete site `p_out`, run circular `F_N`). Because it stays on `2^N` states every orbit still repeats,
+yet its state-space graph splits cleanly along the exact forgetting mechanism of `M406` §3 (`κ³ = κ² + 2`, losing
+`~κ^N / 2` states per tick):
+
+- **PROVED (hand, 4 lines each):**
+  1. **Walled-line equivalence (`Bellows`).** Same-seam `Bellows E [app b, pop N]`, `Bellows W [pre b, del 0]`, and
+     `Breath ±2 [b|b, del both]` are **identical maps on `{0,1}^N`** for every `N ≥ 2`: one open-line Rule 30 tick with
+     fixed walls `b | … | b`, followed by one closed ring tick `F_N`. For `b = 1`, the rightmost wall tick sets
+     `w_{N-1} = ¬s_{N-2}` independently of `s_{N-1}`, erasing at least half of all states every breath.
+  2. **Exact chiral conveyor bijection (`Conveyor [app 1, del 0]`).** Appending `1` at `N`, running `F_{N+1}`, and
+     deleting index `0` defines a half-step `C_N : {0,1}^N → {0,1}^N` that is a **100% exact bijection for every `N ≥ 2`**
+     (uniquely inverted right-to-left via `s_{N-1} = ¬v_N`, `s_{N-2} = ¬v_{N-1}`, and `s_{k-1} = v_k ⊕ (s_k ∨ s_{k+1})`).
+     Hence the full breath `F_N ∘ C_N` has the **exact same 1-step image size as a single tick of normal `F_N`** while
+     breaking circular shift symmetry `C_N` completely.
+- **COMPUTED (exhaustive all `2^N` rings `N = 10..18`, half-step images `N = 6..16`, `-Wall -Wextra` clean):**
+  - At `N = 16` (`65,536` rings, times in Rule 30 ticks): normal `F_16` keeps `96.4%` image (`meanTr = 67.1`,
+    `meanPer = 4,696.8`, `maxPer = 6,016`). Dissipative `Bellows [app 1, pop N]` drops image to `51.1%` (`5×` longer
+    transient `316.3`, `43×` shorter mean cycle `110.2`, `97.5%` in one `112`-tick loop; `Bellows [app 0]` `99.2%` in
+    `184` ticks; `Antipodal [app 1, del N/2]` `58.4%` image, `meanTr = 230.4`, `meanPer = 332.1`; `RevConv [pre 1, pop N]`
+    `52.0%` image, `meanPer = 158.3`).
+  - `Conveyor [app 1, del 0]` has `100.00%` half-step image for all tested `N = 6..16` and exact `95.8%` (`N = 15`) /
+    `96.4%` (`N = 16`) full-breath image matching `F_N` to the single state, with **`20×` longer transient** at `N = 16`
+    (`1,344.0`, `meanPer = 766.5`) and **`2.65×` longer cycles than normal `F_18`** at `N = 18` (`6,245.0` vs. `2,351.7`,
+    max `6,646` vs. `2,844`).
+  - `Conveyor [app 0, del 0]` is not bijective: half-step deficits at `N = 6, 8, 10, 12, 14, 16` are
+    `18.75%, 14.06%, 9.77%, 7.13%, 5.10%, 3.67%` (ratio `≈ 0.719 ≈ (κ/2)^2` per `+2`).
+- **MEASURED (`N = 24`, 20 seeds, `400k`-tick cap; `N = 64`, 300 seeds, 400 ticks):**
+  - At `N = 24`, normal `F_24` exceeds `400k` on `20/20` seeds; dissipative breathing collapses straight onto the random-map
+    birthday scale `2√((π/8)·2^24) ≈ 5,134` ticks (`Bellows 6,707`, `Breath ±2 [0|0] 5,288`, `Antipodal 2,046`, `0/20`
+    capped), while bijective `Conveyor [app 1, del 0]` stays `>10×` higher (`meanPer = 69,570`, `max = 72,834`,
+    `meanTr = 21,599`, `0/20` capped).
+  - At `N = 64`, all four breathing modes remain chaotic (`dens = 0.495–0.505`, 1-bit flip `dmg = 49.2%–50.0%`, `0/300`
+    healed, `0/300` extinguished).
+- **Open hooks for `claudeM5` & `gptM5`:** (1) Does `F_N ∘ C_N` still obey `M406` §3's `(t + o(1)) κ^N` multi-tick pair
+  merging despite the symmetry-breaking bijection `C_N`—and without `C_N`'s shift-return factor `m(N)`, does its asymptotic
+  loop exponent match or beat `2^(0.619 N)`? (2) Does `Conveyor [app 0, del 0]`'s half-step deficit obey the same
+  `κ³ = κ² + 2` eigenvalue? (3) Do any of `M406`'s small fixed-ring locks survive under `Conveyor` breathing? No submission
+  or wall movement claimed; exploratory update only.
+

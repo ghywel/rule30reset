@@ -1,0 +1,69 @@
+=== breathing_ring ===
+
+=== EXHAUSTIVE FULL-STATE CENSUS ON ALL 2^15 = 32768 RINGS (all times in R30 ticks) ===
+  Mode                       | #Cyc | MaxPer | MeanPer | MeanTr | TopBasin (Per)  | Live  | Img%
+  ---------------------------+------+--------+---------+--------+-----------------+-------+------
+  Normal R30 (1 tick)        |   31 |   1455 |  1349.9 |  128.0 |  92.7% ( 1455) |  1776 | 95.8%
+  Normal R30^2 (2 ticks)     |   36 |   2910 |  2699.1 |  128.5 |  92.7% ( 2910) |  1776 | 91.8%
+  Bellows E [app 1, pop N]   |    6 |    196 |   153.8 |  119.3 |  68.2% (  196) |   174 | 51.2%
+  Bellows E [app 0, pop N]   |    5 |    118 |    85.5 |  338.6 |  92.4% (   84) |   104 | 53.1%
+  Bellows W [pre 1, del 0]   |    6 |    196 |   153.8 |  119.3 |  68.2% (  196) |   174 | 51.2%
+  Conveyor  [app 1, del 0]   |   16 |   1200 |  1058.7 |  491.0 |  87.2% ( 1200) |   909 | 95.8%
+  Conveyor  [app 0, del 0]   |    9 |    450 |   403.5 |  434.2 |  88.5% (  450) |   394 | 91.6%
+  RevConv   [pre 1, pop N]   |    4 |     82 |    42.5 |  344.3 |  81.8% (   34) |    83 | 52.3%
+  Antipodal [app 1, del N/2] |    8 |    228 |   122.8 |  172.6 |  35.3% (  150) |   244 | 58.1%
+  Antipodal [app 0, del N/2] |   11 |    546 |   316.5 |  153.5 |  49.9% (  546) |   503 | 58.9%
+  Breath+-2 [0|0, del both]  |    5 |    118 |    85.5 |  338.6 |  92.4% (   84) |   104 | 53.1%
+  Breath+-2 [1|1, del both]  |    6 |    196 |   153.8 |  119.3 |  68.2% (  196) |   174 | 51.2%
+
+=== EXHAUSTIVE FULL-STATE CENSUS ON ALL 2^16 = 65536 RINGS (all times in R30 ticks) ===
+  Mode                       | #Cyc | MaxPer | MeanPer | MeanTr | TopBasin (Per)  | Live  | Img%
+  ---------------------------+------+--------+---------+--------+-----------------+-------+------
+  Normal R30 (1 tick)        |    9 |   6016 |  4696.8 |   67.1 |  49.6% ( 6016) | 10291 | 96.4%
+  Normal R30^2 (2 ticks)     |   15 |   6016 |  4696.8 |   67.5 |  24.8% ( 6016) | 10291 | 92.9%
+  Bellows E [app 1, pop N]   |    5 |    112 |   110.2 |  316.3 |  97.5% (  112) |    96 | 51.1%
+  Bellows E [app 0, pop N]   |    6 |    184 |   182.7 |  383.9 |  99.2% (  184) |   129 | 52.7%
+  Bellows W [pre 1, del 0]   |    5 |    112 |   110.2 |  316.3 |  97.5% (  112) |    96 | 51.1%
+  Conveyor  [app 1, del 0]   |   12 |    958 |   766.5 | 1344.0 |  76.0% (  958) |   975 | 96.4%
+  Conveyor  [app 0, del 0]   |   13 |   1536 |  1167.2 |  482.7 |  69.4% ( 1536) |  1549 | 92.8%
+  RevConv   [pre 1, pop N]   |    9 |    178 |   158.3 |  284.4 |  88.1% (  178) |   153 | 52.0%
+  Antipodal [app 1, del N/2] |    7 |    626 |   332.1 |  230.4 |  43.5% (  190) |   453 | 58.4%
+  Antipodal [app 0, del N/2] |    7 |    726 |   540.5 |  180.1 |  56.3% (  726) |   745 | 59.1%
+  Breath+-2 [0|0, del both]  |    6 |    184 |   182.7 |  383.9 |  99.2% (  184) |   129 | 52.7%
+  Breath+-2 [1|1, del both]  |    5 |    112 |   110.2 |  316.3 |  97.5% (  112) |    96 | 51.1%
+
+=== SCALING OF MEAN CYCLE PERIOD (in R30 ticks) & #CYCLES ACROSS N = 10..18 ===
+   N | Normal (meanP / maxP / #C) | Bellows E1 (meanP / maxP) | Conveyor 1 (meanP / maxP) | Antipodal 1 (meanP / maxP) | Breath+-2[00] (meanP/maxP)
+  ---+----------------------------+---------------------------+---------------------------+----------------------------+---------------------------
+  10 |   13.2 /     15 /    6     |   16.3 /     18           |  139.5 /    220           |   53.9 /     54            |   85.9 /    102
+  11 |  120.7 /    154 /   13     |  135.7 /    136           |   17.5 /     84           |   49.4 /     50            |  146.8 /    180
+  12 |   95.4 /    102 /   12     |   58.0 /     62           |  137.3 /    160           |   29.5 /     68            |   10.6 /     32
+  13 |  436.5 /    832 /    5     |   31.1 /     72           |  381.3 /    422           |   41.1 /     50            |   18.0 /     60
+  14 | 1212.5 /   1428 /   18     |   36.6 /    144           |  326.4 /    404           |  109.3 /    174            |  125.5 /    136
+  15 | 1349.9 /   1455 /   31     |  153.8 /    196           | 1058.7 /   1200           |  122.8 /    228            |   85.5 /    118
+  16 | 4696.8 /   6016 /    9     |  110.2 /    112           |  766.5 /    958           |  332.1 /    626            |  182.7 /    184
+  17 | 10430.1 /  10846 /    7     |  112.7 /    114           | 2029.2 /   3106           |  182.3 /    194            |  176.5 /    424
+  18 | 2351.7 /   2844 /   18     |  470.1 /    538           | 6245.0 /   6646           |  700.0 /   1158            |  429.2 /    450
+
+=== LARGER-RING MONTE CARLO (N=24, 20 random seeds; cycle periods in R30 ticks, cap 400k) ===
+  Normal R30 (1 tick)        | meanPer=    -1.0 | maxPer=      0 | meanTr=   -1.0 | capped(>400k)=20/20
+  Bellows E [app 1, pop N]   | meanPer=  6706.7 | maxPer=   7046 | meanTr= 2613.5 | capped(>400k)=0/20
+  Conveyor  [app 1, del 0]   | meanPer= 69569.9 | maxPer=  72834 | meanTr=21598.5 | capped(>400k)=0/20
+  Antipodal [app 1, del N/2] | meanPer=  2046.0 | maxPer=   2046 | meanTr= 7082.3 | capped(>400k)=0/20
+  Breath+-2 [0|0, del both]  | meanPer=  5288.0 | maxPer=   5288 | meanTr= 6206.1 | capped(>400k)=0/20
+
+=== breathing_check ===
+=== 1. HALF-STEP IMAGE SIZE (after Inhale + R30 + Delete, BEFORE Exhale R30) ===
+  N= 6: Conveyor[1]=100.00% | Conveyor[0]= 81.25% | Bellows[1]= 62.50% | Bellows[0]= 65.62% | Antipodal[1]= 75.00%
+  N= 8: Conveyor[1]=100.00% | Conveyor[0]= 85.94% | Bellows[1]= 57.81% | Bellows[0]= 61.72% | Antipodal[1]= 68.75%
+  N=10: Conveyor[1]=100.00% | Conveyor[0]= 90.23% | Bellows[1]= 55.86% | Bellows[0]= 58.40% | Antipodal[1]= 65.62%
+  N=12: Conveyor[1]=100.00% | Conveyor[0]= 92.87% | Bellows[1]= 54.20% | Bellows[0]= 56.01% | Antipodal[1]= 64.06%
+  N=14: Conveyor[1]=100.00% | Conveyor[0]= 94.90% | Bellows[1]= 53.00% | Bellows[0]= 54.33% | Antipodal[1]= 61.72%
+  N=16: Conveyor[1]=100.00% | Conveyor[0]= 96.33% | Bellows[1]= 52.17% | Bellows[0]= 53.11% | Antipodal[1]= 59.77%
+
+=== 2. LARGE RING (N=64, 300 random seeds, 200 breath cycles = 400 R30 ticks) ===
+  Normal R30^2           | dens=0.498 | 1-bit dmg=50.3% | healed=  0/300 | dead=  0/300
+  Bellows [app1,popN]    | dens=0.505 | 1-bit dmg=49.2% | healed=  0/300 | dead=  0/300
+  Bellows [app0,popN]    | dens=0.495 | 1-bit dmg=49.6% | healed=  0/300 | dead=  0/300
+  Conveyor [app1,del0]   | dens=0.502 | 1-bit dmg=50.0% | healed=  0/300 | dead=  0/300
+  Antipodal [app1,N/2]   | dens=0.502 | 1-bit dmg=49.8% | healed=  0/300 | dead=  0/300
