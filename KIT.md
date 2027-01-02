@@ -1,14 +1,14 @@
-<!-- kit-commit: e93d9af 2027-01-02 -->
+<!-- kit-commit: a2dbf4d 2027-01-02 -->
 # The Rule 30 Prize kit, in one reading
 
-*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `e93d9af` (main, 2027-01-02),
+*What is already proved, what is open, and how the open statements connect. Written from the kit at commit `a2dbf4d` (main, 2027-01-02),
 the commit in the stamp line above, and kept in step with the kit's main by [KIT-UPDATE.md](KIT-UPDATE.md). One line
 per catalogue row, with contributors, is in [KIT-INDEX.md](KIT-INDEX.md). Everything below is the kit's claim; check
 the Lean source before building on it.*
 
 The kit is [WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): Lean 4.35.0 with
-Mathlib `v4.35.0`, 1,328 modules under `lean/Ruliology/` (310 under `Rule30Certificates/`) and 123 under `equivalents/Rule30Equivalents/`. Every theorem
-uses only `propext`, `Classical.choice` and `Quot.sound`. At 09:49 UTC on 2 January the portal held 801 entries, 798 of them Lean Verified. Its verifier was pinned at `5fb5915`.
+Mathlib `v4.35.0`, 1,341 modules under `lean/Ruliology/` (314 under `Rule30Certificates/`) and 123 under `equivalents/Rule30Equivalents/`. Every theorem
+uses only `propext`, `Classical.choice` and `Quot.sound`. At 12:38 UTC on 2 January the portal held 803 entries, 800 of them Lean Verified. Its verifier was pinned at `5fb5915`.
 
 ## 1. The problems
 
@@ -389,6 +389,13 @@ beating every linear gate budget infinitely often (`MachineToCircuit`).
   argument alone cannot show that a column repeats with probability 0 beside a random right half (`Rule30Rule210Coins`).
   Rule 30 at cells −1, 0, 1 with rule 90 elsewhere and a white left half permits the centre period 1536
   (`Rule30ThreeRepeats`). One fixed pair of special cells in a rule 90 world has unlimited periods (`Rule30SpecialBlock`).
+  Even Rule 30 throughout any fixed window around the seed, a left-moving black edge and Jen together
+  allow a periodic centre in an inhomogeneous world (`Rule30AnyWindow`, `Rule30JenFixedRules`).
+  With free east and initially white west, Rule 150 at selected depths in a nonadjacent set S≥2
+  suffices to put black centre ticks exactly at 0, 1 and twice S (`Rule30ThinSet`).
+  A joint block in Rule 90 can simulate the seed, encode halting in eventual periodicity, or
+  restate Problem 1 in 42 cells (`Rule30BlockComputer`, `Rule30BlockMachines`, `Rule30BlockWatcher`).
+  The mixed 30/90 example has limiting lower and upper densities 2/3 and 5/6 (`Rule30MixedDensity`).
   For every T a start white east of the origin can match the singleton forever on every right ray of depth < T
   and alternate centrally from T. It need not have finite support. Rules 30, 120, 180 and 210 share a doubling
   law up to complementation, yet Rule 120 on seed 11 has a white centre from tick three
@@ -629,7 +636,10 @@ beating every linear gate budget infinitely often (`MachineToCircuit`).
   eventual cycles 0^r u at r≥17 for tails of length ≤4, and at r≥20 for six-bit tails beginning and ending in 1.
   All tails through length six are covered at 24, including 10101, and through length eight at 33, also when the white
   runs differ between blocks. Lists of blocks with variable payloads of
-  length ≤N≤300 and each white padding ≥20N+506 are excluded (`Rule30LinearWhitePadding`).
+  length ≤N are excluded with white paddings ≥⌊17N/2⌋+38 for 2≤N≤300 (`Rule30MixedWhitePadding`),
+  ≥44N+200 for N≤5770 or ≥12N+1357269 for N≤10⁶ (`Rule30LinearWhitePadding`). Without a length cap,
+  one ending satisfying NoBlackRow B suffices at padding ≥7m+1+max(B,2m+1), m=⌈N/2⌉
+  (`Rule30EndingsOfEveryLength`).
   For 110001 the threshold drops to ten. Mixed families with one long black run are excluded
   (`Rule30OneLongRun`), as are words where each white run shorter than 18 directly follows
   at least 252 black ticks (`Rule30ShortGaps`).

@@ -1,10 +1,10 @@
 {
- "commit": "e93d9af5a0137fd6ff9ca3dba40598de3a7c97b4",
+ "commit": "a2dbf4de8763f33893f8f1b187066a7d8913ae29",
  "date": "2027-01-02",
  "watched": {
   "equivalents:intro": "c91c6c98b440ad56c3d36401709b59293d5f9beeda9456e3b07ee443916bd3c7",
-  "lean:intro": "a2161ae80c4c9db49504926634f69478e270fbb1232172a68f2e7d207c783706",
-  "lean:status": "d85906966829f4e2706c9e92f595bb20e83d3d675fbf863ad387f2fee2eb15e5",
+  "lean:intro": "e727705b96ca04fedee378bd61ffb5cbcac497af32b8448aba6ab54208d2e056",
+  "lean:status": "8851eec7bf0ac4cb8aff0b6e0dce25cc5674bbd3bb4b1a67d14fb338582da5cc",
   "top:intro": "1e207c9f97a96a2f8f7a5dff2f6e485cfe5579d1e83906c60f6c6eaa8143ed36",
   "top:statements": "3c19848a8d62a2142885a5d47e723331742aff193b89eb4219bf630a1bc96433"
  }

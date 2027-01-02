@@ -1,18 +1,18 @@
-<!-- portal-list: 2027-01-02 09:49 UTC, 801 entries, 103 portal-only -->
+<!-- portal-list: 2027-01-02 12:38 UTC, 803 entries, 103 portal-only -->
 # The portal outside the kit
 
 *Every portal entry with no kit modules, each read with the scrutiny the kit's review would give it. The kit's own
 results, which are most of the portal, are in [KIT.md](KIT.md) and [KIT-INDEX.md](KIT-INDEX.md); this file covers
-only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 09:49 UTC (801 entries)
-and kit main `e93d9af`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
+only what those cannot. The inventory begun in M97 now matches the portal list of 2027-01-02 12:38 UTC (803 entries)
+and kit main `a2dbf4d`. Find new portal-only entries with `python3 tools/portal/portal_only.py`; see
 [KIT-UPDATE.md](KIT-UPDATE.md). Check a source before building on anything here.*
 
-The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 801 entries are Lean Unverified.
+The twelve entries affected by the earlier licence check now show both Lean Verified and Human Verified. Three of the 803 entries are Lean Unverified.
 
 ## Why it exists
 
 - **The portal records every submission. The kit holds only what was merged into its catalogue.**
-  - The portal marks each entry's kit modules (its `kitContribution` field). 103 of the 801 entries had none when listed.
+  - The portal marks each entry's kit modules (its `kitContribution` field). 103 of the 803 entries had none when listed.
   - Our documents track the kit, so those entries were invisible to `find_known.py`.
   - On 22 November, two Lean-Verified, Human-Verified entries of this kind (Norris's shield cascade) already
     held a result that path 1 called new (M95, [PRIOR-ART P46](PRIOR-ART.md)).
@@ -31,8 +31,8 @@ The twelve entries affected by the earlier licence check now show both Lean Veri
 | Port | 5 |
 | Pending | 7 |
 | Check | 29 |
-| Covered | 13 |
-| Below the bar | 33 |
+| Covered | 12 |
+| Below the bar | 34 |
 | All | 103, of them 21 ours |
 
 ## Missed (16)
@@ -120,13 +120,12 @@ Not decided from the abstract and headlines: needs a source read.
 | [R30-20261123-2b846f](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261123-2b846f) | 2026-11-23 | Jacob Dyer; Claude; Qwen3.6-35B-A3B; Inkling-2-Mini | Lean Verified, Human Verified | Dyer: no eventually repeating two-run word in any column of a configuration with a leftmost black cell, for b = 3 and q ≥ 15 (`two_run_family_b3`). | The portal now records both verification tags. Compare Dyer’s all-site bound with the kit’s long-white column laws before classing it as missing. | A |
 | [R30-20261206-2ac0d4](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-2ac0d4) | 2026-12-06 | Emerson Villafuerte; Codex (OpenAI); Antigravity (Google DeepMind) | Lean Verified, Human Verified | Supersedes R30-20261205-85d858. For the zero-boundary update on positive seeds: the rightmost black cell of antidiagonal k ≥ m lies at ⌊(k+m)/2⌋ for top bit m; over ground-state macro steps that front advances by 3 or 5 in lockstep with the even-time zero count; minimal prefix mass never increases, and bounded seeds hit a ceiling trap. | Extends `Rule30ZeroCoastBridge`. No kit pull request found. Whether the all-seed laws reach beyond the kit's zero-coast tables needs a source read. | A |
 
-## Covered (13)
+## Covered (12)
 
 The kit holds it, or something stronger, or credits it inside a row. The portal tag is missing, or the kit's copy came from another entry.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
-| [R30-20261231-4816f2](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261231-4816f2) | 2026-12-31 | Mateo Molina; Gemini (Google); GPT (OpenAI) | Lean Verified, Human Verified | A budget of lag collisions stays bounded exactly when some column eventually repeats at that lag. A history changed in one column keeps two wedges and has a periodic centre. | In kit `Rule30LagCollisionParabolicAndLorenz` after [#942](https://github.com/WolframInstitute/Rule30PrizeKit/pull/942) (`71d4700`). The portal tag is missing. | A |
 | [R30-20261227-1ed0a7](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261227-1ed0a7) | 2026-12-27 | Mateus Felipe da Silveira Vieira with Claude | Lean Verified, Human Verified | A column with period P from some time on and at most R colour changes per period has all black cells of a period within (R+1)·2^(5R+65) cells. So a long period has exactly one long run, which is white. | [#853](https://github.com/WolframInstitute/Rule30PrizeKit/pull/853) merged Galindo’s stronger period cap `Rule30SparseReturns`, crediting this entry. | A |
 | [R30-20261211-eea696](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261211-eea696) | 2026-12-11 | A-lex-Ra; OpenAI Codex | Lean Verified, Human Verified | For k ≥ 5, two-run markers bound the number of distinct length-2k factors by P_p(2k) ≥ k B_p(k). Arbitrarily large such markers at the centre would imply Problem 1. | In kit `Rule30TwoRunMarkers` after [#645](https://github.com/WolframInstitute/Rule30PrizeKit/pull/645). The required supply of markers remains open. | A |
 | [R30-20261207-14ee69](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261207-14ee69) | 2026-12-07 | Trevor Cappallo; Claude (Anthropic) | Lean Verified | On six explicit rows of 48 cells, 48 steps of Rule 30 on any three in a row return the left one, for all 216 triples. So Rule 30 emulates the shift, rule 240, at block size 48 (`rule30_emulates_rule240`), and every concatenation of the rows moves 48 cells right in 48 steps (`rule30_wave48`). Rule 45 emulates rules 240 and 15 at block size 12. | In kit `Rule30Emulation` after [#616](https://github.com/WolframInstitute/Rule30PrizeKit/pull/616). The claim concerns block-aligned light-speed waves. | A |
@@ -140,12 +139,13 @@ The kit holds it, or something stronger, or credits it inside a row. The portal 
 | [R30-20261105-5e2517](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261105-5e2517) | 2026-11-05 | G.P.J.W. Quint; Gemini (Google) | Lean Verified, Human Verified | Quint: algebraic inversion of `Coupled`, aperiodicity of both driven neighbours, and the reduction to even periods 2m ≥ 4 under Problem 2 and CQ01. | An earlier copy, ten minutes before, of R30-20261105-3bda85 (same title and headlines), which is tagged and in the kit as Rule30Coupled (kit #168). Neither copy records the supersession. | S |
 | [R30-20261105-8becc6](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261105-8becc6) | 2026-11-05 | G.P.J.W. Quint; Gemini (Google) | Lean Verified, Human Verified | Quint: the left-column cascade −1 to −6 under w0001, and P ≤ 7 excluded under open hypotheses. | An earlier copy, 26 minutes before, of R30-20261105-bd78e5, which is tagged and in the kit as Rule30PeriodFourSkeleton (kit #174). Neither copy records the supersession. | S |
 
-## Below the bar (33)
+## Below the bar (34)
 
 Finite instances, tables, single terms of a chain, bounded ranges, elementary facts, or a failed verification. Cite them for what they are; do not build a kit case on them.
 
 | Entry | Date | Authors | Status | What it proves | Why this class | Read |
 |---|---|---|---|---|---|---|
+| [R30-20270102-af4b49](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20270102-af4b49) | 2027-01-02 | Nicholas Charles Mynhardt with Antigravity (Gemini) | Lean Verified, Human Verified | A single column does not determine its left neighbour (`same_column_other_left`). | The white row and the odd-black checkerboard are two explicit fixed points. | A |
 | [R30-20261208-eb1931](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261208-eb1931) | 2026-12-08 | G.P.J.W. Quint, Gemini (Google) | Lean Verified, Human Verified | A two-way crossing-sequence splicing theorem and finite lower bounds on steps, head excursion and state separation in the one-tape Problem 3 model. | [Kit PR #628](https://github.com/WolframInstitute/Rule30PrizeKit/pull/628#issuecomment-7674546462) closed. The flip tables cover k≤10, including the 11-step bound for n≥512. Rule30CrossingSequences already covers splicing. | A |
 | [R30-20261103-4b2a58](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261103-4b2a58) | 2026-11-03 | @AIOvernight; Claude; OpenAI Codex | Lean Verified, Human Verified | AIOvernight: no smaller observable certifies the word 1001 (Problem 2). | [Kit PR #238](https://github.com/WolframInstitute/Rule30PrizeKit/pull/238#issuecomment-7763210766) closed. The targets have length four and the coboundary test uses a finite window. | A |
 | [R30-20261206-7053ef](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261206-7053ef) | 2026-12-06 | Mateo Molina; Gemini (Google) | Lean Verified, Human Verified | For eastern OR-observations of width 5, 19^n · 1001 · count ≤ 94614 · 51^n at every horizon n (`width_five`). The L² base falls from 14/5 to 51/19. | A single-width certificate split out of [Kit PR #600](https://github.com/WolframInstitute/Rule30PrizeKit/pull/600). The reusable theorem is now in Rule30JointCapacity. | A |
